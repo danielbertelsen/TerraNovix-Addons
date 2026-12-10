@@ -1,5 +1,30 @@
 {
   "format": 1,
-  "generated": "2026-12-10T06:23:12Z",
-  "addons": []
+  "generated": "2026-12-10T08:52:14Z",
+  "addons": [
+    {
+      "id": "nordic_animals",
+      "name": "Nordic Animals",
+      "version": "0.2.7",
+      "description": "18 Nordic animals with natural spawning, flying birds, and herd behavior.",
+      "api": "1.46",
+      "requires": [],
+      "depends": [],
+      "optional_depends": [
+        "nordiske_biomer",
+        "nordiske_skoger"
+      ],
+      "permissions": [
+        "mobs.control",
+        "data.store"
+      ],
+      "size": 363423,
+      "url": "releases/nordic_animals/nordic_animals-0.2.7.zip",
+      "sha256": "9eb7b49236778e51bbf74c87e5f038210f27d454e604121eb69efc7449d7c476",
+      "validated_api": "1.60",
+      "versions": [
+        "0.2.7"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,2510 @@
+{
+  "types": [
+    {
+      "id": "nordic_ores:material_form",
+      "fields": {
+        "material": {
+          "type": "id"
+        },
+        "form": {
+          "type": "enum",
+          "values": [
+            "raw_ore",
+            "ingot",
+            "mineral",
+            "ore_block"
+          ]
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "nordic_ores:tin"
+    },
+    {
+      "id": "nordic_ores:zinc"
+    },
+    {
+      "id": "nordic_ores:lead"
+    },
+    {
+      "id": "nordic_ores:silver"
+    },
+    {
+      "id": "nordic_ores:aluminium"
+    },
+    {
+      "id": "nordic_ores:nickel"
+    },
+    {
+      "id": "nordic_ores:titanium"
+    },
+    {
+      "id": "nordic_ores:tungsten"
+    },
+    {
+      "id": "nordic_ores:uranium"
+    },
+    {
+      "id": "nordic_ores:lithium"
+    },
+    {
+      "id": "nordic_ores:cobalt"
+    },
+    {
+      "id": "nordic_ores:platinum"
+    },
+    {
+      "id": "nordic_ores:chromium"
+    },
+    {
+      "id": "nordic_ores:coal"
+    },
+    {
+      "id": "nordic_ores:sulfur"
+    },
+    {
+      "id": "nordic_ores:salt"
+    },
+    {
+      "id": "nordic_ores:quartz"
+    },
+    {
+      "id": "nordic_ores:graphite"
+    },
+    {
+      "id": "nordic_ores:limestone"
+    },
+    {
+      "id": "nordic_ores:phosphate"
+    },
+    {
+      "id": "nordic_ores:diamond"
+    },
+    {
+      "id": "nordic_ores:potash"
+    },
+    {
+      "id": "nordic_ores:fluorite"
+    }
+  ],
+  "attach": {
+    "base:coal": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "mineral"
+        }
+      }
+    },
+    "base:copper_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ingot"
+        }
+      }
+    },
+    "base:copper_ore": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "base:diamond": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "mineral"
+        }
+      }
+    },
+    "base:gold_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ingot"
+        }
+      }
+    },
+    "base:gold_ore": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "base:iron_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ingot"
+        }
+      }
+    },
+    "base:iron_ore": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:aluminium_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:chromium_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:coal_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:coal",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:cobalt_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:copper_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:copper",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:diamond_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:diamond",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:fluorite_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:fluorite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:gold_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:gold",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:graphite_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:graphite",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:iron_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "base:iron",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lead_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:limestone_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:limestone",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:lithium_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:nickel_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:phosphate_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:phosphate",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:platinum_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:potash_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:potash",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:quartz_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:quartz",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:raw_aluminium": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:aluminium",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_chromium": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:chromium",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_cobalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:cobalt",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_lead": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lead",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_lithium": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:lithium",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_nickel": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:nickel",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_platinum": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:platinum",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_silver": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_tin": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_titanium": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_tungsten": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_uranium": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:raw_zinc": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "raw_ore"
+        }
+      }
+    },
+    "nordic_ores:salt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:salt_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:salt",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:silver_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:silver",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "mineral"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:sulfur_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:sulfur",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tin_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tin",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:titanium_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:titanium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:tungsten_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:tungsten",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:uranium_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:uranium",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ingot": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ingot"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_basalt": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_basalt_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_deepstone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_deepstone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_granite": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_granite_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_slate": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_slate_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_stone": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    },
+    "nordic_ores:zinc_ore_stone_rich": {
+      "components": {
+        "nordic_ores:material_form": {
+          "material": "nordic_ores:zinc",
+          "form": "ore_block"
+        }
+      }
+    }
+  }
+}

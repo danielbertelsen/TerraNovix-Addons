@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "nordic_ores",
+  "name": "Nordic Ores",
+  "version": "0.1.3",
+  "description": "Ore deposits, surface clues, hand mining and furnace smelting.",
+  "category": "world",
+  "api": "1.30",
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [
+    "base"
+  ],
+  "permissions": []
+}

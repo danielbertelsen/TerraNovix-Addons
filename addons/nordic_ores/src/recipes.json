@@ -1,0 +1,134 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_ores:smelt_tin",
+      "type": "smelting",
+      "input": "nordic_ores:raw_tin",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tin_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_zinc",
+      "type": "smelting",
+      "input": "nordic_ores:raw_zinc",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:zinc_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_lead",
+      "type": "smelting",
+      "input": "nordic_ores:raw_lead",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lead_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_silver",
+      "type": "smelting",
+      "input": "nordic_ores:raw_silver",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:silver_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_aluminium",
+      "type": "smelting",
+      "input": "nordic_ores:raw_aluminium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:aluminium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_nickel",
+      "type": "smelting",
+      "input": "nordic_ores:raw_nickel",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:nickel_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_titanium",
+      "type": "smelting",
+      "input": "nordic_ores:raw_titanium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:titanium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_tungsten",
+      "type": "smelting",
+      "input": "nordic_ores:raw_tungsten",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tungsten_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_uranium",
+      "type": "smelting",
+      "input": "nordic_ores:raw_uranium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:uranium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_lithium",
+      "type": "smelting",
+      "input": "nordic_ores:raw_lithium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lithium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_cobalt",
+      "type": "smelting",
+      "input": "nordic_ores:raw_cobalt",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:cobalt_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_platinum",
+      "type": "smelting",
+      "input": "nordic_ores:raw_platinum",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:platinum_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_chromium",
+      "type": "smelting",
+      "input": "nordic_ores:raw_chromium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:chromium_ingot",
+        "count": 1
+      }
+    }
+  ]
+}

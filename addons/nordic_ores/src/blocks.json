@@ -1,0 +1,6228 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_ores:iron_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:iron_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:iron_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:iron_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:iron_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": [
+        {
+          "item": "base:iron_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:iron_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bd927b",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:iron_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:iron_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#bd927b",
+      "textures": {
+        "all": "nordic_ores:iron_float"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:copper_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:copper_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:copper_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:copper_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": [
+        {
+          "item": "base:copper_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:copper_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#ba7148",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:copper_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:copper_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#ba7148",
+      "textures": {
+        "all": "nordic_ores:copper_float"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:tin_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:tin_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:tin_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:tin_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tin",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tin_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:tin_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:tin_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#b6b8c2",
+      "textures": {
+        "all": "nordic_ores:tin_float"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:zinc_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#8fa7a6",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_zinc",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:zinc_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:lead_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#716d91",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lead",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lead_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:silver_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c6d3dd",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_silver",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:silver_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:gold_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e5b94e",
+      "drops": [
+        {
+          "item": "base:gold_ore",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:gold_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:aluminium_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a78e82",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_aluminium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:aluminium_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:nickel_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a9a767",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_nickel",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:nickel_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:titanium_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#a0a5b7",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_titanium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:titanium_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:tungsten_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#646675",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_tungsten",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:tungsten_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:uranium_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9cab53",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_uranium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:uranium_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:lithium_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b79ebc",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_lithium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:lithium_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:cobalt_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#5675a5",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_cobalt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:cobalt_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:platinum_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#baccbf",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_platinum",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:platinum_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:chromium_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6d8c83",
+      "drops": [
+        {
+          "item": "nordic_ores:raw_chromium",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:chromium_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:coal_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:coal_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:coal_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:coal_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": [
+        {
+          "item": "base:coal",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:coal_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#35343d",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:coal_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:coal_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#35343d",
+      "textures": {
+        "all": "nordic_ores:coal_float"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:sulfur_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d5c75c",
+      "drops": [
+        {
+          "item": "nordic_ores:sulfur",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:sulfur_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:salt_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#d7c1bd",
+      "drops": [
+        {
+          "item": "nordic_ores:salt",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:salt_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:quartz_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:quartz_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:quartz_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:quartz_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": [
+        {
+          "item": "nordic_ores:quartz",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:quartz_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:quartz_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:quartz_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#e3d8cc",
+      "textures": {
+        "all": "nordic_ores:quartz_float"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:graphite_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#545b65",
+      "drops": [
+        {
+          "item": "nordic_ores:graphite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:graphite_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_stain_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": "base:stone",
+      "textures": {
+        "all": "nordic_ores:limestone_stain_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_stain_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": "base:deepstone",
+      "textures": {
+        "all": "nordic_ores:limestone_stain_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_stain_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": "base:granite",
+      "textures": {
+        "all": "nordic_ores:limestone_stain_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_stain_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": "base:slate",
+      "textures": {
+        "all": "nordic_ores:limestone_stain_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": [
+        {
+          "item": "nordic_ores:limestone",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:limestone_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_stain_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#c5b796",
+      "drops": "base:basalt",
+      "textures": {
+        "all": "nordic_ores:limestone_stain_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:limestone_float",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sway": 0,
+      "hardness": 0,
+      "sound": "stone",
+      "drops": "base:pebble",
+      "inventory": "none",
+      "color": "#c5b796",
+      "textures": {
+        "all": "nordic_ores:limestone_float"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:phosphate_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#b58e61",
+      "drops": [
+        {
+          "item": "nordic_ores:phosphate",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:phosphate_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:diamond_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#6bcbca",
+      "drops": [
+        {
+          "item": "base:diamond",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:diamond_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:potash_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#bb836e",
+      "drops": [
+        {
+          "item": "nordic_ores:potash",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:potash_ore_basalt_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_stone",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_stone"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_stone_rich",
+      "shape": "rounded",
+      "hardness": 2.8,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_stone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_deepstone",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_deepstone"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_deepstone_rich",
+      "shape": "rounded",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_deepstone_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_granite",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_granite"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_granite_rich",
+      "shape": "rounded",
+      "hardness": 3.1,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_granite_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_slate",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_slate"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_slate_rich",
+      "shape": "rounded",
+      "hardness": 2.6,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_slate_rich"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_basalt",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_basalt"
+      }
+    },
+    {
+      "id": "nordic_ores:fluorite_ore_basalt_rich",
+      "shape": "rounded",
+      "hardness": 3.3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "natural",
+      "sound": "stone",
+      "inventory": "none",
+      "color": "#9a76a7",
+      "drops": [
+        {
+          "item": "nordic_ores:fluorite",
+          "chance": 1,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "textures": {
+        "all": "nordic_ores:fluorite_ore_basalt_rich"
+      }
+    }
+  ]
+}

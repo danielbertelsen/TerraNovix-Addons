@@ -1,0 +1,215 @@
+{
+  "items": [
+    {
+      "id": "nordic_ores:raw_tin",
+      "color": "#b6b8c2",
+      "stack": 64,
+      "texture": "nordic_ores:raw_tin"
+    },
+    {
+      "id": "nordic_ores:tin_ingot",
+      "color": "#b6b8c2",
+      "stack": 64,
+      "texture": "nordic_ores:tin_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_zinc",
+      "color": "#8fa7a6",
+      "stack": 64,
+      "texture": "nordic_ores:raw_zinc"
+    },
+    {
+      "id": "nordic_ores:zinc_ingot",
+      "color": "#8fa7a6",
+      "stack": 64,
+      "texture": "nordic_ores:zinc_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_lead",
+      "color": "#716d91",
+      "stack": 64,
+      "texture": "nordic_ores:raw_lead"
+    },
+    {
+      "id": "nordic_ores:lead_ingot",
+      "color": "#716d91",
+      "stack": 64,
+      "texture": "nordic_ores:lead_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_silver",
+      "color": "#c6d3dd",
+      "stack": 64,
+      "texture": "nordic_ores:raw_silver"
+    },
+    {
+      "id": "nordic_ores:silver_ingot",
+      "color": "#c6d3dd",
+      "stack": 64,
+      "texture": "nordic_ores:silver_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_aluminium",
+      "color": "#a78e82",
+      "stack": 64,
+      "texture": "nordic_ores:raw_aluminium"
+    },
+    {
+      "id": "nordic_ores:aluminium_ingot",
+      "color": "#a78e82",
+      "stack": 64,
+      "texture": "nordic_ores:aluminium_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_nickel",
+      "color": "#a9a767",
+      "stack": 64,
+      "texture": "nordic_ores:raw_nickel"
+    },
+    {
+      "id": "nordic_ores:nickel_ingot",
+      "color": "#a9a767",
+      "stack": 64,
+      "texture": "nordic_ores:nickel_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_titanium",
+      "color": "#a0a5b7",
+      "stack": 64,
+      "texture": "nordic_ores:raw_titanium"
+    },
+    {
+      "id": "nordic_ores:titanium_ingot",
+      "color": "#a0a5b7",
+      "stack": 64,
+      "texture": "nordic_ores:titanium_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_tungsten",
+      "color": "#646675",
+      "stack": 64,
+      "texture": "nordic_ores:raw_tungsten"
+    },
+    {
+      "id": "nordic_ores:tungsten_ingot",
+      "color": "#646675",
+      "stack": 64,
+      "texture": "nordic_ores:tungsten_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_uranium",
+      "color": "#9cab53",
+      "stack": 64,
+      "texture": "nordic_ores:raw_uranium"
+    },
+    {
+      "id": "nordic_ores:uranium_ingot",
+      "color": "#9cab53",
+      "stack": 64,
+      "texture": "nordic_ores:uranium_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_lithium",
+      "color": "#b79ebc",
+      "stack": 64,
+      "texture": "nordic_ores:raw_lithium"
+    },
+    {
+      "id": "nordic_ores:lithium_ingot",
+      "color": "#b79ebc",
+      "stack": 64,
+      "texture": "nordic_ores:lithium_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_cobalt",
+      "color": "#5675a5",
+      "stack": 64,
+      "texture": "nordic_ores:raw_cobalt"
+    },
+    {
+      "id": "nordic_ores:cobalt_ingot",
+      "color": "#5675a5",
+      "stack": 64,
+      "texture": "nordic_ores:cobalt_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_platinum",
+      "color": "#baccbf",
+      "stack": 64,
+      "texture": "nordic_ores:raw_platinum"
+    },
+    {
+      "id": "nordic_ores:platinum_ingot",
+      "color": "#baccbf",
+      "stack": 64,
+      "texture": "nordic_ores:platinum_ingot"
+    },
+    {
+      "id": "nordic_ores:raw_chromium",
+      "color": "#6d8c83",
+      "stack": 64,
+      "texture": "nordic_ores:raw_chromium"
+    },
+    {
+      "id": "nordic_ores:chromium_ingot",
+      "color": "#6d8c83",
+      "stack": 64,
+      "texture": "nordic_ores:chromium_ingot"
+    },
+    {
+      "id": "nordic_ores:sulfur",
+      "color": "#d5c75c",
+      "stack": 64,
+      "texture": "nordic_ores:sulfur"
+    },
+    {
+      "id": "nordic_ores:salt",
+      "color": "#d7c1bd",
+      "stack": 64,
+      "texture": "nordic_ores:salt"
+    },
+    {
+      "id": "nordic_ores:quartz",
+      "color": "#e3d8cc",
+      "stack": 64,
+      "texture": "nordic_ores:quartz"
+    },
+    {
+      "id": "nordic_ores:graphite",
+      "color": "#545b65",
+      "stack": 64,
+      "texture": "nordic_ores:graphite"
+    },
+    {
+      "id": "nordic_ores:limestone",
+      "color": "#c5b796",
+      "stack": 64,
+      "texture": "nordic_ores:limestone"
+    },
+    {
+      "id": "nordic_ores:phosphate",
+      "color": "#b58e61",
+      "stack": 64,
+      "texture": "nordic_ores:phosphate"
+    },
+    {
+      "id": "nordic_ores:potash",
+      "color": "#bb836e",
+      "stack": 64,
+      "texture": "nordic_ores:potash"
+    },
+    {
+      "id": "nordic_ores:fluorite",
+      "color": "#9a76a7",
+      "stack": 64,
+      "texture": "nordic_ores:fluorite"
+    },
+    {
+      "id": "nordic_ores:debug_scanner",
+      "color": "#b27e3b",
+      "stack": 1,
+      "inventory": "creative",
+      "texture": "nordic_ores:debug_scanner"
+    }
+  ]
+}

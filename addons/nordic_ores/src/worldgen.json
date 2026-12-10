@@ -1,0 +1,11 @@
+{
+  "terrain_profile": {
+    "ores": {
+      "coal": 0,
+      "copper": 0,
+      "iron": 0,
+      "gold": 0,
+      "diamond": 0
+    }
+  }
+}

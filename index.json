@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-10T16:17:17Z",
+  "generated": "2026-12-10T16:17:35Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -83,6 +83,24 @@
       "validated_api": "1.60",
       "versions": [
         "0.1.3"
+      ]
+    },
+    {
+      "id": "nordic_villages",
+      "name": "Nordic Villages",
+      "version": "0.1.7",
+      "description": "Village squares, homes, workshops and a bakery with a kitchen garden. Gravel paths link buildings to the square, and country roads can cross shallow water on wooden bridges.",
+      "api": 1,
+      "requires": [],
+      "depends": [],
+      "optional_depends": [],
+      "permissions": [],
+      "size": 5093,
+      "url": "releases/nordic_villages/nordic_villages-0.1.7.zip",
+      "sha256": "0a1b14edf9cf64d9c1ff3d57d35994a2bd51137d1bacc43bc96cfa5f85f11be8",
+      "validated_api": "1.60",
+      "versions": [
+        "0.1.7"
       ]
     }
   ]

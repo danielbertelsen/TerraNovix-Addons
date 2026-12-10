@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "locale": "nb",
+  "strings": {
+    "itemcat.nordic_building_blocks.building": "Nordiske byggeblokker",
+    "block": {
+      "nordic_building_blocks": {
+        "panel": "Trepanel",
+        "floor": "Plankegulv",
+        "post": "Trestolpe",
+        "foundation": "Steinsokkel",
+        "foundation_wall": "Steinmur",
+        "roof": "Skråtak i tre",
+        "door": "Plankdør",
+        "fence": "Tregjerde",
+        "pane": "Klar vindusrute",
+        "smoked_pane": "Sotet vindusrute",
+        "tile_roof": "Takstein i terrakotta",
+        "tile_ridge": "Mønestein i terrakotta",
+        "tile_eave": "Takfot i terrakotta",
+        "timber_bracket": "Trekonsoll"
+      }
+    }
+  }
+}

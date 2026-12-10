@@ -1,0 +1,193 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_building_blocks:panel",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:panel",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:floor",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:floor",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:post",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:post",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_building_blocks:foundation",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:stone",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:foundation",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:foundation_wall",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:foundation",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:foundation_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:roof",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:roof",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:door",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:door",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:fence",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        },
+        {
+          "item": "base:stick",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:fence",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:glass",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:pane",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smoked_pane",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:pane",
+          "count": 4
+        },
+        {
+          "item": "base:coal",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:smoked_pane",
+        "count": 4
+      }
+    },
+    {
+      "input": "base:clay",
+      "result": {
+        "item": "nordic_building_blocks:tile_roof",
+        "count": 2
+      },
+      "time": 6,
+      "type": "smelting",
+      "id": "nordic_building_blocks:tile_roof"
+    },
+    {
+      "id": "nordic_building_blocks:tile_ridge",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [{"item": "nordic_building_blocks:tile_roof", "count": 2}],
+      "result": {"item": "nordic_building_blocks:tile_ridge", "count": 2}
+    },
+    {
+      "id": "nordic_building_blocks:tile_eave",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [{"item": "nordic_building_blocks:tile_roof", "count": 1}],
+      "result": {"item": "nordic_building_blocks:tile_eave", "count": 2}
+    },
+    {
+      "id": "nordic_building_blocks:timber_bracket",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [{"item": "#base:planks", "count": 2}],
+      "result": {"item": "nordic_building_blocks:timber_bracket", "count": 2}
+    }
+  ]
+}

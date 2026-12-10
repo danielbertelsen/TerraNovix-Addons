@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "nordic_building_blocks",
+  "name": "Nordic Building Blocks",
+  "version": "0.1.9",
+  "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, and connecting walls and panes.",
+  "api": 1,
+  "category": "decoration",
+  "permissions": []
+}

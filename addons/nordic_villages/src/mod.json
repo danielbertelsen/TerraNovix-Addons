@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "nordic_villages",
+  "name": "Nordic Villages",
+  "version": "0.1.7",
+  "description": "Village squares, homes, workshops and a bakery with a kitchen garden. Gravel paths link buildings to the square, and country roads can cross shallow water on wooden bridges.",
+  "api": 1,
+  "permissions": []
+}

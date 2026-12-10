@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "locale": "en",
+  "name": "English",
+  "strings": {
+    "block": {
+      "nordic_villages": {
+        "lantern": "Village lantern",
+        "post": "Village post",
+        "barrel": "Barrel",
+        "stool": "Stool",
+        "planter": "Planter",
+        "roof_tile": "Red roof tile",
+        "red_awning_cloth": "Red awning cloth",
+        "cream_awning_cloth": "Cream awning cloth"
+      }
+    }
+  }
+}

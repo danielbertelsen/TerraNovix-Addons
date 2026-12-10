@@ -1,0 +1,192 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_villages:lantern",
+      "color": "#E8AC57",
+      "hardness": 1,
+      "light": 13,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0.24,
+          0,
+          0.24,
+          0.76,
+          0.12,
+          0.76
+        ],
+        [
+          0.31,
+          0.12,
+          0.31,
+          0.69,
+          0.65,
+          0.69
+        ],
+        [
+          0.22,
+          0.65,
+          0.22,
+          0.78,
+          0.76,
+          0.78
+        ]
+      ]
+    },
+    {
+      "id": "nordic_villages:post",
+      "color": "#755235",
+      "hardness": 1,
+      "shape": "boxes",
+      "shape_full": "base:spruce_log",
+      "boxes": [
+        [
+          0.37,
+          0,
+          0.37,
+          0.63,
+          1,
+          0.63
+        ]
+      ],
+      "textures": {
+        "all": "base:spruce_log_side"
+      },
+      "tool": "axe"
+    },
+    {
+      "id": "nordic_villages:barrel",
+      "color": "#805938",
+      "hardness": 1,
+      "shape": "boxes",
+      "shape_full": "base:spruce_planks",
+      "boxes": [
+        [
+          0.13,
+          0,
+          0.13,
+          0.87,
+          0.9,
+          0.87
+        ],
+        [
+          0.09,
+          0.11,
+          0.09,
+          0.91,
+          0.22,
+          0.91
+        ],
+        [
+          0.09,
+          0.7,
+          0.09,
+          0.91,
+          0.81,
+          0.91
+        ]
+      ],
+      "textures": {
+        "top": "base:spruce_log_top",
+        "side": "base:planks_dark",
+        "bottom": "base:planks_dark"
+      },
+      "tool": "axe"
+    },
+    {
+      "id": "nordic_villages:stool",
+      "color": "#895C38",
+      "hardness": 1,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0.2,
+          0.4,
+          0.2,
+          0.8,
+          0.55,
+          0.8
+        ],
+        [
+          0.25,
+          0,
+          0.25,
+          0.36,
+          0.4,
+          0.36
+        ],
+        [
+          0.64,
+          0,
+          0.25,
+          0.75,
+          0.4,
+          0.36
+        ],
+        [
+          0.25,
+          0,
+          0.64,
+          0.36,
+          0.4,
+          0.75
+        ],
+        [
+          0.64,
+          0,
+          0.64,
+          0.75,
+          0.4,
+          0.75
+        ]
+      ],
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tool": "axe"
+    },
+    {
+      "id": "nordic_villages:planter",
+      "color": "#774E30",
+      "hardness": 1,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0.07,
+          0,
+          0.07,
+          0.93,
+          0.83,
+          0.93
+        ]
+      ],
+      "textures": {
+        "top": "base:dirt",
+        "side": "base:planks_dark",
+        "bottom": "base:planks_dark"
+      },
+      "tool": "axe"
+    },
+    {
+      "id": "nordic_villages:roof_tile",
+      "color": "#994A33",
+      "hardness": 1,
+      "tool": "pickaxe"
+    },
+    {
+      "id": "nordic_villages:red_awning_cloth",
+      "color": "#A54F3C",
+      "hardness": 1,
+      "drops": "base:wool"
+    },
+    {
+      "id": "nordic_villages:cream_awning_cloth",
+      "color": "#DCBF8A",
+      "hardness": 1,
+      "drops": "base:wool"
+    }
+  ]
+}

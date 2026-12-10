@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-10T16:01:16Z",
+  "generated": "2026-12-10T16:16:52Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -45,6 +45,24 @@
       "validated_api": "1.60",
       "versions": [
         "0.3.7"
+      ]
+    },
+    {
+      "id": "nordic_building_blocks",
+      "name": "Nordic Building Blocks",
+      "version": "0.1.9",
+      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, and connecting walls and panes.",
+      "api": 1,
+      "requires": [],
+      "depends": [],
+      "optional_depends": [],
+      "permissions": [],
+      "size": 38114,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.1.9.zip",
+      "sha256": "99bc6967b0e4b3dbd1bee44a24764a1cb8c5bae8c45239be1575742d989ebfc7",
+      "validated_api": "1.60",
+      "versions": [
+        "0.1.9"
       ]
     }
   ]

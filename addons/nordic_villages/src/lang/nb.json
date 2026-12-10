@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "locale": "nb",
+  "name": "Norsk bokmål",
+  "strings": {
+    "block": {
+      "nordic_villages": {
+        "lantern": "Landsbylykt",
+        "post": "Landsbystolpe",
+        "barrel": "Tønne",
+        "stool": "Krakk",
+        "planter": "Plantekasse",
+        "roof_tile": "Rød takstein",
+        "red_awning_cloth": "Rød markiseduk",
+        "cream_awning_cloth": "Lys markiseduk"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "locale": "en",
+  "name": "English",
+  "strings": {
+    "mob.nordic_animals.fox": "Red fox",
+    "mob.nordic_animals.hare": "Mountain hare",
+    "mob.nordic_animals.red_deer": "Red deer",
+    "mob.nordic_animals.goat": "Goat",
+    "mob.nordic_animals.cat": "Cat",
+    "mob.nordic_animals.dog": "Dog",
+    "mob.nordic_animals.squirrel": "Red squirrel",
+    "mob.nordic_animals.moose": "Moose",
+    "mob.nordic_animals.reindeer": "Wild reindeer",
+    "mob.nordic_animals.wolf": "Wolf",
+    "mob.nordic_animals.polar_bear": "Polar bear",
+    "mob.nordic_animals.cod": "Atlantic cod",
+    "mob.nordic_animals.squid": "Squid",
+    "mob.nordic_animals.humpback": "Humpback whale",
+    "mob.nordic_animals.ptarmigan": "Rock ptarmigan",
+    "mob.nordic_animals.magpie": "Eurasian magpie",
+    "mob.nordic_animals.bullfinch": "Eurasian bullfinch",
+    "mob.nordic_animals.common_gull": "Common gull"
+  }
+}

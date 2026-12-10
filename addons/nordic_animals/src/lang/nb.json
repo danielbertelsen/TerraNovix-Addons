@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "locale": "nb",
+  "name": "Norsk bokmål",
+  "strings": {
+    "mob.nordic_animals.fox": "Rødrev",
+    "mob.nordic_animals.hare": "Fjellhare",
+    "mob.nordic_animals.red_deer": "Hjort",
+    "mob.nordic_animals.goat": "Geit",
+    "mob.nordic_animals.cat": "Katt",
+    "mob.nordic_animals.dog": "Hund",
+    "mob.nordic_animals.squirrel": "Ekorn",
+    "mob.nordic_animals.moose": "Elg",
+    "mob.nordic_animals.reindeer": "Villrein",
+    "mob.nordic_animals.wolf": "Ulv",
+    "mob.nordic_animals.polar_bear": "Isbjørn",
+    "mob.nordic_animals.cod": "Torsk",
+    "mob.nordic_animals.squid": "Blekksprut",
+    "mob.nordic_animals.humpback": "Knølhval",
+    "mob.nordic_animals.ptarmigan": "Fjellrype",
+    "mob.nordic_animals.magpie": "Skjære",
+    "mob.nordic_animals.bullfinch": "Dompap",
+    "mob.nordic_animals.common_gull": "Fiskemåke"
+  }
+}

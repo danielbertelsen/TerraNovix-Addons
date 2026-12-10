@@ -1,0 +1,353 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_building_blocks:panel",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "shape": "cube",
+      "icon": "nordic_building_blocks:panel_icon"
+    },
+    {
+      "id": "nordic_building_blocks:floor",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "shape": "model",
+      "model": "floor",
+      "model_far": "floor",
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:post",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "shape": "model",
+      "model": "post",
+      "model_far": "post",
+      "collision": [
+        [
+          0.3125,
+          0,
+          0.3125,
+          0.6875,
+          1,
+          0.6875
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:foundation",
+      "category": "nordic_building_blocks:building",
+      "shape": "cube",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "textures": {
+        "top": "base:stone",
+        "side": "base:deepstone",
+        "bottom": "base:stone"
+      },
+      "icon": "nordic_building_blocks:foundation_icon"
+    },
+    {
+      "id": "nordic_building_blocks:foundation_wall",
+      "category": "nordic_building_blocks:building",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "sound": "stone",
+      "textures": {
+        "top": "base:stone",
+        "side": "base:deepstone",
+        "bottom": "base:stone"
+      },
+      "connects": {
+        "to": ["self", "solid"],
+        "post": [0.25, 0, 0.25, 0.75, 1, 0.75],
+        "arm": [0.3125, 0, 0, 0.6875, 0.875, 0.5]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:roof",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "shape": "model",
+      "rotates": true,
+      "model": "roof_straight",
+      "place": "face_away",
+      "corners": {
+        "inner": "roof_inner",
+        "outer": "roof_outer"
+      },
+      "collision": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "slope": "s"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:door",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "door": {
+        "thickness": 0.1875
+      },
+      "icon": "nordic_building_blocks:door_icon"
+    },
+    {
+      "id": "nordic_building_blocks:fence",
+      "category": "nordic_building_blocks:building",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid"
+        ],
+        "post": [
+          0.375,
+          0,
+          0.375,
+          0.625,
+          1,
+          0.625
+        ],
+        "arm": [
+          [
+            0.4375,
+            0.375,
+            0,
+            0.5625,
+            0.5,
+            0.5
+          ],
+          [
+            0.4375,
+            0.75,
+            0,
+            0.5625,
+            0.875,
+            0.5
+          ]
+        ]
+      },
+      "icon": "fence_3d"
+    },
+    {
+      "id": "nordic_building_blocks:pane",
+      "category": "nordic_building_blocks:building",
+      "hardness": 0.5,
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      },
+      "color": "#e2f5ff33",
+      "icon": "nordic_building_blocks:pane_icon"
+    },
+    {
+      "id": "nordic_building_blocks:smoked_pane",
+      "category": "nordic_building_blocks:building",
+      "hardness": 0.5,
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      },
+      "color": "#50586480",
+      "icon": "nordic_building_blocks:smoked_pane_icon"
+    },
+    {
+      "id": "nordic_building_blocks:tile_roof",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "tile_roof",
+      "model_far": "roof_straight",
+      "rotates": true,
+      "place": "face_away",
+      "corners": {
+        "outer": "tile_roof_outer",
+        "inner": "tile_roof_inner"
+      },
+      "collision": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "slope": "s"
+        }
+      ],
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "color": "#a24d3b",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta_roof"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:tile_ridge",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "tile_ridge",
+      "model_far": "tile_ridge",
+      "rotates": true,
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "textures": {"all": "nordic_building_blocks:terracotta_roof"},
+      "collision": [[0, 0, 0.06, 1, 0.1, 0.94], [0, 0.1, 0.25, 1, 0.24, 0.75], [0, 0.24, 0.375, 1, 0.32, 0.625]]
+    },
+    {
+      "id": "nordic_building_blocks:tile_eave",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "tile_eave",
+      "model_far": "tile_eave",
+      "rotates": true,
+      "place": "face_away",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "textures": {"all": "nordic_building_blocks:terracotta_roof"},
+      "collision": [[0, 0, 0, 1, 0.08, 1], {"box": [0, 0.08, 0, 1, 0.28, 1], "slope": "s"}]
+    },
+    {
+      "id": "nordic_building_blocks:timber_bracket",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "timber_bracket",
+      "model_far": "timber_bracket",
+      "rotates": true,
+      "place": "face_player",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {"tag": "#base:planks", "inherit": ["hardness", "flammable", "tool"]},
+      "textures": {"all": "{material}"},
+      "collision": [[0.3125, 0, 0, 0.6875, 1, 0.16], [0.3125, 0.8, 0.16, 0.6875, 1, 0.94], [0.3125, 0.2, 0.16, 0.6875, 0.4, 0.38], [0.3125, 0.4, 0.24, 0.6875, 0.6, 0.62], [0.3125, 0.6, 0.45, 0.6875, 0.8, 0.84]]
+    }
+  ]
+}

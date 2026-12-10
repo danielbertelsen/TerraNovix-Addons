@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "locale": "en",
+  "strings": {
+    "itemcat.nordic_building_blocks.building": "Nordic Building Blocks",
+    "block": {
+      "nordic_building_blocks": {
+        "panel": "Wood siding",
+        "floor": "Plank floor",
+        "post": "Timber post",
+        "foundation": "Stone foundation",
+        "foundation_wall": "Stone foundation wall",
+        "roof": "Sloped timber roof",
+        "door": "Plank door",
+        "fence": "Wooden fence",
+        "pane": "Clear window pane",
+        "smoked_pane": "Smoked window pane",
+        "tile_roof": "Terracotta Roof Tiles",
+        "tile_ridge": "Terracotta Ridge Cap",
+        "tile_eave": "Terracotta Eave",
+        "timber_bracket": "Timber Bracket"
+      }
+    }
+  }
+}

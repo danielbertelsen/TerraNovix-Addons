@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_building_blocks:building",
+      "icon": "nordic_building_blocks:foundation",
+      "order": 11
+    }
+  ]
+}

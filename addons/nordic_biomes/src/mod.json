@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "nordic_biomes",
+  "name": "Nordic Biomes",
+  "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
+  "version": "0.3.7",
+  "api": "1.10",
+  "main": "main.lua",
+  "world_options": [
+    {
+      "id": "nordic_biomes_pine_heath",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_bilberry_spruce_forest",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_birch_hillside",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_oak_grove",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_bog",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_highlands",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_hill_pasture",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_hay_meadow",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    }
+  ],
+  "category": "world",
+  "runtime": "lua",
+  "permissions": [
+    "world.edit",
+    "data.store"
+  ],
+  "data_version": 1
+}

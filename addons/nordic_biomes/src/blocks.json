@@ -1,0 +1,472 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_biomes:pine_log",
+      "shape": "rounded",
+      "color": "#ab916d",
+      "hardness": 1,
+      "textures": {
+        "side": "nordic_biomes:pine_bark",
+        "top": "nordic_biomes:pine_log_end",
+        "bottom": "nordic_biomes:pine_log_end"
+      },
+      "tree": "log",
+      "tool": "axe",
+      "flammable": 12,
+      "burn": 8
+    },
+    {
+      "id": "nordic_biomes:pine_leaves",
+      "shape": "rounded",
+      "color": "#557452",
+      "hardness": 0.2,
+      "textures": {
+        "all": "base:needles"
+      },
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "tint": "#85a574"
+    },
+    {
+      "id": "nordic_biomes:pine_planks",
+      "shape": "rounded",
+      "color": "#c6a174",
+      "hardness": 1,
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tool": "axe",
+      "flammable": 20,
+      "burn": 12
+    },
+    {
+      "id": "nordic_biomes:birch_log",
+      "shape": "rounded",
+      "color": "#e3daca",
+      "hardness": 1,
+      "textures": {
+        "side": "nordic_biomes:birch_bark",
+        "top": "nordic_biomes:birch_log_end",
+        "bottom": "nordic_biomes:birch_log_end"
+      },
+      "tree": "log",
+      "tool": "axe",
+      "flammable": 12,
+      "burn": 8
+    },
+    {
+      "id": "nordic_biomes:birch_leaves",
+      "shape": "rounded",
+      "color": "#9ebd62",
+      "hardness": 0.2,
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tree": "leaves",
+      "transparent": "cutout",
+      "tint": "#9ebd62",
+      "flammable": 60,
+      "burn": 45
+    },
+    {
+      "id": "nordic_biomes:birch_planks",
+      "shape": "rounded",
+      "color": "#c6a174",
+      "hardness": 1,
+      "textures": {
+        "all": "base:planks_pale"
+      },
+      "tool": "axe",
+      "flammable": 20,
+      "burn": 12
+    },
+    {
+      "id": "nordic_biomes:needle_floor",
+      "shape": "rounded",
+      "color": "#b19770",
+      "hardness": 0.7,
+      "textures": {
+        "top": "nordic_biomes:needle_litter",
+        "side": "base:dirt",
+        "bottom": "base:dirt"
+      },
+      "tool": "shovel"
+    },
+    {
+      "id": "nordic_biomes:moss_floor",
+      "shape": "rounded",
+      "color": "#749454",
+      "hardness": 0.7,
+      "textures": {
+        "top": "base:moss",
+        "side": "base:dirt",
+        "bottom": "base:dirt"
+      },
+      "tool": "shovel",
+      "tint": "#749454"
+    },
+    {
+      "id": "nordic_biomes:leaf_floor",
+      "shape": "rounded",
+      "color": "#a77c50",
+      "hardness": 0.7,
+      "textures": {
+        "top": "base:dirt",
+        "side": "base:dirt",
+        "bottom": "base:dirt"
+      },
+      "tool": "shovel",
+      "tint": "#a77c50"
+    },
+    {
+      "id": "nordic_biomes:lichen_floor",
+      "shape": "rounded",
+      "color": "#d3d5bb",
+      "hardness": 0.7,
+      "textures": {
+        "top": "base:moss",
+        "side": "base:dirt",
+        "bottom": "base:dirt"
+      },
+      "tool": "shovel",
+      "tint": "#d3d5bb"
+    },
+    {
+      "id": "nordic_biomes:heather",
+      "shape": "cross",
+      "color": "#aa7b98",
+      "hardness": 0.15,
+      "textures": {
+        "all": "nordic_biomes:heather"
+      },
+      "transparent": "cutout"
+    },
+    {
+      "id": "nordic_biomes:bilberry",
+      "shape": "cross",
+      "color": "#688456",
+      "hardness": 0.15,
+      "textures": {
+        "all": "base:berry_bush_ripe"
+      },
+      "transparent": "cutout",
+      "harvest": {
+        "to": "nordic_biomes:bilberry_picked",
+        "drops": [
+          {
+            "item": "nordic_biomes:blueberry",
+            "min": 2,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "nordic_biomes:hazel",
+      "shape": "cross",
+      "color": "#8ca562",
+      "hardness": 0.15,
+      "textures": {
+        "all": "nordic_biomes:hazel"
+      },
+      "transparent": "cutout"
+    },
+    {
+      "id": "nordic_biomes:pine_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "textures": {
+        "all": "base:fern"
+      },
+      "hardness": 0.1,
+      "drops": "nordic_biomes:pine_cone"
+    },
+    {
+      "id": "nordic_biomes:pine_litter",
+      "shape": "boxes",
+      "textures": {
+        "top": "nordic_biomes:pine_scatter",
+        "side": "nordic_biomes:clear_litter_side",
+        "bottom": "nordic_biomes:clear_litter_side"
+      },
+      "hardness": 0,
+      "drops": [
+        {
+          "item": "nordic_biomes:pine_cone",
+          "chance": 0.24,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "transparent": "cutout",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0125,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_biomes:spruce_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "textures": {
+        "all": "base:fern"
+      },
+      "hardness": 0.1,
+      "drops": "nordic_biomes:spruce_cone"
+    },
+    {
+      "id": "nordic_biomes:spruce_litter",
+      "shape": "boxes",
+      "textures": {
+        "top": "nordic_biomes:spruce_scatter",
+        "side": "nordic_biomes:clear_litter_side",
+        "bottom": "nordic_biomes:clear_litter_side"
+      },
+      "hardness": 0,
+      "drops": [
+        {
+          "item": "nordic_biomes:spruce_cone",
+          "chance": 0.24,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0125,
+          1
+        ]
+      ],
+      "transparent": "cutout"
+    },
+    {
+      "id": "nordic_biomes:birch_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "textures": {
+        "all": "base:fern"
+      },
+      "hardness": 0.1,
+      "drops": "nordic_biomes:birch_seed"
+    },
+    {
+      "id": "nordic_biomes:birch_litter",
+      "shape": "boxes",
+      "textures": {
+        "top": "nordic_biomes:birch_scatter",
+        "side": "nordic_biomes:clear_litter_side",
+        "bottom": "nordic_biomes:clear_litter_side"
+      },
+      "hardness": 0,
+      "drops": [
+        {
+          "item": "nordic_biomes:birch_seed",
+          "chance": 0.24,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0125,
+          1
+        ]
+      ],
+      "transparent": "cutout"
+    },
+    {
+      "id": "nordic_biomes:oak_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "textures": {
+        "all": "base:fern"
+      },
+      "hardness": 0.1,
+      "drops": "nordic_biomes:acorn"
+    },
+    {
+      "id": "nordic_biomes:oak_litter",
+      "shape": "boxes",
+      "textures": {
+        "top": "nordic_biomes:oak_litter",
+        "side": "nordic_biomes:clear_litter_side",
+        "bottom": "nordic_biomes:clear_litter_side"
+      },
+      "hardness": 0,
+      "drops": [
+        {
+          "item": "nordic_biomes:acorn",
+          "chance": 0.24,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "transparent": "cutout",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0125,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_biomes:bilberry_picked",
+      "shape": "cross",
+      "color": "#688456",
+      "hardness": 0.15,
+      "textures": {
+        "all": "base:berry_bush"
+      },
+      "transparent": "cutout",
+      "drops": "nordic_biomes:bilberry_picked"
+    },
+    {
+      "id": "nordic_biomes:pine_branch",
+      "shape": "rounded",
+      "color": "#ab916d",
+      "hardness": 1,
+      "textures": {
+        "all": "nordic_biomes:pine_bark"
+      },
+      "tree": "log",
+      "tool": "axe",
+      "flammable": 12,
+      "burn": 8,
+      "placeable": false,
+      "drops": "nordic_biomes:pine_log"
+    },
+    {
+      "id": "nordic_biomes:birch_branch",
+      "shape": "rounded",
+      "color": "#e3daca",
+      "hardness": 1,
+      "textures": {
+        "all": "nordic_biomes:birch_bark"
+      },
+      "tree": "log",
+      "tool": "axe",
+      "flammable": 12,
+      "burn": 8,
+      "placeable": false,
+      "drops": "nordic_biomes:birch_log"
+    },
+    {
+      "id": "nordic_biomes:peat",
+      "shape": "rounded",
+      "color": "#4b332a",
+      "tool": "shovel",
+      "hardness": 0.6,
+      "textures": {
+        "all": "base:mud"
+      },
+      "tint": "#796156"
+    },
+    {
+      "id": "nordic_biomes:meadow_turf",
+      "shape": "rounded",
+      "color": "#779353",
+      "hardness": 0.65,
+      "tool": "shovel",
+      "textures": {
+        "top": "nordic_biomes:meadow_turf_top",
+        "side": "nordic_biomes:meadow_turf_side",
+        "bottom": "base:dirt"
+      }
+    },
+    {
+      "id": "nordic_biomes:mountain_rock",
+      "shape": "rounded",
+      "color": "#777b81",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "textures": {
+        "all": "nordic_biomes:mountain_rock"
+      },
+      "drops": "base:stone"
+    },
+    {
+      "id": "nordic_biomes:lichen_scree",
+      "shape": "rounded",
+      "color": "#8b8c77",
+      "hardness": 0.75,
+      "tool": "shovel",
+      "textures": {
+        "all": "nordic_biomes:lichen_scree"
+      }
+    },
+    {
+      "id": "nordic_biomes:oxeye_daisy",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f2eccc",
+      "textures": {
+        "all": "nordic_biomes:oxeye_daisy"
+      },
+      "drops": "nordic_biomes:oxeye_daisy"
+    },
+    {
+      "id": "nordic_biomes:harebell",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#807dc0",
+      "textures": {
+        "all": "nordic_biomes:harebell"
+      },
+      "drops": "nordic_biomes:harebell"
+    },
+    {
+      "id": "nordic_biomes:red_clover",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#b96389",
+      "textures": {
+        "all": "nordic_biomes:red_clover"
+      },
+      "drops": "nordic_biomes:red_clover"
+    },
+    {
+      "id": "nordic_biomes:moss_campion",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#c17594",
+      "textures": {
+        "all": "nordic_biomes:moss_campion"
+      },
+      "drops": "nordic_biomes:moss_campion"
+    },
+    {
+      "id": "nordic_biomes:short_meadow_grass",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#778950",
+      "textures": {
+        "all": "nordic_biomes:short_meadow_grass"
+      }
+    }
+  ]
+}

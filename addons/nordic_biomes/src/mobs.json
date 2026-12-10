@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "mobs": [
+    {
+      "id": "base:chicken",
+      "habitat": {
+        "biomes": [
+          "base:plains",
+          "#forest",
+          "#swamp"
+        ],
+        "group": [
+          2,
+          4
+        ],
+        "weight": 3
+      }
+    },
+    {
+      "id": "base:cow",
+      "habitat": {
+        "biomes": [
+          "base:plains",
+          "#forest"
+        ],
+        "group": [
+          2,
+          4
+        ],
+        "weight": 3
+      }
+    },
+    {
+      "id": "base:pig",
+      "habitat": {
+        "biomes": [
+          "#forest",
+          "#swamp",
+          "base:plains"
+        ],
+        "group": [
+          2,
+          3
+        ],
+        "weight": 3
+      }
+    },
+    {
+      "id": "base:bear",
+      "habitat": {
+        "biomes": [
+          "#forest",
+          "base:tundra"
+        ],
+        "group": [
+          1,
+          1
+        ],
+        "weight": 1
+      }
+    },
+    {
+      "id": "base:badger",
+      "habitat": {
+        "biomes": [
+          "#forest",
+          "base:plains",
+          "base:desert"
+        ],
+        "group": [
+          1,
+          2
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:moose",
+      "habitat": {
+        "biomes": [
+          "base:tundra",
+          "#forest",
+          "#swamp"
+        ],
+        "group": [
+          1,
+          1
+        ],
+        "weight": 1
+      }
+    },
+    {
+      "id": "base:sheep",
+      "habitat": {
+        "biomes": [
+          "base:plains",
+          "base:tundra",
+          "base:peaks",
+          "nordic_biomes:highlands",
+          "nordic_biomes:mountain_plateau"
+        ],
+        "group": [
+          2,
+          4
+        ],
+        "weight": 3
+      }
+    }
+  ]
+}

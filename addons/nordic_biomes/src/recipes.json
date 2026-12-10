@@ -1,0 +1,26 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_biomes:pine_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:pine_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:pine_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:birch_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:birch_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:birch_planks",
+        "count": 4
+      }
+    }
+  ]
+}

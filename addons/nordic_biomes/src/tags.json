@@ -1,0 +1,18 @@
+{
+  "tags": {
+    "base:logs": [
+      "nordic_biomes:pine_log",
+      "nordic_biomes:birch_log",
+      "nordic_biomes:pine_branch",
+      "nordic_biomes:birch_branch"
+    ],
+    "base:leaves": [
+      "nordic_biomes:pine_leaves",
+      "nordic_biomes:birch_leaves"
+    ],
+    "base:planks": [
+      "nordic_biomes:pine_planks",
+      "nordic_biomes:birch_planks"
+    ]
+  }
+}

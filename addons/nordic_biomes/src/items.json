@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "items": [
+    {
+      "id": "nordic_biomes:pine_cone",
+      "block": "nordic_biomes:pine_sapling",
+      "color": "#946b42",
+      "stack": 64,
+      "texture": "nordic_biomes:pine_cone"
+    },
+    {
+      "id": "nordic_biomes:spruce_cone",
+      "block": "nordic_biomes:spruce_sapling",
+      "color": "#856042",
+      "stack": 64,
+      "texture": "nordic_biomes:spruce_cone"
+    },
+    {
+      "id": "nordic_biomes:birch_seed",
+      "block": "nordic_biomes:birch_sapling",
+      "color": "#bfa05a",
+      "stack": 64,
+      "texture": "nordic_biomes:birch_seed"
+    },
+    {
+      "id": "nordic_biomes:acorn",
+      "block": "nordic_biomes:oak_sapling",
+      "color": "#91633e",
+      "stack": 64,
+      "texture": "nordic_biomes:acorn"
+    },
+    {
+      "id": "nordic_biomes:blueberry",
+      "texture": "base:berries",
+      "color": "#45568e",
+      "stack": 64,
+      "food": 2
+    }
+  ]
+}

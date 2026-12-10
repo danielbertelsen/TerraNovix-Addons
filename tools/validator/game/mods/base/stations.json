@@ -1,0 +1,7 @@
+{
+	"format": 1,
+	"_kommentar": "Arbeidsstasjoner (multiblokker). En stasjon har en kjerne-blokk; høyreklikk åpner den. Oppgraderingsmoduler er vanlige blokker som teller når de står innenfor `radius` fra kjernen (opptil `max_modules`, de nærmeste først). Hver modul gir prosesser (`provides`) og løfter stasjonens tier (`tier`); oppskrifter krever dem med `needs` og `tier`. Tier regnes ut fra modulene og lagres ikke. `locked` (standard false) er for progresjon senere og gjør ingenting ennå. En mod legger til og endrer med register_station og register_station_module, eller stations.json i modmappa. Se docs/Crafting.md.",
+	"stations": [
+		{ "id": "base:workbench", "block": "base:crafting_table", "tier": 1, "provides": ["workshop"], "radius": 4, "max_modules": 16 }
+	]
+}

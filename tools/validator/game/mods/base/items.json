@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "_kommentar": "Gjenstandene i basespillet. Blokker blir gjenstander av seg selv (samme id som blokken), så her står bare det som ikke er blokker, og verktøyene. Verktøy lages av to tabeller: tool_types (hakke, øks, spade, sverd) og tool_materials (primitiv, stein ... diamant; «types» begrenser hvilke typer et materiale lager, «extra_tools» lar et verktøy klare en annen blokktype sakte, «no_head» gir ingen verktøyhode); hvert par gir en gjenstand <materiale>_<type>, for eksempel base:iron_pickaxe. En mod kan legge til både typer og materialer i sin egen items.json. Fuel (sekunder i ovnen) står i «fuel»-tabellen (id eller #merkelapp) eller som felt på en gjenstand. Verktøyoppskrifter lages av tool_types.pattern (M = materialets ingredient, S = #base:sticks) og tool_materials.ingredient, med oppskrift-id lik verktøyets id. Tenner: «ignite» (rain_fail) gjør at gjenstanden setter ild i ruta ved siden av blokken du peker på (høyreklikk), og durability/wear_use gjelder også for den. Feltene: color (plassholderfarge), texture (tekstur-ID, valgfri), stack (største stabel, standard 64), food (sult den fyller), fuel (sekunder i ovnen), tags. Verktøy: tier (hvilke blokker de kan høste), speed (graving), durability (slitasje, 0 = uendelig), attack (skade, for mobs senere). Tekstene ligger i språkfilene: item.<mod>.<navn>, eller sammensatt av tool.format, material.<mod>.<navn> og tool.<type>.",
+  "_kommentar_aliases": "Gamle gjenstand-id-er i lagrede verdener (fjernede fantasitrær og -blokker, og eldre navn) og hva de blir til. Gjenstander uten alias som ikke finnes lenger (for eksempel fantasiblomster) kastes ved innlasting.",
+  "aliases": { "base:wood_pickaxe": "base:stone_pickaxe", "base:wood_shovel": "base:stone_shovel", "base:wood_axe": "base:primitive_axe", "base:wood_sword": "base:stone_sword", "base:wood_pickaxe_head": "base:stone_pickaxe_head", "base:wood_shovel_head": "base:stone_shovel_head", "base:wood_axe_head": "base:stone_axe_head", "base:wood_sword_head": "base:stone_sword_head", "base:vise": "smie:vise", "base:anvil": "smie:anvil", "base:iron_rod": "smie:iron_rod", "base:lavender_birch_log": "base:oak_log", "base:lavender_birch_planks": "base:oak_planks", "base:lantern_log": "base:oak_log", "base:lantern_planks": "base:oak_planks", "base:bottle_palm_log": "base:oak_log", "base:bottle_palm_planks": "base:oak_planks", "base:stilt_log": "base:oak_log", "base:stilt_planks": "base:oak_planks", "base:parasol_log": "base:oak_log", "base:parasol_planks": "base:oak_planks", "base:bubble_log": "base:oak_log", "base:bubble_planks": "base:oak_planks", "base:lavender_birch_leaves": "base:oak_leaves", "base:lantern_leaves": "base:oak_leaves", "base:bottle_palm_leaves": "base:oak_leaves", "base:stilt_leaves": "base:oak_leaves", "base:parasol_leaves": "base:oak_leaves", "base:bubble_leaves": "base:oak_leaves", "base:log": "base:oak_log", "base:planks": "base:oak_planks", "base:leaves": "base:oak_leaves", "base:frost_pine_log": "base:spruce_log", "base:frost_pine_needles": "base:spruce_needles", "base:frost_pine_planks": "base:spruce_planks", "base:stripe_stone_amber": "base:sandstone", "base:stripe_stone_rose": "base:sandstone", "base:stripe_stone_cream": "base:sandstone" },
+  "stack": 64,
+  "fuel": { "#base:logs": 15, "#base:planks": 15, "base:stick": 5, "base:coal": 80 },
+  "tool_types": {
+    "pickaxe": { "block_tool": "pickaxe", "attack": 2.0, "wear_dig": 1, "wear_hit": 2, "pattern": ["MMM", " S ", " S "] },
+    "axe": { "block_tool": "axe", "attack": 3.0, "wear_dig": 1, "wear_hit": 2, "pattern": ["MM", "MS", " S"] },
+    "shovel": { "block_tool": "shovel", "attack": 1.0, "wear_dig": 1, "wear_hit": 2, "pattern": ["M", "S", "S"] },
+    "sword": { "block_tool": "sword", "attack": 4.0, "wear_dig": 2, "wear_hit": 1, "pattern": ["M", "M", "S"] }
+  },
+  "tool_materials": {
+    "base:primitive": {"types": ["axe"], "no_head": true, "weight": 0.6, "tier": 0, "speed": 2.0, "durability": 40, "attack": 0.5, "color": "#9a8f80", "repair": "base:pebble", "extra_tools": {"pickaxe": {"speed": 0.35, "max_hardness": 2.0}}},
+    "base:wood": {"types": [], "weight": 0.5, "handle": {"item": "#base:sticks", "durability_mult": 1.0, "speed_mult": 1.0, "weight": 0.5},  "ingredient": "#base:planks", "tier": 0, "speed": 2.0, "durability": 59, "attack": 0.0, "color": "#c98b4a", "repair": "#base:planks" },
+    "base:stone": {"weight": 1.0,  "ingredient": "#base:rocks", "tier": 1, "speed": 4.0, "durability": 131, "attack": 1.0, "color": "#8a8f9c", "repair": "base:stone" },
+    "base:copper": {"weight": 1.2, "ingredient": "base:copper_ingot", "tier": 2, "speed": 5.0, "durability": 160, "attack": 1.5, "color": "#c7794a", "repair": "base:copper_ingot" },
+    "base:iron": {"weight": 1.5, "ingredient": "base:iron_ingot", "tier": 3, "speed": 6.0, "durability": 250, "attack": 2.0, "color": "#d8d2cc", "repair": "base:iron_ingot" },
+    "base:gold": {"weight": 2.0, "ingredient": "base:gold_ingot", "tier": 0, "speed": 12.0, "durability": 32, "attack": 0.0, "color": "#e8b923", "repair": "base:gold_ingot" },
+    "base:diamond": {"weight": 1.0, "ingredient": "base:diamond", "tier": 4, "speed": 8.0, "durability": 1561, "attack": 3.0, "color": "#5fd8e6", "repair": "base:diamond" }
+  },
+  "items": [
+    { "id": "base:pebble", "category": "misc", "color": "#9a948c", "texture": "base:pebble", "icon": "lump" },
+    { "id": "base:stick", "category": "materials", "color": "#b07a3a", "texture": "base:stick", "icon": "stick" },
+    { "id": "base:lighter", "category": "tools", "color": "#9aa0ad", "texture": "base:lighter", "icon": "lighter", "stack": 1, "durability": 64, "wear_use": 1, "ignite": { "rain_fail": 1.0 } },
+    { "id": "base:coal", "category": "materials", "color": "#34363d", "texture": "base:coal", "icon": "lump" },
+    { "id": "base:copper_ingot", "category": "materials", "color": "#c7794a", "texture": "base:copper_ingot", "icon": "ingot" },
+    { "id": "base:iron_ingot", "category": "materials", "color": "#d8d2cc", "texture": "base:iron_ingot", "icon": "ingot" },
+    { "id": "base:gold_ingot", "category": "materials", "color": "#e8b923", "texture": "base:gold_ingot", "icon": "ingot" },
+    { "id": "base:diamond", "category": "materials", "color": "#5fd8e6", "texture": "base:diamond", "icon": "gem" },
+    { "id": "base:apple", "category": "food", "color": "#d94a3c", "texture": "base:apple", "food": 4, "icon": "fruit" },
+    { "id": "base:raw_meat", "category": "food", "color": "#c9605a", "texture": "base:raw_meat", "food": 2, "icon": "meat" },
+    { "id": "base:cooked_meat", "category": "food", "color": "#9a5a34", "texture": "base:cooked_meat", "food": 8, "icon": "meat" },
+    { "id": "base:feather", "category": "materials", "color": "#f2efe6", "texture": "base:feather", "icon": "feather" },
+    { "id": "base:leather", "category": "materials", "color": "#a8693b", "texture": "base:leather", "icon": "hide" },
+    { "id": "base:wool", "category": "materials", "color": "#f4f1ea", "texture": "base:wool", "icon": "wool" },
+    { "id": "base:wheat_seeds", "category": "materials", "color": "#c9b45a", "texture": "base:wheat_seeds", "icon": "seed", "block": "base:wheat_1" },
+    { "id": "base:wheat", "category": "materials", "color": "#d8b64a", "texture": "base:wheat", "icon": "grain" },
+    { "id": "base:berries", "category": "food", "color": "#a02848", "texture": "base:berries", "food": 3, "icon": "fruit" },
+    { "id": "base:dough", "category": "materials", "color": "#e8d8b0", "texture": "base:dough", "icon": "grain" },
+    { "id": "base:bread", "category": "food", "color": "#c98b4a", "texture": "base:bread", "food": 6, "icon": "bread" }
+  ]
+}

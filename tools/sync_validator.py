@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Kopierer validatoren fra spillrepoet (danielbertelsen/terranovix) inn i tools/validator/.
+
+Bruk:  python tools/sync_validator.py <sti til spillrepo-checkout>
+
+Kopierer tools/validate_*.py, lua_sjekk.py, addon_api.json, basens JSON (game/mods/base/*.json)
+og navnene på basens teksturer (tomme filer, bare navnene brukes). Kjør etter hver API-endring i
+spillet og commit resultatet. Skriver tools/validator/SPILL_COMMIT med commit-id-en det ble hentet fra.
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HER = Path(__file__).resolve().parent
+UT = HER / "validator"
+
+
+def main():
+    if len(sys.argv) != 2:
+        print(__doc__)
+        return 2
+    kilde = Path(sys.argv[1]).resolve()
+    if not (kilde / "tools" / "validate_addon.py").exists():
+        print("Fant ikke tools/validate_addon.py i", kilde)
+        return 2
+    if UT.exists():
+        shutil.rmtree(UT)
+    (UT / "tools").mkdir(parents=True)
+    for p in list((kilde / "tools").glob("validate_*.py")) + [kilde / "tools" / "lua_sjekk.py", kilde / "tools" / "addon_api.json"]:
+        shutil.copy2(p, UT / "tools" / p.name)
+    base = UT / "game" / "mods" / "base"
+    base.mkdir(parents=True)
+    for p in (kilde / "game" / "mods" / "base").glob("*.json"):
+        shutil.copy2(p, base / p.name)
+    tex = UT / "game" / "assets" / "textures" / "base"
+    tex.mkdir(parents=True)
+    for p in (kilde / "game" / "assets" / "textures" / "base").glob("**/*.png"):
+        (tex / p.name).touch()
+    try:
+        c = subprocess.run(["git", "-C", str(kilde), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        c = ""
+    (UT / "SPILL_COMMIT").write_text(c + "\n", encoding="utf-8")
+    print("Validator kopiert fra", kilde, c)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

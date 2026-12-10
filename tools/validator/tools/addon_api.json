@@ -1,0 +1,1953 @@
+{
+ "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
+ "api": {
+  "major": 1,
+  "minor": 60
+ },
+ "functions": {
+  "areas.create": {
+   "register": false,
+   "run": true,
+   "signature": "areas.create(owner, area)"
+  },
+  "areas.update": {
+   "register": false,
+   "run": true,
+   "signature": "areas.update(id, changes)"
+  },
+  "areas.remove": {
+   "register": false,
+   "run": true,
+   "signature": "areas.remove(id)"
+  },
+  "areas.set_owner": {
+   "register": false,
+   "run": true,
+   "signature": "areas.set_owner(id, owner)"
+  },
+  "areas.set_role": {
+   "register": false,
+   "run": true,
+   "signature": "areas.set_role(id, entity, role)"
+  },
+  "areas.get": {
+   "register": false,
+   "run": true,
+   "signature": "areas.get(id)"
+  },
+  "areas.list": {
+   "register": false,
+   "run": true,
+   "signature": "areas.list([filter])"
+  },
+  "areas.at": {
+   "register": false,
+   "run": true,
+   "signature": "areas.at(pos)"
+  },
+  "areas.can": {
+   "register": false,
+   "run": true,
+   "signature": "areas.can(entity, right, pos)"
+  },
+  "areas.rights": {
+   "register": false,
+   "run": true,
+   "signature": "areas.rights(entity, pos)"
+  },
+  "multiblock.plan": {
+   "register": false,
+   "run": true,
+   "signature": "multiblock.plan(id, x, y, z [, options])"
+  },
+  "build.preview": {
+   "register": false,
+   "run": true,
+   "signature": "build.preview(player, id, cells [, options])"
+  },
+  "build.clear_preview": {
+   "register": false,
+   "run": true,
+   "signature": "build.clear_preview(player [, id])"
+  },
+  "build.previews": {
+   "register": false,
+   "run": true,
+   "signature": "build.previews(player)"
+  },
+  "build.place": {
+   "register": false,
+   "run": true,
+   "signature": "build.place(cells, options)"
+  },
+  "chunks.hold": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.hold(name, x1, y1, z1, x2, y2, z2)"
+  },
+  "chunks.release": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.release(name)"
+  },
+  "chunks.release_all": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.release_all()"
+  },
+  "chunks.list": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.list()"
+  },
+  "chunks.budget": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.budget()"
+  },
+  "chunks.is_loaded": {
+   "register": false,
+   "run": true,
+   "signature": "chunks.is_loaded(x, y, z)"
+  },
+  "register_component_type": {
+   "register": true,
+   "run": false,
+   "signature": "register_component_type(definition)"
+  },
+  "register_material": {
+   "register": true,
+   "run": false,
+   "signature": "register_material(definition)"
+  },
+  "set_components": {
+   "register": true,
+   "run": false,
+   "signature": "set_components(target, spec)"
+  },
+  "materials.get": {
+   "register": false,
+   "run": true,
+   "signature": "materials.get(id)"
+  },
+  "materials.list": {
+   "register": false,
+   "run": true,
+   "signature": "materials.list()"
+  },
+  "components.get": {
+   "register": false,
+   "run": true,
+   "signature": "components.get(target)"
+  },
+  "components.type": {
+   "register": false,
+   "run": true,
+   "signature": "components.type(id)"
+  },
+  "components.get_block": {
+   "register": false,
+   "run": true,
+   "signature": "components.get_block(x, y, z [, type])"
+  },
+  "components.set_block": {
+   "register": false,
+   "run": true,
+   "signature": "components.set_block(x, y, z, type, values)"
+  },
+  "contracts.offer": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.offer(from, to, definition)"
+  },
+  "contracts.accept": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.accept(id, ref)"
+  },
+  "contracts.progress": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.progress(id, counter, amount)"
+  },
+  "contracts.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.cancel(id [, reason])"
+  },
+  "contracts.get": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.get(id)"
+  },
+  "contracts.list": {
+   "register": false,
+   "run": true,
+   "signature": "contracts.list([filter])"
+  },
+  "data.get": {
+   "register": false,
+   "run": true,
+   "signature": "data.get(key)"
+  },
+  "data.set": {
+   "register": false,
+   "run": true,
+   "signature": "data.set(key, value)"
+  },
+  "data.remove": {
+   "register": false,
+   "run": true,
+   "signature": "data.remove(key)"
+  },
+  "data.keys": {
+   "register": false,
+   "run": true,
+   "signature": "data.keys()"
+  },
+  "data.clear": {
+   "register": false,
+   "run": true,
+   "signature": "data.clear()"
+  },
+  "data.version": {
+   "register": false,
+   "run": true,
+   "signature": "data.version()"
+  },
+  "data.usage": {
+   "register": false,
+   "run": true,
+   "signature": "data.usage()"
+  },
+  "world.dig": {
+   "register": false,
+   "run": true,
+   "signature": "world.dig(x, y, z, options)"
+  },
+  "world.can_dig": {
+   "register": false,
+   "run": true,
+   "signature": "world.can_dig(x, y, z, options)"
+  },
+  "register_dimension": {
+   "register": true,
+   "run": false,
+   "signature": "register_dimension(definition)"
+  },
+  "dimensions.allow_weather": {
+   "register": true,
+   "run": false,
+   "signature": "dimensions.allow_weather(dimension, weather)"
+  },
+  "dimensions.list": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.list()"
+  },
+  "dimensions.info": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.info(id or frame)"
+  },
+  "dimensions.frame": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.frame(id)"
+  },
+  "register_currency": {
+   "register": true,
+   "run": false,
+   "signature": "register_currency(definition)"
+  },
+  "economy.currencies": {
+   "register": false,
+   "run": true,
+   "signature": "economy.currencies()"
+  },
+  "economy.balance": {
+   "register": false,
+   "run": true,
+   "signature": "economy.balance(ref, currency)"
+  },
+  "economy.balances": {
+   "register": false,
+   "run": true,
+   "signature": "economy.balances(ref)"
+  },
+  "economy.give": {
+   "register": false,
+   "run": true,
+   "signature": "economy.give(ref, currency, amount [, reason])"
+  },
+  "economy.take": {
+   "register": false,
+   "run": true,
+   "signature": "economy.take(ref, currency, amount [, reason])"
+  },
+  "economy.transfer": {
+   "register": false,
+   "run": true,
+   "signature": "economy.transfer(from, to, currency, amount [, reason])"
+  },
+  "economy.exchange": {
+   "register": false,
+   "run": true,
+   "signature": "economy.exchange(a, b, deal [, reason])"
+  },
+  "register_damage_type": {
+   "register": true,
+   "run": false,
+   "signature": "register_damage_type(definition)"
+  },
+  "register_status_effect": {
+   "register": true,
+   "run": false,
+   "signature": "register_status_effect(definition)"
+  },
+  "damage.types": {
+   "register": false,
+   "run": true,
+   "signature": "damage.types()"
+  },
+  "damage.deal": {
+   "register": false,
+   "run": true,
+   "signature": "damage.deal(target, amount, type)"
+  },
+  "effects.types": {
+   "register": false,
+   "run": true,
+   "signature": "effects.types()"
+  },
+  "effects.apply": {
+   "register": false,
+   "run": true,
+   "signature": "effects.apply(target, effect [, options])"
+  },
+  "effects.remove": {
+   "register": false,
+   "run": true,
+   "signature": "effects.remove(target, effect)"
+  },
+  "effects.clear": {
+   "register": false,
+   "run": true,
+   "signature": "effects.clear(target)"
+  },
+  "effects.list": {
+   "register": false,
+   "run": true,
+   "signature": "effects.list(target)"
+  },
+  "effects.has": {
+   "register": false,
+   "run": true,
+   "signature": "effects.has(target, effect)"
+  },
+  "effects.modifier": {
+   "register": false,
+   "run": true,
+   "signature": "effects.modifier(target, name)"
+  },
+  "register_relation": {
+   "register": true,
+   "run": false,
+   "signature": "register_relation(definition)"
+  },
+  "register_group": {
+   "register": true,
+   "run": false,
+   "signature": "register_group(definition)"
+  },
+  "entities.list": {
+   "register": false,
+   "run": true,
+   "signature": "entities.list([filter])"
+  },
+  "entities.get": {
+   "register": false,
+   "run": true,
+   "signature": "entities.get(ref)"
+  },
+  "entities.ref": {
+   "register": false,
+   "run": true,
+   "signature": "entities.ref(target)"
+  },
+  "entities.state": {
+   "register": false,
+   "run": true,
+   "signature": "entities.state(ref [, type])"
+  },
+  "entities.set_state": {
+   "register": false,
+   "run": true,
+   "signature": "entities.set_state(ref, type, values)"
+  },
+  "entities.relate": {
+   "register": false,
+   "run": true,
+   "signature": "entities.relate(from, relation, to [, value])"
+  },
+  "entities.unrelate": {
+   "register": false,
+   "run": true,
+   "signature": "entities.unrelate(from, relation, to)"
+  },
+  "entities.relation": {
+   "register": false,
+   "run": true,
+   "signature": "entities.relation(from, relation, to)"
+  },
+  "entities.relations": {
+   "register": false,
+   "run": true,
+   "signature": "entities.relations(ref [, relation [, direction]])"
+  },
+  "entities.set_owner": {
+   "register": false,
+   "run": true,
+   "signature": "entities.set_owner(ref, owner)"
+  },
+  "entities.owner": {
+   "register": false,
+   "run": true,
+   "signature": "entities.owner(ref)"
+  },
+  "entities.owned": {
+   "register": false,
+   "run": true,
+   "signature": "entities.owned(owner)"
+  },
+  "entities.join": {
+   "register": false,
+   "run": true,
+   "signature": "entities.join(ref, group [, rank])"
+  },
+  "entities.leave": {
+   "register": false,
+   "run": true,
+   "signature": "entities.leave(ref, group)"
+  },
+  "entities.groups": {
+   "register": false,
+   "run": true,
+   "signature": "entities.groups(ref)"
+  },
+  "entities.members": {
+   "register": false,
+   "run": true,
+   "signature": "entities.members(group)"
+  },
+  "entities.relation_types": {
+   "register": false,
+   "run": true,
+   "signature": "entities.relation_types()"
+  },
+  "entities.group_types": {
+   "register": false,
+   "run": true,
+   "signature": "entities.group_types()"
+  },
+  "calendar.get": {
+   "register": false,
+   "run": true,
+   "signature": "calendar.get()"
+  },
+  "calendar.set_time": {
+   "register": false,
+   "run": true,
+   "signature": "calendar.set_time(hour)"
+  },
+  "calendar.set_speed": {
+   "register": false,
+   "run": true,
+   "signature": "calendar.set_speed(factor)"
+  },
+  "wind.get": {
+   "register": false,
+   "run": true,
+   "signature": "wind.get([frame])"
+  },
+  "wind.at": {
+   "register": false,
+   "run": true,
+   "signature": "wind.at(x, y, z)"
+  },
+  "wind.set": {
+   "register": false,
+   "run": true,
+   "signature": "wind.set(definition)"
+  },
+  "wind.clear": {
+   "register": false,
+   "run": true,
+   "signature": "wind.clear()"
+  },
+  "climate.at": {
+   "register": false,
+   "run": true,
+   "signature": "climate.at(x, y, z)"
+  },
+  "climate.temperature": {
+   "register": false,
+   "run": true,
+   "signature": "climate.temperature(x, y, z)"
+  },
+  "climate.add_source": {
+   "register": false,
+   "run": true,
+   "signature": "climate.add_source(id, x, y, z, definition)"
+  },
+  "climate.remove_source": {
+   "register": false,
+   "run": true,
+   "signature": "climate.remove_source(id)"
+  },
+  "climate.clear_sources": {
+   "register": false,
+   "run": true,
+   "signature": "climate.clear_sources()"
+  },
+  "climate.sources": {
+   "register": false,
+   "run": true,
+   "signature": "climate.sources()"
+  },
+  "register_extension_point": {
+   "register": true,
+   "run": false,
+   "signature": "register_extension_point(definition)"
+  },
+  "extend": {
+   "register": true,
+   "run": false,
+   "signature": "extend(point, id, data)"
+  },
+  "extensions.has": {
+   "register": true,
+   "run": true,
+   "signature": "extensions.has(point)"
+  },
+  "extensions.points": {
+   "register": true,
+   "run": true,
+   "signature": "extensions.points()"
+  },
+  "extensions.list": {
+   "register": true,
+   "run": true,
+   "signature": "extensions.list(point)"
+  },
+  "extensions.get": {
+   "register": true,
+   "run": true,
+   "signature": "extensions.get(point, id)"
+  },
+  "register_fluid": {
+   "register": true,
+   "run": false,
+   "signature": "register_fluid(definition)"
+  },
+  "fluids.get": {
+   "register": true,
+   "run": true,
+   "signature": "fluids.get(id)"
+  },
+  "fluids.list": {
+   "register": true,
+   "run": true,
+   "signature": "fluids.list()"
+  },
+  "fluids.at": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.at(x, y, z)"
+  },
+  "fluids.take": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.take(x, y, z [, max])"
+  },
+  "fluids.place": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.place(x, y, z, id, amount)"
+  },
+  "register_block": {
+   "register": true,
+   "run": false,
+   "signature": "register_block(definition)"
+  },
+  "register_ore": {
+   "register": true,
+   "run": false,
+   "signature": "register_ore(definition)"
+  },
+  "register_pool": {
+   "register": true,
+   "run": false,
+   "signature": "register_pool(definition)"
+  },
+  "register_biome": {
+   "register": true,
+   "run": false,
+   "signature": "register_biome(definition)"
+  },
+  "register_structure": {
+   "register": true,
+   "run": false,
+   "signature": "register_structure(definition)"
+  },
+  "disable_biomes": {
+   "register": true,
+   "run": false,
+   "signature": "disable_biomes(list)"
+  },
+  "disable": {
+   "register": true,
+   "run": false,
+   "signature": "disable(spec)"
+  },
+  "replace_biomes": {
+   "register": true,
+   "run": false,
+   "signature": "replace_biomes(table)"
+  },
+  "biome_options": {
+   "register": true,
+   "run": false,
+   "signature": "biome_options(list)"
+  },
+  "biome_roles": {
+   "register": true,
+   "run": false,
+   "signature": "biome_roles(table)"
+  },
+  "terrain_profile": {
+   "register": true,
+   "run": false,
+   "signature": "terrain_profile(table)"
+  },
+  "register_road": {
+   "register": true,
+   "run": false,
+   "signature": "register_road(definition)"
+  },
+  "register_cave": {
+   "register": true,
+   "run": false,
+   "signature": "register_cave(definition)"
+  },
+  "on_generate": {
+   "register": true,
+   "run": false,
+   "signature": "on_generate(options, function)"
+  },
+  "register_lang": {
+   "register": true,
+   "run": false,
+   "signature": "register_lang(locale, strings [, name])"
+  },
+  "register_item": {
+   "register": true,
+   "run": false,
+   "signature": "register_item(definition)"
+  },
+  "register_tool_type": {
+   "register": true,
+   "run": false,
+   "signature": "register_tool_type(definition)"
+  },
+  "register_tool_material": {
+   "register": true,
+   "run": false,
+   "signature": "register_tool_material(definition)"
+  },
+  "register_recipe": {
+   "register": true,
+   "run": false,
+   "signature": "register_recipe(definition)"
+  },
+  "register_station": {
+   "register": true,
+   "run": false,
+   "signature": "register_station(definition)"
+  },
+  "register_assembly": {
+   "register": true,
+   "run": false,
+   "signature": "register_assembly(definition)"
+  },
+  "register_station_module": {
+   "register": true,
+   "run": false,
+   "signature": "register_station_module(definition)"
+  },
+  "replace_recipe": {
+   "register": true,
+   "run": false,
+   "signature": "replace_recipe(definition)"
+  },
+  "remove_recipe": {
+   "register": true,
+   "run": false,
+   "signature": "remove_recipe(id)"
+  },
+  "remove_recipes_for": {
+   "register": true,
+   "run": false,
+   "signature": "remove_recipes_for(item_id)"
+  },
+  "add_to_tag": {
+   "register": true,
+   "run": false,
+   "signature": "add_to_tag(tag, members)"
+  },
+  "register_weather": {
+   "register": true,
+   "run": false,
+   "signature": "register_weather(definition)"
+  },
+  "register_climate": {
+   "register": true,
+   "run": false,
+   "signature": "register_climate(definition)"
+  },
+  "register_mob": {
+   "register": true,
+   "run": false,
+   "signature": "register_mob(definition)"
+  },
+  "register_behavior": {
+   "register": true,
+   "run": false,
+   "signature": "register_behavior(definition)"
+  },
+  "register_command": {
+   "register": true,
+   "run": false,
+   "signature": "register_command(definition)"
+  },
+  "register_key": {
+   "register": true,
+   "run": false,
+   "signature": "register_key(definition)"
+  },
+  "modify_item": {
+   "register": true,
+   "run": false,
+   "signature": "modify_item(id, changes)"
+  },
+  "disable_item": {
+   "register": true,
+   "run": false,
+   "signature": "disable_item(id)"
+  },
+  "register_equipment_slot": {
+   "register": true,
+   "run": false,
+   "signature": "register_equipment_slot(definition)"
+  },
+  "register_category": {
+   "register": true,
+   "run": false,
+   "signature": "register_category(definition)"
+  },
+  "weather.get": {
+   "register": false,
+   "run": true,
+   "signature": "weather.get([frame])"
+  },
+  "weather.set": {
+   "register": false,
+   "run": true,
+   "signature": "weather.set(id [, seconds [, frame]])"
+  },
+  "log": {
+   "register": true,
+   "run": true,
+   "signature": "log(level, text)"
+  },
+  "info": {
+   "register": true,
+   "run": true,
+   "signature": "info()"
+  },
+  "mods.version": {
+   "register": true,
+   "run": true,
+   "signature": "mods.version(id)"
+  },
+  "mods.is_loaded": {
+   "register": true,
+   "run": true,
+   "signature": "mods.is_loaded(id)"
+  },
+  "world.block_exists": {
+   "register": true,
+   "run": true,
+   "signature": "world.block_exists(id)"
+  },
+  "world.has_tag": {
+   "register": true,
+   "run": true,
+   "signature": "world.has_tag(id, tag)"
+  },
+  "world.get_block": {
+   "register": false,
+   "run": true,
+   "signature": "world.get_block(x, y, z)"
+  },
+  "world.set_block": {
+   "register": false,
+   "run": true,
+   "signature": "world.set_block(x, y, z, id)"
+  },
+  "mobs.spawn": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.spawn(id, x, y, z)"
+  },
+  "mobs.list": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.list()"
+  },
+  "mobs.damage": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.damage(uid, amount)"
+  },
+  "mobs.steer": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.steer(uid, x, z [, run [, seconds]])"
+  },
+  "mobs.stand": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.stand(uid [, seconds])"
+  },
+  "mobs.kill": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.kill(uid)"
+  },
+  "inventory.give": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.give(player, item, count [, data])"
+  },
+  "inventory.take": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.take(player, item, count)"
+  },
+  "inventory.count": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.count(player, item)"
+  },
+  "inventory.held": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.held(player)"
+  },
+  "inventory.set_held_data": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_held_data(player, data)"
+  },
+  "items.exists": {
+   "register": false,
+   "run": true,
+   "signature": "items.exists(id)"
+  },
+  "items.drop": {
+   "register": false,
+   "run": true,
+   "signature": "items.drop(item, count, x, y, z)"
+  },
+  "npcs.create": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.create(id, type, x, y, z [, name [, owner]])"
+  },
+  "npcs.remove": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.remove(id)"
+  },
+  "npcs.move_to": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.move_to(id, x, y, z [, reach [, via]])"
+  },
+  "npcs.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.cancel(id)"
+  },
+  "npcs.give": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.give(id, item, count)"
+  },
+  "npcs.take": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.take(id, item, count)"
+  },
+  "npcs.place": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.place(id, x, y, z, block [, facing])"
+  },
+  "npcs.build": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.build(id, structure, x, y, z [, rotation])"
+  },
+  "npcs.order": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.order(id, player, structure, x, y, z [, rotation])"
+  },
+  "npcs.protect_area": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])"
+  },
+  "npcs.unprotect_area": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.unprotect_area(area)"
+  },
+  "npcs.list": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.list()"
+  },
+  "npcs.get": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.get(id)"
+  },
+  "play_sound": {
+   "register": false,
+   "run": true,
+   "signature": "play_sound(id [, x, y, z [, volume]])"
+  },
+  "players.damage": {
+   "register": false,
+   "run": true,
+   "signature": "players.damage(player, amount [, cause])"
+  },
+  "players.heal": {
+   "register": false,
+   "run": true,
+   "signature": "players.heal(player, amount)"
+  },
+  "players.feed": {
+   "register": false,
+   "run": true,
+   "signature": "players.feed(player, amount)"
+  },
+  "players.list": {
+   "register": false,
+   "run": true,
+   "signature": "players.list()"
+  },
+  "players.teleport": {
+   "register": false,
+   "run": true,
+   "signature": "players.teleport(id, x, y, z)"
+  },
+  "players.message": {
+   "register": false,
+   "run": true,
+   "signature": "players.message(id, key [, args])"
+  },
+  "fx.play": {
+   "register": false,
+   "run": true,
+   "signature": "fx.play(x, y, z, definition)"
+  },
+  "fx.set": {
+   "register": false,
+   "run": true,
+   "signature": "fx.set(id, x, y, z, definition)"
+  },
+  "fx.remove": {
+   "register": false,
+   "run": true,
+   "signature": "fx.remove(id)"
+  },
+  "fx.clear": {
+   "register": false,
+   "run": true,
+   "signature": "fx.clear()"
+  },
+  "fx.list": {
+   "register": false,
+   "run": true,
+   "signature": "fx.list()"
+  },
+  "register_particle": {
+   "register": true,
+   "run": false,
+   "signature": "register_particle(definition)"
+  },
+  "register_resource": {
+   "register": true,
+   "run": false,
+   "signature": "register_resource(definition)"
+  },
+  "register_grid_node": {
+   "register": true,
+   "run": false,
+   "signature": "register_grid_node(definition)"
+  },
+  "grid.info": {
+   "register": false,
+   "run": true,
+   "signature": "grid.info(x, y, z)"
+  },
+  "hud.set": {
+   "register": false,
+   "run": true,
+   "signature": "hud.set(player, id, definition)"
+  },
+  "hud.remove": {
+   "register": false,
+   "run": true,
+   "signature": "hud.remove(player, id)"
+  },
+  "hud.clear": {
+   "register": false,
+   "run": true,
+   "signature": "hud.clear(player)"
+  },
+  "hud.list": {
+   "register": false,
+   "run": true,
+   "signature": "hud.list(player)"
+  },
+  "inventory.get_held_state": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.get_held_state(player [, type])"
+  },
+  "inventory.set_held_state": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_held_state(player, type, values)"
+  },
+  "items.state_data": {
+   "register": false,
+   "run": true,
+   "signature": "items.state_data(item, state)"
+  },
+  "register_life_cycle": {
+   "register": true,
+   "run": false,
+   "signature": "register_life_cycle(definition)"
+  },
+  "life.types": {
+   "register": false,
+   "run": true,
+   "signature": "life.types()"
+  },
+  "life.start": {
+   "register": false,
+   "run": true,
+   "signature": "life.start(ref, cycle [, age])"
+  },
+  "life.stop": {
+   "register": false,
+   "run": true,
+   "signature": "life.stop(ref)"
+  },
+  "life.get": {
+   "register": false,
+   "run": true,
+   "signature": "life.get(ref)"
+  },
+  "life.set_age": {
+   "register": false,
+   "run": true,
+   "signature": "life.set_age(ref, age)"
+  },
+  "life.breed": {
+   "register": false,
+   "run": true,
+   "signature": "life.breed(a, b)"
+  },
+  "register_goal_set": {
+   "register": true,
+   "run": false,
+   "signature": "register_goal_set(definition)"
+  },
+  "goals.types": {
+   "register": false,
+   "run": true,
+   "signature": "goals.types()"
+  },
+  "goals.assign": {
+   "register": false,
+   "run": true,
+   "signature": "goals.assign(ref, set)"
+  },
+  "goals.unassign": {
+   "register": false,
+   "run": true,
+   "signature": "goals.unassign(ref)"
+  },
+  "goals.get": {
+   "register": false,
+   "run": true,
+   "signature": "goals.get(ref)"
+  },
+  "goals.evaluate": {
+   "register": false,
+   "run": true,
+   "signature": "goals.evaluate(ref, set)"
+  },
+  "register_machine": {
+   "register": true,
+   "run": false,
+   "signature": "register_machine(definition)"
+  },
+  "register_machine_recipe": {
+   "register": true,
+   "run": false,
+   "signature": "register_machine_recipe(definition)"
+  },
+  "machines.info": {
+   "register": false,
+   "run": true,
+   "signature": "machines.info(x, y, z)"
+  },
+  "machines.list": {
+   "register": false,
+   "run": true,
+   "signature": "machines.list([machine])"
+  },
+  "machines.summary": {
+   "register": false,
+   "run": true,
+   "signature": "machines.summary()"
+  },
+  "machines.types": {
+   "register": false,
+   "run": true,
+   "signature": "machines.types()"
+  },
+  "machines.insert": {
+   "register": false,
+   "run": true,
+   "signature": "machines.insert(x, y, z, id, amount)"
+  },
+  "machines.extract": {
+   "register": false,
+   "run": true,
+   "signature": "machines.extract(x, y, z, id, amount)"
+  },
+  "machines.drain": {
+   "register": false,
+   "run": true,
+   "signature": "machines.drain(x, y, z)"
+  },
+  "machines.configure": {
+   "register": false,
+   "run": true,
+   "signature": "machines.configure(x, y, z, options)"
+  },
+  "production.plan": {
+   "register": false,
+   "run": true,
+   "signature": "production.plan(request)"
+  },
+  "production.recipes": {
+   "register": false,
+   "run": true,
+   "signature": "production.recipes([filter])"
+  },
+  "map.add_marker": {
+   "register": false,
+   "run": true,
+   "signature": "map.add_marker(owner, marker)"
+  },
+  "map.update_marker": {
+   "register": false,
+   "run": true,
+   "signature": "map.update_marker(id, changes)"
+  },
+  "map.remove_marker": {
+   "register": false,
+   "run": true,
+   "signature": "map.remove_marker(id)"
+  },
+  "map.get": {
+   "register": false,
+   "run": true,
+   "signature": "map.get(id)"
+  },
+  "map.markers": {
+   "register": false,
+   "run": true,
+   "signature": "map.markers([filter])"
+  },
+  "map.visible": {
+   "register": false,
+   "run": true,
+   "signature": "map.visible(player [, filter])"
+  },
+  "world.move_region": {
+   "register": false,
+   "run": true,
+   "signature": "world.move_region(x1, y1, z1, x2, y2, z2, dx, dy, dz [, tag])"
+  },
+  "world.can_move_region": {
+   "register": false,
+   "run": true,
+   "signature": "world.can_move_region(x1, y1, z1, x2, y2, z2, dx, dy, dz)"
+  },
+  "register_multiblock": {
+   "register": true,
+   "run": false,
+   "signature": "register_multiblock(definition)"
+  },
+  "multiblock.info": {
+   "register": false,
+   "run": true,
+   "signature": "multiblock.info(x, y, z)"
+  },
+  "multiblock.check": {
+   "register": false,
+   "run": true,
+   "signature": "multiblock.check(id, x, y, z)"
+  },
+  "multiblock.list": {
+   "register": false,
+   "run": true,
+   "signature": "multiblock.list([id])"
+  },
+  "register_need": {
+   "register": true,
+   "run": false,
+   "signature": "register_need(definition)"
+  },
+  "needs.types": {
+   "register": false,
+   "run": true,
+   "signature": "needs.types()"
+  },
+  "needs.get": {
+   "register": false,
+   "run": true,
+   "signature": "needs.get(ref, need)"
+  },
+  "needs.list": {
+   "register": false,
+   "run": true,
+   "signature": "needs.list(ref)"
+  },
+  "needs.set": {
+   "register": false,
+   "run": true,
+   "signature": "needs.set(ref, need, value)"
+  },
+  "needs.add": {
+   "register": false,
+   "run": true,
+   "signature": "needs.add(ref, need, amount)"
+  },
+  "needs.remove": {
+   "register": false,
+   "run": true,
+   "signature": "needs.remove(ref, need)"
+  },
+  "memory.remember": {
+   "register": false,
+   "run": true,
+   "signature": "memory.remember(ref, key, value [, seconds])"
+  },
+  "memory.recall": {
+   "register": false,
+   "run": true,
+   "signature": "memory.recall(ref, key)"
+  },
+  "memory.forget": {
+   "register": false,
+   "run": true,
+   "signature": "memory.forget(ref, key)"
+  },
+  "memory.list": {
+   "register": false,
+   "run": true,
+   "signature": "memory.list(ref)"
+  },
+  "transport.order": {
+   "register": false,
+   "run": true,
+   "signature": "transport.order(request)"
+  },
+  "transport.orders": {
+   "register": false,
+   "run": true,
+   "signature": "transport.orders()"
+  },
+  "transport.order_info": {
+   "register": false,
+   "run": true,
+   "signature": "transport.order_info(id)"
+  },
+  "transport.cancel_order": {
+   "register": false,
+   "run": true,
+   "signature": "transport.cancel_order(id)"
+  },
+  "transport.pause_order": {
+   "register": false,
+   "run": true,
+   "signature": "transport.pause_order(id, paused)"
+  },
+  "permissions.has": {
+   "register": false,
+   "run": true,
+   "signature": "permissions.has(name)"
+  },
+  "permissions.list": {
+   "register": false,
+   "run": true,
+   "signature": "permissions.list()"
+  },
+  "permissions.all": {
+   "register": false,
+   "run": true,
+   "signature": "permissions.all()"
+  },
+  "register_plc": {
+   "register": true,
+   "run": false,
+   "signature": "register_plc(definition)"
+  },
+  "plc.set_program": {
+   "register": false,
+   "run": true,
+   "signature": "plc.set_program(x, y, z, source)"
+  },
+  "plc.program": {
+   "register": false,
+   "run": true,
+   "signature": "plc.program(x, y, z)"
+  },
+  "plc.status": {
+   "register": false,
+   "run": true,
+   "signature": "plc.status(x, y, z)"
+  },
+  "plc.start": {
+   "register": false,
+   "run": true,
+   "signature": "plc.start(x, y, z)"
+  },
+  "plc.stop": {
+   "register": false,
+   "run": true,
+   "signature": "plc.stop(x, y, z)"
+  },
+  "plc.set_vars": {
+   "register": false,
+   "run": true,
+   "signature": "plc.set_vars(x, y, z, vars)"
+  },
+  "plc.list": {
+   "register": false,
+   "run": true,
+   "signature": "plc.list()"
+  },
+  "settings.get": {
+   "register": true,
+   "run": true,
+   "signature": "settings.get(id)"
+  },
+  "settings.all": {
+   "register": true,
+   "run": true,
+   "signature": "settings.all()"
+  },
+  "rules.get": {
+   "register": false,
+   "run": true,
+   "signature": "rules.get(name)"
+  },
+  "rules.all": {
+   "register": false,
+   "run": true,
+   "signature": "rules.all()"
+  },
+  "register_signal_node": {
+   "register": true,
+   "run": false,
+   "signature": "register_signal_node(definition)"
+  },
+  "signal.info": {
+   "register": false,
+   "run": true,
+   "signature": "signal.info(x, y, z)"
+  },
+  "signal.set": {
+   "register": false,
+   "run": true,
+   "signature": "signal.set(x, y, z, level)"
+  },
+  "signal.send": {
+   "register": false,
+   "run": true,
+   "signature": "signal.send(x, y, z, data)"
+  },
+  "register_skill": {
+   "register": true,
+   "run": false,
+   "signature": "register_skill(definition)"
+  },
+  "register_unlock": {
+   "register": true,
+   "run": false,
+   "signature": "register_unlock(definition)"
+  },
+  "skills.types": {
+   "register": false,
+   "run": true,
+   "signature": "skills.types()"
+  },
+  "skills.unlock_types": {
+   "register": false,
+   "run": true,
+   "signature": "skills.unlock_types()"
+  },
+  "skills.get": {
+   "register": false,
+   "run": true,
+   "signature": "skills.get(ref, skill)"
+  },
+  "skills.list": {
+   "register": false,
+   "run": true,
+   "signature": "skills.list(ref)"
+  },
+  "skills.add_xp": {
+   "register": false,
+   "run": true,
+   "signature": "skills.add_xp(ref, skill, amount)"
+  },
+  "skills.set_level": {
+   "register": false,
+   "run": true,
+   "signature": "skills.set_level(ref, skill, level)"
+  },
+  "skills.has": {
+   "register": false,
+   "run": true,
+   "signature": "skills.has(ref, unlock)"
+  },
+  "skills.can_unlock": {
+   "register": false,
+   "run": true,
+   "signature": "skills.can_unlock(ref, unlock)"
+  },
+  "skills.unlock": {
+   "register": false,
+   "run": true,
+   "signature": "skills.unlock(ref, unlock [, force])"
+  },
+  "skills.forget": {
+   "register": false,
+   "run": true,
+   "signature": "skills.forget(ref, unlock)"
+  },
+  "skills.unlocks": {
+   "register": false,
+   "run": true,
+   "signature": "skills.unlocks(ref)"
+  },
+  "items.key": {
+   "register": true,
+   "run": true,
+   "signature": "items.key(item [, data])"
+  },
+  "items.split_key": {
+   "register": true,
+   "run": true,
+   "signature": "items.split_key(key)"
+  },
+  "items.key_state": {
+   "register": false,
+   "run": true,
+   "signature": "items.key_state(key [, type])"
+  },
+  "items.key_with_state": {
+   "register": false,
+   "run": true,
+   "signature": "items.key_with_state(key, type, values)"
+  },
+  "machines.slot": {
+   "register": false,
+   "run": true,
+   "signature": "machines.slot(x, y, z, slot)"
+  },
+  "machines.set_slot": {
+   "register": false,
+   "run": true,
+   "signature": "machines.set_slot(x, y, z, slot, key [, count])"
+  },
+  "subgrids.assemble": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])"
+  },
+  "subgrids.disassemble": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.disassemble(id)"
+  },
+  "subgrids.move_to": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.move_to(id, { x, y, z, yaw, speed, turn_speed })"
+  },
+  "subgrids.move_by": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.move_by(id, { forward, left, up, turn, speed, turn_speed })"
+  },
+  "subgrids.turn": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.turn(id, angle [, radius [, speed]])"
+  },
+  "subgrids.stop": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.stop(id)"
+  },
+  "subgrids.set_collide": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_collide(id, on)"
+  },
+  "subgrids.get": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.get(id)"
+  },
+  "subgrids.list": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.list([frame])"
+  },
+  "subgrids.to_world": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.to_world(id, x, y, z)"
+  },
+  "subgrids.to_local": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.to_local(id, x, y, z)"
+  },
+  "transport.contents": {
+   "register": false,
+   "run": true,
+   "signature": "transport.contents(x, y, z)"
+  },
+  "transport.insert": {
+   "register": false,
+   "run": true,
+   "signature": "transport.insert(x, y, z, id, amount)"
+  },
+  "transport.extract": {
+   "register": false,
+   "run": true,
+   "signature": "transport.extract(x, y, z, id, amount [, token])"
+  },
+  "transport.reserve": {
+   "register": false,
+   "run": true,
+   "signature": "transport.reserve(x, y, z, id, amount)"
+  },
+  "transport.release": {
+   "register": false,
+   "run": true,
+   "signature": "transport.release(token)"
+  },
+  "transport.reservations": {
+   "register": false,
+   "run": true,
+   "signature": "transport.reservations()"
+  },
+  "transport.send": {
+   "register": false,
+   "run": true,
+   "signature": "transport.send(request)"
+  },
+  "transport.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "transport.cancel(id)"
+  },
+  "transport.transfers": {
+   "register": false,
+   "run": true,
+   "signature": "transport.transfers()"
+  },
+  "transport.set_filter": {
+   "register": false,
+   "run": true,
+   "signature": "transport.set_filter(x, y, z, filter)"
+  },
+  "transport.filter": {
+   "register": false,
+   "run": true,
+   "signature": "transport.filter(x, y, z)"
+  },
+  "ui.open": {
+   "register": false,
+   "run": true,
+   "signature": "ui.open(player, id, definition)"
+  },
+  "ui.close": {
+   "register": false,
+   "run": true,
+   "signature": "ui.close(player, id)"
+  },
+  "ui.list": {
+   "register": false,
+   "run": true,
+   "signature": "ui.list(player)"
+  },
+  "ui.values": {
+   "register": false,
+   "run": true,
+   "signature": "ui.values(player, id)"
+  },
+  "register_update": {
+   "register": true,
+   "run": false,
+   "signature": "register_update(definition)"
+  },
+  "updates.now": {
+   "register": false,
+   "run": true,
+   "signature": "updates.now()"
+  },
+  "updates.limits": {
+   "register": false,
+   "run": true,
+   "signature": "updates.limits()"
+  },
+  "updates.stats": {
+   "register": false,
+   "run": true,
+   "signature": "updates.stats()"
+  }
+ },
+ "events": [
+  "world_started",
+  "world_stopping",
+  "block_changed",
+  "region_moved",
+  "dig_done",
+  "dig_failed",
+  "subgrid_assembled",
+  "subgrid_disassembled",
+  "subgrid_arrived",
+  "subgrid_stopped",
+  "player_joined",
+  "player_left",
+  "ui_action",
+  "ui_changed",
+  "ui_closed",
+  "settings_changed",
+  "weather_changed",
+  "day_changed",
+  "season_changed",
+  "key_pressed",
+  "command",
+  "tick",
+  "block_update",
+  "chunk_holds_cut",
+  "data_migrate",
+  "mob_spawned",
+  "mob_hurt",
+  "mob_killed",
+  "mob_think",
+  "item_used",
+  "block_used",
+  "item_eaten",
+  "item_picked_up",
+  "item_crafted",
+  "item_broke",
+  "equipment_changed",
+  "npc_arrived",
+  "npc_stuck",
+  "npc_waiting",
+  "npc_needs_material",
+  "npc_step_failed",
+  "npc_build_started",
+  "npc_build_done",
+  "npc_placed",
+  "npc_died",
+  "player_died",
+  "sleep_started",
+  "night_skipped",
+  "before_block_change",
+  "before_mob_damage",
+  "before_item_use",
+  "before_container_open",
+  "before_door_toggle",
+  "before_harvest",
+  "before_station_open",
+  "before_block_state_change",
+  "before_machine_remove",
+  "multiblock_formed",
+  "multiblock_broken",
+  "signal_changed",
+  "signal_message",
+  "machine_started",
+  "machine_done",
+  "machine_state_changed",
+  "machine_drive_changed",
+  "before_multiblock_form",
+  "before_player_damage",
+  "effect_applied",
+  "effect_expired",
+  "grid_delivered",
+  "transfer_done",
+  "transfer_failed",
+  "grid_overpressure",
+  "order_done",
+  "order_failed",
+  "plc_error",
+  "grid_player_moved",
+  "relation_changed",
+  "entity_gone",
+  "entity_appeared",
+  "entity_left",
+  "skill_level_changed",
+  "unlocked",
+  "unlock_removed",
+  "balance_changed",
+  "contract_offered",
+  "contract_accepted",
+  "contract_done",
+  "contract_failed",
+  "need_low",
+  "life_stage_changed",
+  "life_ended",
+  "life_bred",
+  "goal_changed",
+  "need_ok",
+  "map_marker_changed",
+  "area_changed",
+  "area_denied",
+  "component_changed"
+ ],
+ "capabilities": [
+  "components",
+  "component_state",
+  "npcs",
+  "worldgen",
+  "disable",
+  "cancelable_events",
+  "chunk_holds",
+  "resource_grid",
+  "addon_data",
+  "action_events",
+  "client_block_state",
+  "permissions",
+  "server_mob_events",
+  "held_mobs",
+  "grid_storage",
+  "grid_ports",
+  "multiblocks",
+  "signals",
+  "machines",
+  "production_planning",
+  "optional_depends",
+  "extensions",
+  "grid_transport",
+  "grid_priority",
+  "grid_chunks",
+  "damage_effects",
+  "item_state",
+  "block_fields",
+  "effect_persistence",
+  "server_player_damage",
+  "navigation_modes",
+  "transfer_routes",
+  "transport_persistence",
+  "grid_containers",
+  "grid_player_access",
+  "plc",
+  "transport_orders",
+  "entities",
+  "relations",
+  "entity_effect_targets",
+  "skills",
+  "economy",
+  "contracts",
+  "map_markers",
+  "entity_lifecycle",
+  "player_vitals",
+  "needs",
+  "entity_memory",
+  "frames",
+  "moving_structures",
+  "dimensions",
+  "subgrids",
+  "addon_settings",
+  "hud",
+  "ui_windows",
+  "areas",
+  "fx",
+  "fluids",
+  "digging",
+  "safe_dismantle",
+  "ui_map",
+  "addon_keys",
+  "universal_machines",
+  "worldgen_caves",
+  "environment",
+  "worldgen_vaults",
+  "drive_train",
+  "entity_life",
+  "entity_goals",
+  "worldgen_road_decor",
+  "world_rules",
+  "filter_tags",
+  "stack_state",
+  "ui_lists",
+  "fx_models",
+  "machine_manual",
+  "build_aid",
+  "block_use",
+  "crafting_grid",
+  "update_profiles"
+ ],
+ "permissions": [
+  "world.edit",
+  "players.move",
+  "players.affect",
+  "players.items",
+  "mobs.control",
+  "weather.control",
+  "chunks.hold",
+  "entities.edit",
+  "economy.edit",
+  "data.store",
+  "events.cancel"
+ ],
+ "function_permissions": {
+  "world.set_block": "world.edit",
+  "world.dig": "world.edit",
+  "build.place": "world.edit",
+  "world.move_region": "world.edit",
+  "subgrids.assemble": "world.edit",
+  "subgrids.disassemble": "world.edit",
+  "subgrids.move_to": "world.edit",
+  "subgrids.move_by": "world.edit",
+  "subgrids.turn": "world.edit",
+  "subgrids.stop": "world.edit",
+  "subgrids.set_collide": "world.edit",
+  "signal.set": "world.edit",
+  "machines.insert": "world.edit",
+  "machines.set_slot": "world.edit",
+  "machines.extract": "world.edit",
+  "machines.configure": "world.edit",
+  "machines.drain": "world.edit",
+  "components.set_block": "world.edit",
+  "transport.insert": "world.edit",
+  "transport.extract": "world.edit",
+  "transport.send": "world.edit",
+  "transport.set_filter": "world.edit",
+  "transport.order": "world.edit",
+  "plc.set_program": "world.edit",
+  "plc.start": "world.edit",
+  "plc.stop": "world.edit",
+  "plc.set_vars": "world.edit",
+  "npcs.place": "world.edit",
+  "npcs.build": "world.edit",
+  "players.teleport": "players.move",
+  "players.damage": "players.affect",
+  "players.heal": "players.affect",
+  "players.feed": "players.affect",
+  "inventory.give": "players.items",
+  "inventory.take": "players.items",
+  "inventory.set_held_data": "players.items",
+  "inventory.set_held_state": "players.items",
+  "items.drop": "players.items",
+  "mobs.spawn": "mobs.control",
+  "mobs.damage": "mobs.control",
+  "mobs.steer": "mobs.control",
+  "mobs.stand": "mobs.control",
+  "mobs.kill": "mobs.control",
+  "npcs.create": "mobs.control",
+  "npcs.remove": "mobs.control",
+  "npcs.move_to": "mobs.control",
+  "npcs.cancel": "mobs.control",
+  "npcs.give": "mobs.control",
+  "npcs.take": "mobs.control",
+  "npcs.order": "mobs.control",
+  "npcs.protect_area": "mobs.control",
+  "npcs.unprotect_area": "mobs.control",
+  "weather.set": "weather.control",
+  "calendar.set_time": "weather.control",
+  "calendar.set_speed": "weather.control",
+  "wind.set": "weather.control",
+  "wind.clear": "weather.control",
+  "chunks.hold": "chunks.hold",
+  "data.set": "data.store",
+  "entities.set_state": "entities.edit",
+  "entities.relate": "entities.edit",
+  "entities.unrelate": "entities.edit",
+  "entities.set_owner": "entities.edit",
+  "entities.join": "entities.edit",
+  "entities.leave": "entities.edit",
+  "economy.give": "economy.edit",
+  "economy.take": "economy.edit",
+  "economy.transfer": "economy.edit",
+  "economy.exchange": "economy.edit",
+  "contracts.offer": "entities.edit",
+  "contracts.accept": "entities.edit",
+  "contracts.progress": "entities.edit",
+  "contracts.cancel": "entities.edit",
+  "areas.create": "entities.edit",
+  "areas.update": "entities.edit",
+  "areas.remove": "entities.edit",
+  "areas.set_owner": "entities.edit",
+  "areas.set_role": "entities.edit",
+  "map.add_marker": "entities.edit",
+  "map.update_marker": "entities.edit",
+  "map.remove_marker": "entities.edit",
+  "needs.set": "entities.edit",
+  "needs.add": "entities.edit",
+  "needs.remove": "entities.edit",
+  "memory.remember": "entities.edit",
+  "memory.forget": "entities.edit",
+  "life.start": "entities.edit",
+  "life.stop": "entities.edit",
+  "life.set_age": "entities.edit",
+  "life.breed": "entities.edit",
+  "goals.assign": "entities.edit",
+  "goals.unassign": "entities.edit",
+  "skills.add_xp": "entities.edit",
+  "skills.set_level": "entities.edit",
+  "skills.unlock": "entities.edit",
+  "skills.forget": "entities.edit"
+ }
+}

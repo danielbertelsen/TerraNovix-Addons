@@ -1,0 +1,34 @@
+{
+	"_kommentar": "Basens materialer (SI-enheter, ca.-verdier fra fysikktabeller) og hvilke blokker og gjenstander som er laget av dem. Format og regler: docs/Komponenter.md. Andre addons kan bruke disse materialene og legge sine egne komponenter på de samme id-ene.",
+	"materials": [
+		{ "id": "base:stone", "properties": { "density": 2700, "melting_point": 1500, "specific_heat": 800, "thermal_conductivity": 2.5, "youngs_modulus": 5e10, "tensile_strength": 5e6, "hardness": 6 } },
+		{ "id": "base:wood", "properties": { "density": 600, "specific_heat": 1700, "thermal_conductivity": 0.15, "youngs_modulus": 1e10, "tensile_strength": 4e7, "hardness": 2 } },
+		{ "id": "base:iron", "properties": { "density": 7870, "melting_point": 1811, "specific_heat": 449, "thermal_conductivity": 80, "electrical_resistivity": 9.7e-8, "youngs_modulus": 2.1e11, "tensile_strength": 3.5e8, "hardness": 4 } },
+		{ "id": "base:copper", "properties": { "density": 8960, "melting_point": 1358, "specific_heat": 385, "thermal_conductivity": 401, "electrical_resistivity": 1.7e-8, "youngs_modulus": 1.2e11, "tensile_strength": 2.2e8, "hardness": 3 } },
+		{ "id": "base:gold", "properties": { "density": 19300, "melting_point": 1337, "specific_heat": 129, "thermal_conductivity": 318, "electrical_resistivity": 2.2e-8, "youngs_modulus": 7.9e10, "tensile_strength": 1.2e8, "hardness": 2.5 } },
+		{ "id": "base:glass", "properties": { "density": 2500, "melting_point": 1700, "specific_heat": 840, "thermal_conductivity": 1.0, "youngs_modulus": 7e10, "tensile_strength": 5e7, "hardness": 5.5 } },
+		{ "id": "base:ice", "properties": { "density": 917, "melting_point": 273, "specific_heat": 2100, "thermal_conductivity": 2.2, "youngs_modulus": 9e9, "tensile_strength": 1e6, "hardness": 1.5 } }
+	],
+	"attach": {
+		"base:stone": { "material": "base:stone" },
+		"base:deepstone": { "material": "base:stone" },
+		"base:granite": { "material": "base:stone" },
+		"base:slate": { "material": "base:stone" },
+		"base:basalt": { "material": "base:stone" },
+		"base:stone_bricks": { "material": "base:stone" },
+		"base:stone_brick_wall": { "material": "base:stone" },
+		"base:oak_log": { "material": "base:wood" },
+		"base:spruce_log": { "material": "base:wood" },
+		"base:birch_log": { "material": "base:wood" },
+		"base:pine_log": { "material": "base:wood" },
+		"base:oak_planks": { "material": "base:wood" },
+		"base:spruce_planks": { "material": "base:wood" },
+		"base:birch_planks": { "material": "base:wood" },
+		"base:pine_planks": { "material": "base:wood" },
+		"base:glass": { "material": "base:glass" },
+		"base:ice": { "material": "base:ice" },
+		"base:iron_ingot": { "material": "base:iron" },
+		"base:copper_ingot": { "material": "base:copper" },
+		"base:gold_ingot": { "material": "base:gold" }
+	}
+}

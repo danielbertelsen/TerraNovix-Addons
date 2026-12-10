@@ -1,0 +1,25 @@
+{
+  "_kommentar": "Basens biomer som er data (biomrollene får navn i `biome_roles`; formen på terrenget står i motoren, se docs/Terrengprofil.md). Samme format som `biomes` i en mods worldgen.json (se docs/Moddutvikling.md), men med id-er som base:. Vulkan: et vulkanfjell (kjegle med krater og lavasjø i bunnen), ett per rute på `spacing` blokker, bare der klima- og fjellvinduene stemmer i sentrum (varmt, ikke vått, i fotenden av fjellene, innlands). cone: radius og height er kjeglen (omrisset, kraterkanten og sidene varierer rundt kjeglen), crater_radius/crater_depth krateret, block er kraterbunnen (lava), rim kraterveggen (obsidian), curve hvor bratt toppen er. speckle: blokker som blandes inn i overflaten (per256 av 256 kolonner hver). Biomet finnes bare innenfor kjeglene. Lastes sammen med mods, så modder kan bruke base:volcano i biomelistene sine.",
+  "biome_roles": {
+    "plains": { "id": "base:plains", "tags": ["temperate", "grassland", "open"] },
+    "forest": { "id": "base:forest", "tags": ["temperate", "forest"] },
+    "swamp": { "id": "base:swamp", "tags": ["wet", "swamp", "freshwater"] },
+    "desert": { "id": "base:desert", "tags": ["hot", "dry", "desert"] },
+    "tundra": { "id": "base:tundra", "tags": ["cold", "snowy"] },
+    "peaks": { "id": "base:peaks", "tags": ["mountain", "cold"] },
+    "coast": { "id": "base:coast", "tags": ["coast", "beach", "water"] },
+    "ocean": { "id": "base:ocean", "tags": ["ocean", "saltwater", "water"] }
+  },
+  "biomes": [
+    { "id": "base:volcano", "tags": ["hot", "mountain", "volcanic"],
+      "temperature": [0.45, 1.0], "humidity": [0.0, 0.8],
+      "mountains": [0.36, 0.64],
+      "height": { "base": 18, "amp": 3 },
+      "top": "base:basalt", "fill": "base:basalt", "depth": 4, "under": "base:stone", "under_depth": 4,
+      "cone": { "spacing": 640, "chance": 100, "radius": 112, "height": 72, "crater_radius": 24, "crater_depth": 17, "curve": 2.0,
+                "block": "base:lava", "rim": "base:obsidian" },
+      "speckle": [ { "block": "base:deepstone", "per256": 70 }, { "block": "base:obsidian", "per256": 12 },
+                   { "block": "base:gravel", "per256": 14 }, { "block": "base:stone", "per256": 5 } ],
+      "plants": [ { "block": "base:tall_grass", "per256": 1 } ] }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Sjekk addons
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Finn endrede addons
+        id: endret
+        run: |
+          base="origin/${{ github.base_ref || 'main' }}"
+          echo "ider=$(python tools/bygg_indeks.py endret "$base")" >> "$GITHUB_OUTPUT"
+      - name: Valider endrede addons (validate_addon --streng) og versjonsregler
+        run: |
+          ider="${{ steps.endret.outputs.ider }}"
+          if [ -z "$ider" ]; then echo "Ingen addons endret."; fi
+          python tools/bygg_indeks.py sjekk $ider
+      - name: Bygg zip og indeks (tørrkjøring)
+        run: |
+          python tools/bygg_indeks.py bygg
+          python -c "import json; json.load(open('index.json'))"

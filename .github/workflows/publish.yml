@@ -1,0 +1,42 @@
+name: Publiser addons
+
+# Etter merge til main: bygg zip-er for nye versjoner i releases/, regenerer index.json,
+# commit tilbake og sett tagg <id>-<versjon>.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "addons/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publiser
+  cancel-in-progress: false
+
+jobs:
+  publiser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sjekk alle addons
+        run: python tools/bygg_indeks.py sjekk
+      - name: Bygg zip og indeks
+        run: python tools/bygg_indeks.py bygg
+      - name: Commit og tagg
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases index.json
+          if git diff --cached --quiet; then echo "Ingenting nytt."; exit 0; fi
+          nye=$(git diff --cached --name-only --diff-filter=A -- 'releases/*.zip' | sed -E 's#releases/[^/]+/(.*)\.zip#\1#')
+          git commit -m "Publiser: ${nye:-oppdatert indeks} [skip ci]"
+          for t in $nye; do git tag "$t"; done
+          git push origin HEAD:main --tags

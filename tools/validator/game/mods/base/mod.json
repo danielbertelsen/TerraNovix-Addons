@@ -1,0 +1,9 @@
+{
+  "id": "base",
+  "name": "TerraNovix Base",
+  "description": "Blokker, gjenstander, oppskrifter, dyr og biomer som følger med spillet. Slås den av, er det bare motorens minimum igjen (en enkel steinblokk, plassholdere og slettebiomet).",
+  "version": "1.0.0",
+  "author": "TerraNovix",
+  "category": "gameplay",
+  "api": 1
+}

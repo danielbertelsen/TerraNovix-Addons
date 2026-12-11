@@ -15,7 +15,7 @@ for _, ore in ipairs(require("catalog").ores) do
     end
 end
 
--- Layers bottom to top; P is the front panel, C the controller, H a frame or an item hatch (the five other face centres).
+-- Layers bottom to top; P is the front panel, C the controller, F a frame block or an item hatch (any outer cell).
 base.define({
     id = PREFIX .. "crusher",
     window = "crusher",
@@ -23,13 +23,13 @@ base.define({
     controller = PREFIX .. "crusher_controller",
     panel = PREFIX .. "crusher_panel",
     pattern = {
-        { "FFF", "FHF", "FFF" },
-        { "FPF", "HCH", "FHF" },
-        { "FFF", "FHF", "FFF" },
+        { "FFF", "FFF", "FFF" },
+        { "FPF", "FCF", "FFF" },
+        { "FFF", "FFF", "FFF" },
     },
     key = {
-        C = PREFIX .. "crusher_controller", P = PREFIX .. "crusher_panel", F = FRAME,
-        H = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH },
+        C = PREFIX .. "crusher_controller", P = PREFIX .. "crusher_panel",
+        F = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH },
     },
     inputs = inputs,
     outputs = outputs,

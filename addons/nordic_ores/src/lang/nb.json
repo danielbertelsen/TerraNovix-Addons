@@ -413,7 +413,7 @@
     "nordic_ores.crusher.state.idle": "Venter på metallmalm",
     "nordic_ores.crusher.state.working": "Knuser",
     "nordic_ores.crusher.state.blocked": "Utgangen er full",
-    "nordic_ores.crusher.state.unpowered": "Mangler kraft",
+    "nordic_ores.crusher.state.unpowered": "Mangler kraft: drei sveiven eller koble til strøm",
     "item.nordic_ores.crushed_iron": "Knust jern",
     "item.nordic_ores.crushed_tin": "Knust tinn",
     "item.nordic_ores.crushed_zinc": "Knust sink",
@@ -428,6 +428,10 @@
     "item.nordic_ores.crushed_lithium": "Knust litium",
     "item.nordic_ores.crushed_cobalt": "Knust kobolt",
     "item.nordic_ores.crushed_platinum": "Knust platina",
-    "item.nordic_ores.crushed_chromium": "Knust krom"
+    "item.nordic_ores.crushed_chromium": "Knust krom",
+    "nordic_ores.crusher.crank": "Drei sveiven (12 s)",
+    "nordic_ores.crusher.drive_shaft": "Drift: sveiv/aksel, {power} W",
+    "nordic_ores.crusher.drive_electric": "Drift: strøm, {power} W",
+    "nordic_ores.crusher.drive_none": "Drift: ingen. Drei sveiven eller koble til strøm."
   }
 }

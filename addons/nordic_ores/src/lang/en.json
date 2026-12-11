@@ -413,7 +413,7 @@
     "nordic_ores.crusher.state.idle": "Waiting for metal ore",
     "nordic_ores.crusher.state.working": "Crushing",
     "nordic_ores.crusher.state.blocked": "Output full",
-    "nordic_ores.crusher.state.unpowered": "No power",
+    "nordic_ores.crusher.state.unpowered": "No power: turn the crank or connect electricity",
     "item.nordic_ores.crushed_iron": "Crushed Iron",
     "item.nordic_ores.crushed_tin": "Crushed Tin",
     "item.nordic_ores.crushed_zinc": "Crushed Zinc",
@@ -428,6 +428,10 @@
     "item.nordic_ores.crushed_lithium": "Crushed Lithium",
     "item.nordic_ores.crushed_cobalt": "Crushed Cobalt",
     "item.nordic_ores.crushed_platinum": "Crushed Platinum",
-    "item.nordic_ores.crushed_chromium": "Crushed Chromium"
+    "item.nordic_ores.crushed_chromium": "Crushed Chromium",
+    "nordic_ores.crusher.crank": "Turn the crank (12 s)",
+    "nordic_ores.crusher.drive_shaft": "Drive: crank/shaft, {power} W",
+    "nordic_ores.crusher.drive_electric": "Drive: electricity, {power} W",
+    "nordic_ores.crusher.drive_none": "Drive: none. Turn the crank or connect power."
   }
 }

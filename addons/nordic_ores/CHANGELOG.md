@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.2.4
+- Knuseren har nå to drifter: mekanisk aksel (nominelt 60 rpm, 100 Nm, ca. 630 W, minst 20 rpm) og elektrisk nett som reserve (ressursen `nordic_ores:power`, kontrollkjernen er forbruker på 630 W).
+- Håndsveiv: knappen «Drei sveiven» gir akselen full fart i 12 sekunder (spilleren må stå ved panelet). Sveiven slippes ved stopp og ved oppstart av verden.
+- Vinduet viser aktiv drift og effekt. Uten drift står maskinen som «Mangler kraft» (kraften pauser og bevarer fremdrift).
+- Av/Auto-bryteren (`manual`) hadde forrang fra før og er uendret.
+- Ikke spilltestet.
+
 ## 0.2.3
 - Knuseren tar nå alle 16 metaller (ikke bare kobber): 1 malm gir 2 knust, og knust metall smeltes 1:1 til barre (totalt 2×).
 - Nye gjenstander `nordic_ores:crushed_<metall>` (15 nye) med plassholdertekstur (gjenfarget kobbertekstur, skal tegnes på nytt) og tagg `nordic_ores:crushed_materials`.

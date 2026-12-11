@@ -4,8 +4,14 @@ local MACHINE = PREFIX .. "crusher"
 local CONTROLLER = PREFIX .. "crusher_controller"
 local PANEL = PREFIX .. "crusher_panel"
 local FRAME = PREFIX .. "machine_frame"
-local INPUT = "base:copper_ore"
-local OUTPUT = PREFIX .. "crushed_copper"
+-- One crusher for every metal in the catalog (16 inputs + 16 outputs = the engine's 32-buffer limit).
+-- Ores from other addons cannot be added at runtime yet: buffers are fixed when the machine registers.
+local metals = {}
+for _, ore in ipairs(require("catalog").ores) do
+    if ore.kind == "metal" then
+        metals[#metals + 1] = { id = ore.id, input = ore.raw, output = PREFIX .. "crushed_" .. ore.id }
+    end
+end
 local WINDOW = "crusher"
 local INTAKE = PREFIX .. "crusher_intake"
 local fronts = {
@@ -27,25 +33,30 @@ tnx.register_multiblock({
     mirror = false,
 })
 
+local buffers = {}
+for _, m in ipairs(metals) do
+    buffers[m.input] = { capacity = 16, port = "in" }
+    buffers[m.output] = { capacity = 32, port = "out" }
+end
+
 tnx.register_machine({
     id = MACHINE,
     block = CONTROLLER,
     multiblock = MACHINE,
-    buffers = {
-        [INPUT] = { capacity = 16, port = "in" },
-        [OUTPUT] = { capacity = 32, port = "out" },
-    },
+    buffers = buffers,
     fx = { working = { effect = "dust", amount = 5, color = "#ab7047",
         lifetime = 0.6, offset = { y = 1.8 } } },
 })
 
-tnx.register_machine_recipe({
-    id = PREFIX .. "crush_copper",
-    machine = MACHINE,
-    time = 4,
-    inputs = { [INPUT] = 1 },
-    outputs = { [OUTPUT] = 2 },
-})
+for _, m in ipairs(metals) do
+    tnx.register_machine_recipe({
+        id = PREFIX .. "crush_" .. m.id,
+        machine = MACHINE,
+        time = 4,
+        inputs = { [m.input] = 1 },
+        outputs = { [m.output] = 2 },
+    })
+end
 
 local sessions = {}
 local transfers = {}
@@ -104,13 +115,19 @@ end
 
 local function render(player, pos, info)
     local progress = math.floor((info.progress or 0) * 100 + 0.5)
-    local input = info.buffers[INPUT]
-    local output = info.buffers[OUTPUT]
+    local rows, sig = {}, {}
+    for _, m in ipairs(metals) do
+        local i, o = info.buffers[m.input], info.buffers[m.output]
+        if i.amount > 0 or o.amount > 0 then
+            rows[#rows + 1] = { m = m, i = i, o = o }
+            sig[#sig + 1] = m.id .. ":" .. i.amount .. ":" .. o.amount
+        end
+    end
     local state = info.manual == "off" and "manual_off" or info.state
     local plan
     if not info.formed then plan = plan_for(pos) end
     local waiting = pending[player] ~= nil
-    local signature = table.concat({ state, progress, input.amount, output.amount, tostring(info.formed), tostring(waiting),
+    local signature = table.concat({ state, progress, table.concat(sig, ","), tostring(info.formed), tostring(waiting),
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0 }, "/")
     if signature == pos.signature then return end
 
@@ -129,15 +146,24 @@ local function render(player, pos, info)
         widgets[#widgets + 1] = { type = "label", text = string.rep("■", filled) .. string.rep("□", 10 - filled),
             color = "#e7b36a", size = 24 }
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", inline = true, args = { percent = progress } }
-        widgets[#widgets + 1] = { type = "image", item = INPUT, width = 44, height = 44 }
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "input", inline = true,
-            args = { amount = input.amount, capacity = input.capacity } }
-        widgets[#widgets + 1] = button(waiting and "loading" or "load_ore", false, not waiting and input.amount < input.capacity)
-        widgets[#widgets + 1] = button("unload_ore", true, input.amount > 0)
-        widgets[#widgets + 1] = { type = "image", item = OUTPUT, width = 44, height = 44 }
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "output", inline = true,
-            args = { amount = output.amount, capacity = output.capacity } }
-        widgets[#widgets + 1] = button("take_output", false, output.amount > 0)
+        local any_in, any_out, room = false, false, false
+        for _, m in ipairs(metals) do
+            local i, o = info.buffers[m.input], info.buffers[m.output]
+            any_in = any_in or i.amount > 0
+            any_out = any_out or o.amount > 0
+            room = room or i.amount < i.capacity
+        end
+        for _, row in ipairs(rows) do
+            widgets[#widgets + 1] = { type = "image", item = row.m.input, width = 32, height = 32 }
+            widgets[#widgets + 1] = { type = "label", text = TEXT .. "input", inline = true,
+                args = { amount = row.i.amount, capacity = row.i.capacity } }
+            widgets[#widgets + 1] = { type = "image", item = row.m.output, width = 32, height = 32, inline = true }
+            widgets[#widgets + 1] = { type = "label", text = TEXT .. "output", inline = true,
+                args = { amount = row.o.amount, capacity = row.o.capacity } }
+        end
+        widgets[#widgets + 1] = button(waiting and "loading" or "load_ore", false, not waiting and room)
+        widgets[#widgets + 1] = button("unload_ore", true, any_in)
+        widgets[#widgets + 1] = button("take_output", false, any_out)
         widgets[#widgets + 1] = button("auto", false, info.manual == "off")
         widgets[#widgets + 1] = button("off", true, info.manual ~= "off")
     end
@@ -176,24 +202,30 @@ tnx.on("ui_action", function(event)
         tnx.build.preview(player, WINDOW, plan.cells, { seconds = 45 })
         pos.preview = true
     elseif event.button == "load_ore" and info.formed and not pending[player] then
-        local buffer = info.buffers[INPUT]
-        local amount = math.min(8, buffer.capacity - buffer.amount, tnx.inventory.count(player, INPUT) or 0)
-        if amount > 0 then
+        local items, any = {}, false
+        for _, m in ipairs(metals) do
+            local buffer = info.buffers[m.input]
+            local amount = math.min(8, buffer.capacity - buffer.amount, tnx.inventory.count(player, m.input) or 0)
+            if amount > 0 then items[m.input] = amount; any = true end
+        end
+        if any then
             local id = tnx.trade.request("player:" .. player, "group:" .. INTAKE,
-                { give = { items = { [INPUT] = amount } } }, MACHINE)
+                { give = { items = items } }, MACHINE)
             if id then
-                transfers[id] = { player = player, pos = pos, amount = amount }
+                transfers[id] = { player = player, pos = pos, items = items }
                 pending[player] = id
             end
         else
             tnx.players.message(player, TEXT .. "nothing_to_load")
         end
     elseif event.button == "take_output" or event.button == "unload_ore" then
-        local item = event.button == "take_output" and OUTPUT or INPUT
-        local available = info.buffers[item].amount
-        if available > 0 then
-            local amount = tnx.machines.extract(x, y, z, item, available)
-            if amount > 0 then tnx.inventory.give(player, item, amount) end
+        for _, m in ipairs(metals) do
+            local item = event.button == "take_output" and m.output or m.input
+            local available = info.buffers[item].amount
+            if available > 0 then
+                local amount = tnx.machines.extract(x, y, z, item, available)
+                if amount > 0 then tnx.inventory.give(player, item, amount) end
+            end
         end
     end
     info = tnx.machines.info(x, y, z)
@@ -211,22 +243,29 @@ local function finish_transfer(event, accepted)
         tnx.players.message(player, TEXT .. "transfer_failed")
         return
     end
-    local remaining = transfer.amount
+    local remaining = {}
+    for item, amount in pairs(transfer.items) do remaining[item] = amount end
     if can_use(player, pos) and tnx.world.get_block(pos) == CONTROLLER then
         local info = tnx.machines.info(pos.x, pos.y, pos.z)
         if info and info.formed then
-            remaining = remaining - (tnx.machines.insert(pos.x, pos.y, pos.z, INPUT, remaining) or 0)
-        end
-    end
-    if remaining > 0 then
-        for _, p in ipairs(tnx.players.list()) do
-            if p.id == player then
-                tnx.inventory.give(player, INPUT, remaining)
-                return
+            for item, amount in pairs(remaining) do
+                remaining[item] = amount - (tnx.machines.insert(pos.x, pos.y, pos.z, item, amount) or 0)
             end
         end
-        local panel = panel_position(pos)
-        tnx.items.drop(INPUT, remaining, panel.x + 0.5, panel.y + 1, panel.z + 0.5)
+    end
+    local online = false
+    for _, p in ipairs(tnx.players.list()) do
+        if p.id == player then online = true end
+    end
+    local panel = panel_position(pos)
+    for item, left in pairs(remaining) do
+        if left > 0 then
+            if online then
+                tnx.inventory.give(player, item, left)
+            else
+                tnx.items.drop(item, left, panel.x + 0.5, panel.y + 1, panel.z + 0.5)
+            end
+        end
     end
 end
 

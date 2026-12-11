@@ -352,6 +352,24 @@
       "nordic_ores:cobalt_ingot",
       "nordic_ores:platinum_ingot",
       "nordic_ores:chromium_ingot"
+    ],
+    "nordic_ores:crushed_materials": [
+      "nordic_ores:crushed_iron",
+      "nordic_ores:crushed_copper",
+      "nordic_ores:crushed_tin",
+      "nordic_ores:crushed_zinc",
+      "nordic_ores:crushed_lead",
+      "nordic_ores:crushed_silver",
+      "nordic_ores:crushed_gold",
+      "nordic_ores:crushed_aluminium",
+      "nordic_ores:crushed_nickel",
+      "nordic_ores:crushed_titanium",
+      "nordic_ores:crushed_tungsten",
+      "nordic_ores:crushed_uranium",
+      "nordic_ores:crushed_lithium",
+      "nordic_ores:crushed_cobalt",
+      "nordic_ores:crushed_platinum",
+      "nordic_ores:crushed_chromium"
     ]
   }
 }

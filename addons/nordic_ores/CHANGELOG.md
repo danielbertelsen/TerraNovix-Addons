@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.3.1
+- Prospektering sier nå hvor nærmeste funn er i forhold til der du ser: «Retning (blokker): 16 fremover, 2 til venstre, 3 ned».
+- Velg malm: hold et prospekteringsverktøy og trykk O (kan endres under Kontroller). Et vindu viser «All malm» og de 26 malmene; valget gjelder til du bytter eller går ut av verdenen.
+
 ## 0.3.0
 - Håndsveiv (`nordic_ores:hand_crank`, lages på arbeidsbenk) erstatter vindusknappen: sett den inntil knuserens 3×3×3-konstruksjon og høyreklikk. Hvert klikk gir 3 s full fart, maks 12 s lagret.
 - Kreativ motor (`nordic_ores:creative_motor`, bare kreativ): gir hele tiden full fart til en knuser den står inntil.

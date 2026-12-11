@@ -1,29 +1,29 @@
 {
   "format": 1,
-  "generated": "2026-12-10T16:17:35Z",
+  "generated": "2026-12-11T21:43:00Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.2.7",
+      "version": "0.2.14",
       "description": "18 Nordic animals with natural spawning, flying birds, and herd behavior.",
-      "api": "1.46",
+      "api": "1.91",
       "requires": [],
       "depends": [],
       "optional_depends": [
-        "nordiske_biomer",
-        "nordiske_skoger"
+        "nordic_biomes"
       ],
       "permissions": [
         "mobs.control",
         "data.store"
       ],
-      "size": 363423,
-      "url": "releases/nordic_animals/nordic_animals-0.2.7.zip",
-      "sha256": "9eb7b49236778e51bbf74c87e5f038210f27d454e604121eb69efc7449d7c476",
-      "validated_api": "1.60",
+      "size": 418277,
+      "url": "releases/nordic_animals/nordic_animals-0.2.14.zip",
+      "sha256": "a9c160fcd6959aea0771bb933fa24e0d67d668f059da09107175904f75e61674",
+      "validated_api": "1.95",
       "versions": [
-        "0.2.7"
+        "0.2.7",
+        "0.2.14"
       ]
     },
     {
@@ -42,7 +42,7 @@
       "size": 204624,
       "url": "releases/nordic_biomes/nordic_biomes-0.3.7.zip",
       "sha256": "e89c4283d51e187034b8e66330885fff23381af806e3eafff846c5bcfb5b4783",
-      "validated_api": "1.60",
+      "validated_api": "1.95",
       "versions": [
         "0.3.7"
       ]
@@ -50,39 +50,50 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.1.9",
+      "version": "0.2.5",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, and connecting walls and panes.",
-      "api": 1,
+      "api": "1.67",
       "requires": [],
       "depends": [],
       "optional_depends": [],
-      "permissions": [],
-      "size": 38114,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.1.9.zip",
-      "sha256": "99bc6967b0e4b3dbd1bee44a24764a1cb8c5bae8c45239be1575742d989ebfc7",
-      "validated_api": "1.60",
+      "permissions": [
+        "events.cancel",
+        "world.edit",
+        "players.items",
+        "data.store"
+      ],
+      "size": 78335,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.2.5.zip",
+      "sha256": "34981e6f2818c17d2a0d5fa518cd79455dd408cfd76ef1cfef1224b731efa163",
+      "validated_api": "1.95",
       "versions": [
-        "0.1.9"
+        "0.1.9",
+        "0.2.5"
       ]
     },
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.1.3",
-      "description": "Ore deposits, surface clues, hand mining and furnace smelting.",
-      "api": "1.30",
+      "version": "0.2.4",
+      "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
+      "api": "1.80",
       "requires": [],
       "depends": [
         "base"
       ],
       "optional_depends": [],
-      "permissions": [],
-      "size": 2269171,
-      "url": "releases/nordic_ores/nordic_ores-0.1.3.zip",
-      "sha256": "f38150328fc97fdb9fe0fcf2da1e9e2bd9bf19beed5b66611fbde4e237eec896",
-      "validated_api": "1.60",
+      "permissions": [
+        "world.edit",
+        "players.items",
+        "events.cancel"
+      ],
+      "size": 2332422,
+      "url": "releases/nordic_ores/nordic_ores-0.2.4.zip",
+      "sha256": "ae30fe9bf965ecf23a91ed5b23abc003f3db3b5d5d4ada38e6129d1fe835ade3",
+      "validated_api": "1.95",
       "versions": [
-        "0.1.3"
+        "0.1.3",
+        "0.2.4"
       ]
     },
     {
@@ -98,7 +109,7 @@
       "size": 5093,
       "url": "releases/nordic_villages/nordic_villages-0.1.7.zip",
       "sha256": "0a1b14edf9cf64d9c1ff3d57d35994a2bd51137d1bacc43bc96cfa5f85f11be8",
-      "validated_api": "1.60",
+      "validated_api": "1.95",
       "versions": [
         "0.1.7"
       ]

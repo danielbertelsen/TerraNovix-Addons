@@ -6269,6 +6269,33 @@
         "bottom": "nordic_ores:machine_frame",
         "side": "nordic_ores:crusher_panel"
       }
+    },
+    {
+      "id": "nordic_ores:hand_crank",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "color": "#b08a3c",
+      "textures": {
+        "all": "nordic_ores:hand_crank"
+      }
+    },
+    {
+      "id": "nordic_ores:creative_motor",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#6b4fa0",
+      "textures": {
+        "all": "nordic_ores:creative_motor"
+      }
     }
   ]
 }

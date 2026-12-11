@@ -306,6 +306,24 @@
       "color": "#6d8c83",
       "stack": 64,
       "texture": "nordic_ores:crushed_chromium"
+    },
+    {
+      "id": "nordic_ores:prospectors_hammer",
+      "color": "#9aa0a6",
+      "stack": 1,
+      "texture": "nordic_ores:prospectors_hammer"
+    },
+    {
+      "id": "nordic_ores:ore_detector",
+      "color": "#c28a3a",
+      "stack": 1,
+      "texture": "nordic_ores:ore_detector"
+    },
+    {
+      "id": "nordic_ores:geological_scanner",
+      "color": "#5a5f7a",
+      "stack": 1,
+      "texture": "nordic_ores:geological_scanner"
     }
   ]
 }

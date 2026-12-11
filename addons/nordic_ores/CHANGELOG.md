@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.3.0
+- Håndsveiv (`nordic_ores:hand_crank`, lages på arbeidsbenk) erstatter vindusknappen: sett den inntil knuserens 3×3×3-konstruksjon og høyreklikk. Hvert klikk gir 3 s full fart, maks 12 s lagret.
+- Kreativ motor (`nordic_ores:creative_motor`, bare kreativ): gir hele tiden full fart til en knuser den står inntil.
+- Prospekteringsverktøy som leser de ekte malmblokkene (lastede chunker): prospektørhammer (16 blokker, nærmeste malm), malmdetektor (32, alle typer med mengde og avstand) og geologisk skanner (64, også forskyvning og Y-spenn). Høyreklikk i lufta med verktøyet. Skanningen går i små bokser, noen få per tikk.
+- Ny tagg `nordic_ores:ore_blocks` (alle malmblokker, vanlige og rike).
+- Plassholdertekstur og foreløpige oppskrifter (ikke balansert). Ikke spilltestet.
+
 ## 0.2.4
 - Knuseren har nå to drifter: mekanisk aksel (nominelt 60 rpm, 100 Nm, ca. 630 W, minst 20 rpm) og elektrisk nett som reserve (ressursen `nordic_ores:power`, kontrollkjernen er forbruker på 630 W).
 - Håndsveiv: knappen «Drei sveiven» gir akselen full fart i 12 sekunder (spilleren må stå ved panelet). Sveiven slippes ved stopp og ved oppstart av verden.

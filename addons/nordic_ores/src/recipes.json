@@ -330,6 +330,90 @@
         "item": "nordic_ores:chromium_ingot",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_ores:hand_crank",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:hand_crank",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:prospectors_hammer",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "base:stick",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:prospectors_hammer",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:ore_detector",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:copper_ingot",
+          "count": 3
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:quartz",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:ore_detector",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:geological_scanner",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:gold_ingot",
+          "count": 2
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 3
+        },
+        {
+          "item": "nordic_ores:quartz",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:geological_scanner",
+        "count": 1
+      }
     }
   ]
 }

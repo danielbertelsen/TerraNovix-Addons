@@ -15,8 +15,7 @@ end
 local WINDOW = "crusher"
 local INTAKE = PREFIX .. "crusher_intake"
 local POWER = PREFIX .. "power"
-local CRANK_SECONDS = 12
-local CRANK_RPM, CRANK_TORQUE = 60, 100
+local SHAFT_RPM, SHAFT_TORQUE = 60, 100
 local fronts = {
     { x = 0, z = -1 }, { x = 1, z = 0 }, { x = 0, z = 1 }, { x = -1, z = 0 },
 }
@@ -52,7 +51,7 @@ tnx.register_machine({
     multiblock = MACHINE,
     buffers = buffers,
     drives = {
-        { id = "shaft", kind = "shaft", rpm = CRANK_RPM, torque = CRANK_TORQUE, min_rpm = 20 },
+        { id = "shaft", kind = "shaft", rpm = SHAFT_RPM, torque = SHAFT_TORQUE, min_rpm = 20 },
         { id = "electric", kind = "grid", resource = POWER },
     },
     fx = { working = { effect = "dust", amount = 5, color = "#ab7047",
@@ -70,7 +69,6 @@ for _, m in ipairs(metals) do
 end
 
 local sessions = {}
-local cranks, now, swept = {}, 0, false
 local transfers = {}
 local pending = {}
 
@@ -125,12 +123,6 @@ local function plan_for(pos)
     return tnx.multiblock.plan(MACHINE, pos.x, pos.y, pos.z, { orientation = pos.orientation })
 end
 
-local function pos_key(pos) return pos.x .. "," .. pos.y .. "," .. pos.z end
-
-local function set_shaft(x, y, z, rpm, torque)
-    pcall(tnx.machines.configure, x, y, z, { rpm = rpm, torque = torque })
-end
-
 local function render(player, pos, info)
     local progress = math.floor((info.progress or 0) * 100 + 0.5)
     local rows, sig = {}, {}
@@ -145,11 +137,10 @@ local function render(player, pos, info)
     local plan
     if not info.formed then plan = plan_for(pos) end
     local waiting = pending[player] ~= nil
-    local cranking = cranks[pos_key(pos)] ~= nil
     local drive = info.drive or {}
     local active = drive.active or "none"
     local watts = math.floor((drive.power or 0) + 0.5)
-    local signature = table.concat({ state, progress, table.concat(sig, ","), tostring(info.formed), tostring(waiting), active, watts, tostring(cranking),
+    local signature = table.concat({ state, progress, table.concat(sig, ","), tostring(info.formed), tostring(waiting), active, watts,
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0 }, "/")
     if signature == pos.signature then return end
 
@@ -169,7 +160,6 @@ local function render(player, pos, info)
             color = "#e7b36a", size = 24 }
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", inline = true, args = { percent = progress } }
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "drive_" .. active, args = { power = watts }, color = "#dbc6a9" }
-        widgets[#widgets + 1] = button("crank", false, not cranking)
         local any_in, any_out, room = false, false, false
         for _, m in ipairs(metals) do
             local i, o = info.buffers[m.input], info.buffers[m.output]
@@ -221,9 +211,6 @@ tnx.on("ui_action", function(event)
 
     if event.button == "off" or event.button == "auto" then
         tnx.machines.configure(x, y, z, { manual = event.button })
-    elseif event.button == "crank" and info.formed then
-        cranks[pos_key(pos)] = { x = x, y = y, z = z, expires = now + CRANK_SECONDS }
-        set_shaft(x, y, z, CRANK_RPM, CRANK_TORQUE)
     elseif event.button == "preview" and not info.formed then
         local plan = plan_for(pos)
         tnx.build.preview(player, WINDOW, plan.cells, { seconds = 45 })
@@ -302,20 +289,8 @@ tnx.on("trade_failed", function(event) finish_transfer(event, false) end)
 local elapsed = 0
 tnx.on("tick", function(event)
     elapsed = elapsed + event.dt
-    now = now + event.dt
     if elapsed < 0.5 then return end
     elapsed = 0
-    -- The shaft speed is saved with the block, so a crank that was running when the world stopped is released here.
-    if not swept then
-        swept = true
-        for _, m in ipairs(tnx.machines.list(MACHINE)) do set_shaft(m.x, m.y, m.z, 0, 0) end
-    end
-    for key, crank in pairs(cranks) do
-        if now >= crank.expires then
-            cranks[key] = nil
-            set_shaft(crank.x, crank.y, crank.z, 0, 0)
-        end
-    end
     for player, pos in pairs(sessions) do
         local info = tnx.machines.info(pos.x, pos.y, pos.z)
         if info and info.machine == MACHINE and can_use(player, pos) then
@@ -331,10 +306,7 @@ tnx.on("ui_closed", function(event)
 end)
 
 tnx.on("player_left", function(event) sessions[event.id] = nil end)
-tnx.on("world_stopping", function()
-    for _, crank in pairs(cranks) do set_shaft(crank.x, crank.y, crank.z, 0, 0) end
-    sessions, transfers, pending, cranks = {}, {}, {}, {}
-end)
+tnx.on("world_stopping", function() sessions, transfers, pending = {}, {}, {} end)
 
 tnx.on("before_machine_remove", function(event)
     if event.machine ~= MACHINE then return end

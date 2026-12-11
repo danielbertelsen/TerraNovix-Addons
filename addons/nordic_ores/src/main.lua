@@ -202,3 +202,5 @@ end)
 
 
 require("crusher")
+require("power")
+require("prospect")

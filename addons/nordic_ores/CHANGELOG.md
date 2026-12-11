@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.4.0
+- Ny felles maskinbase (`src/machine_base.lua`) som alle multiblokkmaskiner skal bruke: registrering, drift (aksel + strøm), luker, trygg demontering og standardvindu. Knuseren er nå bare en beskrivelse (`src/crusher.lua`).
+- Nytt maskinvindu: tilstand, kraftsone (rotasjon: RPM, Nm, W; strøm: V, A, W), fremdrift, inngangsplasser, utgangsplasser og ditt inventar. Dra malm fra inventaret inn, og knust malm ut. Knappene «Legg inn», «Ta tilbake» og «Ta ut» er borte.
+- Inngangsluke og utgangsluke (`item_input_hatch`, `item_output_hatch`): kan stå på de fem flatesentrene som ikke er panelet. Inngangsluka trekker fra en kiste inntil og mater maskinen; utgangsluka tar ferdige varer og legger dem i en kiste inntil. Filter settes automatisk (taggene `nordic_ores:crushable` og `nordic_ores:crushed_materials`).
+- Håndsveiv og kreativ motor virker nå mot alle maskiner som bruker basen, og mot hvilken som helst blokk i konstruksjonen.
+- Ikke spilltestet.
+
 ## 0.3.1
 - Prospektering sier nå hvor nærmeste funn er i forhold til der du ser: «Retning (blokker): 16 fremover, 2 til venstre, 3 ned».
 - Velg malm: hold et prospekteringsverktøy og trykk O (kan endres under Kontroller). Et vindu viser «All malm» og de 26 malmene; valget gjelder til du bytter eller går ut av verdenen.

@@ -414,6 +414,44 @@
         "item": "nordic_ores:geological_scanner",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_ores:item_input_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:machine_frame",
+          "count": 1
+        },
+        {
+          "item": "base:copper_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:item_input_hatch",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:item_output_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:machine_frame",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:item_output_hatch",
+        "count": 1
+      }
     }
   ]
 }

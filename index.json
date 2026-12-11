@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-11T22:19:25Z",
+  "generated": "2026-12-11T22:51:30Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -74,7 +74,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
       "api": "1.80",
       "requires": [],
@@ -87,15 +87,16 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2342942,
-      "url": "releases/nordic_ores/nordic_ores-0.3.1.zip",
-      "sha256": "cb5f977743dcb0a682ded6ccca55addf9429c2a1b0223d0691ecdfc19940a9b7",
+      "size": 2354125,
+      "url": "releases/nordic_ores/nordic_ores-0.4.0.zip",
+      "sha256": "9400901db317d618d92d4ecef469b321469f4b7b6b85d674d6f4898fd9034fac",
       "validated_api": "1.95",
       "versions": [
         "0.1.3",
         "0.2.4",
         "0.3.0",
-        "0.3.1"
+        "0.3.1",
+        "0.4.0"
       ]
     },
     {

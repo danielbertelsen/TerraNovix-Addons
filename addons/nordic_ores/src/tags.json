@@ -632,6 +632,24 @@
       "nordic_ores:fluorite_ore_slate_rich",
       "nordic_ores:fluorite_ore_basalt",
       "nordic_ores:fluorite_ore_basalt_rich"
+    ],
+    "nordic_ores:crushable": [
+      "base:iron_ore",
+      "base:copper_ore",
+      "nordic_ores:raw_tin",
+      "nordic_ores:raw_zinc",
+      "nordic_ores:raw_lead",
+      "nordic_ores:raw_silver",
+      "base:gold_ore",
+      "nordic_ores:raw_aluminium",
+      "nordic_ores:raw_nickel",
+      "nordic_ores:raw_titanium",
+      "nordic_ores:raw_tungsten",
+      "nordic_ores:raw_uranium",
+      "nordic_ores:raw_lithium",
+      "nordic_ores:raw_cobalt",
+      "nordic_ores:raw_platinum",
+      "nordic_ores:raw_chromium"
     ]
   }
 }

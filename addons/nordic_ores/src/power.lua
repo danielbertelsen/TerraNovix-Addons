@@ -1,36 +1,51 @@
--- Mechanical power sources for the crusher: a hand crank (right-click it) and a creative-only motor.
--- A source gives the crusher's shaft full speed while it touches the crusher's 3x3x3 structure.
+-- Mechanical power sources for every Nordic Ores machine: a hand crank (right-click it) and a creative-only motor.
+-- A source gives the machine's shaft full speed while it touches a block of the formed structure.
+local base = require("machine_base")
 local PREFIX = "nordic_ores:"
-local MACHINE = PREFIX .. "crusher"
 local CRANK = PREFIX .. "hand_crank"
 local MOTOR = PREFIX .. "creative_motor"
-local RPM, TORQUE = 60, 100
 local CLICK_SECONDS, MAX_SECONDS = 3, 12
+local REFRESH = 10
 
 local now, elapsed = 0, 0
 local crank_until = {}
 local driven = {}
+local around = {}   -- machine key -> { cells, at }
 
-local function key(x, y, z) return x .. "," .. y .. "," .. z end
+local key = base.key
+local sides = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } }
 
--- The 54 positions that touch the faces of the 3x3x3 cube around the controller.
-local touching = {}
-for _, side in ipairs({ -2, 2 }) do
-    for a = -1, 1 do
-        for b = -1, 1 do
-            touching[#touching + 1] = { side, a, b }
-            touching[#touching + 1] = { a, side, b }
-            touching[#touching + 1] = { a, b, side }
+-- The cells that touch the structure from outside, worked out from the formed blocks and kept for a while.
+local function touching(x, y, z)
+    local k = key(x, y, z)
+    local cached = around[k]
+    if cached and now - cached.at < REFRESH then return cached.cells end
+    local cells = {}
+    local structure = tnx.multiblock.info(x, y, z)
+    if structure and structure.formed and structure.blocks then
+        local inside = {}
+        for _, b in ipairs(structure.blocks) do inside[key(b.x, b.y, b.z)] = true end
+        local seen = {}
+        for _, b in ipairs(structure.blocks) do
+            for _, d in ipairs(sides) do
+                local px, py, pz = b.x + d[1], b.y + d[2], b.z + d[3]
+                local pk = key(px, py, pz)
+                if not inside[pk] and not seen[pk] then
+                    seen[pk] = true
+                    cells[#cells + 1] = { x = px, y = py, z = pz, k = pk }
+                end
+            end
         end
     end
+    around[k] = { cells = cells, at = now }
+    return cells
 end
 
 local function powered(x, y, z)
-    for _, d in ipairs(touching) do
-        local px, py, pz = x + d[1], y + d[2], z + d[3]
-        local block = tnx.world.get_block({ x = px, y = py, z = pz })
+    for _, c in ipairs(touching(x, y, z)) do
+        local block = tnx.world.get_block(c)
         if block == MOTOR then return true end
-        if block == CRANK and (crank_until[key(px, py, pz)] or 0) > now then return true end
+        if block == CRANK and (crank_until[c.k] or 0) > now then return true end
     end
     return false
 end
@@ -49,22 +64,24 @@ tnx.on("tick", function(event)
     if elapsed < 0.5 then return end
     elapsed = 0
     local seen = {}
-    for _, m in ipairs(tnx.machines.list(MACHINE)) do
-        local k = key(m.x, m.y, m.z)
-        seen[k] = true
-        local on = powered(m.x, m.y, m.z)
-        if driven[k] ~= on then
-            if pcall(tnx.machines.configure, m.x, m.y, m.z, { rpm = on and RPM or 0, torque = on and TORQUE or 0 }) then
-                driven[k] = on
+    for _, def in ipairs(base.machines) do
+        for _, m in ipairs(tnx.machines.list(def.id)) do
+            local k = key(m.x, m.y, m.z)
+            seen[k] = true
+            local on = powered(m.x, m.y, m.z)
+            if driven[k] ~= on then
+                local rpm, torque = 0, 0
+                if on then rpm, torque = def.shaft.rpm, def.shaft.torque end
+                if pcall(tnx.machines.configure, m.x, m.y, m.z, { rpm = rpm, torque = torque }) then driven[k] = on end
             end
         end
     end
     for k in pairs(driven) do
-        if not seen[k] then driven[k] = nil end
+        if not seen[k] then driven[k], around[k] = nil, nil end
     end
     for k, until_ in pairs(crank_until) do
         if until_ <= now then crank_until[k] = nil end
     end
 end)
 
-tnx.on("world_stopping", function() crank_until, driven = {}, {} end)
+tnx.on("world_stopping", function() crank_until, driven, around = {}, {}, {} end)

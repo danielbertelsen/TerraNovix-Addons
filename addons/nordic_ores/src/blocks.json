@@ -6296,6 +6296,32 @@
       "textures": {
         "all": "nordic_ores:creative_motor"
       }
+    },
+    {
+      "id": "nordic_ores:item_input_hatch",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "color": "#60534a",
+      "textures": {
+        "all": "nordic_ores:item_input_hatch"
+      }
+    },
+    {
+      "id": "nordic_ores:item_output_hatch",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "color": "#60534a",
+      "textures": {
+        "all": "nordic_ores:item_output_hatch"
+      }
     }
   ]
 }

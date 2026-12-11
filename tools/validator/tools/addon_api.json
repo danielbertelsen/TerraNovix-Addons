@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 60
+  "minor": 95
  },
  "functions": {
   "areas.create": {
@@ -54,6 +54,111 @@
    "register": false,
    "run": true,
    "signature": "areas.rights(entity, pos)"
+  },
+  "atmosphere.enable": {
+   "register": true,
+   "run": true,
+   "signature": "atmosphere.enable()"
+  },
+  "atmosphere.at": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.at(x, y, z)"
+  },
+  "atmosphere.get": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.get(room)"
+  },
+  "atmosphere.of": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.of(ref)"
+  },
+  "atmosphere.outside": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.outside([world])"
+  },
+  "atmosphere.set_outside": {
+   "register": true,
+   "run": true,
+   "signature": "atmosphere.set_outside(world, gases [, options])"
+  },
+  "atmosphere.add_outside": {
+   "register": true,
+   "run": true,
+   "signature": "atmosphere.add_outside(world, gases [, options])"
+  },
+  "atmosphere.set": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.set(room, { gases, temperature })"
+  },
+  "atmosphere.add": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.add(room, gas, amount)"
+  },
+  "atmosphere.take": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.take(room, gas, amount)"
+  },
+  "atmosphere.heat": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.heat(room, kj)"
+  },
+  "atmosphere.limits": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.limits()"
+  },
+  "atmosphere.transfer": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.transfer(from, to, gas, amount)"
+  },
+  "atmosphere.set_flow": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.set_flow(key, x, y, z, { gas, rate, power })"
+  },
+  "atmosphere.clear_flow": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.clear_flow(key)"
+  },
+  "atmosphere.flows": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.flows()"
+  },
+  "atmosphere.set_block": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.set_block(x, y, z, { heat, emits } or nil)"
+  },
+  "atmosphere.block": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.block(x, y, z)"
+  },
+  "atmosphere.watch": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.watch(key, room, cond)"
+  },
+  "atmosphere.unwatch": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.unwatch(key)"
+  },
+  "atmosphere.watches": {
+   "register": false,
+   "run": true,
+   "signature": "atmosphere.watches()"
   },
   "multiblock.plan": {
    "register": false,
@@ -155,6 +260,56 @@
    "run": true,
    "signature": "components.set_block(x, y, z, type, values)"
   },
+  "containers.list": {
+   "register": false,
+   "run": true,
+   "signature": "containers.list(x, y, z)"
+  },
+  "containers.count": {
+   "register": false,
+   "run": true,
+   "signature": "containers.count(x, y, z, item)"
+  },
+  "containers.insert": {
+   "register": false,
+   "run": true,
+   "signature": "containers.insert(x, y, z, item, count [, options])"
+  },
+  "containers.extract": {
+   "register": false,
+   "run": true,
+   "signature": "containers.extract(x, y, z, item, count [, options])"
+  },
+  "containers.move": {
+   "register": false,
+   "run": true,
+   "signature": "containers.move(from, to, item, count [, options])"
+  },
+  "containers.clear": {
+   "register": false,
+   "run": true,
+   "signature": "containers.clear(x, y, z [, options])"
+  },
+  "drops.list": {
+   "register": false,
+   "run": true,
+   "signature": "drops.list([options])"
+  },
+  "drops.get": {
+   "register": false,
+   "run": true,
+   "signature": "drops.get(uid)"
+  },
+  "drops.spawn": {
+   "register": false,
+   "run": true,
+   "signature": "drops.spawn(item, count, x, y, z [, options])"
+  },
+  "drops.remove": {
+   "register": false,
+   "run": true,
+   "signature": "drops.remove(uid [, count])"
+  },
   "contracts.offer": {
    "register": false,
    "run": true,
@@ -219,6 +374,41 @@
    "register": false,
    "run": true,
    "signature": "data.usage()"
+  },
+  "register_deposit": {
+   "register": true,
+   "run": false,
+   "signature": "register_deposit(definition)"
+  },
+  "deposits.types": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.types()"
+  },
+  "deposits.near": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.near(x, y, z, radius [, filter])"
+  },
+  "deposits.at": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.at(x, y, z)"
+  },
+  "deposits.get": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.get(id)"
+  },
+  "deposits.extract": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.extract(id, amount)"
+  },
+  "deposits.restore": {
+   "register": false,
+   "run": true,
+   "signature": "deposits.restore(id, amount)"
   },
   "world.dig": {
    "register": false,
@@ -450,6 +640,81 @@
    "run": true,
    "signature": "entities.group_types()"
   },
+  "register_entity_kind": {
+   "register": true,
+   "run": false,
+   "signature": "register_entity_kind(definition)"
+  },
+  "ents.spawn": {
+   "register": false,
+   "run": true,
+   "signature": "ents.spawn(id, kind, x, y, z [, name [, owner]])"
+  },
+  "ents.remove": {
+   "register": false,
+   "run": true,
+   "signature": "ents.remove(id)"
+  },
+  "ents.move_to": {
+   "register": false,
+   "run": true,
+   "signature": "ents.move_to(id, x, y, z [, reach [, via]])"
+  },
+  "ents.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "ents.cancel(id)"
+  },
+  "ents.give": {
+   "register": false,
+   "run": true,
+   "signature": "ents.give(id, item, count)"
+  },
+  "ents.take": {
+   "register": false,
+   "run": true,
+   "signature": "ents.take(id, item, count)"
+  },
+  "ents.get": {
+   "register": false,
+   "run": true,
+   "signature": "ents.get(id)"
+  },
+  "ents.list": {
+   "register": false,
+   "run": true,
+   "signature": "ents.list([kind])"
+  },
+  "ents.kinds": {
+   "register": false,
+   "run": true,
+   "signature": "ents.kinds()"
+  },
+  "ents.equip": {
+   "register": false,
+   "run": true,
+   "signature": "ents.equip(id, slot, item)"
+  },
+  "ents.unequip": {
+   "register": false,
+   "run": true,
+   "signature": "ents.unequip(id, slot)"
+  },
+  "ents.equipment": {
+   "register": false,
+   "run": true,
+   "signature": "ents.equipment(id)"
+  },
+  "ents.tame": {
+   "register": false,
+   "run": true,
+   "signature": "ents.tame(id, owner [, options])"
+  },
+  "ents.untame": {
+   "register": false,
+   "run": true,
+   "signature": "ents.untame(id)"
+  },
   "calendar.get": {
    "register": false,
    "run": true,
@@ -559,6 +824,21 @@
    "register": true,
    "run": true,
    "signature": "fluids.list()"
+  },
+  "fluids.temperature": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.temperature(x, y, z)"
+  },
+  "fluids.heat": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.heat(x, y, z, joules)"
+  },
+  "fluids.set_temperature": {
+   "register": false,
+   "run": true,
+   "signature": "fluids.set_temperature(x, y, z, degrees)"
   },
   "fluids.at": {
    "register": false,
@@ -1050,6 +1330,96 @@
    "run": true,
    "signature": "items.state_data(item, state)"
   },
+  "jobs.post": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.post(job)"
+  },
+  "jobs.get": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.get(id)"
+  },
+  "jobs.list": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.list([board [, kind]])"
+  },
+  "jobs.claim": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.claim(worker [, board])"
+  },
+  "jobs.take": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.take(id, worker)"
+  },
+  "jobs.renew": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.renew(id, worker)"
+  },
+  "jobs.release": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.release(id, worker [, reason])"
+  },
+  "jobs.done": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.done(id, worker)"
+  },
+  "jobs.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.cancel(id)"
+  },
+  "jobs.set_priority": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.set_priority(id, priority)"
+  },
+  "jobs.set_data": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.set_data(id, data)"
+  },
+  "jobs.of": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.of(worker)"
+  },
+  "jobs.join": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.join(worker, board [, shift])"
+  },
+  "jobs.leave": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.leave(worker [, board])"
+  },
+  "jobs.add_store": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.add_store(board, x, y, z)"
+  },
+  "jobs.remove_store": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.remove_store(board, x, y, z)"
+  },
+  "jobs.stores": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.stores(board)"
+  },
+  "jobs.worker": {
+   "register": false,
+   "run": true,
+   "signature": "jobs.worker(worker)"
+  },
   "register_life_cycle": {
    "register": true,
    "run": false,
@@ -1114,6 +1484,31 @@
    "register": false,
    "run": true,
    "signature": "goals.evaluate(ref, set)"
+  },
+  "register_loot_table": {
+   "register": true,
+   "run": false,
+   "signature": "register_loot_table(definition)"
+  },
+  "loot.roll": {
+   "register": false,
+   "run": true,
+   "signature": "loot.roll(table [, options])"
+  },
+  "loot.tables": {
+   "register": false,
+   "run": true,
+   "signature": "loot.tables()"
+  },
+  "loot.get": {
+   "register": false,
+   "run": true,
+   "signature": "loot.get(id)"
+  },
+  "loot.spot": {
+   "register": false,
+   "run": true,
+   "signature": "loot.spot(x, y, z)"
   },
   "register_machine": {
    "register": true,
@@ -1205,6 +1600,46 @@
    "run": true,
    "signature": "map.visible(player [, filter])"
   },
+  "map.explored": {
+   "register": false,
+   "run": true,
+   "signature": "map.explored(entity, x, z [, frame])"
+  },
+  "map.reveal": {
+   "register": false,
+   "run": true,
+   "signature": "map.reveal(entity, area)"
+  },
+  "map.hide": {
+   "register": false,
+   "run": true,
+   "signature": "map.hide(entity [, area])"
+  },
+  "map.exploration": {
+   "register": false,
+   "run": true,
+   "signature": "map.exploration(entity [, area])"
+  },
+  "register_map_layer": {
+   "register": true,
+   "run": false,
+   "signature": "register_map_layer(definition)"
+  },
+  "map.layers": {
+   "register": false,
+   "run": true,
+   "signature": "map.layers()"
+  },
+  "map.set_layer": {
+   "register": false,
+   "run": true,
+   "signature": "map.set_layer(player, layer, shown)"
+  },
+  "map.layer_shown": {
+   "register": false,
+   "run": true,
+   "signature": "map.layer_shown(player, layer)"
+  },
   "world.move_region": {
    "register": false,
    "run": true,
@@ -1234,6 +1669,21 @@
    "register": false,
    "run": true,
    "signature": "multiblock.list([id])"
+  },
+  "nav.path": {
+   "register": false,
+   "run": true,
+   "signature": "nav.path(from, to [, options])"
+  },
+  "nav.distance": {
+   "register": false,
+   "run": true,
+   "signature": "nav.distance(from, to [, options])"
+  },
+  "nav.reachable": {
+   "register": false,
+   "run": true,
+   "signature": "nav.reachable(from, to [, options])"
   },
   "register_need": {
    "register": true,
@@ -1369,6 +1819,181 @@
    "register": false,
    "run": true,
    "signature": "plc.list()"
+  },
+  "projectiles.spawn": {
+   "register": false,
+   "run": true,
+   "signature": "projectiles.spawn(x, y, z, vx, vy, vz [, options])"
+  },
+  "projectiles.remove": {
+   "register": false,
+   "run": true,
+   "signature": "projectiles.remove(id)"
+  },
+  "projectiles.get": {
+   "register": false,
+   "run": true,
+   "signature": "projectiles.get(id)"
+  },
+  "projectiles.list": {
+   "register": false,
+   "run": true,
+   "signature": "projectiles.list()"
+  },
+  "register_hitzones": {
+   "register": true,
+   "run": false,
+   "signature": "register_hitzones(id, zones)"
+  },
+  "hitzones.get": {
+   "register": false,
+   "run": true,
+   "signature": "hitzones.get(id)"
+  },
+  "hitzones.at": {
+   "register": false,
+   "run": true,
+   "signature": "hitzones.at(entity, x, y, z)"
+  },
+  "recipes.list": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.list([filter])"
+  },
+  "recipes.get": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.get(id)"
+  },
+  "recipes.for_item": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.for_item(item)"
+  },
+  "recipes.uses": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.uses(item)"
+  },
+  "register_room_anchor": {
+   "register": true,
+   "run": false,
+   "signature": "register_room_anchor(definition)"
+  },
+  "rooms.enable": {
+   "register": true,
+   "run": true,
+   "signature": "rooms.enable([options])"
+  },
+  "rooms.at": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.at(x, y, z)"
+  },
+  "rooms.get": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.get(id)"
+  },
+  "rooms.list": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.list([filter])"
+  },
+  "rooms.contains": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.contains(id, x, y, z)"
+  },
+  "rooms.probe": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.probe(x, y, z)"
+  },
+  "rooms.rescan": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.rescan(x, y, z)"
+  },
+  "rooms.neighbors": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.neighbors(id)"
+  },
+  "rooms.of": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.of(ref)"
+  },
+  "rooms.sweep": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.sweep(min, max)"
+  },
+  "rooms.blocks": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.blocks(id [, options])"
+  },
+  "rooms.trace": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.trace(x, y, z [, options])"
+  },
+  "rooms.watch": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.watch(x, y, z, name)"
+  },
+  "rooms.unwatch": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.unwatch(name)"
+  },
+  "rooms.limits": {
+   "register": false,
+   "run": true,
+   "signature": "rooms.limits()"
+  },
+  "screens.open": {
+   "register": false,
+   "run": true,
+   "signature": "screens.open(player, id)"
+  },
+  "screens.close": {
+   "register": false,
+   "run": true,
+   "signature": "screens.close(player, id)"
+  },
+  "screens.list": {
+   "register": true,
+   "run": true,
+   "signature": "screens.list()"
+  },
+  "seats.sit": {
+   "register": false,
+   "run": true,
+   "signature": "seats.sit(rider, target [, options])"
+  },
+  "seats.leave": {
+   "register": false,
+   "run": true,
+   "signature": "seats.leave(rider)"
+  },
+  "seats.get": {
+   "register": false,
+   "run": true,
+   "signature": "seats.get(rider)"
+  },
+  "seats.riders": {
+   "register": false,
+   "run": true,
+   "signature": "seats.riders(target)"
+  },
+  "seats.list": {
+   "register": false,
+   "run": true,
+   "signature": "seats.list()"
   },
   "settings.get": {
    "register": true,
@@ -1518,17 +2143,22 @@
   "subgrids.move_to": {
    "register": false,
    "run": true,
-   "signature": "subgrids.move_to(id, { x, y, z, yaw, speed, turn_speed })"
+   "signature": "subgrids.move_to(id, { x, y, z, yaw, speed, turn_speed, accel, decel })"
   },
   "subgrids.move_by": {
    "register": false,
    "run": true,
-   "signature": "subgrids.move_by(id, { forward, left, up, turn, speed, turn_speed })"
+   "signature": "subgrids.move_by(id, { forward, left, up, turn, speed, turn_speed, accel, decel })"
   },
   "subgrids.turn": {
    "register": false,
    "run": true,
-   "signature": "subgrids.turn(id, angle [, radius [, speed]])"
+   "signature": "subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])"
+  },
+  "subgrids.set_ease": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_ease(id, accel [, decel])"
   },
   "subgrids.stop": {
    "register": false,
@@ -1559,6 +2189,46 @@
    "register": false,
    "run": true,
    "signature": "subgrids.to_local(id, x, y, z)"
+  },
+  "timers.after": {
+   "register": false,
+   "run": true,
+   "signature": "timers.after(seconds [, name] [, data])"
+  },
+  "timers.every": {
+   "register": false,
+   "run": true,
+   "signature": "timers.every(seconds [, name] [, data])"
+  },
+  "timers.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "timers.cancel(id_or_name)"
+  },
+  "timers.list": {
+   "register": false,
+   "run": true,
+   "signature": "timers.list()"
+  },
+  "world.scan": {
+   "register": false,
+   "run": true,
+   "signature": "world.scan(x1, y1, z1, x2, y2, z2 [, options])"
+  },
+  "world.raycast": {
+   "register": false,
+   "run": true,
+   "signature": "world.raycast(x, y, z, dx, dy, dz [, options])"
+  },
+  "trade.request": {
+   "register": false,
+   "run": true,
+   "signature": "trade.request(a, b, offer [, reason])"
+  },
+  "trade.pending": {
+   "register": false,
+   "run": true,
+   "signature": "trade.pending()"
   },
   "transport.contents": {
    "register": false,
@@ -1640,6 +2310,21 @@
    "run": false,
    "signature": "register_update(definition)"
   },
+  "updates.set": {
+   "register": false,
+   "run": true,
+   "signature": "updates.set(x, y, z, intervals)"
+  },
+  "updates.request": {
+   "register": false,
+   "run": true,
+   "signature": "updates.request(x, y, z)"
+  },
+  "updates.info": {
+   "register": false,
+   "run": true,
+   "signature": "updates.info(x, y, z)"
+  },
   "updates.now": {
    "register": false,
    "run": true,
@@ -1654,6 +2339,31 @@
    "register": false,
    "run": true,
    "signature": "updates.stats()"
+  },
+  "register_wireless_node": {
+   "register": true,
+   "run": false,
+   "signature": "register_wireless_node(definition)"
+  },
+  "wireless.info": {
+   "register": false,
+   "run": true,
+   "signature": "wireless.info(x, y, z)"
+  },
+  "wireless.set": {
+   "register": false,
+   "run": true,
+   "signature": "wireless.set(x, y, z, level)"
+  },
+  "wireless.send": {
+   "register": false,
+   "run": true,
+   "signature": "wireless.send(x, y, z, data)"
+  },
+  "wireless.set_channel": {
+   "register": false,
+   "run": true,
+   "signature": "wireless.set_channel(x, y, z, channel)"
   }
  },
  "events": [
@@ -1670,19 +2380,31 @@
   "player_joined",
   "player_left",
   "ui_action",
+  "ui_move",
   "ui_changed",
   "ui_closed",
   "settings_changed",
   "weather_changed",
   "day_changed",
   "season_changed",
+  "screen_action",
   "key_pressed",
   "command",
+  "timer",
+  "area_entered",
+  "area_left",
+  "projectile_hit",
+  "projectile_expired",
+  "seat_entered",
+  "seat_left",
+  "seat_input",
   "tick",
   "block_update",
+  "updates_stretched",
   "chunk_holds_cut",
   "data_migrate",
   "mob_spawned",
+  "mob_away",
   "mob_hurt",
   "mob_killed",
   "mob_think",
@@ -1718,6 +2440,27 @@
   "multiblock_broken",
   "signal_changed",
   "signal_message",
+  "wireless_changed",
+  "wireless_message",
+  "ent_spawned",
+  "ent_removed",
+  "ent_arrived",
+  "ent_stuck",
+  "ent_waiting",
+  "ent_equipped",
+  "ent_unequipped",
+  "ent_tamed",
+  "ent_untamed",
+  "ent_died",
+  "room_formed",
+  "room_opened",
+  "room_sealed",
+  "room_changed",
+  "room_broken",
+  "rooms_scanned",
+  "atmosphere_breach",
+  "atmosphere_lost",
+  "atmosphere_crossed",
   "machine_started",
   "machine_done",
   "machine_state_changed",
@@ -1730,6 +2473,7 @@
   "transfer_done",
   "transfer_failed",
   "grid_overpressure",
+  "fluid_phase_changed",
   "order_done",
   "order_failed",
   "plc_error",
@@ -1744,13 +2488,26 @@
   "balance_changed",
   "contract_offered",
   "contract_accepted",
+  "loot_chest_opened",
+  "deposit_depleted",
   "contract_done",
   "contract_failed",
+  "before_trade",
+  "trade_done",
+  "cheat_suspected",
+  "before_anticheat_kick",
+  "trade_failed",
   "need_low",
   "life_stage_changed",
   "life_ended",
   "life_bred",
   "goal_changed",
+  "job_posted",
+  "job_claimed",
+  "job_released",
+  "job_done",
+  "job_cancelled",
+  "job_arrived",
   "need_ok",
   "map_marker_changed",
   "area_changed",
@@ -1837,7 +2594,58 @@
   "build_aid",
   "block_use",
   "crafting_grid",
-  "update_profiles"
+  "update_profiles",
+  "entity_worlds",
+  "trade",
+  "contract_world",
+  "recipe_unlocks",
+  "update_intervals",
+  "server_inventory",
+  "update_machines",
+  "persistent_holds",
+  "recipe_book",
+  "timers",
+  "world_scan",
+  "raycast",
+  "area_presence",
+  "projectiles",
+  "hitzones",
+  "seats",
+  "update_grid",
+  "update_budget",
+  "update_signals",
+  "screens",
+  "loot_tables",
+  "deposits",
+  "wireless",
+  "ui_slots",
+  "fluid_heat",
+  "entity_kinds",
+  "rooms",
+  "entity_gear",
+  "ui_slot_state",
+  "containers",
+  "ground_items",
+  "navigation_service",
+  "map_fog",
+  "map_layers",
+  "map_follow",
+  "room_persistence",
+  "room_neighbors",
+  "job_queue",
+  "goal_actions",
+  "dimension_life",
+  "dimension_sky",
+  "job_dependencies",
+  "job_stores",
+  "room_tools",
+  "room_wall_events",
+  "room_frame_links",
+  "trade_stack_data",
+  "subgrid_ease",
+  "mob_models",
+  "atmosphere",
+  "atmosphere_flows"
  ],
  "permissions": [
   "world.edit",
@@ -1864,13 +2672,18 @@
   "subgrids.turn": "world.edit",
   "subgrids.stop": "world.edit",
   "subgrids.set_collide": "world.edit",
+  "subgrids.set_ease": "world.edit",
   "signal.set": "world.edit",
+  "wireless.set": "world.edit",
+  "wireless.set_channel": "world.edit",
   "machines.insert": "world.edit",
   "machines.set_slot": "world.edit",
   "machines.extract": "world.edit",
   "machines.configure": "world.edit",
   "machines.drain": "world.edit",
   "components.set_block": "world.edit",
+  "fluids.heat": "world.edit",
+  "fluids.set_temperature": "world.edit",
   "transport.insert": "world.edit",
   "transport.extract": "world.edit",
   "transport.send": "world.edit",
@@ -1880,8 +2693,22 @@
   "plc.start": "world.edit",
   "plc.stop": "world.edit",
   "plc.set_vars": "world.edit",
+  "containers.insert": "world.edit",
+  "containers.extract": "world.edit",
+  "containers.move": "world.edit",
+  "containers.clear": "world.edit",
+  "drops.spawn": "players.items",
+  "drops.remove": "players.items",
   "npcs.place": "world.edit",
   "npcs.build": "world.edit",
+  "atmosphere.set": "world.edit",
+  "atmosphere.add": "world.edit",
+  "atmosphere.take": "world.edit",
+  "atmosphere.heat": "world.edit",
+  "atmosphere.transfer": "world.edit",
+  "atmosphere.set_flow": "world.edit",
+  "atmosphere.clear_flow": "world.edit",
+  "atmosphere.set_block": "world.edit",
   "players.teleport": "players.move",
   "players.damage": "players.affect",
   "players.heal": "players.affect",
@@ -1900,6 +2727,16 @@
   "npcs.remove": "mobs.control",
   "npcs.move_to": "mobs.control",
   "npcs.cancel": "mobs.control",
+  "ents.spawn": "mobs.control",
+  "ents.remove": "mobs.control",
+  "ents.move_to": "mobs.control",
+  "ents.cancel": "mobs.control",
+  "ents.give": "mobs.control",
+  "ents.take": "mobs.control",
+  "ents.equip": "mobs.control",
+  "ents.unequip": "mobs.control",
+  "ents.tame": "mobs.control",
+  "ents.untame": "mobs.control",
   "npcs.give": "mobs.control",
   "npcs.take": "mobs.control",
   "npcs.order": "mobs.control",
@@ -1934,6 +2771,9 @@
   "map.add_marker": "entities.edit",
   "map.update_marker": "entities.edit",
   "map.remove_marker": "entities.edit",
+  "map.reveal": "entities.edit",
+  "map.hide": "entities.edit",
+  "map.set_layer": "entities.edit",
   "needs.set": "entities.edit",
   "needs.add": "entities.edit",
   "needs.remove": "entities.edit",
@@ -1945,6 +2785,19 @@
   "life.breed": "entities.edit",
   "goals.assign": "entities.edit",
   "goals.unassign": "entities.edit",
+  "jobs.post": "entities.edit",
+  "jobs.claim": "entities.edit",
+  "jobs.take": "entities.edit",
+  "jobs.renew": "entities.edit",
+  "jobs.release": "entities.edit",
+  "jobs.done": "entities.edit",
+  "jobs.cancel": "entities.edit",
+  "jobs.set_priority": "entities.edit",
+  "jobs.set_data": "entities.edit",
+  "jobs.join": "entities.edit",
+  "jobs.leave": "entities.edit",
+  "jobs.add_store": "entities.edit",
+  "jobs.remove_store": "entities.edit",
   "skills.add_xp": "entities.edit",
   "skills.set_level": "entities.edit",
   "skills.unlock": "entities.edit",

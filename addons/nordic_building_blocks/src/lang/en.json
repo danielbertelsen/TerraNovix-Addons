@@ -2,6 +2,9 @@
   "format": 1,
   "locale": "en",
   "strings": {
+    "nordic_building_blocks.gate.needs_space": "The barn gate needs a clear 4 × 4 opening and two clear blocks to the north.",
+    "nordic_building_blocks.gate.reserved": "The barn gate needs this space to swing.",
+    "nordic_building_blocks.gate.storage_disabled": "World data storage is required to move this gate.",
     "itemcat.nordic_building_blocks.building": "Nordic Building Blocks",
     "block": {
       "nordic_building_blocks": {
@@ -18,7 +21,15 @@
         "tile_roof": "Terracotta Roof Tiles",
         "tile_ridge": "Terracotta Ridge Cap",
         "tile_eave": "Terracotta Eave",
-        "timber_bracket": "Timber Bracket"
+        "timber_bracket": "Timber Bracket",
+        "framed_window": "Framed Window (Test)",
+        "framed_window_muntins": "Framed Window with Muntins",
+        "framed_window_sill": "Framed Window with Sill",
+        "framed_window_complete": "Framed Window with Muntins and Sill",
+        "barn_gate": "Animated Barn Gate (4 × 4, Test)",
+        "barn_gate_closed": "Closed Barn Gate",
+        "barn_gate_moving": "Moving Barn Gate",
+        "barn_gate_barrier": "Barn Gate Barrier"
       }
     }
   }

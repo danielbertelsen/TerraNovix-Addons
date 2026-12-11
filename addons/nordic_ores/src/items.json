@@ -210,6 +210,12 @@
       "stack": 1,
       "inventory": "creative",
       "texture": "nordic_ores:debug_scanner"
+    },
+    {
+      "id": "nordic_ores:crushed_copper",
+      "color": "#bc7444",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_copper"
     }
   ]
 }

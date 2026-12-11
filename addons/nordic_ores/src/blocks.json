@@ -6223,6 +6223,52 @@
       "textures": {
         "all": "nordic_ores:fluorite_ore_basalt_rich"
       }
+    },
+    {
+      "id": "nordic_ores:machine_frame",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#60534a",
+      "textures": {
+        "all": "nordic_ores:machine_frame"
+      }
+    },
+    {
+      "id": "nordic_ores:crusher_controller",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#60534a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:crusher_controller"
+      }
+    },
+    {
+      "id": "nordic_ores:crusher_panel",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#60534a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:crusher_panel"
+      }
     }
   ]
 }

@@ -152,12 +152,14 @@
       "category": "nordic_building_blocks:building",
       "hardness": 2,
       "tool": "axe",
+      "color": "#b58b61",
       "material_variants": {
         "tag": "#base:planks",
         "inherit": [
           "hardness",
           "flammable",
-          "tool"
+          "tool",
+          "color"
         ]
       },
       "textures": {
@@ -348,6 +350,250 @@
       "material_variants": {"tag": "#base:planks", "inherit": ["hardness", "flammable", "tool"]},
       "textures": {"all": "{material}"},
       "collision": [[0.3125, 0, 0, 0.6875, 1, 0.16], [0.3125, 0.8, 0.16, 0.6875, 1, 0.94], [0.3125, 0.2, 0.16, 0.6875, 0.4, 0.38], [0.3125, 0.4, 0.24, 0.6875, 0.6, 0.62], [0.3125, 0.6, 0.45, 0.6875, 0.8, 0.84]]
+    },
+    {
+      "id": "nordic_building_blocks:framed_window",
+      "category": "nordic_building_blocks:building",
+      "shape": "boxes",
+      "transparent": "blend",
+      "hardness": 0.7,
+      "sound": "wood",
+      "boxes": [
+        [0, 0, 0.4921875, 1, 1, 0.5078125]
+      ],
+      "textures": {
+        "all": "base:planks_pale",
+        "north": "nordic_building_blocks:framed_window",
+        "south": "nordic_building_blocks:framed_window"
+      },
+      "icon": "nordic_building_blocks:framed_window"
+    },
+    {
+      "id": "nordic_building_blocks:framed_window_muntins",
+      "category": "nordic_building_blocks:building",
+      "shape": "boxes",
+      "transparent": "blend",
+      "hardness": 0.7,
+      "sound": "wood",
+      "boxes": [
+        [0, 0, 0.4921875, 1, 1, 0.5078125]
+      ],
+      "textures": {
+        "all": "base:planks_pale",
+        "north": "nordic_building_blocks:framed_window_muntins",
+        "south": "nordic_building_blocks:framed_window_muntins"
+      },
+      "icon": "nordic_building_blocks:framed_window_muntins",
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_building_blocks:framed_window",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "base:stick",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:framed_window_sill",
+      "category": "nordic_building_blocks:building",
+      "shape": "boxes",
+      "transparent": "blend",
+      "hardness": 0.7,
+      "sound": "wood",
+      "boxes": [
+        [0, 0.125, 0.4921875, 1, 1, 0.5078125],
+        [0, 0, 0.25, 1, 0.125, 0.75]
+      ],
+      "textures": {
+        "all": "base:planks_pale",
+        "north": "nordic_building_blocks:framed_window_sill",
+        "south": "nordic_building_blocks:framed_window_sill"
+      },
+      "icon": "nordic_building_blocks:framed_window_sill",
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_building_blocks:framed_window",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "base:spruce_planks_slab",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:framed_window_complete",
+      "category": "nordic_building_blocks:building",
+      "shape": "boxes",
+      "transparent": "blend",
+      "hardness": 0.7,
+      "sound": "wood",
+      "boxes": [
+        [0, 0.125, 0.4921875, 1, 1, 0.5078125],
+        [0, 0, 0.25, 1, 0.125, 0.75]
+      ],
+      "textures": {
+        "all": "base:planks_pale",
+        "north": "nordic_building_blocks:framed_window_complete",
+        "south": "nordic_building_blocks:framed_window_complete"
+      },
+      "icon": "nordic_building_blocks:framed_window_complete",
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_building_blocks:framed_window",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "base:stick",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "base:spruce_planks_slab",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:barn_gate",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "barn_gate_open",
+      "model_far": "barn_gate_open",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood",
+      "textures": {
+        "all": "nordic_building_blocks:barn_gate_spruce"
+      },
+      "collision": [
+        [
+          0.66,
+          0,
+          0.32,
+          1,
+          1,
+          0.68
+        ]
+      ],
+      "hit": [
+        [
+          0.6,
+          0,
+          0.26,
+          1,
+          1,
+          0.74
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:barn_gate_closed",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "barn_gate_closed",
+      "model_far": "barn_gate_closed",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood",
+      "textures": {
+        "all": "nordic_building_blocks:barn_gate_spruce"
+      },
+      "collision": [
+        [
+          0.66,
+          0,
+          0.32,
+          1,
+          1,
+          0.68
+        ]
+      ],
+      "hit": [
+        [
+          0.6,
+          0,
+          0.26,
+          1,
+          1,
+          0.74
+        ]
+      ],
+      "inventory": "none",
+      "drops": "nordic_building_blocks:barn_gate"
+    },
+    {
+      "id": "nordic_building_blocks:barn_gate_moving",
+      "category": "nordic_building_blocks:building",
+      "shape": "model",
+      "model": "barn_gate_moving",
+      "model_far": "barn_gate_moving",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood",
+      "textures": {
+        "all": "nordic_building_blocks:barn_gate_spruce"
+      },
+      "collision": [
+        [
+          0.66,
+          0,
+          0.32,
+          1,
+          1,
+          0.68
+        ]
+      ],
+      "hit": [
+        [
+          0.6,
+          0,
+          0.26,
+          1,
+          1,
+          0.74
+        ]
+      ],
+      "inventory": "none",
+      "drops": "nordic_building_blocks:barn_gate"
+    },
+    {
+      "id": "nordic_building_blocks:barn_gate_barrier",
+      "category": "nordic_building_blocks:building",
+      "inventory": "none",
+      "placeable": false,
+      "shape": "boxes",
+      "transparent": "blend",
+      "color": "#ffffff00",
+      "hardness": -1,
+      "boxes": [
+        [
+          0,
+          0,
+          0.44,
+          1,
+          1,
+          0.56
+        ]
+      ]
     }
   ]
 }

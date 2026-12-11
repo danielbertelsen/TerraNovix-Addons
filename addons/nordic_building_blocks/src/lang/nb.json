@@ -2,6 +2,9 @@
   "format": 1,
   "locale": "nb",
   "strings": {
+    "nordic_building_blocks.gate.needs_space": "Låveporten trenger ei fri åpning på 4 × 4 blokker og to frie blokker mot nord.",
+    "nordic_building_blocks.gate.reserved": "Låveporten trenger denne plassen for å svinge.",
+    "nordic_building_blocks.gate.storage_disabled": "Verdenslagring må være på for å bevege porten.",
     "itemcat.nordic_building_blocks.building": "Nordiske byggeblokker",
     "block": {
       "nordic_building_blocks": {
@@ -18,7 +21,15 @@
         "tile_roof": "Takstein i terrakotta",
         "tile_ridge": "Mønestein i terrakotta",
         "tile_eave": "Takfot i terrakotta",
-        "timber_bracket": "Trekonsoll"
+        "timber_bracket": "Trekonsoll",
+        "framed_window": "Vindu med karm (test)",
+        "framed_window_muntins": "Vindu med sprosser",
+        "framed_window_sill": "Vindu med vannbrett",
+        "framed_window_complete": "Vindu med sprosser og vannbrett",
+        "barn_gate": "Animert låveport (4 × 4, test)",
+        "barn_gate_closed": "Lukket låveport",
+        "barn_gate_moving": "Låveport i bevegelse",
+        "barn_gate_barrier": "Kollisjon for låveport"
       }
     }
   }

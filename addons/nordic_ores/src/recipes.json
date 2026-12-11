@@ -129,6 +129,57 @@
         "item": "nordic_ores:chromium_ingot",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_ores:craft_machine_frame",
+      "type": "shaped",
+      "pattern": [
+        "SI",
+        "IS"
+      ],
+      "key": {
+        "S": "base:stone",
+        "I": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_ores:machine_frame",
+        "count": 8
+      }
+    },
+    {
+      "id": "nordic_ores:craft_crusher_controller",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot",
+        "base:iron_ingot"
+      ],
+      "result": {
+        "item": "nordic_ores:crusher_controller",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_crusher_panel",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot"
+      ],
+      "result": {
+        "item": "nordic_ores:crusher_panel",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_copper",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_copper",
+      "time": 10,
+      "result": {
+        "item": "base:copper_ingot",
+        "count": 1
+      }
     }
   ]
 }

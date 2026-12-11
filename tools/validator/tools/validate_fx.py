@@ -19,7 +19,7 @@ from validate_skjema import _linje, _tabell, _toppfelt
 
 EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips"}
 FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow"}
-DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive"}
+DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}
 DEL_TALL = {"speed": (0, 8), "scale": (0.1, 4), "turn": (0, 3)}
 BEVEGELSE = {"spin": ("rpm", -600, 600), "slide": ("distance", -2, 2), "swing": ("degrees", 0, 180)}
 PARTIKKEL_FELT = {"id", "texture", "frames", "amount", "lifetime", "speed", "spread", "gravity", "size", "color", "end_color", "alpha", "additive", "drag", "rotate", "grow", "area"}

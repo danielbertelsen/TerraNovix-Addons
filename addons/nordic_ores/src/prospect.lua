@@ -1,7 +1,9 @@
 -- Prospecting tools. They read the real ore blocks around the player (loaded chunks only) in small boxes, a few per tick.
 --   hammer   16 blocks: the nearest ore, nothing else
 --   detector 32 blocks: every ore type found, with amount and distance
---   scanner  64 blocks: also direction (offset from you), depth range and amount
+--   scanner  64 blocks: also offset, depth range and amount
+-- Every result also says where the nearest one is relative to where the player looks (ahead/behind, left/right, up/down).
+-- The key "O" (prospect_target) while holding a tool opens a window to search for one ore only.
 local catalog = require("catalog")
 local PREFIX = "nordic_ores:"
 local MESSAGE = "nordic_ores.prospect"
@@ -16,7 +18,43 @@ local ORE_TAG = "#" .. PREFIX .. "ore_blocks"
 local known = {}
 for _, ore in ipairs(catalog.ores) do known[ore.id] = true end
 
+local HOSTS = { "stone", "deepstone", "granite", "slate", "basalt" }
+local WINDOW = "prospect_target"
+local KEY = "prospect_target"
+
 local jobs = {}
+local targets = {}   -- player id -> ore id (nil = every ore)
+
+tnx.register_key({ id = KEY, key = "O", text = MESSAGE .. ".key" })
+
+local function target_blocks(ore)
+    local list = {}
+    for _, host in ipairs(HOSTS) do
+        list[#list + 1] = PREFIX .. ore .. "_ore_" .. host
+        list[#list + 1] = PREFIX .. ore .. "_ore_" .. host .. "_rich"
+    end
+    return list
+end
+
+-- Direction relative to where the player looks: ahead/behind, left/right, up/down.
+local function relative(job, dx, dy, dz)
+    local fx, fz = job.fx, job.fz
+    local ahead = math.floor(dx * fx + dz * fz + 0.5)
+    local right = math.floor(dx * -fz + dz * fx + 0.5)
+    local function part(n, plus, minus)
+        if n > 0 then return plus, n elseif n < 0 then return minus, -n end
+        return "none", 0
+    end
+    local f, fn = part(ahead, "ahead", "behind")
+    local s, sn = part(right, "right", "left")
+    local v, vn = part(dy, "up", "down")
+    return MESSAGE .. ".dir." .. f .. "_" .. s .. "_" .. v, { ahead = fn, side = sn, height = vn }
+end
+
+local function tell_direction(job, e)
+    local key, args = relative(job, e.dx, e.dy, e.dz)
+    tnx.players.message(job.player, key, args)
+end
 
 local function ore_of(block)
     local id, rich = block:match("^nordic_ores:(%a+)_ore_%a+_rich$"), 2
@@ -54,16 +92,19 @@ local function finish(job)
         local f = found[1]
         tnx.players.message(job.player, MESSAGE .. "_near." .. f.id, {
             distance = string.format("%.0f", f.e.distance), dx = f.e.dx, dy = f.e.dy, dz = f.e.dz })
+        tell_direction(job, f.e)
     else
         for _, f in ipairs(found) do
             local e = f.e
             if job.mode == "list" then
                 tnx.players.message(job.player, MESSAGE .. "_list." .. f.id, {
                     count = e.count, distance = string.format("%.0f", e.distance) })
+                tell_direction(job, e)
             else
                 tnx.players.message(job.player, MESSAGE .. "_full." .. f.id, {
                     count = e.count, distance = string.format("%.0f", e.distance),
                     dx = e.dx, dy = e.dy, dz = e.dz, ymin = e.ymin, ymax = e.ymax })
+                tell_direction(job, e)
             end
         end
     end
@@ -103,11 +144,21 @@ tnx.on("item_used", function(event)
     for _, player in ipairs(tnx.players.list()) do
         if player.id == event.player then
             local x, y, z = math.floor(player.x), math.floor(player.y), math.floor(player.z)
+            local look = player.look or { x = 0, z = -1 }
+            local length = math.sqrt(look.x * look.x + look.z * look.z)
+            local fx, fz = 0, -1
+            if length > 0.01 then fx, fz = look.x / length, look.z / length end
+            local target = targets[player.id]
             jobs[player.id] = {
                 player = player.id, x = x, y = y, z = z, radius = tool.radius, mode = tool.mode,
-                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, unloaded = 0,
+                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, unloaded = 0, fx = fx, fz = fz,
+                filter = target and target_blocks(target) or { ORE_TAG },
             }
-            tnx.players.message(player.id, MESSAGE .. ".start", { radius = tool.radius })
+            if target then
+                tnx.players.message(player.id, MESSAGE .. ".start_target." .. target, { radius = tool.radius })
+            else
+                tnx.players.message(player.id, MESSAGE .. ".start", { radius = tool.radius })
+            end
             return
         end
     end
@@ -120,7 +171,7 @@ tnx.on("tick", function()
             if not b then break end
             job.index = job.index + 1
             local ok, r = pcall(tnx.world.scan, b[1], b[2], b[3], b[4], b[5], b[6],
-                { blocks = { ORE_TAG }, positions = true, max = 4096 })
+                { blocks = job.filter, positions = true, max = 4096 })
             if ok and r then absorb(job, r) end
         end
         if job.index > #job.boxes then
@@ -130,5 +181,38 @@ tnx.on("tick", function()
     end
 end)
 
-tnx.on("player_left", function(event) jobs[event.id] = nil end)
-tnx.on("world_stopping", function() jobs = {} end)
+-- Choosing what to look for: press the key (O by default) while holding a prospecting tool.
+local function open_targets(player)
+    local current = targets[player]
+    local widgets = { { type = "label", text = MESSAGE .. ".choose", size = 18 } }
+    widgets[#widgets + 1] = { type = "button", id = "all", text = MESSAGE .. ".target.all", enabled = current ~= nil }
+    for i, ore in ipairs(catalog.ores) do
+        widgets[#widgets + 1] = { type = "button", id = "ore_" .. ore.id, text = MESSAGE .. ".target." .. ore.id,
+            inline = (i - 1) % 4 ~= 0, enabled = current ~= ore.id }
+    end
+    tnx.ui.open(player, WINDOW, { title = MESSAGE .. ".choose_title", width = 560, widgets = widgets })
+end
+
+tnx.on("key_pressed", function(event)
+    if event.key ~= KEY then return end
+    local held = tnx.inventory.held(event.player)
+    if held and TOOLS[held.item] then open_targets(event.player) end
+end)
+
+tnx.on("ui_action", function(event)
+    if event.window ~= WINDOW then return end
+    local id = event.button or ""
+    if id == "all" then
+        targets[event.player] = nil
+        tnx.players.message(event.player, MESSAGE .. ".target_set.all")
+    else
+        local ore = id:match("^ore_(%a+)$")
+        if not ore or not known[ore] then return end
+        targets[event.player] = ore
+        tnx.players.message(event.player, MESSAGE .. ".target_set." .. ore)
+    end
+    tnx.ui.close(event.player, WINDOW)
+end)
+
+tnx.on("player_left", function(event) jobs[event.id] = nil; targets[event.id] = nil end)
+tnx.on("world_stopping", function() jobs, targets = {}, {} end)

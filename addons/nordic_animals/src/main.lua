@@ -1,6 +1,32 @@
 require("wolf_howl")
 require("reindeer_herd")
 
+-- Data-defined mobs are registered before GLB assets. Add the models after both are loaded.
+local animated_animals = {
+    { id = "nordic_animals:fox", walk_speed = 1.9 },
+    { id = "nordic_animals:wolf", walk_speed = 1.8 },
+    { id = "nordic_animals:reindeer", walk_speed = 1.65 },
+}
+for _, animal in ipairs(animated_animals) do
+    local ok, err = pcall(tnx.register_mob, {
+        id = animal.id,
+        model = {
+            id = animal.id,
+            walk_speed = animal.walk_speed,
+            animations = {
+                idle = "Idle",
+                walk = "Walk",
+                run = "Run",
+                attack = "Bite",
+                hurt = "Hit",
+            },
+        },
+    })
+    if not ok then
+        tnx.log("warn", "Using the box model for " .. animal.id .. ": " .. tostring(err))
+    end
+end
+
 local squirrel = "nordic_animals:squirrel"
 tnx.register_behavior{ id = "nordic_animals:squirrel_escape", interval = 0.2 }
 
@@ -14,23 +40,23 @@ local open_blocks = {
     ["air"] = true,
     ["base:tall_grass"] = true,
     ["base:fern"] = true,
-    ["nordiske_biomer:heather"] = true,
-    ["nordiske_biomer:bilberry"] = true,
-    ["nordiske_biomer:bilberry_picked"] = true,
-    ["nordiske_biomer:hazel"] = true,
-    ["nordiske_biomer:pine_sapling"] = true,
-    ["nordiske_biomer:spruce_sapling"] = true,
-    ["nordiske_biomer:birch_sapling"] = true,
-    ["nordiske_biomer:oak_sapling"] = true,
-    ["nordiske_biomer:oak_litter"] = true,
-    ["nordiske_biomer:pine_litter"] = true,
-    ["nordiske_biomer:spruce_litter"] = true,
-    ["nordiske_biomer:birch_litter"] = true,
-    ["nordiske_biomer:lavt_enggress"] = true,
-    ["nordiske_biomer:prestekrage"] = true,
-    ["nordiske_biomer:blaaklokke"] = true,
-    ["nordiske_biomer:rodklover"] = true,
-    ["nordiske_biomer:fjellsmelle"] = true,
+    ["nordic_biomes:heather"] = true,
+    ["nordic_biomes:bilberry"] = true,
+    ["nordic_biomes:bilberry_picked"] = true,
+    ["nordic_biomes:hazel"] = true,
+    ["nordic_biomes:pine_sapling"] = true,
+    ["nordic_biomes:spruce_sapling"] = true,
+    ["nordic_biomes:birch_sapling"] = true,
+    ["nordic_biomes:oak_sapling"] = true,
+    ["nordic_biomes:oak_litter"] = true,
+    ["nordic_biomes:pine_litter"] = true,
+    ["nordic_biomes:spruce_litter"] = true,
+    ["nordic_biomes:birch_litter"] = true,
+    ["nordic_biomes:short_meadow_grass"] = true,
+    ["nordic_biomes:oxeye_daisy"] = true,
+    ["nordic_biomes:harebell"] = true,
+    ["nordic_biomes:red_clover"] = true,
+    ["nordic_biomes:moss_campion"] = true,
     ["base:oak_leaves"] = true,
     ["base:spruce_needles"] = true,
     ["base:bush_leaves"] = true,
@@ -41,8 +67,8 @@ local function is_trunk(id)
 end
 
 local function is_open(id)
-    return id ~= nil and (open_blocks[id] or id:match("^nordiske_biomer:[%w_]+_leaves$")
-        or id:match("^nordiske_skoger:[%w_]+_leaves$"))
+    return id ~= nil and (open_blocks[id] or id:match("^nordic_biomes:[%w_]+_leaves$")
+        or tnx.world.has_tag(id, "#base:leaves"))
 end
 
 local function has_support(id)

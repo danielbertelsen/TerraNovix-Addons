@@ -2,14 +2,18 @@
   "format": 1,
   "id": "nordic_ores",
   "name": "Nordic Ores",
-  "version": "0.1.3",
-  "description": "Ore deposits, surface clues, hand mining and furnace smelting.",
+  "version": "0.2.4",
+  "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
   "category": "world",
-  "api": "1.30",
+  "api": "1.80",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
     "base"
   ],
-  "permissions": []
+  "permissions": [
+    "world.edit",
+    "players.items",
+    "events.cancel"
+  ]
 }

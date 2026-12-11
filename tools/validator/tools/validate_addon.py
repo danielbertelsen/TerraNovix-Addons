@@ -35,6 +35,7 @@ import validate_vindu  # noqa: E402
 import validate_vaeske  # noqa: E402
 import validate_grav  # noqa: E402
 import validate_miljo  # noqa: E402
+import validate_skjerm  # noqa: E402
 
 API = json.loads((HER / "addon_api.json").read_text(encoding="utf-8"))
 SPILL = (API["api"]["major"], API["api"]["minor"])
@@ -61,8 +62,8 @@ EGENSKAP = [("npcs.", "npcs"), ("chunks.", "chunk_holds"), ("data.", "addon_data
             ("register_damage_type", "damage_effects"), ("register_status_effect", "damage_effects"), ("damage.", "damage_effects"), ("effects.", "damage_effects"),
             ("inventory.get_held_state", "item_state"), ("inventory.set_held_state", "item_state"), ("items.state_data", "item_state"),
             ("register_extension_point", "extensions"), ("extend", "extensions"), ("extensions.", "extensions"), ("mods.version", "optional_depends"),
-            ("settings.", "addon_settings"), ("hud.", "hud"), ("register_key", "addon_keys"), ("ui.", "ui_windows"), ("fx.", "fx"), ("register_particle", "fx_models"), ("calendar.", "environment"), ("wind.", "environment"), ("climate.", "environment"), ("fluids.", "fluids"),
-            ("world.dig", "digging"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
+            ("settings.", "addon_settings"), ("hud.", "hud"), ("register_key", "addon_keys"), ("ui.", "ui_windows"), ("screens.", "screens"), ("fx.", "fx"), ("register_particle", "fx_models"), ("calendar.", "environment"), ("wind.", "environment"), ("climate.", "environment"), ("fluids.", "fluids"),
+            ("world.dig", "digging"), ("containers.", "containers"), ("drops.", "ground_items"), ("nav.", "navigation_service"), ("map.explored", "map_fog"), ("map.reveal", "map_fog"), ("map.hide", "map_fog"), ("map.exploration", "map_fog"), ("register_map_layer", "map_layers"), ("map.layers", "map_layers"), ("map.set_layer", "map_layers"), ("map.layer_shown", "map_layers"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
 IGNORER_PREFIKS = {"base", "tnx", "c", "http", "https", "file", "res", "user", "player", "mob", "npc", "group"}
 
 
@@ -258,6 +259,7 @@ def sjekk_addon(rot, f, navn):
             for k in v:
                 if k not in alle and not k.startswith("_"):
                     f.advar(fil, 0, "J03", f"ukjent felt \"{k}\" i toppen" + lua_sjekk.hjelp(k, alle))
+    validate_skjerm.sjekk_addon(data, filer, f)  # K01 til K03: skjermoppsett som data (screens/, docs/Skjermoppsett.md)
     egne = id_sjekk(data, modid, f)
     ref_sjekk(data, egne, modid, dep + valgfri, f)
     tekstur_sjekk(data, filer, modid, f)
@@ -294,6 +296,8 @@ def sjekk_addon(rot, f, navn):
                     namespaces.add(m.group(1))
     validate_vindu.sjekk_addon(vindu_fil, vindu_lytter, f, notify_fil, endret_lytter)  # U02 (API 1.36) og U03 (API 1.53)
     for fil, v in data.items():
+        if fil.startswith("screens/"):
+            continue  # skjermoppsett har "screen:<id>" og "accent:0.5", som ikke er id-er fra andre addoner
         namespaces |= set(re.findall(r'"#?([a-z][a-z0-9_]{1,31}):[a-z0-9_/.\-]+"', json.dumps(v)))
     for ns in sorted(namespaces - IGNORER_PREFIKS - {modid} - set(dep) - set(valgfri)):
         f.advar("mod.json", 0, "M12", f"refererer til \"{ns}:...\", men \"{ns}\" står ikke i depends eller optional_depends")
@@ -308,6 +312,15 @@ def sjekk_addon(rot, f, navn):
         f.info("mod.json", 0, "M13", f"bruker `tnx.{fn}`; legg gjerne \"{cap}\" i requires så et eldre spill gir en tydelig feil i stedet for en krasj")
     if any(x.startswith("before_") for x in re.findall(r'tnx\.on\(\s*"(before_[a-z_]+)"', "\n".join((rot / p).read_text(encoding="utf-8-sig") for p in filer if p.endswith(".lua")))) and "cancelable_events" not in krever:
         f.info("mod.json", 0, "M13", "har en `before_*`-hendelse; legg gjerne \"cancelable_events\" i requires")
+    # dublette komponenttyper: motoren avviser den andre med "a component type cannot be replaced"
+    sett = {}
+    for p in sorted(filer):
+        if not p.endswith(".lua"):
+            continue
+        for m in re.finditer(r'register_component_type\(\s*\{\s*id\s*=\s*"([^"]+)"', (rot / p).read_text(encoding="utf-8-sig")):
+            if m.group(1) in sett and sett[m.group(1)] != p:
+                f.feil(p, 0, "M14", f"komponenttypen \"{m.group(1)}\" er allerede registrert i {sett[m.group(1)]}")
+            sett.setdefault(m.group(1), p)
     return modid
 
 

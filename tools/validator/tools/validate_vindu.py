@@ -1,4 +1,4 @@
-"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, docs/Vinduer-fra-addons.md).
+"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, docs/Vinduer-fra-addons.md).
 Brukes av validate_addon.py.
 
 - U01 (feil): et element i en `widgets = { ... }`-liste har en feil som kan ses i koden: ukjent `type`, ukjent felt, et felt
@@ -11,7 +11,7 @@ import re
 
 from validate_skjema import FARGE, _linje, _tabell, _toppfelt
 
-TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list"}
+TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image"}
 FELLES = {"type", "id", "text", "args", "inline", "tab"}
 FELT = {"toggle", "slider", "choice", "text", "tabs", "list"}  # kan ha notify
 EGNE = {
@@ -24,7 +24,9 @@ EGNE = {
     "tabs": {"tabs", "value", "notify"},
     "list": {"rows", "height", "value", "search", "press", "placeholder", "notify"},
     "item": {"item", "count", "enabled"},
-    "map": {"center", "radius", "size", "markers"},
+    "map": {"center", "radius", "size", "markers", "fog", "frame"},
+    "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory"},
+    "image": {"image", "item", "width", "height"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
 
@@ -71,7 +73,7 @@ def sjekk_lua(tekst, fil, f):
                     hvor = "hører ikke til en " + typ if navn in alle else "er ukjent"
                     f.feil(fil, lin, "U01", f"ui.open: feltet \"{navn}\" {hvor} (en {typ} har {', '.join(sorted(FELLES | EGNE[typ]))})")
             idv = re.fullmatch(r"\"([^\"]*)\"", felt.get("id", ""))
-            if typ not in ("label", "map") and "id" not in felt:
+            if typ not in ("label", "map", "image") and "id" not in felt:
                 f.feil(fil, lin, "U01", f"ui.open: en {typ} trenger \"id\" (små bokstaver, tall og _)")
             elif idv and not ID.fullmatch(idv.group(1)):
                 f.feil(fil, lin, "U01", f"ui.open: id \"{idv.group(1)}\" må være 1-32 små bokstaver, tall og _")
@@ -85,6 +87,10 @@ def sjekk_lua(tekst, fil, f):
                 f.feil(fil, lin, "U01", "ui.open: et faneelement (tabs) trenger \"tabs\", en liste med 2-8 { id, text }")
             if typ == "tabs" and "tab" in felt:
                 f.feil(fil, lin, "U01", "ui.open: faneelementet (tabs) kan ikke selv stå på en fane (\"tab\")")
+            if typ == "image" and ("image" in felt) == ("item" in felt):
+                f.feil(fil, lin, "U01", "ui.open: et bilde (image) trenger nøyaktig én av \"image\" (tekstur-id) og \"item\" (gjenstand)")
+            if typ == "slots" and felt.get("inventory") == "true" and "accepts" not in felt:
+                f.feil(fil, lin, "U01", "ui.open: slots med inventory = true trenger \"accepts\" (gjenstandene som vises)")
             c = re.fullmatch(r"\"([^\"]*)\"", felt.get("color", ""))
             if c and not FARGE.fullmatch(c.group(1)):
                 f.feil(fil, lin, "U01", f"ui.open: color \"{c.group(1)}\" må være \"#rrggbb\" eller \"#rrggbbaa\"")

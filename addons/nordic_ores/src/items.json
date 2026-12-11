@@ -210,6 +210,102 @@
       "stack": 1,
       "inventory": "creative",
       "texture": "nordic_ores:debug_scanner"
+    },
+    {
+      "id": "nordic_ores:crushed_copper",
+      "color": "#bc7444",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_copper"
+    },
+    {
+      "id": "nordic_ores:crushed_iron",
+      "color": "#9a8f88",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_iron"
+    },
+    {
+      "id": "nordic_ores:crushed_tin",
+      "color": "#b6b8c2",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_tin"
+    },
+    {
+      "id": "nordic_ores:crushed_zinc",
+      "color": "#8fa7a6",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_zinc"
+    },
+    {
+      "id": "nordic_ores:crushed_lead",
+      "color": "#716d91",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_lead"
+    },
+    {
+      "id": "nordic_ores:crushed_silver",
+      "color": "#c6d3dd",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_silver"
+    },
+    {
+      "id": "nordic_ores:crushed_gold",
+      "color": "#e0b84a",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_gold"
+    },
+    {
+      "id": "nordic_ores:crushed_aluminium",
+      "color": "#a78e82",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_aluminium"
+    },
+    {
+      "id": "nordic_ores:crushed_nickel",
+      "color": "#a9a767",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_nickel"
+    },
+    {
+      "id": "nordic_ores:crushed_titanium",
+      "color": "#a0a5b7",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_titanium"
+    },
+    {
+      "id": "nordic_ores:crushed_tungsten",
+      "color": "#646675",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_tungsten"
+    },
+    {
+      "id": "nordic_ores:crushed_uranium",
+      "color": "#9cab53",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_uranium"
+    },
+    {
+      "id": "nordic_ores:crushed_lithium",
+      "color": "#b79ebc",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_lithium"
+    },
+    {
+      "id": "nordic_ores:crushed_cobalt",
+      "color": "#5675a5",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_cobalt"
+    },
+    {
+      "id": "nordic_ores:crushed_platinum",
+      "color": "#baccbf",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_platinum"
+    },
+    {
+      "id": "nordic_ores:crushed_chromium",
+      "color": "#6d8c83",
+      "stack": 64,
+      "texture": "nordic_ores:crushed_chromium"
     }
   ]
 }

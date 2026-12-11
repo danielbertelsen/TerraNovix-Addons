@@ -2,11 +2,11 @@
   "format": 1,
   "id": "nordic_animals",
   "name": "Nordic Animals",
-  "version": "0.2.7",
+  "version": "0.2.14",
   "description": "18 Nordic animals with natural spawning, flying birds, and herd behavior.",
-  "api": "1.46",
+  "api": "1.91",
   "runtime": "lua",
   "main": "main.lua",
-  "optional_depends": ["nordiske_biomer", "nordiske_skoger"],
+  "optional_depends": ["nordic_biomes"],
   "permissions": ["mobs.control", "data.store"]
 }

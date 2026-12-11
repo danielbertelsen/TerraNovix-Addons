@@ -129,6 +129,207 @@
         "item": "nordic_ores:chromium_ingot",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_ores:craft_machine_frame",
+      "type": "shaped",
+      "pattern": [
+        "SI",
+        "IS"
+      ],
+      "key": {
+        "S": "base:stone",
+        "I": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_ores:machine_frame",
+        "count": 8
+      }
+    },
+    {
+      "id": "nordic_ores:craft_crusher_controller",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot",
+        "base:iron_ingot"
+      ],
+      "result": {
+        "item": "nordic_ores:crusher_controller",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_crusher_panel",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot"
+      ],
+      "result": {
+        "item": "nordic_ores:crusher_panel",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_copper",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_copper",
+      "time": 10,
+      "result": {
+        "item": "base:copper_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_iron",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_iron",
+      "time": 10,
+      "result": {
+        "item": "base:iron_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_tin",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_tin",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tin_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_zinc",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_zinc",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:zinc_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_lead",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_lead",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lead_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_silver",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_silver",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:silver_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_gold",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_gold",
+      "time": 10,
+      "result": {
+        "item": "base:gold_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_aluminium",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_aluminium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:aluminium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_nickel",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_nickel",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:nickel_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_titanium",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_titanium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:titanium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_tungsten",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_tungsten",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tungsten_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_uranium",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_uranium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:uranium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_lithium",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_lithium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lithium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_cobalt",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_cobalt",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:cobalt_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_platinum",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_platinum",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:platinum_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_crushed_chromium",
+      "type": "smelting",
+      "input": "nordic_ores:crushed_chromium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:chromium_ingot",
+        "count": 1
+      }
     }
   ]
 }

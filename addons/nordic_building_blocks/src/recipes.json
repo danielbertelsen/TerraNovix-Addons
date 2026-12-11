@@ -188,6 +188,40 @@
       "station": "base:workbench",
       "ingredients": [{"item": "#base:planks", "count": 2}],
       "result": {"item": "nordic_building_blocks:timber_bracket", "count": 2}
+    },
+    {
+      "id": "nordic_building_blocks:framed_window",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:glass",
+          "count": 1
+        },
+        {
+          "item": "base:spruce_planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:framed_window",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:barn_gate",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:spruce_planks",
+          "count": 12
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:barn_gate",
+        "count": 1
+      }
     }
   ]
 }

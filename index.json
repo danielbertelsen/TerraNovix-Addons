@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-12T09:44:16Z",
+  "generated": "2026-12-12T09:49:07Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -72,6 +72,26 @@
       "versions": [
         "0.1.9",
         "0.2.5"
+      ]
+    },
+    {
+      "id": "nordic_machines",
+      "name": "Nordic Machines base",
+      "version": "0.1.0",
+      "description": "Shared machine parts for other addons: machine casings in tiers I-V, circuit boards, gears, motors, pipes, coils and wear parts.",
+      "api": "1.15",
+      "requires": [],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [],
+      "permissions": [],
+      "size": 52050,
+      "url": "releases/nordic_machines/nordic_machines-0.1.0.zip",
+      "sha256": "3724cf0adb1818ce40dcd5a713b36fe6ceb90c3daa2faa35f5f615bc56c49492",
+      "validated_api": "1.98",
+      "versions": [
+        "0.1.0"
       ]
     },
     {

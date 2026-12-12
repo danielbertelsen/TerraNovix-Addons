@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 98
+  "minor": 108
  },
  "functions": {
   "areas.create": {
@@ -1088,12 +1088,42 @@
   "mobs.spawn": {
    "register": false,
    "run": true,
-   "signature": "mobs.spawn(id, x, y, z)"
+   "signature": "mobs.spawn(id, x, y, z [, options])"
   },
   "mobs.list": {
    "register": false,
    "run": true,
    "signature": "mobs.list()"
+  },
+  "mobs.set_scale": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_scale(uid, scale)"
+  },
+  "mobs.remove": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.remove(uid)"
+  },
+  "mobs.set_type": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_type(uid, id)"
+  },
+  "mobs.set_data": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_data(uid, key, value)"
+  },
+  "mobs.set_behavior": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_behavior(uid, behavior, on)"
+  },
+  "mobs.follow": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.follow(uid, target [, options])"
   },
   "mobs.damage": {
    "register": false,
@@ -1314,6 +1344,21 @@
    "register": false,
    "run": true,
    "signature": "hud.list(player)"
+  },
+  "order": {
+   "register": true,
+   "run": false,
+   "signature": "order(id_or_list)"
+  },
+  "items.ordered": {
+   "register": false,
+   "run": true,
+   "signature": "items.ordered(id)"
+  },
+  "items.orders": {
+   "register": false,
+   "run": true,
+   "signature": "items.orders(id)"
   },
   "inventory.get_held_state": {
    "register": false,
@@ -1765,6 +1810,36 @@
    "run": true,
    "signature": "transport.pause_order(id, paused)"
   },
+  "paths.create": {
+   "register": false,
+   "run": true,
+   "signature": "paths.create(id, points [, { loop, smooth }])"
+  },
+  "paths.remove": {
+   "register": false,
+   "run": true,
+   "signature": "paths.remove(id)"
+  },
+  "paths.get": {
+   "register": false,
+   "run": true,
+   "signature": "paths.get(id)"
+  },
+  "paths.list": {
+   "register": false,
+   "run": true,
+   "signature": "paths.list()"
+  },
+  "paths.at": {
+   "register": false,
+   "run": true,
+   "signature": "paths.at(id, distance)"
+  },
+  "paths.nearest": {
+   "register": false,
+   "run": true,
+   "signature": "paths.nearest(id, x, y, z)"
+  },
   "permissions.has": {
    "register": false,
    "run": true,
@@ -1779,6 +1854,21 @@
    "register": false,
    "run": true,
    "signature": "permissions.all()"
+  },
+  "physics.block": {
+   "register": false,
+   "run": true,
+   "signature": "physics.block(block)"
+  },
+  "physics.sample": {
+   "register": false,
+   "run": true,
+   "signature": "physics.sample(x, y, z)"
+  },
+  "physics.submerged": {
+   "register": false,
+   "run": true,
+   "signature": "physics.submerged(id)"
   },
   "register_plc": {
    "register": true,
@@ -2143,12 +2233,12 @@
   "subgrids.move_to": {
    "register": false,
    "run": true,
-   "signature": "subgrids.move_to(id, { x, y, z, yaw, speed, turn_speed, accel, decel })"
+   "signature": "subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })"
   },
   "subgrids.move_by": {
    "register": false,
    "run": true,
-   "signature": "subgrids.move_by(id, { forward, left, up, turn, speed, turn_speed, accel, decel })"
+   "signature": "subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })"
   },
   "subgrids.turn": {
    "register": false,
@@ -2174,6 +2264,26 @@
    "register": false,
    "run": true,
    "signature": "subgrids.get(id)"
+  },
+  "subgrids.body": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity } | false)"
+  },
+  "subgrids.push": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.push(id, { fx, fy, fz, forward, up, right, yaw, pitch, roll })"
+  },
+  "subgrids.set_velocity": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_velocity(id, { x, y, z, yaw, pitch, roll })"
+  },
+  "subgrids.follow": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.follow(id, path, { speed, accel, decel, axles = { front, rear }, reverse, at })"
   },
   "subgrids.list": {
    "register": false,
@@ -2377,6 +2487,9 @@
   "subgrid_disassembled",
   "subgrid_arrived",
   "subgrid_stopped",
+  "subgrid_path_node",
+  "subgrid_path_end",
+  "subgrid_path_blocked",
   "player_joined",
   "player_left",
   "ui_action",
@@ -2407,6 +2520,8 @@
   "mob_away",
   "mob_hurt",
   "mob_killed",
+  "mob_removed",
+  "mob_used",
   "mob_think",
   "item_used",
   "block_used",
@@ -2645,7 +2760,23 @@
   "subgrid_ease",
   "mob_models",
   "atmosphere",
-  "atmosphere_flows"
+  "atmosphere_flows",
+  "ui_machine_slots",
+  "formed_models",
+  "subgrid_tilt",
+  "physics_env",
+  "subgrid_body",
+  "mob_scale",
+  "mob_data",
+  "mob_use",
+  "mob_follow",
+  "item_orders",
+  "empty_tags",
+  "subgrid_paths",
+  "cave_lakes",
+  "cave_decor",
+  "cave_structures",
+  "biome_priority"
  ],
  "permissions": [
   "world.edit",
@@ -2723,6 +2854,12 @@
   "mobs.steer": "mobs.control",
   "mobs.stand": "mobs.control",
   "mobs.kill": "mobs.control",
+  "mobs.set_scale": "mobs.control",
+  "mobs.remove": "mobs.control",
+  "mobs.set_type": "mobs.control",
+  "mobs.set_data": "mobs.control",
+  "mobs.set_behavior": "mobs.control",
+  "mobs.follow": "mobs.control",
   "npcs.create": "mobs.control",
   "npcs.remove": "mobs.control",
   "npcs.move_to": "mobs.control",

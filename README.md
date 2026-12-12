@@ -7,7 +7,8 @@ index.json                       generert av CI, aldri for hånd
 addons/<id>/src/                 addonens filer (mod.json øverst)
 addons/<id>/CHANGELOG.md         valgfritt
 releases/<id>/<id>-<versjon>.zip ferdige zip-er, bygges av CI, fjernes aldri
-docs/                            API-docs og planer
+docs/api/                        API-docs fra spillrepoet (liste, oversikt, endringslogg), kopiert av sync_validator
+docs/                            planer
 tools/bygg_indeks.py             sjekk, bygg og indeks
 tools/sync_validator.py          henter validatoren fra spillrepoet
 tools/validator/                 kopi av validate_addon.py med det den trenger
@@ -28,7 +29,7 @@ Validatoren er en kopi fra spillrepoet. Etter API-endringer i spillet:
 ```
 python tools/sync_validator.py /sti/til/terranovix
 ```
-og commit `tools/validator/` (commit-id-en står i `tools/validator/SPILL_COMMIT`). `--motor` (ekte mod-motor) kjøres ikke i CI ennå.
+og commit `tools/validator/` og `docs/api/` (commit-id-en står i `tools/validator/SPILL_COMMIT`). `--motor` (ekte mod-motor) kjøres ikke i CI ennå.
 
 ## `index.json`
 Format 1, se punkt 2 i planen. Feltene `url`, `sha256`, `size`, `validated_api` og `versions` fylles av CI; resten kopieres fra `mod.json`.

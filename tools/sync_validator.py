@@ -4,7 +4,7 @@
 Bruk:  python tools/sync_validator.py <sti til spillrepo-checkout>
 
 Kopierer tools/validate_*.py, lua_sjekk.py, addon_api.json, basens JSON (game/mods/base/*.json)
-og navnene på basens teksturer (tomme filer, bare navnene brukes). Kjør etter hver API-endring i
+og navnene på basens teksturer (tomme filer, bare navnene brukes). Kopierer også API-docs (API-liste, API-oversikt, API-endringslogg) til docs/api/. Kjør etter hver API-endring i
 spillet og commit resultatet. Skriver tools/validator/SPILL_COMMIT med commit-id-en det ble hentet fra.
 """
 import shutil
@@ -37,6 +37,12 @@ def main():
     tex.mkdir(parents=True)
     for p in (kilde / "game" / "assets" / "textures" / "base").glob("**/*.png"):
         (tex / p.name).touch()
+    # API-docs: generert liste, oversikt og endringslogg (links mellom dem peker til spillrepoet)
+    api = HER.parent / "docs" / "api"
+    api.mkdir(parents=True, exist_ok=True)
+    for navn in ("API-liste.md", "API-oversikt.md", "API-endringslogg.md"):
+        if (kilde / "docs" / navn).exists():
+            shutil.copy2(kilde / "docs" / navn, api / navn)
     try:
         c = subprocess.run(["git", "-C", str(kilde), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     except Exception:

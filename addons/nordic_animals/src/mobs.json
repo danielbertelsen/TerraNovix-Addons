@@ -29,6 +29,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "flee",
           "when": "hurt",
           "seconds": 7
@@ -1006,6 +1009,9 @@
         ]
       },
       "behaviors": [
+        {
+          "do": "nordic_animals:follow_mother"
+        },
         {
           "do": "avoid",
           "from": [
@@ -1989,6 +1995,9 @@
         ]
       },
       "behaviors": [
+        {
+          "do": "nordic_animals:follow_mother"
+        },
         {
           "do": "avoid",
           "from": [
@@ -3272,6 +3281,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "flee",
           "when": "hurt",
           "seconds": 6
@@ -4462,6 +4474,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "flee",
           "when": "hurt",
           "seconds": 5
@@ -5523,6 +5538,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "flee",
           "when": "hurt",
           "seconds": 5
@@ -6529,6 +6547,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "nordic_animals:squirrel_escape"
         },
         {
@@ -7518,6 +7539,9 @@
         ]
       },
       "behaviors": [
+        {
+          "do": "nordic_animals:follow_mother"
+        },
         {
           "do": "nordic_animals:reindeer_herd"
         },
@@ -8788,6 +8812,9 @@
       },
       "behaviors": [
         {
+          "do": "nordic_animals:follow_mother"
+        },
+        {
           "do": "hunt",
           "prey": [
             "player",
@@ -9863,6 +9890,9 @@
         ]
       },
       "behaviors": [
+        {
+          "do": "nordic_animals:follow_mother"
+        },
         {
           "do": "attack_melee",
           "when": "always",
@@ -15242,8 +15272,9 @@
       "habitat": {
         "biomes": [
           "base:tundra",
+          "#tundra",
           "#forest",
-          "base:swamp"
+          "#swamp"
         ],
         "group": [
           1,
@@ -15252,6 +15283,9 @@
         "weight": 1
       },
       "behaviors": [
+        {
+          "do": "nordic_animals:follow_mother"
+        },
         {
           "do": "retaliate",
           "damage": 7,

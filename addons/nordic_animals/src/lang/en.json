@@ -3,6 +3,7 @@
   "locale": "en",
   "name": "English",
   "strings": {
+    "nordic_animals.death.mother": "You were killed by a mother protecting her young",
     "mob.nordic_animals.fox": "Red fox",
     "mob.nordic_animals.hare": "Mountain hare",
     "mob.nordic_animals.red_deer": "Red deer",

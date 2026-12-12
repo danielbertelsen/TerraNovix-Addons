@@ -3,6 +3,7 @@
   "locale": "nb",
   "name": "Norsk bokmål",
   "strings": {
+    "nordic_animals.death.mother": "Du ble drept av en mor som forsvarte ungen sin",
     "mob.nordic_animals.fox": "Rødrev",
     "mob.nordic_animals.hare": "Fjellhare",
     "mob.nordic_animals.red_deer": "Hjort",

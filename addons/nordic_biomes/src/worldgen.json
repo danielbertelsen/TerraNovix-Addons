@@ -3544,9 +3544,361 @@
           "             "
         ]
       ]
+    },
+    {
+      "id": "nordic_biomes:mountain_birch",
+      "palette": {
+        "T": "nordic_biomes:birch_log",
+        "L": "nordic_biomes:birch_leaves",
+        "B": "nordic_biomes:birch_branch"
+      },
+      "anchor": [
+        3,
+        0,
+        3
+      ],
+      "rotate": true,
+      "mode": "soft",
+      "layers": [
+        [
+          "       ",
+          "       ",
+          "       ",
+          "   T   ",
+          "       ",
+          "       ",
+          "       "
+        ],
+        [
+          "       ",
+          "       ",
+          "       ",
+          "   T   ",
+          "       ",
+          "       ",
+          "       "
+        ],
+        [
+          "       ",
+          "       ",
+          "  L    ",
+          "   TB  ",
+          "   L   ",
+          "       ",
+          "       "
+        ],
+        [
+          "       ",
+          " LLL   ",
+          " LLLLL ",
+          " LLTBL ",
+          "  LLLL ",
+          "   L   ",
+          "       "
+        ],
+        [
+          "       ",
+          "       ",
+          "  LLL  ",
+          "  LLLL ",
+          "  LLL  ",
+          "       ",
+          "       "
+        ],
+        [
+          "       ",
+          "       ",
+          "       ",
+          "   L   ",
+          "       ",
+          "       ",
+          "       "
+        ]
+      ]
     }
   ],
   "biomes": [
+    {
+      "id": "nordic_biomes:hay_meadow",
+      "tags": [
+        "temperate",
+        "grassland",
+        "open"
+      ],
+      "temperature": [
+        0.4,
+        0.8
+      ],
+      "humidity": [
+        0.3,
+        0.7
+      ],
+      "mountains": [
+        0,
+        0.48
+      ],
+      "rarity": 0.5,
+      "scale": 0.003,
+      "height": {
+        "base": 7,
+        "amp": 5
+      },
+      "top": "nordic_biomes:meadow_turf",
+      "fill": "base:dirt",
+      "depth": 3,
+      "plants": [
+        {
+          "block": "nordic_biomes:oxeye_daisy",
+          "per256": 22
+        },
+        {
+          "block": "nordic_biomes:harebell",
+          "per256": 14
+        },
+        {
+          "block": "nordic_biomes:red_clover",
+          "per256": 24
+        },
+        {
+          "block": "base:tall_grass",
+          "per256": 6
+        },
+        {
+          "block": "nordic_biomes:short_meadow_grass",
+          "per256": 24
+        }
+      ]
+    },
+    {
+      "id": "nordic_biomes:hill_pasture",
+      "tags": [
+        "temperate",
+        "grassland",
+        "open"
+      ],
+      "temperature": [
+        0.15,
+        0.6
+      ],
+      "humidity": [
+        0.25,
+        0.75
+      ],
+      "mountains": [
+        0.25,
+        0.55
+      ],
+      "rarity": 0.6,
+      "scale": 0.0015,
+      "height": {
+        "base": 10,
+        "amp": 4
+      },
+      "top": "nordic_biomes:meadow_turf",
+      "fill": "base:dirt",
+      "depth": 3,
+      "speckle": [
+        {
+          "block": "base:stone",
+          "per256": 6
+        }
+      ],
+      "plants": [
+        {
+          "block": "base:tall_grass",
+          "per256": 6
+        },
+        {
+          "block": "nordic_biomes:oxeye_daisy",
+          "per256": 4
+        },
+        {
+          "block": "nordic_biomes:harebell",
+          "per256": 4
+        },
+        {
+          "block": "nordic_biomes:short_meadow_grass",
+          "per256": 26
+        }
+      ],
+      "trees": [
+        {
+          "structure": "nordic_biomes:birch",
+          "per4096": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_biomes:mountain_plateau",
+      "tags": [
+        "mountain",
+        "cold",
+        "open"
+      ],
+      "temperature": [
+        0.05,
+        0.65
+      ],
+      "humidity": [
+        0.08,
+        0.88
+      ],
+      "mountains": [
+        0.5,
+        0.68
+      ],
+      "rarity": 0.7,
+      "scale": 0.00125,
+      "height": {
+        "base": 48,
+        "amp": 2
+      },
+      "top": "base:grass",
+      "fill": "base:dirt",
+      "depth": 2,
+      "under": "base:gravel",
+      "under_depth": 2,
+      "cold": true,
+      "speckle": [
+        {
+          "block": "nordic_biomes:lichen_floor",
+          "per256": 90
+        },
+        {
+          "block": "nordic_biomes:lichen_scree",
+          "per256": 30
+        },
+        {
+          "block": "base:stone",
+          "per256": 8
+        }
+      ],
+      "plants": [
+        {
+          "block": "nordic_biomes:heather",
+          "per256": 10
+        },
+        {
+          "block": "nordic_biomes:moss_campion",
+          "per256": 6
+        }
+      ],
+      "trees": [
+        {
+          "structure": "nordic_biomes:mountain_birch",
+          "per4096": 3
+        }
+      ]
+    },
+    {
+      "id": "nordic_biomes:birch_hillside",
+      "temperature": [
+        0.12,
+        0.55
+      ],
+      "humidity": [
+        0.32,
+        0.75
+      ],
+      "rarity": 0.55,
+      "scale": 0.002,
+      "height": {
+        "base": 7,
+        "amp": 19
+      },
+      "top": "base:grass",
+      "fill": "base:dirt",
+      "depth": 2,
+      "under": "base:gravel",
+      "under_depth": 2,
+      "plants": [
+        {
+          "block": "base:tall_grass",
+          "per256": 20
+        },
+        {
+          "block": "base:fern",
+          "per256": 7
+        },
+        {
+          "block": "nordic_biomes:birch_litter",
+          "per256": 68
+        }
+      ],
+      "trees": [
+        {
+          "structure": "nordic_biomes:birch",
+          "per4096": 11
+        },
+        {
+          "structure": "nordic_biomes:birch_1",
+          "per4096": 10
+        },
+        {
+          "structure": "nordic_biomes:birch_2",
+          "per4096": 6
+        }
+      ],
+      "tags": [
+        "forest"
+      ],
+      "overhang": {
+        "amount": 0.25
+      }
+    },
+    {
+      "id": "nordic_biomes:oak_grove",
+      "temperature": [
+        0.5,
+        0.9
+      ],
+      "humidity": [
+        0.4,
+        0.85
+      ],
+      "rarity": 0.5,
+      "scale": 0.002,
+      "height": {
+        "base": 5,
+        "amp": 8
+      },
+      "top": "base:grass",
+      "fill": "base:dirt",
+      "depth": 2,
+      "under": "base:stone",
+      "under_depth": 2,
+      "plants": [
+        {
+          "block": "nordic_biomes:hazel",
+          "per256": 10
+        },
+        {
+          "block": "base:tall_grass",
+          "per256": 9
+        },
+        {
+          "block": "nordic_biomes:oak_litter",
+          "per256": 84
+        }
+      ],
+      "trees": [
+        {
+          "structure": "nordic_biomes:oak",
+          "per4096": 7
+        },
+        {
+          "structure": "nordic_biomes:oak_1",
+          "per4096": 6
+        },
+        {
+          "structure": "nordic_biomes:oak_2",
+          "per4096": 4
+        }
+      ],
+      "tags": [
+        "forest"
+      ]
+    },
     {
       "id": "nordic_biomes:pine_heath",
       "temperature": [
@@ -3554,10 +3906,10 @@
         0.62
       ],
       "humidity": [
-        0.1,
-        0.48
+        0.06,
+        0.5
       ],
-      "rarity": 0.32,
+      "rarity": 0.5,
       "scale": 0.002,
       "height": {
         "base": 6,
@@ -3601,6 +3953,54 @@
       "tags": [
         "forest"
       ]
+    },
+    {
+      "id": "nordic_biomes:highlands",
+      "tags": [
+        "mountain",
+        "cold",
+        "open"
+      ],
+      "temperature": [
+        0.05,
+        0.65
+      ],
+      "humidity": [
+        0.08,
+        0.88
+      ],
+      "mountains": [
+        0.67,
+        1
+      ],
+      "rarity": 0.58,
+      "scale": 0.0017,
+      "top": "nordic_biomes:mountain_rock",
+      "fill": "base:stone",
+      "depth": 3,
+      "speckle": [
+        {
+          "block": "nordic_biomes:lichen_scree",
+          "per256": 75
+        },
+        {
+          "block": "base:gravel",
+          "per256": 26
+        },
+        {
+          "block": "base:snow",
+          "per256": 12
+        }
+      ],
+      "plants": [
+        {
+          "block": "nordic_biomes:moss_campion",
+          "per256": 3
+        }
+      ],
+      "overhang": {
+        "amount": 0.5
+      }
     },
     {
       "id": "nordic_biomes:bilberry_spruce_forest",
@@ -3649,112 +4049,6 @@
         {
           "structure": "nordic_biomes:spruce_2",
           "per4096": 8
-        }
-      ],
-      "tags": [
-        "forest"
-      ]
-    },
-    {
-      "id": "nordic_biomes:birch_hillside",
-      "temperature": [
-        0.16,
-        0.5
-      ],
-      "humidity": [
-        0.38,
-        0.68
-      ],
-      "rarity": 0.32,
-      "scale": 0.002,
-      "height": {
-        "base": 7,
-        "amp": 19
-      },
-      "top": "base:grass",
-      "fill": "base:dirt",
-      "depth": 2,
-      "under": "base:gravel",
-      "under_depth": 2,
-      "plants": [
-        {
-          "block": "base:tall_grass",
-          "per256": 20
-        },
-        {
-          "block": "base:fern",
-          "per256": 7
-        },
-        {
-          "block": "nordic_biomes:birch_litter",
-          "per256": 68
-        }
-      ],
-      "trees": [
-        {
-          "structure": "nordic_biomes:birch",
-          "per4096": 11
-        },
-        {
-          "structure": "nordic_biomes:birch_1",
-          "per4096": 10
-        },
-        {
-          "structure": "nordic_biomes:birch_2",
-          "per4096": 6
-        }
-      ],
-      "tags": [
-        "forest"
-      ]
-    },
-    {
-      "id": "nordic_biomes:oak_grove",
-      "temperature": [
-        0.55,
-        0.81
-      ],
-      "humidity": [
-        0.45,
-        0.77
-      ],
-      "rarity": 0.32,
-      "scale": 0.002,
-      "height": {
-        "base": 5,
-        "amp": 8
-      },
-      "top": "base:grass",
-      "fill": "base:dirt",
-      "depth": 2,
-      "under": "base:stone",
-      "under_depth": 2,
-      "plants": [
-        {
-          "block": "nordic_biomes:hazel",
-          "per256": 10
-        },
-        {
-          "block": "base:tall_grass",
-          "per256": 9
-        },
-        {
-          "block": "nordic_biomes:oak_litter",
-          "per256": 84
-        }
-      ],
-      "trees": [
-        {
-          "structure": "nordic_biomes:oak",
-          "per4096": 7
-        },
-        {
-          "structure": "nordic_biomes:oak_1",
-          "per4096": 6
-        },
-        {
-          "structure": "nordic_biomes:oak_2",
-          "per4096": 4
         }
       ],
       "tags": [
@@ -3827,212 +4121,77 @@
       ],
       "mountains": [
         0,
-        0.55
+        0.67
       ]
     },
     {
-      "id": "nordic_biomes:highlands",
+      "id": "nordic_biomes:vidda",
       "tags": [
-        "mountain",
         "cold",
-        "open"
+        "snowy",
+        "open",
+        "tundra"
       ],
       "temperature": [
-        0.05,
-        0.65
+        0,
+        0.3
       ],
       "humidity": [
-        0.08,
-        0.88
-      ],
-      "mountains": [
-        0.67,
+        0,
         1
       ],
-      "rarity": 0.58,
-      "scale": 0.0017,
-      "top": "nordic_biomes:mountain_rock",
-      "fill": "base:stone",
-      "depth": 3,
-      "speckle": [
-        {
-          "block": "nordic_biomes:lichen_scree",
-          "per256": 75
-        },
-        {
-          "block": "base:gravel",
-          "per256": 26
-        },
-        {
-          "block": "base:snow",
-          "per256": 12
-        }
-      ],
-      "plants": [
-        {
-          "block": "nordic_biomes:moss_campion",
-          "per256": 3
-        }
-      ]
-    },
-    {
-      "id": "nordic_biomes:hill_pasture",
-      "tags": [
-        "temperate",
-        "grassland",
-        "open"
-      ],
-      "temperature": [
-        0.22,
-        0.55
-      ],
-      "humidity": [
-        0.31,
-        0.66
-      ],
-      "mountains": [
-        0.15,
-        0.59
-      ],
-      "rarity": 0.3,
-      "scale": 0.0015,
+      "rarity": 0.05,
+      "scale": 0.002,
       "height": {
         "base": 10,
-        "amp": 4
+        "amp": 6
       },
-      "top": "nordic_biomes:meadow_turf",
+      "cold": true,
+      "top": "base:grass",
       "fill": "base:dirt",
-      "depth": 3,
+      "depth": 2,
+      "under": "base:gravel",
+      "under_depth": 2,
       "speckle": [
         {
+          "block": "nordic_biomes:lichen_floor",
+          "per256": 70
+        },
+        {
           "block": "base:stone",
-          "per256": 6
+          "per256": 4
+        }
+      ],
+      "patches": [
+        {
+          "kind": "pool",
+          "block": "base:water",
+          "rim": "base:gravel",
+          "scale": 0.05,
+          "amount": 0.08,
+          "dip": 2
         }
       ],
       "plants": [
         {
-          "block": "base:tall_grass",
+          "block": "nordic_biomes:heather",
+          "per256": 14
+        },
+        {
+          "block": "nordic_biomes:moss_campion",
           "per256": 6
-        },
-        {
-          "block": "nordic_biomes:oxeye_daisy",
-          "per256": 4
-        },
-        {
-          "block": "nordic_biomes:harebell",
-          "per256": 4
         },
         {
           "block": "nordic_biomes:short_meadow_grass",
-          "per256": 26
+          "per256": 8
         }
       ],
       "trees": [
         {
-          "structure": "nordic_biomes:birch",
-          "per4096": 2
+          "structure": "nordic_biomes:mountain_birch",
+          "per4096": 5
         }
       ]
-    },
-    {
-      "id": "nordic_biomes:hay_meadow",
-      "tags": [
-        "temperate",
-        "grassland",
-        "open"
-      ],
-      "temperature": [
-        0.42,
-        0.76
-      ],
-      "humidity": [
-        0.4,
-        0.79
-      ],
-      "mountains": [
-        0,
-        0.48
-      ],
-      "rarity": 0.32,
-      "scale": 0.0025,
-      "height": {
-        "base": 7,
-        "amp": 5
-      },
-      "top": "nordic_biomes:meadow_turf",
-      "fill": "base:dirt",
-      "depth": 3,
-      "plants": [
-        {
-          "block": "nordic_biomes:oxeye_daisy",
-          "per256": 22
-        },
-        {
-          "block": "nordic_biomes:harebell",
-          "per256": 14
-        },
-        {
-          "block": "nordic_biomes:red_clover",
-          "per256": 24
-        },
-        {
-          "block": "base:tall_grass",
-          "per256": 6
-        },
-        {
-          "block": "nordic_biomes:short_meadow_grass",
-          "per256": 24
-        }
-      ]
-    },
-    {
-      "id": "nordic_biomes:mountain_plateau",
-      "tags": [
-        "mountain",
-        "cold",
-        "open"
-      ],
-      "temperature": [
-        0.05,
-        0.65
-      ],
-      "humidity": [
-        0.08,
-        0.88
-      ],
-      "mountains": [
-        0.50,
-        0.68
-      ],
-      "rarity": 0.58,
-      "scale": 0.00125,
-      "top": "nordic_biomes:mountain_rock",
-      "fill": "base:stone",
-      "depth": 3,
-      "speckle": [
-        {
-          "block": "nordic_biomes:lichen_scree",
-          "per256": 75
-        },
-        {
-          "block": "base:gravel",
-          "per256": 26
-        },
-        {
-          "block": "base:snow",
-          "per256": 12
-        }
-      ],
-      "plants": [
-        {
-          "block": "nordic_biomes:moss_campion",
-          "per256": 3
-        }
-      ],
-      "height": {
-        "base": 48,
-        "amp": 2
-      }
     }
   ],
   "biome_options": [
@@ -4123,6 +4282,122 @@
           "nordic_biomes:hay_meadow"
         ]
       }
+    },
+    {
+      "option": "nordic_biomes_vidda",
+      "default": true,
+      "off": {
+        "disable_biomes": [
+          "nordic_biomes:vidda"
+        ]
+      },
+      "on": {
+        "replace_biomes": {
+          "base:tundra": "nordic_biomes:vidda"
+        }
+      }
+    },
+    {
+      "option": "nordic_biomes_no_desert",
+      "default": true,
+      "on": {
+        "replace_biomes": {
+          "base:desert": "nordic_biomes:pine_heath"
+        }
+      }
+    }
+  ],
+  "caves": [
+    {
+      "id": "nordic_biomes:mountain_hall",
+      "shape": "hall",
+      "y_min": 135,
+      "y_max": 300,
+      "min_depth": 16,
+      "scale": 0.006,
+      "squash": 1.25,
+      "threshold": 0.66,
+      "biomes": [
+        "nordic_biomes:highlands",
+        "nordic_biomes:mountain_plateau",
+        "base:peaks"
+      ],
+      "option": "nordic_biomes_cave_mountain_hall"
+    },
+    {
+      "id": "nordic_biomes:ice_cave",
+      "shape": "tunnel",
+      "y_min": 200,
+      "y_max": 420,
+      "min_depth": 6,
+      "scale": 0.014,
+      "squash": 1.2,
+      "thickness": 0.003,
+      "wall": "base:ice",
+      "wall_width": 1,
+      "biomes": [
+        "nordic_biomes:highlands",
+        "base:peaks"
+      ],
+      "option": "nordic_biomes_cave_ice"
+    },
+    {
+      "id": "nordic_biomes:karst_cave",
+      "shape": "tunnel",
+      "y_min": 60,
+      "y_max": 135,
+      "min_depth": 8,
+      "scale": 0.016,
+      "squash": 1.6,
+      "thickness": 0.0025,
+      "wall": "nordic_biomes:marble",
+      "wall_width": 1,
+      "biomes": [
+        "#forest"
+      ],
+      "option": "nordic_biomes_cave_karst"
+    },
+    {
+      "id": "nordic_biomes:bog_spring",
+      "shape": "hall",
+      "y_min": 96,
+      "y_max": 126,
+      "min_depth": 6,
+      "scale": 0.025,
+      "squash": 1.5,
+      "threshold": 0.71,
+      "fill": "base:water",
+      "wall": "base:clay",
+      "wall_width": 1,
+      "biomes": [
+        "nordic_biomes:bog",
+        "base:swamp"
+      ],
+      "option": "nordic_biomes_cave_bog_spring"
+    },
+    {
+      "id": "nordic_biomes:giant_hall",
+      "shape": "hall",
+      "y_min": 50,
+      "y_max": 118,
+      "min_depth": 24,
+      "scale": 0.0045,
+      "squash": 1.15,
+      "threshold": 0.66,
+      "biomes": [
+        "nordic_biomes:pine_heath",
+        "nordic_biomes:bilberry_spruce_forest",
+        "nordic_biomes:birch_hillside",
+        "nordic_biomes:oak_grove",
+        "nordic_biomes:bog",
+        "nordic_biomes:highlands",
+        "nordic_biomes:hill_pasture",
+        "nordic_biomes:hay_meadow",
+        "nordic_biomes:mountain_plateau",
+        "nordic_biomes:vidda",
+        "base:plains"
+      ],
+      "option": "nordic_biomes_cave_giant_hall"
     }
   ]
 }

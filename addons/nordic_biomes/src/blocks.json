@@ -467,6 +467,71 @@
       "textures": {
         "all": "nordic_biomes:short_meadow_grass"
       }
+    },
+    {
+      "id": "nordic_biomes:marble",
+      "category": "natural",
+      "color": "#dcd8cf",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "textures": {
+        "all": "base:stone"
+      },
+      "tint": "#e4e0d8"
+    },
+    {
+      "id": "nordic_biomes:cave_moss",
+      "category": "natural",
+      "shape": "rounded",
+      "color": "#55704a",
+      "hardness": 0.9,
+      "tool": "pickaxe",
+      "textures": {
+        "top": "base:moss",
+        "side": "base:stone",
+        "bottom": "base:stone"
+      },
+      "tint": "#62804f",
+      "drops": "base:stone"
+    },
+    {
+      "id": "nordic_biomes:hanging_roots",
+      "category": "natural",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#7a5a3c",
+      "textures": {
+        "all": "base:reeds"
+      },
+      "tint": "#8a6a48",
+      "flammable": 30,
+      "burn": 30
+    },
+    {
+      "id": "nordic_biomes:icicle",
+      "category": "natural",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "color": "#cfe9ff",
+      "textures": {
+        "all": "base:ice"
+      },
+      "tint": "#e2f3ff"
+    },
+    {
+      "id": "nordic_biomes:dripstone",
+      "category": "natural",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "color": "#d6cfc2",
+      "textures": {
+        "all": "base:stone"
+      },
+      "tint": "#ddd5c6"
     }
   ]
 }

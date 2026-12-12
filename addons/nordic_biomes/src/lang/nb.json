@@ -55,9 +55,22 @@
     "biome.nordic_biomes.hill_pasture": "Setervoll",
     "setting.nordic_biomes_hay_meadow.label": "Slåtteeng",
     "biome.nordic_biomes.hay_meadow": "Slåtteeng",
-    "block.nordic_biomes.short_meadow_grass": "Lavt meadow_turf",
+    "block.nordic_biomes.short_meadow_grass": "Lavt enggress",
     "biome.nordic_biomes.mountain_plateau": "Fjellplatå",
     "mod.name": "Nordic Biomes",
-    "mod.description": "Nordiske skoger, bog, fjell, hill_pastureer og blomsterenger."
+    "mod.description": "Nordiske skoger, myrer, fjell, vidde, setervoller og blomsterenger, med huler og store haller under bakken.",
+    "biome.nordic_biomes.vidda": "Vidde",
+    "setting.nordic_biomes_vidda.label": "Vidde (i stedet for tundra)",
+    "setting.nordic_biomes_no_desert.label": "Furumo i stedet for ørken",
+    "setting.nordic_biomes_cave_mountain_hall.label": "Bergsaler inne i fjellet",
+    "setting.nordic_biomes_cave_ice.label": "Isgrotter i høyfjellet",
+    "setting.nordic_biomes_cave_karst.label": "Marmorgrotter under skogen",
+    "setting.nordic_biomes_cave_bog_spring.label": "Kildegrotter under myra",
+    "setting.nordic_biomes_cave_giant_hall.label": "Jotunsaler dypt under bakken",
+    "block.nordic_biomes.marble": "Marmor",
+    "block.nordic_biomes.cave_moss": "Hulemose",
+    "block.nordic_biomes.hanging_roots": "Hengende røtter",
+    "block.nordic_biomes.icicle": "Istapp",
+    "block.nordic_biomes.dripstone": "Dryppstein"
   }
 }

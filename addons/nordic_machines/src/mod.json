@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "nordic_machines",
+  "name": "Nordic Machines base",
+  "version": "0.1.0",
+  "description": "Shared machine parts for other addons: machine casings in tiers I-V, circuit boards, gears, motors, pipes, coils and wear parts.",
+  "category": "machines",
+  "api": "1.15",
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [
+    "base"
+  ],
+  "permissions": []
+}

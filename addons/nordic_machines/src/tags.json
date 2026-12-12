@@ -1,0 +1,203 @@
+{
+  "tags": {
+    "nordic_machines:steel": [
+      "nordic_machines:steel_ingot"
+    ],
+    "nordic_machines:rubber": [
+      "base:leather"
+    ],
+    "nordic_machines:insulation_fibre": [
+      "base:wool"
+    ],
+    "nordic_machines:family_casing": [
+      "nordic_machines:machine_casing_t1",
+      "nordic_machines:machine_casing_t2",
+      "nordic_machines:machine_casing_t3",
+      "nordic_machines:machine_casing_t4",
+      "nordic_machines:machine_casing_t5",
+      "nordic_machines:heat_resistant_casing",
+      "nordic_machines:reinforced_glass",
+      "nordic_machines:pipe_casing",
+      "nordic_machines:gearbox_casing",
+      "nordic_machines:vent_block",
+      "nordic_machines:radiator_block"
+    ],
+    "nordic_machines:family_circuit": [
+      "nordic_machines:circuit_board_t1",
+      "nordic_machines:circuit_board_t2",
+      "nordic_machines:circuit_board_t3",
+      "nordic_machines:circuit_board_t4",
+      "nordic_machines:circuit_board_t5"
+    ],
+    "nordic_machines:family_coil": [
+      "nordic_machines:coil_block_copper",
+      "nordic_machines:coil_block_gold",
+      "nordic_machines:coil_block_aurora"
+    ],
+    "nordic_machines:family_electric": [
+      "nordic_machines:magnet",
+      "nordic_machines:coil_copper",
+      "nordic_machines:capacitor",
+      "nordic_machines:battery_cell"
+    ],
+    "nordic_machines:family_electronics": [
+      "nordic_machines:vacuum_tube",
+      "nordic_machines:pcb_blank",
+      "nordic_machines:transistor",
+      "nordic_machines:microchip",
+      "nordic_machines:processor",
+      "nordic_machines:aurora_crystal",
+      "nordic_machines:aurora_processor",
+      "nordic_machines:sensor",
+      "nordic_machines:display_panel",
+      "nordic_machines:antenna"
+    ],
+    "nordic_machines:family_fluid": [
+      "nordic_machines:seal",
+      "nordic_machines:pipe_segment",
+      "nordic_machines:valve",
+      "nordic_machines:nozzle",
+      "nordic_machines:pump_impeller",
+      "nordic_machines:pressure_gauge"
+    ],
+    "nordic_machines:family_frame": [
+      "nordic_machines:machine_frame_t1",
+      "nordic_machines:machine_frame_t2",
+      "nordic_machines:machine_frame_t3"
+    ],
+    "nordic_machines:family_gear": [
+      "nordic_machines:gear_iron",
+      "nordic_machines:gear_steel",
+      "nordic_machines:gear_titanium"
+    ],
+    "nordic_machines:family_heat": [
+      "nordic_machines:insulation",
+      "nordic_machines:heating_element",
+      "nordic_machines:heat_sink",
+      "nordic_machines:cooling_fan"
+    ],
+    "nordic_machines:family_material": [
+      "nordic_machines:steel_ingot"
+    ],
+    "nordic_machines:family_mechanical": [
+      "nordic_machines:bolts",
+      "nordic_machines:spring",
+      "nordic_machines:chain",
+      "nordic_machines:drive_belt",
+      "nordic_machines:bearing",
+      "nordic_machines:piston"
+    ],
+    "nordic_machines:family_motor": [
+      "nordic_machines:electric_motor_small",
+      "nordic_machines:electric_motor_medium",
+      "nordic_machines:electric_motor_large"
+    ],
+    "nordic_machines:family_plate": [
+      "nordic_machines:plate_iron",
+      "nordic_machines:plate_copper",
+      "nordic_machines:plate_steel",
+      "nordic_machines:plate_aluminium",
+      "nordic_machines:plate_titanium",
+      "nordic_machines:plate_tungsten"
+    ],
+    "nordic_machines:family_rod": [
+      "nordic_machines:rod_iron",
+      "nordic_machines:rod_steel"
+    ],
+    "nordic_machines:family_wear": [
+      "nordic_machines:drill_bit_iron",
+      "nordic_machines:drill_bit_steel",
+      "nordic_machines:drill_bit_diamond",
+      "nordic_machines:drill_bit_tungsten",
+      "nordic_machines:saw_blade",
+      "nordic_machines:grinding_wheel",
+      "nordic_machines:filter_mesh",
+      "nordic_machines:crusher_jaw"
+    ],
+    "nordic_machines:family_wire": [
+      "nordic_machines:wire_copper",
+      "nordic_machines:wire_gold",
+      "nordic_machines:cable_insulated"
+    ],
+    "nordic_machines:parts": [
+      "nordic_machines:steel_ingot",
+      "nordic_machines:plate_iron",
+      "nordic_machines:plate_copper",
+      "nordic_machines:plate_steel",
+      "nordic_machines:plate_aluminium",
+      "nordic_machines:plate_titanium",
+      "nordic_machines:plate_tungsten",
+      "nordic_machines:rod_iron",
+      "nordic_machines:rod_steel",
+      "nordic_machines:wire_copper",
+      "nordic_machines:wire_gold",
+      "nordic_machines:cable_insulated",
+      "nordic_machines:insulation",
+      "nordic_machines:bolts",
+      "nordic_machines:gear_iron",
+      "nordic_machines:gear_steel",
+      "nordic_machines:gear_titanium",
+      "nordic_machines:spring",
+      "nordic_machines:chain",
+      "nordic_machines:drive_belt",
+      "nordic_machines:seal",
+      "nordic_machines:pipe_segment",
+      "nordic_machines:valve",
+      "nordic_machines:nozzle",
+      "nordic_machines:bearing",
+      "nordic_machines:piston",
+      "nordic_machines:pump_impeller",
+      "nordic_machines:pressure_gauge",
+      "nordic_machines:magnet",
+      "nordic_machines:coil_copper",
+      "nordic_machines:heating_element",
+      "nordic_machines:electric_motor_small",
+      "nordic_machines:electric_motor_medium",
+      "nordic_machines:electric_motor_large",
+      "nordic_machines:capacitor",
+      "nordic_machines:battery_cell",
+      "nordic_machines:heat_sink",
+      "nordic_machines:cooling_fan",
+      "nordic_machines:vacuum_tube",
+      "nordic_machines:pcb_blank",
+      "nordic_machines:transistor",
+      "nordic_machines:microchip",
+      "nordic_machines:processor",
+      "nordic_machines:aurora_crystal",
+      "nordic_machines:aurora_processor",
+      "nordic_machines:circuit_board_t1",
+      "nordic_machines:circuit_board_t2",
+      "nordic_machines:circuit_board_t3",
+      "nordic_machines:circuit_board_t4",
+      "nordic_machines:circuit_board_t5",
+      "nordic_machines:sensor",
+      "nordic_machines:display_panel",
+      "nordic_machines:antenna",
+      "nordic_machines:drill_bit_iron",
+      "nordic_machines:drill_bit_steel",
+      "nordic_machines:drill_bit_diamond",
+      "nordic_machines:drill_bit_tungsten",
+      "nordic_machines:saw_blade",
+      "nordic_machines:grinding_wheel",
+      "nordic_machines:filter_mesh",
+      "nordic_machines:crusher_jaw",
+      "nordic_machines:machine_casing_t1",
+      "nordic_machines:machine_casing_t2",
+      "nordic_machines:machine_casing_t3",
+      "nordic_machines:machine_casing_t4",
+      "nordic_machines:machine_casing_t5",
+      "nordic_machines:machine_frame_t1",
+      "nordic_machines:machine_frame_t2",
+      "nordic_machines:machine_frame_t3",
+      "nordic_machines:heat_resistant_casing",
+      "nordic_machines:reinforced_glass",
+      "nordic_machines:pipe_casing",
+      "nordic_machines:gearbox_casing",
+      "nordic_machines:vent_block",
+      "nordic_machines:radiator_block",
+      "nordic_machines:coil_block_copper",
+      "nordic_machines:coil_block_gold",
+      "nordic_machines:coil_block_aurora"
+    ]
+  }
+}

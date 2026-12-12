@@ -2,11 +2,11 @@
   "format": 1,
   "id": "nordic_animals",
   "name": "Nordic Animals",
-  "version": "0.3.0",
-  "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, and mothers that protect them.",
-  "api": "1.91",
+  "version": "0.4.0",
+  "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, mothers that protect them, and animals you can feed and tame.",
+  "api": "1.105",
   "runtime": "lua",
   "main": "main.lua",
   "optional_depends": ["nordic_biomes"],
-  "permissions": ["mobs.control", "data.store", "entities.edit", "players.affect"]
+  "permissions": ["mobs.control", "data.store", "entities.edit", "players.affect", "players.items"]
 }

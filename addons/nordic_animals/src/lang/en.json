@@ -3,6 +3,13 @@
   "locale": "en",
   "name": "English",
   "strings": {
+    "nordic_animals.feed.owned": "The animal trusts you now",
+    "nordic_animals.feed.grow": "The young one grows",
+    "nordic_animals.feed.not_ready": "The animal is not ready for young yet",
+    "nordic_animals.feed.love": "The animal is ready to mate",
+    "nordic_animals.feed.bred": "The animals got young",
+    "nordic_animals.feed.follow": "The animal follows you",
+    "nordic_animals.feed.stay": "The animal stays here",
     "nordic_animals.death.mother": "You were killed by a mother protecting her young",
     "mob.nordic_animals.fox": "Red fox",
     "mob.nordic_animals.hare": "Mountain hare",

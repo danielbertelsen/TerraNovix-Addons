@@ -29,7 +29,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "flee",
@@ -1010,7 +1016,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "avoid",
@@ -1996,7 +2008,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "avoid",
@@ -3281,7 +3299,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "flee",
@@ -4474,7 +4498,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "flee",
@@ -5538,7 +5568,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "flee",
@@ -6547,7 +6583,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "nordic_animals:squirrel_escape"
@@ -7540,7 +7582,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "nordic_animals:reindeer_herd"
@@ -8812,7 +8860,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "hunt",
@@ -9891,7 +9945,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "attack_melee",
@@ -15284,7 +15344,13 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:follow_mother"
+          "do": "follow",
+          "distance": 2,
+          "max": 32,
+          "run": true
+        },
+        {
+          "do": "nordic_animals:family"
         },
         {
           "do": "retaliate",

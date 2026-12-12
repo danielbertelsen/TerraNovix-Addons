@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.5.0 (krever API 1.101)
+- Knuseren tar malm fra andre addoner: bufferne er nå merkelappene `#nordic_ores:crushable` (inn) og `#nordic_ores:crushed_materials` (ut). En annen addon legger malmen og den knuste varen i merkelappene og registrerer en oppskrift på knuseren. Se `docs/Utvide-knuseren.md`.
+- Inngang har nå felles plass 32 for alle malmer, utgang 64 (før 16 og 32 per vare).
+- Maskinvinduet: plassene for inngang og utgang er bundet til maskinen (API 1.100). Motoren flytter tingene selv, så vinduet og luka kan ikke lenger ta det samme samtidig. Inventarplassene viser bare det maskinen bruker.
+- Formet knuser viser én modell i stedet for 27 blokker når du står nær (API 1.101). Modellen er en enkel plassholder (`src/models/crusher.glb`, lages av `tools/lag_knuser_modell.py`) med valser og svinghjul som snurrer når den jobber. Lukene syns ikke når konstruksjonen er formet, men virker som før.
+- Ikke spilltestet.
+
 ## 0.4.0
 - Ny felles maskinbase (`src/machine_base.lua`) som alle multiblokkmaskiner skal bruke: registrering, drift (aksel + strøm), luker, trygg demontering og standardvindu. Knuseren er nå bare en beskrivelse (`src/crusher.lua`).
 - Nytt maskinvindu: tilstand, kraftsone (rotasjon: RPM, Nm, W; strøm: V, A, W), fremdrift, inngangsplasser, utgangsplasser og ditt inventar. Dra malm fra inventaret inn, og knust malm ut. Knappene «Legg inn», «Ta tilbake» og «Ta ut» er borte.

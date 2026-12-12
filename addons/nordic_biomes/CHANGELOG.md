@@ -1,7 +1,7 @@
 # Nordic Biomes: endringer
 
 ## 0.5.0
-- Bruker API 1.108 (huler og biomer fra addoner). Krever spill med API 1.108 og rettelsen av core-bug 203 (huler med biomliste ble nesten borte og ulike etter chunk-rekkefølge).
+- Bruker API 1.108 (huler og biomer fra addoner). Krever spill med API 1.108 og rettelsen av core-bug 203 (TerraNovix PR 368; huler med biomliste ble nesten borte og ulike etter chunk-rekkefølge).
 - **Hulepynten er data** i stedet for Lua-krok: gulv, tak og pynt står i `caves` i `worldgen.json`. Verden lages raskere (kroken kostet ca. 1,45x), og pynten følger hulene:
   - Isgrotter: istak med istapper.
   - Marmorgrotter: marmorgulv og -tak med dryppstein opp og ned.
@@ -11,7 +11,7 @@
 - **Ny hule: rotgrotter** (valg «Rotgrotter under skog og eng», på): smale ganger nær overflaten under skog, myr og eng, med jordtak, hengende røtter og hulemose. Tar over røttene og mosen som kroken satte i grunnspillets huler.
 - **Strukturer i hulene:** trollskatt (kiste med gull, jern, kobber, kull og av og til diamant, lootabell `nordic_biomes:troll_hoard`) i bergsalene, og bjørnehi (mosebed med kvister og bregner) i hulene under skogen.
 - **`priority` på biomene** i stedet for rekkefølgen i lista: engene, fjellplatået, bjørkelia og eikelunden vinner der de passer. Snitt av tre verdener: slåtteeng 2,8 %, setervoll 3,0 %, fjellplatå 4,2 %, bjørkeli 4,4 %, eikelund 4,4 % av landet (før 2,0 / 1,6 / 2,4 / 3,7 / 3,6).
-- Testet med den ekte generatoren (`tests/generator_test.cpp`) på core main med rettelsen av bug 203, ikke spilltestet.
+- Testet med den ekte generatoren (`tests/generator_test.cpp`) på core main 7850887 (med PR 368), ikke spilltestet.
 
 ## 0.4.0
 - **Ny Vidde** (`vidda`): kald, åpen slette med lav, lyng, fjellsmelle, små tjern og lave fjellbjørker. Tar over grunnspillets tundra (valget «Vidde (i stedet for tundra)», på som standard).

@@ -15,4 +15,5 @@ bash tools/verdenskart/bygg.sh /sti/til/terranovix /tmp/nb_test addons/nordic_bi
 /tmp/nb_test /sti/til/terranovix addons/nordic_biomes/src
 ```
 
-**Merk (2026-12-12):** core main med API 1.108 har bug 203 (punkt 203 i core-oppgavelisten): huler med `biomes` blir nesten borte, og verden blir ulik etter chunk-rekkefølgen. Til rettelsen er i main, feiler hule- og rekkefølgedelene av testen mot main. Rettelsen er én linje i `native/src/core/terrain_caves.cpp` (`ModCaveNoise::begin`), beskrevet i punkt 203.
+
+Krever core med rettelsen av bug 203 (TerraNovix PR 368, i main fra 2026-12-12). Eldre core gir nesten ingen huler med `biomes` og ulik verden etter chunk-rekkefølgen.

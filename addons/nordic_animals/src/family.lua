@@ -4,7 +4,6 @@ local M = {
     MOTHER = "nordic_animals:mother", -- relasjon fra ungen til mora
     young = {},      -- [uid ungen] = uid mora (bare mens ungen er i stadiet "young")
     newborn = {},    -- [uid] = uid mora, ungen er nettopp født og venter på life.start
-    pending = {},    -- unger som er bestilt med mobs.spawn og ikke har kommet ennå
     mobs = {},       -- [uid] = siste rad fra mobs.list()
     listed_at = -1,
     now = 0,
@@ -38,7 +37,7 @@ function M.forget(uid)
 end
 
 function M.reset()
-    M.young, M.newborn, M.pending, M.mobs = {}, {}, {}, {}
+    M.young, M.newborn, M.mobs = {}, {}, {}
     M.listed_at, M.now = -1, 0
 end
 

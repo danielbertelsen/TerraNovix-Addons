@@ -13,6 +13,7 @@ end
 -- Etterlignet motor -----------------------------------------------------------------------------------------
 local handlers, mobs, next_uid, cycles, lives, relations = {}, {}, 1, {}, {}, {}
 local orders, damage_log, calendar, players = {}, {}, { season = "spring", seasons = true, day = 1, hour = 12 }, {}
+local owners, messages, taken, next_token = {}, {}, {}, 1
 local loaded = {}
 
 local function emit(name, e)
@@ -35,12 +36,21 @@ local function is_fertile(def, stage)
     return false
 end
 
-local function spawn(id, x, y, z, health)
-    local m = { uid = next_uid, id = id, x = x, y = y, z = z, health = health or 20, max_health = 20 }
+local function spawn(id, x, y, z, opts, token)
+    opts = opts or {}
+    local m = { uid = next_uid, id = id, x = x, y = y, z = z, health = 20, max_health = 20,
+        scale = opts.scale or 1, data = opts.data, off = {} }
     next_uid = next_uid + 1
     mobs[#mobs + 1] = m
-    emit("mob_spawned", { uid = m.uid, id = id, x = x, y = y, z = z })
+    emit("mob_spawned", { uid = m.uid, id = id, x = x, y = y, z = z, token = token,
+        mod = token and "nordic_animals" or nil, data = m.data, scale = m.scale })
     return m
+end
+
+local function off_list(m)
+    local out = {}
+    for what, off in pairs(m.off) do if off then out[#out + 1] = what end end
+    return #out > 0 and out or nil
 end
 
 tnx = {
@@ -54,7 +64,9 @@ tnx = {
     data = { get = function() end, set = function() end },
     calendar = { get = function() return calendar end },
     world = { get_block = function() return "base:air" end, has_tag = function() return false end },
+    inventory = { take = function(p, item, n) taken[#taken + 1] = { player = p, item = item, n = n } end },
     players = {
+        message = function(p, key) messages[#messages + 1] = key end,
         list = function() return players end,
         damage = function(id, amount, cause) damage_log[#damage_log + 1] = { player = id, amount = amount, cause = cause } end,
     },
@@ -62,10 +74,23 @@ tnx = {
         list = function()
             local out = {}
             for _, m in ipairs(mobs) do out[#out + 1] = { uid = m.uid, id = m.id, x = m.x, y = m.y, z = m.z,
-                health = m.health, max_health = m.max_health } end
+                health = m.health, max_health = m.max_health, scale = m.scale, data = m.data, follow = m.follow,
+                off = off_list(m) } end
             return out
         end,
-        spawn = function(id, x, y, z) spawn(id, x, y, z) end,
+        spawn = function(id, pos, opts)
+            local t = next_token
+            next_token = next_token + 1
+            spawn(id, pos.x, pos.y, pos.z, opts, t)
+            return t
+        end,
+        set_scale = function(uid, s) mob_of("mob:" .. uid).scale = s end,
+        set_behavior = function(uid, what, on) mob_of("mob:" .. uid).off[what] = not on end,
+        follow = function(uid, target)
+            local m = mob_of("mob:" .. uid)
+            if type(target) == "number" then target = "mob:" .. target end
+            m.follow = target
+        end,
         steer = function(uid, x, z, run) orders[uid] = { kind = "steer", x = x, z = z, run = run } end,
         stand = function(uid) orders[uid] = { kind = "stand" } end,
         damage = function(uid, amount) damage_log[#damage_log + 1] = { mob = uid, amount = amount } end,
@@ -90,6 +115,7 @@ tnx = {
             return { cycle = l.cycle, age = l.age, stage = stage, fertile = is_fertile(def, stage),
                 cooldown = l.cooldown, ended = def.lifespan and l.age >= def.lifespan or false }
         end,
+        set_age = function(ref, age) lives[ref].age = age; return true end,
         breed = function(a, b)
             local la, lb = lives[a], lives[b]
             if not la or not lb then return { ok = false, reason = "no_life" } end
@@ -102,6 +128,8 @@ tnx = {
         end,
     },
     entities = {
+        owner = function(ref) return owners[ref] end,
+        set_owner = function(ref, o) owners[ref] = o; return true end,
         relate = function(a, rel, b) relations[a .. "|" .. rel] = b end,
         relations = function(a, rel)
             local to = relations[a .. "|" .. rel]
@@ -180,18 +208,9 @@ check("ventetiden hindrer nye kull med en gang", #mobs == count)
 
 print("Mor og unge")
 local mother = mob_of(mother_ref)
-calf.x, calf.z = mother.x + 10, mother.z
-for _, fn in ipairs(handlers.mob_think) do
-    fn({ uid = calf.uid, id = calf.id, behavior = "nordic_animals:follow_mother", x = calf.x, y = calf.y, z = calf.z })
-end
-check("ungen langt unna løper mot mora", orders[calf.uid] and orders[calf.uid].kind == "steer" and orders[calf.uid].run
-    and math.abs(orders[calf.uid].x - mother.x) < 0.01)
-orders[cow1.uid] = nil
-for _, fn in ipairs(handlers.mob_think) do
-    fn({ uid = cow1.uid, id = cow1.id, behavior = "nordic_animals:follow_mother", x = cow1.x, y = cow1.y, z = cow1.z })
-end
-check("en voksen får ikke svar fra følg-mor", orders[cow1.uid] == nil)
-
+check("ungen er liten ved fødselen", calf.scale < 0.6)
+check("ungen følger mora (motorens follow)", calf.follow == mother_ref)
+check("elgkalven har gjengjeldelse og angrep av", calf.off.retaliate and calf.off.attack_melee)
 players[1] = { id = 1, x = calf.x + 1, y = calf.y, z = calf.z }
 family.listed_at = -1
 emit("mob_hurt", { uid = calf.uid, id = calf.id, x = calf.x, y = calf.y, z = calf.z, health = 10, cause = "player", player = 1 })
@@ -228,10 +247,15 @@ end
 
 print("Vokse opp og alderdom")
 if calf then
+    lives["mob:" .. calf.uid].age = species.get(calf.id).young / 2
+    run(2.5)
+    check("halvveis i ungdomstiden er ungen omtrent 0.75 stor", math.abs(calf.scale - 0.75) < 0.06)
     tnx.life.get("mob:" .. calf.uid)
     lives["mob:" .. calf.uid].age = species.get(calf.id).young + 1
     run(2.5)
-    check("kalven blir voksen og slutter å følge mora", family.young[calf.uid] == nil)
+    check("kalven blir voksen og slutter å følge mora", family.young[calf.uid] == nil and calf.follow == nil)
+    check("voksen kalv har full størrelse og atferdene tilbake", calf.scale == 1 and not calf.off.retaliate
+        and not calf.off.attack_melee)
     lives["mob:" .. calf.uid].age = species.get(calf.id).lifespan
     emit("life_ended", { ref = "mob:" .. calf.uid, cycle = calf.id, age = species.get(calf.id).lifespan })
     check("et dyr som når levetiden dør", mob_of("mob:" .. calf.uid) == nil)
@@ -244,6 +268,41 @@ run(2.5)
 local wn = #mobs
 run(600)
 check("ulver stopper å få unger ved taket (6 innen 32 blokker)", #mobs == wn)
+
+print("Mating og tamdyr")
+local g1 = spawn("nordic_animals:goat", 500, 64, 0)
+local g2 = spawn("nordic_animals:goat", 502, 64, 0)
+run(2.5)
+calendar.season = "autumn"
+local function use(m, item)
+    for _, fn in ipairs(handlers.mob_used) do
+        fn({ player = 1, uid = m.uid, id = m.id, item = item, count = 1, x = m.x, y = m.y, z = m.z })
+    end
+end
+local goats = #mobs
+use(g1, "base:wheat")
+check("mat tas fra inventaret", taken[#taken] and taken[#taken].item == "base:wheat")
+check("den som mater blir eier", owners["mob:" .. g1.uid] == "player:1")
+check("én matet geit gir ingen unger", #mobs == goats)
+use(g2, "base:apple")
+check("to matede geiter får unger med en gang, også om høsten", #mobs > goats)
+local kid = mobs[#mobs]
+run(2.5)
+local before_age = lives["mob:" .. kid.uid].age
+use(kid, "base:wheat")
+check("mat til en unge gjør den eldre", lives["mob:" .. kid.uid].age > before_age + 100)
+use(g1, "base:wheat")
+check("en geit med ventetid blir ikke klar", messages[#messages] == "nordic_animals.feed.not_ready")
+use(g1, "")
+check("tom hånd: geita følger eieren", g1.follow == "player:1")
+use(g1, "")
+check("tom hånd igjen: geita blir", g1.follow == nil)
+use(g2, "base:raw_meat")
+check("feil mat gjør ingenting", taken[#taken].item ~= "base:raw_meat")
+local hare = spawn("nordic_animals:hare", 600, 64, 0)
+local n_taken = #taken
+use(hare, "base:wheat")
+check("ville dyr uten food kan ikke mates", #taken == n_taken)
 
 print(failures == 0 and "ALT OK" or (failures .. " FEIL"))
 if failures > 0 then error(failures .. " feil", 0) end

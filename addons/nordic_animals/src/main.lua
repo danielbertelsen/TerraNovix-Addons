@@ -2,6 +2,7 @@ require("wolf_howl")
 require("reindeer_herd")
 require("life")
 require("mother")
+require("feed")
 
 -- Data-defined mobs are registered before GLB assets. Add the models after both are loaded.
 local animated_animals = {

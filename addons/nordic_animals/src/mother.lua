@@ -1,13 +1,9 @@
--- Mor og unge: ungen holder seg ved mora og løper etter henne, og når ungen blir skadet, går en mor av en
--- forsvarsart (ulv, isbjørn, elg) til angrep på den som gjorde det. Andre mødre flykter med ungene.
+-- Mor og unge: når ungen blir skadet, går en mor av en forsvarsart (ulv, isbjørn, elg) til angrep på den som
+-- gjorde det. Andre mødre flykter, og ungene følger etter (motorens follow).
 local species = require("species")
 local family = require("family")
 local herd = require("reindeer_herd")
 
-local follow_id = "nordic_animals:follow_mother"
-local near = 2.5           -- nærmere enn dette står ungen stille ved mora
-local run_from = 8         -- lenger unna enn dette løper ungen
-local order_seconds = 1.2
 local defend_seconds = 10  -- så lenge mora jager angriperen
 local defend_radius = 24   -- lenger unna gir hun opp
 local flee_seconds = 6
@@ -17,22 +13,9 @@ local defending = {}       -- [uid mora] = { player | mob, until_time, cooldown,
 local fleeing = {}         -- [uid mora] = { dx, dz, until_time }
 local elapsed = 0
 
-tnx.register_behavior({ id = follow_id, interval = 1 })
-
--- Ungen spør hva den skal gjøre. Voksne og unger uten mor får ikke svar og går videre til neste atferd.
-tnx.on("mob_think", function(e)
-    if e.behavior ~= follow_id then return end
-    local mother_uid = family.young[e.uid]
-    if not mother_uid then return end
-    local mother = family.list(0.5)[mother_uid]
-    if not mother then return end
-    local d2 = family.dist2(e, mother)
-    if fleeing[mother_uid] or defending[mother_uid] or d2 > near * near then
-        tnx.mobs.steer(e.uid, mother.x, mother.z, fleeing[mother_uid] ~= nil or d2 > run_from * run_from, order_seconds)
-    else
-        tnx.mobs.stand(e.uid, order_seconds)
-    end
-end)
+-- Ungen følger mora med motorens `follow` (API 1.105, se life.lua). Atferden under er bare plassen i `behaviors`
+-- der ordrene fra mobs.steer (forsvar og flukt her, flokken i reindeer_herd.lua) virker; den svarer aldri på mob_think.
+tnx.register_behavior({ id = "nordic_animals:family", interval = 5 })
 
 local function attacker_of(e, mobs)
     if e.cause == "player" and e.player and e.player > 0 then

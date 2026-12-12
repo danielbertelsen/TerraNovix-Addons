@@ -3,6 +3,13 @@
   "locale": "nb",
   "name": "Norsk bokmål",
   "strings": {
+    "nordic_animals.feed.owned": "Dyret stoler på deg nå",
+    "nordic_animals.feed.grow": "Ungen vokser",
+    "nordic_animals.feed.not_ready": "Dyret er ikke klart for unger ennå",
+    "nordic_animals.feed.love": "Dyret er klart til å pare seg",
+    "nordic_animals.feed.bred": "Dyrene fikk unger",
+    "nordic_animals.feed.follow": "Dyret følger deg",
+    "nordic_animals.feed.stay": "Dyret blir her",
     "nordic_animals.death.mother": "Du ble drept av en mor som forsvarte ungen sin",
     "mob.nordic_animals.fox": "Rødrev",
     "mob.nordic_animals.hare": "Fjellhare",

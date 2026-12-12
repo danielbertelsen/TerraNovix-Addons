@@ -6,8 +6,12 @@
 --   state, a power zone (RPM / Nm / W for a shaft, V / A / W for electricity), progress,
 --   input slots, output slots and the player's inventory (drag items between them), Auto/Off.
 --
+-- The buffers are two #tags (API 1.98): every member of input_tag is an input buffer and every member of output_tag an
+-- output buffer, also members that other addons add later with tnx.add_to_tag. The slots in the window are bound to
+-- those buffers (API 1.100), so the engine moves the real items; nothing is mirrored here.
+--
 -- local base = require("machine_base")
--- base.define({ id, text, controller, panel, pattern, key, inputs, outputs, input_tag, output_tag, recipes,
+-- base.define({ id, text, controller, panel, pattern, key, input_tag, output_tag, recipes, formed_model,
 --               shaft = { rpm, torque, min_rpm }, electric = { rate, voltage }, fx, capacity_in, capacity_out })
 local PREFIX = "nordic_ores:"
 local POWER = PREFIX .. "power"
@@ -70,24 +74,6 @@ local function can_use(def, player, pos)
     return false
 end
 
-local function online(player)
-    for _, p in ipairs(tnx.players.list()) do
-        if p.id == player then return true end
-    end
-    return false
-end
-
--- Give items to a player, or drop them at the panel when that fails.
-local function hand_back(player, pos, item, count)
-    if count <= 0 then return end
-    if online(player) then
-        tnx.inventory.give(player, item, count)
-    else
-        local panel = panel_position(pos)
-        tnx.items.drop(item, count, panel.x + 0.5, panel.y + 1, panel.z + 0.5)
-    end
-end
-
 local function close(player)
     local s = sessions[player]
     sessions[player] = nil
@@ -121,13 +107,36 @@ local function power_widgets(def, s, info)
     }, label .. ":" .. (args.power or 0)
 end
 
-local function slot_items(list, buffers)
-    local items = {}
-    for i, entry in ipairs(list) do
-        local b = buffers[entry]
-        if b and b.amount > 0 then items[#items + 1] = { slot = i, item = entry, count = math.floor(b.amount) } end
+local function is_role(buffer, role)
+    return buffer.role == role or buffer.role == "both"
+end
+
+-- The machine's input and output buffers right now (tag members from every addon), sorted by id.
+local function buffer_ids(info)
+    local inputs, outputs = {}, {}
+    for id, b in pairs(info.buffers or {}) do
+        if is_role(b, "input") then inputs[#inputs + 1] = id end
+        if is_role(b, "output") then outputs[#outputs + 1] = id end
     end
-    return items
+    table.sort(inputs)
+    table.sort(outputs)
+    return inputs, outputs
+end
+
+local function slot_count(n) return math.max(1, math.min(n, 8)) end
+
+-- What the inventory slots show: at most 32 ids (the engine's limit). With more buffers than that (other addons'
+-- ores), the outputs the machine holds and the inputs the player has come first, so those can always be dragged.
+local function bag_ids(player, info, inputs, outputs)
+    local list, seen = {}, {}
+    local function add(id)
+        if #list < 32 and not seen[id] then seen[id] = true; list[#list + 1] = id end
+    end
+    for _, id in ipairs(outputs) do if info.buffers[id].amount >= 1 then add(id) end end
+    for _, id in ipairs(inputs) do if (tnx.inventory.count(player, id) or 0) > 0 then add(id) end end
+    for _, id in ipairs(inputs) do add(id) end
+    for _, id in ipairs(outputs) do add(id) end
+    return list
 end
 
 local function render(player, force)
@@ -144,11 +153,12 @@ local function render(player, force)
     local power, power_sig = power_widgets(def, s, info)
     local parts = { state, progress, tostring(info.formed), power_sig, info.manual or "",
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0 }
-    for _, id in ipairs(def.all_items) do
-        local b = info.buffers[id]
-        parts[#parts + 1] = b and b.amount or 0
-    end
-    for _, id in ipairs(def.all_items) do parts[#parts + 1] = tnx.inventory.count(player, id) or 0 end
+    local inputs, outputs = buffer_ids(info)
+    local all = {}
+    for _, id in ipairs(inputs) do all[#all + 1] = id end
+    for _, id in ipairs(outputs) do all[#all + 1] = id end
+    for _, id in ipairs(all) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
+    for _, id in ipairs(all) do parts[#parts + 1] = tnx.inventory.count(player, id) or 0 end
     local signature = table.concat(parts, "/")
     if not force and signature == s.signature then return end
     s.signature = signature
@@ -170,37 +180,20 @@ local function render(player, force)
             color = "#e7b36a", size = 24 }
         widgets[#widgets + 1] = { type = "label", text = M.TEXT .. "progress", inline = true, args = { percent = progress } }
         widgets[#widgets + 1] = { type = "label", text = M.TEXT .. "input", size = 15, color = "#a99d8d" }
-        widgets[#widgets + 1] = { type = "slots", id = "input", size = #def.inputs, columns = 8, max = def.capacity_in,
-            accepts = def.inputs, items = slot_items(def.inputs, info.buffers) }
+        widgets[#widgets + 1] = { type = "slots", id = "input", size = slot_count(#inputs), columns = 8,
+            machine = { x = s.x, y = s.y, z = s.z, buffers = { def.input_tag } } }
         widgets[#widgets + 1] = { type = "label", text = M.TEXT .. "output", size = 15, color = "#a99d8d" }
-        widgets[#widgets + 1] = { type = "slots", id = "output", size = #def.outputs, columns = 8, max = def.capacity_out,
-            can_put = false, items = slot_items(def.outputs, info.buffers) }
+        widgets[#widgets + 1] = { type = "slots", id = "output", size = slot_count(#outputs), columns = 8, can_put = false,
+            machine = { x = s.x, y = s.y, z = s.z, buffers = { def.output_tag } } }
         widgets[#widgets + 1] = { type = "label", text = M.TEXT .. "inventory", size = 15, color = "#a99d8d" }
-        widgets[#widgets + 1] = { type = "slots", id = "bag", size = #def.all_items, columns = 8, inventory = true,
-            accepts = def.all_items }
+        local bag = bag_ids(player, info, inputs, outputs)
+        widgets[#widgets + 1] = { type = "slots", id = "bag", size = math.max(8, math.min(#bag, 24)), columns = 8,
+            inventory = true, accepts = bag }
         widgets[#widgets + 1] = { type = "button", id = "auto", text = M.TEXT .. "auto", enabled = info.manual == "off" }
         widgets[#widgets + 1] = { type = "button", id = "off", text = M.TEXT .. "off", inline = true,
             enabled = info.manual ~= "off" }
     end
     tnx.ui.open(player, def.window, { title = def.text .. "title", width = 600, widgets = widgets })
-end
-
--- A drag in the window. The engine has already moved the items in or out of the player's inventory when the bag is
--- involved; here the machine's buffers follow. Whatever the machine cannot take or give is evened out with the player.
-local function on_move(def, s, e)
-    local from, to = e.from.field, e.to.field
-    local item, count = e.item, e.count or 0
-    if from == "bag" and to == "input" then
-        local put = tnx.machines.insert(s.x, s.y, s.z, item, count) or 0
-        hand_back(e.player, s, item, count - put)
-    elseif from == "input" and to == "bag" or from == "output" and to == "bag" then
-        local got = tnx.machines.extract(s.x, s.y, s.z, item, count) or 0
-        if got < count then
-            -- The machine used or passed on some of it meanwhile: take back what the player got too much.
-            tnx.inventory.take(e.player, item, count - got)
-        end
-    end
-    render(e.player, true)
 end
 
 -- Items between hatches and the machine, every half second.
@@ -216,8 +209,10 @@ local function run_hatches(def, x, y, z)
         end
         if block == INPUT_HATCH then
             local contents = tnx.transport.contents(b.x, b.y, b.z)
+            local info = tnx.machines.info(x, y, z)
+            local buffers = info and info.buffers or {}
             for item, amount in pairs(contents and contents.items or {}) do
-                if def.is_input[item] and amount > 0 then
+                if buffers[item] and is_role(buffers[item], "input") and amount > 0 then
                     local took = tnx.transport.extract(b.x, b.y, b.z, item, amount) or 0
                     if took > 0 then
                         local put = tnx.machines.insert(x, y, z, item, took) or 0
@@ -227,10 +222,9 @@ local function run_hatches(def, x, y, z)
             end
         elseif block == OUTPUT_HATCH then
             local info = tnx.machines.info(x, y, z)
-            for _, item in ipairs(def.outputs) do
-                local buffer = info and info.buffers[item]
-                if buffer and buffer.amount > 0 then
-                    local took = tnx.machines.extract(x, y, z, item, buffer.amount) or 0
+            for item, buffer in pairs(info and info.buffers or {}) do
+                if is_role(buffer, "output") and buffer.amount >= 1 then
+                    local took = tnx.machines.extract(x, y, z, item, math.floor(buffer.amount)) or 0
                     if took > 0 then
                         local put = tnx.transport.insert(b.x, b.y, b.z, item, took) or 0
                         if put < took then tnx.machines.insert(x, y, z, item, took - put) end
@@ -243,19 +237,18 @@ end
 
 function M.define(def)
     def.window = def.window or def.id:gsub(":", "_")
-    def.capacity_in = def.capacity_in or 16
-    def.capacity_out = def.capacity_out or 32
+    def.capacity_in = def.capacity_in or 32
+    def.capacity_out = def.capacity_out or 64
     def.shaft = def.shaft or { rpm = 60, torque = 100, min_rpm = 20 }
     def.electric = def.electric or { rate = 630, voltage = 230 }
-    def.all_items, def.is_input = {}, {}
-    for _, id in ipairs(def.inputs) do def.all_items[#def.all_items + 1] = id; def.is_input[id] = true end
-    for _, id in ipairs(def.outputs) do def.all_items[#def.all_items + 1] = id end
 
     tnx.register_multiblock({ id = def.id, controller = def.controller, pattern = def.pattern, key = def.key,
-        optional = def.optional, rotate = true, mirror = false })
-    local buffers = {}
-    for _, id in ipairs(def.inputs) do buffers[id] = { capacity = def.capacity_in, port = "in" } end
-    for _, id in ipairs(def.outputs) do buffers[id] = { capacity = def.capacity_out, port = "out" } end
+        optional = def.optional, rotate = true, mirror = false, formed_model = def.formed_model })
+    -- One buffer per tag member; each tag is a group sharing its capacity.
+    local buffers = {
+        [def.input_tag] = { capacity = def.capacity_in, port = "in" },
+        [def.output_tag] = { capacity = def.capacity_out, port = "out" },
+    }
     tnx.register_grid_node({ block = def.controller, resource = POWER, role = "consumer", rate = def.electric.rate,
         voltage = def.electric.voltage })
     tnx.register_machine({
@@ -307,16 +300,11 @@ tnx.on("ui_action", function(event)
     render(event.player, true)
 end)
 
+-- The engine has moved the items itself (slots bound to the machine); only the window is drawn again.
 tnx.on("ui_move", function(event)
     local s = sessions[event.player]
     if not s or event.window ~= s.def.window then return end
-    if not can_use(s.def, event.player, s) then
-        -- Out of reach: undo what the engine already moved from the bag.
-        if event.from.field == "bag" then hand_back(event.player, s, event.item, event.count or 0) end
-        close(event.player)
-        return
-    end
-    on_move(s.def, s, event)
+    if can_use(s.def, event.player, s) then render(event.player, true) else close(event.player) end
 end)
 
 local elapsed = 0

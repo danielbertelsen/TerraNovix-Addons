@@ -3615,6 +3615,102 @@
           "       "
         ]
       ]
+    },
+    {
+      "id": "nordic_biomes:troll_hoard",
+      "palette": {
+        "C": "base:chest",
+        "p": "base:pebbles",
+        "g": "base:gold_ore",
+        "t": "base:torch"
+      },
+      "anchor": [
+        2,
+        0,
+        2
+      ],
+      "rotate": true,
+      "mode": "soft",
+      "layers": [
+        [
+          " p p ",
+          "pgg p",
+          " gCg ",
+          "p g p",
+          " p t "
+        ]
+      ],
+      "loot": [
+        {
+          "block": "base:chest",
+          "table": "nordic_biomes:troll_hoard"
+        }
+      ],
+      "placement": {
+        "where": "cave",
+        "spacing": 64,
+        "chance": 45,
+        "y_min": 140,
+        "y_max": 290,
+        "biomes": [
+          "nordic_biomes:highlands",
+          "nordic_biomes:mountain_plateau",
+          "base:peaks"
+        ],
+        "cave": {
+          "surface": "floor",
+          "clear": 2,
+          "fit": 0.7,
+          "min_depth": 16
+        }
+      }
+    },
+    {
+      "id": "nordic_biomes:bear_den",
+      "palette": {
+        "m": "nordic_biomes:cave_moss",
+        "t": "base:twig",
+        "f": "base:fern",
+        "p": "base:pebbles"
+      },
+      "anchor": [
+        2,
+        0,
+        2
+      ],
+      "rotate": true,
+      "mode": "soft",
+      "layers": [
+        [
+          " t p ",
+          "tmmmf",
+          "pmmmt",
+          "fmmm ",
+          " t p "
+        ]
+      ],
+      "placement": {
+        "where": "cave",
+        "spacing": 48,
+        "chance": 40,
+        "y_min": 60,
+        "y_max": 160,
+        "biomes": [
+          "nordic_biomes:pine_heath",
+          "nordic_biomes:bilberry_spruce_forest",
+          "nordic_biomes:birch_hillside",
+          "nordic_biomes:oak_grove",
+          "nordic_biomes:bog",
+          "nordic_biomes:hill_pasture",
+          "nordic_biomes:hay_meadow"
+        ],
+        "cave": {
+          "surface": "floor",
+          "clear": 2,
+          "fit": 0.7,
+          "min_depth": 10
+        }
+      }
     }
   ],
   "biomes": [
@@ -3667,7 +3763,8 @@
           "block": "nordic_biomes:short_meadow_grass",
           "per256": 24
         }
-      ]
+      ],
+      "priority": 20
     },
     {
       "id": "nordic_biomes:hill_pasture",
@@ -3726,7 +3823,8 @@
           "structure": "nordic_biomes:birch",
           "per4096": 2
         }
-      ]
+      ],
+      "priority": 20
     },
     {
       "id": "nordic_biomes:mountain_plateau",
@@ -3788,7 +3886,8 @@
           "structure": "nordic_biomes:mountain_birch",
           "per4096": 3
         }
-      ]
+      ],
+      "priority": 15
     },
     {
       "id": "nordic_biomes:birch_hillside",
@@ -3844,7 +3943,8 @@
       ],
       "overhang": {
         "amount": 0.25
-      }
+      },
+      "priority": 10
     },
     {
       "id": "nordic_biomes:oak_grove",
@@ -3897,7 +3997,8 @@
       ],
       "tags": [
         "forest"
-      ]
+      ],
+      "priority": 10
     },
     {
       "id": "nordic_biomes:pine_heath",
@@ -4322,7 +4423,21 @@
         "nordic_biomes:mountain_plateau",
         "base:peaks"
       ],
-      "option": "nordic_biomes_cave_mountain_hall"
+      "option": "nordic_biomes_cave_mountain_hall",
+      "floor": "base:gravel",
+      "floor_chance": 0.3,
+      "decor": [
+        {
+          "block": "base:pebbles",
+          "on": "floor",
+          "chance": 0.05
+        },
+        {
+          "block": "nordic_biomes:icicle",
+          "on": "ceiling",
+          "chance": 0.01
+        }
+      ]
     },
     {
       "id": "nordic_biomes:ice_cave",
@@ -4339,7 +4454,15 @@
         "nordic_biomes:highlands",
         "base:peaks"
       ],
-      "option": "nordic_biomes_cave_ice"
+      "option": "nordic_biomes_cave_ice",
+      "ceiling": "base:ice",
+      "decor": [
+        {
+          "block": "nordic_biomes:icicle",
+          "on": "ceiling",
+          "chance": 0.3
+        }
+      ]
     },
     {
       "id": "nordic_biomes:karst_cave",
@@ -4355,7 +4478,21 @@
       "biomes": [
         "#forest"
       ],
-      "option": "nordic_biomes_cave_karst"
+      "option": "nordic_biomes_cave_karst",
+      "floor": "nordic_biomes:marble",
+      "ceiling": "nordic_biomes:marble",
+      "decor": [
+        {
+          "block": "nordic_biomes:dripstone",
+          "on": "floor",
+          "chance": 0.2
+        },
+        {
+          "block": "nordic_biomes:dripstone",
+          "on": "ceiling",
+          "chance": 0.25
+        }
+      ]
     },
     {
       "id": "nordic_biomes:bog_spring",
@@ -4366,14 +4503,26 @@
       "scale": 0.025,
       "squash": 1.5,
       "threshold": 0.71,
-      "fill": "base:water",
       "wall": "base:clay",
       "wall_width": 1,
       "biomes": [
         "nordic_biomes:bog",
         "base:swamp"
       ],
-      "option": "nordic_biomes_cave_bog_spring"
+      "option": "nordic_biomes_cave_bog_spring",
+      "fill_below": {
+        "block": "base:water",
+        "y": 112
+      },
+      "ceiling": "nordic_biomes:peat",
+      "ceiling_chance": 0.6,
+      "decor": [
+        {
+          "block": "nordic_biomes:hanging_roots",
+          "on": "ceiling",
+          "chance": 0.4
+        }
+      ]
     },
     {
       "id": "nordic_biomes:giant_hall",
@@ -4397,7 +4546,57 @@
         "nordic_biomes:vidda",
         "base:plains"
       ],
-      "option": "nordic_biomes_cave_giant_hall"
+      "option": "nordic_biomes_cave_giant_hall",
+      "floor": "nordic_biomes:cave_moss",
+      "floor_chance": 0.35,
+      "decor": [
+        {
+          "block": "base:pebbles",
+          "on": "floor",
+          "chance": 0.04
+        },
+        {
+          "block": "nordic_biomes:dripstone",
+          "on": "ceiling",
+          "chance": 0.02
+        }
+      ]
+    },
+    {
+      "id": "nordic_biomes:root_cave",
+      "shape": "tunnel",
+      "y_min": 100,
+      "y_max": 180,
+      "min_depth": 5,
+      "scale": 0.02,
+      "squash": 1.5,
+      "thickness": 0.0022,
+      "ceiling": "base:dirt",
+      "ceiling_chance": 0.7,
+      "floor": "nordic_biomes:cave_moss",
+      "floor_chance": 0.5,
+      "decor": [
+        {
+          "block": "nordic_biomes:hanging_roots",
+          "on": "ceiling",
+          "chance": 0.35
+        },
+        {
+          "block": "base:pebbles",
+          "on": "floor",
+          "chance": 0.05
+        }
+      ],
+      "biomes": [
+        "nordic_biomes:pine_heath",
+        "nordic_biomes:bilberry_spruce_forest",
+        "nordic_biomes:birch_hillside",
+        "nordic_biomes:oak_grove",
+        "nordic_biomes:bog",
+        "nordic_biomes:hill_pasture",
+        "nordic_biomes:hay_meadow"
+      ],
+      "option": "nordic_biomes_cave_roots"
     }
   ]
 }

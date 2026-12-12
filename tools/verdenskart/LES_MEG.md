@@ -11,6 +11,6 @@ bash tools/verdenskart/bygg.sh /sti/til/terranovix            # bygger /tmp/verd
     [--vidde 8192 --steg 8] [--snitt-topp 420] [--punkt x,z] [--valg nordic_biomes#nordic_biomes_cave_ice=0] [--uten-hooks]
 python3 tools/verdenskart/verdenskart_png.py /tmp/kart     # .ppm -> .png (trenger Pillow)
 ```
-Uten `--addon` lages grunnspillets verden. `--valg mod#valg=0` slår av et valg fra «Opprett verden». `--uten-hooks` hopper over Lua-krokene (raskere, uten pynt).
+Uten `--addon` lages grunnspillets verden. `--valg mod#valg=0` slår av et valg fra «Opprett verden». `--uten-hooks` hopper over Lua-krokene (Nordic Biomes har ingen fra 0.5.0; pynten er data).
 
 `bygg.sh` kan også bygge en addons egen generatortest mot de samme objektfilene (tredje argument), se `addons/nordic_biomes/tests/`. Felles kode for å lage verdenen ligger i `verden.h`.

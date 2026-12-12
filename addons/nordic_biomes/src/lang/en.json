@@ -67,6 +67,7 @@
     "setting.nordic_biomes_cave_karst.label": "Marble caves under the forest",
     "setting.nordic_biomes_cave_bog_spring.label": "Spring caves under the bog",
     "setting.nordic_biomes_cave_giant_hall.label": "Giant halls deep underground",
+    "setting.nordic_biomes_cave_roots.label": "Root caves under forests and meadows",
     "block.nordic_biomes.marble": "Marble",
     "block.nordic_biomes.cave_moss": "Cave moss",
     "block.nordic_biomes.hanging_roots": "Hanging roots",

@@ -1,4 +1,4 @@
-"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, docs/Vinduer-fra-addons.md).
+"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, docs/Vinduer-fra-addons.md).
 Brukes av validate_addon.py.
 
 - U01 (feil): et element i en `widgets = { ... }`-liste har en feil som kan ses i koden: ukjent `type`, ukjent felt, et felt
@@ -25,7 +25,7 @@ EGNE = {
     "list": {"rows", "height", "value", "search", "press", "placeholder", "notify"},
     "item": {"item", "count", "enabled"},
     "map": {"center", "radius", "size", "markers", "fog", "frame"},
-    "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory"},
+    "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory", "machine"},
     "image": {"image", "item", "width", "height"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
@@ -89,6 +89,8 @@ def sjekk_lua(tekst, fil, f):
                 f.feil(fil, lin, "U01", "ui.open: faneelementet (tabs) kan ikke selv stå på en fane (\"tab\")")
             if typ == "image" and ("image" in felt) == ("item" in felt):
                 f.feil(fil, lin, "U01", "ui.open: et bilde (image) trenger nøyaktig én av \"image\" (tekstur-id) og \"item\" (gjenstand)")
+            if typ == "slots" and "machine" in felt and any(k in felt for k in ("items", "max", "accepts", "inventory")):
+                f.feil(fil, lin, "U01", "ui.open: slots bundet til en maskin (machine, API 1.100) fylles av motoren: ikke items, max, accepts eller inventory")
             if typ == "slots" and felt.get("inventory") == "true" and "accepts" not in felt:
                 f.feil(fil, lin, "U01", "ui.open: slots med inventory = true trenger \"accepts\" (gjenstandene som vises)")
             c = re.fullmatch(r"\"([^\"]*)\"", felt.get("color", ""))

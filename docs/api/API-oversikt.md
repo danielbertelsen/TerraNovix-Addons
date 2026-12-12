@@ -1,0 +1,297 @@
+# API-oversikt: inngangen til mod-API-et
+
+Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
+
+**Versjon nå: 1.101** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api.h`): 472 funksjoner, 146 hendelser, 133 egenskaper og 11 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+
+## Hvor står hva
+| Du vil | Les |
+|---|---|
+| Lage din første addon | [[docs/Kom i gang med addons|Kom i gang med addons]] |
+| Mappen, `mod.json`, datafilene, verdensgenerering, alle hendelsene | [[docs/Moddutvikling|Moddutvikling]] |
+| Ett område (nett, maskiner, entiteter ...) | tabellen «Områdene» under |
+| Alle funksjonene, hendelsene og tillatelsene, uten unntak | [[docs/API-liste|API-liste]] (generert fra koden, så den er alltid komplett) |
+| Hva som kom i hvilken versjon | «Versjonene» nederst, detaljer i [[docs/API-endringslogg|API-endringslogg]] |
+| Hva API-et mangler | [[docs/API-plan/10_IMPLEMENTATION_STATUS|Implementeringsstatus]] (status per område i GPTs plan, med de viktigste hullene øverst) |
+| Sjekke en addon før den prøves | [[docs/Addon-validator|Addon-validator]] (`python tools/validate_addon.py <mappe>`) |
+| Pakken GPT får | [[docs/GPT-pakken|GPT-pakken]] (`gpt-pakke/`, lages av `python tools/gpt_pakke.py`) |
+| Eksempler å kopiere | `tests/fixtures/examples/` (ett tema per addon) og `tests/fixtures/addons_api/api_test` (ett kall per funksjon) |
+| Planen og kravene fra GPT | [[docs/API-plan/LES_MEG_FØRST|API-plan]] |
+
+Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Repoet har ingen offisielle addons utenom `base`, og det som trengs for å prøve API-et, ligger i test-addonen `api_test`.
+
+## Områdene
+«Fra API» er versjonen området kom i, og versjoner som la til noe vesentlig. Plan-id er funksjonsområdet i [[docs/API-plan/02_FUNCTIONAL_SYSTEMS|GPTs plan]].
+
+| Område | Dokument | Fra API | Egenskap (`requires`) | Plan-id |
+|---|---|---|---|---|
+| Addonen selv: mappe, `mod.json`, versjon, avhengigheter | [[docs/Moddutvikling\|Moddutvikling]] | 1.0, 1.1, 1.15 | `optional_depends`, `extensions` | F01, F02 |
+| Tillatelser og regler per addon | [[docs/Tillatelser\|Tillatelser]] | 1.10 | `permissions` | F62 |
+| Innstillinger per addon og verdens regler | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.52 | `addon_settings`, `world_rules` | F05 |
+| Addon-data per verden | [[docs/Addon-data\|Addon data]] | 1.7 | `addon_data` | F60 |
+| Slå av og erstatte ting fra andre addons | [[docs/Disable\|Disable]] | 1.0 | `disable` | F02 |
+| Komponenter, materialer og tilstand per blokk | [[docs/Komponenter\|Komponenter]] | 1.0, 1.8, 1.17 | `components`, `component_state`, `block_fields` | F03, F15 |
+| Blokker og verden | [[docs/Moddutvikling\|Moddutvikling]] | 1.0, 1.34 |  | F16, F41 |
+| Graving med utbytte | [[docs/Maskinell-graving\|Maskinell graving]] | 1.40 | `digging` | F41 |
+| Gjenstander, verktøy, utstyr og inventar | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.17 | `item_state` | F17 |
+| Stabler med tilstand gjennom lagre, nett og maskiner | [[docs/Stabler-med-tilstand\|Stabler med tilstand]] | 1.54 | `stack_state` | F17, F33 |
+| Oppskrifter og stasjoner, lese oppskrifter fra Lua | [[docs/Crafting\|Crafting]] | 1.0, 1.59, 1.67 | `crafting_grid`, `recipe_book` | F42 |
+| Verdensgenerering: terreng, biomer, malm, strukturer, veier | [[docs/Moddutvikling\|Moddutvikling]] | 1.0, 1.51 | `worldgen`, `worldgen_road_decor` | F08, F09, F10, F13 |
+| Huler fra addons | [[docs/Huler-fra-addons\|Huler fra addons]] | 1.45, 1.108 | `worldgen_caves`, `cave_lakes`, `cave_decor`, `cave_structures` | F08 |
+| Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
+| Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
+| Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky` | F07, F49 |
+| Heis og tog (blokksteg) og kjøretøy med eget rutenett | [[docs/Subgrids\|Subgrids]] | 1.30, 1.32 | `moving_structures`, `subgrids` | F19 |
+| Kjøretøyfysikk: helning og krenging, miljø (friksjon, tetthet, motstand, `physics.*`), kropp med krefter og oppdrift (`subgrids.body/push`), baner med boggier (`paths.*`, `subgrids.follow`) (senere koblinger) | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.102 | `subgrid_tilt`, `physics_env`, `subgrid_body`, `subgrid_paths` | F20, F22-F25 |
+| Chunkloading og fjernsimulering | [[docs/Chunkloading\|Chunkloading]] | 1.3 | `chunk_holds` | F59 |
+| Tid borte for blokker, verdens klokke og takter, maskiner, nett, transport, signalnett og multiblokker i lange steg, budsjett per addon, tak og standarder for server | [[docs/Oppdateringsprofiler\|Oppdateringsprofiler]] | 1.60, 1.63, 1.66, 1.69, 1.70 | `update_profiles`, `update_intervals`, `update_machines`, `update_grid`, `update_budget`, `update_signals` | F59 |
+| Områder med eier og rettigheter | [[docs/Omrader\|Omrader]] | 1.37 | `areas` | F14, F50 |
+| Kartet: tåke, lag og markører som følger | [[docs/Kart\|Kart]] | 1.83 | `map_fog`, `map_layers`, `map_follow` | F58 |
+| Navigasjon som tjeneste (rute, avstand, nåbarhet) | [[docs/Navigasjon\|Navigasjon]] | 1.82 | `navigation_service` | F26, F44 |
+| Kister og gjenstander på bakken fra Lua | [[docs/Kister-og-gjenstander-pa-bakken\|Kister og gjenstander på bakken]] | 1.81 | `containers`, `ground_items` | F17, F33 |
+| Småverktøy: tidtakere, skann, stråle, inn og ut av områder | [[docs/Smaaverktoy\|Småverktøy]] | 1.67 | `timers`, `world_scan`, `raycast`, `area_presence` | F41, F59, F14 |
+| Prosjektiler, treffsoner og seter (sikte, ri, førerplass) | [[docs/Prosjektiler-og-seter\|Prosjektiler og seter]] | 1.68 | `projectiles`, `hitzones`, `seats` | F21, F27, F30, F47 |
+| Væsker og gass | [[docs/Væsker-og-gass\|Væsker og gass]] | 1.0, 1.39 | `fluids` | F39 |
+| Temperatur, blanding og faseendring i væsker | [[docs/Væsketemperatur\|Væsketemperatur]] | 1.75 | `fluid_heat` | F39 |
+| Ressurser og nett (energi, væske, ting) | [[docs/Energi-og-nett\|Energi og nett]] | 1.6, 1.12, 1.16 | `resource_grid`, `grid_storage`, `grid_ports`, `grid_priority` | F33, F36, F37, F38 |
+| Transport i nettet og transportoppdrag | [[docs/Transport-i-nettet\|Transport i nettet]] | 1.16, 1.20, 1.21, 1.52 | `grid_transport`, `transport_orders`, `filter_tags` | F35, F48, F51 |
+| Signaler | [[docs/Signal-og-data\|Signal og data]] | 1.14 | `signals` | F40 |
+| Romdeteksjon: lukkede rom, dører og hull, ankre, lagring, naborom, lekkasje | [[docs/Romdeteksjon\|Romdeteksjon]] | 1.78, 1.84, 1.88 | `rooms`, `room_persistence`, `room_neighbors`, `room_tools`, `room_wall_events`, `room_frame_links` | F14 |
+| Atmosfære: gass og temperatur per rom, luft ute per verden, isolasjon, varme og gass fra blokker, strømmer, ventiler, grenser | [[docs/Atmosfære\|Atmosfære]] | 1.92, 1.93 | `atmosphere`, `atmosphere_flows` | F12 |
+| Anti-juks på dedikert server: serveren eier inventaret, regnskap med datablokk og slitasje, crafting-sjekk, gravetid, drops på serveren, kommandoer og modus på serveren, utkasting | [[docs/Anti-juks\|Anti-juks]] | 1.94, 1.97 | | |
+| Trådløse signaler (kanal, rekkevidde, forsinkelse) | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.73 | `wireless` | F40 |
+| 1.74 | Dra-plasser i vinduer: elementet `slots`, hendelsen `ui_move` |
+| Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56 | `machines`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual` | F43, F45 |
+| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13 | `multiblocks` | F18 |
+| Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
+| PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
+| Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19 | `server_mob_events`, `held_mobs`, `navigation_modes` | F26, F27, F28 |
+| NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19 | `npcs` | F26, F44 |
+| Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |
+| Entiteter, relasjoner, eierskap og grupper | [[docs/Entiteter\|Entiteter]] | 1.22, 1.27, 1.35 | `entities`, `relations` | F27, F31 |
+| Egne entitetsslag (robot, drone ...) | [[docs/Entitetsslag\|Entitetsslag]] | 1.76 | `entity_kinds` | F27 |
+| Utstyr og temming for entitetsslag | [[docs/Entitetsslag\|Entitetsslag]] | 1.80 | Bilder (`image`), stabeltilstand (`data`, `bar`, `note`) og spillerens inventar (`inventory = true`) i vinduer fra addons |
+| 1.79 | `entity_gear` | F27 |
+| Skade og statuseffekter | [[docs/Skade-og-effekter\|Skade og effekter]] | 1.17, 1.18 | `damage_effects`, `effect_persistence` | F30 |
+| Behov og hukommelse | [[docs/Behov-og-hukommelse\|Behov og hukommelse]] | 1.28 | `needs`, `entity_memory` | F28, F29 |
+| Livssyklus og målsett | [[docs/Livssyklus-og-atferd\|Livssyklus og atferd]] | 1.50 | `entity_life`, `entity_goals` | F28, F29 |
+| Jobbkø og mål som motoren utfører | [[docs/Jobbko\|Jobbkø]] | 1.85, 1.87 | `job_queue`, `goal_actions`, `job_dependencies`, `job_stores` | F28, F44 |
+| Ferdigheter og opplåsing, krav i oppskrifter | [[docs/Ferdigheter\|Ferdigheter]] | 1.23, 1.62 | `skills`, `recipe_unlocks` | F32 |
+| Valuta, kontoer og handel med gjenstander | [[docs/Valuta\|Valuta]] | 1.24, 1.62 | `economy`, `trade` | F51, F52 |
+| Kontrakter og oppdrag, betingelser i verden | [[docs/Kontrakter\|Kontrakter]] | 1.25, 1.62 | `contracts`, `contract_world` | F53 |
+| Kart og markører | [[docs/Kart\|Kart]] | 1.26, 1.42 | `map_markers`, `ui_map` | F58 |
+| HUD | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33 | `hud` | F57 |
+| Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state` | F57 |
+| Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 1), 1.71 | `screens` | F57 |
+| Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55 | `fx`, `fx_models` | F54, F55, F56 |
+
+Andre dokumenter som hører til API-et: [[docs/Blokkfysikk|Blokkfysikk]], [[docs/Byggeblokker|Byggeblokker]], [[docs/Trapper og halvblokker|Trapper og halvblokker]], [[docs/Blokkmodeller|Blokkmodeller]], [[docs/Kategorier|Kategorier]], [[docs/Lyd|Lyd]], [[docs/Språk|Språk]], [[docs/Spawn|Spawn]], [[docs/Terrengprofil|Terrengprofil]], [[docs/Terrengstoffer|Terrengstoffer]], [[docs/Hvelv-og-hulestrukturer|Hvelv og hulestrukturer]], [[docs/Heis-og-tog|Heis og tog]], [[docs/Transportoppdrag|Transportoppdrag]], [[docs/Nett-i-spillet|Nett i spillet]], [[docs/Taster-fra-addons|Taster fra addons]], [[docs/Valgfrie-avhengigheter|Valgfrie avhengigheter]], [[docs/Addon-mapper-og-zip|Addon-mapper og zip]], [[docs/Addon-marked|Hent addons]], [[docs/Base-addon|Base-addon]], [[docs/Plassholdere|Plassholdere]] og [[docs/Flerspiller|Flerspiller]].
+
+## Alle funksjonene
+Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista, generert og alltid komplett, står i [[docs/API-liste|API-liste]]; lista under er ordnet etter tema og kan henge etter. Tillatelsen et kall trenger står i parentes. Hva hvert kall gjør, står i dokumentet for området.
+
+**Addonen selv: mappe, `mod.json`, versjon, avhengigheter** ([[docs/Moddutvikling|Moddutvikling]]): `tnx.register_extension_point(definition)`, `tnx.extend(point, id, data)`, `tnx.info()`, `tnx.log(level, text)`, `tnx.register_lang(locale, strings [, name])`, `tnx.register_command(definition)`, `tnx.extensions.has(point)`, `tnx.extensions.points()`, `tnx.extensions.list(point)`, `tnx.extensions.get(point, id)`, `tnx.mods.version(id)`, `tnx.mods.is_loaded(id)`
+
+**Tillatelser og regler per addon** ([[docs/Tillatelser|Tillatelser]]): `tnx.permissions.has(name)`, `tnx.permissions.list()`, `tnx.permissions.all()`
+
+**Innstillinger per addon og verdens regler** ([[docs/HUD-og-innstillinger|HUD og innstillinger]]): `tnx.settings.get(id)`, `tnx.settings.all()`, `tnx.rules.get(name)`, `tnx.rules.all()`
+
+**Stabler med tilstand gjennom lagre, nett og maskiner** ([[docs/Stabler-med-tilstand|Stabler med tilstand]]): `tnx.items.key(item [, data])`, `tnx.items.split_key(key)`, `tnx.items.key_state(key [, type])`, `tnx.items.key_with_state(key, type, values)`, `tnx.machines.slot(x, y, z, slot)`, `tnx.machines.set_slot(x, y, z, slot, key [, count])` (`world.edit`)
+
+**Addon-data per verden** ([[docs/Addon-data|Addon data]]): `tnx.data.get(key)`, `tnx.data.set(key, value)` (data.store), `tnx.data.remove(key)`, `tnx.data.keys()`, `tnx.data.clear()`, `tnx.data.version()`, `tnx.data.usage()`
+
+**Slå av og erstatte ting fra andre addons** ([[docs/Disable|Disable]]): `tnx.disable(spec)`, `tnx.disable_item(id)`, `tnx.modify_item(id, changes)`, `tnx.disable_biomes(list)`, `tnx.replace_biomes(table)`, `tnx.replace_recipe(definition)`, `tnx.remove_recipe(id)`, `tnx.remove_recipes_for(item_id)`
+
+**Komponenter, materialer og tilstand per blokk** ([[docs/Komponenter|Komponenter]]): `tnx.register_component_type(definition)`, `tnx.register_material(definition)`, `tnx.set_components(target, spec)`, `tnx.materials.get(id)`, `tnx.materials.list()`, `tnx.components.get(target)`, `tnx.components.type(id)`, `tnx.components.get_block(x, y, z [, type])`, `tnx.components.set_block(x, y, z, type, values)` (world.edit)
+
+**Blokker og verden** ([[docs/Moddutvikling|Moddutvikling]]): `tnx.register_block(definition)`, `tnx.world.dig(x, y, z, options)` (world.edit), `tnx.world.can_dig(x, y, z, options)`, `tnx.world.block_exists(id)`, `tnx.world.has_tag(id, tag)`, `tnx.world.get_block(x, y, z)`, `tnx.world.set_block(x, y, z, id)` (world.edit), `tnx.world.move_region(x1, y1, z1, x2, y2, z2, dx, dy, dz [, tag])` (world.edit), `tnx.world.can_move_region(x1, y1, z1, x2, y2, z2, dx, dy, dz)`
+
+**Gjenstander, verktøy, utstyr og inventar** ([[docs/Gjenstander-API|Gjenstander API]]): `tnx.register_item(definition)`, `tnx.register_tool_type(definition)`, `tnx.register_tool_material(definition)`, `tnx.register_equipment_slot(definition)`, `tnx.register_category(definition)`, `tnx.add_to_tag(tag, members)`, `tnx.inventory.give(player, item, count [, data])` (players.items), `tnx.inventory.take(player, item, count)` (players.items), `tnx.inventory.count(player, item)`, `tnx.inventory.held(player)`, `tnx.inventory.set_held_data(player, data)` (players.items), `tnx.items.exists(id)`, `tnx.items.drop(item, count, x, y, z)` (players.items), `tnx.inventory.get_held_state(player [, type])`, `tnx.inventory.set_held_state(player, type, values)` (players.items), `tnx.items.state_data(item, state)`, og bestilte deler (API 1.106, [[docs/Bestilte-deler|Bestilte deler]]): `on_demand` på gjenstander og blokker, `orders` i mod.json, `tnx.order(id_or_list)`, `tnx.items.ordered(id)`, `tnx.items.orders(id)`. Virker også på dedikert server fra API 1.65 ([[docs/Flerspiller|Flerspiller]] «Inventaret på serveren»)
+
+**Oppskrifter og stasjoner** ([[docs/Crafting|Crafting]]): `tnx.register_recipe(definition)`, `tnx.register_station(definition)`, `tnx.register_assembly(definition)`, `tnx.register_station_module(definition)`, `tnx.recipes.list([filter])`, `tnx.recipes.get(id)`, `tnx.recipes.for_item(item)`, `tnx.recipes.uses(item)` (API 1.67)
+
+**Verdensgenerering: terreng, biomer, malm, strukturer, veier** ([[docs/Moddutvikling|Moddutvikling]]): `tnx.register_ore(definition)`, `tnx.register_pool(definition)`, `tnx.register_biome(definition)`, `tnx.biome_options(list)`, `tnx.biome_roles(table)`, `tnx.terrain_profile(table)`, `tnx.register_structure(definition)`, `tnx.register_road(definition)`, `tnx.on_generate(options, function)`
+
+**Huler fra addons** ([[docs/Huler-fra-addons|Huler fra addons]]): `tnx.register_cave(definition)`
+
+**Vær, kalender, vind og temperatur** ([[docs/Miljo|Miljo]]): `tnx.register_weather(definition)`, `tnx.register_climate(definition)`, `tnx.calendar.get()`, `tnx.calendar.set_time(hour)` (weather.control), `tnx.calendar.set_speed(factor)` (weather.control), `tnx.wind.get([frame])`, `tnx.wind.at(x, y, z)`, `tnx.wind.set(definition)` (weather.control), `tnx.wind.clear()` (weather.control), `tnx.climate.at(x, y, z)`, `tnx.climate.temperature(x, y, z)`, `tnx.climate.add_source(id, x, y, z, definition)`, `tnx.climate.remove_source(id)`, `tnx.climate.clear_sources()`, `tnx.climate.sources()`, `tnx.weather.get([frame])`, `tnx.weather.set(id [, seconds [, frame]])` (weather.control)
+
+**Dimensjoner (flere verdener)** ([[docs/Dimensjoner|Dimensjoner]]): `tnx.register_dimension(definition)`, `tnx.dimensions.allow_weather(dimension, weather)`, `tnx.dimensions.list()`, `tnx.dimensions.info(id or frame)`, `tnx.dimensions.frame(id)`
+
+**Heis og tog (blokksteg) og kjøretøy med eget rutenett** ([[docs/Subgrids|Subgrids]]): `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` (world.edit), `tnx.subgrids.disassemble(id)` (world.edit), `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])` (world.edit), `tnx.subgrids.stop(id)` (world.edit), `tnx.subgrids.set_ease(id, accel [, decel])` (world.edit), `tnx.subgrids.set_collide(id, on)` (world.edit), `tnx.subgrids.get(id)`, `tnx.subgrids.list([frame])`, `tnx.subgrids.to_world(id, x, y, z)`, `tnx.subgrids.to_local(id, x, y, z)`
+
+**Chunkloading og fjernsimulering** ([[docs/Chunkloading|Chunkloading]]): `tnx.chunks.hold(name, x1, y1, z1, x2, y2, z2)` (chunks.hold), `tnx.chunks.release(name)`, `tnx.chunks.release_all()`, `tnx.chunks.list()`, `tnx.chunks.budget()`, `tnx.chunks.is_loaded(x, y, z)`
+
+**Tid borte for blokker og verdens klokke** ([[docs/Oppdateringsprofiler|Oppdateringsprofiler]]): `tnx.register_update(definition)`, `tnx.updates.now()`, `tnx.updates.limits()`, `tnx.updates.stats()`, `tnx.updates.set(pos, intervals)`, `tnx.updates.request(pos)`, `tnx.updates.info(pos)` (API 1.70). Hendelsene `block_update` (også med fast takt `near`/`away`, API 1.63, og `reason = "request"`, API 1.70) og `updates_stretched` (med `scope`, API 1.70). Dyr uten spiller nær: `mob_away`. Maskiner (`update` i `register_machine`, API 1.66), nett (`update` i `register_grid_node`, API 1.69), signalnett (`update` i `register_signal_node`) og multiblokker (`update` i `register_multiblock`, API 1.70) i lange steg. Budsjett per addon og serverprofiler: `rules.addons.updates.addon_away_ms`, `rules.addons.server`.
+
+**Områder med eier og rettigheter** ([[docs/Omrader|Omrader]]): `tnx.areas.create(owner, area)` (entities.edit), `tnx.areas.update(id, changes)` (entities.edit), `tnx.areas.remove(id)` (entities.edit), `tnx.areas.set_owner(id, owner)` (entities.edit), `tnx.areas.set_role(id, entity, role)` (entities.edit), `tnx.areas.get(id)`, `tnx.areas.list([filter])`, `tnx.areas.at(pos)`, `tnx.areas.can(entity, right, pos)`, `tnx.areas.rights(entity, pos)`
+
+**Småverktøy** ([[docs/Smaaverktoy|Småverktøy]]): `tnx.timers.after(seconds [, name] [, data])`, `tnx.timers.every(seconds [, name] [, data])`, `tnx.timers.cancel(id_or_name)`, `tnx.timers.list()`, `tnx.world.scan(x1, y1, z1, x2, y2, z2 [, options])`, `tnx.world.raycast(x, y, z, dx, dy, dz [, options])`. Hendelsene `timer`, `area_entered` og `area_left`
+
+**Prosjektiler, treffsoner og seter** ([[docs/Prosjektiler-og-seter|Prosjektiler og seter]]): `tnx.projectiles.spawn(x, y, z, vx, vy, vz [, options])`, `tnx.projectiles.remove(id)`, `tnx.projectiles.get(id)`, `tnx.projectiles.list()`, `tnx.register_hitzones(id, zones)`, `tnx.hitzones.get(id)`, `tnx.hitzones.at(entity, x, y, z)`, `tnx.seats.sit(rider, target [, options])` (players.move eller mobs.control), `tnx.seats.leave(rider)`, `tnx.seats.get(rider)`, `tnx.seats.riders(target)`, `tnx.seats.list()`. Hendelsene `projectile_hit`, `projectile_expired`, `seat_entered`, `seat_left` og `seat_input`. `tnx.players.list()` har `look` og `eye` for å sikte (API 1.68)
+
+**Væsker og gass** ([[docs/Væsker-og-gass|Væsker og gass]]): `tnx.register_fluid(definition)`, `tnx.fluids.get(id)`, `tnx.fluids.list()`, `tnx.fluids.at(x, y, z)`, `tnx.fluids.take(x, y, z [, max])`, `tnx.fluids.place(x, y, z, id, amount)`, `tnx.fluids.temperature(x, y, z)`, `tnx.fluids.heat(x, y, z, joules)`, `tnx.fluids.set_temperature(x, y, z, degrees)` (API 1.75, [[docs/Væsketemperatur|Væsketemperatur]]), hendelsen `fluid_phase_changed`
+
+**Ressurser og nett (energi, væske, ting)** ([[docs/Energi-og-nett|Energi og nett]]): `tnx.register_resource(definition)`, `tnx.register_grid_node(definition)`, `tnx.grid.info(x, y, z)`
+
+**Transport i nettet og transportoppdrag** ([[docs/Transport-i-nettet|Transport i nettet]]): `tnx.transport.order(request)` (world.edit), `tnx.transport.orders()`, `tnx.transport.order_info(id)`, `tnx.transport.cancel_order(id)`, `tnx.transport.pause_order(id, paused)`, `tnx.transport.contents(x, y, z)`, `tnx.transport.insert(x, y, z, id, amount)` (world.edit), `tnx.transport.extract(x, y, z, id, amount [, token])` (world.edit), `tnx.transport.reserve(x, y, z, id, amount)`, `tnx.transport.release(token)`, `tnx.transport.reservations()`, `tnx.transport.send(request)` (world.edit), `tnx.transport.cancel(id)`, `tnx.transport.transfers()`, `tnx.transport.set_filter(x, y, z, filter)` (world.edit), `tnx.transport.filter(x, y, z)`
+
+**Signaler** ([[docs/Signal-og-data|Signal og data]]): `tnx.register_signal_node(definition)`, `tnx.signal.info(x, y, z)`, `tnx.signal.set(x, y, z, level)` (world.edit), `tnx.signal.send(x, y, z, data)`
+
+**Romdeteksjon** ([[docs/Romdeteksjon|Romdeteksjon]]): `tnx.register_room_anchor(definition)`, `tnx.rooms.enable([options])`, `tnx.rooms.at(x, y, z)`, `tnx.rooms.get(id)`, `tnx.rooms.list([filter])`, `tnx.rooms.contains(id, x, y, z)`, `tnx.rooms.blocks(id [, options])`, `tnx.rooms.trace(x, y, z [, options])`, `tnx.rooms.watch(x, y, z, name)`, `tnx.rooms.unwatch(name)`, `tnx.rooms.probe(x, y, z)`, `tnx.rooms.rescan(x, y, z)`, `tnx.rooms.limits()`. Fra 1.84: `tnx.rooms.neighbors(id)`, `tnx.rooms.of(ref)`, `tnx.rooms.sweep(min, max)`. Hendelser: `room_formed`, `room_opened`, `room_sealed`, `room_changed`, `room_broken`, `rooms_scanned`. Blokkfeltene `seal` og (fra 1.84) `leak`.
+
+**Atmosfære** ([[docs/Atmosfære|Atmosfære]], 1.92): `tnx.atmosphere.enable()`, `tnx.atmosphere.at(x, y, z)`, `tnx.atmosphere.get(room)`, `tnx.atmosphere.of(ref)`, `tnx.atmosphere.outside([world])`, `tnx.atmosphere.set_outside(world, gases [, options])`, `tnx.atmosphere.add_outside(world, gases [, options])`, `tnx.atmosphere.set(room, { gases, temperature })`, `tnx.atmosphere.add(room, gas, amount)`, `tnx.atmosphere.take(room, gas, amount)`, `tnx.atmosphere.heat(room, kj)`, `tnx.atmosphere.limits()`. Fra 1.93: `tnx.atmosphere.transfer(from, to, gas, amount)`, `tnx.atmosphere.set_flow(key, x, y, z, { gas, rate, power })`, `tnx.atmosphere.clear_flow(key)`, `tnx.atmosphere.flows()`, `tnx.atmosphere.set_block(x, y, z, { heat, emits } or nil)`, `tnx.atmosphere.block(x, y, z)`, `tnx.atmosphere.watch(key, room, cond)`, `tnx.atmosphere.unwatch(key)`, `tnx.atmosphere.watches()`, og `vent` på gasslagre. Hendelser: `atmosphere_breach`, `atmosphere_lost`, `atmosphere_crossed` (1.93). Blokkfeltene `insulation`, `heat` og `emits`, og `atmosphere` i `register_dimension`. Ingen gasser i kjernen: addonen gir verdenen luft.
+
+**Trådløse signaler** ([[docs/Trådløse-signaler|Trådløse signaler]]): `tnx.register_wireless_node(definition)`, `tnx.wireless.info(x, y, z)`, `tnx.wireless.set(x, y, z, level)` (world.edit), `tnx.wireless.send(x, y, z, data)`, `tnx.wireless.set_channel(x, y, z, channel)` (world.edit)
+
+**Maskiner, drivverk og produksjonsplan** ([[docs/Maskiner-og-produksjon|Maskiner og produksjon]]): `tnx.register_machine(definition)`, `tnx.register_machine_recipe(definition)`, `tnx.machines.info(x, y, z)`, `tnx.machines.list([machine])`, `tnx.machines.summary()`, `tnx.machines.types()`, `tnx.machines.insert(x, y, z, id, amount)` (world.edit), `tnx.machines.extract(x, y, z, id, amount)` (world.edit), `tnx.machines.drain(x, y, z)` (world.edit), `tnx.machines.configure(x, y, z, options)` (world.edit), `tnx.production.plan(request)`, `tnx.production.recipes([filter])`
+
+**Multiblokker** ([[docs/Multiblokker|Multiblokker]]): `tnx.register_multiblock(definition)`, `tnx.multiblock.info(x, y, z)`, `tnx.multiblock.check(id, x, y, z)`, `tnx.multiblock.list([id])`
+
+**Byggehjelp** ([[docs/Byggehjelp|Byggehjelp]]): `tnx.multiblock.plan(id, x, y, z [, options])`, `tnx.build.preview(player, id, cells [, options])`, `tnx.build.clear_preview(player [, id])`, `tnx.build.previews(player)`, `tnx.build.place(cells, options)` (world.edit)
+
+**PLS (programmerbare blokker)** ([[docs/PLS|PLS]]): `tnx.register_plc(definition)`, `tnx.plc.set_program(x, y, z, source)` (world.edit), `tnx.plc.program(x, y, z)`, `tnx.plc.status(x, y, z)`, `tnx.plc.start(x, y, z)` (world.edit), `tnx.plc.stop(x, y, z)` (world.edit), `tnx.plc.set_vars(x, y, z, vars)` (world.edit), `tnx.plc.list()`
+
+**Dyr** ([[docs/Mobs|Mobs]]): `tnx.register_mob(definition)`, `tnx.register_behavior(definition)`, `tnx.mobs.spawn(id, x, y, z)` (mobs.control), `tnx.mobs.list()`, `tnx.mobs.damage(uid, amount)` (mobs.control), `tnx.mobs.steer(uid, x, z [, run [, seconds]])` (mobs.control), `tnx.mobs.stand(uid [, seconds])` (mobs.control), `tnx.mobs.kill(uid)` (mobs.control), og for ett dyr (API 1.105, «Dyr fra addons» i [[docs/Mobs|Mobs]]): `tnx.mobs.set_scale(uid, scale)`, `tnx.mobs.set_data(uid, key, value)`, `tnx.mobs.remove(uid)`, `tnx.mobs.set_type(uid, id)`, `tnx.mobs.set_behavior(uid, behavior, on)`, `tnx.mobs.follow(uid, target [, options])` (alle mobs.control); hendelsene `mob_used` og `mob_removed`
+
+**NPC-er** ([[docs/NPC-API|NPC API]]): `tnx.npcs.create(id, type, x, y, z [, name [, owner]])` (mobs.control), `tnx.npcs.remove(id)` (mobs.control), `tnx.npcs.move_to(id, x, y, z [, reach [, via]])` (mobs.control), `tnx.npcs.cancel(id)` (mobs.control), `tnx.npcs.give(id, item, count)` (mobs.control), `tnx.npcs.take(id, item, count)` (mobs.control), `tnx.npcs.place(id, x, y, z, block [, facing])` (world.edit), `tnx.npcs.build(id, structure, x, y, z [, rotation])` (world.edit), `tnx.npcs.order(id, player, structure, x, y, z [, rotation])` (mobs.control), `tnx.npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])` (mobs.control), `tnx.npcs.unprotect_area(area)` (mobs.control), `tnx.npcs.list()`, `tnx.npcs.get(id)`
+
+**Spilleren** ([[docs/Gjenstander-API|Gjenstander API]]): `tnx.players.damage(player, amount [, cause])` (players.affect), `tnx.players.heal(player, amount)` (players.affect), `tnx.players.feed(player, amount)` (players.affect), `tnx.players.list()`, `tnx.players.teleport(id, x, y, z)` (players.move), `tnx.players.message(id, key [, args])`
+
+**Egne entitetsslag** ([[docs/Entitetsslag|Entitetsslag]]): `tnx.register_entity_kind(definition)`, `tnx.ents.spawn(id, kind, x, y, z [, name [, owner]])` (mobs.control), `tnx.ents.remove(id)` (mobs.control), `tnx.ents.move_to(id, x, y, z [, reach [, via]])` (mobs.control), `tnx.ents.cancel(id)` (mobs.control), `tnx.ents.give(id, item, count)` (mobs.control), `tnx.ents.take(id, item, count)` (mobs.control), `tnx.ents.get(id)`, `tnx.ents.list([kind])`, `tnx.ents.kinds()`, `tnx.ents.equip(id, slot, item)` (mobs.control), `tnx.ents.unequip(id, slot)` (mobs.control), `tnx.ents.equipment(id)`, `tnx.ents.tame(id, owner [, options])` (mobs.control, entities.edit), `tnx.ents.untame(id)` (mobs.control, entities.edit)
+
+**Entiteter, relasjoner, eierskap og grupper** ([[docs/Entiteter|Entiteter]]): `tnx.register_relation(definition)`, `tnx.register_group(definition)`, `tnx.entities.list([filter])`, `tnx.entities.get(ref)`, `tnx.entities.ref(target)`, `tnx.entities.state(ref [, type])`, `tnx.entities.set_state(ref, type, values)` (entities.edit), `tnx.entities.relate(from, relation, to [, value])` (entities.edit), `tnx.entities.unrelate(from, relation, to)` (entities.edit), `tnx.entities.relation(from, relation, to)`, `tnx.entities.relations(ref [, relation [, direction]])`, `tnx.entities.set_owner(ref, owner)` (entities.edit), `tnx.entities.owner(ref)`, `tnx.entities.owned(owner)`, `tnx.entities.join(ref, group [, rank])` (entities.edit), `tnx.entities.leave(ref, group)` (entities.edit), `tnx.entities.groups(ref)`, `tnx.entities.members(group)`, `tnx.entities.relation_types()`, `tnx.entities.group_types()`
+
+**Skade og statuseffekter** ([[docs/Skade-og-effekter|Skade og effekter]]): `tnx.register_damage_type(definition)`, `tnx.register_status_effect(definition)`, `tnx.damage.types()`, `tnx.damage.deal(target, amount, type)`, `tnx.effects.types()`, `tnx.effects.apply(target, effect [, options])`, `tnx.effects.remove(target, effect)`, `tnx.effects.clear(target)`, `tnx.effects.list(target)`, `tnx.effects.has(target, effect)`, `tnx.effects.modifier(target, name)`
+
+**Behov og hukommelse** ([[docs/Behov-og-hukommelse|Behov og hukommelse]]): `tnx.register_need(definition)`, `tnx.needs.types()`, `tnx.needs.get(ref, need)`, `tnx.needs.list(ref)`, `tnx.needs.set(ref, need, value)` (entities.edit), `tnx.needs.add(ref, need, amount)` (entities.edit), `tnx.needs.remove(ref, need)` (entities.edit), `tnx.memory.remember(ref, key, value [, seconds])` (entities.edit), `tnx.memory.recall(ref, key)`, `tnx.memory.forget(ref, key)` (entities.edit), `tnx.memory.list(ref)`
+
+**Livssyklus og målsett** ([[docs/Livssyklus-og-atferd|Livssyklus og atferd]]): `tnx.register_life_cycle(definition)`, `tnx.register_goal_set(definition)`, `tnx.life.types()`, `tnx.life.start(ref, cycle [, age])` (entities.edit), `tnx.life.stop(ref)` (entities.edit), `tnx.life.get(ref)`, `tnx.life.set_age(ref, age)` (entities.edit), `tnx.life.breed(a, b)` (entities.edit), `tnx.goals.types()`, `tnx.goals.assign(ref, set)` (entities.edit), `tnx.goals.unassign(ref)` (entities.edit), `tnx.goals.get(ref)`, `tnx.goals.evaluate(ref, set)`. Fra 1.85: `act` på regler og betingelsen `shift`.
+
+**Jobbkø** ([[docs/Jobbko|Jobbkø]]): `tnx.jobs.post(job)` (entities.edit), `tnx.jobs.get(id)`, `tnx.jobs.list([board [, kind]])`, `tnx.jobs.claim(worker [, board])` (entities.edit), `tnx.jobs.take(id, worker)` (entities.edit), `tnx.jobs.renew(id, worker)` (entities.edit), `tnx.jobs.release(id, worker [, reason])` (entities.edit), `tnx.jobs.done(id, worker)` (entities.edit), `tnx.jobs.cancel(id)` (entities.edit), `tnx.jobs.set_priority(id, priority)` (entities.edit), `tnx.jobs.set_data(id, data)` (entities.edit), `tnx.jobs.of(worker)`, `tnx.jobs.join(worker, board [, shift])` (entities.edit), `tnx.jobs.leave(worker [, board])` (entities.edit), `tnx.jobs.worker(worker)`, `tnx.jobs.add_store(board, x, y, z)` (entities.edit), `tnx.jobs.remove_store(board, x, y, z)` (entities.edit), `tnx.jobs.stores(board)`. Fra 1.87: `after` på jobber. Hendelser: `job_posted`, `job_claimed`, `job_released`, `job_done`, `job_cancelled`, `job_arrived`.
+
+**Ferdigheter og opplåsing** ([[docs/Ferdigheter|Ferdigheter]]): `tnx.register_skill(definition)`, `tnx.register_unlock(definition)`, `tnx.skills.types()`, `tnx.skills.unlock_types()`, `tnx.skills.get(ref, skill)`, `tnx.skills.list(ref)`, `tnx.skills.add_xp(ref, skill, amount)` (entities.edit), `tnx.skills.set_level(ref, skill, level)` (entities.edit), `tnx.skills.has(ref, unlock)`, `tnx.skills.can_unlock(ref, unlock)`, `tnx.skills.unlock(ref, unlock [, force])` (entities.edit), `tnx.skills.forget(ref, unlock)` (entities.edit), `tnx.skills.unlocks(ref)`. Oppskrifter kan kreve opplåsinger med `requires_unlock` (API 1.62)
+
+**Valuta og kontoer** ([[docs/Valuta|Valuta]]): `tnx.register_currency(definition)`, `tnx.economy.currencies()`, `tnx.economy.balance(ref, currency)`, `tnx.economy.balances(ref)`, `tnx.economy.give(ref, currency, amount [, reason])` (economy.edit), `tnx.economy.take(ref, currency, amount [, reason])` (economy.edit), `tnx.economy.transfer(from, to, currency, amount [, reason])` (economy.edit), `tnx.economy.exchange(a, b, deal [, reason])` (economy.edit), `tnx.trade.request(a, b, offer [, reason])` (economy.edit med penger, players.items med gjenstander), `tnx.trade.pending()`
+
+**Kontrakter og oppdrag** ([[docs/Kontrakter|Kontrakter]]): `tnx.contracts.offer(from, to, definition)` (entities.edit), `tnx.contracts.accept(id, ref)` (entities.edit), `tnx.contracts.progress(id, counter, amount)` (entities.edit), `tnx.contracts.cancel(id [, reason])` (entities.edit), `tnx.contracts.get(id)`, `tnx.contracts.list([filter])`. Betingelsene `kill`, `mine`, `craft`, `visit` og `deliver` sjekker motoren selv (API 1.62)
+
+**Kister og gjenstander på bakken** ([[docs/Kister-og-gjenstander-pa-bakken|Kister og gjenstander på bakken]], API 1.81): `tnx.containers.list(x, y, z)`, `tnx.containers.count(x, y, z, item)`, `tnx.containers.insert(x, y, z, item, count [, options])` (world.edit), `tnx.containers.extract(x, y, z, item, count [, options])` (world.edit), `tnx.containers.move(from, to, item, count [, options])` (world.edit), `tnx.containers.clear(x, y, z [, options])` (world.edit), `tnx.drops.list([options])`, `tnx.drops.get(uid)`, `tnx.drops.spawn(item, count, x, y, z [, options])` (players.items), `tnx.drops.remove(uid [, count])` (players.items). `containers.*` leser og flytter innholdet i kister og ovner (`count` og `item` tar også `#merkelapp`); `drops.*` leser, legger ut og tar gjenstander som ligger på bakken.
+
+**Kart og markører** ([[docs/Kart|Kart]]): `tnx.map.add_marker(owner, marker)` (entities.edit), `tnx.map.update_marker(id, changes)` (entities.edit), `tnx.map.remove_marker(id)` (entities.edit), `tnx.map.get(id)`, `tnx.map.markers([filter])`, `tnx.map.visible(player [, filter])` Fra 1.83: `tnx.map.explored/reveal/hide/exploration` (reveal og hide: entities.edit), `tnx.register_map_layer`, `tnx.map.layers/set_layer/layer_shown`, `follow` på markører og `fog` i `map`-elementet.
+
+**HUD** ([[docs/HUD-og-innstillinger|HUD og innstillinger]]): `tnx.hud.set(player, id, definition)`, `tnx.hud.remove(player, id)`, `tnx.hud.clear(player)`, `tnx.hud.list(player)`
+
+**Vinduer og taster** ([[docs/Vinduer-fra-addons|Vinduer fra addons]]): `tnx.register_key(definition)`, `tnx.ui.open(player, id, definition)`, `tnx.ui.close(player, id)`, `tnx.ui.list(player)`, `tnx.ui.values(player, id)`
+
+**Skjermer** ([[docs/Skjermoppsett|Skjermoppsett]]): `tnx.screens.open(player, id)`, `tnx.screens.close(player [, id])`, `tnx.screens.list()`
+
+**Effekter, lys og lyd** ([[docs/Effekter-fra-addons|Effekter fra addons]]): `tnx.play_sound(id [, x, y, z [, volume]])`, `tnx.fx.play(x, y, z, definition)`, `tnx.fx.set(id, x, y, z, definition)`, `tnx.fx.remove(id)`, `tnx.fx.clear()`, `tnx.fx.list()`, `tnx.register_particle(definition)`
+
+
+## Hendelsene
+Alle 141 står i tabellen «Hendelser» i [[docs/Moddutvikling|Moddutvikling]], med feltene i `e`. «Før»-hendelsene (`before_...`) kan stoppe eller endre det som skjer, og trenger tillatelsen `events.cancel`.
+
+## Versjonene
+Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe legges til. 1.44 og 1.49 finnes ikke: numrene ble hoppet over da PR-er ble renummerert før de ble merget.
+
+| Versjon | Nytt |
+|---|---|
+| 1.0 | Blokker, væsker, gjenstander, oppskrifter, dyr, vær, verdensgenerering, NPC-er, hendelser, komponenter og materialer |
+| 1.1 | `api` som område, `requires` |
+| 1.2, 1.4, 1.5, 1.9 | «Før»-hendelser: blokkendring, skade på dyr, bruk av gjenstand, kiste, dør, innhøsting, arbeidsbenk, blokktilstand |
+| 1.3 | `chunks.*` |
+| 1.6 | Ressurser og nett |
+| 1.7 | `data.*` |
+| 1.8 | Tilstand per blokk fra GDScript |
+| 1.10 | Tillatelser og regler per addon |
+| 1.11 | Dyrehendelser og `mobs.*` på dedikert server, dyr i holdte chunker |
+| 1.12 | Lagring, ventiler og porter i nettet, ressurstypene `item` og `fluid` |
+| 1.13 | Multiblokker |
+| 1.14 | Signaler, maskiner og produksjonsplan |
+| 1.15 | Valgfrie avhengigheter og utvidbare registre |
+| 1.16 | Ting med id over nettet: `transport.*`, filter, reservasjon, prioritet og tap |
+| 1.17, 1.18 | Skadetyper, statuseffekter, tilstand på stabelen i hånden, `tnx:block_fields`, `before_player_damage` |
+| 1.19 | Bevegelsestyper for navigasjon |
+| 1.20 | Nett og maskiner vist i spillet, porter mot kister, overføring gjennom ventiler |
+| 1.21 | PLS og transportoppdrag |
+| 1.22 | Felles entitetsmodell, relasjoner, eierskap og grupper |
+| 1.23 til 1.26 | Ferdigheter (1.23), valuta (1.24), kontrakter (1.25), kartmarkører (1.26) |
+| 1.27, 1.28 | `entity_appeared`/`entity_left`, behov og hukommelse |
+| 1.29 | `frame` i posisjoner |
+| 1.30 | `world.move_region` (heis og tog) |
+| 1.31 | Dimensjoner |
+| 1.32 | Subgrids |
+| 1.33 | Innstillinger per addon og HUD |
+| 1.34, 1.35 | `world.has_tag`, helse i `entities.get` på server, fast uid for dyr |
+| 1.36 | Vinduer fra addons |
+| 1.37 | Områder |
+| 1.38 | `fx.*` |
+| 1.39 | Felles væsketyper, gass, inntak og utløp, trykk |
+| 1.40 | `world.dig` |
+| 1.41 | `machines.drain`, `before_machine_remove` |
+| 1.42 | `map`-elementet i vinduer og `register_key` |
+| 1.43 | Universelle maskiner |
+| 1.45 | `register_cave` |
+| 1.46 | Kalender, vind og klima som tjeneste |
+| 1.47 | Strukturer i huler og hvelv |
+| 1.48 | Drivverk for maskiner |
+| 1.50 | Livssyklus og målsett |
+| 1.51 | Veipynt i `register_road` |
+| 1.52 | Verdens regler fra Lua (`rules.*`), `settings_changed`, `#merkelapp` og 24 oppføringer i transportfiltre |
+| 1.53 | Faner og lister i vinduer, `notify` og `ui_changed` |
+| 1.54 | Stabler beholder tilstanden gjennom lagre, nett og maskiner (stabelnøkler, plasser i maskiner) |
+| 1.55 | Modeller som beveger seg i effekter (`model`), egne partikkeltyper (`register_particle`), maskinflagget `unloaded` |
+| 1.56 | Håndbryter på maskiner: `manual` Av har forrang over signal, PLS og andre addons |
+| 1.57 | Byggehjelp: `multiblock.plan`, forhåndsvisning (`build.preview`) og autobygg (`build.place`) |
+| 1.58 | Hendelsen `block_used`: høyreklikk på en blokk |
+| 1.59 | Crafting-rutenettet: oppskriftstypene `shaped` og `shapeless` |
+| 1.60 | Tid borte for blokker: `register_update`, `block_update` med `dt`, `updates.*`, søvn som `dt`, takter som innstillinger (`rules.addons.sim`), måling per system |
+| 1.61 | Dyr, NPC-er og gjenstander i andre verdener (`frame` i `mobs.spawn`, `npcs.create`, `items.drop`), `players.teleport` på dedikert server |
+| 1.62 | Handel med penger og gjenstander i én operasjon (`trade.request`, `before_trade`, `trade_done`, `trade_failed`), kontraktsbetingelser motoren sjekker i verden (`kill`, `mine`, `craft`, `visit`, `deliver`), `requires_unlock` i oppskrifter |
+| 1.63 | Fast takt for blokker (`near`, `away` i `register_update`, `block_update` med `reason = "interval"` og `mode`), `updates_stretched`, dyr uten spiller nær roamer ikke og får tiden som `mob_away` |
+| 1.64 | NPC-er uten spiller nær gjør jobbene i grove steg (ingen ny funksjon) |
+| 1.65 | Inventaret på dedikert server: `inventory.*`, gjenstandshendelsene med spillerens id, handel og `deliver` mellom spillere (protokoll 23) |
+| 1.66 | Maskiner og PLS i grove steg uten spiller nær (`update` på `register_machine`, `away_period` på `register_plc`, flere sykluser per steg, `count` i `machine_done`), lagrede hold (`holds.json`) |
+| 1.67 | Småverktøy: lese crafting-oppskrifter (`recipes.*`), tidtakere (`timers.*`, `timer`), `world.scan`, `world.raycast`, `area_entered` og `area_left` |
+| 1.68 | Prosjektiler (`projectiles.*`), treffsoner (`register_hitzones`, `hitzones.*`), seter (`seats.*`) og hvor spilleren ser i `players.list` |
+| 1.69 | Nett og transport i lange steg borte (`update` på `register_grid_node`, klynger som hviler, maskiner jobber med levert energi, bufferne begrenser steget) |
+| 1.70 | Budsjett per addon for arbeid borte, `updates.set/request/info`, signalnett og multiblokker i lange steg borte; serverprofiler og dyretak i reglene |
+| 1.71 | Knapper i skjermoppsett rett til Lua (`lua:<navn>`, `screen_action`) og skjermer åpnet fra Lua (`screens.open/close/list`) |
+| 1.72 | Lootabeller (`register_loot_table`, `loot.*`, `loot` i `register_structure`: kister i strukturer fylles første gang de åpnes) og forekomster med prospektering (`register_deposit`, `deposits.*`, `deposit_depleted`) |
+| 1.73 | Trådløse signaler: `register_wireless_node`, `wireless.*`, hendelsene `wireless_changed` og `wireless_message` |
+| 1.75 | Temperatur i tanker, blanding, utveksling over nettet, koking, kondensering og frysing etter data på væsketypen (`fluids.temperature/heat/set_temperature`, `fluid_phase_changed`, `phases` på ressurser, `heat_power`/`heat_loss`/`heat_conduct`/`temperature` på noder) |
+| 1.76 | Egne entitetsslag fra addons: `register_entity_kind`, `ents.*`, referansen `ent:<id>`, hendelsene `ent_*` |
+| 1.78 | Romdeteksjon: blokkfeltet `seal`, `register_room_anchor`, `rooms.*`, hendelsene `room_formed`, `room_opened`, `room_sealed`, `room_changed`, `room_broken` og `rooms_scanned` |
+| 1.79 | Utstyr og temming for entitetsslag: `equipment` og `tame`, `ents.equip/unequip/equipment/tame/untame`, hendelsene `ent_equipped`, `ent_unequipped`, `ent_tamed`, `ent_untamed` |
+| 1.81 | Kister og gjenstander på bakken fra Lua: `containers.list/count/insert/extract/move/clear` og `drops.list/get/spawn/remove` |
+| 1.82 | Navigasjon som tjeneste: `nav.path`, `nav.distance`, `nav.reachable` med søkebudsjett per addon |
+| 1.83 | Kartet: tåke over uutforsket område (`map.explored/reveal/hide/exploration`, `fog` i `map`-elementet), kartlag (`register_map_layer`, `map.layers/set_layer/layer_shown`) og markører som følger en entitet (`follow`) |
+| 1.84 | Romdeteksjon steg 2: rom lagres med verdenen og sover når chunkene ikke er lastet, `leak` på blokker, `walls`, `leak` og `neighbors` på rommet, `rooms.neighbors/of/sweep`, rom som flyttes med `world.move_region` og subgrids, én `room_opened` per åpning, tid per søk og tidsbudsjett per steg |
+| 1.85 | Jobbkø (`jobs.*`: tavler, prioritet, reservasjon, skift, krav) og mål som motoren utfører (`act` i målsett: `work`, `go`, `flee`, `wander`, `stay`; betingelsen `shift`) |
+| 1.86 | Dimensjoner del 2: holdte områder gir liv i andre verdener, `spawning` (dyr av seg selv), `height` og `sky = false` per verden, utloggede spillere starter i riktig verden |
+| 1.87 | Rekkefølge mellom jobber (`after`) og lagre som arbeidere henter blokker fra til `place`-jobber (`jobs.add_store/remove_store/stores`) |
+| 1.88 | Romdeteksjon steg 3: `rooms.blocks`, `rooms.trace`, `rooms.watch/unwatch`, `room_changed` `walls` og `linked`, rom henger sammen gjennom åpen dør mellom kjøretøy og stasjon |
+| 1.89 | Handel og levering beholder data (kvalitet, slitasje) på stabler mellom spillere og ved feil; egenskapen `trade_stack_data` |
+| 1.90 | Myk start og stopp for subgrids: `accel`/`decel` i `subgrids.move_to/move_by/turn`, `subgrids.set_ease`, `speed` i `subgrids.get`; egenskapen `subgrid_ease` |
+| 1.91 | Dyr og entitetsslag med `.glb`-modell og animasjonsklipp (`model` i `register_mob`/`register_entity_kind`), lys på modelldeler (`light` i effektmodeller); egenskapen `mob_models` |
+| 1.92 | Luft og temperatur i rom (`atmosphere.*`, steg 1): gass per rom, ute per verden (`set_outside`, `atmosphere` i `register_dimension`), blokkfeltene `insulation`, `heat`, `emits`, `atmosphere_breach`/`atmosphere_lost`, innetemperatur i `climate.at`; egenskapen `atmosphere` |
+| 1.93 | Lufta i rom, steg 2: strømmer (`atmosphere.set_flow/clear_flow/flows`), `set_block`, `transfer`, `watch` og `atmosphere_crossed`, `vent` på gasslagre; egenskapen `atmosphere_flows` |
+| 1.102 | Kjøretøy som heller og krenger: `pitch` og `roll` i `subgrids.move_to/move_by/get` og hendelsene, `not_level`, `block` i `subgrid_stopped`; egenskapen `subgrid_tilt` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.107 | Baner og boggier: `paths.create/get/list/remove/at/nearest`, `subgrids.follow` med aksler, hendelsene `subgrid_path_node/end/blocked`; egenskapen `subgrid_paths` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.105 | Ett dyr fra addoner: `mobs.spawn` gir et nummer og tar `{ data, scale }`, `mobs.set_scale`, `set_data`, `remove`, `set_type`, `set_behavior`, `follow`, atferden `follow`, hendelsene `mob_used` og `mob_removed`; egenskapene `mob_scale`, `mob_data`, `mob_use`, `mob_follow` ([[docs/Mobs\|Mobs]]) |
+| 1.106 | Bestilte deler: `on_demand` på gjenstander og blokker, `orders` i mod.json, `tnx.order`, `tnx.items.ordered`/`orders`, ubestilte deler skjules i lister og oppskrifter; tomme merkelapper; egenskapene `item_orders`, `empty_tags` ([[docs/Bestilte-deler\|Bestilte deler]]) |
+| 1.108 | Huler og biomer: strukturer (`where: "cave"`) og hvelv ser huler fra `register_cave`; 32 addon-huler per verden (16 per addon); `fill_below` (innsjø), `floor`/`ceiling`/`decor` (pynt som data); myk overgang ved biomgrenser; `priority` på addon-biomer; egenskapene `cave_lakes`, `cave_decor`, `cave_structures`, `biome_priority` ([[docs/Huler-fra-addons\|Huler fra addons]]) |
+| 1.104 | Kjøretøy som kropper: `subgrids.body`, `subgrids.push`, `subgrids.set_velocity`, `velocity` og `body` i `subgrids.get`, `speed` i `subgrid_stopped`; egenskapen `subgrid_body` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.103 | Miljø: blokkfeltene `friction`, `density`, `drag`, friksjon for spillere, dyr, NPC-er og gjenstander, `physics.block/sample/submerged`; egenskapen `physics_env` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.99 | Klima: høyde over havet (`lapse`) og vær (`temperature_delta`) i `climate.at` og utetemperaturen i atmosfæren ([[docs/Miljo\|Miljø]]) |
+| 1.100 | Plasser i vinduer bundet til maskinbuffere (`machine` på `slots`, egenskapen `ui_machine_slots`): motoren flytter de ekte tingene ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
+| 1.101 | Formet modell på multiblokker (`formed_model` i `register_multiblock`, egenskapen `formed_models`): én .glb for hele konstruksjonen når den er formet ([[docs/Formet-modell\|Formet modell]]) |
+| 1.98 | Merkelapper (`#tag`) som maskinbuffere, 64 buffere per maskin ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
+| 1.97 | Anti-juks steg 2: serveren eier inventaret (S_INVENTORY), `item_crafted` sjekkes, `cheat_suspected` `item_changed`, kommandoer og spillmodus på serveren ([[docs/Anti-juks\|Anti-juks]]) |
+| 1.96 | Høye dører, luker (`trapdoor`) og `swing` på alle blokker ([[docs/Byggeblokker\|Byggeblokker]]) |
+| 1.95 | Blokkfeltet `box_looks`: ugjennomsiktige og gjennomsiktige deler i samme boksblokk ([[docs/Byggeblokker\|Byggeblokker]]) |
+| 1.94 | Anti-juks steg 1 på dedikert server: `cheat_suspected`, `before_anticheat_kick`, reglene `anticheat`, `anticheat_kick`, `anticheat_lag_ms` og `admins` ([[docs/Anti-juks\|Anti-juks]]) |
+
+## Holde dette ved like
+Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

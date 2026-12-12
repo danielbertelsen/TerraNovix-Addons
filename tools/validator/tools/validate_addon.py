@@ -43,7 +43,7 @@ ID_ADDON = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 ID_BLOKK = re.compile(r"^[a-z0-9_]+:[a-z0-9_/.\-]+$")
 KJENTE_MOD_FELT = {"format", "id", "name", "version", "description", "author", "category", "api", "requires", "depends", "optional_depends",
                    "permissions", "main", "runtime", "data_version", "license", "url", "website", "icon", "world_options", "settings",
-                   "world_types", "conflicts", "retrogen", "_kommentar"}
+                   "world_types", "conflicts", "retrogen", "orders", "_kommentar"}
 KJENTE_ROT = {  # fil: (felt som minst ett av dem bør finnes, alle kjente felt)
     "blocks.json": ({"blocks", "fluids"}, {"format", "blocks", "fluids"}),
     "items.json": ({"items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}, {"format", "items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}),
@@ -63,7 +63,7 @@ EGENSKAP = [("npcs.", "npcs"), ("chunks.", "chunk_holds"), ("data.", "addon_data
             ("inventory.get_held_state", "item_state"), ("inventory.set_held_state", "item_state"), ("items.state_data", "item_state"),
             ("register_extension_point", "extensions"), ("extend", "extensions"), ("extensions.", "extensions"), ("mods.version", "optional_depends"),
             ("settings.", "addon_settings"), ("hud.", "hud"), ("register_key", "addon_keys"), ("ui.", "ui_windows"), ("screens.", "screens"), ("fx.", "fx"), ("register_particle", "fx_models"), ("calendar.", "environment"), ("wind.", "environment"), ("climate.", "environment"), ("fluids.", "fluids"),
-            ("world.dig", "digging"), ("containers.", "containers"), ("drops.", "ground_items"), ("nav.", "navigation_service"), ("map.explored", "map_fog"), ("map.reveal", "map_fog"), ("map.hide", "map_fog"), ("map.exploration", "map_fog"), ("register_map_layer", "map_layers"), ("map.layers", "map_layers"), ("map.set_layer", "map_layers"), ("map.layer_shown", "map_layers"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
+            ("world.dig", "digging"), ("containers.", "containers"), ("drops.", "ground_items"), ("nav.", "navigation_service"), ("map.explored", "map_fog"), ("map.reveal", "map_fog"), ("map.hide", "map_fog"), ("map.exploration", "map_fog"), ("register_map_layer", "map_layers"), ("map.layers", "map_layers"), ("map.set_layer", "map_layers"), ("map.layer_shown", "map_layers"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("items.ordered", "item_orders"), ("items.orders", "item_orders"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
 IGNORER_PREFIKS = {"base", "tnx", "c", "http", "https", "file", "res", "user", "player", "mob", "npc", "group"}
 
 
@@ -219,6 +219,14 @@ def sjekk_addon(rot, f, navn):
                 f.feil(mf, 0, "M08", f"\"{x}\" i {felt} er ikke en gyldig addon-id")
     for x in set(dep) & set(valgfri):
         f.advar(mf, 0, "M08", f"\"{x}\" står både i depends og optional_depends")
+    if "orders" in mj:  # API 1.106: bestilte deler fra andre addoner (docs/Bestilte-deler.md)
+        best = mj["orders"]
+        if not isinstance(best, list) or len(best) > 512:
+            f.feil(mf, 0, "M16", "\"orders\" må være en liste med høyst 512 gjenstands- eller blokk-id-er")
+        else:
+            for x in best:
+                if not isinstance(x, str) or x.startswith("#") or not ID_BLOKK.match(x):
+                    f.feil(mf, 0, "M16", f"\"{x}\" i orders er ikke en id som \"deler:tannhjul\" (merkelapper kan ikke bestilles)")
     perm = None
     if "permissions" in mj:
         perm = mj["permissions"]
@@ -387,6 +395,8 @@ def id_sjekk(data, modid, f):
                     continue
                 if not ID_BLOKK.match(idv):
                     f.feil(fil, 0, "I03", f"id-en \"{idv}\" har ugyldige tegn (små bokstaver, tall, _ og - er lov)")
+                if "on_demand" in d and not isinstance(d["on_demand"], bool):  # API 1.106
+                    f.feil(fil, 0, "I04", f"\"on_demand\" på \"{idv}\" må være true eller false")
                 egne[art].add(idv)
     return egne
 

@@ -1,0 +1,225 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_machines:machine_casing_t1",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#8a8f96",
+      "textures": {
+        "all": "nordic_machines:machine_casing_t1"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_casing_t2",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:machine_casing_t2"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_casing_t3",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#b9c3cc",
+      "textures": {
+        "all": "nordic_machines:machine_casing_t3"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_casing_t4",
+      "shape": "cube",
+      "hardness": 4.5,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#7a8aa6",
+      "textures": {
+        "all": "nordic_machines:machine_casing_t4"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_casing_t5",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#4fc9b0",
+      "textures": {
+        "all": "nordic_machines:machine_casing_t5"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_frame_t1",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#8a8f96",
+      "textures": {
+        "all": "nordic_machines:machine_frame_t1"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_frame_t2",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:machine_frame_t2"
+      }
+    },
+    {
+      "id": "nordic_machines:machine_frame_t3",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#b9c3cc",
+      "textures": {
+        "all": "nordic_machines:machine_frame_t3"
+      }
+    },
+    {
+      "id": "nordic_machines:heat_resistant_casing",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:heat_resistant_casing"
+      }
+    },
+    {
+      "id": "nordic_machines:reinforced_glass",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:reinforced_glass"
+      }
+    },
+    {
+      "id": "nordic_machines:pipe_casing",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#8a8f96",
+      "textures": {
+        "all": "nordic_machines:pipe_casing"
+      }
+    },
+    {
+      "id": "nordic_machines:gearbox_casing",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:gearbox_casing"
+      }
+    },
+    {
+      "id": "nordic_machines:vent_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#8a8f96",
+      "textures": {
+        "all": "nordic_machines:vent_block"
+      }
+    },
+    {
+      "id": "nordic_machines:radiator_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:radiator_block"
+      }
+    },
+    {
+      "id": "nordic_machines:coil_block_copper",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#5b6470",
+      "textures": {
+        "all": "nordic_machines:coil_block_copper"
+      }
+    },
+    {
+      "id": "nordic_machines:coil_block_gold",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#b9c3cc",
+      "textures": {
+        "all": "nordic_machines:coil_block_gold"
+      }
+    },
+    {
+      "id": "nordic_machines:coil_block_aurora",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_machines:parts",
+      "sound": "stone",
+      "color": "#4fc9b0",
+      "textures": {
+        "all": "nordic_machines:coil_block_aurora"
+      }
+    }
+  ]
+}

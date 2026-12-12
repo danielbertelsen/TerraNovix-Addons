@@ -80,8 +80,8 @@
     "block.nordic_machines.coil_block_gold": "Spoleblokk (gull)",
     "block.nordic_machines.coil_block_aurora": "Spoleblokk (nordlys)",
     "nordic_machines.cmd.orders": "Viser hvilke maskindeler addonene bestiller",
-    "nordic_machines.orders.summary": "Maskindeler: {ordered} av {total} bestilt av {addons}. {hidden} ville vært skjult.",
-    "nordic_machines.orders.none": "Ingen addon bestiller maskindeler ennå. Alle {total} vises.",
+    "nordic_machines.orders.summary": "Maskindeler: {ordered} av {total} er bestilt og vises. {hidden} er skjult.",
+    "nordic_machines.orders.none": "Ingen addon bestiller maskindeler. Alle {total} er skjult (med juks på vises alt).",
     "nordic_machines.orders.line": "{part}: {by}"
   }
 }

@@ -1,4 +1,6 @@
--- Test of the order logic (src/orders.lua) and the catalog (src/catalog.lua). No game needed:
+-- Test of the catalog (src/catalog.lua) against the game's order rules (API 1.106, docs/Bestilte-deler.md in the game
+-- repo): an ordered part orders every part in the recipe that makes it, by id, all the way down. The rule is copied
+-- into `resolve` below, so the test shows what the game will show for Daniel's examples. No game needed:
 --   lua tests/test_orders.lua src        (Lua 5.4, run from addons/nordic_machines)
 local src = (arg and arg[1]) or "src"
 local function load_module(name)
@@ -6,7 +8,41 @@ local function load_module(name)
     return chunk()
 end
 local catalog = load_module("catalog")
-local orders = load_module("orders")
+
+-- The game's rule, for this catalog only.
+local orders = {}
+function orders.resolve(parts, wanted)
+    local index = {}
+    for _, part in ipairs(parts) do index[part.id] = part end
+    local ordered, by, unknown, count = {}, {}, {}, 0
+    local function pull(id, mod)
+        local list = by[id] or {}
+        by[id] = list
+        for _, m in ipairs(list) do if m == mod then return end end
+        list[#list + 1] = mod
+        if not ordered[id] then
+            ordered[id] = true
+            count = count + 1
+        end
+        local inputs = {}
+        for input in pairs(index[id].inputs) do
+            if index[input] then inputs[#inputs + 1] = input end
+        end
+        table.sort(inputs)
+        for _, input in ipairs(inputs) do pull(input, mod) end
+    end
+    for _, order in ipairs(wanted) do
+        for _, id in ipairs(order.items) do
+            if index[id] then pull(id, order.mod) else unknown[#unknown + 1] = { mod = order.mod, item = id } end
+        end
+    end
+    return { ordered = ordered, by = by, unknown = unknown, count = count, total = #parts }
+end
+function orders.hidden(parts, result)
+    local out = {}
+    for _, part in ipairs(parts) do if not result.ordered[part.id] then out[#out + 1] = part.id end end
+    return out
+end
 local P = "nordic_machines:"
 local failures, checks = 0, 0
 
@@ -51,6 +87,13 @@ for _, part in ipairs(catalog.parts) do
     for input in pairs(part.inputs) do
         local i = index[input]
         if i then check(i.tier <= part.tier, part.id .. " (tier " .. part.tier .. ") lages av " .. input .. " (tier " .. i.tier .. ")") end
+    end
+end
+
+-- Tags never order (API 1.106), so no recipe may reach one of our own parts through a #tag.
+for _, part in ipairs(catalog.parts) do
+    for input in pairs(part.inputs) do
+        check(input ~= "#" .. P .. "steel", part.id .. " bruker #steel; bruk steel_ingot med id")
     end
 end
 

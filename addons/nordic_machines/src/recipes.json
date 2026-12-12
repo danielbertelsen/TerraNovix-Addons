@@ -59,7 +59,7 @@
       "time": 2,
       "ingredients": [
         {
-          "item": "#nordic_machines:steel",
+          "item": "nordic_machines:steel_ingot",
           "count": 1
         }
       ],
@@ -139,7 +139,7 @@
       "time": 2,
       "ingredients": [
         {
-          "item": "#nordic_machines:steel",
+          "item": "nordic_machines:steel_ingot",
           "count": 1
         }
       ],

@@ -2,7 +2,7 @@
 
 Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
 
-**Versjon nå: 1.101** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api.h`): 472 funksjoner, 146 hendelser, 133 egenskaper og 11 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+**Versjon nå: 1.108** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api.h`): 494 funksjoner, 151 hendelser, 147 egenskaper og 11 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
 
 ## Hvor står hva
 | Du vil | Les |
@@ -37,6 +37,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Stabler med tilstand gjennom lagre, nett og maskiner | [[docs/Stabler-med-tilstand\|Stabler med tilstand]] | 1.54 | `stack_state` | F17, F33 |
 | Oppskrifter og stasjoner, lese oppskrifter fra Lua | [[docs/Crafting\|Crafting]] | 1.0, 1.59, 1.67 | `crafting_grid`, `recipe_book` | F42 |
 | Verdensgenerering: terreng, biomer, malm, strukturer, veier | [[docs/Moddutvikling\|Moddutvikling]] | 1.0, 1.51 | `worldgen`, `worldgen_road_decor` | F08, F09, F10, F13 |
+| Bestilte deler: `on_demand`, bestilling og skjulte oppskrifter | [[docs/Bestilte-deler\|Bestilte deler]] | 1.106 | `item_orders`, `empty_tags` | F31 |
 | Huler fra addons | [[docs/Huler-fra-addons\|Huler fra addons]] | 1.45, 1.108 | `worldgen_caves`, `cave_lakes`, `cave_decor`, `cave_structures` | F08 |
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
@@ -65,7 +66,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13 | `multiblocks` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
-| Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19 | `server_mob_events`, `held_mobs`, `navigation_modes` | F26, F27, F28 |
+| Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow` | F26, F27, F28 |
 | NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19 | `npcs` | F26, F44 |
 | Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |
 | Entiteter, relasjoner, eierskap og grupper | [[docs/Entiteter\|Entiteter]] | 1.22, 1.27, 1.35 | `entities`, `relations` | F27, F31 |
@@ -118,7 +119,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Dimensjoner (flere verdener)** ([[docs/Dimensjoner|Dimensjoner]]): `tnx.register_dimension(definition)`, `tnx.dimensions.allow_weather(dimension, weather)`, `tnx.dimensions.list()`, `tnx.dimensions.info(id or frame)`, `tnx.dimensions.frame(id)`
 
-**Heis og tog (blokksteg) og kjøretøy med eget rutenett** ([[docs/Subgrids|Subgrids]]): `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` (world.edit), `tnx.subgrids.disassemble(id)` (world.edit), `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])` (world.edit), `tnx.subgrids.stop(id)` (world.edit), `tnx.subgrids.set_ease(id, accel [, decel])` (world.edit), `tnx.subgrids.set_collide(id, on)` (world.edit), `tnx.subgrids.get(id)`, `tnx.subgrids.list([frame])`, `tnx.subgrids.to_world(id, x, y, z)`, `tnx.subgrids.to_local(id, x, y, z)`
+**Heis og tog (blokksteg) og kjøretøy med eget rutenett** ([[docs/Subgrids|Subgrids]]): `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` (world.edit), `tnx.subgrids.disassemble(id)` (world.edit), `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])` (world.edit), `tnx.subgrids.stop(id)` (world.edit), `tnx.subgrids.set_ease(id, accel [, decel])` (world.edit), `tnx.subgrids.set_collide(id, on)` (world.edit), `tnx.subgrids.get(id)`, `tnx.subgrids.list([frame])`, `tnx.subgrids.to_world(id, x, y, z)`, `tnx.subgrids.to_local(id, x, y, z)`, `tnx.paths.get(id)`, `tnx.paths.list()`, `tnx.paths.remove(id)`, `tnx.paths.at(id, t)`, `tnx.paths.nearest(id, x, y, z)`, `tnx.physics.sample(x, y, z)`, `tnx.physics.submerged(x, y, z)`
 
 **Chunkloading og fjernsimulering** ([[docs/Chunkloading|Chunkloading]]): `tnx.chunks.hold(name, x1, y1, z1, x2, y2, z2)` (chunks.hold), `tnx.chunks.release(name)`, `tnx.chunks.release_all()`, `tnx.chunks.list()`, `tnx.chunks.budget()`, `tnx.chunks.is_loaded(x, y, z)`
 
@@ -277,21 +278,21 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.91 | Dyr og entitetsslag med `.glb`-modell og animasjonsklipp (`model` i `register_mob`/`register_entity_kind`), lys på modelldeler (`light` i effektmodeller); egenskapen `mob_models` |
 | 1.92 | Luft og temperatur i rom (`atmosphere.*`, steg 1): gass per rom, ute per verden (`set_outside`, `atmosphere` i `register_dimension`), blokkfeltene `insulation`, `heat`, `emits`, `atmosphere_breach`/`atmosphere_lost`, innetemperatur i `climate.at`; egenskapen `atmosphere` |
 | 1.93 | Lufta i rom, steg 2: strømmer (`atmosphere.set_flow/clear_flow/flows`), `set_block`, `transfer`, `watch` og `atmosphere_crossed`, `vent` på gasslagre; egenskapen `atmosphere_flows` |
-| 1.102 | Kjøretøy som heller og krenger: `pitch` og `roll` i `subgrids.move_to/move_by/get` og hendelsene, `not_level`, `block` i `subgrid_stopped`; egenskapen `subgrid_tilt` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
-| 1.107 | Baner og boggier: `paths.create/get/list/remove/at/nearest`, `subgrids.follow` med aksler, hendelsene `subgrid_path_node/end/blocked`; egenskapen `subgrid_paths` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
-| 1.105 | Ett dyr fra addoner: `mobs.spawn` gir et nummer og tar `{ data, scale }`, `mobs.set_scale`, `set_data`, `remove`, `set_type`, `set_behavior`, `follow`, atferden `follow`, hendelsene `mob_used` og `mob_removed`; egenskapene `mob_scale`, `mob_data`, `mob_use`, `mob_follow` ([[docs/Mobs\|Mobs]]) |
-| 1.106 | Bestilte deler: `on_demand` på gjenstander og blokker, `orders` i mod.json, `tnx.order`, `tnx.items.ordered`/`orders`, ubestilte deler skjules i lister og oppskrifter; tomme merkelapper; egenskapene `item_orders`, `empty_tags` ([[docs/Bestilte-deler\|Bestilte deler]]) |
-| 1.108 | Huler og biomer: strukturer (`where: "cave"`) og hvelv ser huler fra `register_cave`; 32 addon-huler per verden (16 per addon); `fill_below` (innsjø), `floor`/`ceiling`/`decor` (pynt som data); myk overgang ved biomgrenser; `priority` på addon-biomer; egenskapene `cave_lakes`, `cave_decor`, `cave_structures`, `biome_priority` ([[docs/Huler-fra-addons\|Huler fra addons]]) |
-| 1.104 | Kjøretøy som kropper: `subgrids.body`, `subgrids.push`, `subgrids.set_velocity`, `velocity` og `body` i `subgrids.get`, `speed` i `subgrid_stopped`; egenskapen `subgrid_body` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
-| 1.103 | Miljø: blokkfeltene `friction`, `density`, `drag`, friksjon for spillere, dyr, NPC-er og gjenstander, `physics.block/sample/submerged`; egenskapen `physics_env` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.94 | Anti-juks steg 1 på dedikert server: `cheat_suspected`, `before_anticheat_kick`, reglene `anticheat`, `anticheat_kick`, `anticheat_lag_ms` og `admins` ([[docs/Anti-juks\|Anti-juks]]) |
+| 1.95 | Blokkfeltet `box_looks`: ugjennomsiktige og gjennomsiktige deler i samme boksblokk ([[docs/Byggeblokker\|Byggeblokker]]) |
+| 1.96 | Høye dører, luker (`trapdoor`) og `swing` på alle blokker ([[docs/Byggeblokker\|Byggeblokker]]) |
+| 1.97 | Anti-juks steg 2: serveren eier inventaret (S_INVENTORY), `item_crafted` sjekkes, `cheat_suspected` `item_changed`, kommandoer og spillmodus på serveren ([[docs/Anti-juks\|Anti-juks]]) |
+| 1.98 | Merkelapper (`#tag`) som maskinbuffere, 64 buffere per maskin ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.99 | Klima: høyde over havet (`lapse`) og vær (`temperature_delta`) i `climate.at` og utetemperaturen i atmosfæren ([[docs/Miljo\|Miljø]]) |
 | 1.100 | Plasser i vinduer bundet til maskinbuffere (`machine` på `slots`, egenskapen `ui_machine_slots`): motoren flytter de ekte tingene ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
 | 1.101 | Formet modell på multiblokker (`formed_model` i `register_multiblock`, egenskapen `formed_models`): én .glb for hele konstruksjonen når den er formet ([[docs/Formet-modell\|Formet modell]]) |
-| 1.98 | Merkelapper (`#tag`) som maskinbuffere, 64 buffere per maskin ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
-| 1.97 | Anti-juks steg 2: serveren eier inventaret (S_INVENTORY), `item_crafted` sjekkes, `cheat_suspected` `item_changed`, kommandoer og spillmodus på serveren ([[docs/Anti-juks\|Anti-juks]]) |
-| 1.96 | Høye dører, luker (`trapdoor`) og `swing` på alle blokker ([[docs/Byggeblokker\|Byggeblokker]]) |
-| 1.95 | Blokkfeltet `box_looks`: ugjennomsiktige og gjennomsiktige deler i samme boksblokk ([[docs/Byggeblokker\|Byggeblokker]]) |
-| 1.94 | Anti-juks steg 1 på dedikert server: `cheat_suspected`, `before_anticheat_kick`, reglene `anticheat`, `anticheat_kick`, `anticheat_lag_ms` og `admins` ([[docs/Anti-juks\|Anti-juks]]) |
+| 1.102 | Kjøretøy som heller og krenger: `pitch` og `roll` i `subgrids.move_to/move_by/get` og hendelsene, `not_level`, `block` i `subgrid_stopped`; egenskapen `subgrid_tilt` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.103 | Miljø: blokkfeltene `friction`, `density`, `drag`, friksjon for spillere, dyr, NPC-er og gjenstander, `physics.block/sample/submerged`; egenskapen `physics_env` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.104 | Kjøretøy som kropper: `subgrids.body`, `subgrids.push`, `subgrids.set_velocity`, `velocity` og `body` i `subgrids.get`, `speed` i `subgrid_stopped`; egenskapen `subgrid_body` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.105 | Ett dyr fra addoner: `mobs.spawn` gir et nummer og tar `{ data, scale }`, `mobs.set_scale`, `set_data`, `remove`, `set_type`, `set_behavior`, `follow`, atferden `follow`, hendelsene `mob_used` og `mob_removed`; egenskapene `mob_scale`, `mob_data`, `mob_use`, `mob_follow` ([[docs/Mobs\|Mobs]]) |
+| 1.106 | Bestilte deler: `on_demand` på gjenstander og blokker, `orders` i mod.json, `tnx.order`, `tnx.items.ordered`/`orders`, ubestilte deler skjules i lister og oppskrifter; tomme merkelapper; egenskapene `item_orders`, `empty_tags` ([[docs/Bestilte-deler\|Bestilte deler]]) |
+| 1.107 | Baner og boggier: `paths.create/get/list/remove/at/nearest`, `subgrids.follow` med aksler, hendelsene `subgrid_path_node/end/blocked`; egenskapen `subgrid_paths` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.108 | Huler og biomer: strukturer (`where: "cave"`) og hvelv ser huler fra `register_cave`; 32 addon-huler per verden (16 per addon); `fill_below` (innsjø), `floor`/`ceiling`/`decor` (pynt som data); myk overgang ved biomgrenser; `priority` på addon-biomer; egenskapene `cave_lakes`, `cave_decor`, `cave_structures`, `biome_priority` ([[docs/Huler-fra-addons\|Huler fra addons]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

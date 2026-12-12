@@ -26,8 +26,9 @@ def P(name):
 TIER_COLOR = {1: "#8a8f96", 2: "#5b6470", 3: "#b9c3cc", 4: "#7a8aa6", 5: "#4fc9b0"}
 
 # Merkelapper for metaller og råvarer. Basen fyller det den kan; metall-addoner (Nordic Ores) legger sine i dem.
+# Stål er en egen del (steel_ingot), ikke en merkelapp: merkelapper bestiller ingenting (API 1.106), så stålet måtte
+# være en id for at en bestilt stålplate skal ta med stålbarren. Et smelteverk i en annen addon lager samme barre.
 MATERIAL_TAGS = {
-    "steel": [P("steel_ingot")],
     "aluminium": [], "titanium": [], "tungsten": [], "platinum": [], "lithium": [], "quartz": [],
     "rubber": ["base:leather"],
     "insulation_fibre": ["base:wool"],
@@ -39,12 +40,12 @@ DELER = [
     ("steel_ingot", "item", 2, "material", "Stålbarre", "Steel ingot", 1, 6, {"base:iron_ingot": 2, "base:coal": 2}),
     ("plate_iron", "item", 1, "plate", "Jernplate", "Iron plate", 1, 2, {"base:iron_ingot": 1}),
     ("plate_copper", "item", 1, "plate", "Kobberplate", "Copper plate", 1, 2, {"base:copper_ingot": 1}),
-    ("plate_steel", "item", 2, "plate", "Stålplate", "Steel plate", 1, 2, {T("steel"): 1}),
+    ("plate_steel", "item", 2, "plate", "Stålplate", "Steel plate", 1, 2, {P("steel_ingot"): 1}),
     ("plate_aluminium", "item", 3, "plate", "Aluminiumsplate", "Aluminium plate", 1, 2, {T("aluminium"): 1}),
     ("plate_titanium", "item", 4, "plate", "Titanplate", "Titanium plate", 1, 3, {T("titanium"): 1}),
     ("plate_tungsten", "item", 5, "plate", "Wolframplate", "Tungsten plate", 1, 4, {T("tungsten"): 1}),
     ("rod_iron", "item", 1, "rod", "Jernstang", "Iron rod", 2, 2, {"base:iron_ingot": 1}),
-    ("rod_steel", "item", 2, "rod", "Stålaksel", "Steel shaft", 2, 2, {T("steel"): 1}),
+    ("rod_steel", "item", 2, "rod", "Stålaksel", "Steel shaft", 2, 2, {P("steel_ingot"): 1}),
     ("wire_copper", "item", 1, "wire", "Kobbertråd", "Copper wire", 4, 2, {"base:copper_ingot": 1}),
     ("wire_gold", "item", 3, "wire", "Gulltråd", "Gold wire", 4, 2, {"base:gold_ingot": 1}),
     ("cable_insulated", "item", 2, "wire", "Isolert kabel", "Insulated cable", 2, 2, {P("wire_copper"): 2, T("rubber"): 1}),
@@ -183,11 +184,11 @@ def build_blocks_items():
         if kind == "block":
             blocks.append({
                 "id": P(pid), "shape": "cube", "hardness": 2.5 + tier * 0.5, "tool": "pickaxe", "tier": min(tier, 3),
-                "category": P("parts"), "sound": "stone", "color": color,
+                "category": P("parts"), "sound": "stone", "color": color, "on_demand": True,
                 "textures": {"all": P(pid)},
             })
         else:
-            items.append({"id": P(pid), "color": color, "category": P("parts"), "texture": P(pid)})
+            items.append({"id": P(pid), "color": color, "category": P("parts"), "texture": P(pid), "on_demand": True})
     write_json("blocks.json", {"blocks": blocks})
     write_json("items.json", {"items": items})
 
@@ -204,8 +205,8 @@ def build_recipes():
 
 
 def build_tags():
-    # Tomme merkelapper kan ikke skrives (motoren krever 1 til 512 medlemmer); dem lager metall-addonen.
-    tags = {P(t): v for t, v in MATERIAL_TAGS.items() if v}
+    # Tomme merkelapper er lov fra API 1.106 (empty_tags); metall-addonen fyller dem.
+    tags = {P(t): v for t, v in MATERIAL_TAGS.items()}
     by_family = {}
     for pid, _kind, _tier, fam, *_ in DELER:
         by_family.setdefault(fam, []).append(P(pid))
@@ -263,14 +264,14 @@ def build_lang():
         en[key] = name_en
     nb.update({
         "nordic_machines.cmd.orders": "Viser hvilke maskindeler addonene bestiller",
-        "nordic_machines.orders.summary": "Maskindeler: {ordered} av {total} bestilt av {addons}. {hidden} ville vært skjult.",
-        "nordic_machines.orders.none": "Ingen addon bestiller maskindeler ennå. Alle {total} vises.",
+        "nordic_machines.orders.summary": "Maskindeler: {ordered} av {total} er bestilt og vises. {hidden} er skjult.",
+        "nordic_machines.orders.none": "Ingen addon bestiller maskindeler. Alle {total} er skjult (med juks på vises alt).",
         "nordic_machines.orders.line": "{part}: {by}",
     })
     en.update({
         "nordic_machines.cmd.orders": "Shows which machine parts the addons order",
-        "nordic_machines.orders.summary": "Machine parts: {ordered} of {total} ordered by {addons}. {hidden} would be hidden.",
-        "nordic_machines.orders.none": "No addon orders machine parts yet. All {total} are shown.",
+        "nordic_machines.orders.summary": "Machine parts: {ordered} of {total} are ordered and shown. {hidden} are hidden.",
+        "nordic_machines.orders.none": "No addon orders machine parts. All {total} are hidden (cheats on shows everything).",
         "nordic_machines.orders.line": "{part}: {by}",
     })
     merge_lang("nb", nb)

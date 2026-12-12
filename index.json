@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "generated": "2026-12-11T22:51:30Z",
+  "generated": "2026-12-12T09:44:16Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.2.14",
-      "description": "18 Nordic animals with natural spawning, flying birds, and herd behavior.",
+      "version": "0.3.0",
+      "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, and mothers that protect them.",
       "api": "1.91",
       "requires": [],
       "depends": [],
@@ -15,15 +15,18 @@
       ],
       "permissions": [
         "mobs.control",
-        "data.store"
+        "data.store",
+        "entities.edit",
+        "players.affect"
       ],
-      "size": 418277,
-      "url": "releases/nordic_animals/nordic_animals-0.2.14.zip",
-      "sha256": "a9c160fcd6959aea0771bb933fa24e0d67d668f059da09107175904f75e61674",
-      "validated_api": "1.95",
+      "size": 424666,
+      "url": "releases/nordic_animals/nordic_animals-0.3.0.zip",
+      "sha256": "11dd681a436025911e2ae55e9f4880dba211b0b3135422fda7ad501fca6c1cd6",
+      "validated_api": "1.98",
       "versions": [
         "0.2.7",
-        "0.2.14"
+        "0.2.14",
+        "0.3.0"
       ]
     },
     {
@@ -42,7 +45,7 @@
       "size": 204624,
       "url": "releases/nordic_biomes/nordic_biomes-0.3.7.zip",
       "sha256": "e89c4283d51e187034b8e66330885fff23381af806e3eafff846c5bcfb5b4783",
-      "validated_api": "1.95",
+      "validated_api": "1.98",
       "versions": [
         "0.3.7"
       ]
@@ -65,7 +68,7 @@
       "size": 78335,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.2.5.zip",
       "sha256": "34981e6f2818c17d2a0d5fa518cd79455dd408cfd76ef1cfef1224b731efa163",
-      "validated_api": "1.95",
+      "validated_api": "1.98",
       "versions": [
         "0.1.9",
         "0.2.5"
@@ -90,7 +93,7 @@
       "size": 2354125,
       "url": "releases/nordic_ores/nordic_ores-0.4.0.zip",
       "sha256": "9400901db317d618d92d4ecef469b321469f4b7b6b85d674d6f4898fd9034fac",
-      "validated_api": "1.95",
+      "validated_api": "1.98",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -112,7 +115,7 @@
       "size": 5093,
       "url": "releases/nordic_villages/nordic_villages-0.1.7.zip",
       "sha256": "0a1b14edf9cf64d9c1ff3d57d35994a2bd51137d1bacc43bc96cfa5f85f11be8",
-      "validated_api": "1.95",
+      "validated_api": "1.98",
       "versions": [
         "0.1.7"
       ]

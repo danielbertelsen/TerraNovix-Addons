@@ -1,3 +1,4 @@
+local family = require("family")
 local reindeer_id = "nordic_animals:reindeer"
 local update_interval = 0.4
 local order_seconds = 0.8
@@ -32,12 +33,13 @@ end
 local function update_herds(mobs, just_hurt)
     local positions, uids = {}, {}
     for _, mob in ipairs(mobs) do
-        if mob.id == reindeer_id then
+        -- kalver med mor følger mora (mother.lua), ikke flokken
+        if mob.id == reindeer_id and not family.young[mob.uid] then
             positions[mob.uid] = mob
             uids[#uids + 1] = mob.uid
         end
     end
-    if just_hurt and not positions[just_hurt.uid] then
+    if just_hurt and not positions[just_hurt.uid] and not family.young[just_hurt.uid] then
         positions[just_hurt.uid] = just_hurt
         uids[#uids + 1] = just_hurt.uid
     end
@@ -138,6 +140,7 @@ tnx.on("mob_hurt", function(event)
         end
     end
     local herd = herd_by_uid[event.uid]
+    if not herd then return end
     start_flee(herd, event, threat)
     move_herd(herd, positions)
 end)
@@ -164,3 +167,15 @@ tnx.on("world_started", function()
     herds, herd_by_uid = {}, {}
     elapsed = 0
 end)
+
+local M = {}
+
+-- Skremmer flokken til et reinsdyr (for eksempel når kalven hennes blir skadet). Gir false uten flokk.
+function M.scare(reindeer, threat)
+    local herd = herd_by_uid[reindeer.uid]
+    if not herd then return false end
+    start_flee(herd, reindeer, threat)
+    return true
+end
+
+return M

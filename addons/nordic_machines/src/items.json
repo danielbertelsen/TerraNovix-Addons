@@ -1,0 +1,370 @@
+{
+  "items": [
+    {
+      "id": "nordic_machines:steel_ingot",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:steel_ingot"
+    },
+    {
+      "id": "nordic_machines:plate_iron",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_iron"
+    },
+    {
+      "id": "nordic_machines:plate_copper",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_copper"
+    },
+    {
+      "id": "nordic_machines:plate_steel",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_steel"
+    },
+    {
+      "id": "nordic_machines:plate_aluminium",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_aluminium"
+    },
+    {
+      "id": "nordic_machines:plate_titanium",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_titanium"
+    },
+    {
+      "id": "nordic_machines:plate_tungsten",
+      "color": "#4fc9b0",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:plate_tungsten"
+    },
+    {
+      "id": "nordic_machines:rod_iron",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:rod_iron"
+    },
+    {
+      "id": "nordic_machines:rod_steel",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:rod_steel"
+    },
+    {
+      "id": "nordic_machines:wire_copper",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:wire_copper"
+    },
+    {
+      "id": "nordic_machines:wire_gold",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:wire_gold"
+    },
+    {
+      "id": "nordic_machines:cable_insulated",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:cable_insulated"
+    },
+    {
+      "id": "nordic_machines:insulation",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:insulation"
+    },
+    {
+      "id": "nordic_machines:bolts",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:bolts"
+    },
+    {
+      "id": "nordic_machines:gear_iron",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:gear_iron"
+    },
+    {
+      "id": "nordic_machines:gear_steel",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:gear_steel"
+    },
+    {
+      "id": "nordic_machines:gear_titanium",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:gear_titanium"
+    },
+    {
+      "id": "nordic_machines:spring",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:spring"
+    },
+    {
+      "id": "nordic_machines:chain",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:chain"
+    },
+    {
+      "id": "nordic_machines:drive_belt",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:drive_belt"
+    },
+    {
+      "id": "nordic_machines:seal",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:seal"
+    },
+    {
+      "id": "nordic_machines:pipe_segment",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:pipe_segment"
+    },
+    {
+      "id": "nordic_machines:valve",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:valve"
+    },
+    {
+      "id": "nordic_machines:nozzle",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:nozzle"
+    },
+    {
+      "id": "nordic_machines:bearing",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:bearing"
+    },
+    {
+      "id": "nordic_machines:piston",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:piston"
+    },
+    {
+      "id": "nordic_machines:pump_impeller",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:pump_impeller"
+    },
+    {
+      "id": "nordic_machines:pressure_gauge",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:pressure_gauge"
+    },
+    {
+      "id": "nordic_machines:magnet",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:magnet"
+    },
+    {
+      "id": "nordic_machines:coil_copper",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:coil_copper"
+    },
+    {
+      "id": "nordic_machines:heating_element",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:heating_element"
+    },
+    {
+      "id": "nordic_machines:electric_motor_small",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:electric_motor_small"
+    },
+    {
+      "id": "nordic_machines:electric_motor_medium",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:electric_motor_medium"
+    },
+    {
+      "id": "nordic_machines:electric_motor_large",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:electric_motor_large"
+    },
+    {
+      "id": "nordic_machines:capacitor",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:capacitor"
+    },
+    {
+      "id": "nordic_machines:battery_cell",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:battery_cell"
+    },
+    {
+      "id": "nordic_machines:heat_sink",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:heat_sink"
+    },
+    {
+      "id": "nordic_machines:cooling_fan",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:cooling_fan"
+    },
+    {
+      "id": "nordic_machines:vacuum_tube",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:vacuum_tube"
+    },
+    {
+      "id": "nordic_machines:pcb_blank",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:pcb_blank"
+    },
+    {
+      "id": "nordic_machines:transistor",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:transistor"
+    },
+    {
+      "id": "nordic_machines:microchip",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:microchip"
+    },
+    {
+      "id": "nordic_machines:processor",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:processor"
+    },
+    {
+      "id": "nordic_machines:aurora_crystal",
+      "color": "#4fc9b0",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:aurora_crystal"
+    },
+    {
+      "id": "nordic_machines:aurora_processor",
+      "color": "#4fc9b0",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:aurora_processor"
+    },
+    {
+      "id": "nordic_machines:circuit_board_t1",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:circuit_board_t1"
+    },
+    {
+      "id": "nordic_machines:circuit_board_t2",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:circuit_board_t2"
+    },
+    {
+      "id": "nordic_machines:circuit_board_t3",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:circuit_board_t3"
+    },
+    {
+      "id": "nordic_machines:circuit_board_t4",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:circuit_board_t4"
+    },
+    {
+      "id": "nordic_machines:circuit_board_t5",
+      "color": "#4fc9b0",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:circuit_board_t5"
+    },
+    {
+      "id": "nordic_machines:sensor",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:sensor"
+    },
+    {
+      "id": "nordic_machines:display_panel",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:display_panel"
+    },
+    {
+      "id": "nordic_machines:antenna",
+      "color": "#b9c3cc",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:antenna"
+    },
+    {
+      "id": "nordic_machines:drill_bit_iron",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:drill_bit_iron"
+    },
+    {
+      "id": "nordic_machines:drill_bit_steel",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:drill_bit_steel"
+    },
+    {
+      "id": "nordic_machines:drill_bit_diamond",
+      "color": "#7a8aa6",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:drill_bit_diamond"
+    },
+    {
+      "id": "nordic_machines:drill_bit_tungsten",
+      "color": "#4fc9b0",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:drill_bit_tungsten"
+    },
+    {
+      "id": "nordic_machines:saw_blade",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:saw_blade"
+    },
+    {
+      "id": "nordic_machines:grinding_wheel",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:grinding_wheel"
+    },
+    {
+      "id": "nordic_machines:filter_mesh",
+      "color": "#8a8f96",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:filter_mesh"
+    },
+    {
+      "id": "nordic_machines:crusher_jaw",
+      "color": "#5b6470",
+      "category": "nordic_machines:parts",
+      "texture": "nordic_machines:crusher_jaw"
+    }
+  ]
+}

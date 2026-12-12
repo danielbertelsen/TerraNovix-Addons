@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_machines:parts",
+      "icon": "nordic_machines:machine_casing_t1",
+      "order": 72
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "id": "nordic_biomes",
   "name": "Nordic Biomes",
   "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-  "version": "0.3.7",
-  "api": "1.10",
+  "version": "0.4.0",
+  "api": "1.45",
   "main": "main.lua",
   "world_options": [
     {
@@ -54,6 +54,48 @@
       "type": "toggle",
       "default": true,
       "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_vidda",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_no_desert",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_cave_mountain_hall",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_cave_ice",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_cave_karst",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_cave_bog_spring",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_cave_giant_hall",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
     }
   ],
   "category": "world",
@@ -62,5 +104,8 @@
     "world.edit",
     "data.store"
   ],
-  "data_version": 1
+  "data_version": 1,
+  "requires": [
+    "worldgen_caves"
+  ]
 }

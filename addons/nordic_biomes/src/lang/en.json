@@ -58,6 +58,19 @@
     "block.nordic_biomes.short_meadow_grass": "Short meadow grass",
     "biome.nordic_biomes.mountain_plateau": "Mountain plateau",
     "mod.name": "Nordic Biomes",
-    "mod.description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows."
+    "mod.description": "Nordic forests, bogs, mountains, vidda, summer pastures and wildflower meadows, with caves and great halls underground.",
+    "biome.nordic_biomes.vidda": "Vidda",
+    "setting.nordic_biomes_vidda.label": "Vidda (instead of tundra)",
+    "setting.nordic_biomes_no_desert.label": "Pine heath instead of desert",
+    "setting.nordic_biomes_cave_mountain_hall.label": "Rock halls inside the mountains",
+    "setting.nordic_biomes_cave_ice.label": "Ice caves in the highlands",
+    "setting.nordic_biomes_cave_karst.label": "Marble caves under the forest",
+    "setting.nordic_biomes_cave_bog_spring.label": "Spring caves under the bog",
+    "setting.nordic_biomes_cave_giant_hall.label": "Giant halls deep underground",
+    "block.nordic_biomes.marble": "Marble",
+    "block.nordic_biomes.cave_moss": "Cave moss",
+    "block.nordic_biomes.hanging_roots": "Hanging roots",
+    "block.nordic_biomes.icicle": "Icicle",
+    "block.nordic_biomes.dripstone": "Dripstone"
   }
 }

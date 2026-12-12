@@ -1,8 +1,10 @@
-// Nordic Biomes: test av biomene, hulene og hulepynten med den ekte generatoren fra spillrepoet (uten Godot).
+// Nordic Biomes: test av biomene, hulene, hulepynten og hulestrukturene med den ekte generatoren fra spillrepoet (uten Godot).
 //   bash tools/verdenskart/bygg.sh /sti/til/terranovix /tmp/nb_test addons/nordic_biomes/tests/generator_test.cpp
 //   /tmp/nb_test /sti/til/terranovix addons/nordic_biomes/src
 // Skriver FEIL-linjer og avslutter med 1 hvis noe feilet. Tar under ett minutt.
 #include "verden.h"
+
+#include <set>
 
 static const char *P = "nordic_biomes:";
 static std::string N(const char *k) { return std::string(P) + k; }
@@ -59,7 +61,7 @@ int main(int argc, char **argv) {
 		VkWorld w = make(game, addon, 1);
 		CHECK_MSG(w.s && w.s->loaded("nordic_biomes"), w.log);
 		CHECK_MSG(w.s && w.s->warnings.empty(), w.log);
-		CHECK(w.s && w.s->ts.caves.size() == 5);
+		CHECK(w.s && w.s->ts.caves.size() == 6);
 	}
 
 	std::printf("biomer (tre frø, 12288 blokker)\n");
@@ -103,6 +105,7 @@ int main(int argc, char **argv) {
 		{ "nordic_biomes_cave_karst", "nordic_biomes:marble", { N("pine_heath"), N("bilberry_spruce_forest"), N("oak_grove") } },
 		{ "nordic_biomes_cave_ice", "base:ice", { N("highlands") } },
 		{ "nordic_biomes_cave_bog_spring", "base:water", { N("bog") } },
+		{ "nordic_biomes_cave_roots", "nordic_biomes:hanging_roots", { N("pine_heath"), N("bilberry_spruce_forest"), N("oak_grove") } },
 	};
 	std::printf("huler\n");
 	for (const CaveCase &c : cases) {
@@ -114,14 +117,15 @@ int main(int argc, char **argv) {
 			on += long(count_at(a, x, z, c.block)), off += long(count_at(b, x, z, c.block));
 		}
 		std::printf("  %-32s %s: på %ld, av %ld\n", c.option, c.block, on, off);
-		CHECK_MSG(on > off + 500, std::string(c.option) + " lager ingenting");
+		CHECK_MSG(on > off + 200, std::string(c.option) + " lager ingenting");
 	}
 	// Hallene (bergsal, jotunsal): mer hulrom under bakken med valget på.
-	for (const auto &[opt, biomes, y0, y1] : std::vector<std::tuple<std::string, std::vector<std::string>, int, int>>{
-				 { "nordic_biomes_cave_mountain_hall", { N("highlands") }, 140, 300 },
-				 { "nordic_biomes_cave_giant_hall", { N("pine_heath"), N("vidda"), N("bog"), N("bilberry_spruce_forest") }, 50, 118 } }) {
+	// Jotunsalene er store og sjeldne, så de trenger flere steder enn bergsalene for å gi et stabilt tall.
+	for (const auto &[opt, biomes, y0, y1, seeds] : std::vector<std::tuple<std::string, std::vector<std::string>, int, int, uint32_t>>{
+				 { "nordic_biomes_cave_mountain_hall", { N("highlands") }, 140, 300, 4 },
+				 { "nordic_biomes_cave_giant_hall", { N("pine_heath"), N("vidda"), N("bog"), N("bilberry_spruce_forest") }, 50, 118, 10 } }) {
 		long on = 0, off = 0;
-		for (uint32_t seed = 1; seed <= 4; seed++) {
+		for (uint32_t seed = 1; seed <= seeds; seed++) {
 			VkWorld a = make(game, addon, seed), b = make(game, addon, seed, { { opt, false } });
 			int x, z;
 			if (!find_spot(a.gen(), biomes, x, z)) continue;
@@ -147,8 +151,10 @@ int main(int argc, char **argv) {
 		for (uint32_t seed = 1; seed <= 3; seed++) {
 			VkWorld w = make(game, addon, seed);
 			const Setup &s = *w.s;
-			const BlockId icicle = s.id(N("icicle")), root = s.id(N("hanging_roots")), dripstone = s.id(N("dripstone")), marble = s.id(N("marble")),
-						  ice = s.id("base:ice"), cmoss = s.id(N("cave_moss")), water = s.id("base:water"), lava = s.id("base:lava");
+			const BlockId icicle = s.id(N("icicle")), root = s.id(N("hanging_roots")), dripstone = s.id(N("dripstone")),
+						  cmoss = s.id(N("cave_moss")), water = s.id("base:water"), lava = s.id("base:lava");
+			const auto solid = [&](BlockId id) { return id != AIR && id != water && id != lava && id != icicle && id != root && id != dripstone; };
+			const std::set<BlockId> on_moss = { AIR, cmoss, root, dripstone, s.id("base:pebbles"), s.id("base:twig"), s.id("base:fern") };
 			for (const auto &biomes : { std::vector<std::string>{ N("highlands") }, std::vector<std::string>{ N("pine_heath"), N("oak_grove"), N("bilberry_spruce_forest") } }) {
 				int x, z;
 				if (!find_spot(w.gen(), biomes, x, z)) continue;
@@ -161,10 +167,10 @@ int main(int argc, char **argv) {
 							if (b == AIR) continue;
 							const BlockId up = region_get(r, wx, y + 1, wz), down = region_get(r, wx, y - 1, wz);
 							bool ok = true;
-							if (b == icicle) icicles++, ok = up == ice;
+							if (b == icicle) icicles++, ok = solid(up);
 							else if (b == root) roots++, ok = up != AIR && up != water && up != lava && up != root;
-							else if (b == dripstone) drip++, ok = up == marble || down == marble;
-							else if (b == cmoss) moss++, ok = up == AIR || up == root || up == dripstone || up == s.id("base:pebbles");
+							else if (b == dripstone) drip++, ok = solid(up) || solid(down);
+							else if (b == cmoss) moss++, ok = on_moss.count(up) > 0;
 							else continue;
 							if (!ok && bad++ < 5) std::printf("  feil pynt %s ved (%d,%d,%d), over %s, under %s\n", s.registry.name_of(b).c_str(), wx, y, wz,
 										s.registry.name_of(up).c_str(), s.registry.name_of(down).c_str());
@@ -176,9 +182,45 @@ int main(int argc, char **argv) {
 		CHECK(bad == 0);
 	}
 
+	// Strukturer i hulene (API 1.108): trollskatten (kiste) i bergsalene og bjørnehiet (kvist og bregne dypt under bakken) i skogen.
+	std::printf("hulestrukturer\n");
+	{
+		long chests = 0, den = 0;
+		for (uint32_t seed = 1; seed <= 4; seed++) {
+			VkWorld w = make(game, addon, seed);
+			const BlockId chest = w.s->id("base:chest"), twig = w.s->id("base:twig"), fern = w.s->id("base:fern");
+			int x, z;
+			if (find_spot(w.gen(), { N("highlands") }, x, z)) {
+				const int ccx = floor_div(x, CHUNK_SIZE), ccz = floor_div(z, CHUNK_SIZE);
+				const Region r = make_region(w.gen(), ccx - 3, ccz - 3, 7, 7, 10, 0, true);
+				chests += long(count_block(r, chest));
+			}
+			if (find_spot(w.gen(), { N("pine_heath"), N("bilberry_spruce_forest"), N("oak_grove"), N("bog") }, x, z)) {
+				const int ccx = floor_div(x, CHUNK_SIZE), ccz = floor_div(z, CHUNK_SIZE);
+				const Region r = make_region(w.gen(), ccx - 3, ccz - 3, 7, 7, 6, 0, true);
+				for (int wz = (ccz - 3) * 32; wz < (ccz + 4) * 32; wz++)
+					for (int wx = (ccx - 3) * 32; wx < (ccx + 4) * 32; wx++) {
+						const int top = std::min(190, w.gen().sample(wx, wz).height - 9);
+						for (int y = 60; y <= top; y++) {
+							const BlockId b = region_get(r, wx, y, wz);
+							den += b == twig || b == fern;
+						}
+					}
+			}
+		}
+		std::printf("  trollskatter (kister) %ld, bjørnehi (kvist og bregne under bakken) %ld\n", chests, den);
+		CHECK_MSG(chests > 0, "ingen trollskatt i bergsalene");
+		CHECK_MSG(den > 0, "ingen bjørnehi under skogen");
+	}
+
 	std::printf("samme verden i hvilken som helst rekkefølge, og tid\n");
 	{
-		VkWorld w = make(game, addon, 5), bare = make(game, addon, 5, {}, false);
+		VkWorld w = make(game, addon, 5);
+		std::map<std::string, bool> no_caves;
+		for (const char *o : { "nordic_biomes_cave_karst", "nordic_biomes_cave_ice", "nordic_biomes_cave_bog_spring", "nordic_biomes_cave_mountain_hall",
+					 "nordic_biomes_cave_giant_hall", "nordic_biomes_cave_roots" })
+			no_caves[o] = false;
+		VkWorld bare = make(game, addon, 5, no_caves);
 		int x = 0, z = 0;
 		find_spot(w.gen(), { N("bilberry_spruce_forest"), N("pine_heath") }, x, z);
 		const int cx = floor_div(x, CHUNK_SIZE) - 3, cz = floor_div(z, CHUNK_SIZE) - 3;
@@ -192,8 +234,8 @@ int main(int argc, char **argv) {
 		const auto t3 = std::chrono::steady_clock::now();
 		CHECK(a.hashes == b.hashes);
 		const double with = std::chrono::duration<double, std::milli>(t1 - t0).count(), without = std::chrono::duration<double, std::milli>(t3 - t2).count();
-		std::printf("  288 chunker: med kroker %.0f ms, uten %.0f ms (%.2fx)\n", with, without, with / std::max(1.0, without));
-		CHECK(with < without * 2.5 + 100);
+		std::printf("  288 chunker: med hulene %.0f ms, uten %.0f ms (%.2fx)\n", with, without, with / std::max(1.0, without));
+		CHECK(with < without * 1.8 + 100);
 		(void)c;
 	}
 

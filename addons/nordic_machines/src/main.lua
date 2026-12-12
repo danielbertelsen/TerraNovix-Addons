@@ -1,11 +1,13 @@
 -- Nordic Machines base: shared machine parts (casings in tiers 1-5, circuit boards, gears, motors, ...) that other
--- addons use in their recipes and multiblocks. The parts themselves are data (blocks.json, items.json, recipes.json,
--- made by tools/lag_data.py). This file opens two registers:
---   nordic_machines:parts   every part with tier and family, so an addon can ask "the casing for tier 3".
---   nordic_machines:orders  what other addons order. Until the core can hide unordered items (proposal in
---                           docs/API-forslag.md), everything is shown; /nm_orders shows what would be hidden.
+-- addons use in their recipes and multiblocks. The parts are data (blocks.json, items.json, recipes.json, made by
+-- tools/lag_data.py), all marked on_demand: the game only shows a part when another addon orders it (API 1.106,
+-- docs/Bestilte-deler.md in the game repo). An addon orders with "orders" in its mod.json, tnx.order(id) while it
+-- loads, or simply by using the part by id in a recipe, machine or multiblock. A part that is ordered also orders
+-- the parts it is made from.
+--
+-- This file opens the register nordic_machines:parts (tier, family and kind of every part), so another addon can ask
+-- for "the casing for tier 3" without hard-coding ids, and adds /nm_orders (cheats on) to show what is ordered.
 local catalog = require("catalog")
-local orders = require("orders")
 local PREFIX = "nordic_machines:"
 
 tnx.register_extension_point({
@@ -17,55 +19,46 @@ for _, part in ipairs(catalog.parts) do
     tnx.extend(PREFIX .. "parts", part.id, { tier = part.tier, family = part.family, kind = part.kind })
 end
 
--- Another addon orders parts with (optional_depends or depends on nordic_machines in its mod.json):
---   tnx.extend("nordic_machines:orders", "<its id>:parts", { items = { "nordic_machines:machine_casing_t1" } })
-tnx.register_extension_point({
-    id = PREFIX .. "orders",
-    description = "Parts another addon needs: items = list of nordic_machines ids. Parts in their recipes come along.",
-    fields = { items = "table", note = "string?" },
-})
-
-local function collect()
-    local list = {}
-    for _, entry in ipairs(tnx.extensions.list(PREFIX .. "orders")) do
-        list[#list + 1] = { mod = entry.mod, items = entry.data.items or {} }
+-- What the game decided: { ordered = n, hidden = n, mods = { "a", ... }, by = { [id] = { mod, ... } } }.
+local function status()
+    local out = { ordered = 0, hidden = 0, mods = {}, by = {} }
+    local seen = {}
+    for _, part in ipairs(catalog.parts) do
+        if tnx.items.ordered(part.id) then
+            out.ordered = out.ordered + 1
+            local by = tnx.items.orders(part.id) or {}
+            out.by[part.id] = by
+            for _, mod in ipairs(by) do
+                if not seen[mod] then
+                    seen[mod] = true
+                    out.mods[#out.mods + 1] = mod
+                end
+            end
+        else
+            out.hidden = out.hidden + 1
+        end
     end
-    return list
-end
-
-local function report()
-    local wanted = collect()
-    local result = orders.resolve(catalog.parts, wanted)
-    for _, bad in ipairs(result.unknown) do
-        tnx.log("nordic_machines: " .. bad.mod .. " orders " .. tostring(bad.item) .. ", which is not a part")
-    end
-    return wanted, result
+    return out
 end
 
 tnx.on("world_started", function()
-    local wanted, result = report()
-    local mods = {}
-    for _, order in ipairs(wanted) do mods[#mods + 1] = order.mod end
-    tnx.log(string.format("nordic_machines: %d of %d parts ordered by %s", result.count, result.total,
-        #mods > 0 and table.concat(mods, ", ") or "nobody"))
+    local s = status()
+    tnx.log(string.format("nordic_machines: %d of %d parts ordered by %s", s.ordered, #catalog.parts,
+        #s.mods > 0 and table.concat(s.mods, ", ") or "nobody"))
 end)
 
 tnx.register_command({ name = "nm_orders", usage = "", description = "nordic_machines.cmd.orders" })
 tnx.on("command", function(e)
     if e.name ~= "nm_orders" then return end
-    local wanted, result = report()
-    if #wanted == 0 then
-        tnx.players.message(e.player, "nordic_machines.orders.none", { total = result.total })
+    local s = status()
+    if s.ordered == 0 then
+        tnx.players.message(e.player, "nordic_machines.orders.none", { total = #catalog.parts })
         return
     end
-    local mods = {}
-    for _, order in ipairs(wanted) do mods[#mods + 1] = order.mod end
     tnx.players.message(e.player, "nordic_machines.orders.summary", {
-        ordered = result.count, total = result.total, addons = table.concat(mods, ", "),
-        hidden = result.total - result.count,
-    })
+        ordered = s.ordered, total = #catalog.parts, hidden = s.hidden })
     for _, part in ipairs(catalog.parts) do
-        local by = result.by[part.id]
+        local by = s.by[part.id]
         if by then
             tnx.players.message(e.player, "nordic_machines.orders.line", { part = part.id, by = table.concat(by, ", ") })
         end

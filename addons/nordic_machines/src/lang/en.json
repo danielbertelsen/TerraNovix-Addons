@@ -80,8 +80,8 @@
     "block.nordic_machines.coil_block_gold": "Coil block (gold)",
     "block.nordic_machines.coil_block_aurora": "Coil block (aurora)",
     "nordic_machines.cmd.orders": "Shows which machine parts the addons order",
-    "nordic_machines.orders.summary": "Machine parts: {ordered} of {total} ordered by {addons}. {hidden} would be hidden.",
-    "nordic_machines.orders.none": "No addon orders machine parts yet. All {total} are shown.",
+    "nordic_machines.orders.summary": "Machine parts: {ordered} of {total} are ordered and shown. {hidden} are hidden.",
+    "nordic_machines.orders.none": "No addon orders machine parts. All {total} are hidden (cheats on shows everything).",
     "nordic_machines.orders.line": "{part}: {by}"
   }
 }

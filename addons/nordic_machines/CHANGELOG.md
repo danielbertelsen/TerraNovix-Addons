@@ -1,5 +1,12 @@
 # Endringer i Nordic Machines base
 
+## 0.2.0
+- Krever API 1.106 (`item_orders`, `empty_tags`). Alle 78 deler er `on_demand`: bare det andre addoner bestiller
+  (med `orders` i mod.json, `tnx.order` eller bruk i oppskrift/multiblokk), og det som trengs for å lage det, vises.
+- Metall-merkelappene (`aluminium`, `titanium`, `tungsten`, `platinum`, `lithium`, `quartz`) finnes nå tomme.
+- Stål brukes med id (`steel_ingot`) i stedet for `#nordic_machines:steel`, så en bestilt stålplate tar med barren.
+- Registeret `nordic_machines:orders` og `orders.lua` er fjernet; `/nm_orders` leser `tnx.items.ordered`/`orders`.
+
 ## 0.1.0
 - Første versjon: 78 felles maskindeler (17 blokker, 61 gjenstander) i fem tiers, med oppskrifter ved arbeidsbenken,
   kategori «Maskindeler», merkelapper for metaller og familier, og plassholderteksturer.

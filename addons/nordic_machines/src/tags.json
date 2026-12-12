@@ -1,8 +1,11 @@
 {
   "tags": {
-    "nordic_machines:steel": [
-      "nordic_machines:steel_ingot"
-    ],
+    "nordic_machines:aluminium": [],
+    "nordic_machines:titanium": [],
+    "nordic_machines:tungsten": [],
+    "nordic_machines:platinum": [],
+    "nordic_machines:lithium": [],
+    "nordic_machines:quartz": [],
     "nordic_machines:rubber": [
       "base:leather"
     ],

@@ -1,40 +1,49 @@
--- Nordic Smithing: the smelter window and the size/speed logic in plain Lua 5.4 with a stub tnx (no engine).
+-- Nordic Smithing: the smelter window, the tank and the build help in plain Lua 5.4 with a stub tnx (no engine).
 --   <lua> tests/test_window.lua <addon src folder>
 -- kjor_tester.sh builds a Lua 5.4 host from the TerraNovix checkout and runs this.
 local SRC = arg[1] or "src"
 local fails = 0
 local function check(ok, msg) if not ok then fails = fails + 1; print("FEIL: " .. msg) end end
 
-local handlers, opened, configured, given, closed = {}, {}, {}, {}, {}
+local handlers, opened, configured, given, closed, previews, placed, cleared = {}, {}, {}, {}, {}, {}, {}, {}
+local data = {}
 local CTRL = "nordic_smithing:smelter_controller"
+local BRICKS = "nordic_smithing:smelter_bricks"
 local machine = {
     machine = "nordic_smithing:smelter", state = "unpowered", reason = "cold", formed = true, progress = 0.4, manual = "auto",
     drive = { temperature = 512 },
     buffers = {
         ["base:iron_ore"] = { amount = 4, capacity = 32, group = "#nordic_smithing:smeltable" },
-        ["base:iron_ingot"] = { amount = 3, capacity = 64, group = "#nordic_smithing:ingots" },
+        ["base:iron_ingot"] = { amount = 0, capacity = 32, group = "#nordic_smithing:smeltable" },
         ["base:coal"] = { amount = 2, capacity = 16, group = "nordic_smithing:fuel" },
         ["base:oak_log"] = { amount = 0, capacity = 16, group = "nordic_smithing:fuel" },
     },
 }
 local structure = { formed = true, volume = 8, size = { x = 2, y = 2, z = 2 } }
+local blocks = {}
 tnx = {
     register_multiblock = function() end, register_machine = function(d) tnx.machine_def = d end,
-    register_machine_recipe = function(r) tnx.recipes = (tnx.recipes or 0) + 1 end, register_fluid = function() end,
+    register_machine_recipe = function(r) tnx.recipes = tnx.recipes or {}; tnx.recipes[#tnx.recipes + 1] = r end,
+    register_fluid = function() end, register_extension_point = function() end,
     add_to_tag = function() end, log = function() end,
     mods = { is_loaded = function() return false end }, extensions = { list = function() return {} end },
     on = function(name, fn) handlers[name] = handlers[name] or {}; table.insert(handlers[name], fn) end,
+    data = { get = function(k) return data[k] end, set = function(k, v) data[k] = v end },
     machines = {
         info = function() return machine end,
         configure = function(x, y, z, v) configured[#configured + 1] = v end,
         drain = function() return { items = { ["base:iron_ore"] = 4, ["base:coal"] = 2 } } end,
     },
     multiblock = { info = function() return structure end, list = function() return { { x = 1, y = 2, z = 3 } } end },
-    players = { list = function() return { { id = 7, x = 1.5, y = 2.5, z = 4.5, frame = 0 } } end, message = function() end },
-    world = { get_block = function() return CTRL end },
+    players = { list = function() return { { id = 7, x = -1.5, y = 2, z = 3.5, frame = 0 } } end, message = function() end },
+    world = { get_block = function(p) return blocks[p.x .. "," .. p.y .. "," .. p.z] or (p.x == 1 and p.y == 2 and p.z == 3 and CTRL) or "base:air" end },
     areas = { can = function() return { allowed = true } end },
-    inventory = { count = function(p, id) return id == "base:iron_ore" and 5 or 0 end, give = function(p, id, n) given[id] = n end },
+    inventory = { count = function(p, id) return id == "base:iron_ore" and 5 or 0 end,
+                  give = function(p, id, n) given[id] = (given[id] or 0) + n end },
     items = { drop = function() end },
+    build = { preview = function(p, id, cells) previews[#previews + 1] = { player = p, id = id, cells = cells } end,
+              clear_preview = function(p, id) cleared[#cleared + 1] = id end,
+              place = function(cells, o) placed[#placed + 1] = { cells = cells, from = o.from }; return { placed = 0, missing = { [BRICKS] = #cells } } end },
     ui = { open = function(p, w, def) opened[#opened + 1] = { player = p, window = w, def = def } end,
            close = function(p, w) closed[#closed + 1] = w end },
 }
@@ -44,10 +53,20 @@ function require(name)
     return modules[name]
 end
 local function fire(name, e) for _, fn in ipairs(handlers[name] or {}) do fn(e) end end
+local function find(widgets, pred) for _, w in ipairs(widgets) do if pred(w) then return w end end end
+local function last() return opened[#opened].def.widgets end
 
 local smelter = require("smelter")
-check(tnx.recipes == 3, "tre oppskrifter uten Ores (jern, kobber, gull), fikk " .. tostring(tnx.recipes))
+local window = require("smelter_window")
+local build = require("smelter_build")
+local tank = require("tank")
+
+-- recipes: raw 2 -> 3, ingot 1 -> 1, only inputs (the tank is the output)
+check(#tnx.recipes == 6, "seks oppskrifter uten Ores (malm og barre for jern, kobber, gull), fikk " .. #tnx.recipes)
+for _, r in ipairs(tnx.recipes) do check(r.outputs == nil, r.id .. " har bare inputs") end
+check(smelter.melts["nordic_smithing:smelt_iron"].units == 3 and smelter.melts["nordic_smithing:smelt_ingot_iron"].units == 1, "malm gir 3, barre 1")
 check(tnx.machine_def.drives[1].kind == "fuel" and tnx.machine_def.groups["nordic_smithing:fuel"] == 16, "brenseldrift og brenselgruppe")
+check(tnx.machine_def.buffers["#nordic_smithing:ingots"] == nil, "ingen utgangsbuffer for barrer")
 
 -- speed from volume
 check(smelter.speed_for(1) == 1 and smelter.speed_for(27) == 3 and math.abs(smelter.speed_for(14) - 2) < 1e-9, "fart 1..3 etter volum")
@@ -55,56 +74,104 @@ check(smelter.speed_for(100) == 3 and smelter.speed_for(nil) == 1, "fart holdes 
 
 -- the first tick sizes the smelters already in the world
 fire("tick", { dt = 0.1 })
-check(#configured == 1 and math.abs(configured[1].speed - smelter.speed_for(8)) < 1e-9, "første tikk setter farten på smelteverk som finnes")
+check(configured[1] and math.abs(configured[1].speed - smelter.speed_for(8)) < 1e-9, "første tikk setter farten på smelteverk som finnes")
+check(configured[2] and configured[2].enabled == true, "tom tank: maskinen går")
 
--- formed / resized events
-fire("multiblock_resized", { multiblock = "nordic_smithing:smelter", x = 1, y = 2, z = 3 })
-check(#configured == 2, "resized setter farten på nytt")
-fire("multiblock_formed", { multiblock = "other:thing", x = 1, y = 2, z = 3 })
-check(#configured == 2, "andre multiblokker røres ikke")
+-- the tank fills from machine_done and stops the machine when it has no room for one more melt
+check(smelter.capacity(1, 2, 3) == 128, "8 celler inni gir 128 i tanken")
+fire("machine_done", { machine = "nordic_smithing:smelter", recipe = "nordic_smithing:smelt_iron", count = 2, x = 1, y = 2, z = 3 })
+check(tank.get(1, 2, 3).iron == 6, "to smeltinger av malm gir 6")
+fire("machine_done", { machine = "nordic_smithing:smelter", recipe = "nordic_smithing:smelt_ingot_copper", x = 1, y = 2, z = 3 })
+check(tank.get(1, 2, 3).copper == 1, "en barre gir 1")
+check(data.tanks["1,2,3"].iron == 6, "tanken lagres i verdensdata")
+tank.add(1, 2, 3, "iron", 120)
+fire("machine_done", { machine = "nordic_smithing:smelter", recipe = "nordic_smithing:smelt_ingot_iron", x = 1, y = 2, z = 3 })
+check(configured[#configured].enabled == false and smelter.tank_full(1, 2, 3), "full tank stopper maskinen")
 
--- opening the window
+-- the window: built, state, tank drawing, one input slot, one fuel slot, what the player carries
 fire("block_used", { player = 7, block = CTRL, x = 1, y = 2, z = 3, frame = 0, item = "" })
 check(#opened == 1, "høyreklikk åpner vinduet")
-local w = opened[1].def.widgets
-local texts, slots = {}, {}
-for _, x in ipairs(w) do
-    if x.type == "label" then texts[#texts + 1] = x.text end
-    if x.type == "slots" then slots[x.id] = x end
-end
-check(texts[1] == "nordic_smithing.smelter.state.cold", "tilstanden varmes opp, fikk " .. tostring(texts[1]))
-check(slots.fuel and #slots.fuel.machine.buffers == 5, "brenselplassene er bundet til de fem brenselbufferne")
-check(slots.input and slots.input.machine.buffers[1] == "#nordic_smithing:smeltable", "malmplassene bundet til merkelappen")
-check(slots.output and slots.output.can_put == false, "spilleren kan ikke legge i utgangen")
-check(slots.bag and slots.bag.inventory and slots.bag.accepts[1] == "base:iron_ore", "inventaret viser først det spilleren bærer")
+local w = last()
+check(w[1].text == "nordic_smithing.smelter.built" and w[1].args.capacity == 128, "ferdig bygget står øverst med kapasiteten")
+check(#previews == 0, "et ferdig smelteverk viser ingen byggetegning")
+check(find(w, function(x) return x.text == "nordic_smithing.smelter.state.tank_full" end), "tilstanden sier at tanken er full")
+local input = find(w, function(x) return x.id == "input" end)
+local fuel = find(w, function(x) return x.id == "fuel" end)
+check(input and input.size == 1 and input.machine.buffers[1] == "#nordic_smithing:smeltable", "én inngangsplass bundet til merkelappen")
+check(fuel and fuel.size == 1 and #fuel.machine.buffers == 5, "én brenselplass bundet til de fem brenselbufferne")
+check(find(w, function(x) return x.id == "output" end) == nil, "ingen utgangsplasser")
+local bag = find(w, function(x) return x.id == "bag" end)
+check(bag and bag.inventory and #bag.accepts == 1 and bag.accepts[1] == "base:iron_ore" and bag.size == 1, "sekken viser bare det spilleren bærer som passer")
+local canvas = find(w, function(x) return x.type == "canvas" end)
+check(canvas and canvas.press, "tanken er en tegning som kan klikkes")
+local layer = canvas and find(canvas.shapes, function(sh) return sh.id == "m_iron" end)
+check(layer ~= nil, "jern er et lag i tanken")
+
+-- casting: one ingot by clicking the layer, everything with the button; the machine starts again
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "tank", shape = "m_iron" })
+check(given["base:iron_ingot"] == 1 and tank.get(1, 2, 3).iron == 126, "klikk på jern støper én barre")
+check(configured[#configured].enabled == false, "fortsatt ikke plass til en smelting (3)")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "cast_all" })
+check(configured[#configured].enabled == true, "plass i tanken igjen: maskinen går")
+check(given["base:iron_ingot"] == 127 and given["base:copper_ingot"] == 1 and next(tank.get(1, 2, 3)) == nil, "støp alt tømmer tanken til barrer")
 
 -- nothing changed: no redraw; a change redraws
+local n = #opened
 fire("tick", { dt = 0.6 })
-check(#opened == 1, "uendret vindu tegnes ikke på nytt")
+check(#opened == n, "uendret vindu tegnes ikke på nytt")
 machine.state, machine.reason = "working", "running"
 fire("tick", { dt = 0.6 })
-check(#opened == 2 and opened[2].def.widgets[1].text == "nordic_smithing.smelter.state.working", "endret tilstand tegnes på nytt")
+check(#opened == n + 1 and find(last(), function(x) return x.text == "nordic_smithing.smelter.state.working" end), "endret tilstand tegnes på nytt")
 
 -- reason keys
-check(smelter.reason_key({ manual = "off" }) == "manual_off", "håndbryter av")
-check(smelter.reason_key({ formed = false }) == "unformed", "ikke bygget")
-check(smelter.reason_key({ formed = true, state = "unpowered", reason = "no_fuel" }) == "no_fuel", "uten brensel")
-check(smelter.reason_key({ formed = true, state = "blocked", reason = "output_full" }) == "output_full", "full utgang")
+check(window.reason_key({ manual = "off" }, 1, 2, 3) == "manual_off", "håndbryter av")
+check(window.reason_key({ formed = false }, 1, 2, 3) == "unformed", "ikke bygget")
+check(window.reason_key({ formed = true, state = "unpowered", reason = "no_fuel" }, 1, 2, 3) == "no_fuel", "uten brensel")
 
 -- the off button
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "off" })
 check(configured[#configured].manual == "off", "Av-knappen slår av for hånd")
 
--- unformed: the build hint instead of the size
+-- the box, as ghost cells: the player stands west of the controller, so the box goes east
+local cells = build.cells({ x = 1, y = 2, z = 3 }, 1, 1, 0)
+check(#cells == 25, "1x1x1: 26 celler i skallet, minus kontrollen = 25, fikk " .. #cells)
+local lo, hi = build.inside({ x = 1, y = 2, z = 3 }, 3, 1, 0)
+check(lo.x == 2 and hi.x == 4 and lo.z == 2 and hi.z == 4 and lo.y == 2 and hi.y == 4, "3x3x3 ligger bak kontrollen, midt på")
+check(#build.cells({ x = 1, y = 2, z = 3 }, 3, 1, 0) == 97, "3x3x3: 125 - 27 inni - kontrollen = 97 murstein")
+local dx, dz = build.direction({ x = 1, y = 2, z = 3 }, -1.5, 3.5)
+check(dx == 1 and dz == 0, "spilleren vest for kontrollen: boksen går østover")
+dx, dz = build.direction({ x = 1, y = 2, z = 3 }, 1.5, 9)
+check(dx == 0 and dz == -1, "spilleren sør: boksen går nordover")
+
+-- not built: the window says so, explains, and shows the smallest box at once
 structure.formed = false
 machine.formed = false
-fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "auto" })
-local last = opened[#opened].def.widgets
-check(last[1].text == "nordic_smithing.smelter.state.unformed" and last[2].text == "nordic_smithing.smelter.how_to_build", "uformet viser byggehjelp")
+fire("ui_closed", { player = 7, window = "nordic_smithing_smelter" })
+fire("block_used", { player = 7, block = CTRL, x = 1, y = 2, z = 3, frame = 0, item = "" })
+w = last()
+check(w[1].text == "nordic_smithing.smelter.not_built" and w[2].text == "nordic_smithing.smelter.how_to_build", "ikke ferdig bygget står øverst, med forklaring")
+check(#previews == 1 and #previews[1].cells == 25, "byggetegningen for 1x1x1 vises med en gang")
+local missing = find(w, function(x) return x.text == "nordic_smithing.smelter.ghost_missing" end)
+check(missing and missing.args.missing == 25 and missing.args.n == 1, "vinduet sier hvor mange murstein som mangler")
+blocks["2,1,3"] = BRICKS
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_3" })
+check(#previews == 2 and #previews[2].cells == #build.cells({ x = 1, y = 2, z = 3 }, 3, 1, 0), "knappen 3x3x3 viser den store boksen")
+missing = find(last(), function(x) return x.text == "nordic_smithing.smelter.ghost_missing" end)
+check(missing.args.n == 3, "teksten følger størrelsen")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "build" })
+check(#placed == 1 and placed[1].from == "player:7" and #placed[1].cells == #previews[2].cells, "bygg-knappen bygger boksen fra sekken")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "hide" })
+check(cleared[#cleared] == "smelter" and build.current(7, { x = 1, y = 2, z = 3 }) == nil, "skjul fjerner tegningen")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_2" })
+structure.formed, machine.formed = true, true
+fire("multiblock_formed", { multiblock = "nordic_smithing:smelter", x = 1, y = 2, z = 3 })
+check(build.current(7, { x = 1, y = 2, z = 3 }) == nil and last()[1].text == "nordic_smithing.smelter.built", "ferdig bygget: tegningen forsvinner og vinduet sier det")
 
--- breaking it gives the contents to the player
+-- breaking it gives the buffers and the tank (as ingots) to the player
+tank.add(1, 2, 3, "gold", 4)
+given = {}
 fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 2, z = 3, player = 7 })
-check(given["base:iron_ore"] == 4 and given["base:coal"] == 2, "innholdet gis til spilleren")
+check(given["base:iron_ore"] == 4 and given["base:coal"] == 2 and given["base:gold_ingot"] == 4 and next(tank.get(1, 2, 3)) == nil, "innholdet og tanken gis til spilleren")
 
 -- walking away closes it
 tnx.players.list = function() return { { id = 7, x = 40, y = 2, z = 3, frame = 0 } } end

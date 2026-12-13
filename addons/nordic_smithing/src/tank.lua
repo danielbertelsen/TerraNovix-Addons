@@ -1,0 +1,70 @@
+-- The smelter's tank of molten metal, kept by the addon (tnx.data, saved with the world).
+--
+-- Why not machine buffers: with Nordic Ores the smelter already has 53 buffers (raw ore, crushed ore and ingots for 16
+-- metals, and fuel). One more per molten metal would pass the engine's 64. The smelting recipes therefore only take
+-- inputs, and machine_done tells this module what came out (smelter.lua).
+--
+-- One unit = one ingot's worth of metal. The size of the box gives the capacity: PER_CELL units per cell inside.
+local T = { PER_CELL = 16 }
+
+local KEY = "tanks"
+local tanks -- "x,y,z" -> { [metal id] = units }, read from tnx.data the first time
+
+local function all()
+    if not tanks then tanks = tnx.data.get(KEY) or {} end
+    return tanks
+end
+local function key(x, y, z) return x .. "," .. y .. "," .. z end
+local function save() tnx.data.set(KEY, tanks) end
+
+-- The contents { [metal] = units } (a copy: change it with add/take).
+function T.get(x, y, z)
+    local out = {}
+    for m, n in pairs(all()[key(x, y, z)] or {}) do out[m] = n end
+    return out
+end
+
+function T.total(x, y, z)
+    local sum = 0
+    for _, n in pairs(all()[key(x, y, z)] or {}) do sum = sum + n end
+    return sum
+end
+
+function T.capacity(volume) return T.PER_CELL * math.max(0, volume or 0) end
+
+function T.add(x, y, z, metal, units)
+    if units <= 0 then return end
+    local t = all()
+    local k = key(x, y, z)
+    t[k] = t[k] or {}
+    t[k][metal] = (t[k][metal] or 0) + units
+    save()
+end
+
+-- Takes up to `units` whole units of one metal; gives how many it took.
+function T.take(x, y, z, metal, units)
+    local t = all()
+    local k = key(x, y, z)
+    local have = t[k] and t[k][metal] or 0
+    local n = math.max(0, math.min(math.floor(have), math.floor(units)))
+    if n == 0 then return 0 end
+    t[k][metal] = have - n
+    if t[k][metal] <= 0 then t[k][metal] = nil end
+    if next(t[k]) == nil then t[k] = nil end
+    save()
+    return n
+end
+
+-- Empties the tank and gives what was in it.
+function T.clear(x, y, z)
+    local t = all()
+    local k = key(x, y, z)
+    local was = t[k] or {}
+    if t[k] then t[k] = nil; save() end
+    return was
+end
+
+-- A new world: read again.
+function T.reset() tanks = nil end
+
+return T

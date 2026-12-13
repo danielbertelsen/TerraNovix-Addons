@@ -1,4 +1,6 @@
--- Nordic Smithing: a small-scale smithy. Step 1: the smelter (smelter.lua) and the shared metals (metals.lua).
+-- Nordic Smithing: a small-scale smithy. The smelter (smelter.lua) with its tank (tank.lua), build help
+-- (smelter_build.lua) and window (smelter_window.lua), and the shared metals (metals.lua).
 -- Claude writes the logic and data; GPT does the window look, models, textures and texts later (see GPT-NOTAT.md).
 require("metals")
 require("smelter")
+require("smelter_window")

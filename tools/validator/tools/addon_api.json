@@ -2,9 +2,39 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 128
+  "minor": 140
  },
  "functions": {
+  "register_animation": {
+   "register": true,
+   "run": false,
+   "signature": "register_animation(def)"
+  },
+  "players.play_animation": {
+   "register": false,
+   "run": true,
+   "signature": "players.play_animation(player, animation [, options])"
+  },
+  "players.stop_animation": {
+   "register": false,
+   "run": true,
+   "signature": "players.stop_animation(player)"
+  },
+  "players.animation": {
+   "register": false,
+   "run": true,
+   "signature": "players.animation(player)"
+  },
+  "mobs.play_clip": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.play_clip(target, clip [, options])"
+  },
+  "mobs.stop_clip": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.stop_clip(target)"
+  },
   "areas.create": {
    "register": false,
    "run": true,
@@ -740,6 +770,26 @@
    "run": true,
    "signature": "ents.take(id, item, count)"
   },
+  "ents.place": {
+   "register": false,
+   "run": true,
+   "signature": "ents.place(id, x, y, z, block [, facing])"
+  },
+  "ents.build": {
+   "register": false,
+   "run": true,
+   "signature": "ents.build(id, structure, x, y, z [, rotation])"
+  },
+  "ents.order": {
+   "register": false,
+   "run": true,
+   "signature": "ents.order(id, player, structure, x, y, z [, rotation])"
+  },
+  "ents.respawn": {
+   "register": false,
+   "run": true,
+   "signature": "ents.respawn(id [, x, y, z])"
+  },
   "ents.get": {
    "register": false,
    "run": true,
@@ -1125,6 +1175,31 @@
    "run": false,
    "signature": "modify_item(id, changes)"
   },
+  "modify_block": {
+   "register": true,
+   "run": false,
+   "signature": "modify_block(id, changes)"
+  },
+  "modify_mob": {
+   "register": true,
+   "run": false,
+   "signature": "modify_mob(id, changes)"
+  },
+  "blocks.list": {
+   "register": true,
+   "run": true,
+   "signature": "blocks.list([filter])"
+  },
+  "items.list": {
+   "register": true,
+   "run": true,
+   "signature": "items.list([filter])"
+  },
+  "mobs.types": {
+   "register": true,
+   "run": true,
+   "signature": "mobs.types([filter])"
+  },
   "disable_item": {
    "register": true,
    "run": false,
@@ -1305,6 +1380,11 @@
    "run": true,
    "signature": "npcs.remove(id)"
   },
+  "npcs.respawn": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.respawn(id [, x, y, z])"
+  },
   "npcs.move_to": {
    "register": false,
    "run": true,
@@ -1363,7 +1443,7 @@
   "play_sound": {
    "register": false,
    "run": true,
-   "signature": "play_sound(id [, x, y, z [, volume]])"
+   "signature": "play_sound(id [, x, y, z [, volume [, pitch]]])"
   },
   "players.damage": {
    "register": false,
@@ -1459,6 +1539,11 @@
    "register": false,
    "run": true,
    "signature": "grid.info(x, y, z)"
+  },
+  "grid.repair": {
+   "register": false,
+   "run": true,
+   "signature": "grid.repair(x, y, z)"
   },
   "hud.set": {
    "register": false,
@@ -1714,6 +1799,11 @@
    "register": false,
    "run": true,
    "signature": "goals.evaluate(ref, set)"
+  },
+  "mobs.set_look": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_look(target, look)"
   },
   "register_loot_table": {
    "register": true,
@@ -2165,6 +2255,21 @@
    "run": true,
    "signature": "hitzones.at(entity, x, y, z)"
   },
+  "mobs.push": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.push(target, { x, y, z })"
+  },
+  "entities.push": {
+   "register": false,
+   "run": true,
+   "signature": "entities.push(ref, { x, y, z })"
+  },
+  "entities.knockback": {
+   "register": false,
+   "run": true,
+   "signature": "entities.knockback(ref, from, strength [, up])"
+  },
   "recipes.list": {
    "register": false,
    "run": true,
@@ -2360,16 +2465,6 @@
    "run": true,
    "signature": "settings.of_player(player)"
   },
-  "rules.get": {
-   "register": false,
-   "run": true,
-   "signature": "rules.get(name)"
-  },
-  "rules.all": {
-   "register": false,
-   "run": true,
-   "signature": "rules.all()"
-  },
   "register_signal_node": {
    "register": true,
    "run": false,
@@ -2454,6 +2549,11 @@
    "register": false,
    "run": true,
    "signature": "skills.unlocks(ref)"
+  },
+  "sound.muffle": {
+   "register": false,
+   "run": true,
+   "signature": "sound.muffle(x1, y1, z1, x2, y2, z2)"
   },
   "items.key": {
    "register": true,
@@ -2548,7 +2648,7 @@
   "subgrids.body": {
    "register": false,
    "run": true,
-   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity } | false)"
+   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground } | false)"
   },
   "subgrids.push": {
    "register": false,
@@ -2579,6 +2679,16 @@
    "register": false,
    "run": true,
    "signature": "subgrids.to_local(id, x, y, z)"
+  },
+  "mobs.find_cover": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.find_cover(target, threat [, options])"
+  },
+  "mobs.flank": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.flank(members, target [, options])"
   },
   "timers.after": {
    "register": false,
@@ -2730,6 +2840,26 @@
    "run": true,
    "signature": "updates.stats()"
   },
+  "subgrids.board": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.board(id, carrier [, { x, y, z, yaw }])"
+  },
+  "subgrids.leave": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.leave(id)"
+  },
+  "subgrids.carried": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.carried(id)"
+  },
+  "subgrids.set_hit_vehicles": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_hit_vehicles(id, on)"
+  },
   "register_wireless_node": {
    "register": true,
    "run": false,
@@ -2754,6 +2884,26 @@
    "register": false,
    "run": true,
    "signature": "wireless.set_channel(x, y, z, channel)"
+  },
+  "rules.get": {
+   "register": false,
+   "run": true,
+   "signature": "rules.get(name [, world])"
+  },
+  "rules.all": {
+   "register": false,
+   "run": true,
+   "signature": "rules.all([world])"
+  },
+  "rules.set": {
+   "register": false,
+   "run": true,
+   "signature": "rules.set(name, value [, world])"
+  },
+  "dimensions.set_fluids": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.set_fluids(world, fluids)"
   }
  },
  "events": [
@@ -2783,6 +2933,11 @@
   "subgrid_coupled",
   "subgrid_decoupled",
   "subgrid_coupling_stretched",
+  "subgrid_collided",
+  "subgrid_boarded",
+  "subgrid_left",
+  "grid_shore_connected",
+  "grid_shore_disconnected",
   "player_joined",
   "player_left",
   "ui_action",
@@ -2875,6 +3030,10 @@
   "ent_unequipped",
   "ent_tamed",
   "ent_untamed",
+  "ent_placed",
+  "ent_build_started",
+  "ent_respawned",
+  "npc_respawned",
   "ent_died",
   "ent_used",
   "room_formed",
@@ -2899,6 +3058,11 @@
   "transfer_done",
   "transfer_failed",
   "grid_overpressure",
+  "grid_split",
+  "grid_merged",
+  "grid_overloaded",
+  "grid_overload_ended",
+  "grid_leak_started",
   "fluid_phase_changed",
   "order_done",
   "order_failed",
@@ -3133,7 +3297,46 @@
   "shield_items",
   "recipe_yield",
   "subgrid_drive",
-  "route_drive"
+  "route_drive",
+  "entity_push",
+  "raycast_entities",
+  "melee_zones",
+  "mob_look",
+  "ent_build",
+  "ent_respawn",
+  "mob_cover",
+  "mob_flank",
+  "sound_muffle",
+  "sound_pitch",
+  "grid_events",
+  "wireless_worlds",
+  "fluid_viscosity",
+  "pipe_leaks",
+  "modify_block",
+  "modify_mob",
+  "content_lists",
+  "mod_priority",
+  "mob_tags",
+  "fluid_tags",
+  "area_mobs",
+  "ui_text_lines",
+  "ui_canvas",
+  "recipe_quality",
+  "recipe_chance",
+  "world_rules_per_world",
+  "rules_set",
+  "world_fluids",
+  "world_areas",
+  "player_animations",
+  "item_models",
+  "worn_models",
+  "mob_clips",
+  "vehicle_collision",
+  "ground_tilt",
+  "subgrid_aboard",
+  "hanging_load",
+  "shore_power",
+  "modify_block_variants"
  ],
  "permissions": [
   "world.edit",
@@ -3152,6 +3355,7 @@
  "function_permissions": {
   "world.set_block": "world.edit",
   "world.dig": "world.edit",
+  "grid.repair": "world.edit",
   "build.place": "world.edit",
   "world.move_region": "world.edit",
   "subgrids.assemble": "world.edit",
@@ -3161,6 +3365,7 @@
   "subgrids.turn": "world.edit",
   "subgrids.stop": "world.edit",
   "subgrids.set_collide": "world.edit",
+  "subgrids.set_hit_vehicles": "world.edit",
   "subgrids.set_ease": "world.edit",
   "signal.set": "world.edit",
   "wireless.set": "world.edit",
@@ -3191,6 +3396,13 @@
   "drops.remove": "players.items",
   "npcs.place": "world.edit",
   "npcs.build": "world.edit",
+  "ents.place": "world.edit",
+  "ents.build": "world.edit",
+  "ents.order": "mobs.control",
+  "ents.respawn": "mobs.control",
+  "mobs.find_cover": "mobs.control",
+  "mobs.flank": "mobs.control",
+  "npcs.respawn": "mobs.control",
   "atmosphere.set": "world.edit",
   "atmosphere.add": "world.edit",
   "atmosphere.take": "world.edit",
@@ -3251,8 +3463,16 @@
   "dimensions.create": "dimensions.manage",
   "dimensions.remove": "dimensions.manage",
   "dimensions.set_border": "dimensions.manage",
+  "rules.set": "dimensions.manage",
+  "dimensions.set_fluids": "dimensions.manage",
   "entities.teleport": "mobs.control",
   "mobs.teleport": "mobs.control",
+  "mobs.push": "mobs.control",
+  "mobs.set_look": "mobs.control",
+  "mobs.play_clip": "mobs.control",
+  "mobs.stop_clip": "mobs.control",
+  "entities.push": "mobs.control",
+  "entities.knockback": "mobs.control",
   "mobs.attack": "mobs.control",
   "mobs.noise": "mobs.control",
   "mobs.equip": "mobs.control",

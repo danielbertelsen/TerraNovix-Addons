@@ -3,7 +3,7 @@
 - E01 (feil): valgene i et kall som står rett i koden har en feil som kan ses der. `tnx.wind.set({ ... })`: ukjent felt (kjente: strength, direction,
   seconds), ingen av strength og direction, strength utenfor 0-1, seconds utenfor 1-86400. `tnx.climate.add_source(id, x, y, z, { ... })` (radiation og save fra API 1.120): ukjent felt
   (kjente: delta, radius, flat, seconds), delta mangler eller er utenfor -200 til 200, radius utenfor 1-64. `tnx.calendar.set_time(n)` utenfor 0-24 og
-  `tnx.calendar.set_speed(n)` utenfor 0-10. I `register_dimension`: `climate` uten `temperature`. Samme regler som native/src/core/mod/api_environment.cpp.
+  `tnx.calendar.set_speed(n)` utenfor 0-10. I `register_dimension`: `climate` uten `temperature`. Samme regler som native/src/core/mod/api/api_environment.cpp.
 """
 import re
 

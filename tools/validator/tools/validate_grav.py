@@ -2,7 +2,7 @@
 
 - G01 (feil): valgene i en `tnx.world.dig(...)` eller `tnx.world.can_dig(...)` som står rett i koden har en feil som kan ses der:
   ukjent felt (kjente: into, tool, tier, as, tag), `into` mangler, `into` er en tekst som ikke er "drop", `tier` uten `tool`,
-  eller `tier` som ikke er et helt tall fra 0 til 5. Samme regler som native/src/core/mod/api_dig.cpp.
+  eller `tier` som ikke er et helt tall fra 0 til 5. Samme regler som native/src/core/mod/api/api_dig.cpp.
 """
 import re
 

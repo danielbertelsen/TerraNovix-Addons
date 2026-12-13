@@ -4,6 +4,81 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.140 (2026-12-13, punkt 238: modify_block for blokker med varianter)
+- **`modify_block` gjelder alle variantene:** trapper og halvblokker, dører og luker, senger, stiger, tilkoblende blokker, dreide blokker og modeller endres på en gang. Før ble de hoppet over med en advarsel (trapper og halvblokker fulgte ikke med). Hver variant beholder nummeret sitt og plassen i blokkmenyen.
+- Id-en til en mal med `material_variants` endrer alle blokkene malen ble til. Id-en til en variant (f.eks. en halvblokk) gir en advarsel som sier hvilken blokk som skal endres.
+- Egenskapen `modify_block_variants`. Ingen brudd. Docs: [[docs/Endre-innhold|Endre innhold]]. Test: `game/tools/test_content_changes.gd`. Demo: `content.lua` i api_test (stigen lyser på alle veggene, senga knuses med en gang). Ikke sett på PC.
+
+## 1.139 (2026-12-13, punkt 227: kjøretøy mot kjøretøy, bakken, om bord, hengende last, landstrøm)
+- **Kollisjon mellom kjøretøy:** én dreid boks per kjøretøy. Et kjøretøy som kjøres, stopper foran et annet (`reason = "vehicle"`, `by`), kropper spretter etter massene, og en kropp blir liggende på taket til et annet. Hendelsen `subgrid_collided`, `subgrids.set_hit_vehicles(id, on)`.
+- **Bakken dreier en fri kropp:** en kropp på bakken heller etter bakken under endene (bakke, kant) og sklir ned skråninger; `follow_ground = false` i `subgrids.body` gir det gamle.
+- **Om bord:** `subgrids.board(id, carrier [, at])`, `subgrids.leave(id)`, `subgrids.carried(id)`, hendelsene `subgrid_boarded` og `subgrid_left`, `aboard` i `subgrids.get`. Følger bæreren også til en annen verden.
+- **Hengende last:** en kropp bare i kjettinger faller, flyter og svinger selv, og holdes når kjettingen er stram (draget går til den som holder).
+- **Landstrøm:** `shore = true` i `register_grid_node`; to slike noder i ulike rammer (kjøretøy og verden) som står inntil hverandre, gjør nettene til ett. Hendelsene `grid_shore_connected` og `grid_shore_disconnected`, `shore` i `grid.info`.
+- Egenskapene `vehicle_collision`, `ground_tilt`, `subgrid_aboard`, `hanging_load`, `shore_power`. Ingen brudd i API-et, men kjøretøy som kjøres inn i hverandre stopper nå, og kropper heller med bakken. Docs: [[docs/Kjoretoyfysikk|Kjøretøyfysikk]], [[docs/Energi-og-nett|Energi og nett]]. Test: `native/bench/vehicle_contact_test.cpp`. Demo: `/api_test_ferry`, `/api_test_crash`, `/api_test_crane`, `/api_test_slope`, `/api_test_shore` (`cargo.lua`). Ikke sett på PC.
+
+## 1.138 (2026-12-13, punkt 225: modeller og animasjoner)
+- **Gjenstander med egen 3D-modell:** `model = { id, texture, scale, offset, rotation, first_person, ground }` i `register_item`. Tegnes i hånda (tredje- og førsteperson), hos andre spillere og på bakken.
+- **Utstyr med modell:** `worn.model` eller `worn.models` (høyst 4) med `part`, sitter på en del av figuren og følger den. Bare modell gir ingen bokser.
+- **Spilleranimasjoner:** `register_animation` (nøkler med `head`, `body`, `arm_r`, `arm_l`, `leg_r`, `leg_l`, `held`, `lift`), `players.play_animation/stop_animation/animation`, og ti innebygde `base:`-animasjoner (sitte, ligge, sikte, blokkere, holde med to hender, stikke, hogge, vinke, peke, juble). `animations = { hold, use }` på gjenstander. Sete gir `base:sit`.
+- **Dyr:** `fly` og `swim` i `model.animations`, `clips` og `upper` (overkroppen: angrep og skade mens beina går), `mobs.play_clip/stop_clip` (tillatelsen `mobs.control`).
+- Egenskapene `player_animations`, `item_models`, `worn_models`, `mob_clips`. Protokoll 36 (`@hand`/`@anim` i utstyret, `clip` i `S_MOB_ADD`). Ingen brudd. Docs: [[docs/Modeller-og-animasjoner|Modeller og animasjoner]]. Tester: `native/bench/anim_test.cpp`, `game/tools/test_model_anims.gd`. Demo: `/api_test_sword`, `/api_test_horns`, `/api_test_pose`, `/api_test_eat` (`anims.lua`). Ikke sett på PC.
+
+## 1.137 (2026-12-13, punkt 228: regler per verden, rules.set, væskefysikk per verden, private verdener)
+- **Regler per verden:** `rules` i `register_dimension`/`dimensions.create`, `rules.get(name, world)` og `rules.all(world)`. Spillet følger `keep_inventory` per verden.
+- **`rules.set(name, value [, world])`** (tillatelsen `dimensions.manage`): endrer en regel mens verdenen kjører. For hele spillet bruker spillet den straks og lagrer den i world.json (også på dedikert server); egne regler og regler per verden lagres i `dimension_state`. `settings_changed` får `by`, og `world`/`frame` for én verden.
+- **Væskefysikk per verden:** `fluids = { [fluid_family] = { drop, slow, flow } }` i `register_dimension`, og `dimensions.set_fluids(world, fluids)` mens spillet går (også hovedverdenen). Gjelder rennende vann og lava i verden.
+- **Private og offentlige verdener:** `world = id` i stedet for `from`/`to` i `areas.create` gjør hele verdenen til et område. Ny rett `enter`, sjekket i `before_world_change` (`area_denied`). `member` og `guest` har `enter`.
+- Egenskapene `world_rules_per_world`, `rules_set`, `world_fluids`, `world_areas`. Ingen brudd. Docs: [[docs/Regler-per-verden|Regler per verden]]. Tester: `native/bench/world_rules_test.cpp`, `game/tools/test_world_rules.gd`. Demo: `/api_test_rule`, `/api_test_still`, `/api_test_private` (`worldrules.lua`), og Mars har egne regler og vann. Ikke sett på PC.
+
+## 1.136 (2026-12-13, punkt 224: oppskrifter med tilstand og sjanse)
+- **Sjanse på utganger:** `outputs = { [id] = { amount, chance } }` i `register_machine_recipe` (biprodukter som kommer av og til).
+- **`takes`** bruker opp stabler fra plasser (med dataene), **`requires`** krever en tilstand i en plass (`min`/`max`/`equals`, `default`; ellers grunnen `slot_state`), **`gives`** legger nye stabler med data i plasser (`item`, `count`, `chance`, `keep`, `data` med faste eller utregnede verdier fra en plass: kvalitet etter renhet). Bygger på `yield` fra 1.127.
+- Trekningene er faste per sted og syklus. `machine_done` får `made` og `gave`. `production.recipes` viser `chance`, `takes`, `requires`, `gives`; `production.plan` regner med forventet mengde. `machines.drain` gir tilbake stabler som er tatt i en syklus som ikke ble ferdig (lagres i `tnx:machine` som `took`).
+- Oppskriftlesingen er flyttet fra `machine.cpp` til `machine_parse.cpp`, det nye i `machine_quality.cpp`. Egenskapene `recipe_quality` og `recipe_chance`. Ingen brudd. Håndverksoppskrifter for spilleren har ikke dette ennå. Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Test: `native/bench/machine_quality_test.cpp`. Demo: `/api_test_smelt [renhet]` (`quality.lua`). Ikke sett på PC.
+
+## 1.135 (2026-12-13, punkt 223: tekstfelt over flere linjer og tegneflate i vinduer)
+- **`text` med `lines`** (2-30): et felt over flere linjer der Enter og Tab beholdes (`\n`, `\t`), `max_length` opptil 20 000 tegn (standard 2000; høyst 40 000 per vindu). **`mono = true`**: like brede tegn, linjenummer og markert linje, til kode (ST). Et felt på én linje er som før.
+- **Elementet `canvas`**: en tegneflate (`width` 40-860, `height` 40-600, `background`) med inntil 600 former (`line` med `points` og `arrow`, `rect`, `circle`, `poly`, `text`; `id`, `color`, `fill`, `width`). Med **`press = true`** gir et klikk `ui_action` med `x`, `y`, `shape` (øverste form med id under punktet, funnet av serveren) og `right`; med **`drag = true`** også `from_x`, `from_y`, `from_shape`. Krympes likt når vinduet er smalere.
+- Egenskapene `ui_text_lines` og `ui_canvas`. Ingen brudd. Tekstfeltet er flyttet til `ui_text.cpp`. Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_canvas_test.cpp`, `game/tools/test_addon_canvas.gd`. Demo: `/api_test_editor` (`editor.lua`). Ikke sett på PC.
+
+## 1.134 (2026-12-13, punkt 233: endre det som finnes, lister, prioritet, merkelapper på dyr og væsker, områdehendelser for dyr)
+- **`modify_block(id, changes)`** og **`modify_mob(id, changes)`**: endrer blokker og dyr fra basen og andre addons (som `modify_item`). Tas i bruk når alle addons er lastet.
+- **`priority`** i mod.json (-100 til 100): når flere addons endrer samme felt, vinner den høyeste (ved lik den som lastes sist). Loggen sier fra om hver konflikt.
+- **`blocks.list`**, **`items.list`** og **`mobs.types`** (med `filter = { mod, tag, search, max }`): alt som finnes, med merkelapper. Spillet gir listene når alt er registrert (`ModHost.set_catalog`).
+- **Merkelapper på dyr og væsker**: `tags` i `register_mob`/`modify_mob` og `register_fluid`; `world.has_tag` svarer for dem. Kontrakter `kill`, `mine` og `craft` tar `"#merkelapp"`.
+- **`area_entered` / `area_left` for dyr, NPC-er og entiteter** (`kind`, `ref`, `uid`, `id`), bare til addons med `api` fra 1.134; spillerhendelsene har også fått `kind` og `ref`.
+- `modify_item` og `disable_item` er flyttet til `api_modify.cpp` (uendret). Egenskapene `modify_block`, `modify_mob`, `content_lists`, `mod_priority`, `mob_tags`, `fluid_tags` og `area_mobs`. Ingen brudd. Docs: [[docs/Endre-innhold|Endre innhold]]. Tester: `native/bench/modify_test.cpp`, `game/tools/test_content_changes.gd`. Demo: `content.lua` i `api_test`. Ikke sett på PC.
+
+## 1.133 (2026-12-13, punkt 232: nett-hendelser, trådløst mellom verdener, viskositet og lekkende rør)
+- **Hendelser for nettet**: `grid_split` (et nett er delt, med delene i `networks`), `grid_merged` (nett slått sammen), `grid_overloaded` / `grid_overload_ended` (forbrukerne vil ha mer enn den svakeste kabelen bærer; én gang når det starter og slutter). `grid.info` har `network.overloaded`.
+- **Trådløst mellom verdener**: `worlds = true` i `register_wireless_node`. To noder med det når hverandre i ulike verdener (uten rekkevidde og forsinkelse). `wireless.info` viser `worlds`.
+- **Viskositet og kompressibilitet** på væsketyper (`register_fluid`): `viscosity` (1 = vann) deler rørets `rate`; `compressibility` (0-1) bestemmer hvordan trykket i en tank følger fyllet. `fluids.get` viser begge.
+- **Rør som lekker av seg selv**: `leak_rate` og `leak_chance` på en `conductor` i et typet væske- eller gassnett. Lekker over `max_pressure` eller tilfeldig; hendelsen `grid_leak_started`, `grid.info` viser `leaking`, **`grid.repair(x, y, z)`** tetter (trenger `world.edit`).
+- Egenskapene `grid_events`, `wireless_worlds`, `fluid_viscosity` og `pipe_leaks`. Ingen brudd: uten de nye feltene er alt som før. Docs: [[docs/Energi-og-nett|Energi og nett]], [[docs/Trådløse-signaler|Trådløse signaler]], [[docs/Væsker-og-gass|Væsker og gass]]. Tester: `native/bench/grid_events_test.cpp`, `native/bench/wireless_test.cpp`. Demo: `leaks.lua` i `api_test`. Ikke sett på PC.
+
+## 1.132 (2026-12-13, punkt 231: lyd gjennom vegger og tonehøyde)
+- **Demping gjennom vegger**: lyder med sted (blokk- og dyrelyder, `play_sound` med sted, `fx.play`, `fx.set`) blir svakere og dumpere av blokkene mellom lyden og spilleren. Blokkfeltet **`muffle`** (0-1; uten det bestemmer formen: hel blokk 0,6, glass 0,35, plante 0,05 ...). `"muffle": false` i `sounds.json` eller `{ muffle = false }` slår det av. Dyrs hørsel (`senses.hearing`, `mobs.noise`) dempes likt, og `mob_heard` har `gain`.
+- **`sound.muffle(x1, y1, z1, x2, y2, z2)`**: `{ gain, blocks, cutoff, unloaded }`, samme regnestykke fra Lua.
+- **Tonehøyde**: `play_sound(id, x, y, z, volume, pitch)` (0,25-4, eller `{ pitch, muffle }`), og `pitch`/`muffle` i `fx.play`/`fx.set`.
+- Egenskapene `sound_muffle` og `sound_pitch`. Ingen brudd. Docs: [[docs/Lyd-demping-og-tonehoyde|Lyd gjennom vegger og tonehøyde]]. Tester: `native/bench/sound_muffle_test.cpp`, `game/tools/test_acoustics.gd`. Demo: `sound.lua` i `api_test`. Ikke sett på PC.
+
+## 1.131 (2026-12-13, punkt 230: dekning og flokktaktikk for dyr)
+- **`mobs.find_cover(target, threat [, valg])`**: steder der dyret, NPC-en eller entiteten kan stå skjult for en trussel (synslinja blokkert av en blokk), nærmest først, med `distance` og `from_threat`. **`mobs.flank(members, target [, valg])`**: plass rundt et mål til hvert flokkmedlem (omringing eller tang med `arc`, `radius`, `facing`, `spacing`). Begge er rene spørsmål, ingenting settes i gang: addonen styrer med `mobs.steer`/`npcs.move_to` og angriper med `mobs.attack`. Trenger `mobs.control`.
+- Egenskapene `mob_cover` og `mob_flank`. Ingen brudd. Docs: [[docs/Dekning-og-flokk|Dekning og flokk]]. Test: `native/bench/mob_tactics_test.cpp`. Demo: `tactics.lua` i `api_test`. Ikke sett på PC.
+
+## 1.130 (2026-12-13, punkt 229: eget utseende, entiteter som bygger, gjenoppliving)
+- **`mobs.set_look(target, look)`**: ett dyr, en NPC eller en entitet får eget utseende: `look = { tint = "#rrggbb", colors = { ["3"] = "#rrggbb" }, hidden = { 5 } }` (farge over alt, farge på enkeltbokser, bokser som ikke tegnes). Tom tabell gir det vanlige igjen. Lagres med dyret og med NPC-en/entiteten, sendes til klientene (valgfritt felt `look` i S_MOB_ADD) og står som `look` i `mobs.list`. Trenger `mobs.control`.
+- **`ents.place`, `ents.build`, `ents.order`**: som `npcs.place`, `npcs.build` og `npcs.order`, for entiteter. Svar: hendelsene `ent_placed`, `ent_build_started`, `ent_needs_material`, `ent_step_failed`, `ent_build_done`. Bestilling godtar også eier satt med `entities.set_owner`. `ents.place`/`ents.build` trenger `world.edit`.
+- **`ents.respawn(id [, x, y, z])`** og **`npcs.respawn(id [, x, y, z])`**: gjenoppliver en død entitet/NPC (samme id, last og tilstand bevart, ny kropp med full helse). Hendelsene `ent_respawned` og `npc_respawned`. Trenger `mobs.control`.
+- Egenskapene `mob_look`, `ent_build` og `ent_respawn`. Ingen brudd. Docs: [[docs/Utseende-og-bygging|Utseende og bygging]]. Tester: `native/bench/mob_look_test.cpp`, `game/tools/test_mob_look.gd`. Demo: `appearance.lua` i `api_test`. Ikke sett på PC.
+
+## 1.129 (2026-12-13, punkt 226: dytt, tilbakeslag, stråler mot dyr og treffsoner i slag)
+- **`mobs.push(target, { x, y, z })`** og **`entities.push(ref, { x, y, z })`**: legger fart (blokker per sekund) til et dyr, en NPC, en entitet (og med `entities.push` en spiller). **`entities.knockback(ref, from, strength [, up])`**: vannrett bort fra et punkt eller en entitet, som et slag. Trenger `mobs.control` (og `players.move` for spillere).
+- **`world.raycast`**: nye valg `entities` (`true` eller en liste av `"player"`, `"mob"`, `"npc"`, `"ent"`) og `skip` (referanser strålen går gjennom). Entitetstreff gir `kind = "entity"`, `entity`, `type`, `zone`, `multiplier`, `distance`, `point`; blokktreff har nå `kind = "block"`.
+- **Treffsonene fra `register_hitzones` gjelder spillerens egne slag**: skaden ganges med `multiplier`, og `before_mob_damage` får `zone` når slaget er fra en spiller. Nytt valgfritt felt `p` (treffpunktet) i `C_HIT_MOB`.
+- Egenskapene `entity_push`, `raycast_entities` og `melee_zones`. Ingen brudd. Docs: [[docs/Dytt-og-treffsoner|Dytt og treffsoner]]. Test: `native/bench/entity_push_test.cpp`. Demo: `push.lua` i `api_test`. Ikke sett på PC.
+
 ## 1.128 (2026-12-13, punkt 209: veinavigasjon for kjøretøy)
 - **`subgrids.drive(id, to [, valg])`**: kjøretøyet finner veien selv langs veier og over bakken (A* over cellene der det får plass, veiblokker billigere enn mark, høyst `step` opp og `drop` ned) og kjører dit på akslene. Lange veier kjøres i etapper, treff gir nytt søk. Valg: `speed`, `accel`, `decel`, `reach`, `roads`, `offroad`, `climb`, `step`, `drop`, `width`, `length`, `height`, `axles`, `max_nodes`.
 - **`subgrids.plan_drive(id, to [, valg])`**: bare søket (`status`, `length`, `points`, `cells`, `road_cells`, `expanded`).
@@ -11,6 +86,8 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **Ruter**: et kjøretøy uten `path` kjører på veier til stopp med `pos`; `drive` i `routes.create` er valgene. `route_stuck` får grunnen fra kjøringen.
 - Et kjøretøy som kjører selv, kolliderer med boksen dreid med seg (sett ovenfra), ikke med firkanten rundt de dreide hjørnene. `paths.create` nekter id-er som begynner med `#` (motorens egne).
 - Egenskapene `subgrid_drive` og `route_drive`. Ingen brudd. Docs: [[docs/Veinavigasjon|Veinavigasjon]]. Test: `native/bench/road_drive_test.cpp`. Demo: `roaddrive.lua` i `api_test` (`/api_test_car`, `/api_test_bus`). Ikke sett på PC.
+
+- Rettelse uten ny versjon (bug 221): `act = { attack }` i et målsett tar ikke lenger tilbake et angrep som `mobs.attack` (nytt mål eller `nil`) stoppet; det venter til den ordren er slutt eller minnet nevner en annen ([[docs/Mobs|Mobs]], «Dyr del 2»).
 
 ## 1.127 (2026-12-12, punkt 215: utbytte etter slitasje)
 - **`yield = { slot, key, full, empty, min }`** på `register_machine_recipe`: utgangsmengdene skaleres etter hvor slitt stabelen i en plass er (`key` er et tall i stabelens data; faktor 1 ved `full`, `min` ved `empty`). Plassen må stå i `needs`. Hele mengder holdes hele.

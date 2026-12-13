@@ -1,15 +1,15 @@
 """Addon-validatoren: områder med eier, roller og rettigheter (areas.*, API 1.37, docs/Omrader.md). Brukes av validate_addon.py.
 
 - O01 (feil): en `tnx.areas.create(...)` eller `tnx.areas.update(...)` med en tabell som har en feil som kan ses i koden:
-  ukjent felt, `from`/`to` mangler i `create`, en rettighet i `protect`, `everyone` eller `roles` som ikke er små bokstaver, tall,
+  ukjent felt, `from`/`to` mangler i `create` (uten `world`, API 1.137), både `world` og `from`/`to`, en rettighet i `protect`, `everyone` eller `roles` som ikke er små bokstaver, tall,
   `_` og `:` (`*` går bare i en rolle), eller rollen `owner` (den har alltid alt og kan ikke endres). Samme regler som
-  native/src/core/mod/areas.cpp.
+  native/src/core/mod/world/areas.cpp.
 """
 import re
 
 from validate_skjema import _linje, _tabell, _toppfelt
 
-FELT = {"name", "name_key", "from", "to", "protect", "everyone", "roles", "members", "priority", "data"}
+FELT = {"name", "name_key", "from", "to", "world", "protect", "everyone", "roles", "members", "priority", "data"}
 RETT = re.compile(r"[a-z0-9_:]{1,64}")
 
 
@@ -56,10 +56,12 @@ def sjekk_lua(tekst, fil, f):
         for navn in felt:
             if navn not in FELT and not navn.startswith("_"):
                 f.feil(fil, lin, "O01", f"{hva}: feltet \"{navn}\" er ukjent (kjente: {', '.join(sorted(FELT))})")
-        if m.group(1) == "create":
+        if "world" in felt and ("from" in felt or "to" in felt):
+            f.feil(fil, lin, "O01", f"{hva}: gi enten \"world\" (hele verdenen, API 1.137) eller \"from\" og \"to\"")
+        elif m.group(1) == "create" and "world" not in felt:
             for n in ("from", "to"):
                 if n not in felt:
-                    f.feil(fil, lin, "O01", f"{hva}: \"{n}\" mangler (to hjørner { '{ x, y, z }' })")
+                    f.feil(fil, lin, "O01", f"{hva}: \"{n}\" mangler (to hjørner { '{ x, y, z }' }, eller world = id for hele verdenen)")
         for n in ("protect", "everyone"):
             if n in felt:
                 _rettigheter(felt[n], fil, lin, hva, f, False)

@@ -1,9 +1,9 @@
-"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, docs/Vinduer-fra-addons.md).
+"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, `canvas` og `lines`/`mono` fra 1.135, docs/Vinduer-fra-addons.md).
 Brukes av validate_addon.py.
 
 - U01 (feil): et element i en `widgets = { ... }`-liste har en feil som kan ses i koden: ukjent `type`, ukjent felt, et felt
   som ikke hører til typen, manglende `id` (alle unntatt `label` og `map`), manglende `text` (`label`, `button`), samme `id` to ganger,
-  eller en `color` som ikke er `#rrggbb` / `#rrggbbaa` (samme regler som native/src/core/mod/api_ui.cpp).
+  eller en `color` som ikke er `#rrggbb` / `#rrggbbaa` (samme regler som native/src/core/mod/api/api_ui.cpp).
 - U02 (advarsel): addonen åpner vinduer med knapper (`tnx.ui.open`), men lytter ikke på `ui_action`, så knappene gjør ingenting.
 - U03 (advarsel): et felt har `notify = true`, men addonen lytter ikke på `ui_changed`, så endringen kommer aldri fram.
 """
@@ -11,7 +11,7 @@ import re
 
 from validate_skjema import FARGE, _linje, _tabell, _toppfelt
 
-TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph"}
+TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas"}
 FELLES = {"type", "id", "text", "args", "inline", "tab"}
 FELT = {"toggle", "slider", "choice", "text", "tabs", "list"}  # kan ha notify
 EGNE = {
@@ -20,7 +20,7 @@ EGNE = {
     "toggle": {"value", "notify"},
     "slider": {"min", "max", "step", "value", "notify"},
     "choice": {"options", "value", "notify"},
-    "text": {"value", "max_length", "placeholder", "notify"},
+    "text": {"value", "max_length", "placeholder", "notify", "lines", "mono"},
     "tabs": {"tabs", "value", "notify"},
     "list": {"rows", "height", "value", "search", "press", "placeholder", "notify"},
     "item": {"item", "count", "enabled"},
@@ -28,6 +28,7 @@ EGNE = {
     "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory", "machine", "quick"},
     "image": {"image", "item", "width", "height"},
     "graph": {"series", "min", "max", "height"},
+    "canvas": {"width", "height", "background", "shapes", "press", "drag"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
 
@@ -74,7 +75,7 @@ def sjekk_lua(tekst, fil, f):
                     hvor = "hører ikke til en " + typ if navn in alle else "er ukjent"
                     f.feil(fil, lin, "U01", f"ui.open: feltet \"{navn}\" {hvor} (en {typ} har {', '.join(sorted(FELLES | EGNE[typ]))})")
             idv = re.fullmatch(r"\"([^\"]*)\"", felt.get("id", ""))
-            if typ not in ("label", "map", "image", "graph") and "id" not in felt:
+            if (typ not in ("label", "map", "image", "graph", "canvas") or felt.get("press") == "true") and "id" not in felt:
                 f.feil(fil, lin, "U01", f"ui.open: en {typ} trenger \"id\" (små bokstaver, tall og _)")
             elif idv and not ID.fullmatch(idv.group(1)):
                 f.feil(fil, lin, "U01", f"ui.open: id \"{idv.group(1)}\" må være 1-32 små bokstaver, tall og _")

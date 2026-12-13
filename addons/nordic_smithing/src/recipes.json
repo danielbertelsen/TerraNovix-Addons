@@ -1,0 +1,10 @@
+{
+  "recipes": [
+    { "id": "nordic_smithing:smelter_bricks", "type": "process", "station": "base:workbench",
+      "ingredients": [{ "item": "base:clay", "count": 2 }, { "item": "base:stone", "count": 2 }],
+      "result": { "item": "nordic_smithing:smelter_bricks", "count": 4 } },
+    { "id": "nordic_smithing:smelter_controller", "type": "process", "station": "base:workbench",
+      "ingredients": [{ "item": "base:furnace", "count": 1 }, { "item": "nordic_smithing:smelter_bricks", "count": 4 }],
+      "result": { "item": "nordic_smithing:smelter_controller", "count": 1 } }
+  ]
+}

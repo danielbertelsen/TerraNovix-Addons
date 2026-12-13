@@ -42,7 +42,9 @@ if M.ores then
     end
 end
 
+M.by_id = {}
 for _, m in ipairs(M.list) do
+    M.by_id[m.id] = m
     m.fluid = "metal:" .. m.id
     local d = DATA[m.id] or { 7000, 1200, "#ff9040" }
     m.density, m.melt, m.color = d[1], d[2], d[3]
@@ -60,6 +62,7 @@ if M.ores then
         end
         if m.crushed then smeltable[#smeltable + 1] = m.crushed end
     end
+    for _, id in ipairs(ingots) do smeltable[#smeltable + 1] = id end -- ingots melt back into the tank (1:1)
     tnx.add_to_tag("nordic_smithing:raw_ore", raw)
     tnx.add_to_tag("nordic_smithing:smeltable", smeltable)
     tnx.add_to_tag("nordic_smithing:ingots", ingots)

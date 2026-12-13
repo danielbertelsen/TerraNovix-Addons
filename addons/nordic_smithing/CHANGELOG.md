@@ -1,5 +1,15 @@
 # Nordic Smithing: endringer
 
+## 0.2.0 (krever API 1.135)
+Etter Daniels første spilltest: han så ikke om smelteverket var bygget, visste ikke hvordan det skulle bygges, og vinduet var rotete.
+- **Byggehjelp med spøkelsesblokker** (API 1.57): høyreklikk på en kontroll som ikke er bygget, så vises boksen for 1×1×1 som gjennomsiktige murstein bak kontrollen (sett fra deg). Knapper for 1×1×1, 2×2×2 og 3×3×3, «Skjul» og «Bygg med murstein fra sekken». Røde blokker står i veien. Tegningen forsvinner når boksen er ferdig.
+- **Tydelig om det er bygget:** øverst i vinduet står «✔ Ferdig bygget» med størrelse, fart og hvor mye tanken tar, eller «✘ Ikke ferdig bygget» med forklaring og hvor mange murstein som mangler.
+- **Tank med flytende metall:** alt smelter nå til tanken: rå malm 2 → 3, knust malm 1 → 1, og **barrer tas imot** (1 → 1). Tanken tegnes i vinduet som lag i metallets farge, med en termometerstolpe ved siden av. Klikk på et lag for å støpe én barre, eller «Støp alt til barrer». Størrelsen gir kapasiteten: 16 barrer per celle inni (16 til 432). Full tank stopper smelteverket til du støper.
+- **Ryddigere vindu:** én inngangsplass, én brenselplass, og bare det du bærer som passer. Ingen utgangsplasser (barrene støpes fra tanken).
+- Tanken lagres med verdenen (`tnx.data`, tillatelsen `data.store`). Ødelegges kontrollen, får du tanken som barrer.
+- Andre addoners metaller: registeret `nordic_smithing:melts` sier hva oppskriften deres gir i tanken (`docs/Utvide-smelteverket.md`).
+- Tester: motortesten åpner vinduet med en spiller, viser og bytter byggetegning, bygger boksen, smelter og støper ved klikk i tanken. `build.place` kan ikke prøves der (testverdenen nekter å sette blokker), bare i spillet. Ikke spilltestet.
+
 ## 0.1.0 (krever API 1.128)
 - Første versjon, steg 0 og 1 i planen (`docs/Plan.md`).
 - **Smelteverk** som du bygger selv: en lukket boks av smelteverksmurstein (glass går i veggene) rundt 1×1×1 til 3×3×3 luft, med kontrollen i en av veggene (API 1.124, `frame`). Større boks gir høyere fart: ×1 ved 1 celle inni, ×3 ved 27.

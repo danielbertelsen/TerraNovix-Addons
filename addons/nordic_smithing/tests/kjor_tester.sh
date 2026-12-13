@@ -10,7 +10,7 @@ LIB=/tmp/tnxlib
 mkdir -p "$LIB"
 cat > "$LIB/Makefile" <<MK
 SRC=$CORE/native
-CXX_SRCS=\$(wildcard \$(SRC)/src/core/*.cpp) \$(wildcard \$(SRC)/src/core/mod/*.cpp)
+CXX_SRCS=\$(shell find \$(SRC)/src/core -name '*.cpp')
 C_SRCS=\$(filter-out \$(SRC)/lua/lua.c \$(SRC)/lua/luac.c,\$(wildcard \$(SRC)/lua/*.c))
 OBJS=\$(patsubst \$(SRC)/%,obj/%,\$(CXX_SRCS:.cpp=.o)) \$(patsubst \$(SRC)/%,obj/%,\$(C_SRCS:.c=.o))
 libtnx.a: \$(OBJS)

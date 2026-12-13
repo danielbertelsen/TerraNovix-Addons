@@ -2,10 +2,10 @@
   "format": 1,
   "id": "nordic_smithing",
   "name": "Nordic Smithing",
-  "version": "0.1.0",
-  "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside, fired with coal or logs. Raw ore gives 1.5x ingots. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
+  "version": "0.2.0",
+  "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside (ghost blocks show where the bricks go), fired with coal or logs. Ore and ingots melt into a tank of molten metal; raw ore gives 1.5x. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
   "category": "machines",
-  "api": "1.128",
+  "api": "1.135",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
@@ -17,6 +17,7 @@
   "permissions": [
     "world.edit",
     "players.items",
-    "events.cancel"
+    "events.cancel",
+    "data.store"
   ]
 }

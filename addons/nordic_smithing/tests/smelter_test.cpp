@@ -1,12 +1,14 @@
 // Nordic Smithing: the smelter in the real mod engine (no Godot). Loads base (from a TerraNovix checkout), Nordic Smithing,
 // optionally Nordic Ores, and a small driver addon; builds the brick box in a world in memory and checks:
-// forming and size, speed from the volume, glass in the walls, heating with coal, 2 raw ore -> 3 ingots, crushed ore 1:1
-// (with Ores), output full, breaking a wall, resizing, the shared fluids and the window texts.
+// forming and size, speed from the volume, glass in the walls, heating with coal, everything melting into the tank
+// (2 raw ore -> 3 units, an ingot -> 1, crushed ore 1:1 with Ores), a full tank stopping the smelter, breaking a wall,
+// resizing, breaking the controller (the tank is emptied) and the shared fluids.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib and runs this test with and without Ores)
 #include "grid_test_world.h"
 
 #include <filesystem>
+#include <map>
 
 static std::string ROOT; // the addon repo
 static bool WITH_ORES = false;
@@ -15,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.128","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.135","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}
@@ -25,11 +27,8 @@ static ModFiles driver() {
 				if not i then tnx.log("info", "mi nil") return end
 				local d = i.drive or {}
 				local function b(id) local x = i.buffers[id] return x and x.amount or -1 end
-				tnx.log("info", string.format("mi %s %s formed=%s temp=%.0f speed=%.2f iron=%g ingot=%g coal=%g tin=%g cr=%g", i.state, tostring(i.reason), tostring(i.formed),
-					d.temperature or -1, i.speed or -1, b("base:iron_ore"), b("base:iron_ingot"), b("base:coal"), b("nordic_ores:raw_tin"), b("nordic_ores:crushed_iron")))
-			elseif e.name == "tin" then
-				local i = tnx.machines.info(a[1], a[2], a[3])
-				tnx.log("info", string.format("tin raw=%g ingot=%g", i.buffers["nordic_ores:raw_tin"].amount, i.buffers["nordic_ores:tin_ingot"].amount))
+				tnx.log("info", string.format("mi %s %s formed=%s enabled=%s temp=%.0f speed=%.2f iron=%g ingot=%g coal=%g tin=%g cr=%g", i.state, tostring(i.reason), tostring(i.formed),
+					tostring(i.enabled), d.temperature or -1, i.speed or -1, b("base:iron_ore"), b("base:iron_ingot"), b("base:coal"), b("nordic_ores:raw_tin"), b("nordic_ores:crushed_iron")))
 			elseif e.name == "mb" then
 				local s = tnx.multiblock.info(a[1], a[2], a[3])
 				tnx.log("info", string.format("mb formed=%s volume=%s", tostring(s and s.formed), tostring(s and s.volume)))
@@ -120,6 +119,125 @@ int main(int argc, char **argv) {
 	const std::string cx = std::to_string(X), cy = std::to_string(Y + 1), cz = std::to_string(Z + 1);
 	auto mi = [&]() { return e.cmd("mi", { cx, cy, cz }, "mi "); };
 	auto ins = [&](const std::string &id, int n) { return e.cmd("ins", { cx, cy, cz, id, std::to_string(n) }, "ins "); };
+	// What is in a tank (Smithing's own data in the world): units of one metal at a controller.
+	auto units = [&](int x, int y, int z, const std::string &metal) {
+		const ModValue v = e.mm.addon_data().get("nordic_smithing", "tanks");
+		const ModValue *t = v.find(std::to_string(x) + "," + std::to_string(y) + "," + std::to_string(z));
+		const ModValue *m = t ? t->find(metal) : nullptr;
+		return m ? m->as_number() : 0.0;
+	};
+
+	{ // The window and the build help with a player, in the engine (ui.open checks every widget, build.place builds).
+		std::printf("vinduet: byggetegning, bygg fra sekken, ferdig bygget, tank og støping\n");
+		const int CX = 30, CY = 21, CZ = 31;
+		e.mm.set_players({ { 1, CX - 1.5, double(CY), CZ + 0.5, 0 } });
+		e.mm.on_client_added(1);
+		auto carry = [&](int bricks, int ore, int coal) {
+			ModValue counts = ModValue::map();
+			counts.set("nordic_smithing:smelter_bricks", ModValue::integer(bricks));
+			counts.set("base:iron_ore", ModValue::integer(ore));
+			counts.set("base:coal", ModValue::integer(coal));
+			ModValue p1 = ModValue::map();
+			p1.set("counts", counts);
+			ModValue players = ModValue::map();
+			players.set("1", p1);
+			ModValue st = ModValue::map();
+			st.set("mobs", ModValue::list());
+			st.set("npcs", ModValue::list());
+			st.set("players", players);
+			e.mm.set_game_state(st);
+		};
+		struct Seen { int opens = 0, ghost_set = 0, ghost_remove = 0, ghost_cells = 0; std::string first, canvas; std::map<std::string, int64_t> took, given; };
+		auto actions = [&]() {
+			Seen out;
+			for (const ModAction &a : e.mm.take_actions()) {
+				if (a.type == ModAction::Type::Ui && a.key == "ui_open") {
+					out.opens++;
+					const ModValue *w = a.args.find("widgets");
+					if (w && !w->items().empty()) out.first = w->items()[0].get_string("text");
+					if (w) for (const ModValue &x : w->items()) if (x.get_string("type") == "canvas") out.canvas = to_json(x);
+				}
+				if (a.type == ModAction::Type::Ui && a.key == "ghost_set") {
+					out.ghost_set++;
+					if (const ModValue *c = a.args.find("cells")) out.ghost_cells = int(c->items().size()) / 4; // x, y, z and the block for each cell
+				}
+				if (a.type == ModAction::Type::Ui && a.key == "ghost_remove") out.ghost_remove++;
+				if (a.type == ModAction::Type::Game && a.key == "take" && a.player == 1) out.took[a.args.get_string("item")] += a.args.get_int("count");
+				if (a.type == ModAction::Type::Game && a.key == "give" && a.player == 1) out.given[a.args.get_string("item")] += a.args.get_int("count");
+			}
+			return out;
+		};
+		auto errors = [&]() {
+			std::string out;
+			for (const ModLogEntry &l : e.mm.take_log()) if (l.level >= 2) out += "[" + l.mod + "] " + l.text + "\n";
+			return out;
+		};
+		auto press = [&](const std::string &button, int x = -1, int y = -1) {
+			ModValue a = ModValue::map();
+			a.set("window", ModValue::string("nordic_smithing:nordic_smithing_smelter"));
+			a.set("button", ModValue::string(button));
+			if (x >= 0) { a.set("x", ModValue::integer(x)); a.set("y", ModValue::integer(y)); }
+			std::string err;
+			const bool ok = e.mm.ui_answer(1, a, err);
+			if (!ok) std::printf("  ui_answer %s: %s\n", button.c_str(), err.c_str());
+			return ok;
+		};
+		auto use = [&]() {
+			ModValue a = ModValue::map();
+			a.set("player", ModValue::integer(1));
+			a.set("block", ModValue::string("nordic_smithing:smelter_controller"));
+			a.set("x", ModValue::integer(CX)); a.set("y", ModValue::integer(CY)); a.set("z", ModValue::integer(CZ));
+			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(""));
+			e.mm.dispatch("block_used", a);
+		};
+		carry(200, 6, 4);
+		e.w.place(e.mm, CX, CY, CZ, "nordic_smithing:smelter_controller");
+		seconds(e, 1);
+		e.mm.take_actions();
+		e.mm.take_log();
+		use();
+		Seen a = actions();
+		std::string errs = errors();
+		CHECK_MSG(errs.empty(), errs);
+		CHECK_MSG(a.opens == 1 && a.first == "nordic_smithing.smelter.not_built", a.first);
+		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 25, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
+		CHECK(press("show_3"));
+		a = actions();
+		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 97, std::to_string(a.ghost_cells));
+		CHECK(press("build"));
+		errs = errors();
+		CHECK_MSG(errs.empty(), errs);
+		// FakeWorld says no to every set_block, so build.place cannot build here (it does in the game): lay the same box.
+		for (int x = CX; x <= CX + 4; x++)
+			for (int y = CY - 1; y <= CY + 3; y++)
+				for (int z = CZ - 2; z <= CZ + 2; z++) {
+					const bool shell = x == CX || x == CX + 4 || y == CY - 1 || y == CY + 3 || z == CZ - 2 || z == CZ + 2;
+					if (shell && !(x == CX && y == CY && z == CZ)) e.w.place(e.mm, x, y, z, "nordic_smithing:smelter_bricks");
+				}
+		e.mm.take_actions();
+		seconds(e, 3);
+		a = actions();
+		errs = errors();
+		CHECK_MSG(errs.empty(), errs);
+		CHECK_MSG(a.ghost_remove == 1 && a.first == "nordic_smithing.smelter.built", a.first + " remove=" + std::to_string(a.ghost_remove));
+		std::string mb = e.cmd("mb", { std::to_string(CX), std::to_string(CY), std::to_string(CZ) }, "mb ");
+		CHECK_MSG(has(mb, "formed=true volume=27"), mb);
+		e.cmd("ins", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:coal", "4" }, "ins ");
+		e.cmd("ins", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:iron_ore", "6" }, "ins ");
+		seconds(e, 80);
+		e.mm.take_actions();
+		use();
+		a = actions();
+		CHECK_MSG(has(a.canvas, "m_iron"), a.canvas);
+		CHECK(press("tank", 60, 185)); // the bottom of the tank: the iron layer
+		a = actions();
+		CHECK_MSG(a.given["base:iron_ingot"] == 1, std::to_string(a.given["base:iron_ingot"]));
+		CHECK(press("cast_all"));
+		a = actions();
+		CHECK_MSG(a.given["base:iron_ingot"] == 8, std::to_string(a.given["base:iron_ingot"])); // 6 ore = 9 units, 1 already cast
+		errs = errors();
+		CHECK_MSG(errs.empty(), errs);
+	}
 
 	std::printf("1x1x1 boks formes, fart 1\n");
 	build(e, X, Y, Z, 1, 1, 1);
@@ -133,29 +251,49 @@ int main(int argc, char **argv) {
 	CHECK(has(ins("base:iron_ore", 4), "ins 4"));
 	seconds(e, 3);
 	s = mi();
-	CHECK_MSG(has(s, "no_fuel") && field(s, "temp") < 30 && field(s, "ingot") == 0, s);
+	CHECK_MSG(has(s, "no_fuel") && field(s, "temp") < 30, s);
+	CHECK(units(X, Y + 1, Z + 1, "iron") == 0);
 
-	std::printf("med kull: varmes opp, 2 malm gir 3 barrer\n");
+	std::printf("med kull: varmes opp, 2 malm gir 3 i tanken\n");
 	CHECK(has(ins("base:coal", 4), "ins 4"));
 	seconds(e, 8);
 	s = mi();
 	CHECK_MSG(has(s, "cold") && field(s, "temp") > 200, s);
 	seconds(e, 90);
 	s = mi();
-	CHECK_MSG(field(s, "iron") == 0 && field(s, "ingot") == 6, s);
+	CHECK_MSG(field(s, "iron") == 0, s);
+	CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == 6, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+
+	std::printf("en barre smelter 1:1\n");
+	CHECK(has(ins("base:iron_ingot", 2), "ins 2"));
+	seconds(e, 20);
+	s = mi();
+	CHECK_MSG(field(s, "ingot") == 0, s);
+	CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == 8, std::to_string(units(X, Y + 1, Z + 1, "iron")));
 
 	std::printf("stokker er også brensel, andre ting nektes\n");
 	CHECK(has(ins("base:oak_log", 2), "ins 2"));
 	s = ins("base:stone", 2);
 	CHECK_MSG(!has(s, "ins 2"), s); // not a buffer of the smelter
 
-	std::printf("større boks (3x3x3 inni) gir fart 3, med glass i veggen\n");
+	std::printf("full tank (16 i en 1x1x1) stopper smeltingen, malmen blir liggende\n");
+	CHECK(has(ins("base:coal", 8), "ins"));
+	CHECK(has(ins("base:iron_ore", 10), "ins 10"));
+	seconds(e, 200);
+	s = mi();
+	const double full = units(X, Y + 1, Z + 1, "iron");
+	CHECK_MSG(full >= 14 && full <= 17 && field(s, "iron") > 0 && has(s, "enabled=false"), s + " tank=" + std::to_string(full));
+
+	std::printf("større boks (3x3x3 inni) gir fart 3 og plass i tanken igjen, med glass i veggen\n");
 	build(e, X, Y, Z, 3, 3, 3, true);
 	seconds(e, 3);
 	s = e.cmd("mb", { cx, cy, cz }, "mb ");
 	CHECK_MSG(has(s, "formed=true volume=27"), s);
 	s = mi();
-	CHECK_MSG(near(field(s, "speed"), 3.0, 0.01), s);
+	CHECK_MSG(near(field(s, "speed"), 3.0, 0.01) && has(s, "enabled=true"), s);
+	seconds(e, 60);
+	s = mi();
+	CHECK_MSG(field(s, "iron") == 0 && units(X, Y + 1, Z + 1, "iron") == 8 + 15, s + " tank=" + std::to_string(units(X, Y + 1, Z + 1, "iron")));
 
 	std::printf("hull i veggen: ikke formet, maskinen står\n");
 	e.w.place(e.mm, X + 4, Y + 2, Z + 2, "base:air");
@@ -167,18 +305,6 @@ int main(int argc, char **argv) {
 	s = mi();
 	CHECK_MSG(has(s, "formed=true"), s);
 
-	std::printf("full utgang stopper smeltingen\n");
-	CHECK(has(ins("base:coal", 8), "ins"));
-	CHECK(has(ins("base:iron_ore", 32), "ins 32"));
-	seconds(e, 400);
-	s = mi();
-	CHECK_MSG(field(s, "ingot") == 54 && field(s, "iron") == 0, s); // 6 + 32/2*3 = 54 (under 64), the box was rebuilt around the same controller
-	CHECK(has(ins("base:iron_ore", 20), "ins 20"));
-	seconds(e, 200);
-	s = mi();
-	CHECK_MSG(field(s, "ingot") <= 64 && field(s, "iron") > 0 && has(s, "output_full"), s);
-	CHECK(has(e.cmd("take", { cx, cy, cz, "base:iron_ingot", "64" }, "take "), "take"));
-
 	if (WITH_ORES) {
 		std::printf("Nordic Ores: knust jern 1:1, rå tinn 2 gir 3\n");
 		CHECK(has(ins("base:coal", 8), "ins"));
@@ -187,16 +313,26 @@ int main(int argc, char **argv) {
 		seconds(e, 300);
 		s = mi();
 		CHECK_MSG(field(s, "cr") == 0 && field(s, "tin") == 0, s);
-		s = e.cmd("tin", { cx, cy, cz }, "tin ");
-		CHECK_MSG(has(s, "ingot=6"), s);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == 23 + 4, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+		CHECK_MSG(units(X, Y + 1, Z + 1, "tin") == 6, std::to_string(units(X, Y + 1, Z + 1, "tin")));
 		s = e.cmd("fluid", { "metal:tin" }, "fluid ");
-		CHECK_MSG(has(s, "fluid true 1"), s); // made by Smithing; Nordic Ores does not register metal fluids yet
+		CHECK_MSG(has(s, "fluid true"), s);
 	}
-	s = e.cmd("fluid", { "metal:iron" }, "fluid ");
-	CHECK_MSG(has(s, "fluid true"), s);
+
 	s = e.cmd("nbuf", { cx, cy, cz }, "nbuf ");
 	std::printf("  %s (høyst 64)\n", s.c_str());
 	CHECK_MSG(field(" " + s.substr(5), "") <= 64 || std::atoi(s.c_str() + 5) <= 64, s);
+
+	std::printf("kontrollen brytes: tanken tømmes (blir til barrer)\n");
+	{ // the server asks before a block goes (as the game does); then the block goes
+		std::string air = "base:air", reason;
+		CHECK(e.mm.before_block_change({ X, Y + 1, Z + 1 }, "nordic_smithing:smelter_controller", air, 0, reason));
+	}
+	e.w.place(e.mm, X, Y + 1, Z + 1, "base:air");
+	seconds(e, 1);
+	CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == 0, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+	s = e.cmd("fluid", { "metal:iron" }, "fluid ");
+	CHECK_MSG(has(s, "fluid true"), s);
 
 	if (failures) {
 		std::printf("smelter_test: %d feil\n", failures);

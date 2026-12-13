@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    { "id": "nordic_smithing:smelter_bricks", "shape": "cube", "hardness": 2.5, "tool": "pickaxe", "tier": 0, "category": "building", "sound": "stone",
+      "color": "#8a4a32", "textures": { "all": "nordic_smithing:smelter_bricks" } },
+    { "id": "nordic_smithing:smelter_controller", "shape": "cube", "hardness": 2.5, "tool": "pickaxe", "tier": 0, "category": "building", "sound": "stone",
+      "color": "#6e3a28", "textures": { "top": "nordic_smithing:smelter_bricks", "bottom": "nordic_smithing:smelter_bricks", "side": "nordic_smithing:smelter_controller" } }
+  ]
+}

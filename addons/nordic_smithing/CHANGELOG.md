@@ -1,0 +1,12 @@
+# Nordic Smithing: endringer
+
+## 0.1.0 (krever API 1.128)
+- Første versjon, steg 0 og 1 i planen (`docs/Plan.md`).
+- **Smelteverk** som du bygger selv: en lukket boks av smelteverksmurstein (glass går i veggene) rundt 1×1×1 til 3×3×3 luft, med kontrollen i en av veggene (API 1.124, `frame`). Større boks gir høyere fart: ×1 ved 1 celle inni, ×3 ved 27.
+- **Brensel og temperatur** (API 1.125): kull brenner 40 s, stokker 8 s. Smelteverket varmes mot 1300 °C, smelter fra 700 °C og går for fullt fra 1100 °C. Kjøles ned når det ikke har noe å gjøre.
+- **Utbytte:** rå malm gir 1,5× (2 inn, 3 barrer ut). Knust malm fra Nordic Ores har allerede fått bonusen i knuseren og smelter 1:1. Ingen bonus på barrer.
+- **Med Nordic Ores** (valgfri avhengighet) smelter det også Ores' 13 andre metaller og alt knust metall.
+- **Delte metallvæsker** (API 1.122): `metal:iron`, `metal:copper`, `metal:gold` og Ores-metallene registreres som delte væsker, så andre addoner (Nordic Ores) kan bruke samme flytende metall. Brukes ikke av smelteverket ennå (steg 2: støping).
+- Vindu ved høyreklikk på kontrollen: tilstand, størrelse og fart, temperatur, fremdrift, brensel-, malm- og barreplasser bundet til maskinen og ditt inventar, Auto/Av. Ødelegges kontrollen, får du innholdet.
+- Oppskrifter (arbeidsbenk): 2 leire + 2 stein gir 4 smelteverksmurstein; ovn + 4 murstein gir kontrollen.
+- Tester i skyen: `tests/kjor_tester.sh` (ekte mod-motor med og uten Nordic Ores, og vinduet i Lua). Ikke spilltestet.

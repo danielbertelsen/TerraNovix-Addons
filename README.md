@@ -21,6 +21,7 @@ tools/validator/                 kopi av validate_addon.py med det den trenger
 3. Endrer du en addon som allerede er utgitt, må `version` økes. En utgitt versjon endres aldri.
 4. Åpne en PR. CI kjører `validate_addon.py --streng` på hver endret addon og sjekker versjonsreglene.
 5. Etter merge til `main` bygger CI `releases/<id>/<id>-<versjon>.zip`, regenererer `index.json`, committer det og setter taggen `<id>-<versjon>`.
+6. Så lenge GitHub Actions-minuttene er brukt opp (til januar 2027), kjører ikke CI. Da kjører hver addon-PR selv `python tools/bygg_indeks.py bygg` og legger ved den nye zip-en i `releases/` og den oppdaterte `index.json`. Krasjer `index.json` med en annen PR, kjør `bygg` på nytt etter at du har slått sammen med `main`. Når CI går igjen, finner `publish.yml` ingenting nytt og hopper over.
 
 Lokalt: `python tools/bygg_indeks.py sjekk [id]` og `python tools/bygg_indeks.py bygg`. Trenger bare Python 3.
 

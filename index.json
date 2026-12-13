@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "generated": "2026-12-12T09:52:19Z",
+  "generated": "2026-12-13T20:57:53Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.3.0",
-      "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, and mothers that protect them.",
-      "api": "1.91",
+      "version": "0.4.0",
+      "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, mothers that protect them, and animals you can feed and tame.",
+      "api": "1.105",
       "requires": [],
       "depends": [],
       "optional_depends": [
@@ -17,26 +17,33 @@
         "mobs.control",
         "data.store",
         "entities.edit",
-        "players.affect"
+        "players.affect",
+        "players.items"
       ],
-      "size": 424666,
-      "url": "releases/nordic_animals/nordic_animals-0.3.0.zip",
-      "sha256": "11dd681a436025911e2ae55e9f4880dba211b0b3135422fda7ad501fca6c1cd6",
-      "validated_api": "1.98",
+      "size": 426803,
+      "url": "releases/nordic_animals/nordic_animals-0.4.0.zip",
+      "sha256": "6bf5dcc5a4532eb2f7ad1d79c4560397c7d41fc2d51cfa6964af8a1e72f5e99a",
+      "validated_api": "1.128",
       "versions": [
         "0.2.7",
         "0.2.14",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-      "api": "1.45",
+      "api": "1.108",
       "requires": [
-        "worldgen_caves"
+        "worldgen_caves",
+        "cave_lakes",
+        "cave_decor",
+        "cave_structures",
+        "biome_priority",
+        "loot_tables"
       ],
       "depends": [],
       "optional_depends": [],
@@ -44,13 +51,14 @@
         "world.edit",
         "data.store"
       ],
-      "size": 207463,
-      "url": "releases/nordic_biomes/nordic_biomes-0.4.0.zip",
-      "sha256": "fd672de8dfa9f985a945eeb67b6ee5aef3ab56da67339ea7ab2629753bb921ef",
-      "validated_api": "1.98",
+      "size": 207051,
+      "url": "releases/nordic_biomes/nordic_biomes-0.5.0.zip",
+      "sha256": "cfc444dcdc06a8fab63299a0219cff327b8178e4b30af3eb6ce2c5cc19f5ab86",
+      "validated_api": "1.128",
       "versions": [
         "0.3.7",
-        "0.4.0"
+        "0.4.0",
+        "0.5.0"
       ]
     },
     {
@@ -71,7 +79,7 @@
       "size": 78335,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.2.5.zip",
       "sha256": "34981e6f2818c17d2a0d5fa518cd79455dd408cfd76ef1cfef1224b731efa163",
-      "validated_api": "1.98",
+      "validated_api": "1.128",
       "versions": [
         "0.1.9",
         "0.2.5"
@@ -80,29 +88,33 @@
     {
       "id": "nordic_machines",
       "name": "Nordic Machines base",
-      "version": "0.1.0",
-      "description": "Shared machine parts for other addons: machine casings in tiers I-V, circuit boards, gears, motors, pipes, coils and wear parts.",
-      "api": "1.15",
-      "requires": [],
+      "version": "0.2.0",
+      "description": "Shared machine parts for other addons: machine casings in tiers I-V, circuit boards, gears, motors, pipes, coils and wear parts. Only the parts other addons order are shown.",
+      "api": "1.106",
+      "requires": [
+        "item_orders",
+        "empty_tags"
+      ],
       "depends": [
         "base"
       ],
       "optional_depends": [],
       "permissions": [],
-      "size": 52050,
-      "url": "releases/nordic_machines/nordic_machines-0.1.0.zip",
-      "sha256": "3724cf0adb1818ce40dcd5a713b36fe6ceb90c3daa2faa35f5f615bc56c49492",
-      "validated_api": "1.98",
+      "size": 51187,
+      "url": "releases/nordic_machines/nordic_machines-0.2.0.zip",
+      "sha256": "6294dccb809eaacc42cf6d80a6d5183e5e8b8c62a97228a475c7ff2b2bf3af62",
+      "validated_api": "1.128",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
       ]
     },
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
-      "api": "1.80",
+      "api": "1.101",
       "requires": [],
       "depends": [
         "base"
@@ -113,16 +125,43 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2354125,
-      "url": "releases/nordic_ores/nordic_ores-0.4.0.zip",
-      "sha256": "9400901db317d618d92d4ecef469b321469f4b7b6b85d674d6f4898fd9034fac",
-      "validated_api": "1.98",
+      "size": 2356363,
+      "url": "releases/nordic_ores/nordic_ores-0.5.0.zip",
+      "sha256": "0b87e4254c473cd94e5510b8b9d363e6dc01e295a50285eb8a245a3d5299061a",
+      "validated_api": "1.128",
       "versions": [
         "0.1.3",
         "0.2.4",
         "0.3.0",
         "0.3.1",
-        "0.4.0"
+        "0.4.0",
+        "0.5.0"
+      ]
+    },
+    {
+      "id": "nordic_smithing",
+      "name": "Nordic Smithing",
+      "version": "0.1.0",
+      "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside, fired with coal or logs. Raw ore gives 1.5x ingots. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
+      "api": "1.128",
+      "requires": [],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [
+        "nordic_ores"
+      ],
+      "permissions": [
+        "world.edit",
+        "players.items",
+        "events.cancel"
+      ],
+      "size": 8889,
+      "url": "releases/nordic_smithing/nordic_smithing-0.1.0.zip",
+      "sha256": "6e5bacc0dee9adeea5cf8879acb1c58f84dbd474a7b1fd9b3cb3bd90cd8c0212",
+      "validated_api": "1.128",
+      "versions": [
+        "0.1.0"
       ]
     },
     {
@@ -138,7 +177,7 @@
       "size": 5093,
       "url": "releases/nordic_villages/nordic_villages-0.1.7.zip",
       "sha256": "0a1b14edf9cf64d9c1ff3d57d35994a2bd51137d1bacc43bc96cfa5f85f11be8",
-      "validated_api": "1.98",
+      "validated_api": "1.128",
       "versions": [
         "0.1.7"
       ]

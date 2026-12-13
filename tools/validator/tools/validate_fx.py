@@ -18,7 +18,8 @@ import re
 from validate_skjema import _linje, _tabell, _toppfelt
 
 EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips"}
-FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow"}
+FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
+SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align"}
 DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}
 DEL_TALL = {"speed": (0, 8), "scale": (0.1, 4), "turn": (0, 3)}
 BEVEGELSE = {"spin": ("rpm", -600, 600), "slide": ("distance", -2, 2), "swing": ("degrees", 0, 180)}
@@ -185,6 +186,19 @@ def _def(felt, art, fil, lin, f, lyder, eid=None):
             f.feil(fil, lin, "F01", f"fx: effekten \"{m.group(1)}\" finnes ikke (bruk {', '.join(sorted(EFFEKTER))}, eller en egen type fra register_particle som \"mymod:royk\")")
     if "model" in d:
         _modell(d["model"], art, fil, lin, f, eid)
+    if "screen" in d:  # API 1.117: en skjerm på en side av blokka
+        if art == "play":
+            f.feil(fil, lin, "F01", "fx: \"screen\" virker bare i fx.set og i maskineffekter (en skjerm blir stående; fx.play skjer én gang)")
+        if d["screen"].startswith("{"):
+            sk = dict(_toppfelt(_tabell(d["screen"], 0) or ""))
+            for k in sk:
+                if not k.startswith("_") and k not in SKJERM_FELT:
+                    f.feil(fil, lin, "F01", f"fx: screen.{k} er ukjent (bruk {', '.join(sorted(SKJERM_FELT))})")
+            if "text" not in sk:
+                f.feil(fil, lin, "F01", "fx: screen trenger \"text\"")
+            m = STR.fullmatch(sk.get("face", ""))
+            if m and m.group(1) not in ("north", "east", "south", "west", "up", "down"):
+                f.feil(fil, lin, "F01", "fx: screen.face må være north, east, south, west, up eller down")
     for navn, (lo, hi) in TALL.items():
         if navn in d:
             v = _tall(d[navn])
@@ -210,8 +224,8 @@ def _def(felt, art, fil, lin, f, lyder, eid=None):
                     f.feil(fil, lin, "F01", f"fx: light.{navn} må være fra {LYS_TALL[navn][0]} til {LYS_TALL[navn][1]}")
             elif not navn.startswith("_"):
                 f.feil(fil, lin, "F01", f"fx: light.{navn} er ukjent (bruk color, energy, range, flicker)")
-    if not ({"effect", "sound", "light", "model"} & set(d)):
-        f.feil(fil, lin, "F01", "fx: gi minst én av effect, sound, light og model")
+    if not ({"effect", "sound", "light", "model", "screen"} & set(d)):
+        f.feil(fil, lin, "F01", "fx: gi minst én av effect, sound, light, model og screen")
     if "sound" in d and lyder is not None:
         m = STR.fullmatch(d["sound"])
         if m and m.group(1) not in lyder:
@@ -271,6 +285,12 @@ def sjekk_lua(tekst, fil, f, lyder=None, eid=None):
         if inn is not None:
             _def(_toppfelt(inn), m.group(1), fil, _linje(tekst, pos), f, lyder, eid)
     if "register_machine" in tekst:
+        # Egne tilstander (API 1.114): `states = { "fault", ... }` i samme fil teller som gyldige fx-nøkler.
+        egne = set()
+        for m in re.finditer(r"\bstates\s*=\s*\{", tekst):
+            liste = _tabell(tekst, m.end() - 1)
+            if liste is not None:
+                egne.update(re.findall(r"[\"']([a-z0-9_]+)[\"']", liste))
         for m in re.finditer(r"\bfx\s*=\s*\{", tekst):
             brukt = True
             liste = _tabell(tekst, m.end() - 1)
@@ -280,8 +300,8 @@ def sjekk_lua(tekst, fil, f, lyder=None, eid=None):
             for stat, v in _toppfelt(liste):
                 if stat.startswith("_"):
                     continue
-                if stat not in TILSTANDER:
-                    f.feil(fil, lin, "F01", f"fx: \"{stat}\" er ikke en maskintilstand (bruk {', '.join(sorted(TILSTANDER))})")
+                if stat not in TILSTANDER and stat not in egne:
+                    f.feil(fil, lin, "F01", f"fx: \"{stat}\" er ikke en maskintilstand (bruk {', '.join(sorted(TILSTANDER))} eller en i states)")
                     continue
                 inn = _tabell(v, 0) if v.startswith("{") else None
                 if inn is not None:

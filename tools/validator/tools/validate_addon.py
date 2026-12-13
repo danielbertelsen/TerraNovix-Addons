@@ -39,6 +39,7 @@ import validate_skjerm  # noqa: E402
 
 API = json.loads((HER / "addon_api.json").read_text(encoding="utf-8"))
 SPILL = (API["api"]["major"], API["api"]["minor"])
+DEP_KRAV = re.compile(r"^([A-Za-z0-9_]*)\s*((?:[,\s]*(?:>=|<=|==|>|<|=|\^|~|@)\s*[0-9][A-Za-z0-9.+-]{0,31})*)[,\s]*$")
 ID_ADDON = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 ID_BLOKK = re.compile(r"^[a-z0-9_]+:[a-z0-9_/.\-]+$")
 KJENTE_MOD_FELT = {"format", "id", "name", "version", "description", "author", "category", "api", "requires", "depends", "optional_depends",
@@ -211,8 +212,16 @@ def sjekk_addon(rot, f, navn):
         if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
             f.feil(mf, 0, "M08", f"\"{felt}\" må være en liste med addon-id-er")
             continue
-        mål.extend(v)
+        ids = []
         for x in v:
+            # API 1.120: en versjon kan stå etter id-en ("zoo>=1.2", "zoo>=1.2,<2", "zoo^1.2", "zoo~1.2", "zoo=1.4.0")
+            m = DEP_KRAV.match(x.strip())
+            if not m:
+                f.feil(mf, 0, "M08", f"\"{x}\" i {felt}: versjonskravet må se ut som \"zoo>=1.2\", \"zoo>=1.2,<2\", \"zoo^1.2\" eller \"zoo~1.2\"")
+                continue
+            ids.append(m.group(1))
+        mål.extend(ids)
+        for x in ids:
             if x == modid:
                 f.feil(mf, 0, "M08", f"\"{felt}\" kan ikke inneholde addonen selv")
             elif not ID_ADDON.match(x):
@@ -276,6 +285,7 @@ def sjekk_addon(rot, f, navn):
     # Lua
     brukt = set()
     namespaces = set()
+    delte_ns = set()
     vindu_fil, vindu_lytter = "", False
     notify_fil, endret_lytter = "", False
     fx_eid = validate_fx.Eiendeler(modid, filer, validate_fx.partikkel_ider((rot / fil).read_text(encoding="utf-8-sig") for fil in filer if fil.endswith(".lua")))
@@ -291,6 +301,7 @@ def sjekk_addon(rot, f, navn):
                 vindu_fil = fil
             validate_omrade.sjekk_lua(tekst, fil, f)  # O01 (API 1.37)
             validate_vaeske.sjekk_lua(tekst, fil, f)  # V01 og V02 (API 1.39)
+            delte_ns |= validate_vaeske.delte_navnerom(tekst)  # delte væsker (API 1.122) har egne navnerom
             validate_grav.sjekk_lua(tekst, fil, f)  # G01 (API 1.40)
             validate_miljo.sjekk_lua(tekst, fil, f)  # E01 (API 1.46)
             vindu_lytter = vindu_lytter or re.search(r"tnx\.on\(\s*\"ui_action\"", tekst) is not None
@@ -307,7 +318,7 @@ def sjekk_addon(rot, f, navn):
         if fil.startswith("screens/"):
             continue  # skjermoppsett har "screen:<id>" og "accent:0.5", som ikke er id-er fra andre addoner
         namespaces |= set(re.findall(r'"#?([a-z][a-z0-9_]{1,31}):[a-z0-9_/.\-]+"', json.dumps(v)))
-    for ns in sorted(namespaces - IGNORER_PREFIKS - {modid} - set(dep) - set(valgfri)):
+    for ns in sorted(namespaces - IGNORER_PREFIKS - {modid} - set(dep) - set(valgfri) - delte_ns):
         f.advar("mod.json", 0, "M12", f"refererer til \"{ns}:...\", men \"{ns}\" står ikke i depends eller optional_depends")
     mangler = {}
     for fn in sorted(brukt):

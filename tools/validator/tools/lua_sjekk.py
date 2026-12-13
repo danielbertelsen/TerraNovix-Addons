@@ -205,6 +205,7 @@ def id_sjekk(toks, f, modid):
     for i in range(n - 6):
         if toks[i][1] == "tnx" and toks[i + 1][1] == "." and toks[i + 2][1] in REG_ID and toks[i + 3][1] == "(" and toks[i + 4][1] == "{":
             dyp, j = 0, i + 4
+            delt, start = False, len(funn)
             while j < n:
                 if toks[j][1] == "{" and toks[j][0] == "sym":
                     dyp += 1
@@ -218,5 +219,9 @@ def id_sjekk(toks, f, modid):
                         funn.append(("error", l, "L08", f"id-en \"{idv}\" må starte med modens id og kolon (\"{modid}:\")"))
                     elif not ID_RE.match(idv):
                         funn.append(("error", l, "L08", f"id-en \"{idv}\" har ugyldige tegn (små bokstaver, tall, _ og - er lov)"))
+                elif dyp == 1 and toks[j][0] == "name" and toks[j][1] == "shared" and j + 2 < n and toks[j + 1][1] == "=" and toks[j + 2][1] == "true":
+                    delt = True  # API 1.122: register_fluid med shared = true har en id i et felles navnerom (metal:iron)
                 j += 1
+            if delt and toks[i + 2][1] == "register_fluid":
+                funn = funn[:start] + [x for x in funn[start:] if "ugyldige tegn" in x[3]]
     return funn

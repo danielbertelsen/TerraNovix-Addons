@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 108
+  "minor": 128
  },
  "functions": {
   "areas.create": {
@@ -340,6 +340,41 @@
    "run": true,
    "signature": "contracts.list([filter])"
   },
+  "subgrids.add_coupler": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.add_coupler(id, name, { x, y, z, kind })"
+  },
+  "subgrids.remove_coupler": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.remove_coupler(id, name)"
+  },
+  "subgrids.couplers": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.couplers(id)"
+  },
+  "subgrids.couple": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.couple(a, coupler_a, b, coupler_b [, { joint, range, length }])"
+  },
+  "subgrids.decouple": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.decouple(id, coupler)"
+  },
+  "subgrids.couplers_near": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.couplers_near(id, coupler [, range])"
+  },
+  "subgrids.train": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.train(id)"
+  },
   "data.get": {
    "register": false,
    "run": true,
@@ -440,10 +475,40 @@
    "run": true,
    "signature": "dimensions.info(id or frame)"
   },
+  "dimensions.create": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.create(definition)"
+  },
+  "dimensions.remove": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.remove(id)"
+  },
+  "dimensions.set_border": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.set_border(id or frame, border)"
+  },
+  "dimensions.inside_border": {
+   "register": false,
+   "run": true,
+   "signature": "dimensions.inside_border(x, y, z)"
+  },
   "dimensions.frame": {
    "register": false,
    "run": true,
    "signature": "dimensions.frame(id)"
+  },
+  "subgrids.drive": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.drive(id, to [, { speed, accel, decel, reach, roads, offroad, climb, step, drop, width, length, height, axles, max_nodes }])"
+  },
+  "subgrids.plan_drive": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.plan_drive(id, to [, options])"
   },
   "register_currency": {
    "register": true,
@@ -718,7 +783,7 @@
   "calendar.get": {
    "register": false,
    "run": true,
-   "signature": "calendar.get()"
+   "signature": "calendar.get([frame])"
   },
   "calendar.set_time": {
    "register": false,
@@ -754,6 +819,11 @@
    "register": false,
    "run": true,
    "signature": "climate.at(x, y, z)"
+  },
+  "climate.radiation": {
+   "register": false,
+   "run": true,
+   "signature": "climate.radiation(x, y, z)"
   },
   "climate.temperature": {
    "register": false,
@@ -810,10 +880,45 @@
    "run": true,
    "signature": "extensions.get(point, id)"
   },
+  "world.light": {
+   "register": false,
+   "run": true,
+   "signature": "world.light(x, y, z)"
+  },
+  "sound.music": {
+   "register": false,
+   "run": true,
+   "signature": "sound.music(player, id [, options])"
+  },
+  "sound.ambient": {
+   "register": false,
+   "run": true,
+   "signature": "sound.ambient(player, id [, options])"
+  },
+  "sound.playing": {
+   "register": false,
+   "run": true,
+   "signature": "sound.playing(player)"
+  },
+  "mods.time": {
+   "register": false,
+   "run": true,
+   "signature": "mods.time([addon])"
+  },
+  "mods.times": {
+   "register": false,
+   "run": true,
+   "signature": "mods.times()"
+  },
   "register_fluid": {
    "register": true,
    "run": false,
    "signature": "register_fluid(definition)"
+  },
+  "fluids.exists": {
+   "register": true,
+   "run": true,
+   "signature": "fluids.exists(id)"
   },
   "fluids.get": {
    "register": true,
@@ -1100,6 +1205,16 @@
    "run": true,
    "signature": "mobs.set_scale(uid, scale)"
   },
+  "mobs.teleport": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.teleport(uid, x, y, z)"
+  },
+  "entities.teleport": {
+   "register": false,
+   "run": true,
+   "signature": "entities.teleport(ref, x, y, z)"
+  },
   "mobs.remove": {
    "register": false,
    "run": true,
@@ -1265,6 +1380,21 @@
    "run": true,
    "signature": "players.feed(player, amount)"
   },
+  "players.set_spawn": {
+   "register": false,
+   "run": true,
+   "signature": "players.set_spawn(player, { x, y, z [, frame] } | nil)"
+  },
+  "players.push": {
+   "register": false,
+   "run": true,
+   "signature": "players.push(player, { x, y, z })"
+  },
+  "players.exempt": {
+   "register": false,
+   "run": true,
+   "signature": "players.exempt(player, kinds, seconds)"
+  },
   "players.list": {
    "register": false,
    "run": true,
@@ -1320,6 +1450,11 @@
    "run": false,
    "signature": "register_grid_node(definition)"
   },
+  "grid.resources": {
+   "register": true,
+   "run": true,
+   "signature": "grid.resources()"
+  },
   "grid.info": {
    "register": false,
    "run": true,
@@ -1344,6 +1479,56 @@
    "register": false,
    "run": true,
    "signature": "hud.list(player)"
+  },
+  "inventory.list": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.list(player)"
+  },
+  "inventory.get": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.get(player, slot)"
+  },
+  "inventory.weight": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.weight(player)"
+  },
+  "inventory.get_state": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.get_state(player, slot [, type])"
+  },
+  "inventory.move": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.move(player, from, to [, count])"
+  },
+  "inventory.take_slot": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.take_slot(player, slot [, count])"
+  },
+  "inventory.set_slot": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_slot(player, slot, item, count [, data])"
+  },
+  "inventory.set_slot_data": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_slot_data(player, slot, data)"
+  },
+  "inventory.set_slot_state": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_slot_state(player, slot, type, values)"
+  },
+  "inventory.select": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.select(player, slot)"
   },
   "order": {
    "register": true,
@@ -1605,6 +1790,11 @@
    "run": true,
    "signature": "machines.configure(x, y, z, options)"
   },
+  "machines.set_state": {
+   "register": false,
+   "run": true,
+   "signature": "machines.set_state(x, y, z, state [, reason])"
+  },
   "production.plan": {
    "register": false,
    "run": true,
@@ -1684,6 +1874,36 @@
    "register": false,
    "run": true,
    "signature": "map.layer_shown(player, layer)"
+  },
+  "mobs.attack": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.attack(uid, target [, options])"
+  },
+  "mobs.noise": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.noise(x, y, z, radius [, kind])"
+  },
+  "mobs.senses": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.senses(uid)"
+  },
+  "mobs.equip": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.equip(uid, slot, item)"
+  },
+  "mobs.unequip": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.unequip(uid, slot)"
+  },
+  "mobs.equipment": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.equipment(uid)"
   },
   "world.move_region": {
    "register": false,
@@ -2045,6 +2265,46 @@
    "run": true,
    "signature": "rooms.limits()"
   },
+  "routes.create": {
+   "register": false,
+   "run": true,
+   "signature": "routes.create(id, { carrier, path, stops, loop, reverse, capacity, speed, reach, data, drive })"
+  },
+  "routes.remove": {
+   "register": false,
+   "run": true,
+   "signature": "routes.remove(id)"
+  },
+  "routes.get": {
+   "register": false,
+   "run": true,
+   "signature": "routes.get(id)"
+  },
+  "routes.list": {
+   "register": false,
+   "run": true,
+   "signature": "routes.list([mod])"
+  },
+  "routes.pause": {
+   "register": false,
+   "run": true,
+   "signature": "routes.pause(id [, on])"
+  },
+  "routes.depart": {
+   "register": false,
+   "run": true,
+   "signature": "routes.depart(id)"
+  },
+  "routes.go_to": {
+   "register": false,
+   "run": true,
+   "signature": "routes.go_to(id, index)"
+  },
+  "routes.set_cargo": {
+   "register": false,
+   "run": true,
+   "signature": "routes.set_cargo(id, item, count)"
+  },
   "screens.open": {
    "register": false,
    "run": true,
@@ -2088,12 +2348,17 @@
   "settings.get": {
    "register": true,
    "run": true,
-   "signature": "settings.get(id)"
+   "signature": "settings.get(id [, player])"
   },
   "settings.all": {
    "register": true,
    "run": true,
-   "signature": "settings.all()"
+   "signature": "settings.all([player])"
+  },
+  "settings.of_player": {
+   "register": false,
+   "run": true,
+   "signature": "settings.of_player(player)"
   },
   "rules.get": {
    "register": false,
@@ -2220,6 +2485,16 @@
    "run": true,
    "signature": "machines.set_slot(x, y, z, slot, key [, count])"
   },
+  "structures.find": {
+   "register": false,
+   "run": true,
+   "signature": "structures.find(x, z, radius [, filter])"
+  },
+  "structures.nearest": {
+   "register": false,
+   "run": true,
+   "signature": "structures.nearest(x, z [, filter])"
+  },
   "subgrids.assemble": {
    "register": false,
    "run": true,
@@ -2255,6 +2530,11 @@
    "run": true,
    "signature": "subgrids.stop(id)"
   },
+  "subgrids.teleport": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.teleport(id, { x, y, z, frame, yaw, pitch, roll })"
+  },
   "subgrids.set_collide": {
    "register": false,
    "run": true,
@@ -2283,7 +2563,7 @@
   "subgrids.follow": {
    "register": false,
    "run": true,
-   "signature": "subgrids.follow(id, path, { speed, accel, decel, axles = { front, rear }, reverse, at })"
+   "signature": "subgrids.follow(id, path, { speed, accel, decel, axles = { front, rear }, reverse, at, stop_at })"
   },
   "subgrids.list": {
    "register": false,
@@ -2303,12 +2583,12 @@
   "timers.after": {
    "register": false,
    "run": true,
-   "signature": "timers.after(seconds [, name] [, data])"
+   "signature": "timers.after(seconds [, name] [, data] [, options])"
   },
   "timers.every": {
    "register": false,
    "run": true,
-   "signature": "timers.every(seconds [, name] [, data])"
+   "signature": "timers.every(seconds [, name] [, data] [, options])"
   },
   "timers.cancel": {
    "register": false,
@@ -2489,7 +2769,20 @@
   "subgrid_stopped",
   "subgrid_path_node",
   "subgrid_path_end",
+  "subgrid_path_stop",
+  "subgrid_drive_arrived",
+  "subgrid_drive_replanned",
+  "subgrid_drive_stuck",
+  "route_arrived",
+  "route_unloaded",
+  "route_loaded",
+  "route_departed",
+  "route_stuck",
+  "route_done",
   "subgrid_path_blocked",
+  "subgrid_coupled",
+  "subgrid_decoupled",
+  "subgrid_coupling_stretched",
   "player_joined",
   "player_left",
   "ui_action",
@@ -2497,6 +2790,11 @@
   "ui_changed",
   "ui_closed",
   "settings_changed",
+  "dimension_created",
+  "dimension_removed",
+  "subgrid_teleported",
+  "player_changed_world",
+  "before_world_change",
   "weather_changed",
   "day_changed",
   "season_changed",
@@ -2521,6 +2819,14 @@
   "mob_hurt",
   "mob_killed",
   "mob_removed",
+  "mob_arrived",
+  "mob_stuck",
+  "mob_attack_ended",
+  "mob_saw",
+  "mob_lost_sight",
+  "mob_heard",
+  "mob_equipped",
+  "mob_unequipped",
   "mob_used",
   "mob_think",
   "item_used",
@@ -2539,7 +2845,9 @@
   "npc_build_done",
   "npc_placed",
   "npc_died",
+  "npc_used",
   "player_died",
+  "player_respawned",
   "sleep_started",
   "night_skipped",
   "before_block_change",
@@ -2553,6 +2861,7 @@
   "before_machine_remove",
   "multiblock_formed",
   "multiblock_broken",
+  "multiblock_resized",
   "signal_changed",
   "signal_message",
   "wireless_changed",
@@ -2567,6 +2876,7 @@
   "ent_tamed",
   "ent_untamed",
   "ent_died",
+  "ent_used",
   "room_formed",
   "room_opened",
   "room_sealed",
@@ -2582,6 +2892,7 @@
   "machine_drive_changed",
   "before_multiblock_form",
   "before_player_damage",
+  "before_player_death",
   "effect_applied",
   "effect_expired",
   "grid_delivered",
@@ -2776,7 +3087,53 @@
   "cave_lakes",
   "cave_decor",
   "cave_structures",
-  "biome_priority"
+  "biome_priority",
+  "npc_use",
+  "ent_use",
+  "inventory_slots",
+  "carry_weight",
+  "subgrid_couple",
+  "player_life",
+  "player_movement",
+  "machine_facing",
+  "machine_states",
+  "public_commands",
+  "structure_find",
+  "hud_rich",
+  "ui_graph",
+  "ui_quick_move",
+  "ui_side_windows",
+  "fx_screens",
+  "dimension_clock",
+  "world_border",
+  "dimension_sky_look",
+  "created_dimensions",
+  "dimension_travel",
+  "dimension_containers",
+  "dimension_retrogen",
+  "mob_attack",
+  "mob_act",
+  "mob_senses",
+  "mob_gear",
+  "moon_phases",
+  "world_light",
+  "radiation",
+  "music",
+  "depends_versions",
+  "player_settings",
+  "addon_time",
+  "kept_timers",
+  "routes",
+  "route_timetables",
+  "subgrid_stop_at",
+  "shared_fluids",
+  "standard_resources",
+  "multiblock_frames",
+  "fuel_drive",
+  "shield_items",
+  "recipe_yield",
+  "subgrid_drive",
+  "route_drive"
  ],
  "permissions": [
   "world.edit",
@@ -2789,6 +3146,7 @@
   "entities.edit",
   "economy.edit",
   "data.store",
+  "dimensions.manage",
   "events.cancel"
  ],
  "function_permissions": {
@@ -2811,6 +3169,7 @@
   "machines.set_slot": "world.edit",
   "machines.extract": "world.edit",
   "machines.configure": "world.edit",
+  "machines.set_state": "world.edit",
   "machines.drain": "world.edit",
   "components.set_block": "world.edit",
   "fluids.heat": "world.edit",
@@ -2841,6 +3200,9 @@
   "atmosphere.clear_flow": "world.edit",
   "atmosphere.set_block": "world.edit",
   "players.teleport": "players.move",
+  "players.set_spawn": "players.move",
+  "players.push": "players.move",
+  "players.exempt": "players.move",
   "players.damage": "players.affect",
   "players.heal": "players.affect",
   "players.feed": "players.affect",
@@ -2848,6 +3210,12 @@
   "inventory.take": "players.items",
   "inventory.set_held_data": "players.items",
   "inventory.set_held_state": "players.items",
+  "inventory.move": "players.items",
+  "inventory.take_slot": "players.items",
+  "inventory.set_slot": "players.items",
+  "inventory.set_slot_data": "players.items",
+  "inventory.set_slot_state": "players.items",
+  "inventory.select": "players.items",
   "items.drop": "players.items",
   "mobs.spawn": "mobs.control",
   "mobs.damage": "mobs.control",
@@ -2880,6 +3248,15 @@
   "npcs.protect_area": "mobs.control",
   "npcs.unprotect_area": "mobs.control",
   "weather.set": "weather.control",
+  "dimensions.create": "dimensions.manage",
+  "dimensions.remove": "dimensions.manage",
+  "dimensions.set_border": "dimensions.manage",
+  "entities.teleport": "mobs.control",
+  "mobs.teleport": "mobs.control",
+  "mobs.attack": "mobs.control",
+  "mobs.noise": "mobs.control",
+  "mobs.equip": "mobs.control",
+  "mobs.unequip": "mobs.control",
   "calendar.set_time": "weather.control",
   "calendar.set_speed": "weather.control",
   "wind.set": "weather.control",
@@ -2933,6 +3310,12 @@
   "jobs.set_data": "entities.edit",
   "jobs.join": "entities.edit",
   "jobs.leave": "entities.edit",
+  "routes.create": "world.edit",
+  "routes.remove": "world.edit",
+  "routes.pause": "world.edit",
+  "routes.depart": "world.edit",
+  "routes.go_to": "world.edit",
+  "routes.set_cargo": "world.edit",
   "jobs.add_store": "entities.edit",
   "jobs.remove_store": "entities.edit",
   "skills.add_xp": "entities.edit",

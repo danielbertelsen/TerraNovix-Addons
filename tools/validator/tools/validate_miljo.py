@@ -1,7 +1,7 @@
 """Addon-validatoren: miljøtjenesten (calendar.*, wind.*, climate.*, register_dimension `climate`, API 1.46, docs/Miljo.md). Brukes av validate_addon.py.
 
 - E01 (feil): valgene i et kall som står rett i koden har en feil som kan ses der. `tnx.wind.set({ ... })`: ukjent felt (kjente: strength, direction,
-  seconds), ingen av strength og direction, strength utenfor 0-1, seconds utenfor 1-86400. `tnx.climate.add_source(id, x, y, z, { ... })`: ukjent felt
+  seconds), ingen av strength og direction, strength utenfor 0-1, seconds utenfor 1-86400. `tnx.climate.add_source(id, x, y, z, { ... })` (radiation og save fra API 1.120): ukjent felt
   (kjente: delta, radius, flat, seconds), delta mangler eller er utenfor -200 til 200, radius utenfor 1-64. `tnx.calendar.set_time(n)` utenfor 0-24 og
   `tnx.calendar.set_speed(n)` utenfor 0-10. I `register_dimension`: `climate` uten `temperature`. Samme regler som native/src/core/mod/api_environment.cpp.
 """
@@ -60,10 +60,11 @@ def sjekk_lua(tekst, fil, f):
         if felt is None:
             continue
         for navn in felt:
-            if navn not in {"delta", "radius", "flat", "seconds"} and not navn.startswith("_"):
-                f.feil(fil, lin, "E01", f"climate.add_source: feltet \"{navn}\" er ukjent (kjente: delta, radius, flat, seconds)")
-        if "delta" not in felt:
-            f.feil(fil, lin, "E01", "climate.add_source: \"delta\" mangler (grader, -200 til 200)")
+            if navn not in {"delta", "radiation", "radius", "flat", "seconds", "save"} and not navn.startswith("_"):
+                f.feil(fil, lin, "E01", f"climate.add_source: feltet \"{navn}\" er ukjent (kjente: delta, radiation, radius, flat, seconds, save)")
+        if "delta" not in felt and "radiation" not in felt:  # API 1.120: en strålekilde trenger ikke delta
+            f.feil(fil, lin, "E01", "climate.add_source: \"delta\" (grader, -200 til 200) eller \"radiation\" (0 til 10000) mangler")
+        _grense(f, fil, lin, "climate.add_source", felt, "radiation", 0, 10000, "et tall fra 0 til 10000")
         _grense(f, fil, lin, "climate.add_source", felt, "delta", -200, 200, "et tall fra -200 til 200")
         _grense(f, fil, lin, "climate.add_source", felt, "radius", 1, 64, "et tall fra 1 til 64")
     for navn, lo, hi in (("set_time", 0, 24), ("set_speed", 0, 10)):

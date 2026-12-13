@@ -2,13 +2,13 @@
 
 **Generert** av `python tools/api_docs.py` fra `tools/addon_api.json` (som `python tools/api_extract.py` lager fra C++-kilden). Ikke rediger for hånd. Hva hvert kall gjør, står i temadokumentet; se [[docs/API-oversikt|API-oversikt]].
 
-**API 1.128**: 550 funksjoner, 182 hendelser, 193 egenskaper, 12 tillatelser. Alle funksjonene kalles som `tnx.<navn>` i Lua.
+**API 1.140**: 580 funksjoner, 196 hendelser, 232 egenskaper, 12 tillatelser. Alle funksjonene kalles som `tnx.<navn>` i Lua.
 
 «Når» sier hvor kallet kan brukes: **R** = mens addonen registrerer seg, **K** = mens spillet kjører.
 
 ## Funksjonene
 
-Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`calendar`](#calendar), [`chunks`](#chunks), [`climate`](#climate), [`components`](#components), [`containers`](#containers), [`contracts`](#contracts), [`damage`](#damage), [`data`](#data), [`deposits`](#deposits), [`dimensions`](#dimensions), [`drops`](#drops), [`economy`](#economy), [`effects`](#effects), [`entities`](#entities), [`ents`](#ents), [`extensions`](#extensions), [`fluids`](#fluids), [`fx`](#fx), [`goals`](#goals), [`grid`](#grid), [`hitzones`](#hitzones), [`hud`](#hud), [`inventory`](#inventory), [`items`](#items), [`jobs`](#jobs), [`life`](#life), [`loot`](#loot), [`machines`](#machines), [`map`](#map), [`materials`](#materials), [`memory`](#memory), [`mobs`](#mobs), [`mods`](#mods), [`multiblock`](#multiblock), [`nav`](#nav), [`needs`](#needs), [`npcs`](#npcs), [`paths`](#paths), [`permissions`](#permissions), [`physics`](#physics), [`players`](#players), [`plc`](#plc), [`production`](#production), [`projectiles`](#projectiles), [`recipes`](#recipes), [`rooms`](#rooms), [`routes`](#routes), [`rules`](#rules), [`screens`](#screens), [`seats`](#seats), [`settings`](#settings), [`signal`](#signal), [`skills`](#skills), [`sound`](#sound), [`structures`](#structures), [`subgrids`](#subgrids), [`timers`](#timers), [`tnx`](#tnx), [`trade`](#trade), [`transport`](#transport), [`ui`](#ui), [`updates`](#updates), [`weather`](#weather), [`wind`](#wind), [`wireless`](#wireless), [`world`](#world)
+Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`blocks`](#blocks), [`build`](#build), [`calendar`](#calendar), [`chunks`](#chunks), [`climate`](#climate), [`components`](#components), [`containers`](#containers), [`contracts`](#contracts), [`damage`](#damage), [`data`](#data), [`deposits`](#deposits), [`dimensions`](#dimensions), [`drops`](#drops), [`economy`](#economy), [`effects`](#effects), [`entities`](#entities), [`ents`](#ents), [`extensions`](#extensions), [`fluids`](#fluids), [`fx`](#fx), [`goals`](#goals), [`grid`](#grid), [`hitzones`](#hitzones), [`hud`](#hud), [`inventory`](#inventory), [`items`](#items), [`jobs`](#jobs), [`life`](#life), [`loot`](#loot), [`machines`](#machines), [`map`](#map), [`materials`](#materials), [`memory`](#memory), [`mobs`](#mobs), [`mods`](#mods), [`multiblock`](#multiblock), [`nav`](#nav), [`needs`](#needs), [`npcs`](#npcs), [`paths`](#paths), [`permissions`](#permissions), [`physics`](#physics), [`players`](#players), [`plc`](#plc), [`production`](#production), [`projectiles`](#projectiles), [`recipes`](#recipes), [`rooms`](#rooms), [`routes`](#routes), [`rules`](#rules), [`screens`](#screens), [`seats`](#seats), [`settings`](#settings), [`signal`](#signal), [`skills`](#skills), [`sound`](#sound), [`structures`](#structures), [`subgrids`](#subgrids), [`timers`](#timers), [`tnx`](#tnx), [`trade`](#trade), [`transport`](#transport), [`ui`](#ui), [`updates`](#updates), [`weather`](#weather), [`wind`](#wind), [`wireless`](#wireless), [`world`](#world)
 
 ### areas
 
@@ -50,6 +50,12 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.atmosphere.unwatch(key)` | K |  |
 | `tnx.atmosphere.watch(key, room, cond)` | K |  |
 | `tnx.atmosphere.watches()` | K |  |
+
+### blocks
+
+| Kall | Når | Tillatelse |
+|---|---|---|
+| `tnx.blocks.list([filter])` | RK |  |
 
 ### build
 
@@ -164,6 +170,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.dimensions.list()` | K |  |
 | `tnx.dimensions.remove(id)` | K | dimensions.manage |
 | `tnx.dimensions.set_border(id or frame, border)` | K | dimensions.manage |
+| `tnx.dimensions.set_fluids(world, fluids)` | K | dimensions.manage |
 
 ### drops
 
@@ -206,11 +213,13 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.entities.group_types()` | K |  |
 | `tnx.entities.groups(ref)` | K |  |
 | `tnx.entities.join(ref, group [, rank])` | K | entities.edit |
+| `tnx.entities.knockback(ref, from, strength [, up])` | K | mobs.control |
 | `tnx.entities.leave(ref, group)` | K | entities.edit |
 | `tnx.entities.list([filter])` | K |  |
 | `tnx.entities.members(group)` | K |  |
 | `tnx.entities.owned(owner)` | K |  |
 | `tnx.entities.owner(ref)` | K |  |
+| `tnx.entities.push(ref, { x, y, z })` | K | mobs.control |
 | `tnx.entities.ref(target)` | K |  |
 | `tnx.entities.relate(from, relation, to [, value])` | K | entities.edit |
 | `tnx.entities.relation(from, relation, to)` | K |  |
@@ -226,6 +235,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 
 | Kall | Når | Tillatelse |
 |---|---|---|
+| `tnx.ents.build(id, structure, x, y, z [, rotation])` | K | world.edit |
 | `tnx.ents.cancel(id)` | K | mobs.control |
 | `tnx.ents.equip(id, slot, item)` | K | mobs.control |
 | `tnx.ents.equipment(id)` | K |  |
@@ -234,7 +244,10 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.ents.kinds()` | K |  |
 | `tnx.ents.list([kind])` | K |  |
 | `tnx.ents.move_to(id, x, y, z [, reach [, via]])` | K | mobs.control |
+| `tnx.ents.order(id, player, structure, x, y, z [, rotation])` | K | mobs.control |
+| `tnx.ents.place(id, x, y, z, block [, facing])` | K | world.edit |
 | `tnx.ents.remove(id)` | K | mobs.control |
+| `tnx.ents.respawn(id [, x, y, z])` | K | mobs.control |
 | `tnx.ents.spawn(id, kind, x, y, z [, name [, owner]])` | K | mobs.control |
 | `tnx.ents.take(id, item, count)` | K | mobs.control |
 | `tnx.ents.tame(id, owner [, options])` | K | mobs.control |
@@ -289,6 +302,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | Kall | Når | Tillatelse |
 |---|---|---|
 | `tnx.grid.info(x, y, z)` | K |  |
+| `tnx.grid.repair(x, y, z)` | K | world.edit |
 | `tnx.grid.resources()` | RK |  |
 
 ### hitzones
@@ -338,6 +352,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.items.key(item [, data])` | RK |  |
 | `tnx.items.key_state(key [, type])` | K |  |
 | `tnx.items.key_with_state(key, type, values)` | K |  |
+| `tnx.items.list([filter])` | RK |  |
 | `tnx.items.ordered(id)` | K |  |
 | `tnx.items.orders(id)` | K |  |
 | `tnx.items.split_key(key)` | RK |  |
@@ -444,20 +459,27 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.mobs.damage(uid, amount)` | K | mobs.control |
 | `tnx.mobs.equip(uid, slot, item)` | K | mobs.control |
 | `tnx.mobs.equipment(uid)` | K |  |
+| `tnx.mobs.find_cover(target, threat [, options])` | K | mobs.control |
+| `tnx.mobs.flank(members, target [, options])` | K | mobs.control |
 | `tnx.mobs.follow(uid, target [, options])` | K | mobs.control |
 | `tnx.mobs.kill(uid)` | K | mobs.control |
 | `tnx.mobs.list()` | K |  |
 | `tnx.mobs.noise(x, y, z, radius [, kind])` | K | mobs.control |
+| `tnx.mobs.play_clip(target, clip [, options])` | K | mobs.control |
+| `tnx.mobs.push(target, { x, y, z })` | K | mobs.control |
 | `tnx.mobs.remove(uid)` | K | mobs.control |
 | `tnx.mobs.senses(uid)` | K |  |
 | `tnx.mobs.set_behavior(uid, behavior, on)` | K | mobs.control |
 | `tnx.mobs.set_data(uid, key, value)` | K | mobs.control |
+| `tnx.mobs.set_look(target, look)` | K | mobs.control |
 | `tnx.mobs.set_scale(uid, scale)` | K | mobs.control |
 | `tnx.mobs.set_type(uid, id)` | K | mobs.control |
 | `tnx.mobs.spawn(id, x, y, z [, options])` | K | mobs.control |
 | `tnx.mobs.stand(uid [, seconds])` | K | mobs.control |
 | `tnx.mobs.steer(uid, x, z [, run [, seconds]])` | K | mobs.control |
+| `tnx.mobs.stop_clip(target)` | K | mobs.control |
 | `tnx.mobs.teleport(uid, x, y, z)` | K | mobs.control |
+| `tnx.mobs.types([filter])` | RK |  |
 | `tnx.mobs.unequip(uid, slot)` | K | mobs.control |
 
 ### mods
@@ -512,6 +534,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.npcs.place(id, x, y, z, block [, facing])` | K | world.edit |
 | `tnx.npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])` | K | mobs.control |
 | `tnx.npcs.remove(id)` | K | mobs.control |
+| `tnx.npcs.respawn(id [, x, y, z])` | K | mobs.control |
 | `tnx.npcs.take(id, item, count)` | K | mobs.control |
 | `tnx.npcs.unprotect_area(area)` | K | mobs.control |
 
@@ -546,14 +569,17 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 
 | Kall | Når | Tillatelse |
 |---|---|---|
+| `tnx.players.animation(player)` | K |  |
 | `tnx.players.damage(player, amount [, cause])` | K | players.affect |
 | `tnx.players.exempt(player, kinds, seconds)` | K | players.move |
 | `tnx.players.feed(player, amount)` | K | players.affect |
 | `tnx.players.heal(player, amount)` | K | players.affect |
 | `tnx.players.list()` | K |  |
 | `tnx.players.message(id, key [, args])` | K |  |
+| `tnx.players.play_animation(player, animation [, options])` | K |  |
 | `tnx.players.push(player, { x, y, z })` | K | players.move |
 | `tnx.players.set_spawn(player, { x, y, z [, frame] } \| nil)` | K | players.move |
+| `tnx.players.stop_animation(player)` | K |  |
 | `tnx.players.teleport(id, x, y, z)` | K | players.move |
 
 ### plc
@@ -630,8 +656,9 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 
 | Kall | Når | Tillatelse |
 |---|---|---|
-| `tnx.rules.all()` | K |  |
-| `tnx.rules.get(name)` | K |  |
+| `tnx.rules.all([world])` | K |  |
+| `tnx.rules.get(name [, world])` | K |  |
+| `tnx.rules.set(name, value [, world])` | K | dimensions.manage |
 
 ### screens
 
@@ -688,6 +715,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | Kall | Når | Tillatelse |
 |---|---|---|
 | `tnx.sound.ambient(player, id [, options])` | K |  |
+| `tnx.sound.muffle(x1, y1, z1, x2, y2, z2)` | K |  |
 | `tnx.sound.music(player, id [, options])` | K |  |
 | `tnx.sound.playing(player)` | K |  |
 
@@ -704,7 +732,9 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 |---|---|---|
 | `tnx.subgrids.add_coupler(id, name, { x, y, z, kind })` | K |  |
 | `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` | K | world.edit |
-| `tnx.subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity } \| false)` | K |  |
+| `tnx.subgrids.board(id, carrier [, { x, y, z, yaw }])` | K |  |
+| `tnx.subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground } \| false)` | K |  |
+| `tnx.subgrids.carried(id)` | K |  |
 | `tnx.subgrids.couple(a, coupler_a, b, coupler_b [, { joint, range, length }])` | K |  |
 | `tnx.subgrids.couplers(id)` | K |  |
 | `tnx.subgrids.couplers_near(id, coupler [, range])` | K |  |
@@ -713,6 +743,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.subgrids.drive(id, to [, { speed, accel, decel, reach, roads, offroad, climb, step, drop, width, length, height, axles, max_nodes }])` | K |  |
 | `tnx.subgrids.follow(id, path, { speed, accel, decel, axles = { front, rear }, reverse, at, stop_at })` | K |  |
 | `tnx.subgrids.get(id)` | K |  |
+| `tnx.subgrids.leave(id)` | K |  |
 | `tnx.subgrids.list([frame])` | K |  |
 | `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` | K | world.edit |
 | `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` | K | world.edit |
@@ -721,6 +752,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.subgrids.remove_coupler(id, name)` | K |  |
 | `tnx.subgrids.set_collide(id, on)` | K | world.edit |
 | `tnx.subgrids.set_ease(id, accel [, decel])` | K | world.edit |
+| `tnx.subgrids.set_hit_vehicles(id, on)` | K | world.edit |
 | `tnx.subgrids.set_velocity(id, { x, y, z, yaw, pitch, roll })` | K |  |
 | `tnx.subgrids.stop(id)` | K | world.edit |
 | `tnx.subgrids.teleport(id, { x, y, z, frame, yaw, pitch, roll })` | K |  |
@@ -751,10 +783,13 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 | `tnx.extend(point, id, data)` | R |  |
 | `tnx.info()` | RK |  |
 | `tnx.log(level, text)` | RK |  |
+| `tnx.modify_block(id, changes)` | R |  |
 | `tnx.modify_item(id, changes)` | R |  |
+| `tnx.modify_mob(id, changes)` | R |  |
 | `tnx.on_generate(options, function)` | R |  |
 | `tnx.order(id_or_list)` | R |  |
-| `tnx.play_sound(id [, x, y, z [, volume]])` | K |  |
+| `tnx.play_sound(id [, x, y, z [, volume [, pitch]]])` | K |  |
+| `tnx.register_animation(def)` | R |  |
 | `tnx.register_assembly(definition)` | R |  |
 | `tnx.register_behavior(definition)` | R |  |
 | `tnx.register_biome(definition)` | R |  |
@@ -909,13 +944,13 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`build`](#build), [`c
 
 Feltene i hver hendelse står i tabellen «Hendelser» i [[docs/Moddutvikling|Moddutvikling]]. «Før»-hendelsene (`before_...`) kan stoppe eller endre det som skjer og trenger `events.cancel`.
 
-`world_started`, `world_stopping`, `block_changed`, `region_moved`, `dig_done`, `dig_failed`, `subgrid_assembled`, `subgrid_disassembled`, `subgrid_arrived`, `subgrid_stopped`, `subgrid_path_node`, `subgrid_path_end`, `subgrid_path_stop`, `subgrid_drive_arrived`, `subgrid_drive_replanned`, `subgrid_drive_stuck`, `route_arrived`, `route_unloaded`, `route_loaded`, `route_departed`, `route_stuck`, `route_done`, `subgrid_path_blocked`, `subgrid_coupled`, `subgrid_decoupled`, `subgrid_coupling_stretched`, `player_joined`, `player_left`, `ui_action`, `ui_move`, `ui_changed`, `ui_closed`, `settings_changed`, `dimension_created`, `dimension_removed`, `subgrid_teleported`, `player_changed_world`, `before_world_change`, `weather_changed`, `day_changed`, `season_changed`, `screen_action`, `key_pressed`, `command`, `timer`, `area_entered`, `area_left`, `projectile_hit`, `projectile_expired`, `seat_entered`, `seat_left`, `seat_input`, `tick`, `block_update`, `updates_stretched`, `chunk_holds_cut`, `data_migrate`, `mob_spawned`, `mob_away`, `mob_hurt`, `mob_killed`, `mob_removed`, `mob_arrived`, `mob_stuck`, `mob_attack_ended`, `mob_saw`, `mob_lost_sight`, `mob_heard`, `mob_equipped`, `mob_unequipped`, `mob_used`, `mob_think`, `item_used`, `block_used`, `item_eaten`, `item_picked_up`, `item_crafted`, `item_broke`, `equipment_changed`, `npc_arrived`, `npc_stuck`, `npc_waiting`, `npc_needs_material`, `npc_step_failed`, `npc_build_started`, `npc_build_done`, `npc_placed`, `npc_died`, `npc_used`, `player_died`, `player_respawned`, `sleep_started`, `night_skipped`, `before_block_change`, `before_mob_damage`, `before_item_use`, `before_container_open`, `before_door_toggle`, `before_harvest`, `before_station_open`, `before_block_state_change`, `before_machine_remove`, `multiblock_formed`, `multiblock_broken`, `multiblock_resized`, `signal_changed`, `signal_message`, `wireless_changed`, `wireless_message`, `ent_spawned`, `ent_removed`, `ent_arrived`, `ent_stuck`, `ent_waiting`, `ent_equipped`, `ent_unequipped`, `ent_tamed`, `ent_untamed`, `ent_died`, `ent_used`, `room_formed`, `room_opened`, `room_sealed`, `room_changed`, `room_broken`, `rooms_scanned`, `atmosphere_breach`, `atmosphere_lost`, `atmosphere_crossed`, `machine_started`, `machine_done`, `machine_state_changed`, `machine_drive_changed`, `before_multiblock_form`, `before_player_damage`, `before_player_death`, `effect_applied`, `effect_expired`, `grid_delivered`, `transfer_done`, `transfer_failed`, `grid_overpressure`, `fluid_phase_changed`, `order_done`, `order_failed`, `plc_error`, `grid_player_moved`, `relation_changed`, `entity_gone`, `entity_appeared`, `entity_left`, `skill_level_changed`, `unlocked`, `unlock_removed`, `balance_changed`, `contract_offered`, `contract_accepted`, `loot_chest_opened`, `deposit_depleted`, `contract_done`, `contract_failed`, `before_trade`, `trade_done`, `cheat_suspected`, `before_anticheat_kick`, `trade_failed`, `need_low`, `life_stage_changed`, `life_ended`, `life_bred`, `goal_changed`, `job_posted`, `job_claimed`, `job_released`, `job_done`, `job_cancelled`, `job_arrived`, `need_ok`, `map_marker_changed`, `area_changed`, `area_denied`, `component_changed`
+`world_started`, `world_stopping`, `block_changed`, `region_moved`, `dig_done`, `dig_failed`, `subgrid_assembled`, `subgrid_disassembled`, `subgrid_arrived`, `subgrid_stopped`, `subgrid_path_node`, `subgrid_path_end`, `subgrid_path_stop`, `subgrid_drive_arrived`, `subgrid_drive_replanned`, `subgrid_drive_stuck`, `route_arrived`, `route_unloaded`, `route_loaded`, `route_departed`, `route_stuck`, `route_done`, `subgrid_path_blocked`, `subgrid_coupled`, `subgrid_decoupled`, `subgrid_coupling_stretched`, `subgrid_collided`, `subgrid_boarded`, `subgrid_left`, `grid_shore_connected`, `grid_shore_disconnected`, `player_joined`, `player_left`, `ui_action`, `ui_move`, `ui_changed`, `ui_closed`, `settings_changed`, `dimension_created`, `dimension_removed`, `subgrid_teleported`, `player_changed_world`, `before_world_change`, `weather_changed`, `day_changed`, `season_changed`, `screen_action`, `key_pressed`, `command`, `timer`, `area_entered`, `area_left`, `projectile_hit`, `projectile_expired`, `seat_entered`, `seat_left`, `seat_input`, `tick`, `block_update`, `updates_stretched`, `chunk_holds_cut`, `data_migrate`, `mob_spawned`, `mob_away`, `mob_hurt`, `mob_killed`, `mob_removed`, `mob_arrived`, `mob_stuck`, `mob_attack_ended`, `mob_saw`, `mob_lost_sight`, `mob_heard`, `mob_equipped`, `mob_unequipped`, `mob_used`, `mob_think`, `item_used`, `block_used`, `item_eaten`, `item_picked_up`, `item_crafted`, `item_broke`, `equipment_changed`, `npc_arrived`, `npc_stuck`, `npc_waiting`, `npc_needs_material`, `npc_step_failed`, `npc_build_started`, `npc_build_done`, `npc_placed`, `npc_died`, `npc_used`, `player_died`, `player_respawned`, `sleep_started`, `night_skipped`, `before_block_change`, `before_mob_damage`, `before_item_use`, `before_container_open`, `before_door_toggle`, `before_harvest`, `before_station_open`, `before_block_state_change`, `before_machine_remove`, `multiblock_formed`, `multiblock_broken`, `multiblock_resized`, `signal_changed`, `signal_message`, `wireless_changed`, `wireless_message`, `ent_spawned`, `ent_removed`, `ent_arrived`, `ent_stuck`, `ent_waiting`, `ent_equipped`, `ent_unequipped`, `ent_tamed`, `ent_untamed`, `ent_placed`, `ent_build_started`, `ent_respawned`, `npc_respawned`, `ent_died`, `ent_used`, `room_formed`, `room_opened`, `room_sealed`, `room_changed`, `room_broken`, `rooms_scanned`, `atmosphere_breach`, `atmosphere_lost`, `atmosphere_crossed`, `machine_started`, `machine_done`, `machine_state_changed`, `machine_drive_changed`, `before_multiblock_form`, `before_player_damage`, `before_player_death`, `effect_applied`, `effect_expired`, `grid_delivered`, `transfer_done`, `transfer_failed`, `grid_overpressure`, `grid_split`, `grid_merged`, `grid_overloaded`, `grid_overload_ended`, `grid_leak_started`, `fluid_phase_changed`, `order_done`, `order_failed`, `plc_error`, `grid_player_moved`, `relation_changed`, `entity_gone`, `entity_appeared`, `entity_left`, `skill_level_changed`, `unlocked`, `unlock_removed`, `balance_changed`, `contract_offered`, `contract_accepted`, `loot_chest_opened`, `deposit_depleted`, `contract_done`, `contract_failed`, `before_trade`, `trade_done`, `cheat_suspected`, `before_anticheat_kick`, `trade_failed`, `need_low`, `life_stage_changed`, `life_ended`, `life_bred`, `goal_changed`, `job_posted`, `job_claimed`, `job_released`, `job_done`, `job_cancelled`, `job_arrived`, `need_ok`, `map_marker_changed`, `area_changed`, `area_denied`, `component_changed`
 
 ## Egenskapene
 
 Det en addon kan kreve i `mod.json` (`capabilities`) for å vite at spillet har det.
 
-`components`, `component_state`, `npcs`, `worldgen`, `disable`, `cancelable_events`, `chunk_holds`, `resource_grid`, `addon_data`, `action_events`, `client_block_state`, `permissions`, `server_mob_events`, `held_mobs`, `grid_storage`, `grid_ports`, `multiblocks`, `signals`, `machines`, `production_planning`, `optional_depends`, `extensions`, `grid_transport`, `grid_priority`, `grid_chunks`, `damage_effects`, `item_state`, `block_fields`, `effect_persistence`, `server_player_damage`, `navigation_modes`, `transfer_routes`, `transport_persistence`, `grid_containers`, `grid_player_access`, `plc`, `transport_orders`, `entities`, `relations`, `entity_effect_targets`, `skills`, `economy`, `contracts`, `map_markers`, `entity_lifecycle`, `player_vitals`, `needs`, `entity_memory`, `frames`, `moving_structures`, `dimensions`, `subgrids`, `addon_settings`, `hud`, `ui_windows`, `areas`, `fx`, `fluids`, `digging`, `safe_dismantle`, `ui_map`, `addon_keys`, `universal_machines`, `worldgen_caves`, `environment`, `worldgen_vaults`, `drive_train`, `entity_life`, `entity_goals`, `worldgen_road_decor`, `world_rules`, `filter_tags`, `stack_state`, `ui_lists`, `fx_models`, `machine_manual`, `build_aid`, `block_use`, `crafting_grid`, `update_profiles`, `entity_worlds`, `trade`, `contract_world`, `recipe_unlocks`, `update_intervals`, `server_inventory`, `update_machines`, `persistent_holds`, `recipe_book`, `timers`, `world_scan`, `raycast`, `area_presence`, `projectiles`, `hitzones`, `seats`, `update_grid`, `update_budget`, `update_signals`, `screens`, `loot_tables`, `deposits`, `wireless`, `ui_slots`, `fluid_heat`, `entity_kinds`, `rooms`, `entity_gear`, `ui_slot_state`, `containers`, `ground_items`, `navigation_service`, `map_fog`, `map_layers`, `map_follow`, `room_persistence`, `room_neighbors`, `job_queue`, `goal_actions`, `dimension_life`, `dimension_sky`, `job_dependencies`, `job_stores`, `room_tools`, `room_wall_events`, `room_frame_links`, `trade_stack_data`, `subgrid_ease`, `mob_models`, `atmosphere`, `atmosphere_flows`, `ui_machine_slots`, `formed_models`, `subgrid_tilt`, `physics_env`, `subgrid_body`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `item_orders`, `empty_tags`, `subgrid_paths`, `cave_lakes`, `cave_decor`, `cave_structures`, `biome_priority`, `npc_use`, `ent_use`, `inventory_slots`, `carry_weight`, `subgrid_couple`, `player_life`, `player_movement`, `machine_facing`, `machine_states`, `public_commands`, `structure_find`, `hud_rich`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `fx_screens`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear`, `moon_phases`, `world_light`, `radiation`, `music`, `depends_versions`, `player_settings`, `addon_time`, `kept_timers`, `routes`, `route_timetables`, `subgrid_stop_at`, `shared_fluids`, `standard_resources`, `multiblock_frames`, `fuel_drive`, `shield_items`, `recipe_yield`, `subgrid_drive`, `route_drive`
+`components`, `component_state`, `npcs`, `worldgen`, `disable`, `cancelable_events`, `chunk_holds`, `resource_grid`, `addon_data`, `action_events`, `client_block_state`, `permissions`, `server_mob_events`, `held_mobs`, `grid_storage`, `grid_ports`, `multiblocks`, `signals`, `machines`, `production_planning`, `optional_depends`, `extensions`, `grid_transport`, `grid_priority`, `grid_chunks`, `damage_effects`, `item_state`, `block_fields`, `effect_persistence`, `server_player_damage`, `navigation_modes`, `transfer_routes`, `transport_persistence`, `grid_containers`, `grid_player_access`, `plc`, `transport_orders`, `entities`, `relations`, `entity_effect_targets`, `skills`, `economy`, `contracts`, `map_markers`, `entity_lifecycle`, `player_vitals`, `needs`, `entity_memory`, `frames`, `moving_structures`, `dimensions`, `subgrids`, `addon_settings`, `hud`, `ui_windows`, `areas`, `fx`, `fluids`, `digging`, `safe_dismantle`, `ui_map`, `addon_keys`, `universal_machines`, `worldgen_caves`, `environment`, `worldgen_vaults`, `drive_train`, `entity_life`, `entity_goals`, `worldgen_road_decor`, `world_rules`, `filter_tags`, `stack_state`, `ui_lists`, `fx_models`, `machine_manual`, `build_aid`, `block_use`, `crafting_grid`, `update_profiles`, `entity_worlds`, `trade`, `contract_world`, `recipe_unlocks`, `update_intervals`, `server_inventory`, `update_machines`, `persistent_holds`, `recipe_book`, `timers`, `world_scan`, `raycast`, `area_presence`, `projectiles`, `hitzones`, `seats`, `update_grid`, `update_budget`, `update_signals`, `screens`, `loot_tables`, `deposits`, `wireless`, `ui_slots`, `fluid_heat`, `entity_kinds`, `rooms`, `entity_gear`, `ui_slot_state`, `containers`, `ground_items`, `navigation_service`, `map_fog`, `map_layers`, `map_follow`, `room_persistence`, `room_neighbors`, `job_queue`, `goal_actions`, `dimension_life`, `dimension_sky`, `job_dependencies`, `job_stores`, `room_tools`, `room_wall_events`, `room_frame_links`, `trade_stack_data`, `subgrid_ease`, `mob_models`, `atmosphere`, `atmosphere_flows`, `ui_machine_slots`, `formed_models`, `subgrid_tilt`, `physics_env`, `subgrid_body`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `item_orders`, `empty_tags`, `subgrid_paths`, `cave_lakes`, `cave_decor`, `cave_structures`, `biome_priority`, `npc_use`, `ent_use`, `inventory_slots`, `carry_weight`, `subgrid_couple`, `player_life`, `player_movement`, `machine_facing`, `machine_states`, `public_commands`, `structure_find`, `hud_rich`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `fx_screens`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear`, `moon_phases`, `world_light`, `radiation`, `music`, `depends_versions`, `player_settings`, `addon_time`, `kept_timers`, `routes`, `route_timetables`, `subgrid_stop_at`, `shared_fluids`, `standard_resources`, `multiblock_frames`, `fuel_drive`, `shield_items`, `recipe_yield`, `subgrid_drive`, `route_drive`, `entity_push`, `raycast_entities`, `melee_zones`, `mob_look`, `ent_build`, `ent_respawn`, `mob_cover`, `mob_flank`, `sound_muffle`, `sound_pitch`, `grid_events`, `wireless_worlds`, `fluid_viscosity`, `pipe_leaks`, `modify_block`, `modify_mob`, `content_lists`, `mod_priority`, `mob_tags`, `fluid_tags`, `area_mobs`, `ui_text_lines`, `ui_canvas`, `recipe_quality`, `recipe_chance`, `world_rules_per_world`, `rules_set`, `world_fluids`, `world_areas`, `player_animations`, `item_models`, `worn_models`, `mob_clips`, `vehicle_collision`, `ground_tilt`, `subgrid_aboard`, `hanging_load`, `shore_power`, `modify_block_variants`
 
 ## Tillatelsene
 

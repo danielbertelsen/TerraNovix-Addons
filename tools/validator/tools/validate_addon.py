@@ -44,7 +44,7 @@ ID_ADDON = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 ID_BLOKK = re.compile(r"^[a-z0-9_]+:[a-z0-9_/.\-]+$")
 KJENTE_MOD_FELT = {"format", "id", "name", "version", "description", "author", "category", "api", "requires", "depends", "optional_depends",
                    "permissions", "main", "runtime", "data_version", "license", "url", "website", "icon", "world_options", "settings",
-                   "world_types", "conflicts", "retrogen", "orders", "_kommentar"}
+                   "world_types", "conflicts", "retrogen", "orders", "priority", "_kommentar"}
 KJENTE_ROT = {  # fil: (felt som minst ett av dem bør finnes, alle kjente felt)
     "blocks.json": ({"blocks", "fluids"}, {"format", "blocks", "fluids"}),
     "items.json": ({"items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}, {"format", "items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}),
@@ -256,6 +256,9 @@ def sjekk_addon(rot, f, navn):
     dv = mj.get("data_version", 0)
     if not isinstance(dv, int) or isinstance(dv, bool) or dv < 0:
         f.feil(mf, 0, "M11", "\"data_version\" må være et heltall fra 0")
+    pr = mj.get("priority", 0)  # API 1.134: hvem som vinner når addons endrer samme felt (modify_block, modify_mob, modify_item)
+    if not isinstance(pr, int) or isinstance(pr, bool) or pr < -100 or pr > 100:
+        f.feil(mf, 0, "M11", "\"priority\" må være et heltall fra -100 til 100")
     innstillinger = validate_skjema.sjekk_mod_json(mj, mf, f)  # M14: settings og world_options (API 1.33)
     # JSON-filer
     data = {}

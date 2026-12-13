@@ -3,11 +3,11 @@
 - F01 (feil): en effektbeskrivelse som står rett i koden (siste tabell i `tnx.fx.play(...)` / `tnx.fx.set(...)`, eller tilstandene i `fx = { ... }`
   i `register_machine`) har en feil som kan ses der: ukjent felt, `effect` som ikke finnes, tall utenfor grensene, `color` som ikke er
   `#rrggbb`, `rate`/`seconds`/`follow` i fx.play, `seconds`/`follow` i en maskin, en maskintilstand som ikke finnes, eller ingen av
-  `effect`, `sound` og `light` (samme regler som native/src/core/mod/fx.h).
+  `effect`, `sound` og `light` (samme regler som native/src/core/mod/ui/fx.h).
 - F02 (advarsel): `sound` i en effekt peker på en lyd-id som ikke finnes i addonens egen sounds.json (og ikke i en annen addon: da må
   den stå i depends). Basens lyder kan brukes fritt.
 - Fra API 1.55 hører `model` (deler som beveger seg), `register_particle` og maskintilstanden `unloaded` med i F01 (samme regler som
-  native/src/core/mod/fx_parts.h), og
+  native/src/core/mod/ui/fx_parts.h), og
 - F03 (feil): en modell, tekstur eller partikkeltype i addonens eget navnerom som effekten peker på, finnes ikke: `model.id` uten
   `models/<navn>.glb`, `texture` uten `textures/<navn>.png`, eller `effect = "mymod:x"` uten `register_particle` (motoren avviser dem
   når addonen lastes).

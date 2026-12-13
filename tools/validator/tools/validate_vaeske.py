@@ -3,7 +3,7 @@
 - V01 (feil): en `tnx.register_fluid({...})` eller `tnx.register_grid_node({...})` som står rett i koden har en feil som kan ses der:
   `phase` som ikke er `liquid`/`gas`, en gass med blokkfelt (en gass har bare id, phase, density, color, properties, heat_capacity, temperature og latent_heat), `fluid_type`
   sammen med `phase`/`density`/`properties`, `intake`/`outlet`/`vent` som ikke er en flate, `vent_mode` som ikke er `out`/`in`, `vent_mode`/`target` uten `vent`, eller `typed = false` i en gassressurs.
-  Samme regler som native/src/core/mod/fluid_types.cpp og api_fluids.cpp.
+  Samme regler som native/src/core/mod/sim/fluid_types.cpp og api_fluids.cpp.
 - V02 (advarsel): en addon bruker sin egen id for en vanlig væske eller gass (`"mymod:water"`, `"mymod:oxygen"`) der motoren har en
   standardtype (`tnx:water`). Bruk standardtypen, så virker tankene og rørene til alle addons sammen.
 """

@@ -1,7 +1,7 @@
 """Sjekker for innstillinger og HUD i en addon (API 1.33, docs/HUD-og-innstillinger.md). Brukes av tools/validate_addon.py.
 
 - M14 (feil): en rad i `settings` eller `world_options` i mod.json følger ikke skjemaet (samme regler som
-  native/src/core/mod/addon_settings.cpp; spillet hopper over slike rader, så innstillingen finnes ikke).
+  native/src/core/mod/base/addon_settings.cpp; spillet hopper over slike rader, så innstillingen finnes ikke).
 - M15 (advarsel): Lua kaller `tnx.settings.get("navn")` med en id som ikke står i `settings` eller `world_options`.
 - H01 (feil): `tnx.hud.set(...)` har en kjent feil i definisjonen som kan ses i koden: ukjent felt, ukjent `type` eller
   `anchor`, eller en `color` som ikke er `#rrggbb` / `#rrggbbaa`.

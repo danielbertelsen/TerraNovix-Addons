@@ -8,7 +8,7 @@ REGLER = [
     ("M05", "advarsel", "`name`, `version`, `description` eller `format` mangler."),
     ("M06", "feil", "`api` mangler eller er ugyldig (`1`, `\"1.12\"`, `\"1-2\"` eller `\"1.2-2.1\"`), eller området inneholder ikke spillets API-versjon."),
     ("M07", "feil", "`requires` er ikke en liste med kjente egenskapsnavn."),
-    ("M08", "feil", "`depends` eller `optional_depends` er ikke en liste med gyldige addon-id-er, inneholder addonen selv, eller (advarsel) samme id i begge."),
+    ("M08", "feil", "`depends` eller `optional_depends` er ikke en liste med gyldige addon-id-er (med eller uten versjonskrav som `zoo>=1.2`, API 1.120), inneholder addonen selv, eller (advarsel) samme id i begge."),
     ("M09", "feil", "`permissions` er ikke en liste med kjente tillatelser."),
     ("M10", "feil", "`runtime` er ikke `lua`, eller hovedfila (`main`) finnes ikke."),
     ("M11", "feil", "`data_version` er ikke et heltall fra 0."),

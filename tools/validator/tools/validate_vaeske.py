@@ -13,7 +13,7 @@ from validate_skjema import _linje, _tabell, _toppfelt
 
 STANDARD = {"water", "lava", "oil", "steam", "air", "oxygen", "hydrogen", "natural_gas"}
 FLATER = {"east", "west", "up", "down", "south", "north"}
-GASS_FELT = {"id", "phase", "density", "color", "properties", "heat_capacity", "temperature", "latent_heat"}
+GASS_FELT = {"id", "phase", "density", "color", "properties", "heat_capacity", "temperature", "latent_heat", "shared"}
 # Bare der en væsketype er ment: `item =` (det en kilde lager), `id =` i register_fluid og første tekst i et fluids.*- eller transport.*-kall.
 EGEN = re.compile(r"(?:\bitem\s*=\s*|register_fluid\s*\(\s*\{\s*id\s*=\s*|\b(?:fluids|transport)\.\w+\s*\([^\"()]*)\"([a-z0-9_]+):(water|lava|oil|steam|air|oxygen|hydrogen|natural_gas)\"")
 
@@ -21,6 +21,21 @@ EGEN = re.compile(r"(?:\bitem\s*=\s*|register_fluid\s*\(\s*\{\s*id\s*=\s*|\b(?:f
 def _str(v):
     v = v.strip()
     return v[1:-1] if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'" else None
+
+
+def delte_navnerom(tekst):
+    """Navnerommene til delte væsker (register_fluid med shared = true, API 1.122): `metal` i `metal:iron`. De trenger ikke stå i depends."""
+    ut = set()
+    for m in re.finditer(r"\btnx\.register_fluid\s*\(\s*", tekst):
+        t = _tabell(tekst, m.end())
+        if t is None:
+            continue
+        felt = dict(_toppfelt(t))
+        if felt.get("shared", "").strip() == "true":
+            s = _str(felt.get("id", ""))
+            if s and ":" in s:
+                ut.add(s.split(":")[0])
+    return ut
 
 
 def sjekk_lua(tekst, fil, f):

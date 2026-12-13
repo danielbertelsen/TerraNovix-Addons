@@ -4,6 +4,136 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.128 (2026-12-13, punkt 209: veinavigasjon for kjøretøy)
+- **`subgrids.drive(id, to [, valg])`**: kjøretøyet finner veien selv langs veier og over bakken (A* over cellene der det får plass, veiblokker billigere enn mark, høyst `step` opp og `drop` ned) og kjører dit på akslene. Lange veier kjøres i etapper, treff gir nytt søk. Valg: `speed`, `accel`, `decel`, `reach`, `roads`, `offroad`, `climb`, `step`, `drop`, `width`, `length`, `height`, `axles`, `max_nodes`.
+- **`subgrids.plan_drive(id, to [, valg])`**: bare søket (`status`, `length`, `points`, `cells`, `road_cells`, `expanded`).
+- Hendelsene `subgrid_drive_arrived`, `subgrid_drive_replanned` og `subgrid_drive_stuck`. `drive` i `subgrids.get`.
+- **Ruter**: et kjøretøy uten `path` kjører på veier til stopp med `pos`; `drive` i `routes.create` er valgene. `route_stuck` får grunnen fra kjøringen.
+- Et kjøretøy som kjører selv, kolliderer med boksen dreid med seg (sett ovenfra), ikke med firkanten rundt de dreide hjørnene. `paths.create` nekter id-er som begynner med `#` (motorens egne).
+- Egenskapene `subgrid_drive` og `route_drive`. Ingen brudd. Docs: [[docs/Veinavigasjon|Veinavigasjon]]. Test: `native/bench/road_drive_test.cpp`. Demo: `roaddrive.lua` i `api_test` (`/api_test_car`, `/api_test_bus`). Ikke sett på PC.
+
+## 1.127 (2026-12-12, punkt 215: utbytte etter slitasje)
+- **`yield = { slot, key, full, empty, min }`** på `register_machine_recipe`: utgangsmengdene skaleres etter hvor slitt stabelen i en plass er (`key` er et tall i stabelens data; faktor 1 ved `full`, `min` ved `empty`). Plassen må stå i `needs`. Hele mengder holdes hele.
+- Egenskapen `recipe_yield`. Ingen brudd. Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Test: `native/bench/machine_yield_test.cpp`. Demo: `yield.lua` i `api_test` (`/api_test_yield`). Ikke sett på PC.
+
+## 1.126 (2026-12-12, punkt 214: skjold som blokkerer)
+- **`shield = { block, arc, wear }`** på `register_item`: gjenstanden fungerer som skjold når den bæres. Handlingen `block` (R) holder det oppe, og treff fra dyr innenfor `arc` grader foran spilleren stoppes med andelen `block`; hvert stoppede treff sliter `wear` på skjoldet. Ukjente felt eller verdier utenfor området gir feil ved lasting.
+- Spillkode: `Vitals.damage(amount, why, from, at)` (retning), `Vitals.blocking/shield_block/shield_arc/facing`, signalet `blocked`, `Player._update_shield`. Bare enspiller; dedikert server er et dokumentert hull ([[docs/Gjenstander-API|Gjenstander-API]]).
+- Egenskapen `shield_items`. Ingen brudd. Test: `native/bench/shield_item_test.cpp` (bare valideringen; selve blokkeringen er GDScript og er ikke kjørt i Godot). Demo: `shield.lua` i `api_test` (`/api_test_shield`). Ikke sett på PC.
+
+## 1.125 (2026-12-12, punkt 213: brenseldrift med temperatur)
+- **Drift av typen `fuel`** i `drives` på `register_machine`: `{ id, kind = "fuel", group, fuel = { [buffer] = sekunder per enhet }, min_temp, full_temp, max_temp, ambient, heat_time, cool_time, power }`. Motoren brenner én enhet brensel av gangen mens maskinen vil jobbe, varmer maskinen mot `max_temp` mens noe brenner og kjøler den ellers, og farten følger temperaturen. Årsakene `cold` og `no_fuel` når den står.
+- `machines.info(...).drive` har `temperature`, `burning`, `burn_left`, `fuel_speed`; `machines.types()` viser brenseldrifta. Tilstanden lagres i `tnx:machine_drive` (`temperature`, `burn`).
+- Egenskapen `fuel_drive`. Ingen brudd. Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Test: `native/bench/machine_fuel_test.cpp`. Demo: `fuel.lua` i `api_test` (`/api_test_fuel_forge`). Ikke sett på PC.
+
+## 1.124 (2026-12-12, punkt 212: multiblokk med variabel størrelse)
+- **`frame` i `register_multiblock`:** en boks av hvilken som helst størrelse mellom `min` og `max` (innsiden, 1 til 22 per akse), med vegger av oppgitte blokker, valgfritt egne kanter og hjørner (`corners`), valgfritt hva som kan fylle innsiden (`inside`, luft som standard). Kontrolleren står i en flate av skallet. Motoren finner boksen og gir `size`, `volume`, `min` og `max` i `multiblock.info`, `multiblock.check` og hendelsene.
+- Ny hendelse `multiblock_resized` når en formet boks får ny størrelse uten å gå i stykker.
+- Egenskapen `multiblock_frames`. Ingen brudd (mønster-multiblokker er uendret). Docs: [[docs/Multiblokker|Multiblokker]]. Test: `native/bench/multiblock_frame_test.cpp`. Demo: `frame.lua` i `api_test` (`/api_test_boxframe`). Ikke sett på PC.
+
+## 1.123 (2026-12-12, punkt 211: felles strøm og aksel)
+- **Standardressurser:** `tnx:power` (elektrisk effekt, W) og `tnx:shaft` (mekanisk effekt på en felles aksel, W) finnes alltid og kan brukes i `register_grid_node`, `power` og `drives` uten å registreres. Maskiner fra ulike addons deler da strøm og aksel uten å avhenge av hverandre.
+- `tnx.grid.resources()` lister alle ressurser (`standard = true` for de to).
+- Egenskapen `standard_resources`. Ingen brudd. Docs: [[docs/Energi-og-nett|Energi og nett]]. Test: `native/bench/shared_power_test.cpp`. Demo: `shared.lua` i `api_test` (`/api_test_shared_power`). Ikke sett på PC.
+
+## 1.122 (2026-12-12, punkt 210: delte væsker)
+- **Delte væsker:** `register_fluid` med `shared = true` tar en `id` i et felles navnerom (`metal:iron`, `gas:argon`). Den første addonen lager typen og blokkene (`<addon>:metal_iron` osv.), alle andre som registrerer samme `id` bruker den uten feil. `fluids.get(id)` har `shared` og `users`.
+- `tnx.fluids.exists(id)`.
+- Egenskapen `shared_fluids`. Ingen brudd. Docs: [[docs/Væsker-og-gass|Væsker og gass]]. Test: `native/bench/shared_fluid_test.cpp`. Demo: `shared.lua` i `api_test` (`/api_test_shared_fluid`). Ikke sett på PC.
+
+## 1.121 (2026-12-12, punkt 200 del 1: ruter)
+- **Ruter:** `routes.create/remove/get/list/pause/depart/go_to/set_cargo`. En bærer (`subgrid:<id>` på en bane, `mob:<uid>`, `npc:<id>`, `ent:<id>`) går fra stopp til stopp, losser og laster mellom rutens lasterom og en kiste ved stoppet, venter `wait` sekunder og drar etter tidtabellen (`depart = { every, offset }` eller `{ hours }`). `loop`, `capacity`, `speed`, `reach`. Lagres med verdenen (`entities.json`, `routes`).
+- Hendelsene `route_arrived`, `route_unloaded`, `route_loaded`, `route_departed`, `route_stuck`, `route_done`.
+- **Stopp på en bane:** `subgrids.follow` tar `stop_at` (en node eller en avstand): kjøretøyet bremser og stopper med dreiepunktet der. Ny hendelse `subgrid_path_stop`. `subgrids.get` viser `follow.stop_at`.
+- Egenskapene `routes`, `route_timetables`, `subgrid_stop_at`. Tillatelse: `world.edit` (og `mobs.control` for dyr, NPC-er og entiteter som bærer). Ingen brudd. Docs: [[docs/Ruter|Ruter]]. Test: `native/bench/routes_test.cpp`. Demo: `routes.lua` i `api_test`. Ikke sett på PC.
+
+## 1.120 (2026-12-12, punkt 201: småting)
+- **Månefaser:** `calendar.get()` gir `moon_phase` (0-7, en runde på 8 dager), `moon` (navnet), `moon_light` og `moon_age`, også i verdener med egen klokke.
+- **Lysnivå:** `tnx.world.light(x, y, z)` gir `{ sky, block, level, daylight }`, regnet ut på serveren fra blokkene rundt (`light_probe.h`).
+- **Stråling:** `radiation` i `register_dimension` (bakgrunn ute) og i `climate.add_source` (strålekilder); `climate.at` gir `radiation`, `background_radiation`, `source_radiation`, og `climate.radiation(x, y, z)`.
+- **Musikk og bakgrunnslyd:** `tnx.sound.music(player, id [, { volume, fade, loop }])`, `tnx.sound.ambient(...)` og `tnx.sound.playing(player)`; spiller 0 = alle (også de som kommer senere). Ny innstilling «Musikk» (`music_volume`).
+- **Versjonskrav i depends:** `"zoo>=1.2"`, `"zoo>=1.2,<2"`, `"zoo^1.2"`, `"zoo~1.2"` i `depends` og `optional_depends`; en addon med krav som ikke holder lastes ikke.
+- **Innstillinger per spiller:** `settings.get(id, player)`, `settings.all(player)`, `settings.of_player(player)`, `settings_changed` med `scope = "player"`; klienten sender spillerens valg (`C_ADDON_SETTINGS`).
+- **Tid per addon:** `tnx.mods.time([addon])` og `tnx.mods.times()` (Lua-tid per addon: siste sekund, toppen, totalt, lengste kall).
+- **Lagrede tidtakere og kilder:** `{ save = true }` på `timers.after/every` (fjerde argument) og i `climate.add_source` lagrer dem med verdenen (`entities.json`, `kept`).
+- Egenskapene `moon_phases`, `world_light`, `radiation`, `music`, `depends_versions`, `player_settings`, `addon_time`, `kept_timers`. Protokoll 35 (`C_ADDON_SETTINGS`, `sound_channel` i `S_MOD_UI`). Ingen brudd. Docs: [[docs/Smaating-1-120|Småting i API 1.120]]. Tester: `native/bench/extras_test.cpp`, `game/tools/test_addon_extras.gd`. Demo: `extras.lua` i `api_test`. Ikke sett på PC.
+
+## 1.119 (2026-12-12, punkt 199: dyr del 2)
+- **Angrip dette målet:** `tnx.mobs.attack(uid, target [, { damage, range, cooldown, chase, give_up }])` for dyr, NPC-er og entiteter mot et dyr, en NPC/entitet eller en spiller; `nil` slutter. Hendelsen `mob_attack_ended` (`target`, `reason`: `dead`, `gone`, `far`, `time`, `stopped`).
+- **`act` for dyr:** målsett på vanlige dyr (`mob:<uid>`) utføres av motoren som for NPC-er (`go`, `flee` løper, `wander`, `stay`; ikke `work`), med hendelsene `mob_arrived` og `mob_stuck`. Ny `act = { attack = nøkkel }` angriper entiteten i minnet (også NPC-er og entiteter).
+- **Sanser:** `senses = { sight, fov, hearing, see }` i `register_mob`. Hendelsene `mob_saw`, `mob_lost_sight` og `mob_heard` (skritt fra spillere og `tnx.mobs.noise(x, y, z, radius [, kind])`), og `tnx.mobs.senses(uid)`.
+- **Utstyr på dyr:** `equipment` i `register_mob` (som for entitetsslag), `tnx.mobs.equip/unequip/equipment`, hendelsene `mob_equipped` og `mob_unequipped`; plassens effekter går på dyret mens utstyret sitter, og utstyret lagres med dyret.
+- Egenskapene `mob_attack`, `mob_act`, `mob_senses`, `mob_gear`. `mobs.attack`, `mobs.noise`, `mobs.equip` og `mobs.unequip` trenger `mobs.control`. Ingen brudd, ingen ny protokoll. `mob_sim.gd` er gjort mindre (angrep på spillere og atferder fra addoner er flyttet til `mob_combat.gd` og `mob_orders.gd`). Docs: [[docs/Mobs|Mobs]] «Dyr del 2». Tester: `native/bench/mob_orders_test.cpp`, `game/tools/test_mob_orders.gd`. Demo: `beasts.lua` i `api_test` (`/api_test_hound` ...). Ikke sett på PC.
+
+## 1.118 (2026-12-12, punkt 197: dimensjoner del 3)
+- **Flytte mellom verdener:** `tnx.mobs.teleport(uid, { x, y, z, frame })` og `tnx.entities.teleport(ref, pos)` flytter et dyr, en NPC eller en entitet med en gang, også til en annen verden. `tnx.subgrids.teleport(id, { x, y, z, frame, yaw, pitch, roll })` setter et kjøretøy på en ny plass, også i en annen verden (det stopper og koblingene slippes; hendelsen `subgrid_teleported` med `from_frame`). Spillere: hendelsene `before_world_change` (kan stoppes) og `player_changed_world`, også på dedikert server.
+- **Egen klokke og kalender:** `clock = { day_length, offset, seasons, season_days }` i `register_dimension`. `tnx.calendar.get(frame)` gir klokka og årstiden i den verdenen (`own_clock = true`), og himmelen i spillet følger den.
+- **Egen himmel:** `sky` kan være en tabell `{ zenith, horizon, ground, fog, light_color, light, sun, moon, stars, clouds }` (`dimensions.info` gir den som `sky_look`).
+- **Verdensgrense:** `border = { radius, x, z }` i `register_dimension`, og `tnx.dimensions.set_border(id eller ramme, border)` mens spillet går (også hovedverdenen, lagres med verdenen). Spillere går ikke forbi den og kan ikke bygge eller bryte utenfor (serveren sjekker også). `tnx.dimensions.inside_border(pos)`.
+- **Verdener som lages mens spillet går:** `tnx.dimensions.create(def)` (gir rammen; hendelsen `dimension_created` når den kan brukes) og `tnx.dimensions.remove(id)` (hendelsen `dimension_removed`; spillere sendes hjem, mappen slettes). `world_type` og `seed` lar mange verdener dele generator og land. Lagres i world.json (`dimension_state`). Tillatelsen `dimensions.manage`.
+- **Kister og loot i alle verdener:** `containers.*` virker i alle verdener (ikke i kjøretøy), kistene i spillet hører til en verden, og lootkister fylles også i andre verdener.
+- **Retrogen** gjelder alle verdener, ikke bare hovedverdenen.
+- Egenskapene `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen`. Protokoll 34 (`S_DIMENSIONS`, `dimension_state` i `S_WELCOME`). Ingen brudd. Docs: [[docs/Dimensjoner|Dimensjoner]]. Tester: `native/bench/dimension_more_test.cpp`, `game/tools/test_dimension_worlds.gd`. Eksempel: `worlds.lua` i `api_test`.
+
+## 1.117 (2026-12-12, punkt 195: vinduer og HUD del 2)
+- **HUD:** tekst over flere linjer (`\n`, `size` 10-48, `width` der teksten brytes), og tre nye typer i `hud.set`: `icon` (ikonet til en gjenstand eller en tekstur, med tekst ved siden av), `image` (et bilde, `width`/`height`) og `map` (et minikart med `radius` og `markers`; uten `center` følger det spilleren). Tekster kan nå være 400 tegn.
+- **Vinduer:** elementet `graph` (1-4 serier med inntil 240 tall som linjer eller stolper, `min`/`max`, `height`), `side = "left"/"right"` på `ui.open` (det nyeste vinduet på hver side vises samtidig, side om side), og **Shift-klikk** i `slots`: hele stabelen går til første plass som tar den i de andre `slots`-elementene (eller dem i `quick`; `quick = false` slår det av). `ui_move` har `quick = true` da.
+- **Skjerm på en blokk:** `screen = { text, args, face, color, background, size, width, height, align }` i `fx.set` og maskineffekter: en tekst på én side av blokka (skilt, monitor), som byttes ut med `fx.set` igjen og dreies med maskiner som har `rotates`.
+- Egenskapene `hud_rich`, `ui_graph`, `ui_quick_move`, `ui_side_windows` og `fx_screens`. Ingen brudd, ingen ny protokoll (alt går i `S_MOD_UI` som før). Docs: [[docs/HUD-og-innstillinger|HUD og innstillinger]], [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Effekter-fra-addons|Effekter fra addons]]. Tester: `native/bench/ui_rich_test.cpp`, `game/tools/test_addon_rich.gd`. Demo: `/api_test_hud2`, `/api_test_graph`, `/api_test_bscreen`. Ikke sett på PC.
+
+## 1.116 (2026-12-12, punkt 198: finne genererte strukturer fra Lua)
+- **`tnx.structures.find(x, z, radius [, filter])`** og **`tnx.structures.nearest(x, z [, filter])`**: hvor generatoren setter ut landsbyer, hvelv og andre strukturer med `placement`, nærmeste først, med `id`, `mod`, `kind` (`village`, `vault`, `cave`, `underground`, `surface`), anker, `rotation`, `distance` og delene (husene eller rommene). Filter `id`, `mod`, `limit`, `pieces`, og `radius` for `nearest`.
+- Svaret er generatorens plan, så det virker også der ingen chunk er laget ennå, og i andre verdener. Et søk ser på høyst 20 000 ruter.
+- Egenskapen `structure_find`. Ingen brudd. Docs: [[docs/Strukturer-fra-Lua|Strukturer fra Lua]]. Test: `native/bench/structure_find_test.cpp`. Demo: `/api_test_structures`. Ikke sett på PC.
+
+## 1.115 (2026-12-12, punkt 196: addonkommandoer uten juks)
+- **`public = true`** på `register_command`: kommandoen er ikke juks. Alle spillere kan bruke den, også i survival uten juks og på en dedikert server der de ikke er admin. Konsollen åpnes da også uten juks, med bare de offentlige kommandoene og `help`. Serveren sjekker selv.
+- Juks (`give`, `time` osv.) og addonkommandoer uten `public` virker som før.
+- Egenskapen `public_commands`. Ingen brudd. Docs: «Kommandoer uten juks» i `docs/Juks.md`. Test: `game/tools/test_cheats.gd`. Demo: `/api_test_where`. Ikke sett på PC.
+
+## 1.114 (2026-12-12, punkt 194: maskiner med retning og egne tilstander)
+- **`rotates = true`** i `register_machine`: de dreide variantene av blokka (`id_rw`, `id_rn`, `id_re`) er samme maskin, så spilleren setter den ned med forsiden mot seg. Blokka må ha `rotates = true`. Ikke sammen med `multiblock`.
+- **Kubeblokker med `rotates`**: spillet lager nå dreide varianter også for vanlige kuber (før bare modeller), med teksturene `front`, `back`, `left` og `right` som følger retningen.
+- **`sides`** på buffere og plasser (`front`, `back`, `left`, `right`, `top`, `bottom`): hvilke sider et typet nett eller transport kan nå dem fra. Sidene dreies med maskina.
+- Nett- og signalnoden på en dreid maskin dreies med (porter, `in`/`out`, inntak, utløp). `rotates = true` på `register_grid_node` og `register_signal_node` gjør det samme uten maskin.
+- **Egne tilstander:** `states = { ... }` (1 til 8) i `register_machine` og **`tnx.machines.set_state(x, y, z, state [, reason])`** (bare addonen som eier maskina). Maskina står i tilstanden til den tømmes; `fx` kan ha egne tilstander som nøkler. Lagres som `custom`/`custom_reason` i `tnx:machine`.
+- Effektene til en dreid maskin dreies med blokka. `machines.info` gir `turn`, `facing`, `custom` og `sides` per buffer; `machines.types` gir `rotates` og `states`.
+- Egenskapene `machine_facing` og `machine_states`. Ingen brudd. Docs: «Retning og egne tilstander» i `docs/Maskiner-og-produksjon.md`. Test: `native/bench/machine_facing_test.cpp`. Demo: `/api_test_facing`, `/api_test_fault`. Ikke sett på PC.
+
+## 1.113 (2026-12-12, punkt 191: serveren sjekker bevegelsen)
+- **Bevegelsessjekken på dedikert server** (anti-juks steg 3): fart (budsjett), fly (overlevelse) og gjennom vegger. Spilleren flyttes tilbake med `S_MOVE` (protokoll 33). `cheat_suspected` kan ha `kind` `speed`, `fly` og `noclip`. Regelen `anticheat_air_grace`.
+- **`players.push(player, { x, y, z })`**: dytter spilleren med en fart (blokker per sekund, -100 til 100 per akse), i enspiller og på dedikert server. Sjekken vet om dyttet.
+- **`players.exempt(player, kinds, seconds)`**: `speed`, `fly`, `noclip` eller `all` i opptil 600 sekunder (0 avslutter). Gjør bare noe på dedikert server.
+- Begge trenger `players.move`. Egenskapen `player_movement`. Ingen brudd. Docs: [[docs/Anti-juks|Anti-juks]]. Test: `tools/test_server_movement.sh` (addonen `tests/fixtures/addons_mp/movetest`). Ikke sett på PC.
+
+## 1.112 (2026-12-12, punkt 191: serveren eier helsa)
+- **Helse, sult og pust på dedikert server** (anti-juks steg 4): serveren regner skaden selv, så `before_player_damage` kommer for all skade også der (fall, lava, drukning, sult, slag), med spillerens id. `players.list` og `entities.get("player:N")` har tallene fra serveren, og `players.list` har også `dead` og `spawn`.
+- **`before_player_death`** `{ player, cause, x, y, z, frame, keep_inventory, health, attacker_id? }`: før spilleren dør. `{ cancel = true }` redder hen med `health` (standard 1, kan endres med `change`); `{ change = { keep_inventory = true } }` lar hen beholde inventaret. Død i tomrommet kan ikke stoppes.
+- **`player_respawned`** `{ player, x, y, z, frame }` og **`players.set_spawn(player, { x, y, z [, frame] })`** (`nil` fjerner stedet; tillatelsen `players.move`). Stedet går foran senga.
+- **`player_died`** har nå `x, y, z, frame, keep_inventory`. På dedikert server sendes den av serveren, ikke klienten.
+- Regelen **`respawn_delay`** (sekunder, 0 til 300): dødsskjermen venter så lenge.
+- Protokoll 32: `S_VITALS` «state» og «hurt», `C_RESPAWN`. Egenskapen `player_life`. Ingen brudd. Docs: [[docs/Anti-juks|Anti-juks]], [[docs/Survival|Survival]]. Test: `tools/test_server_vitals.sh` (addonen `tests/fixtures/addons_mp/lifetest`). Ikke sett på PC.
+
+## 1.111 (2026-12-12, punkt 166 steg 4: koblinger og ledd)
+- **Koblingspunkter:** `subgrids.add_coupler(id, name, { x, y, z, kind })`, `subgrids.remove_coupler`, `subgrids.couplers(id)`.
+- **`subgrids.couple(a, coupler_a, b, coupler_b, { joint, range, length })`** med leddene `rigid`, `hinge` og `chain` (på en bane følger vognene på samme bane), `subgrids.decouple`, `subgrids.couplers_near` og `subgrids.train`. Den som kjøres, drar gruppen; en kropps `push` flytter også det den drar. Treffer én boks en blokk, stopper hele gruppen (`by` i `subgrid_stopped`/`subgrid_path_blocked`).
+- Hendelsene **`subgrid_coupled`**, **`subgrid_decoupled`** og **`subgrid_coupling_stretched`**. Koblingene lagres i `couplings.json`.
+- Rettet (punkt 204, ingen API-endring): banekurven dypper ikke under punktene der flat bane går over i stigning, `velocity` er 0 når et kjøretøy på bane er stoppet fra en hendelse, og `yaw` på bane holder seg mellom -180 og 180.
+- Egenskapen `subgrid_couple`. Ingen brudd. Docs: «Koblinger og ledd» i `docs/Kjoretoyfysikk.md`. Test: `native/bench/subgrid_couple_test.cpp`. Demo: `/api_test_couple`, `/api_test_trailer`. Ikke sett på PC.
+## 1.110 (2026-12-12, punkt 193: hele inventaret fra Lua)
+- **Lese hver plass:** `inventory.list(player)` gir `{ size, selected, slots, equipment, weight }`, `inventory.get(player, slot)` én stabel, `inventory.get_state(player, slot [, type])` tilstanden på en stabel. `slot` er et tall fra 1 (1-9 er hotbaren) eller id-en til en utstyrsplass.
+- **Endre hver plass** (`players.items`): `inventory.move(player, from, to [, count])` (tom plass, oppå lik stabel, eller bytte når hele stabelen flyttes; utstyr tar bare det som hører hjemme der), `inventory.take_slot`, `inventory.set_slot` (også tømme med `nil`), `inventory.set_slot_data`, `inventory.set_slot_state`, `inventory.select` (plassen i hånden).
+- **Bærevekt:** feltet `weight` på gjenstander (standard 1, også i `modify_item`) og `inventory.weight(player)`. Motoren gjør ingenting med vekten selv.
+- Virker på dedikert server: serveren endrer sin kopi og regnskapet først og sender `S_INV_OP` av slaget `slot` (protokoll 31). `set_held_data` flytter nå også tingen i regnskapet til den nye stabeltypen (før kunne det gi en unødvendig retting).
+- Egenskapene `inventory_slots` og `carry_weight`. Docs: [[docs/Inventar-fra-Lua|Inventar fra Lua]]. Test: `game/tools/test_inventory_slots.gd`, `tools/test_server_inventory.sh`. Ikke sett på PC.
+
+## 1.109 (2026-12-12, punkt 192: høyreklikk på NPC-er og entiteter)
+- Hendelsene **`npc_used`** (`player, id, uid, type, item, count, x, y, z, frame, name`) og **`ent_used`** (samme, med `kind` i stedet for `type`): en spiller høyreklikket en NPC eller en entitet av et slag fra `register_entity_kind`. `item` er det spilleren holder (`""` for tom hånd). Når en addon lytter, gjør klikket ikke noe annet (ingen spising eller bygging), som `mob_used`. Gir samtale, NPC-butikk og temming med klikk.
+- Et klikk på en NPC eller en entitet gir ikke lenger `mob_used` (det gjorde det i 1.105–1.108). Uten lytter på `npc_used`/`ent_used` gjør klikket det det ellers gjør.
+- Virker på dedikert server: klienten sender klikket (`C_USE_MOB`) bare når serveren har lyttere på den rollen (`gates` `npc_use`, `ent_use`), og serveren sender rollen i `S_MOB_ADD` (protokoll 30). Serveren sjekker avstand og verden og bruker sin egen kopi av inventaret.
+- Eieren står ikke i hendelsen: bruk `entities.owner("npc:" .. id)` eller `entities.owner("ent:" .. id)`.
+- Egenskapene `npc_use` og `ent_use`. Docs: [[docs/NPC-API|NPC API]], [[docs/Entitetsslag|Entitetsslag]]. Test: `game/tools/test_npc_use.gd`. Demo: høyreklikk `api_test_npc` og `api_test_robot` (`talk.lua`). Ikke sett på PC.
+
 ## 1.108 (2026-12-12, punkt 188: huler og biomer fra addoner)
 - **Strukturer og hvelv ser addon-huler:** `"where": "cave"` og hvelvenes ramper regner med hulene fra `register_cave`. En åpen addon-hule er et sted å stå; en fylt (vann, lava, innsjø under vannflaten) unngås som lava.
 - **32 addon-huler per verden** (var 8) og **16 per addon** (var 8).

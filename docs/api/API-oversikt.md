@@ -2,7 +2,7 @@
 
 Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
 
-**Versjon nå: 1.161** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 262 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+**Versjon nå: 1.162** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 263 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
 
 ## Hvor står hva
 | Du vil | Les |
@@ -77,6 +77,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Dekning og flokkplassering for dyr, NPC-er og entiteter (`mobs.find_cover`, `mobs.flank`) | [[docs/Dekning-og-flokk\|Dekning og flokk]] | 1.131 | `mob_cover`, `mob_flank` | F28, A24 |
 | Eget utseende per dyr/NPC, entiteter som bygger, gjenoppliving av døde NPC-er og entiteter | [[docs/Utseende-og-bygging\|Utseende og bygging]] | 1.130 | `mob_look`, `ent_build`, `ent_respawn` | F27, A15 |
 | Dyreliv: unger, vekst, melk og ull med verktøy, egg som klekkes, temperatur, kulde, flokk og drops etter størrelse | [[docs/Dyreliv\|Dyreliv]] | 1.160 | `mob_life` | punkt 310 |
+| Dyr bytter hud når et produkt er tomt (`empty_look`: klippet sau), `textures` og `tints` i dyrets utseende | [[docs/Dyreliv\|Dyreliv]] | 1.161 | `mob_empty_look` | punkt 312 |
 | Dytt og tilbakeslag på dyr, NPC-er og entiteter, stråler som treffer dyr og spillere, treffsoner i spillerens slag | [[docs/Dytt-og-treffsoner\|Dytt og treffsoner]] | 1.129 | `entity_push`, `raycast_entities`, `melee_zones` | F21, F22, F30 |
 | Prosjektiler, treffsoner og seter (sikte, ri, førerplass) | [[docs/Prosjektiler-og-seter\|Prosjektiler og seter]] | 1.68 | `projectiles`, `hitzones`, `seats` | F21, F27, F30, F47 |
 | Væsker og gass | [[docs/Væsker-og-gass\|Væsker og gass]] | 1.0, 1.39, 1.122 | `fluids`, `shared_fluids` | F39 |
@@ -89,7 +90,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Anti-juks på dedikert server: serveren eier inventaret, regnskap med datablokk og slitasje, crafting-sjekk, gravetid, drops på serveren, kommandoer og modus på serveren, utkasting | [[docs/Anti-juks\|Anti-juks]] | 1.94, 1.97 | | |
 | Trådløse signaler (kanal, rekkevidde, forsinkelse) | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.73 | `wireless` | F40 |
 | 1.74 | Dra-plasser i vinduer: elementet `slots`, hendelsen `ui_move` |
-| Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56, 1.114, 1.125, 1.158, 1.161 | `machines`, `fuel_drive`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual`, `machine_facing`, `machine_states`, `machine_screen`, `machine_capacity` | F43, F45 |
+| Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56, 1.114, 1.125, 1.158, 1.162 | `machines`, `fuel_drive`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual`, `machine_facing`, `machine_states`, `machine_screen`, `machine_capacity` | F43, F45 |
 | Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124 | `multiblocks`, `multiblock_frames` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
@@ -382,7 +383,8 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.158 | `screen = false` på maskiner (eget vindu, ingen blokkskjerm), `inventory = "all"` (hele inventaret plass for plass i vinduer), inventarplasser følger spilleren, maskinplasser tar så mye som får plass ([[docs/Vinduer-fra-addons\|Vinduer fra addons]], [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.159 | Strukturverktøyet runde 2: `requires` i strukturer, id uten addon, eget vindu (tasten K) med markørliste ([[docs/Strukturverktoy\|Strukturverktøy]]) |
 | 1.160 | Dyreliv: `life` på dyr (unger, vekst, produkter, egg, temperatur), atferden `herd`, `size` på drops, `hatch` og `leftover` på gjenstander |
-| 1.161 | `capacity` i `machines.configure`: egne kapasiteter per maskin, også for trakter, nett og vinduets maskinplasser ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
+| 1.161 | Klippet sau med egen hud: `empty_look` på et produkt i `life.products`, `textures` og `tints` i dyrets utseende |
+| 1.162 | `capacity` i `machines.configure`: egne kapasiteter per maskin, også for trakter, nett og vinduets maskinplasser ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

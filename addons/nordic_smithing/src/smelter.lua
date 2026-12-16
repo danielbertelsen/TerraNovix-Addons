@@ -106,7 +106,7 @@ function M.gate(x, y, z)
 end
 
 -- Room in the input from the size of the box (Daniel 16-12): a small smelter 16 (also before it is built), a middle one (8 cells or more inside,
--- 2x2x2) 32, a 3x3x3 64. The machine's own capacity (API 1.161).
+-- 2x2x2) 32, a 3x3x3 64. The machine's own capacity (API 1.162).
 function M.input_for(volume)
     volume = volume or 1
     return volume >= 27 and 64 or volume >= 8 and 32 or 16

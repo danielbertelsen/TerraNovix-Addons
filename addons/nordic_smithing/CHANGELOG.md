@@ -1,5 +1,13 @@
 # Nordic Smithing: endringer
 
+## 0.4.0 (krever API 1.161, core 0.21.0)
+Daniels ønsker 16-12.
+- **Større smelteverk, større inngang:** 16 i et lite (og før det er bygget), 32 fra 2×2×2 (8 celler inni) og 64 i et 3×3×3. Bruker kapasitet per maskin i core (`machines.configure{ capacity }`, API 1.161).
+- **Tappekran** (`nordic_smithing:smelter_tap`, 2 smelteverksmurstein + 1 jernbarre): settes i en sidevegg i stedet for en murstein (teller som vegg). Den tapper flytende metall fra tanken, det metallet det er mest av, ned i en støpebenk. Høyreklikk stenger og åpner den.
+- **Støpebenk** (`nordic_smithing:casting_basin`, 5 smelteverksmurstein): står rett utenfor kranen, i samme høyde eller én blokk lavere. Høyreklikk med en **barreform** (`nordic_smithing:ingot_mould`, 3 leire) for å legge den i. Metallet helles i 2 s og kjøles i 3 s, så ligger det en barre i benken: høyreklikk med tom hånd for å ta den. Formen blir liggende, så neste barre helles av seg selv. Tom hånd på en tom benk gir formen tilbake. Brytes benken, får du formen og en ferdig barre.
+- Plassholderteksturer for kran, benk og form (GPT lager de ekte).
+- Tester: motortesten setter en kran i veggen på et 3×3×3, en benk under, legger i formen og får jernbarrer, også at en stengt kran ikke tapper. Ikke spilltestet.
+
 ## 0.3.0 (krever API 1.158, core 0.18.0)
 Etter Daniels spilltest 16-12.
 - **Høyreklikk på kontrollen åpner smievinduet med en gang** (`screen = false`, API 1.158), ikke spillets lange blokkskjerm først.

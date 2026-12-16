@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "_kommentar": "Dyrene i basespillet (steg 1 av mobs). Alt er første gjetning og skal stilles inn ved å spille. Hvert dyr: type (passive = fredelig, hostile = fiendtlig), health, width/height (blokker), speed (gange) og chase_speed (flukt/jakt), habitat (biomes, group = flokkstørrelse, weight = hvor ofte det velges, water + min_depth for vanndyr), behaviors (prioritert liste, første som passer kjøres: flee, attack_melee, wander, swim), drops (item, chance, min, max) og parts (plassholdermodell av bokser: size, pos eller pivot, color, anim = leg_a, leg_b, head, tail, wing). Fiendtlige angriper ikke før de er skadet (when: provoked). En mod kan legge til nye dyr og endre disse med mobs.json eller tnx.register_mob. Se docs/Mobs.md.",
+  "_kommentar": "Dyrene i basespillet (steg 1 av mobs). Alt er første gjetning og skal stilles inn ved å spille. Hvert dyr: type (passive = fredelig, hostile = fiendtlig), health, width/height (blokker), speed (gange) og chase_speed (flukt/jakt), habitat (biomes, group = flokkstørrelse, weight = hvor ofte det velges, water + min_depth for vanndyr), behaviors (prioritert liste, første som passer kjøres: flee, attack_melee, hunt, avoid, herd, wander, swim), drops (item, chance, min, max; size: true = ganges med dyrets størrelse), life (unger, vekst, melk, ull, egg og kulde, se docs/Dyreliv.md) og parts (plassholdermodell av bokser: size, pos eller pivot, color, anim = leg_a, leg_b, head, tail, wing). Fiendtlige angriper ikke før de er skadet (when: provoked). En mod kan legge til nye dyr og endre disse med mobs.json eller tnx.register_mob. Se docs/Mobs.md.",
   "mobs": [
     {
       "id": "base:chicken",
-      "model": {"id":"base:chicken","scale":1,"walk_speed":1.5,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit"}},
+      "model": {"id": "base:chicken", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
       "type": "passive",
       "health": 4,
       "width": 0.4,
@@ -12,8 +12,9 @@
       "speed": 1.5,
       "chase_speed": 3.4,
       "habitat": {"biomes": ["base:plains", "#forest", "base:swamp"], "group": [2, 4], "weight": 3},
-      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 4}, {"do": "wander", "idle": [2, 6], "radius": 6}],
-      "drops": [{"item": "base:feather", "chance": 1.0, "min": 0, "max": 2}, {"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 1}],
+      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 4}, {"do": "avoid", "from": ["base:badger", "base:bear"], "range": 6}, {"do": "herd", "radius": 10, "spread": 3}, {"do": "wander", "idle": [2, 6], "radius": 6}],
+      "drops": [{"item": "base:feather", "chance": 1.0, "min": 0, "max": 2}, {"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 1, "size": true}],
+      "life": {"food": ["base:wheat_seeds"], "love_seconds": 30, "cooldown": 240, "grow_seconds": 900, "baby_scale": 0.4, "litter": [1, 1], "crowd": 12, "comfort": [12, 26], "comfort_span": 12, "comfort_min": 0.1, "lay": {"item": "base:egg", "seconds": [300, 600]}},
       "parts": [
         {"size": [0.043, 0.267, 0.049], "pivot": [-0.083, 0.282, 0.027], "color": "#ca8547", "anim": "leg_a", "texture": "base:mob_skin"},
         {"size": [0.023, 0.024, 0.092], "pivot": [-0.083, 0.282, 0.027], "color": "#ca8547", "anim": "leg_a", "offset": [-0.03, -0.258, -0.047], "rot": [0, 28, 0]},
@@ -54,7 +55,7 @@
     },
     {
       "id": "base:cow",
-      "model": {"id":"base:cow","scale":1,"walk_speed":1.6,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit"}},
+      "model": {"id": "base:cow", "scale": 1, "walk_speed": 1.6, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
       "type": "passive",
       "color_variation": {"value": 0.14, "hue": 0.015},
       "health": 10,
@@ -63,8 +64,9 @@
       "speed": 1.6,
       "chase_speed": 3.2,
       "habitat": {"biomes": ["base:plains", "#forest"], "group": [2, 4], "weight": 3},
-      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 5}, {"do": "wander", "idle": [3, 9], "radius": 8}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 3}, {"item": "base:leather", "chance": 1.0, "min": 0, "max": 2}],
+      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 5}, {"do": "avoid", "from": ["base:bear"], "range": 7}, {"do": "herd", "radius": 14, "spread": 5}, {"do": "wander", "idle": [3, 9], "radius": 8}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 2, "max": 3, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 2, "size": true}],
+      "life": {"food": ["base:wheat"], "love_seconds": 30, "cooldown": 300, "grow_seconds": 1200, "baby_scale": 0.5, "litter": [1, 1], "crowd": 12, "comfort": [4, 24], "comfort_span": 16, "comfort_min": 0.25, "products": [{"id": "milk", "tool": "base:bucket", "give": "base:milk_bucket", "count": [1, 1], "take_tool": true, "seconds": 480}]},
       "parts": [
         {"size": [0.142, 0.722, 0.167], "pivot": [-0.27, 0.76, -0.48], "color": "#f0e6d6", "anim": "leg_a", "texture": "base:mob_fur"},
         {"size": [0.192, 0.361, 0.225], "pivot": [-0.27, 0.76, -0.48], "color": "#78513e", "anim": "leg_a", "texture": "base:mob_fur", "offset": [0, 0, -0.014]},
@@ -115,7 +117,7 @@
     },
     {
       "id": "base:pig",
-      "model": {"id":"base:pig","scale":1,"walk_speed":1.5,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit"}},
+      "model": {"id": "base:pig", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
       "type": "passive",
       "health": 10,
       "width": 0.9,
@@ -123,8 +125,9 @@
       "speed": 1.5,
       "chase_speed": 3.2,
       "habitat": {"biomes": ["#forest", "base:swamp", "base:plains"], "group": [2, 3], "weight": 3},
-      "behaviors": [{"do":"flee","when":"hurt","seconds":5},{"do":"avoid","from":["base:bear"],"range":6},{"do":"wander","idle":[3,8],"radius":7}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 3}],
+      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 5}, {"do": "avoid", "from": ["base:bear"], "range": 6}, {"do": "herd", "radius": 12, "spread": 4}, {"do": "wander", "idle": [3, 8], "radius": 7}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 2, "max": 3, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 1, "size": true}],
+      "life": {"food": ["base:berries", "base:apple"], "love_seconds": 30, "cooldown": 300, "grow_seconds": 1200, "baby_scale": 0.5, "litter": [1, 2], "crowd": 12},
       "parts": [
         {"size": [0.184, 0.318, 0.202], "pivot": [-0.281, 0.347, -0.325], "color": "#e9a5ab", "anim": "leg_a", "texture": "base:mob_skin"},
         {"size": [0.2, 0.084, 0.22], "pivot": [-0.281, 0.347, -0.325], "color": "#9f5869", "anim": "leg_a", "offset": [0, -0.263, -0.018]},
@@ -165,7 +168,7 @@
     },
     {
       "id": "base:sheep",
-      "model": {"id":"base:sheep","scale":1,"walk_speed":1.5,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit"}},
+      "model": {"id": "base:sheep", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
       "type": "passive",
       "color_variation": {"value": 0.14, "hue": 0.015},
       "health": 8,
@@ -174,8 +177,9 @@
       "speed": 1.5,
       "chase_speed": 3.2,
       "habitat": {"biomes": ["base:plains", "base:tundra", "base:peaks"], "group": [2, 4], "weight": 3},
-      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 5}, {"do": "wander", "idle": [3, 9], "radius": 8}],
-      "drops": [{"item": "base:wool", "chance": 1.0, "min": 1, "max": 1}, {"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 2}],
+      "behaviors": [{"do": "flee", "when": "hurt", "seconds": 5}, {"do": "avoid", "from": ["base:bear"], "range": 7}, {"do": "herd", "radius": 14, "spread": 4}, {"do": "wander", "idle": [3, 9], "radius": 8}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 2, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 1, "size": true}],
+      "life": {"food": ["base:wheat"], "love_seconds": 30, "cooldown": 300, "grow_seconds": 1200, "baby_scale": 0.5, "litter": [1, 1], "crowd": 12, "comfort": [0, 20], "comfort_span": 16, "comfort_min": 0.25, "products": [{"id": "wool", "tool": "base:shears", "give": "base:wool", "count": [1, 3], "seconds": 900, "death_drop": 1}], "cold": {"below": -5, "chance_per_minute": 0.02, "unless": "wool", "unless_above": 0.5}},
       "parts": [
         {"size": [0.129, 0.697, 0.142], "pivot": [-0.255, 0.734, -0.359], "color": "#89725f", "anim": "leg_a", "texture": "base:mob_skin"},
         {"size": [0.153, 0.103, 0.177], "pivot": [-0.255, 0.734, -0.359], "color": "#3b3230", "anim": "leg_a", "offset": [0, -0.631, -0.017]},
@@ -226,7 +230,7 @@
     },
     {
       "id": "base:bear",
-      "model": {"id":"base:bear","scale":1,"walk_speed":1.8,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit","attack":"Swipe"}},
+      "model": {"id": "base:bear", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Swipe"}},
       "type": "hostile",
       "health": 30,
       "width": 1.1,
@@ -234,8 +238,9 @@
       "speed": 1.8,
       "chase_speed": 4.6,
       "habitat": {"biomes": ["#forest", "base:tundra"], "group": [1, 1], "weight": 1},
-      "behaviors": [{"do":"attack_melee","when":"provoked","damage":6,"range":1.9,"cooldown":1.3,"chase_range":24,"give_up":12},{"do":"hunt","prey":["base:pig"],"chase_range":8,"range":1.25,"damage":2,"cooldown":1.9},{"do":"wander","idle":[4,12],"radius":8}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 2, "max": 4}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 3}],
+      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 6, "range": 1.9, "cooldown": 1.3, "chase_range": 24, "give_up": 12}, {"do": "hunt", "prey": ["base:pig"], "chase_range": 8, "range": 1.25, "damage": 2, "cooldown": 1.9}, {"do": "wander", "idle": [4, 12], "radius": 8}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 3, "max": 5, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 2, "max": 3, "size": true}],
+      "life": {"food": ["base:raw_meat", "base:berries"], "love_seconds": 30, "cooldown": 900, "grow_seconds": 2400, "baby_scale": 0.5, "litter": [1, 1], "crowd": 3},
       "parts": [
         {"size": [0.207, 0.788, 0.239], "pivot": [-0.347, 0.826, -0.467], "color": "#654635", "anim": "leg_a", "texture": "base:mob_fur"},
         {"size": [0.315, 0.399, 0.322], "pivot": [-0.347, 0.826, -0.467], "color": "#594030", "anim": "leg_a", "texture": "base:mob_fur", "offset": [0, 0, -0.027]},
@@ -291,7 +296,7 @@
     },
     {
       "id": "base:shark",
-      "model": {"id":"base:shark","scale":1,"walk_speed":2.2,"animations":{"idle":"Idle","swim":"Swim","walk":"Swim","run":"Swim","hurt":"Hit","attack":"Bite"}},
+      "model": {"id": "base:shark", "scale": 1, "walk_speed": 2.2, "animations": {"idle": "Idle", "swim": "Swim", "walk": "Swim", "run": "Swim", "hurt": "Hit", "attack": "Bite"}},
       "type": "hostile",
       "water": true,
       "health": 24,
@@ -300,8 +305,9 @@
       "speed": 2.2,
       "chase_speed": 6.0,
       "habitat": {"biomes": ["base:ocean", "base:coast"], "water": true, "min_depth": 4, "group": [1, 1], "weight": 1},
-      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 5, "range": 1.8, "cooldown": 1.1, "chase_range": 28, "give_up": 10}, {"do": "swim", "radius": 14}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 3}],
+      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 5, "range": 1.8, "cooldown": 1.1, "chase_range": 28, "give_up": 10}, {"do": "hunt", "prey": ["base:chicken", "base:cow", "base:pig", "base:sheep", "base:moose"], "chase_range": 10, "range": 1.3, "damage": 4, "cooldown": 1.4}, {"do": "swim", "radius": 14}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 2, "max": 3, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 1, "size": true}],
+      "life": {"food": ["base:raw_meat"], "love_seconds": 30, "cooldown": 900, "grow_seconds": 2400, "baby_scale": 0.5, "litter": [1, 1], "crowd": 3},
       "parts": [
         {"size": [0.454, 0.267, 0.774], "pos": [0, 0.36, -0.095], "color": "#5f7582", "texture": "base:mob_shark_skin"},
         {"size": [0.367, 0.228, 0.527], "pos": [0, 0.355, 0.291], "color": "#5f7582", "texture": "base:mob_shark_skin"},
@@ -352,7 +358,7 @@
     },
     {
       "id": "base:badger",
-      "model": {"id":"base:badger","scale":1,"walk_speed":1.8,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit","attack":"Bite"}},
+      "model": {"id": "base:badger", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Bite"}},
       "type": "hostile",
       "health": 12,
       "width": 0.6,
@@ -360,8 +366,9 @@
       "speed": 1.8,
       "chase_speed": 4.4,
       "habitat": {"biomes": ["#forest", "base:plains", "base:desert"], "group": [1, 2], "weight": 2},
-      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 3, "range": 1.4, "cooldown": 0.9, "chase_range": 18, "give_up": 10}, {"do": "wander", "idle": [3, 8], "radius": 6}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 2}, {"item": "base:leather", "chance": 0.5, "min": 1, "max": 1}],
+      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 3, "range": 1.4, "cooldown": 0.9, "chase_range": 18, "give_up": 10}, {"do": "hunt", "prey": ["base:chicken"], "chase_range": 7, "range": 1.0, "damage": 2, "cooldown": 1.4}, {"do": "wander", "idle": [3, 8], "radius": 6}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 1, "max": 1, "size": true}, {"item": "base:leather", "chance": 0.7, "min": 1, "max": 1, "size": true}],
+      "life": {"food": ["base:berries"], "love_seconds": 30, "cooldown": 600, "grow_seconds": 1500, "baby_scale": 0.5, "litter": [1, 1], "crowd": 4},
       "parts": [
         {"size": [0.139, 0.218, 0.162], "pivot": [-0.198, 0.247, -0.262], "color": "#2e2d31", "anim": "leg_a", "texture": "base:mob_fur"},
         {"size": [0.166, 0.075, 0.186], "pivot": [-0.198, 0.247, -0.262], "color": "#2e2d31", "anim": "leg_a", "offset": [0, -0.172, -0.033]},
@@ -407,7 +414,7 @@
     },
     {
       "id": "base:moose",
-      "model": {"id":"base:moose","scale":1,"walk_speed":1.9,"animations":{"idle":"Idle","walk":"Walk","run":"Run","hurt":"Hit","attack":"Charge"}},
+      "model": {"id": "base:moose", "scale": 1, "walk_speed": 1.9, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Charge"}},
       "type": "hostile",
       "health": 28,
       "width": 1.1,
@@ -415,8 +422,9 @@
       "speed": 1.9,
       "chase_speed": 4.8,
       "habitat": {"biomes": ["base:tundra", "#forest", "base:swamp"], "group": [1, 1], "weight": 1},
-      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 5, "range": 2.0, "cooldown": 1.4, "chase_range": 24, "give_up": 12}, {"do": "wander", "idle": [4, 12], "radius": 9}],
-      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 2, "max": 4}, {"item": "base:leather", "chance": 1.0, "min": 1, "max": 2}],
+      "behaviors": [{"do": "attack_melee", "when": "provoked", "damage": 5, "range": 2.0, "cooldown": 1.4, "chase_range": 24, "give_up": 12}, {"do": "herd", "radius": 16, "spread": 6}, {"do": "wander", "idle": [4, 12], "radius": 9}],
+      "drops": [{"item": "base:raw_meat", "chance": 1.0, "min": 3, "max": 5, "size": true}, {"item": "base:leather", "chance": 1.0, "min": 2, "max": 3, "size": true}],
+      "life": {"food": ["base:apple", "base:wheat"], "love_seconds": 30, "cooldown": 900, "grow_seconds": 2400, "baby_scale": 0.5, "litter": [1, 1], "crowd": 6},
       "parts": [
         {"size": [0.125, 1.19, 0.14], "pivot": [-0.29, 1.24, -0.49], "color": "#988471", "anim": "leg_a", "texture": "base:mob_fur"},
         {"size": [0.205, 0.65, 0.235], "pivot": [-0.29, 1.24, -0.49], "color": "#533a2e", "anim": "leg_a", "texture": "base:mob_fur"},

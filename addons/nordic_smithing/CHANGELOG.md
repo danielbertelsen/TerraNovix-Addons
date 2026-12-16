@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.2.1 (krever API 1.135)
+- Rettet: spøkelsesblokkene ble stående når kontrolleren ble revet. Nå forsvinner de med en gang kontrolleren brytes, og en sjekk to ganger i sekundet fjerner tegninger der kontrolleren er borte på annen måte.
+
 ## 0.2.0 (krever API 1.135)
 Etter Daniels første spilltest: han så ikke om smelteverket var bygget, visste ikke hvordan det skulle bygges, og vinduet var rotete.
 - **Byggehjelp med spøkelsesblokker** (API 1.57): høyreklikk på en kontroll som ikke er bygget, så vises boksen for 1×1×1 som gjennomsiktige murstein bak kontrollen (sett fra deg). Knapper for 1×1×1, 2×2×2 og 3×3×3, «Skjul» og «Bygg med murstein fra sekken». Røde blokker står i veien. Tegningen forsvinner når boksen er ferdig.

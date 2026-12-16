@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 SKJEMA_FIL = Path(__file__).resolve().parent.parent / "game" / "data" / "screens" / "schema.json"
-KJERNE = ["main_menu", "pause_menu", "death_screen", "inventory", "hud", "settings", "world_select", "world_create", "addons", "server_select", "cheat_menu"]
+KJERNE = ["main_menu", "pause_menu", "death_screen", "inventory", "hud", "settings", "world_select", "world_create", "addons", "server_select", "cheat_menu", "structure_tool"]
 BILDER = (".png", ".jpg", ".jpeg", ".webp")
 _skjema = None
 

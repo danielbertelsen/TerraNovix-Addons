@@ -14,6 +14,8 @@
     {"id": "base:stone_bricks_slab", "type": "process", "ingredients": [{"item": "base:stone_bricks", "count": 3}], "result": {"item": "base:stone_bricks_slab", "count": 6}},
     {"id": "base:stone_bricks_stair", "type": "process", "ingredients": [{"item": "base:stone_bricks", "count": 6}], "result": {"item": "base:stone_bricks_stair", "count": 4}},
     {"id": "base:stone_brick_wall", "type": "process", "ingredients": [{"item": "base:stone_bricks", "count": 6}], "result": {"item": "base:stone_brick_wall", "count": 6}},
+    { "id": "base:bucket", "type": "shaped", "pattern": ["I I", " I "], "key": { "I": "base:iron_ingot" }, "result": { "item": "base:bucket" } },
+    { "id": "base:shears", "type": "shaped", "station": "hand", "pattern": [" I", "I "], "key": { "I": "base:iron_ingot" }, "result": { "item": "base:shears" } },
     { "id": "base:ladder", "type": "shaped", "station": "hand", "pattern": ["S S", "SSS", "S S"], "key": { "S": "base:stick" }, "result": { "item": "base:ladder", "count": 3 } },
     {"id": "base:smelt_glass", "type": "smelting", "input": "base:sand", "time": 8, "result": {"item": "base:glass"}},
     { "id": "base:primitive_axe", "type": "shaped", "pattern": ["PP", " S"], "key": { "P": "base:pebble", "S": "base:stick" }, "result": { "item": "base:primitive_axe" } },

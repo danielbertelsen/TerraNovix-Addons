@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 158
+  "minor": 160
  },
  "functions": {
   "register_animation": {
@@ -3436,7 +3436,9 @@
   "player_clips",
   "structure_extras",
   "machine_screen",
-  "ui_inventory_all"
+  "ui_inventory_all",
+  "structure_requires",
+  "mob_life"
  ],
  "permissions": [
   "world.edit",

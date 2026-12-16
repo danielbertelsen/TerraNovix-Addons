@@ -76,6 +76,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Lyd gjennom vegger (`muffle` på blokker, `sound.muffle`) og tonehøyde (`pitch` i `play_sound` og effekter) | [[docs/Lyd-demping-og-tonehoyde\|Lyd gjennom vegger og tonehøyde]] | 1.132 | `sound_muffle`, `sound_pitch` | F56, A08 |
 | Dekning og flokkplassering for dyr, NPC-er og entiteter (`mobs.find_cover`, `mobs.flank`) | [[docs/Dekning-og-flokk\|Dekning og flokk]] | 1.131 | `mob_cover`, `mob_flank` | F28, A24 |
 | Eget utseende per dyr/NPC, entiteter som bygger, gjenoppliving av døde NPC-er og entiteter | [[docs/Utseende-og-bygging\|Utseende og bygging]] | 1.130 | `mob_look`, `ent_build`, `ent_respawn` | F27, A15 |
+| Dyreliv: unger, vekst, melk og ull med verktøy, egg som klekkes, temperatur, kulde, flokk og drops etter størrelse | [[docs/Dyreliv\|Dyreliv]] | 1.160 | `mob_life` | punkt 310 |
 | Dytt og tilbakeslag på dyr, NPC-er og entiteter, stråler som treffer dyr og spillere, treffsoner i spillerens slag | [[docs/Dytt-og-treffsoner\|Dytt og treffsoner]] | 1.129 | `entity_push`, `raycast_entities`, `melee_zones` | F21, F22, F30 |
 | Prosjektiler, treffsoner og seter (sikte, ri, førerplass) | [[docs/Prosjektiler-og-seter\|Prosjektiler og seter]] | 1.68 | `projectiles`, `hitzones`, `seats` | F21, F27, F30, F47 |
 | Væsker og gass | [[docs/Væsker-og-gass\|Væsker og gass]] | 1.0, 1.39, 1.122 | `fluids`, `shared_fluids` | F39 |

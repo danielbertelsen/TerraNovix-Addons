@@ -4,6 +4,18 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.160 (2026-12-16, punkt 310: dyreliv)
+- **`life` på dyr** (`mobs.json` / `register_mob`): mat som gir unger (`food`, `love_seconds`, `cooldown`, `litter`, `crowd`), vekst (`grow_seconds`, `baby_scale`, `feed_grow`), produkter som høstes med et verktøy (`products`: melk med bøtte, ull med saks), egg (`lay`), temperatur (`comfort`, `comfort_span`, `comfort_min`) og kulde (`cold`). Høyreklikk med maten eller verktøyet går til serveren også uten `mob_used`-lyttere, og gir ingen `mob_used`.
+- **Atferden `herd`** (flokk) før `wander`, og **`size: true`** på en drop (antallet ganges med dyrets størrelse).
+- **`hatch`** på en gjenstand (egg på bakken klekkes) og **`leftover`** på mat (det du får tilbake når den er spist).
+- `mob_killed` kan ha `cause = "cold"`. Egenskapen `mob_life`. Core 0.20.0. Ingen brudd. Docs: [[docs/Dyreliv|Dyreliv]]. Test: `game/tools/test_mob_life.gd`
+
+## 1.159 (2026-12-16, punkt 304: strukturverktøy runde 2)
+- **`requires` i `register_structure` / `structures`:** en liste med addon-id-er. Strukturen hoppes over med en advarsel når en av dem ikke er lastet (`base` teller alltid som lastet). Strukturverktøyet fyller den ut fra blokkene, gjenstandene og komponentene.
+- **Id uten addon:** en struktur-id uten `:` får addonens id foran (`hytte` blir `<addon>:hytte`), så verktøyet kan eksportere bare navnet.
+- **Strukturverktøyet** har fått eget vindu (tasten K, oppsettet `structure_tool` som data) med markørliste («Slett» per linje og «Slett alle»), og en gjennomsiktig boks og markørene vises i verden. Fanen Struktur i juksmenyen er borte. Nye kommandoer `struct markat` og `struct unmark <nr|all>`.
+- Egenskapen `structure_requires`. Core 0.19.0. Ingen brudd. Tester: `native/bench/structure_extras_test.cpp`, `game/tools/test_structure_tool.gd`
+
 ## 1.158 (2026-12-16, punkt 305 og 306: eget maskinvindu og hele inventaret i vinduer)
 - **`screen = false` i `register_machine`** (punkt 305): addonen har sitt eget vindu for maskinen. Et høyreklikk åpner da ikke spillets blokkskjerm, og klikket brukes opp (ingen blokk settes mot maskinen), så addonen åpner vinduet sitt i `block_used`. Sikteinfoen vises som før. Står i `machines.types()` og nettkatalogen. Egenskapen `machine_screen`.
 - **`inventory = "all"` på `slots`** (punkt 306): spillerens hele inventar plass for plass, som i inventarskjermen: hotbaren (1-9) og så sekken, alle gjenstander, også stabler med data (de vises, men kan ikke flyttes ut av inventaret ennå). Uten `size` og `accepts` (størrelsen er inventarets). Inni elementet sorterer spilleren som i inventaret (slå sammen eller bytt, spillets egen flytting); mot andre plasser og maskinbuffere tar og gir det som `inventory = true`. Egenskapen `ui_inventory_all`.

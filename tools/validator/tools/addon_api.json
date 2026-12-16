@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 140
+  "minor": 155
  },
  "functions": {
   "register_animation": {
@@ -388,7 +388,7 @@
   "subgrids.couple": {
    "register": false,
    "run": true,
-   "signature": "subgrids.couple(a, coupler_a, b, coupler_b [, { joint, range, length }])"
+   "signature": "subgrids.couple(a, coupler_a, b, coupler_b [, { joint, range, length, axis, min, max, spring, damping, rest, break_force, speed, rpm, accel, to, free }])"
   },
   "subgrids.decouple": {
    "register": false,
@@ -404,6 +404,46 @@
    "register": false,
    "run": true,
    "signature": "subgrids.train(id)"
+  },
+  "register_curve_profile": {
+   "register": true,
+   "run": false,
+   "signature": "register_curve_profile(definition)"
+  },
+  "curves.create": {
+   "register": false,
+   "run": true,
+   "signature": "curves.create(id, { profile, points | from, to, sag, smooth, loop, path, attach })"
+  },
+  "curves.remove": {
+   "register": false,
+   "run": true,
+   "signature": "curves.remove(id)"
+  },
+  "curves.get": {
+   "register": false,
+   "run": true,
+   "signature": "curves.get(id)"
+  },
+  "curves.list": {
+   "register": false,
+   "run": true,
+   "signature": "curves.list([mod])"
+  },
+  "curves.at": {
+   "register": false,
+   "run": true,
+   "signature": "curves.at(id, distance)"
+  },
+  "curves.nearest": {
+   "register": false,
+   "run": true,
+   "signature": "curves.nearest(id, x, y, z)"
+  },
+  "curves.profiles": {
+   "register": false,
+   "run": true,
+   "signature": "curves.profiles()"
   },
   "data.get": {
    "register": false,
@@ -1735,6 +1775,21 @@
    "run": true,
    "signature": "jobs.worker(worker)"
   },
+  "subgrids.set_joint": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_joint(id, coupler, { min, max, limits, spring, damping, rest, break_force, speed, rpm, accel, to, free, push, max_torque, drive })"
+  },
+  "subgrids.joint": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.joint(id, coupler)"
+  },
+  "subgrids.spin": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.spin(id, { axis, at, speed, rpm, accel, to, free, spring, damping, rest, min, max, limits, push, max_torque, drive } | false)"
+  },
   "register_life_cycle": {
    "register": true,
    "run": false,
@@ -2425,6 +2480,11 @@
    "run": true,
    "signature": "screens.list()"
   },
+  "screens.set": {
+   "register": false,
+   "run": true,
+   "signature": "screens.set(player, name, value)"
+  },
   "seats.sit": {
    "register": false,
    "run": true,
@@ -2855,6 +2915,11 @@
    "run": true,
    "signature": "subgrids.carried(id)"
   },
+  "subgrids.set_hit_entities": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.set_hit_entities(id, on [, { min_speed, cooldown }])"
+  },
   "subgrids.set_hit_vehicles": {
    "register": false,
    "run": true,
@@ -2933,7 +2998,11 @@
   "subgrid_coupled",
   "subgrid_decoupled",
   "subgrid_coupling_stretched",
+  "subgrid_rotor_arrived",
+  "subgrid_rotor_blocked",
+  "subgrid_joint_limit",
   "subgrid_collided",
+  "vehicle_hit",
   "subgrid_boarded",
   "subgrid_left",
   "grid_shore_connected",
@@ -3078,7 +3147,11 @@
   "balance_changed",
   "contract_offered",
   "contract_accepted",
+  "container_changed",
   "loot_chest_opened",
+  "before_curve_place",
+  "curve_placed",
+  "curve_broken",
   "deposit_depleted",
   "contract_done",
   "contract_failed",
@@ -3336,7 +3409,31 @@
   "subgrid_aboard",
   "hanging_load",
   "shore_power",
-  "modify_block_variants"
+  "modify_block_variants",
+  "screen_values",
+  "vehicle_hit_entities",
+  "contact_torque",
+  "nav_aboard",
+  "nav_float",
+  "wireless_walls",
+  "container_events",
+  "player_hitzones",
+  "world_mob_rules",
+  "subgrid_rotors",
+  "joint_limits",
+  "tank_fill_view",
+  "screen_nav",
+  "screen_vars",
+  "rotor_drive",
+  "rotor_reaction",
+  "rotor_load",
+  "curves",
+  "curve_collision",
+  "curve_attach",
+  "curve_tool",
+  "curve_sway",
+  "curve_ride",
+  "player_clips"
  ],
  "permissions": [
   "world.edit",
@@ -3366,6 +3463,7 @@
   "subgrids.stop": "world.edit",
   "subgrids.set_collide": "world.edit",
   "subgrids.set_hit_vehicles": "world.edit",
+  "subgrids.set_hit_entities": "world.edit",
   "subgrids.set_ease": "world.edit",
   "signal.set": "world.edit",
   "wireless.set": "world.edit",

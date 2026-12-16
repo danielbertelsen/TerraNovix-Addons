@@ -4,6 +4,103 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.155 (2026-12-16, punkt 9: spillerfigur som .glb)
+- **Spilleren tegnes av en .glb** (`player.glb` i basen, `game/mods/base/models/`) med klipp, i stedet for de seks boksene. Armer har to ledd og bein tre (hofte, kne, ankel).
+- **Nye deler i `register_animation`** (nøkkelbilder): `arm_r_lower`, `arm_l_lower` (albuer), `leg_r_lower`, `leg_l_lower` (knær), `foot_r`, `foot_l` (ankler), også som `part` i `worn.model(s)`.
+- **Klipp fra en .glb i `register_animation`**: `{ id, clip, model?, loop?, length? }`. `clip` er et klipp i spillerfiguren (`Wave`, `Sit`, `Aim` ...) eller, med `model` (`models/<navn>.glb` i addonen med samme noder som player.glb), i addonens egen fil, for eksempel en `Freezing`-stilling. `players.play_animation` spiller den som andre animasjoner; den ligger oppå gange og løp og bøyer seg med figuren.
+- Rettelse: animasjonene fra `register_animation` ble aldri lest inn i spillet (`players.play_animation` gjorde ingenting); nå leses de og modellene ved start (`main.gd`).
+- Nye lydhendelser `player_jump`, `player_land` og `player_explode` (figuren faller fra hverandre ved død). Egenskapen `player_clips`. Core 0.14.0. Ingen brudd. Docs: [[docs/Modeller-og-animasjoner|Modeller og animasjoner]], [[docs/Spillerfigur|Spillerfigur]]. Tester: `native/bench/anim_test.cpp`, `game/tools/test_model_anims.gd`, `game/tools/test_worn.gd`
+
+## 1.154 (2026-12-15, punkt 275: sult og helbredelse som verdensregler)
+- **Reglene `hunger` og `natural_regen`** (tall 0-10, standard 1, 0 = av): faktor på hvor fort sulten synker og på den naturlige helbredelsen. Les dem med `rules.get`, sett dem med `rules.set(navn, verdi [, verden])`; spillet følger dem straks, per verden, også på dedikert server. Gir en overlevelsesaddon mulighet til å slå av vanilla-sulten og ta over med `players.feed`/`players.heal`. Fanen Verden og «Opprett verden» har valgene. Core 0.10.0, ingen protokoll-bump. Docs: [[docs/Survival|Survival]].
+
+## Rettelser uten ny API-versjon (2026-12-15, core 0.10.1: bugs 279-280)
+- Kommandoen `rule hunger` / `rule natural_regen` godtar alle tall fra 0 til 10 (ikke bare 0, 0,5, 1, 2, 4) og avviser andre verdier med en feilmelding i stedet for å sette 1 stille.
+- Endrer en addon en regel for hele spillet med `rules.set`, får klientene beskjed (S_MODE), så fanen Verden viser den nye verdien.
+
+## Rettelser uten ny API-versjon (2026-12-15, core 0.9.2: bugs 276-278)
+- Rotorlasten (`drive.load`, `drive.power`) teller også når maskinen går på strøm fordi akselen er under `min_rpm`. Det rotoren trekker fra akselen telles ikke i energien til strømdriften.
+- `curves.create` bygger linja én gang (ikke to) og løser kjedelinja én gang per spenn, ikke per punkt: 200 kabler på en gang tok ca. 140 ms, nå ca. 10 ms. Klienten bygger også kollisjonen innenfor byggebudsjettet.
+- Vær som `base:sandstorm` og `api_test:dust` har navn i språkfilene (`weather.name.<id>`). Jukstasten for neste vær er flyttet fra V (kamera) til N.
+
+## 1.153 (2026-12-15, punkt 269 steg 4: svai i vind og rettelser)
+- **`sway = { amount, speed }`** i `register_curve_profile`: kurven svaier med vinden fra klimaet, mest på midten av spennet. Gjøres i vertex-shaderen; kollisjon og bane følger den stille kurven.
+- **`ride`** i `register_curve_profile`: høyden over kurvens punkter der banen fra `path = true` ligger. Standard for `keep_up` er toppen av omrisset, så vogner står på skinnetoppen og ikke på skinnefoten. `curves.get` og lagrede kurver bruker profilens verdi.
+- Kurveverktøyet fester et spenn i fast blokk i endene (`attach`), så kabelen forsvinner med `curve_broken` når masten rives. Spillet sender blokken det siktet på (`from_block`, `to_block`).
+- Klienten bygger høyst ca. 2 ms med kurvemesher per bilde (ikke ett langt bilde når 200 kurver kommer samtidig). `api_test`: navn på `rail_piece`, `rail_tool`, `cable_tool`.
+- Egenskapene `curve_sway` og `curve_ride`. Core 0.9.0, protokoll 40. Ingen brudd for addoner (en profil med `keep_up` og `path` får banen litt høyere, som er rettelsen). Docs: [[docs/Kurver|Kurver]]. Tester: `curve_tool_test.cpp`, `test_curves.gd`.
+
+## 1.152 (2026-12-15, punkt 269 steg 3: kurveverktøyet)
+- **`curve_tool = { profile, max_length, sag, path, cost = { item, per_block } }`** i `register_item`: spilleren legger en kurve med to høyreklikk og ser en forhåndsvisning (rød når noe er i veien, den er for lang eller for dyr) mens hen sikter. Endene fester seg til enden av kurver med samme profil og går videre i samme retning.
+- Serveren sjekker alt på nytt, tar betalt per blokk (gratis i kreativ) og legger kurven, som eies av verktøyets addon. Hendelsene **`before_curve_place`** (kan si nei) og **`curve_placed`** `{ player, item, mod, id, profile, frame, from, to, length, cost, snapped_from, snapped_to }`.
+- Egenskapen `curve_tool`. Core 0.8.0, protokoll 39 (`C_MOD_UI { curve_place }`). Ingen brudd. Docs: [[docs/Kurver|Kurver]]. Tester: `native/bench/curve_tool_test.cpp`, `game/tools/test_curve_tool.gd`. Demo: `/api_test_curve_tools`.
+
+## 1.151 (2026-12-15, punkt 269 steg 2: kollisjon, treff og feste for kurver)
+- **`collision`** i `register_curve_profile`: `"none"` (standard), `"hit"` (stråler og prosjektiler) eller `"solid"` (også spillere og dyr, som kan stå oppå). **`hitbox = { u1, v1, u2, v2 }`** gir boksen tvers over kurven (standard: omrisset av profilen).
+- **`world.raycast(..., { curves = true })`** treffer kurver: `{ kind = "curve", curve, along, frame, distance, point, normal }`. Uten valget går strålen gjennom som før.
+- **Prosjektiler** stopper mot kurver (`curves = false` i `projectiles.spawn` velger bort): `projectile_hit` med `kind = "curve"`, `curve`, `along`.
+- **`attach`** i `curves.create` (høyst 16 blokker): blir en av blokkene luft, fjernes kurven og alle addoner får hendelsen **`curve_broken`** `{ id, mod, profile, x, y, z, frame, block }`. `curves.get` gir også `collision` og `attach`.
+- Egenskapene `curve_collision` og `curve_attach`. Core 0.7.0. Ingen brudd, ingen ny protokoll. Docs: [[docs/Kurver|Kurver]]. Tester: `native/bench/curve_hit_test.cpp`, `game/tools/test_curves.gd`. Demo: `/api_test_curves` (faste skinner og rør, kabler i mastetoppene).
+
+## 1.150 (2026-12-15, punkt 269 steg 1: kurver som modell)
+- **`register_curve_profile`:** tverrsnittet addonen gir: former (`points`, `rect`, `circle`; lukket eller åpen, glatt eller kantet, lokk) og deler som gjentas langs kurven (`box` hver `every` blokk), med utseende (`color`, `alpha`, `texture`, `metallic`, `roughness`, `texture_length`, `two_sided`). `keep_up` holder tverrsnittet loddrett (skinner), ellers dreier det minst mulig (rør, kabler).
+- **`curves.create/remove/get/list/at/nearest/profiles`:** en kurve gjennom punkter (glattes som en bane, `smooth`, `loop`) eller et spenn `from`, `to` med `sag` (kjedelinje). `path = true` legger en bane med samme id, så et tog kan følge skinnene. Lagres med verden (`curves.json`) og sendes til alle spillere (`curve_set`, `curve_remove` i S_MOD_UI); klienten lager meshen selv i C++ (`CurveMesher`), delt i biter på 32 blokker.
+- Egenskapen `curves`. Ingen brudd, ingen ny protokoll. Ingen kollisjon ennå (steg 2). Docs: [[docs/Kurver|Kurver]], plan [[docs/Kurver-plan|Kurver: plan]]. Tester: `native/bench/curve_test.cpp`, `game/tools/test_curves.gd`. Demo: `/api_test_curves` (`curves.lua`). Ikke sett på PC.
+
+## 1.149 (2026-12-15, punkt 264: last tilbake på maskinen og treghet med det som henger på rotoren)
+- **Treghet:** `inertia` i `subgrids.joint` teller også det som er festet til rotoren med `rigid` eller sitter på en rotor videre ut.
+- **Last:** rotorer som følger en aksel trekker `shaft_torque` (N·m ved akselen) fra maskinen; `drive.load`, `drive.power` og `drive.energy` i `machines.info` viser det. `subgrids.joint` gir `shaft_torque`. Egenskapen `rotor_load`. Ingen brudd. Docs: [[docs/Rotorer-og-ledd|Rotorer og ledd]]. Test: `native/bench/subgrid_rotor_drive_test.cpp`. Demo: `/api_test_crane_drive` (`joints.lua`). Ikke sett på PC.
+
+## 1.148 (2026-12-14, punkt 258: rotor på drivverket og dreiemoment tilbake til bæreren)
+- **`drive = { x, y, z, frame, drive, ratio }`** på rotorer (`subgrids.couple`, `subgrids.set_joint`, `subgrids.spin`): motoren følger `rpm` og `torque` til akselen på en maskin (`tnx:machine_drive`); `ratio` gir utveksling, `drive = false` kobler fra. Maskin av eller annen drift gir stillstand; en chunk som ikke er lastet lar rotoren gå som før.
+- **`max_torque`** (N·m) og **treghet:** en rotor øker farten med høyst moment delt på treghetsmomentet (`inertia` i `subgrids.joint`) til det den bærer.
+- **Dreiemoment tilbake:** `reaction` (N·m om aksen) i `subgrids.joint`; en bærer som er en fri kropp dreies motsatt vei av en rotor som øker eller bremser farten (en kranarm som svinger dreier bilen).
+- `subgrids.joint` gir også `max_torque`, `inertia`, `reaction`, `drive`. Lagres med koblingen. Egenskapene `rotor_drive` og `rotor_reaction`. Ingen brudd. Docs: [[docs/Rotorer-og-ledd|Rotorer og ledd]]. Test: `native/bench/subgrid_rotor_drive_test.cpp`, `subgrid_joint_test.cpp`. Demo: `/api_test_crane_drive` (`joints.lua`). Ikke sett på PC.
+
+## 1.147 (2026-12-14, punkt 256 steg 1: felles skjerm-API, format 2)
+- **Skjermoppsett format 2.** Én handlingskatalog for alle skjermer (`actions` i `game/data/screens/schema.json`) med stabile id-er; hver handling sier hvilken kontekst den trenger (`world`, `game`, `inventory` osv.), og hver skjerm sier hvilken kontekst den gir. Knapper som ikke kan gjøres der de står, er grå. Egne skjermer arver konteksten fra skjermen som åpnet dem, så en undermeny fra «Velg verden» kan ha `edit_world`.
+- **Lenker:** `screen:<id>` går også til innebygde skjermer (`world_select`, `server_select`, `addons`, `settings` fra menyene, `settings` i spillet). Tilbake og Esc går ett steg tilbake i en stabel, også i skjermer åpnet med `tnx.screens.open` (der kan `screen:` åpne flere av addonens skjermer oppå hverandre). `close` lukker alle.
+- **Egne variabler:** `screens/vars.json` (bool, `default`, `keep = "session" | "local"`), handlingene `set:<var>=true|false` og `toggle:<var>`, elementet `checkbox`, og `var:<navn>` i `visible_if`, `enabled_if` og `bind`. Variablene til en addon som åpner skjermer fra Lua er addonens egne. `screens.list()` regner ikke med `vars.json`.
+- **Nødbryter:** Ctrl+Shift+F5 slår av menypakken hvor som helst; handlingen `disable_pack` gjør det samme.
+- **Brudd for menypakker:** format 1 leses ikke lenger (sjekken sier hva som må skrives om). Nye navn: `singleplayer` → `screen:world_select`, `multiplayer` → `screen:server_select`, `addons` → `screen:addons`, `settings` → `screen:settings`, `resume` → `close`. Spillets egne oppsett og `api_test` er skrevet om. Lua-API-et er uendret, så addons uten `screens/` merker ingenting. Forge Interface (official-addons) må skrives om til format 2.
+- Egenskapene `screen_nav` og `screen_vars`. Ingen ny protokoll. Docs: [[docs/Skjermoppsett|Skjermoppsett]]. Test: `game/tools/test_screen_nav.gd` (også eksempelet «Avansert» i `api_test`). Ikke sett på PC.
+
+## 1.146 (2026-12-14, punkt 257: skjold på server og fyllnivå i tanker)
+- **Skjold på dedikert server:** et skjold (`shield` på en gjenstand i utstyret, API 1.126) stopper nå slag fra dyr også i flerspiller. Klienten melder at skjoldet holdes oppe med flagget `F_BLOCK` (32) i `C_STATE`; serveren leser skjoldet fra utstyret i sin kopi av inventaret (så klienten kan ikke finne på et sterkere), regner åpningen fra blikkretningen og stedet dyret står, og stopper andelen `block`. Slitasjen går på skjoldet i kopien og i regnskapet, og klienten sliter på sitt når serveren sender `S_VITALS` `blocked`. Slag bakfra, uten flagg eller uten skjold går gjennom. `before_player_damage` og rustning virker som før, så rekkefølgen er lik som i enspiller. **Protokoll 37.**
+- **`fill_view` i `register_grid_node`** (bare for `role = "storage"`): `{ from = {x,y,z}, to = {x,y,z}, color = "#rrggbb", alpha = 0.1-1 }`. Klienten tegner en boks inni blokka som vokser nedenfra med `level / capacity`, så en tankmodell (gjennomsiktig blokk eller `shape = "model"`) viser hvor full den er. `from` og `to` er brøker av blokka (0 til 1) når tanken er full. Bare tegning: lageret, kollisjonen og nettet er som før. Virker i flerspiller (tilstanden `tnx:grid_node` får alle klienter). Står i katalogen (`grid.catalog`). Se [[docs/Tankvisning|Tankvisning]].
+- Egenskapen `tank_fill_view`. Ingen brudd. Tester: `game/tools/test_server_shield.gd`, `game/tools/test_tank_fill.gd`, `native/bench/tank_fill_test.cpp`. Demo: `api_test:glass_tank` (`fluids.lua`). Ikke sett på PC. Gjenstår fra 247: bare `bind` i skjermoppsett (punkt 256).
+
+## 1.145 (2026-12-14, punkt 245: rotorer og ledd med grenser)
+- **Rotor som ledd:** `subgrids.couple(.., { joint = "rotor", axis, speed | rpm | to, accel, free, spring, damping, rest })`: `b` dreier om en akse gjennom `a`s koblingspunkt (propell, kranarm, tårn). Motoren holder en fart eller dreier til en vinkel; uten motor virker fjær og demping. En blokk i veien stopper rotoren, ikke bæreren.
+- **`subgrids.spin(id, { axis, at, .. } | false)`:** et kjøretøy dreier om en egen akse (møllevinger på et tårn av vanlige blokker, hjul, dreieskive); `spin` i `subgrids.get`, lagres med verdenen.
+- **Ledd med grenser:** `min`/`max` på rotor og hengsel, `spring`/`damping`/`rest` (stiv drag på hengsel, elastisk tau på en hengende last), `break_force` på alle ledd. Kraften gjennom leddet måles hvert steg (masse ganger akselerasjon, glattet); leddet ryker over grensen.
+- **`subgrids.set_joint(id, coupler, { .. })`** og **`subgrids.joint(id, coupler)`**. Hendelsene `subgrid_rotor_arrived`, `subgrid_joint_limit`, `subgrid_rotor_blocked`, og `subgrid_decoupled` med `reason = "broken"` og `force`.
+- Kjøretøy som dreier eller beveger seg uten mål (rotor, tauet, kropp) tegnes nå videre mellom meldingene på klienter i flerspiller (flagget `moving` i plasseringen). Ingen ny protokoll.
+- Egenskapene `subgrid_rotors` og `joint_limits`. Ingen brudd. Docs: [[docs/Rotorer-og-ledd|Rotorer og ledd]]. Test: `native/bench/subgrid_joint_test.cpp`. Demo: `/api_test_crane2`, `/api_test_windmill`, `/api_test_snap`, `/api_test_joints_off` (`joints.lua`). Ikke sett på PC.
+
+## 1.144 (2026-12-14, punkt 247: småting 3)
+- **Trådløst dempet av blokker:** `register_wireless_node` tar `min_signal` (0 til 1); vegger mellom sender og mottaker demper som lyd. `wireless.info` viser verdien.
+- **Hendelsen `container_changed`** når en kiste endres (`x, y, z, frame, kind, items`).
+- **Dyrs treffsoner på spilleren:** `before_player_damage` får `zone` for angrep fra dyr, og `hitzone_at("player", ..)` brukes også på dedikert server.
+- **Regler per verden:** `difficulty`, `mobs_hostile` og `mobs_passive` følges per verden (`rules.set`, `rules` på en dimensjon).
+- Egenskapene `wireless_walls`, `container_events`, `player_hitzones`, `world_mob_rules`. Ikke med: skjold på dedikert server, fyllnivå på tankmodellen og `bind` i skjermoppsett (hører til punkt 256). Ikke sett på PC.
+
+## 1.143 (2026-12-14, punkt 246: navigasjon om bord og i vektløst rom)
+- **`nav.path(.., { aboard = id })`:** søker i kjøretøyets lokale celler (`from`/`to` uten `frame`, eller `frame = id`), og hvert punkt får `world = { x, y, z, frame }` regnet fra der kjøretøyet står nå; svaret har `aboard`. Ruten gjelder like fullt når kjøretøyet beveger seg: mannskapet går i lokale celler og addonen regner verdensposisjonen med `subgrids.to_world`. `nav.distance` og `nav.reachable` tar samme valg.
+- **Bevegelsestypen `float` og valget `grip`:** vektløs ferdsel i luft i alle seks retninger; `grip = true` krever at hver celle berører en fast blokk. Virker i `nav.path`, `npcs.move_to(.., via)`, dyr og entiteters `movement`.
+- Egenskapene `nav_aboard` og `nav_float`. Ingen brudd, ingen ny protokoll. Docs: [[docs/Navigasjon|Navigasjon]]. Tester: `native/bench/nav_aboard_test.cpp`, `game/tools/test_nav_query.gd`. Demo: `/api_test_crew <id> <fx> <fy> <fz> <tx> <ty> <tz>` og `/api_test_float <x> <y> <z>` (`nav.lua`). Ikke sett på PC.
+
+## 1.142 (2026-12-14, punkt 243: påkjørsel og dreiemoment fra skjeve treff)
+- **Påkjørsel:** et kjøretøy som går fortere enn `min_speed` (standard 2 blokker per sekund) og med boksen sin går inn i et dyr, en NPC, en entitet eller en spiller, gir alle addoner hendelsen **`vehicle_hit`** (`id`, `target`, `kind`, `type`, `speed`, `mass`, `blocks`, `direction`, `at`, `tag`, `mod`, `frame`). Motoren gjør ingen skade: addonen bestemmer (`players.damage`, `mobs.damage`, `entities.knockback`). De som sitter i et sete, de som alt var inni boksen da kjøretøyet kom (passasjerer) og de som står på taket, treffes ikke. Hver kan treffes høyst hvert `cooldown`. sekund.
+- **`subgrids.set_hit_entities(id, on [, { min_speed, cooldown }])`:** slår påkjørsel av eller på for ett kjøretøy (standard på) og setter terskelfarten (0 til 100) og ventetiden (0 til 60 sekunder). `subgrids.get` har `hit_entities` og `hit_speed`; innstillingen lagres med kjøretøyet.
+- **Dreiemoment:** en kropp som blir truffet utenfor tyngdepunktet av en annen kropp, begynner å snurre om den lodrette aksen (rotasjonsstøt etter armen til treffpunktet og boksens treghetsmoment), og støtet blir svakere når en del av kraften går i svingen. `subgrid_collided` har `spin` og `other_spin` (grader per sekund hver kropp fikk, 0 for et kjøretøy som kjøres eller et treff rett i tyngdepunktet).
+- Egenskapene `vehicle_hit_entities` og `contact_torque`. Ingen brudd, ingen ny protokoll (alt skjer på serveren). Docs: [[docs/Kjoretoyfysikk|Kjøretøyfysikk]]. Test: `native/bench/vehicle_hit_test.cpp`. Demo: `/api_test_runover <x> <y> <z>` og `/api_test_skew <x> <y> <z>` (`cargo.lua`). Ikke sett på PC.
+
+## 1.141 (2026-12-13, punkt 248: verdier fra Lua i skjermoppsett, menyskjermene som data)
+- **`screens.set(player, name, value)`:** en verdi per spiller (tekst opptil 200 tegn, tall eller true/false; nil fjerner) som skjermoppsett viser med `"bind": "lua:<name>"`, `"visible_if"`/`"enabled_if": "lua:<name>"` og `"value": "lua:<name>"` på en stolpe. Gjelder addonens egne skjermer, og `pause_menu`, `death_screen`, `inventory` og `hud` når addonen er menypakken. Lik verdi sendes ikke på nytt; verdiene glemmes når spilleren går ut av verdenen.
+- **Menyskjermene som data:** `settings`, `world_select`, `world_create` og `addons` er nye kjerneskjermer i menypakken (`screens/<id>.json`) med deler, vilkår og handlinger. Nytt felles felt `max_width` på alle elementer. Ingen Lua her (menyene vises uten verden).
+- Egenskapen `screen_values`. Ingen brudd, ingen ny protokoll (verdiene går som handlingen `screen_value` i `S_MOD_UI`). Docs: [[docs/Skjermoppsett|Skjermoppsett]]. Tester: `native/bench/screens_test.cpp`, `game/tools/test_screen_values.gd`. Demo: `/api_test_screen_set <navn> [verdi]` (`screens.lua`; mana-stolpe og mynter i HUD-en, VIP i pausemenyen), `screens/settings.json` og `screens/world_select.json` i api_test. Ikke sett på PC.
+
 ## 1.140 (2026-12-13, punkt 238: modify_block for blokker med varianter)
 - **`modify_block` gjelder alle variantene:** trapper og halvblokker, dører og luker, senger, stiger, tilkoblende blokker, dreide blokker og modeller endres på en gang. Før ble de hoppet over med en advarsel (trapper og halvblokker fulgte ikke med). Hver variant beholder nummeret sitt og plassen i blokkmenyen.
 - Id-en til en mal med `material_variants` endrer alle blokkene malen ble til. Id-en til en variant (f.eks. en halvblokk) gir en advarsel som sier hvilken blokk som skal endres.
@@ -268,7 +365,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - `subgrids.disassemble` gir `not_level` når kjøretøyet heller mer enn én grad.
 - **`subgrid_stopped` har `block`** (og `at.block`): navnet på blokka som sto i veien (bare ved `blocked`).
 - Protokoll 28: `SubgridPose` har `pitch`, `roll` og farten for dem. Lagres i `subgrids.json` (eldre filer leses som 0).
-- Egenskapen `subgrid_tilt`. Ingen brudd. 1.100 og 1.101 hører til punkt 184 og 185 (PR 354). Docs: `docs/Kjoretoyfysikk.md`, plan `docs/Kjoretoyfysikk-plan.md`. Test: `native/bench/subgrid_tilt_test.cpp`. Demo: `/api_test_plane <x> <y> <z>`. Ikke sett på PC.
+- Egenskapen `subgrid_tilt`. Ingen brudd. 1.100 og 1.101 hører til punkt 184 og 185 (PR 354). Docs: `docs/Kjoretoyfysikk.md`. Test: `native/bench/subgrid_tilt_test.cpp`. Demo: `/api_test_plane <x> <y> <z>`. Ikke sett på PC.
 
 ## 1.101 (2026-12-12, punkt 185: formet modell på multiblokker)
 - `register_multiblock` kan ha **`formed_model = { id, texture, offset, scale, hide, clips, light }`**: når konstruksjonen er formet og står nær (LOD 0), tegner spillet én .glb for hele konstruksjonen i stedet for blokkene, med blokklys, klipp per maskintilstand og omriss rundt hele. Blokkene står i verden som før; brytes en del, kommer de tilbake.
@@ -837,7 +934,7 @@ En gå-jobb (`npcs.move_to`/`ents.move_to`) der ruten er gått ferdig innen rekk
 - Ingen brudd, ingen ny kommando i `protocol.h`, ingen GDScript-endring.
 
 ## 1.22 (2026-12-08, punkt 80)
-- **Felles entitetsmodell** (API-plan F27 og F31): spillere, dyr, NPC-er og grupper har samme slags referanse (`"player:1"`, `"mob:42"`, `"npc:mymod:bob"`, `"group:mymod:guild"`, eller tabellformene `{ player = 1 }` osv.). `entities.get`, `entities.list` (filter `kind`, `type`, `near`, `owner`, `group`, `limit`) og `entities.ref` gir én felles visning med `frame` (alltid 0). Egenskapen `entities`. Se [[docs/Entiteter|Entiteter]] og planen for resten i [[docs/Entiteter-plan|Entiteter-plan]].
+- **Felles entitetsmodell** (API-plan F27 og F31): spillere, dyr, NPC-er og grupper har samme slags referanse (`"player:1"`, `"mob:42"`, `"npc:mymod:bob"`, `"group:mymod:guild"`, eller tabellformene `{ player = 1 }` osv.). `entities.get`, `entities.list` (filter `kind`, `type`, `near`, `owner`, `group`, `limit`) og `entities.ref` gir én felles visning med `frame` (alltid 0). Egenskapen `entities`. Se [[docs/Entiteter|Entiteter]] og planen for resten i [[docs/Entiteter|Entiteter-plan]].
 - Tilstand per entitet: `entities.state` og `entities.set_state` med registrerte komponenttyper (samme sjekk som blokktilstand).
 - Relasjoner, eierskap og grupper: `register_relation` (`single`, `symmetric`, `min`, `max`, `default`), `register_group` (`kind`, `name_key`), `entities.relate`, `unrelate`, `relation`, `relations`, `set_owner`, `owner`, `owned`, `join`, `leave`, `groups`, `members`, `relation_types`, `group_types`. Innebygde relasjoner `tnx:owner` og `tnx:member`. Hendelsene `relation_changed` og `entity_gone`. Egenskapen `relations`.
 - Lagres med verdenen i `entities.json` (spillere, NPC-er og grupper; ikke vanlige dyr, uid-ene lever ikke over en omstart).

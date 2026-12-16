@@ -4,6 +4,30 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.158 (2026-12-16, punkt 305 og 306: eget maskinvindu og hele inventaret i vinduer)
+- **`screen = false` i `register_machine`** (punkt 305): addonen har sitt eget vindu for maskinen. Et høyreklikk åpner da ikke spillets blokkskjerm, og klikket brukes opp (ingen blokk settes mot maskinen), så addonen åpner vinduet sitt i `block_used`. Sikteinfoen vises som før. Står i `machines.types()` og nettkatalogen. Egenskapen `machine_screen`.
+- **`inventory = "all"` på `slots`** (punkt 306): spillerens hele inventar plass for plass, som i inventarskjermen: hotbaren (1-9) og så sekken, alle gjenstander, også stabler med data (de vises, men kan ikke flyttes ut av inventaret ennå). Uten `size` og `accepts` (størrelsen er inventarets). Inni elementet sorterer spilleren som i inventaret (slå sammen eller bytt, spillets egen flytting); mot andre plasser og maskinbuffere tar og gir det som `inventory = true`. Egenskapen `ui_inventory_all`.
+- **Inventarplassene følger spilleren:** vinduer med `inventory = true` eller `"all"` fylles på nytt to ganger i sekundet når spilleren har fått eller mistet noe (før bare når vinduet ble sendt på nytt).
+- **Stabelen på pekeren** (klikk og plukk, punkt 249) løftes av plassen den kom fra, som i inventaret: plassen viser det som er igjen.
+- **Maskinplasser tar så mye som får plass:** et drag inn i en `slots` bundet til en maskin som har plass til færre enn draget, flytter så mange som får plass (før ble hele draget avvist med «the machine has room for N»). Feilen kommer nå bare når det ikke er plass til én (`the machine has no room for ...`). `ui_move` har antallet som ble flyttet.
+- Core 0.18.0. Ingen brudd. Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Tester: `native/bench/ui_inventory_all_test.cpp`, `game/tools/test_addon_slot_state.gd`
+
+## 1.157 (2026-12-16, punkt 304: strukturverktøy)
+- **Strukturverktøyet** i spillet eksporterer et område som en struktur i `worldgen.json`-format: kommandoen `struct` og fanen Struktur i juksmenyen, slått på med verdensregelen `structure_tool` (krever juks). Se [[docs/Strukturverktoy|Strukturverktøy]].
+- **Nye felt i `register_structure` / `structures`:** `turn_blocks` (dreide varianter følger strukturens dreining; av som standard), `contents` (fast innhold eller en lootabell for én celle, med plass), `states` (komponentverdier på en celle, for eksempel maskinbuffere) og `markers` (`{ type, at, name, dir }`; den første `entrance` blir inngangen).
+- **`structures.find`/`nearest`** gir `markers` på hver del og samlet (`{ type, name, x, y, z, dir, piece }` i verdenskoordinater, dreid med delen).
+- **`loot.spot`** gir `"=item*antall@plass,..."` for en kiste med fast innhold; `loot_chest_opened` kommer med `table = ""` for dem.
+- `palette` kan ha 92 tegn (var 64).
+- Egenskapen `structure_extras`. Core 0.17.0. Ingen brudd: uten de nye feltene lages strukturene bit for bit som før. Tester: `native/bench/structure_extras_test.cpp`, `game/tools/test_structure_tool.gd`
+
+## 1.156 (2026-12-16, punkt 291: varme fra blokker ute)
+- **Blokker med `heat` varmer også ute**, ikke bare lufta i et lukket rom. Er blokka aktiv (den tente varianten, en maskin som går, eller `heat` satt med `atmosphere.set_block`), blir det varmere rundt den: `degrees_per_kw` (4) grader ved blokka per kW, avtakende lineært til rekkevidden `reach` (3) ganger kvadratroten av kW, høyst 16 blokker. En ovn på 2 kW gir 8 grader ved blokka og 0 etter 4,2 blokker.
+- **Synes i** `climate.at` (nytt felt `heat_delta`, med i `temperature`; `source_delta` er fortsatt bare `climate.add_source`), `climate.temperature` og `atmosphere.at`/`atmosphere.of` ute (`temperature`, og `heat_delta` når den ikke er 0). Rommene bruker ikke varmen ute: en blokk i eller ved et rom med luft varmer rommet og ikke lufta utenfor.
+- **Været demper:** hver værtype har `heat_damping` (0 til 1, også i `register_weather`): regn og torden 0,7, snø 0,8, de andre 0. Vinden kommer i tillegg: `wind_damping` (0,95) ganger vindstyrken på stedet (som `wind.at`, så `wind.set` virker også her): full vind lar 5 % være igjen. Under tak (en blokk over, opptil 8) gjelder ikke nedbørsdempingen, og vinden er en tidel. Dempingene ganges.
+- **Tall som data:** `heat` i `data/vaer.json` (`degrees_per_kw`, `reach`, `max_radius`, `wind_damping`, `enabled`) og `heat_damping` per værtype; spillet sender dem til kjernen med klimamodellen.
+- **Kostnad:** kjernen holder en indeks over blokkene med `heat` i chunkene en spillers utsyn vil ha (en skanning av blokk-id-ene per chunk, på nytt når en blokk i den endres og hvert 30. sekund, høyst 24 chunker per steg), og et spørsmål ser bare på de få blokkene i nærheten. Ingenting skjer før en blokktype har `heat`. Bare chunker i utsynet teller (en holdt chunk langt unna gir ingen varme ute).
+- Core 0.16.0. Ingen brudd. Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/heat_outdoor_test.cpp`, `game/tools/test_environment.gd`
+
 ## 1.155 (2026-12-16, punkt 9: spillerfigur som .glb)
 - **Spilleren tegnes av en .glb** (`player.glb` i basen, `game/mods/base/models/`) med klipp, i stedet for de seks boksene. Armer har to ledd og bein tre (hofte, kne, ankel).
 - **Nye deler i `register_animation`** (nøkkelbilder): `arm_r_lower`, `arm_l_lower` (albuer), `leg_r_lower`, `leg_l_lower` (knær), `foot_r`, `foot_l` (ankler), også som `part` i `worn.model(s)`.
@@ -672,7 +696,7 @@ En gå-jobb (`npcs.move_to`/`ents.move_to`) der ruten er gått ferdig innen rekk
 ## 1.58 (2026-12-10, punkt 126: høyreklikk på en blokk)
 - **Hendelsen `block_used`** `{ player, block, x, y, z, item }`: spilleren høyreklikket en blokk. Den kommer en gang per ny trykking (ikke mens knappen holdes), ikke når spilleren sniker (da bygger hun mot blokka), og før spillet åpner en skjerm eller setter en blokk. `block` er navnet (`"mymod:terminal"`), `item` det som er i hånden (`""` når tom). Hendelsen kommer for alle blokker, så lytteren sjekker `e.block`. Den kan ikke stoppe noe: bruk `before_item_use`, `before_station_open` og `before_container_open` til det. Slik låser en addon opp møbler, butikker og terminaler fra sin egen blokk, og åpner et vindu med `ui.open`.
 - Egenskapen `block_use`. Gjelder bare spilleren på maskinen som kjører verdenen (som `item_used`); høyreklikk fra en klient på dedikert server er ikke koblet til ennå.
-- `api_test` sier `"api": "1.58"` og har `blockuse.lua` (blokka `api_test:terminal`). Svarer på punkt 126 (API-hull 2 i `vurdering/api-analyse-2026-12-09.md`).
+- `api_test` sier `"api": "1.58"` og har `blockuse.lua` (blokka `api_test:terminal`). Svarer på punkt 126 (API-hull 2 i `api-analyse-2026-12-09.md` i prosjektfilene).
 - Ingen brudd.
 
 ## 1.57 (2026-12-09, punkt 131: byggehjelp, forhåndsvisning og autobygg)
@@ -889,8 +913,8 @@ En gå-jobb (`npcs.move_to`/`ents.move_to`) der ruten er gått ferdig innen rekk
 - Ingen brudd. Ny intern kommando `ClientCommand::Type::MoveRegion` i `protocol.h` (bare fra serverens egen side, aldri fra en klient).
 
 ## 1.29 (2026-12-08, verdener og subgrids steg 1)
-- **Rammer i posisjoner** ([[docs/Verdener-og-subgrids-plan|Verdener og subgrids]], steg 1): en posisjon er `(frame, x, y, z)`, og ramme 0 er hovedverdenen. Bare ramme 0 finnes ennå, så ingenting oppfører seg annerledes.
-- **Tabellform overalt:** alle de ca. 40 funksjonene som tar `x, y, z` (`world.*`, `components.get_block/set_block`, `grid.info`, `machines.*`, `multiblock.info/check`, `signal.*`, `transport.*`, `plc.*`, `items.drop`, `mobs.spawn`, `npcs.*`, `players.teleport`, `play_sound`, `chunks.hold/is_loaded`) tar også én tabell `{ x, y, z [, frame] }` på samme plass, lest av én felles leser (`native/src/core/mod/pos_arg.h`). En ramme som ikke finnes, gir en feil. Transportordre, oppdrag og `near` i `entities.list` og `map.markers` tar `frame` også.
+- **Rammer i posisjoner** ([[docs/Dimensjoner|Dimensjoner]] og [[docs/Subgrids|Subgrids]]): en posisjon er `(frame, x, y, z)`, og ramme 0 er hovedverdenen. Bare ramme 0 finnes ennå, så ingenting oppfører seg annerledes.
+- **Tabellform overalt:** alle de ca. 40 funksjonene som tar `x, y, z` (`world.*`, `components.get_block/set_block`, `grid.info`, `machines.*`, `multiblock.info/check`, `signal.*`, `transport.*`, `plc.*`, `items.drop`, `mobs.spawn`, `npcs.*`, `players.teleport`, `play_sound`, `chunks.hold/is_loaded`) tar også én tabell `{ x, y, z [, frame] }` på samme plass, lest av én felles leser (`native/src/core/mod/base/pos_arg.h`). En ramme som ikke finnes, gir en feil. Transportordre, oppdrag og `near` i `entities.list` og `map.markers` tar `frame` også.
 - **`frame` i svar og hendelser:** alle hendelser og svar med en blokkposisjon har `frame` (også hendelser fra spillet, der `frame = 0` legges til). `players.list` og `entities.get` har spillerens `frame`, `chunks.list` har holdets `frame`.
 - **Gamle addons:** en addon der `"api"` starter under 1.29 får bare hendelser fra ramme 0 (kompatibilitetsregel 3 i planen). Egenskapen `frames`.
 - **Lagring:** `transport.json`, `plc.json` og kartmarkørene skriver `frame` (i lister bare når den ikke er 0) og leser manglende `frame` som 0.

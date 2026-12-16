@@ -35,7 +35,6 @@
     "nordic_smithing.smelter.input": "In",
     "nordic_smithing.smelter.fuel": "Fuel",
     "nordic_smithing.smelter.inventory": "From your bag",
-    "nordic_smithing.smelter.nothing_to_add": "You carry no ore, ingots or fuel.",
     "nordic_smithing.smelter.auto": "Auto",
     "nordic_smithing.smelter.off": "Off",
     "block.nordic_smithing.metal_iron": "Molten Iron",

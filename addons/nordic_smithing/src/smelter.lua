@@ -38,7 +38,7 @@ tnx.register_multiblock({
 })
 
 tnx.register_machine({
-    id = ID, block = CTRL, multiblock = ID,
+    id = ID, block = CTRL, multiblock = ID, screen = false, -- our own window, not the game's block screen (API 1.158)
     buffers = buffers,
     groups = { [FUEL] = 16 },
     drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = M.FUEL,

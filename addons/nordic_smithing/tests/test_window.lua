@@ -101,7 +101,7 @@ check(input and input.size == 1 and input.machine.buffers[1] == "#nordic_smithin
 check(fuel and fuel.size == 1 and #fuel.machine.buffers == 5, "én brenselplass bundet til de fem brenselbufferne")
 check(find(w, function(x) return x.id == "output" end) == nil, "ingen utgangsplasser")
 local bag = find(w, function(x) return x.id == "bag" end)
-check(bag and bag.inventory and #bag.accepts == 1 and bag.accepts[1] == "base:iron_ore" and bag.size == 1, "sekken viser bare det spilleren bærer som passer")
+check(bag and bag.inventory == "all" and bag.size == nil and bag.accepts == nil, "hele hotbaren og sekken vises (inventory = \"all\")")
 local canvas = find(w, function(x) return x.type == "canvas" end)
 check(canvas and canvas.press, "tanken er en tegning som kan klikkes")
 local layer = canvas and find(canvas.shapes, function(sh) return sh.id == "m_iron" end)

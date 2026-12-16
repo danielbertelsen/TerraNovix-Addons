@@ -2,7 +2,7 @@
 
 Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
 
-**Versjon nå: 1.128** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 548 funksjoner, 179 hendelser, 189 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+**Versjon nå: 1.155** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 256 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
 
 ## Hvor står hva
 | Du vil | Les |
@@ -55,9 +55,19 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Småting: måne, lysnivå, stråling, musikk, versjonskrav, innstillinger per spiller, tid per addon, lagrede tidtakere | [[docs/Smaating-1-120\|Småting i API 1.120]] | 1.120 | `moon_phases`, `world_light`, `radiation`, `music`, `depends_versions`, `player_settings`, `addon_time`, `kept_timers` | |
 | Ruter: bærere (kjøretøy på bane, dyr, NPC-er, entiteter), flere stopp, last mellom kister, tidtabell | [[docs/Ruter\|Ruter]] | 1.121 | `routes`, `route_timetables`, `subgrid_stop_at` | |
 | Veinavigasjon: kjøretøy som finner veien selv langs veier og over bakken, også i ruter | [[docs/Veinavigasjon\|Veinavigasjon]] | 1.128 | `subgrid_drive`, `route_drive` | F26 |
+| Skjermoppsett format 2: felles handlinger med kontekst, lenker til egne og innebygde skjermer, Tilbake/Esc ett steg, egne variabler (`vars.json`, `checkbox`), nødbryter Ctrl+Shift+F5 | [[docs/Skjermoppsett\|Skjermoppsett]] | 1.147 | `screen_nav`, `screen_vars` | |
+| Fyllnivå inni tanker (`fill_view` på en lagernode); skjold på dedikert server | [[docs/Tankvisning\|Tankvisning]] | 1.146 | `tank_fill_view` | |
+| Rotor på akselen til en maskin, moment og treghet, dreiemoment tilbake til bæreren | [[docs/Rotorer-og-ledd\|Rotorer og ledd]] | 1.148 | `rotor_drive`, `rotor_reaction` | |
+| Rotorlast tilbake på maskinen, treghet med det som henger på | [[docs/Rotorer-og-ledd\|Rotorer og ledd]] | 1.149 | `rotor_load` | |
+| Kurver som modell: skinner, rør, kabler og høyspentledninger som glatt mesh langs en kurve fra en profil addonen gir (`register_curve_profile`, `curves.*`), spenn med kjedelinje, bane for tog langs kurven; kollisjon, treff og feste i blokker (1.151), kurveverktøy med forhåndsvisning og pris (`curve_tool` i `register_item`, 1.152), svai i vind og `ride` (1.153) | [[docs/Kurver\|Kurver]] | 1.150 | `curves`, `curve_collision`, `curve_attach`, `curve_tool`, `curve_sway`, `curve_ride` | |
+| Rotorer (propell, kranarm, møllevinger) og ledd med grenser, fjær og brudd etter kraft | [[docs/Rotorer-og-ledd\|Rotorer og ledd]] | 1.145 | `subgrid_rotors`, `joint_limits` | F23, A10, A19 |
+| Småting 3: trådløst dempet av blokker, kiste-hendelse, dyrs treffsoner på spilleren, vanskelighetsgrad og dyr per verden | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.144 | `wireless_walls`, `container_events`, `player_hitzones`, `world_mob_rules` | F05, F17, F30, F40 |
+| Navigasjon om bord på et kjøretøy (`aboard`) og vektløs ferdsel (`float`, `grip`) | [[docs/Navigasjon\|Navigasjon]] | 1.143 | `nav_aboard`, `nav_float` | F26, A16, A23 |
+| Påkjørsel (kjøretøy mot dyr og spillere, addonen bestemmer skaden) og dreiemoment fra skjeve treff | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.142 | `vehicle_hit_entities`, `contact_torque` | F19, F21, F22, A17, A18 |
+| Verdier fra Lua i skjermoppsett (`lua:<navn>` i bind, visible_if, enabled_if og value), menyskjermene som data | [[docs/Skjermoppsett\|Skjermoppsett]] | 1.141 | `screen_values` | |
 | `modify_block` på blokker med varianter (dører, senger, stiger, trapper, tilkoblende og dreide blokker, modeller, maler) | [[docs/Endre-innhold\|Endre innhold]] | 1.140 | `modify_block_variants` | |
 | Kjøretøy mot kjøretøy, bakken dreier en fri kropp, kjøretøy om bord, hengende last, landstrøm | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.139 | `vehicle_collision`, `ground_tilt`, `subgrid_aboard`, `hanging_load`, `shore_power` | F19, F20, F21, F22, F23 |
-| 3D-modeller for gjenstander og utstyr, egne spilleranimasjoner, dyreklipp for fly/svøm, overkropp og på kommando | [[docs/Modeller-og-animasjoner\|Modeller og animasjoner]] | 1.138 | `player_animations`, `item_models`, `worn_models`, `mob_clips` | F54, F55, A07, A08, A15, A16 |
+| 3D-modeller for gjenstander og utstyr, egne spilleranimasjoner, dyreklipp for fly/svøm, overkropp og på kommando | [[docs/Modeller-og-animasjoner\|Modeller og animasjoner]] | 1.138 | `player_animations`, `item_models`, `worn_models`, `mob_clips`, `player_clips` | F54, F55, A07, A08, A15, A16 |
 | Regler per verden og `rules.set` mens spillet går, væskefysikk per verden, private og offentlige verdener | [[docs/Regler-per-verden\|Regler per verden]] | 1.137 | `world_rules_per_world`, `rules_set`, `world_fluids`, `world_areas` | F05, F07, A22, A23 |
 | Oppskrifter med tilstand (kvalitet, renhet) inn og ut, og sjanse på produkter og biprodukter | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.136 | `recipe_quality`, `recipe_chance` | |
 | Tekstfelt over flere linjer (editor med like brede tegn) og tegneflate med former, klikk og drag i vinduer | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.135 | `ui_text_lines`, `ui_canvas` | F57, A14 |
@@ -99,7 +109,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Kart og markører | [[docs/Kart\|Kart]] | 1.26, 1.42 | `map_markers`, `ui_map` | F58 |
 | HUD (tekst, stolper, ikon, bilde, minikart) | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.117 | `hud`, `hud_rich` | F57 |
 | Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows` | F57, F58 |
-| Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 1), 1.71 | `screens` | F57 |
+| Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 2), 1.71, 1.147 | `screens` | F57 |
 | Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117 | `fx`, `fx_models`, `fx_screens` | F54, F55, F56, F58 |
 
 Andre dokumenter som hører til API-et: [[docs/Blokkfysikk|Blokkfysikk]], [[docs/Byggeblokker|Byggeblokker]], [[docs/Trapper og halvblokker|Trapper og halvblokker]], [[docs/Blokkmodeller|Blokkmodeller]], [[docs/Kategorier|Kategorier]], [[docs/Lyd|Lyd]], [[docs/Språk|Språk]], [[docs/Spawn|Spawn]], [[docs/Terrengprofil|Terrengprofil]], [[docs/Terrengstoffer|Terrengstoffer]], [[docs/Hvelv-og-hulestrukturer|Hvelv og hulestrukturer]], [[docs/Heis-og-tog|Heis og tog]], [[docs/Transportoppdrag|Transportoppdrag]], [[docs/Nett-i-spillet|Nett i spillet]], [[docs/Taster-fra-addons|Taster fra addons]], [[docs/Valgfrie-avhengigheter|Valgfrie avhengigheter]], [[docs/Addon-mapper-og-zip|Addon-mapper og zip]], [[docs/Addon-marked|Hent addons]], [[docs/Base-addon|Base-addon]], [[docs/Plassholdere|Plassholdere]] og [[docs/Flerspiller|Flerspiller]].
@@ -138,6 +148,8 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 **Dimensjoner (flere verdener)** ([[docs/Dimensjoner|Dimensjoner]]): `tnx.register_dimension(definition)`, `tnx.dimensions.allow_weather(dimension, weather)`, `tnx.dimensions.list()`, `tnx.dimensions.info(id or frame)`, `tnx.dimensions.frame(id)`, `tnx.dimensions.create(definition)`, `tnx.dimensions.remove(id)`, `tnx.dimensions.set_border(id or frame, border)`, `tnx.dimensions.inside_border(x, y, z)`, `tnx.mobs.teleport(uid, x, y, z)`, `tnx.entities.teleport(ref, x, y, z)`, `tnx.subgrids.teleport(id, pos)`
 
 **Heis og tog (blokksteg) og kjøretøy med eget rutenett** ([[docs/Subgrids|Subgrids]]): `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` (world.edit), `tnx.subgrids.disassemble(id)` (world.edit), `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` (world.edit), `tnx.subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])` (world.edit), `tnx.subgrids.stop(id)` (world.edit), `tnx.subgrids.set_ease(id, accel [, decel])` (world.edit), `tnx.subgrids.set_collide(id, on)` (world.edit), `tnx.subgrids.get(id)`, `tnx.subgrids.list([frame])`, `tnx.subgrids.to_world(id, x, y, z)`, `tnx.subgrids.to_local(id, x, y, z)`, `tnx.paths.get(id)`, `tnx.paths.list()`, `tnx.paths.remove(id)`, `tnx.paths.at(id, t)`, `tnx.paths.nearest(id, x, y, z)`, `tnx.physics.sample(x, y, z)`, `tnx.physics.submerged(x, y, z)`
+
+**Kurver som modell** ([[docs/Kurver|Kurver]]): `tnx.register_curve_profile(definition)`, `tnx.curves.create(id, { profile, points | from, to, sag, smooth, loop, path, attach })`, `tnx.curves.remove(id)`, `tnx.curves.get(id)`, `tnx.curves.list([mod])`, `tnx.curves.at(id, distance)`, `tnx.curves.nearest(id, x, y, z)`, `tnx.curves.profiles()`
 
 **Chunkloading og fjernsimulering** ([[docs/Chunkloading|Chunkloading]]): `tnx.chunks.hold(name, x1, y1, z1, x2, y2, z2)` (chunks.hold), `tnx.chunks.release(name)`, `tnx.chunks.release_all()`, `tnx.chunks.list()`, `tnx.chunks.budget()`, `tnx.chunks.is_loaded(x, y, z)`
 
@@ -209,13 +221,13 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Vinduer og taster** ([[docs/Vinduer-fra-addons|Vinduer fra addons]]): `tnx.register_key(definition)`, `tnx.ui.open(player, id, definition)`, `tnx.ui.close(player, id)`, `tnx.ui.list(player)`, `tnx.ui.values(player, id)`
 
-**Skjermer** ([[docs/Skjermoppsett|Skjermoppsett]]): `tnx.screens.open(player, id)`, `tnx.screens.close(player [, id])`, `tnx.screens.list()`
+**Skjermer** ([[docs/Skjermoppsett|Skjermoppsett]]): `tnx.screens.open(player, id)`, `tnx.screens.close(player [, id])`, `tnx.screens.list()`, `tnx.screens.set(player, name, value)`
 
 **Effekter, lys og lyd** ([[docs/Effekter-fra-addons|Effekter fra addons]]): `tnx.play_sound(id [, x, y, z [, volume]])`, `tnx.fx.play(x, y, z, definition)`, `tnx.fx.set(id, x, y, z, definition)`, `tnx.fx.remove(id)`, `tnx.fx.clear()`, `tnx.fx.list()`, `tnx.register_particle(definition)`
 
 
 ## Hendelsene
-Alle 141 står i tabellen «Hendelser» i [[docs/Moddutvikling|Moddutvikling]], med feltene i `e`. «Før»-hendelsene (`before_...`) kan stoppe eller endre det som skjer, og trenger tillatelsen `events.cancel`.
+Alle 204 står i tabellen «Hendelser» i [[docs/Moddutvikling|Moddutvikling]], med feltene i `e`. «Før»-hendelsene (`before_...`) kan stoppe eller endre det som skjer, og trenger tillatelsen `events.cancel`.
 
 ## Versjonene
 Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe legges til. 1.44 og 1.49 finnes ikke: numrene ble hoppet over da PR-er ble renummerert før de ble merget.
@@ -325,30 +337,45 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.114 | Maskiner med retning: `rotates` på maskiner, nett- og signalnoder (dreide varianter er samme maskin), `sides` per buffer og plass, egne tilstander (`states`, `machines.set_state`) med egen `fx`, kubeblokker med `rotates` og teksturene `front/back/left/right`; egenskapene `machine_facing`, `machine_states` ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.115 | Addonkommandoer uten juks: `public = true` på `register_command` (alle spillere, også i survival og på server uten admin); egenskapen `public_commands` ([[docs/Juks\|Juks]]) |
 | 1.116 | Finne genererte strukturer: `structures.find`, `structures.nearest` (landsbyer, hvelv, delene deres); egenskapen `structure_find` ([[docs/Strukturer-fra-Lua\|Strukturer fra Lua]]) |
+| 1.117 | Vinduer og HUD del 2: HUD-tekst over flere linjer, `icon`, `image` og minikart (`map`) i `hud.set`; `graph`, vinduer side om side (`side`) og Shift-klikk i `slots` (`quick`); skjerm på en blokk (`screen` i `fx.set`); egenskapene `hud_rich`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `fx_screens` ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
 | 1.118 | Dimensjoner del 3: dyr, NPC-er og kjøretøy mellom verdener (`mobs.teleport`, `entities.teleport`, `subgrids.teleport`), egen klokke (`clock`, `calendar.get(frame)`), egen himmel (`sky` som tabell), verdensgrense (`border`, `dimensions.set_border`), verdener som lages mens spillet går (`dimensions.create/remove`), kister og retrogen i alle verdener ([[docs/Dimensjoner\|Dimensjoner]]) |
 | 1.119 | Dyr del 2: `mobs.attack`, `act` for dyr og `act = { attack }`, sanser (`senses`, `mob_saw`, `mob_heard`, `mobs.noise`, `mobs.senses`), utstyr på dyr (`equipment`, `mobs.equip`) ([[docs/Mobs\|Mobs]]) |
 | 1.120 | Småting: månefaser i `calendar.get`, `world.light`, stråling (`radiation`, `climate.radiation`), `sound.music`/`sound.ambient`, versjonskrav i `depends`, `settings.get(id, player)`, `mods.time`/`mods.times`, tidtakere og kilder med `save = true` ([[docs/Smaating-1-120\|Småting i API 1.120]]) |
+| 1.121 | Ruter: `routes.*` med bærere, stopp, last og tidtabell, `stop_at` i `subgrids.follow` og hendelsen `subgrid_path_stop` ([[docs/Ruter\|Ruter]]) |
+| 1.122 | Delte væsker: `register_fluid` med `shared = true` (`metal:iron`), `fluids.exists` ([[docs/Væsker-og-gass\|Væsker og gass]]) |
+| 1.123 | Felles strøm og aksel: standardressursene `tnx:power` og `tnx:shaft`, `grid.resources` ([[docs/Energi-og-nett\|Energi og nett]]) |
+| 1.124 | Multiblokk med variabel størrelse: `frame` i `register_multiblock`, hendelsen `multiblock_resized` ([[docs/Multiblokker\|Multiblokker]]) |
 | 1.125 | Brenseldrift: `kind = "fuel"` i `drives` (brensel, temperatur, fart etter varme) ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.126 | Skjold: `shield = { block, arc, wear }` på gjenstander, handlingen `block` ([[docs/Gjenstander-API\|Gjenstander-API]]) |
 | 1.127 | Utbytte etter slitasje: `yield` på maskinoppskrifter ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.128 | Veinavigasjon: `subgrids.drive`, `subgrids.plan_drive`, kjøretøy på vei i ruter ([[docs/Veinavigasjon\|Veinavigasjon]]) |
-| 1.140 | `modify_block` gjelder alle variantene av en blokk, og id-en til en mal endrer alle blokkene den ble til ([[docs/Endre-innhold\|Endre innhold]]) |
-| 1.139 | kollisjon mellom kjøretøy, `subgrids.board/leave/carried/set_hit_vehicles`, `follow_ground`, hengende last i kjetting, `shore = true` på nettnoder ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
-| 1.138 | `model` og `animations` på gjenstander, `worn.model(s)`, `register_animation`, `players.play_animation`, `mobs.play_clip`, `fly`/`swim`/`clips`/`upper` på dyremodeller ([[docs/Modeller-og-animasjoner\|Modeller og animasjoner]]) |
-| 1.137 | `rules` og `fluids` på dimensjoner, `rules.get/all` med verden, `rules.set`, `dimensions.set_fluids`, `world` i `areas.create` og retten `enter` ([[docs/Regler-per-verden\|Regler per verden]]) |
-| 1.136 | `takes`, `requires`, `gives` og `{ amount, chance }` i maskinoppskrifter, `made`/`gave` i `machine_done` ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
-| 1.135 | `text` med `lines` og `mono` (opptil 20 000 tegn), elementet `canvas` (linjer, rektangler, sirkler, mangekanter, tekst; klikk og drag med `x`, `y`, `shape`) ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
-| 1.134 | `modify_block`, `modify_mob`, `priority` i mod.json, `blocks.list`/`items.list`/`mobs.types`, merkelapper på dyr og væsker (også i kontrakter), `area_entered`/`area_left` for dyr og NPC-er ([[docs/Endre-innhold\|Endre innhold]]) |
-| 1.133 | Nett-hendelser (`grid_split`, `grid_merged`, `grid_overloaded`), trådløst mellom verdener (`worlds`), `viscosity`/`compressibility` på væsker, lekkende rør (`leak_rate`, `grid.repair`) |
-| 1.132 | Lyd gjennom vegger og tonehøyde: blokkfeltet `muffle`, `sound.muffle`, `pitch` i `play_sound` og effekter ([[docs/Lyd-demping-og-tonehoyde\|Lyd gjennom vegger og tonehøyde]]) |
-| 1.131 | `mobs.find_cover`, `mobs.flank` ([[docs/Dekning-og-flokk\|Dekning og flokk]]) |
-| 1.130 | `mobs.set_look`, `ents.place/build/order`, `ents.respawn`, `npcs.respawn` ([[docs/Utseende-og-bygging\|Utseende og bygging]]) |
 | 1.129 | Dytt og tilbakeslag (`mobs.push`, `entities.push`, `entities.knockback`), `world.raycast` med `entities`, treffsoner i spillerens slag ([[docs/Dytt-og-treffsoner\|Dytt og treffsoner]]) |
-| 1.124 | Multiblokk med variabel størrelse: `frame` i `register_multiblock`, hendelsen `multiblock_resized` ([[docs/Multiblokker\|Multiblokker]]) |
-| 1.123 | Felles strøm og aksel: standardressursene `tnx:power` og `tnx:shaft`, `grid.resources` ([[docs/Energi-og-nett\|Energi og nett]]) |
-| 1.122 | Delte væsker: `register_fluid` med `shared = true` (`metal:iron`), `fluids.exists` ([[docs/Væsker-og-gass\|Væsker og gass]]) |
-| 1.121 | Ruter: `routes.*` med bærere, stopp, last og tidtabell, `stop_at` i `subgrids.follow` og hendelsen `subgrid_path_stop` ([[docs/Ruter\|Ruter]]) |
-| 1.117 | Vinduer og HUD del 2: HUD-tekst over flere linjer, `icon`, `image` og minikart (`map`) i `hud.set`; `graph`, vinduer side om side (`side`) og Shift-klikk i `slots` (`quick`); skjerm på en blokk (`screen` i `fx.set`); egenskapene `hud_rich`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `fx_screens` ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
+| 1.130 | `mobs.set_look`, `ents.place/build/order`, `ents.respawn`, `npcs.respawn` ([[docs/Utseende-og-bygging\|Utseende og bygging]]) |
+| 1.131 | `mobs.find_cover`, `mobs.flank` ([[docs/Dekning-og-flokk\|Dekning og flokk]]) |
+| 1.132 | Lyd gjennom vegger og tonehøyde: blokkfeltet `muffle`, `sound.muffle`, `pitch` i `play_sound` og effekter ([[docs/Lyd-demping-og-tonehoyde\|Lyd gjennom vegger og tonehøyde]]) |
+| 1.133 | Nett-hendelser (`grid_split`, `grid_merged`, `grid_overloaded`), trådløst mellom verdener (`worlds`), `viscosity`/`compressibility` på væsker, lekkende rør (`leak_rate`, `grid.repair`) |
+| 1.134 | `modify_block`, `modify_mob`, `priority` i mod.json, `blocks.list`/`items.list`/`mobs.types`, merkelapper på dyr og væsker (også i kontrakter), `area_entered`/`area_left` for dyr og NPC-er ([[docs/Endre-innhold\|Endre innhold]]) |
+| 1.135 | `text` med `lines` og `mono` (opptil 20 000 tegn), elementet `canvas` (linjer, rektangler, sirkler, mangekanter, tekst; klikk og drag med `x`, `y`, `shape`) ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
+| 1.136 | `takes`, `requires`, `gives` og `{ amount, chance }` i maskinoppskrifter, `made`/`gave` i `machine_done` ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
+| 1.137 | `rules` og `fluids` på dimensjoner, `rules.get/all` med verden, `rules.set`, `dimensions.set_fluids`, `world` i `areas.create` og retten `enter` ([[docs/Regler-per-verden\|Regler per verden]]) |
+| 1.138 | `model` og `animations` på gjenstander, `worn.model(s)`, `register_animation`, `players.play_animation`, `mobs.play_clip`, `fly`/`swim`/`clips`/`upper` på dyremodeller ([[docs/Modeller-og-animasjoner\|Modeller og animasjoner]]) |
+| 1.139 | kollisjon mellom kjøretøy, `subgrids.board/leave/carried/set_hit_vehicles`, `follow_ground`, hengende last i kjetting, `shore = true` på nettnoder ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.140 | `modify_block` gjelder alle variantene av en blokk, og id-en til en mal endrer alle blokkene den ble til ([[docs/Endre-innhold\|Endre innhold]]) |
+| 1.141 | Verdier fra Lua i skjermoppsett: `screens.set(player, name, value)` og `lua:<navn>` i `bind`, `visible_if`, `enabled_if` og `value` ([[docs/Skjermoppsett\|Skjermoppsett]]) |
+| 1.142 | Påkjørsel: `vehicle_hit` og `subgrids.set_hit_entities`, og dreiemoment fra skjeve treff (`spin`, `other_spin` i `subgrid_collided`) ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.143 | Navigasjon om bord og i vektløst rom: `nav.path` med `aboard`, bevegelsestypen `float` og `grip` ([[docs/Navigasjon\|Navigasjon]]) |
+| 1.144 | Småting 3: `min_signal` på trådløse noder, `container_changed`, treffsoner på spilleren fra dyr, `difficulty`/`mobs_hostile` per verden |
+| 1.145 | Rotorer og ledd: `joint = "rotor"` i `subgrids.couple`, `subgrids.spin`, `subgrids.set_joint`, `subgrids.joint`, grenser, fjær og `break_force` ([[docs/Rotorer-og-ledd\|Rotorer og ledd]]) |
+| 1.146 | Skjold på dedikert server (protokoll 37, flagget `F_BLOCK`) og `fill_view` på lagernoder: fyllnivået tegnet inni tanken ([[docs/Tankvisning\|Tankvisning]]) |
+| 1.147 | Skjermoppsett format 2 (bryter menypakker i format 1): felles handlingskatalog, `screen:` til innebygde skjermer, tilbake-stabel, `vars.json` med `set:`/`toggle:`/`var:` og `checkbox`, nødbryter ([[docs/Skjermoppsett\|Skjermoppsett]]) |
+| 1.148 | Rotor på akselen til en maskin (`drive`), `max_torque`, treghet og dreiemoment tilbake til bæreren ([[docs/Rotorer-og-ledd\|Rotorer og ledd]]) |
+| 1.149 | Rotorlast tilbake på maskinen (`shaft_torque`, `drive.load`/`power`) og treghet med det som henger på rotoren ([[docs/Rotorer-og-ledd\|Rotorer og ledd]]) |
+| 1.150 | Kurver som modell: `register_curve_profile`, `curves.create/remove/get/list/at/nearest/profiles`, kjedelinje med `sag`, `path = true`; egenskapen `curves` ([[docs/Kurver\|Kurver]]) |
+| 1.151 | Kurver: `collision` (`hit`/`solid`) og `hitbox` i profilen, `world.raycast` med `curves = true`, prosjektiler stopper, `attach` og hendelsen `curve_broken` ([[docs/Kurver\|Kurver]]) |
+| 1.152 | Kurveverktøyet: `curve_tool` i `register_item` (dra og plasser med forhåndsvisning, feste til kurveender, pris per blokk), `before_curve_place` og `curve_placed` ([[docs/Kurver\|Kurver]]) |
+| 1.153 | Kurver: `sway = { amount, speed }` (svai i vind på skjermkortet) og `ride` i profilen, kabler fra verktøyet festes i mastene, byggebudsjett per bilde ([[docs/Kurver\|Kurver]]) |
+| 1.154 | Verdensreglene `hunger` og `natural_regen` (faktor 0-10, 0 = av), også per verden og på dedikert server ([[docs/Survival\|Survival]]) |
+| 1.155 | Spilleren er en .glb med klipp; leddene `arm_*_lower`, `leg_*_lower`, `foot_*` i `register_animation`; `register_animation` med `clip` (og `model`) spiller klipp fra spillerfiguren eller en egen .glb ([[docs/Spillerfigur\|Spillerfigur]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

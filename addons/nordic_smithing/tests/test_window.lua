@@ -173,6 +173,18 @@ given = {}
 fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 2, z = 3, player = 7 })
 check(given["base:iron_ore"] == 4 and given["base:coal"] == 2 and given["base:gold_ingot"] == 4 and next(tank.get(1, 2, 3)) == nil, "innholdet og tanken gis til spilleren")
 
+-- a ghost whose controller is gone disappears (broken without the event too)
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_1" })
+check(build.current(7, { x = 1, y = 2, z = 3 }) ~= nil, "tegningen vises igjen")
+local real_get = tnx.world.get_block
+tnx.world.get_block = function() return "base:air" end
+fire("tick", { dt = 0.6 })
+check(build.current(7, { x = 1, y = 2, z = 3 }) == nil and cleared[#cleared] == "smelter", "kontrollen er borte: tegningen forsvinner")
+tnx.world.get_block = real_get
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_1" })
+fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 2, z = 3, player = 7 })
+check(build.current(7, { x = 1, y = 2, z = 3 }) == nil, "kontrollen brytes: tegningen forsvinner med en gang")
+
 -- walking away closes it
 tnx.players.list = function() return { { id = 7, x = 40, y = 2, z = 3, frame = 0 } } end
 fire("tick", { dt = 0.6 })

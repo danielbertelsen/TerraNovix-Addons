@@ -108,6 +108,13 @@ function B.formed(ctrl)
     end
 end
 
+-- A ghost whose controller is gone (broken, replaced): hide it. Called twice a second from the window's tick.
+function B.prune()
+    for player, s in pairs(B.shown) do
+        if tnx.world.get_block(s) ~= "nordic_smithing:smelter_controller" then B.hide(player) end
+    end
+end
+
 function B.reset() B.shown = {} end
 
 return B

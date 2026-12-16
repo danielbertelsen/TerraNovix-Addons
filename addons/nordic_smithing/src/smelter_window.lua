@@ -227,6 +227,8 @@ tnx.on("multiblock_formed", function(e)
     refresh_at(e.x, e.y, e.z)
 end)
 tnx.on("multiblock_resized", function(e) if e.multiblock == ID then smelter.apply_size(e.x, e.y, e.z); refresh_at(e.x, e.y, e.z) end end)
+-- The controller goes: its ghost goes with it at once (B.prune also catches what this event does not see).
+tnx.on("before_machine_remove", function(e) if e.machine == ID then build.formed(e) end end)
 tnx.on("multiblock_broken", function(e) if e.multiblock == ID then refresh_at(e.x, e.y, e.z) end end)
 
 local sized, elapsed = false, 0
@@ -235,6 +237,7 @@ tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
     if elapsed < 0.5 then return end
     elapsed = 0
+    build.prune()
     for player, s in pairs(sessions) do
         if can_use(player, s) then W.render(player) else close(player) end
     end

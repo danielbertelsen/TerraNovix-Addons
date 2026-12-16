@@ -52,6 +52,9 @@
     "block.nordic_smithing.metal_lithium": "Molten Lithium",
     "block.nordic_smithing.metal_cobalt": "Molten Cobalt",
     "block.nordic_smithing.metal_platinum": "Molten Platinum",
-    "block.nordic_smithing.metal_chromium": "Molten Chromium"
+    "block.nordic_smithing.metal_chromium": "Molten Chromium",
+    "block.nordic_smithing.smelter_tap": "Smelter tap",
+    "block.nordic_smithing.casting_basin": "Casting basin",
+    "item.nordic_smithing.ingot_mould": "Ingot mould"
   }
 }

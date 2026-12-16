@@ -4,6 +4,14 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.162 (2026-12-16, punkt 313: kapasitet per maskin)
+- **`capacity` i `machines.configure`:** `{ [buffer- eller gruppe-id] = antall }` gir denne ene maskinen egne kapasiteter, så et større smelteverk kan ta mer enn et lite av samme blokk. Gjelder innsetting fra API-et, trakter og nett, vinduets maskinplasser og plassen til outputs. Medlemmene i en `#merkelapp`-gruppe følger gruppas tall. `false` for én id (eller `capacity = false`) gir kapasiteten som registrert tilbake. Mindre enn det som ligger der: ingenting går tapt, det blir bare ikke plass til mer. Lagres på blokka (`caps` i `tnx:machine`). `machines.info` viser kapasiteten maskinen har nå.
+- Egenskapen `machine_capacity`. Core 0.22.0. Ingen brudd. Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Test: `native/bench/machine_capacity_test.cpp`
+
+## 1.161 (2026-12-16, punkt 312: klippet sau med egen hud)
+- **`empty_look` på et produkt** i `life.products`: utseendet dyret har mens produktet ikke er klart (sauen er klippet), og som byttes tilbake når det vokser ut. Samme felter som `mobs.set_look` (`tint`, `colors`, `hidden`), pluss to nye som foreløpig bare finnes i `empty_look` (ikke i Lua-funksjonen): **`textures`** (`{ nøkkel: tekstur-ID }`: delene med teksturen `nøkkel` tegnes med den nye; for boksdyr er nøkkelen tekstur-ID-en til delen, for .glb-modeller nummeret på teksturen i den rekkefølgen modellen bruker dem, «1» først) og **`tints`** (`{ nøkkel: farge }`: ganges inn i fargen til de samme delene). Byttet skjer bare når tilstanden endres og synkes til alle spillere (dyret sendes på nytt med det nye utseendet). Unger beholder vanlig utseende. Basens sau bruker `base:sheep_shorn` (plassholder til Daniel leverer teksturen).
+- Egenskapen `mob_empty_look`. Core 0.21.0. Ingen brudd. Test: `game/tools/test_mob_life.gd`
+
 ## 1.160 (2026-12-16, punkt 310: dyreliv)
 - **`life` på dyr** (`mobs.json` / `register_mob`): mat som gir unger (`food`, `love_seconds`, `cooldown`, `litter`, `crowd`), vekst (`grow_seconds`, `baby_scale`, `feed_grow`), produkter som høstes med et verktøy (`products`: melk med bøtte, ull med saks), egg (`lay`), temperatur (`comfort`, `comfort_span`, `comfort_min`) og kulde (`cold`). Høyreklikk med maten eller verktøyet går til serveren også uten `mob_used`-lyttere, og gir ingen `mob_used`.
 - **Atferden `herd`** (flokk) før `wander`, og **`size: true`** på en drop (antallet ganges med dyrets størrelse).

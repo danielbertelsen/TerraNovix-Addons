@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "nordic_smithing:ingot_mould",
+      "category": "materials",
+      "color": "#b07a50",
+      "texture": "nordic_smithing:ingot_mould",
+      "stack": 16
+    }
+  ]
+}

@@ -28,12 +28,12 @@ M.FUEL_IDS = {}
 for id in pairs(M.FUEL) do M.FUEL_IDS[#M.FUEL_IDS + 1] = id end
 table.sort(M.FUEL_IDS)
 
-local buffers = { [IN] = { capacity = 32, port = "in" } }
+local buffers = { [IN] = { capacity = 16, port = "in" } } -- a small smelter; bigger ones get 32 or 64 (M.input_for)
 for _, id in ipairs(M.FUEL_IDS) do buffers[id] = { capacity = 16, group = FUEL, port = "in" } end
 
 tnx.register_multiblock({
     id = ID, controller = CTRL,
-    frame = { walls = { BRICKS, "base:glass" }, corners = BRICKS, inside = { "base:air" },
+    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap" }, corners = BRICKS, inside = { "base:air" },
               min = { x = 1, y = 1, z = 1 }, max = { x = 3, y = 3, z = 3 } },
 })
 
@@ -105,10 +105,17 @@ function M.gate(x, y, z)
     tnx.machines.configure(x, y, z, { enabled = not M.tank_full(x, y, z) })
 end
 
+-- Room in the input from the size of the box (Daniel 16-12): a small smelter 16 (also before it is built), a middle one (8 cells or more inside,
+-- 2x2x2) 32, a 3x3x3 64. The machine's own capacity (API 1.162).
+function M.input_for(volume)
+    volume = volume or 1
+    return volume >= 27 and 64 or volume >= 8 and 32 or 16
+end
+
 local function apply_size(x, y, z)
     local s = tnx.multiblock.info(x, y, z)
     if s and s.formed and s.volume then
-        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume) })
+        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume), capacity = { [IN] = M.input_for(s.volume) } })
     end
     M.gate(x, y, z)
 end

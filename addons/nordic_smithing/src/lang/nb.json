@@ -52,6 +52,9 @@
     "block.nordic_smithing.metal_lithium": "Flytende litium",
     "block.nordic_smithing.metal_cobalt": "Flytende kobolt",
     "block.nordic_smithing.metal_platinum": "Flytende platina",
-    "block.nordic_smithing.metal_chromium": "Flytende krom"
+    "block.nordic_smithing.metal_chromium": "Flytende krom",
+    "block.nordic_smithing.smelter_tap": "Tappekran",
+    "block.nordic_smithing.casting_basin": "Støpebenk",
+    "item.nordic_smithing.ingot_mould": "Barreform"
   }
 }

@@ -2,7 +2,7 @@
 // optionally Nordic Ores, and a small driver addon; builds the brick box in a world in memory and checks:
 // forming and size, speed from the volume, glass in the walls, heating with coal, everything melting into the tank
 // (2 raw ore -> 3 units, an ingot -> 1, crushed ore 1:1 with Ores), a full tank stopping the smelter, breaking a wall,
-// resizing, breaking the controller (the tank is emptied) and the shared fluids.
+// resizing, tapping into a casting basin, breaking the controller (the tank is emptied) and the shared fluids.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib and runs this test with and without Ores)
 #include "grid_test_world.h"
@@ -17,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.135","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.162","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}
@@ -28,7 +28,8 @@ static ModFiles driver() {
 				local d = i.drive or {}
 				local function b(id) local x = i.buffers[id] return x and x.amount or -1 end
 				tnx.log("info", string.format("mi %s %s formed=%s enabled=%s temp=%.0f speed=%.2f iron=%g ingot=%g coal=%g tin=%g cr=%g", i.state, tostring(i.reason), tostring(i.formed),
-					tostring(i.enabled), d.temperature or -1, i.speed or -1, b("base:iron_ore"), b("base:iron_ingot"), b("base:coal"), b("nordic_ores:raw_tin"), b("nordic_ores:crushed_iron")))
+					tostring(i.enabled), d.temperature or -1, i.speed or -1, b("base:iron_ore"), b("base:iron_ingot"), b("base:coal"), b("nordic_ores:raw_tin"), b("nordic_ores:crushed_iron"))
+					.. string.format(" incap=%g", i.buffers["base:iron_ore"].capacity))
 			elseif e.name == "mb" then
 				local s = tnx.multiblock.info(a[1], a[2], a[3])
 				tnx.log("info", string.format("mb formed=%s volume=%s", tostring(s and s.formed), tostring(s and s.volume)))
@@ -215,7 +216,7 @@ int main(int argc, char **argv) {
 		CHECK_MSG(a.opens == 1 && a.first == "nordic_smithing.smelter.not_built", a.first);
 		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 25, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
 		{ // dragging full stacks of coal and iron ore from the bag into the fuel and input slots (Daniel's play test, 16-12):
-		  // as much as there is room for goes in (fuel 16, input 32), the rest stays with the player
+		  // as much as there is room for goes in (fuel 16, input 16 before the box is built), the rest stays with the player
 			auto drag = [&](const char *from, int fs, const char *to, int ts, int n) {
 				ModValue mv = ModValue::map(), f = ModValue::map(), t = ModValue::map(), a = ModValue::map();
 				f.set("field", ModValue::string(from)); f.set("slot", ModValue::integer(fs));
@@ -236,9 +237,9 @@ int main(int argc, char **argv) {
 			r = drag("bag", 2, "input", 1, 40);
 			CHECK_MSG(r == "ok", "jernmalm: " + r);
 			std::string m = e.cmd("mi", { std::to_string(CX), std::to_string(CY), std::to_string(CZ) }, "mi ");
-			CHECK_MSG(field(m, "coal") == 16 && field(m, "iron") == 32, m);
+			CHECK_MSG(field(m, "coal") == 16 && field(m, "iron") == 16, m);
 			e.cmd("take", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:coal", "16" }, "take ");
-			e.cmd("take", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:iron_ore", "32" }, "take ");
+			e.cmd("take", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:iron_ore", "16" }, "take ");
 			e.mm.take_actions();
 			e.mm.take_log();
 		}
@@ -286,7 +287,7 @@ int main(int argc, char **argv) {
 	std::string s = e.cmd("mb", { cx, cy, cz }, "mb ");
 	CHECK_MSG(has(s, "formed=true volume=1"), s);
 	s = mi();
-	CHECK_MSG(has(s, "formed=true") && near(field(s, "speed"), 1.0, 0.01), s);
+	CHECK_MSG(has(s, "formed=true") && near(field(s, "speed"), 1.0, 0.01) && field(s, "incap") == 16, s);
 
 	std::printf("uten brensel: står kald\n");
 	CHECK(has(ins("base:iron_ore", 4), "ins 4"));
@@ -331,7 +332,7 @@ int main(int argc, char **argv) {
 	s = e.cmd("mb", { cx, cy, cz }, "mb ");
 	CHECK_MSG(has(s, "formed=true volume=27"), s);
 	s = mi();
-	CHECK_MSG(near(field(s, "speed"), 3.0, 0.01) && has(s, "enabled=true"), s);
+	CHECK_MSG(near(field(s, "speed"), 3.0, 0.01) && has(s, "enabled=true") && field(s, "incap") == 64, s); // 0.4.0: a 3x3x3 takes 64
 	seconds(e, 60);
 	s = mi();
 	CHECK_MSG(field(s, "iron") == 0 && units(X, Y + 1, Z + 1, "iron") == 8 + 15, s + " tank=" + std::to_string(units(X, Y + 1, Z + 1, "iron")));
@@ -358,6 +359,70 @@ int main(int argc, char **argv) {
 		CHECK_MSG(units(X, Y + 1, Z + 1, "tin") == 6, std::to_string(units(X, Y + 1, Z + 1, "tin")));
 		s = e.cmd("fluid", { "metal:tin" }, "fluid ");
 		CHECK_MSG(has(s, "fluid true"), s);
+	}
+
+	{ // 0.4.0: a tap in the east wall (where the glass is) pours into a casting basin outside, one block lower
+		std::printf("tappekran og støpebenk: en barreform gir en jernbarre fra tanken\n");
+		const double before = units(X, Y + 1, Z + 1, "iron");
+		const int TX = X + 4, TY = Y + 1, TZ = Z + 2, BX = X + 5, BY = Y, BZ = Z + 2;
+		e.w.place(e.mm, TX, TY, TZ, "nordic_smithing:smelter_tap");
+		e.w.place(e.mm, BX, BY - 1, BZ, "base:stone");
+		e.w.place(e.mm, BX, BY, BZ, "nordic_smithing:casting_basin");
+		seconds(e, 3);
+		CHECK_MSG(has(mi(), "formed=true"), mi()); // the tap counts as wall
+		e.mm.set_players({ { 1, double(BX) + 1.5, double(BY), double(BZ) + 0.5, 0 } });
+		{
+			ModValue counts = ModValue::map(), p1 = ModValue::map(), players = ModValue::map(), st = ModValue::map();
+			counts.set("nordic_smithing:ingot_mould", ModValue::integer(2));
+			p1.set("counts", counts);
+			players.set("1", p1);
+			st.set("mobs", ModValue::list());
+			st.set("npcs", ModValue::list());
+			st.set("players", players);
+			e.mm.set_game_state(st);
+		}
+		auto use_basin = [&](const char *item) {
+			ModValue a = ModValue::map();
+			a.set("player", ModValue::integer(1));
+			a.set("block", ModValue::string("nordic_smithing:casting_basin"));
+			a.set("x", ModValue::integer(BX)); a.set("y", ModValue::integer(BY)); a.set("z", ModValue::integer(BZ));
+			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(item));
+			e.mm.dispatch("block_used", a);
+			std::map<std::string, int64_t> took, given;
+			for (const ModAction &x : e.mm.take_actions()) {
+				if (x.type == ModAction::Type::Game && x.key == "take" && x.player == 1) took[x.args.get_string("item")] += x.args.get_int("count");
+				if (x.type == ModAction::Type::Game && x.key == "give" && x.player == 1) given[x.args.get_string("item")] += x.args.get_int("count");
+			}
+			return std::make_pair(took, given);
+		};
+		seconds(e, 2);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before, "uten form tappes ingenting");
+		auto r = use_basin("nordic_smithing:ingot_mould");
+		CHECK_MSG(r.first["nordic_smithing:ingot_mould"] == 1, "formen tas fra spilleren");
+		seconds(e, 1);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 1, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+		r = use_basin("");
+		CHECK_MSG(r.second.empty(), "ikke ferdig ennå (helles og kjøles)");
+		seconds(e, 6);
+		r = use_basin("");
+		CHECK_MSG(r.second["base:iron_ingot"] == 1, "en jernbarre er ferdig");
+		seconds(e, 6); // the mould is still in: the next ingot is poured by itself
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+		{ // closing the tap: nothing more is poured
+			ModValue a = ModValue::map();
+			a.set("player", ModValue::integer(1));
+			a.set("block", ModValue::string("nordic_smithing:smelter_tap"));
+			a.set("x", ModValue::integer(TX)); a.set("y", ModValue::integer(TY)); a.set("z", ModValue::integer(TZ));
+			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(""));
+			e.mm.dispatch("block_used", a);
+		}
+		r = use_basin("");
+		CHECK_MSG(r.second["base:iron_ingot"] == 1, "den andre barren");
+		seconds(e, 6);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, "stengt kran tapper ikke");
+		r = use_basin("");
+		CHECK_MSG(r.second["nordic_smithing:ingot_mould"] == 1, "tom hånd på tom benk gir formen tilbake");
+		e.mm.take_actions();
 	}
 
 	s = e.cmd("nbuf", { cx, cy, cz }, "nbuf ");

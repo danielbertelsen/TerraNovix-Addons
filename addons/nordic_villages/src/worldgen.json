@@ -214,6 +214,17 @@
             ]
           },
           {
+            "structure": "nordic_villages:timber_house",
+            "count": [
+              1,
+              2
+            ],
+            "radius": [
+              22,
+              38
+            ]
+          },
+          {
             "structure": "nordic_villages:inn",
             "count": [
               1,
@@ -588,6 +599,163 @@
         3,
         1,
         9
+      ]
+    },
+    {
+      "id": "nordic_villages:timber_house",
+      "palette": {
+        "A": "base:grass",
+        "B": "base:stone",
+        "C": "base:oak_planks",
+        "D": "base:oak_log",
+        "E": "nordic_building_blocks:door_oak_lnro",
+        "F": "base:bed_fs",
+        "G": "base:chest",
+        "H": "base:bed_hs",
+        "I": "nordic_building_blocks:door_oak_unro",
+        "J": "nordic_building_blocks:pane_cns",
+        "K": "nordic_building_blocks:framed_window_complete",
+        "L": "nordic_building_blocks:tile_roof_re_or",
+        "M": "nordic_building_blocks:tile_roof",
+        "N": "nordic_building_blocks:tile_roof_rw_ol",
+        "O": "nordic_building_blocks:tile_roof_re",
+        "P": "nordic_building_blocks:tile_roof_rw",
+        "Q": "nordic_building_blocks:tile_roof_re_ol",
+        "R": "nordic_building_blocks:tile_roof_rn",
+        "S": "nordic_building_blocks:tile_roof_rw_or",
+        "T": "nordic_building_blocks:tile_roof_rn_ol",
+        "U": "nordic_building_blocks:tile_ridge_re"
+      },
+      "layers": [
+        [
+          "AAABAAA",
+          "ACCCCCA",
+          "ACCCCCA",
+          "ACCCCCA",
+          "ACCCCCA",
+          "ACCCCCA",
+          "ACCCCCA",
+          "AAAAAAA"
+        ],
+        [
+          ".......",
+          ".DDEDD.",
+          ".D...D.",
+          ".D...D.",
+          ".D..FD.",
+          ".DG.HD.",
+          ".DDDDD.",
+          "......."
+        ],
+        [
+          ".......",
+          ".DDIDD.",
+          ".D...D.",
+          ".J...J.",
+          ".J...J.",
+          ".D...D.",
+          ".DDKDD.",
+          "......."
+        ],
+        [
+          ".......",
+          ".DDDDD.",
+          ".D...D.",
+          ".D...D.",
+          ".D...D.",
+          ".D...D.",
+          ".DDDDD.",
+          "......."
+        ],
+        [
+          ".......",
+          ".LMMMN.",
+          ".OBBBP.",
+          ".OBBBP.",
+          ".OBBBP.",
+          ".OBBBP.",
+          ".QRRRS.",
+          "......."
+        ],
+        [
+          ".......",
+          ".......",
+          "..LMN..",
+          "..OBP..",
+          "..OBP..",
+          "..QRT..",
+          ".......",
+          "......."
+        ],
+        [
+          ".......",
+          ".......",
+          ".......",
+          "...U...",
+          "...U...",
+          ".......",
+          ".......",
+          "......."
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        0
+      ],
+      "foundation": {
+        "block": "base:stone",
+        "depth": 6
+      },
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks"
+      ],
+      "contents": [
+        {
+          "at": [
+            2,
+            1,
+            5
+          ],
+          "items": [
+            {
+              "item": "nordic_building_blocks:door_oak",
+              "count": 64,
+              "slot": 0
+            },
+            {
+              "item": "base:sand",
+              "count": 64,
+              "slot": 12
+            },
+            {
+              "item": "base:spruce_planks_slab",
+              "count": 63,
+              "slot": 16
+            }
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            0
+          ],
+          "dir": "n"
+        },
+        {
+          "type": "path",
+          "at": [
+            3,
+            1,
+            0
+          ],
+          "dir": "n"
+        }
       ]
     },
     {

@@ -37,20 +37,6 @@ local function ids_with(info, group)
     return list
 end
 
--- What the player carries that the smelter takes (at most 32 ids, the engine's limit).
-local function carried(player, lists)
-    local out, seen = {}, {}
-    for _, l in ipairs(lists) do
-        for _, id in ipairs(l) do
-            if #out < 32 and not seen[id] and (tnx.inventory.count(player, id) or 0) > 0 then
-                seen[id] = true
-                out[#out + 1] = id
-            end
-        end
-    end
-    return out
-end
-
 -- Why it stands still, as a text key.
 function W.reason_key(info, x, y, z)
     if info.manual == "off" then return "manual_off" end
@@ -116,7 +102,6 @@ function W.render(player, force)
     local contents = tank.get(s.x, s.y, s.z)
     local capacity = smelter.capacity(s.x, s.y, s.z)
     local inputs, fuels = ids_with(info, smelter.IN), ids_with(info, smelter.FUEL)
-    local bag = carried(player, { smelter.FUEL_IDS, inputs })
     local ghost, ghost_n = build.current(player, s)
     local missing = ghost and build.missing(ghost) or 0
 
@@ -124,7 +109,6 @@ function W.render(player, force)
     for metal, units in pairs(contents) do parts[#parts + 1] = metal .. "=" .. units end
     for _, id in ipairs(inputs) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
     for _, id in ipairs(fuels) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
-    for _, id in ipairs(bag) do parts[#parts + 1] = id .. "=" .. (tnx.inventory.count(player, id) or 0) end
     local signature = table.concat(parts, "/")
     if not force and signature == s.signature then return end
     s.signature = signature
@@ -162,12 +146,9 @@ function W.render(player, force)
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "fuel", size = 15, color = "#a99d8d", inline = true }
     widgets[#widgets + 1] = { type = "slots", id = "fuel", size = 1, inline = true,
         machine = { x = s.x, y = s.y, z = s.z, buffers = smelter.FUEL_IDS } }
-    if #bag > 0 then
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
-        widgets[#widgets + 1] = { type = "slots", id = "bag", size = math.min(#bag, 16), columns = 8, inventory = true, accepts = bag }
-    else
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "nothing_to_add", size = 14, color = "#a99d8d" }
-    end
+    -- the player's hotbar and bag as in the inventory (API 1.158); the engine keeps it up to date
+    widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
+    widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
     widgets[#widgets + 1] = { type = "button", id = "cast_all", text = TEXT .. "cast_all", enabled = next(contents) ~= nil }
     widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", inline = true, enabled = info.manual == "off" }
     widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", inline = true, enabled = info.manual ~= "off" }

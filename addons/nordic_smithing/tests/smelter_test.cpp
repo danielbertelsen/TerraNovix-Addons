@@ -137,8 +137,21 @@ int main(int argc, char **argv) {
 			counts.set("nordic_smithing:smelter_bricks", ModValue::integer(bricks));
 			counts.set("base:iron_ore", ModValue::integer(ore));
 			counts.set("base:coal", ModValue::integer(coal));
+			// API 1.158: the window shows the whole inventory slot by slot (coal, ore, bricks in the first three slots)
+			ModValue slots = ModValue::list();
+			const auto stack = [&](const char *item, int n) {
+				ModValue s = ModValue::map();
+				if (n > 0) { s.set("item", ModValue::string(item)); s.set("count", ModValue::integer(n)); }
+				slots.push(std::move(s));
+			};
+			stack("base:coal", coal);
+			stack("base:iron_ore", ore);
+			stack("nordic_smithing:smelter_bricks", bricks);
+			for (int i = 3; i < 36; i++) stack("", 0);
 			ModValue p1 = ModValue::map();
 			p1.set("counts", counts);
+			p1.set("slots", slots);
+			p1.set("size", ModValue::integer(36));
 			ModValue players = ModValue::map();
 			players.set("1", p1);
 			ModValue st = ModValue::map();
@@ -190,7 +203,7 @@ int main(int argc, char **argv) {
 			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(""));
 			e.mm.dispatch("block_used", a);
 		};
-		carry(200, 6, 4);
+		carry(200, 40, 64);
 		e.w.place(e.mm, CX, CY, CZ, "nordic_smithing:smelter_controller");
 		seconds(e, 1);
 		e.mm.take_actions();
@@ -201,6 +214,34 @@ int main(int argc, char **argv) {
 		CHECK_MSG(errs.empty(), errs);
 		CHECK_MSG(a.opens == 1 && a.first == "nordic_smithing.smelter.not_built", a.first);
 		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 25, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
+		{ // dragging full stacks of coal and iron ore from the bag into the fuel and input slots (Daniel's play test, 16-12):
+		  // as much as there is room for goes in (fuel 16, input 32), the rest stays with the player
+			auto drag = [&](const char *from, int fs, const char *to, int ts, int n) {
+				ModValue mv = ModValue::map(), f = ModValue::map(), t = ModValue::map(), a = ModValue::map();
+				f.set("field", ModValue::string(from)); f.set("slot", ModValue::integer(fs));
+				t.set("field", ModValue::string(to)); t.set("slot", ModValue::integer(ts));
+				mv.set("from", f); mv.set("to", t); mv.set("count", ModValue::integer(n));
+				a.set("window", ModValue::string("nordic_smithing:nordic_smithing_smelter"));
+				a.set("move", mv);
+				std::string err;
+				const bool ok = e.mm.ui_answer(1, a, err);
+				int64_t op = 0;
+				for (const ModAction &x : e.mm.take_actions()) if (x.key == "trade_items") op = x.args.get_int("op");
+				if (op) e.mm.item_op_result(op, true);
+				e.mm.tick(TICK_STEP);
+				return ok ? std::string("ok") : err;
+			};
+			std::string r = drag("bag", 1, "fuel", 1, 64);
+			CHECK_MSG(r == "ok", "kull: " + r);
+			r = drag("bag", 2, "input", 1, 40);
+			CHECK_MSG(r == "ok", "jernmalm: " + r);
+			std::string m = e.cmd("mi", { std::to_string(CX), std::to_string(CY), std::to_string(CZ) }, "mi ");
+			CHECK_MSG(field(m, "coal") == 16 && field(m, "iron") == 32, m);
+			e.cmd("take", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:coal", "16" }, "take ");
+			e.cmd("take", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:iron_ore", "32" }, "take ");
+			e.mm.take_actions();
+			e.mm.take_log();
+		}
 		CHECK(press("show_3"));
 		a = actions();
 		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 97, std::to_string(a.ghost_cells));

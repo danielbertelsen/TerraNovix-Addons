@@ -11,7 +11,9 @@ Mål (1 enhet = 1 blokk, origo midt på undersiden av cella, x og z fra -0,5 til
 - metal_fill: tynn metallflate som stiger i hulrommet (flyttes med offset.y).
 - ingot: barren i formen når den er stivnet.
 - metal_stream: strålen fra kranens tut ned i formen (i kranens celle, går ned i cella under).
-- metal_surface_<x>x<z>: metallflaten i smelteverket, x og z celler bred (1-3), fra hjørnecella.
+- metal_body_<x>x<z>: én blokk høy kloss av flytende metall i smelteverket, x og z celler bred (1-3), fra hjørnecella.
+  Sidene synes gjennom vinduer. Smelteverket stabler opptil tre slike, den øverste flyttet ned så toppen står der metallet
+  står; det som stikker under gulvet, skjules av mursteinen.
 """
 import json
 import struct
@@ -190,9 +192,9 @@ def modeller():
 
     for sx in range(1, 4):
         for sz in range(1, 4):
-            m = Modell(f"metal_surface_{sx}x{sz}")
-            m.boks(0, 0, 0, sx, .04, sz, "metal", farge=METALLER["default"])
-            m.skriv(ut / f"metal_surface_{sx}x{sz}.glb")
+            m = Modell(f"metal_body_{sx}x{sz}")
+            m.boks(0.002, 0, 0.002, sx - 0.002, 1, sz - 0.002, "metal", farge=METALLER["default"])
+            m.skriv(ut / f"metal_body_{sx}x{sz}.glb")
 
 
 if __name__ == "__main__":

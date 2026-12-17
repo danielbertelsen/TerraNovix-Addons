@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_smithing",
   "name": "Nordic Smithing",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside (ghost blocks show where the bricks go), fired with coal or logs. Ore and ingots melt into a tank of molten metal; raw ore gives 1.5x. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
   "category": "machines",
   "api": "1.163",

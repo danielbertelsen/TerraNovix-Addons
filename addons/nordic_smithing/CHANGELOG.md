@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.5.1 (krever API 1.163, core 0.23.0)
+- **Metallet i smelteverket har vegger:** det vises som en kloss av flytende metall som fyller innsiden opp til der metallet står, ikke bare en flate, så det ser riktig ut gjennom glass i veggene. Modellene heter nå `metal_body_<x>x<z>` (én blokk høye, stables).
+
 ## 0.5.0 (krever API 1.163, core 0.23.0)
 Daniels ønsker 17-12.
 - **Tappeåpning i stedet for tappekran:** blokka i sideveggen (`nordic_smithing:smelter_tap`, samme id og oppskrift som før) heter nå «Tappeåpning» og gir bare tilgang til tanken. Den tapper ingenting selv.

@@ -11,6 +11,7 @@
 -- and an entry in the extension point nordic_smithing:melts (docs/Utvide-smelteverket.md).
 local metals = require("metals")
 local tank = require("tank")
+local liquid = require("liquid")
 
 local P = "nordic_smithing:"
 local ID = P .. "smelter"
@@ -20,6 +21,7 @@ local IN, FUEL = "#" .. P .. "smeltable", P .. "fuel"
 local MELTS = P .. "melts"
 
 local M = { ID = ID, CTRL = CTRL, BRICKS = BRICKS, IN = IN, FUEL = FUEL,
+            ITEM_HATCH = P .. "item_hatch", FUEL_HATCH = P .. "fuel_hatch", LIQUID_HATCH = P .. "liquid_fuel_hatch",
             MIN_TEMP = 700, FULL_TEMP = 1100, MAX_TEMP = 1300, MAX_SPEED = 3, MAX_UNITS = 3 }
 
 -- Seconds one unit burns. Coal is the real fuel; a log only keeps the fire going. The fuel drive checks its buffers when
@@ -31,18 +33,28 @@ table.sort(M.FUEL_IDS)
 
 local buffers = { [IN] = { capacity = 16, port = "in" } } -- a small smelter; bigger ones get 32 or 64 (M.input_for)
 for _, id in ipairs(M.FUEL_IDS) do buffers[id] = { capacity = 16, group = FUEL, port = "in" } end
+-- Liquid fuel burns through one hidden item (liquid.lua feeds it from the fuel tank); no slot, hopper or hatch touches it.
+buffers[liquid.ITEM] = { capacity = 16, group = FUEL, port = "none" }
+local BURN = { [liquid.ITEM] = liquid.UNIT }
+for id, secs in pairs(M.FUEL) do BURN[id] = secs end
 
 tnx.register_multiblock({
     id = ID, controller = CTRL,
-    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap" }, corners = BRICKS, inside = { "base:air" }, open_top = true,
+    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap", M.ITEM_HATCH, M.FUEL_HATCH, M.LIQUID_HATCH }, corners = BRICKS, inside = { "base:air" }, open_top = true,
               min = { x = 1, y = 1, z = 1 }, max = { x = 3, y = 3, z = 3 } },
+    -- API 1.167: hoppers and networks that touch a hatch fill the controller's machine (only these buffers, only inwards)
+    hatches = {
+        { block = M.ITEM_HATCH, buffers = { IN }, mode = "in" },
+        { block = M.FUEL_HATCH, buffers = { FUEL }, mode = "in" },
+        { block = M.LIQUID_HATCH, buffers = { liquid.ITEM }, mode = "in" },
+    },
 })
 
 tnx.register_machine({
     id = ID, block = CTRL, multiblock = ID, screen = false, -- our own window, not the game's block screen (API 1.158)
     buffers = buffers,
     groups = { [FUEL] = 16 },
-    drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = M.FUEL,
+    drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = BURN,
                  min_temp = M.MIN_TEMP, full_temp = M.FULL_TEMP, max_temp = M.MAX_TEMP,
                  heat_time = 20, cool_time = 90, power = 20000 } },
     fx = { working = { effect = "flame", amount = 3, color = "#ff8a3a", lifetime = 0.6, offset = { y = 0.9 } } },
@@ -150,7 +162,13 @@ end
 tnx.on("before_machine_remove", function(e)
     if e.machine ~= ID then return end
     local out = {}
-    for item, amount in pairs(tnx.machines.drain(e.x, e.y, e.z).items or {}) do out[item] = (out[item] or 0) + math.floor(amount) end
+    for item, amount in pairs(tnx.machines.drain(e.x, e.y, e.z).items or {}) do
+        if item ~= liquid.ITEM then out[item] = (out[item] or 0) + math.floor(amount) end
+    end
+    for fluid, m3 in pairs(liquid.clear(e.x, e.y, e.z)) do -- the liquid fuel comes back as filled buckets
+        local full = tnx.items.filled and tnx.items.filled("base:bucket", fluid)
+        if full then out[full] = (out[full] or 0) + math.floor(m3) end
+    end
     for metal, units in pairs(tank.clear(e.x, e.y, e.z)) do
         local m = M.metal(metal)
         if m and m.ingot then out[m.ingot] = (out[m.ingot] or 0) + math.floor(units) end

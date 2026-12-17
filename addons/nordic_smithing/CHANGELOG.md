@@ -1,5 +1,13 @@
 # Nordic Smithing: endringer
 
+## 0.7.0 (krever API 1.167, core 0.28.0)
+Daniels ønske 17-12: luker og flytende brensel.
+- **Tre luker** som kan stå i veggen i stedet for en murstein (de teller som vegg, ikke i hjørner): **varelukke** (`item_hatch`), **brenselluke** (`fuel_hatch`) og **luke for flytende brensel** (`liquid_fuel_hatch`). Hver koster 2 smelteverksmurstein og en jernbarre, kull eller en bøtte.
+- Varelukka og brenselluka er `hatches` i core (326): trakter, varenett og rør som rører dem legger inn i smelteverket, bare i inngangen (malm og barrer) og brenselet, og bare innover. Høyreklikk med malm eller brensel i hånda legger stabelen inn (så mye det er plass til).
+- **Flytende brensel:** høyreklikk luka med en bøtte lava, eller en bøtte med en væske fra en annen addon som har `properties.fuel` (sekunder per m³), så helles den i en egen brenseltank (2 m³ per celle inni, lagres i verdensdata). Tanken mater ovnen selv: hver enhet er 10 sekunder, lava 60 s per m³ (en bøtte = 6 enheter). Rør inn i luka for flytende brensel virker ikke ennå; den tar bare bøtter. Brytes kontrolleren, får du væsken tilbake som fylte bøtter.
+- **Ekstra tank i vinduet** til venstre for metalltanken: lag per væske med hover («lava: 0,8 m³ av 16 m³») og en tekst under.
+- Tester: motortesten (luker i veggen, kull og malm inn gjennom lukene, stein nektes) og vindustesten (bøtter, brenseltank, mating, tegning). Ikke spilltestet.
+
 ## 0.6.1 (krever API 1.166, core 0.27.0)
 - **«Blokker»-knapp i smievinduet** (`block_menu`, API 1.166): åpner blokkmenyen til høyre. I kreativ legger et klikk en stabel i inventaret, og den kan dras rett inn i inngang og brensel. I overlevelse kommer oppskrifter der senere (core).
 

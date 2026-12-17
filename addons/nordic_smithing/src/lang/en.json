@@ -75,6 +75,22 @@
     "nordic_smithing.smelter.tip_platinum": "Molten Platinum: {units} ingots ({percent} % of the tank)",
     "nordic_smithing.smelter.tip_chromium": "Molten Chromium: {units} ingots ({percent} % of the tank)",
     "nordic_smithing.smelter.tip_other": "{name}: {units} ingots ({percent} % of the tank)",
-    "nordic_smithing.smelter.tip_room": "Free room: {free} of {capacity} ingots"
+    "nordic_smithing.smelter.tip_room": "Free room: {free} of {capacity} ingots",
+    "block.nordic_smithing.item_hatch": "Item hatch",
+    "block.nordic_smithing.fuel_hatch": "Fuel hatch",
+    "block.nordic_smithing.liquid_fuel_hatch": "Liquid fuel hatch",
+    "item.nordic_smithing.liquid_fuel": "Liquid fuel",
+    "nordic_smithing.smelter.tip_fuel": "{name}: {amount} m³ of {capacity} m³",
+    "nordic_smithing.smelter.tip_fuel_room": "Free room: {free} m³ of {capacity} m³ liquid fuel",
+    "nordic_smithing.smelter.fuel_tank_empty": "No liquid fuel",
+    "nordic_smithing.smelter.fuel_tank_amount": "Fuel {amount} / {capacity} m³",
+    "nordic_smithing.smelter.hatch_unbuilt": "The smelter is not finished.",
+    "nordic_smithing.smelter.hatch_need_item": "Hold ore or fuel in your hand.",
+    "nordic_smithing.smelter.hatch_not_fuel": "That is not fuel.",
+    "nordic_smithing.smelter.hatch_fuel_full": "There is no room for more fuel.",
+    "nordic_smithing.smelter.hatch_not_smeltable": "That cannot be smelted, or the input is full.",
+    "nordic_smithing.smelter.hatch_need_bucket": "Hold a bucket of lava or another liquid fuel.",
+    "nordic_smithing.smelter.hatch_not_fuel_fluid": "That liquid does not burn.",
+    "nordic_smithing.smelter.hatch_fuel_tank_full": "The fuel tank is full."
   }
 }

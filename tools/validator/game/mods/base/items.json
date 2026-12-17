@@ -40,7 +40,7 @@
     { "id": "base:berries", "category": "food", "color": "#a02848", "texture": "base:berries", "food": 3, "icon": "fruit" },
     { "id": "base:dough", "category": "materials", "color": "#e8d8b0", "texture": "base:dough", "icon": "grain" },
     { "id": "base:bread", "category": "food", "color": "#c98b4a", "texture": "base:bread", "food": 6, "icon": "bread" },
-    { "id": "base:bucket", "category": "tools", "color": "#b9bec6", "texture": "base:bucket", "icon": "bucket", "stack": 16 },
+    { "id": "base:bucket", "category": "tools", "color": "#b9bec6", "texture": "base:bucket", "icon": "bucket", "stack": 16, "container": { "amount": 1 } },
     { "id": "base:milk_bucket", "category": "food", "color": "#f4f2ea", "texture": "base:milk_bucket", "icon": "bucket", "stack": 1, "food": 4, "leftover": "base:bucket" },
     { "id": "base:shears", "category": "tools", "color": "#c9ccd2", "texture": "base:shears", "icon": "shears", "stack": 1 },
     { "id": "base:egg", "category": "materials", "color": "#f1e6cf", "texture": "base:egg", "icon": "egg", "stack": 16, "hatch": { "mob": "base:chicken", "seconds": 300, "chance": 0.25, "comfort": [12, 30], "comfort_span": 12, "comfort_min": 0.0 } }

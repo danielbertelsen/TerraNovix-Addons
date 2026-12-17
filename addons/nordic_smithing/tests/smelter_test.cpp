@@ -17,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.166","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.167","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}
@@ -33,6 +33,12 @@ static ModFiles driver() {
 			elseif e.name == "mb" then
 				local s = tnx.multiblock.info(a[1], a[2], a[3])
 				tnx.log("info", string.format("mb formed=%s volume=%s", tostring(s and s.formed), tostring(s and s.volume)))
+			elseif e.name == "mh" then
+				local s = tnx.multiblock.info(a[1], a[2], a[3])
+				local names = {}
+				for _, h in ipairs(s and s.hatches or {}) do names[#names + 1] = (h.block:gsub("^nordic_smithing:", "")) end
+				table.sort(names)
+				tnx.log("info", "mh " .. #names .. " " .. table.concat(names, ","))
 			elseif e.name == "ins" then
 				tnx.log("info", "ins " .. tostring(tnx.machines.insert(a[1], a[2], a[3], a[4], a[5])))
 			elseif e.name == "take" then
@@ -448,6 +454,67 @@ int main(int argc, char **argv) {
 			seconds(e, 1);
 			CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, "kran uten tappeåpning");
 		}
+		e.mm.take_actions();
+	}
+
+	{ // 0.7.0: hatches in the walls (core 326): the engine lists them, and the player puts a held stack in through them
+		std::printf("luker: varelukke, brenselluke og brensel i luke for flytende brensel i veggen\n");
+		e.w.place(e.mm, X, Y + 3, Z + 2, "nordic_smithing:item_hatch");
+		e.w.place(e.mm, X, Y + 3, Z + 3, "nordic_smithing:fuel_hatch");
+		e.w.place(e.mm, X, Y + 2, Z + 3, "nordic_smithing:liquid_fuel_hatch");
+		seconds(e, 3);
+		CHECK_MSG(has(mi(), "formed=true"), mi()); // the hatches count as wall
+		s = e.cmd("mh", { cx, cy, cz }, "mh ");
+		CHECK_MSG(has(s, "mh 3 fuel_hatch,item_hatch,liquid_fuel_hatch"), s);
+		auto hold = [&](const char *item, int n) {
+			ModValue counts = ModValue::map(), p1 = ModValue::map(), players = ModValue::map(), st = ModValue::map(), held = ModValue::map();
+			counts.set(item, ModValue::integer(n));
+			held.set("item", ModValue::string(item));
+			held.set("count", ModValue::integer(n));
+			p1.set("counts", counts);
+			p1.set("held", held);
+			players.set("1", p1);
+			st.set("mobs", ModValue::list());
+			st.set("npcs", ModValue::list());
+			st.set("players", players);
+			e.mm.set_game_state(st);
+		};
+		e.mm.set_players({ { 1, double(X) - 1.5, double(Y + 3), double(Z) + 2.5, 0 } });
+		auto click = [&](const char *block, int x, int y, int z, const char *item) {
+			ModValue a = ModValue::map();
+			a.set("player", ModValue::integer(1));
+			a.set("block", ModValue::string(block));
+			a.set("x", ModValue::integer(x)); a.set("y", ModValue::integer(y)); a.set("z", ModValue::integer(z));
+			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(item));
+			e.mm.dispatch("block_used", a);
+			std::map<std::string, int64_t> took;
+			std::string said;
+			for (const ModAction &x : e.mm.take_actions()) {
+				if (x.type == ModAction::Type::Game && x.key == "take" && x.player == 1) took[x.args.get_string("item")] += x.args.get_int("count");
+				if (x.type == ModAction::Type::Message) said += x.key + " ";
+			}
+			return std::make_pair(took, said);
+		};
+		const double coal0 = field(mi(), "coal"), ore0 = field(mi(), "iron");
+		hold("base:coal", 5);
+		auto r = click("nordic_smithing:fuel_hatch", X, Y + 3, Z + 3, "base:coal");
+		const int took_coal = int(r.first["base:coal"]);
+		CHECK_MSG(took_coal > 0 && took_coal <= 5, "kull går inn gjennom brenselluka");
+		s = mi();
+		CHECK_MSG(field(s, "coal") == coal0 + took_coal, s);
+		hold("base:iron_ore", 4);
+		r = click("nordic_smithing:fuel_hatch", X, Y + 3, Z + 3, "base:iron_ore");
+		CHECK_MSG(r.first.empty() && has(r.second, "hatch_not_fuel"), "malm nektes i brenselluka: " + r.second);
+		r = click("nordic_smithing:item_hatch", X, Y + 3, Z + 2, "base:iron_ore");
+		CHECK_MSG(r.first["base:iron_ore"] == 4, "malm går inn gjennom varelukka");
+		s = mi();
+		CHECK_MSG(field(s, "iron") >= 0 && field(s, "iron") <= ore0 + 4, s);
+		hold("base:stone", 3);
+		r = click("nordic_smithing:item_hatch", X, Y + 3, Z + 2, "base:stone");
+		CHECK_MSG(r.first.empty() && has(r.second, "hatch_not_smeltable"), "stein nektes i varelukka: " + r.second);
+		r = click("nordic_smithing:liquid_fuel_hatch", X, Y + 2, Z + 3, "base:stone");
+		CHECK_MSG(r.first.empty() && has(r.second, "hatch_need_bucket"), "luka for flytende brensel vil ha bøtte: " + r.second);
+		e.mm.take_log();
 		e.mm.take_actions();
 	}
 

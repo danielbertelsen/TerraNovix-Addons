@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.4.1
+- Kategorien «Verden» (`category: world`) i Hent addons. Ingen endring i spillet.
+
 ## 0.4.0
 - Bruker dyrefunksjonene fra API 1.105 (core punkt 186), så addonen krever nå API 1.105.
 - Små unger: en nyfødt er halvparten så stor og vokser jevnt til full størrelse som voksen.

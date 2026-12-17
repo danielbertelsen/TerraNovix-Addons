@@ -4,9 +4,9 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.163 (2026-12-17, punkt 318 og 319: åpen topp i rammer, rennende væske ut av menyene)
+## 1.163 (2026-12-17, punkt 319 og 320: åpen topp i rammer, rennende væske ut av menyene)
 - **`open_top = true` i `frame`** (`register_multiblock`): en boks av variabel størrelse uten tak. Innsiden går opp til det øverste laget veggene stenger inne; et tak gjør ingenting. Egenskapen `frame_open_top`. Docs: [[docs/Multiblokker|Multiblokker]]. Test: `native/bench/multiblock_frame_test.cpp`.
-- Feilretting (punkt 319): rennende og fallende væskeblokker (`_flow_1` til `_flow_7`, `_fall`, også basens vann og lava) står ikke lenger i kreativmenyen eller andre lister; bare kildeblokka. `/give` virker som før.
+- Feilretting (punkt 320): rennende og fallende væskeblokker (`_flow_1` til `_flow_7`, `_fall`, også basens vann og lava) står ikke lenger i kreativmenyen eller andre lister; bare kildeblokka. `/give` virker som før.
 - Core 0.23.0. Ingen brudd.
 
 ## 1.162 (2026-12-16, punkt 313: kapasitet per maskin)

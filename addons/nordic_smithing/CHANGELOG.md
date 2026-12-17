@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.6.1 (krever API 1.166, core 0.27.0)
+- **«Blokker»-knapp i smievinduet** (`block_menu`, API 1.166): åpner blokkmenyen til høyre. I kreativ legger et klikk en stabel i inventaret, og den kan dras rett inn i inngang og brensel. I overlevelse kommer oppskrifter der senere (core).
+
 ## 0.6.0 (krever API 1.164, core 0.25.0)
 - **Hover over tanken** i smievinduet viser hva og hvor mye som er der: «Flytende jern: 23 barrer (5 % av tanken)» over hvert lag, og «Ledig plass: 409 av 432 barrer» over den tomme delen (`tip` på former i tegneflaten, API 1.164). Viktig når metaller blandes.
 - **E lukker smievinduet** som Esc (core 0.25.0, ingen endring i addonen).

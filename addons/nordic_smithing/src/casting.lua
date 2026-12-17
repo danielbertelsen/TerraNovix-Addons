@@ -1,39 +1,80 @@
--- Tapping and casting (0.4.0): a tap in a side wall of the smelter draws molten metal out of the tank, and it runs down
--- into a casting basin with a mould. One ingot mould to start with: one unit of metal becomes one ingot.
+-- Tapping and casting (0.5.0, Daniel 17-12): the drain in a side wall of the smelter only gives access to the tank. A
+-- faucet hangs on the outside of the drain and pours into the casting basin right below it when the player right-clicks it.
+-- One ingot mould to start with: one unit of metal becomes one ingot.
 --
---   - The tap (nordic_smithing:smelter_tap) is a wall block of the smelter (it counts as wall, like bricks and glass).
---     It works in a side wall, not in the floor or the roof.
---   - The basin (nordic_smithing:casting_basin) stands right outside the tap, at the same height or one block lower.
---   - Right-click the basin with a mould to put it in, with an empty hand to take an ingot that is ready (or the mould
---     when the basin is empty).
---   - An open tap pours by itself when the basin below has an empty mould and the tank has metal: the metal with the
---     most units first. Pouring takes POUR seconds, cooling COOL seconds. Right-click the tap to close or open it.
+--   - The drain (nordic_smithing:smelter_tap, the id from 0.4.0) is a wall block of the smelter (it counts as wall, like
+--     bricks and glass), in a side wall.
+--   - The faucet (nordic_smithing:faucet, a model block that turns to face the player) stands right outside a drain.
+--   - The basin (nordic_smithing:casting_basin, a model block with a hollow top) stands right below the faucet.
+--   - Right-click the basin with a mould to put it in (it shows on top), with an empty hand to take an ingot that is ready
+--     (or the mould when the basin is empty).
+--   - Right-click the faucet: it pours the metal the tank has most of into the mould below. The stream shows while it
+--     pours, the metal rises in the mould for POUR seconds, cools for COOL seconds and then shows as an ingot.
+--   - The smelter has no roof (frame open_top, API 1.163): the molten metal shows inside it as a surface that rises with
+--     the tank.
 --
--- The basins live in tnx.data (saved with the world): "x,y,z" -> { mould, metal, left, ready }. The taps are found again
--- from the formed smelters (multiblock.info gives the inside), so breaking a wall or the controller stops them.
+-- The basins live in tnx.data (saved with the world): "x,y,z" -> { mould, metal, pour, left, ready, faucet }. What shows
+-- (effect models, API 1.55) is set again from that after a load.
 local smelter = require("smelter")
 local tank = require("tank")
 
-local C = { TAP = "nordic_smithing:smelter_tap", BASIN = "nordic_smithing:casting_basin", MOULD = "nordic_smithing:ingot_mould",
-            POUR = 2, COOL = 3 }
-local KEY, CLOSED_KEY = "basins", "taps_closed"
-local basins, closed
+local P = "nordic_smithing:"
+local C = { DRAIN = P .. "smelter_tap", FAUCET = P .. "faucet", BASIN = P .. "casting_basin", MOULD = P .. "ingot_mould",
+            POUR = 3, COOL = 3, STEP = 0.25 }
+local KEY = "basins"
+local basins
+local shown = {}    -- fx id -> the description last set (so an unchanged one is not sent again)
+local surfaces = {} -- fx id -> true for the smelter surfaces shown now
+
+-- Metals with their own textures (tools/lag_modeller.py); others use the default colour.
+local TEXTURED = { iron = true, copper = true, gold = true, tin = true, zinc = true, lead = true, silver = true,
+                   aluminium = true, nickel = true, titanium = true, tungsten = true, uranium = true, lithium = true,
+                   cobalt = true, platinum = true, chromium = true }
+local function molten(metal) return P .. "molten_" .. (TEXTURED[metal] and metal or "default") end
+local function solid(metal) return P .. "solid_" .. (TEXTURED[metal] and metal or "default") end
 
 local function key(x, y, z) return x .. "," .. y .. "," .. z end
+local function enc(n) return n < 0 and ("m" .. -n) or tostring(n) end
+local function fx_id(kind, x, y, z) return kind .. "_" .. enc(x) .. "_" .. enc(y) .. "_" .. enc(z) end
 local function all()
     if not basins then basins = tnx.data.get(KEY) or {} end
     return basins
 end
-local function shut()
-    if not closed then closed = tnx.data.get(CLOSED_KEY) or {} end
-    return closed
-end
 local function save() tnx.data.set(KEY, basins) end
+
+-- A stable text for a description (sorted keys), to see whether it changed.
+local function text(v)
+    if type(v) ~= "table" then return tostring(v) end
+    local keys = {}
+    for k in pairs(v) do keys[#keys + 1] = tostring(k) end
+    table.sort(keys)
+    local out = {}
+    for _, k in ipairs(keys) do out[#out + 1] = k .. "=" .. text(v[k] == nil and v[tonumber(k)] or v[k]) end
+    return "{" .. table.concat(out, ",") .. "}"
+end
+
+local function show(id, x, y, z, def)
+    if not def then
+        if shown[id] then tnx.fx.remove(id); shown[id] = nil end
+        return
+    end
+    local s = x .. "," .. y .. "," .. z .. text(def)
+    if shown[id] == s then return end
+    tnx.fx.set(id, x, y, z, def)
+    shown[id] = s
+end
 
 -- The basin at a position (nil: none there or no mould).
 function C.basin(x, y, z) return all()[key(x, y, z)] end
 
--- The way out of the box from a tap in a side wall of a smelter whose inside is lo..hi, or nil.
+-- Is this block a faucet (any of its four turns)? Gives the quarter turns (0 = the spout points south, +z).
+local TURNS = { [""] = 0, _rw = 1, _rn = 2, _re = 3 }
+function C.faucet_turn(id)
+    if type(id) ~= "string" or id:sub(1, #C.FAUCET) ~= C.FAUCET then return nil end
+    return TURNS[id:sub(#C.FAUCET + 1)]
+end
+
+-- The way out of the box from a drain in a side wall of a smelter whose inside is lo..hi, or nil.
 function C.outward(t, lo, hi)
     local inside_y = t.y >= lo.y and t.y <= hi.y
     local inside_x = t.x >= lo.x and t.x <= hi.x
@@ -46,40 +87,27 @@ function C.outward(t, lo, hi)
     return nil
 end
 
--- Every tap of every formed smelter: { x, y, z, dx, dz, ctrl = { x, y, z } }. The engine gives no part list for a frame,
--- so the four side walls are looked at (at most 36 cells for a 3x3x3 inside).
-function C.taps()
-    local out = {}
+-- The smelter (its controller) a faucet at x, y, z draws from: a drain right next to it, in a side wall of a formed
+-- smelter, with the faucet on its outside. Gives the controller { x, y, z } or nil.
+function C.source(x, y, z)
+    local near = {}
+    for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+        if tnx.world.get_block(x + d[1], y, z + d[2]) == C.DRAIN then near[#near + 1] = { x = x + d[1], y = y, z = z + d[2], dx = -d[1], dz = -d[2] } end
+    end
+    if #near == 0 then return nil end
     for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do
         local info = tnx.multiblock.info(s.x, s.y, s.z)
-        local lo, hi = info and info.min, info and info.max
-        if info and info.formed and lo and hi then
-            local function look(x, y, z)
-                if tnx.world.get_block(x, y, z) == C.TAP then
-                    local p = { x = x, y = y, z = z }
-                    local dx, dz = C.outward(p, lo, hi)
-                    if dx then out[#out + 1] = { x = x, y = y, z = z, dx = dx, dz = dz, ctrl = { x = s.x, y = s.y, z = s.z } } end
-                end
-            end
-            for y = lo.y, hi.y do
-                for z = lo.z, hi.z do look(lo.x - 1, y, z); look(hi.x + 1, y, z) end
-                for x = lo.x, hi.x do look(x, y, lo.z - 1); look(x, y, hi.z + 1) end
+        if info and info.formed and info.min and info.max then
+            for _, t in ipairs(near) do
+                local dx, dz = C.outward(t, info.min, info.max)
+                if dx == t.dx and dz == t.dz then return { x = s.x, y = s.y, z = s.z } end
             end
         end
-    end
-    return out
-end
-
--- Where the metal from a tap lands: the basin right outside it, or one block lower.
-function C.target(t)
-    local x, z = t.x + t.dx, t.z + t.dz
-    for _, y in ipairs({ t.y, t.y - 1 }) do
-        if tnx.world.get_block(x, y, z) == C.BASIN then return x, y, z end
     end
     return nil
 end
 
--- The metal a tap draws: the one with the most units (by id when even).
+-- The metal a faucet draws: the one with the most units (by id when even).
 function C.pick(contents)
     local best, n = nil, 0
     for metal, units in pairs(contents) do
@@ -88,57 +116,116 @@ function C.pick(contents)
     return best
 end
 
-local function stream(t, x, y, z, color, on)
-    local id = "nordic_smithing_pour_" .. key(x, y, z)
-    if not on then tnx.fx.remove(id); return end
-    tnx.fx.set(id, t.x + 0.5 + t.dx * 0.6, t.y + 0.3, t.z + 0.5 + t.dz * 0.6, {
-        effect = "flame", amount = 6, color = color, end_color = "#7a2a10", lifetime = 0.5, speed = 0.2, spread = 0.05,
-        gravity = 6, size = 0.12, light = { color = color, energy = 1.2, range = 3 } })
+-- What a basin shows: the mould on top, the metal rising in it while it pours and cools, the ingot when it is ready.
+function C.look(basin)
+    if not basin or not basin.mould then return nil end
+    local parts = { { id = P .. "ingot_mould", texture = P .. "mould_clay" } }
+    if basin.ready then
+        parts[2] = { id = P .. "ingot", texture = solid(basin.metal) }
+    elseif basin.metal then
+        local fill = basin.pour and (1 - basin.pour / C.POUR) or 1
+        fill = math.max(0.05, math.min(1, fill))
+        parts[2] = { id = P .. "metal_fill", texture = molten(basin.metal), offset = { y = 0.775 + fill * 0.1 } }
+    end
+    return { model = parts, range = 48 }
 end
 
--- One step (every 0.5 s): open taps start pouring into ready basins, pouring and cooling metal moves on.
+local function show_basin(x, y, z)
+    show(fx_id("b", x, y, z), x, y, z, C.look(all()[key(x, y, z)]))
+end
+
+-- The stream from a faucet's spout down into the mould, with a little glow.
+local function stream(f, metal, on)
+    local id = fx_id("f", f.x, f.y, f.z)
+    if not on then show(id, f.x, f.y, f.z, nil); return end
+    local m = smelter.metal(metal)
+    show(id, f.x, f.y, f.z, { model = { id = P .. "metal_stream", texture = molten(metal), turn = f.turn or 0 },
+        light = { color = (m and m.color) or "#ff8a3a", energy = 1.2, range = 3 }, range = 48 })
+end
+
+-- The player right-clicks a faucet: pour one unit into the mould below. Gives what happened, for tests.
+function C.pour(x, y, z, turn)
+    local b = all()
+    local k = key(x, y - 1, z)
+    local basin = b[k]
+    if tnx.world.get_block(x, y - 1, z) ~= C.BASIN then return "no_basin" end
+    if not basin or not basin.mould then return "no_mould" end
+    if basin.metal or basin.ready then return "busy" end
+    local c = C.source(x, y, z)
+    if not c then return "no_smelter" end
+    local metal = C.pick(tank.get(c.x, c.y, c.z))
+    local m = metal and smelter.metal(metal)
+    if not (m and m.ingot) then return "empty" end
+    if tank.take(c.x, c.y, c.z, metal, 1) ~= 1 then return "empty" end
+    basin.metal, basin.pour, basin.left = metal, C.POUR, C.POUR + C.COOL
+    basin.faucet = { x = x, y = y, z = z, turn = turn or 0 }
+    save()
+    stream(basin.faucet, metal, true)
+    show_basin(x, y - 1, z)
+    tnx.play_sound("base:lava_bubble", x + 0.5, y + 0.5, z + 0.5, 0.5, 1.4)
+    smelter.gate(c.x, c.y, c.z)
+    return "pouring"
+end
+
+-- The molten metal inside each formed smelter: a surface as wide as the inside, as high as the tank is full.
+local function show_surfaces()
+    local now = {}
+    for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do
+        local info = tnx.multiblock.info(s.x, s.y, s.z)
+        local id = fx_id("s", s.x, s.y, s.z)
+        local total = tank.total(s.x, s.y, s.z)
+        if info and info.formed and info.min and info.size and total > 0 then
+            local cap = tank.capacity(info.volume)
+            local fill = cap > 0 and math.min(1, total / cap) or 0
+            local sx, sz = math.min(3, info.size.x), math.min(3, info.size.z)
+            local metal = C.pick(tank.get(s.x, s.y, s.z)) or "default"
+            local def = { model = { id = P .. "metal_surface_" .. sx .. "x" .. sz, texture = molten(metal),
+                                    offset = { y = math.max(0.02, fill * info.size.y - 0.04) } },
+                          light = { color = "#ff8a3a", energy = 0.8 + fill, range = 4 }, range = 48 }
+            show(id, info.min.x, info.min.y, info.min.z, def)
+            now[id] = true
+        end
+    end
+    for id in pairs(surfaces) do
+        if not now[id] then show(id, 0, 0, 0, nil) end
+    end
+    surfaces = now
+end
+C.show_surfaces = show_surfaces
+
+-- One step (every STEP seconds): pouring metal rises, cooling metal turns into an ingot.
+local first = true
 function C.step(dt)
     local b = all()
     local changed = false
-    for _, t in ipairs(C.taps()) do
-        local x, y, z = C.target(t)
-        local basin = x and b[key(x, y, z)]
-        if basin and basin.mould and not basin.metal and not shut()[key(t.x, t.y, t.z)] then
-            local c = t.ctrl
-            local metal = C.pick(tank.get(c.x, c.y, c.z))
-            local m = metal and smelter.metal(metal)
-            if m and m.ingot and tank.take(c.x, c.y, c.z, metal, 1) == 1 then
-                basin.metal, basin.left, basin.pour = metal, C.POUR + C.COOL, C.POUR
-                basin.tap = { x = t.x, y = t.y, z = t.z, dx = t.dx, dz = t.dz }
-                stream(t, x, y, z, m.color or "#ff8a3a", true)
-                tnx.play_sound("base:lava_bubble", t.x + 0.5, t.y + 0.5, t.z + 0.5, 0.5, 1.4)
-                smelter.gate(c.x, c.y, c.z)
-                changed = true
-            end
-        end
-    end
     for k, basin in pairs(b) do
+        local x, y, z = k:match("^(-?%d+),(-?%d+),(-?%d+)$")
+        x, y, z = tonumber(x), tonumber(y), tonumber(z)
         if basin.metal and not basin.ready then
-            local x, y, z = k:match("^(-?%d+),(-?%d+),(-?%d+)$")
-            x, y, z = tonumber(x), tonumber(y), tonumber(z)
-            basin.left = basin.left - dt
+            basin.left = (basin.left or 0) - dt
             if basin.pour then
                 basin.pour = basin.pour - dt
                 if basin.pour <= 0 then
                     basin.pour = nil
-                    if basin.tap then stream(basin.tap, x, y, z, nil, false) end
+                    if basin.faucet then stream(basin.faucet, nil, false) end
+                    basin.faucet = nil
                 end
             end
             if basin.left <= 0 then
                 local m = smelter.metal(basin.metal)
                 basin.ready = m and m.ingot or nil
-                basin.left, basin.tap = nil, nil
+                basin.left, basin.pour = nil, nil
                 if not basin.ready then basin.metal = nil end
                 tnx.play_sound("base:fire_extinguish", x + 0.5, y + 0.5, z + 0.5, 0.4, 1.0)
             end
             changed = true
+            show_basin(x, y, z)
+        elseif first then
+            show_basin(x, y, z) -- after a load: show what the basin holds
         end
     end
+    first = false
+    show_surfaces()
     if changed then save() end
 end
 
@@ -149,7 +236,8 @@ local function empty_out(x, y, z)
     if not basin then return {} end
     all()[k] = nil
     save()
-    if basin.tap then stream(basin.tap, x, y, z, nil, false) end
+    if basin.faucet then stream(basin.faucet, nil, false) end
+    show_basin(x, y, z)
     local out = {}
     if basin.mould then out[#out + 1] = C.MOULD end
     if basin.ready then out[#out + 1] = basin.ready end
@@ -161,39 +249,35 @@ function C.use(player, x, y, z, item)
     local k = key(x, y, z)
     local b = all()
     local basin = b[k]
+    local result = "nothing"
     if basin and basin.ready then
         tnx.inventory.give(player, basin.ready, 1)
         basin.ready, basin.metal = nil, nil
-        save()
-        return "took_ingot"
-    end
-    if (not basin or not basin.mould) and item == C.MOULD and (tnx.inventory.count(player, C.MOULD) or 0) > 0 then
+        result = "took_ingot"
+    elseif (not basin or not basin.mould) and item == C.MOULD and (tnx.inventory.count(player, C.MOULD) or 0) > 0 then
         tnx.inventory.take(player, C.MOULD, 1)
         b[k] = { mould = "ingot" }
-        save()
-        return "mould_in"
-    end
-    if basin and basin.mould and not basin.metal and (item == nil or item == "") then
+        result = "mould_in"
+    elseif basin and basin.mould and not basin.metal and (item == nil or item == "") then
         b[k] = nil
-        save()
         tnx.inventory.give(player, C.MOULD, 1)
-        return "mould_out"
+        result = "mould_out"
     end
-    return "nothing"
-end
-
--- The player uses a tap: open or close it.
-function C.toggle(x, y, z)
-    local k = key(x, y, z)
-    shut()[k] = (not shut()[k]) or nil
-    tnx.data.set(CLOSED_KEY, closed)
-    return shut()[k] and "closed" or "open"
+    if result ~= "nothing" then
+        save()
+        show_basin(x, y, z)
+    end
+    return result
 end
 
 tnx.on("block_used", function(e)
     if (e.frame or 0) ~= 0 then return end
-    if e.block == C.BASIN then C.use(e.player, e.x, e.y, e.z, e.item)
-    elseif e.block == C.TAP then C.toggle(e.x, e.y, e.z) end
+    if e.block == C.BASIN then
+        C.use(e.player, e.x, e.y, e.z, e.item)
+    else
+        local turn = C.faucet_turn(e.block)
+        if turn then C.pour(e.x, e.y, e.z, turn) end
+    end
 end)
 
 tnx.on("block_changed", function(e)
@@ -201,21 +285,20 @@ tnx.on("block_changed", function(e)
         for _, item in ipairs(empty_out(e.x, e.y, e.z)) do
             if (e.player or 0) > 0 then tnx.inventory.give(e.player, item, 1) else tnx.items.drop(item, 1, e.x + 0.5, e.y + 0.5, e.z + 0.5) end
         end
-    elseif e.old == C.TAP and e.new ~= C.TAP and shut()[key(e.x, e.y, e.z)] then
-        shut()[key(e.x, e.y, e.z)] = nil
-        tnx.data.set(CLOSED_KEY, closed)
+    elseif C.faucet_turn(e.old) and not C.faucet_turn(e.new) then
+        stream({ x = e.x, y = e.y, z = e.z }, nil, false)
     end
 end)
 
 local elapsed = 0
 tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
-    if elapsed < 0.5 then return end
+    if elapsed < C.STEP then return end
     C.step(elapsed)
     elapsed = 0
 end)
 
--- A new world: read again.
-tnx.on("world_stopping", function() basins, closed = nil, nil end)
+-- A new world: read again and show everything again.
+tnx.on("world_stopping", function() basins, shown, surfaces, first = nil, {}, {}, true end)
 
 return C

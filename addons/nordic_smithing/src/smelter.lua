@@ -1,4 +1,5 @@
--- The smelter: a box of smelter bricks (glass windows allowed) of any size from 1x1x1 to 3x3x3 inside (API 1.124), with
+-- The smelter: a box of smelter bricks (glass windows allowed) of any size from 1x1x1 to 3x3x3 inside (API 1.124), open
+-- at the top (no roof, API 1.163: the molten metal shows inside, casting.lua), with
 -- the controller in one of the walls. Coal or logs heat it (fuel drive, API 1.125); below 700 C it waits, from 1100 C it
 -- works at full speed. A bigger box holds more molten metal and works faster.
 --
@@ -33,7 +34,7 @@ for _, id in ipairs(M.FUEL_IDS) do buffers[id] = { capacity = 16, group = FUEL, 
 
 tnx.register_multiblock({
     id = ID, controller = CTRL,
-    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap" }, corners = BRICKS, inside = { "base:air" },
+    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap" }, corners = BRICKS, inside = { "base:air" }, open_top = true,
               min = { x = 1, y = 1, z = 1 }, max = { x = 3, y = 3, z = 3 } },
 })
 

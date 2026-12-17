@@ -33,12 +33,13 @@ function B.inside(ctrl, n, ax, az)
     return lo, hi
 end
 
--- Every brick of the shell (not the controller), as build.preview / build.place cells.
+-- Every brick of the shell (not the controller, and no roof: the smelter is open at the top), as build.preview /
+-- build.place cells.
 function B.cells(ctrl, n, ax, az)
     local lo, hi = B.inside(ctrl, n, ax, az)
     local cells = {}
     for x = lo.x - 1, hi.x + 1 do
-        for y = lo.y - 1, hi.y + 1 do
+        for y = lo.y - 1, hi.y do
             for z = lo.z - 1, hi.z + 1 do
                 local shell = x < lo.x or x > hi.x or y < lo.y or y > hi.y or z < lo.z or z > hi.z
                 if shell and not (x == ctrl.x and y == ctrl.y and z == ctrl.z) then

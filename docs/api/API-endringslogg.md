@@ -4,6 +4,11 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.163 (2026-12-17, punkt 319 og 320: åpen topp i rammer, rennende væske ut av menyene)
+- **`open_top = true` i `frame`** (`register_multiblock`): en boks av variabel størrelse uten tak. Innsiden går opp til det øverste laget veggene stenger inne; et tak gjør ingenting. Egenskapen `frame_open_top`. Docs: [[docs/Multiblokker|Multiblokker]]. Test: `native/bench/multiblock_frame_test.cpp`.
+- Feilretting (punkt 320): rennende og fallende væskeblokker (`_flow_1` til `_flow_7`, `_fall`, også basens vann og lava) står ikke lenger i kreativmenyen eller andre lister; bare kildeblokka. `/give` virker som før.
+- Core 0.23.0. Ingen brudd.
+
 ## 1.162 (2026-12-16, punkt 313: kapasitet per maskin)
 - **`capacity` i `machines.configure`:** `{ [buffer- eller gruppe-id] = antall }` gir denne ene maskinen egne kapasiteter, så et større smelteverk kan ta mer enn et lite av samme blokk. Gjelder innsetting fra API-et, trakter og nett, vinduets maskinplasser og plassen til outputs. Medlemmene i en `#merkelapp`-gruppe følger gruppas tall. `false` for én id (eller `capacity = false`) gir kapasiteten som registrert tilbake. Mindre enn det som ligger der: ingenting går tapt, det blir bare ikke plass til mer. Lagres på blokka (`caps` i `tnx:machine`). `machines.info` viser kapasiteten maskinen har nå.
 - Egenskapen `machine_capacity`. Core 0.22.0. Ingen brudd. Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Test: `native/bench/machine_capacity_test.cpp`

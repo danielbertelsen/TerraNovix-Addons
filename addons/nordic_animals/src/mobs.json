@@ -1,7 +1,5 @@
 {
   "mobs": [
-    {"id": "base:bear", "sounds": {"idle": "nordic_animals:bear_breath", "hurt": "nordic_animals:bear_growl"}},
-    {"id": "base:chicken", "sounds": {"idle": "nordic_animals:chicken_cluck"}},
     {
       "id": "nordic_animals:fox",
       "type": "passive",
@@ -29,18 +27,14 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "flee",
           "when": "hurt",
           "seconds": 7
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -56,9 +50,26 @@
           "item": "base:raw_meat",
           "chance": 0.65,
           "min": 1,
-          "max": 1
+          "max": 1,
+          "size": true
         }
       ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 1800,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          3
+        ],
+        "crowd": 5
+      },
       "parts": [
         {
           "size": [
@@ -1016,15 +1027,6 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "avoid",
           "from": [
             "nordic_animals:wolf"
@@ -1035,6 +1037,11 @@
           "do": "flee",
           "when": "hurt",
           "seconds": 8
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -1050,9 +1057,27 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 1
+          "max": 1,
+          "size": true
         }
       ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring",
+            "summer"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 900,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          3
+        ],
+        "crowd": 7
+      },
       "parts": [
         {
           "size": [
@@ -2008,15 +2033,6 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "avoid",
           "from": [
             "nordic_animals:wolf"
@@ -2027,6 +2043,11 @@
           "do": "flee",
           "when": "hurt",
           "seconds": 9
+        },
+        {
+          "do": "herd",
+          "radius": 12,
+          "spread": 4
         },
         {
           "do": "wander",
@@ -2042,15 +2063,33 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 3
+          "max": 3,
+          "size": true
         },
         {
           "item": "base:leather",
           "chance": 0.65,
           "min": 1,
-          "max": 1
+          "max": 1,
+          "size": true
         }
       ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 2400,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          1
+        ],
+        "crowd": 7
+      },
       "parts": [
         {
           "size": [
@@ -3270,7 +3309,9 @@
     },
     {
       "id": "nordic_animals:goat",
-      "sounds": {"idle": "nordic_animals:goat_idle"},
+      "sounds": {
+        "idle": "nordic_animals:goat_idle"
+      },
       "type": "passive",
       "health": 15,
       "width": 0.67,
@@ -3299,18 +3340,14 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "flee",
           "when": "hurt",
           "seconds": 6
+        },
+        {
+          "do": "herd",
+          "radius": 10,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -3326,15 +3363,39 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 2
+          "max": 2,
+          "size": true
         },
         {
           "item": "base:leather",
           "chance": 0.38,
           "min": 1,
-          "max": 1
+          "max": 1,
+          "size": true
         }
       ],
+      "life": {
+        "food": [
+          "base:wheat",
+          "base:apple"
+        ],
+        "love_seconds": 30,
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring",
+            "summer"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 1800,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          2
+        ],
+        "crowd": 7
+      },
       "parts": [
         {
           "size": [
@@ -4498,18 +4559,14 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "flee",
           "when": "hurt",
           "seconds": 5
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -4520,7 +4577,33 @@
           "radius": 7
         }
       ],
-      "drops": [],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
+        }
+      ],
+      "life": {
+        "food": [
+          "base:raw_meat",
+          "base:cooked_meat"
+        ],
+        "love_seconds": 30,
+        "wild": {
+          "chance_per_minute": 0.1
+        },
+        "cooldown": 2400,
+        "grow_seconds": 1200,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          3
+        ],
+        "crowd": 5
+      },
       "parts": [
         {
           "size": [
@@ -5568,18 +5651,14 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "flee",
           "when": "hurt",
           "seconds": 5
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -5590,7 +5669,40 @@
           "radius": 8
         }
       ],
-      "drops": [],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 1,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "base:leather",
+          "chance": 0.4,
+          "min": 1,
+          "max": 1,
+          "size": true
+        }
+      ],
+      "life": {
+        "food": [
+          "base:raw_meat",
+          "base:cooked_meat"
+        ],
+        "love_seconds": 30,
+        "wild": {
+          "chance_per_minute": 0.1
+        },
+        "cooldown": 2400,
+        "grow_seconds": 1500,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          3
+        ],
+        "crowd": 5
+      },
       "parts": [
         {
           "size": [
@@ -6583,16 +6695,12 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "nordic_animals:squirrel_escape"
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -6603,7 +6711,32 @@
           "radius": 6
         }
       ],
-      "drops": [],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
+        }
+      ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring",
+            "summer"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 900,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          2
+        ],
+        "crowd": 5
+      },
       "parts": [
         {
           "size": [
@@ -7582,16 +7715,12 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "nordic_animals:reindeer_herd"
+        },
+        {
+          "do": "herd",
+          "radius": 14,
+          "spread": 5
         },
         {
           "do": "wander",
@@ -7607,15 +7736,38 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 3
+          "max": 3,
+          "size": true
         },
         {
           "item": "base:leather",
           "chance": 0.7,
           "min": 1,
-          "max": 2
+          "max": 2,
+          "size": true
         }
       ],
+      "life": {
+        "food": [
+          "base:wheat",
+          "base:apple"
+        ],
+        "love_seconds": 30,
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 2400,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          1
+        ],
+        "crowd": 12
+      },
       "parts": [
         {
           "size": [
@@ -8835,7 +8987,9 @@
     },
     {
       "id": "nordic_animals:wolf",
-      "sounds": {"hurt": "nordic_animals:wolf_growl"},
+      "sounds": {
+        "hurt": "nordic_animals:wolf_growl"
+      },
       "type": "hostile",
       "health": 21,
       "width": 0.858,
@@ -8860,19 +9014,10 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "hunt",
           "prey": [
             "player",
-            "nordic_animals:moose",
+            "base:moose",
             "nordic_animals:red_deer",
             "nordic_animals:hare"
           ],
@@ -8880,6 +9025,11 @@
           "range": 1.924,
           "damage": 4,
           "cooldown": 1.25
+        },
+        {
+          "do": "herd",
+          "radius": 14,
+          "spread": 4
         },
         {
           "do": "wander",
@@ -8895,15 +9045,41 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 2
+          "max": 2,
+          "size": true
         },
         {
           "item": "base:leather",
           "chance": 0.4,
           "min": 1,
-          "max": 1
+          "max": 1,
+          "size": true
         }
       ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "spring"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 2400,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          3
+        ],
+        "crowd": 6,
+        "off_young": [
+          "hunt"
+        ],
+        "defend_young": {
+          "radius": 16,
+          "seconds": 10,
+          "damage": 4
+        }
+      },
       "parts": [
         {
           "size": [
@@ -9921,7 +10097,10 @@
     },
     {
       "id": "nordic_animals:polar_bear",
-      "sounds": {"idle": "nordic_animals:bear_breath", "hurt": "nordic_animals:bear_growl"},
+      "sounds": {
+        "idle": "nordic_animals:bear_breath",
+        "hurt": "nordic_animals:bear_growl"
+      },
       "type": "hostile",
       "health": 39,
       "width": 1.482,
@@ -9945,15 +10124,6 @@
       },
       "behaviors": [
         {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
           "do": "attack_melee",
           "when": "always",
           "damage": 7,
@@ -9961,6 +10131,11 @@
           "cooldown": 1.55,
           "chase_range": 11,
           "give_up": 8
+        },
+        {
+          "do": "herd",
+          "radius": 8,
+          "spread": 3
         },
         {
           "do": "wander",
@@ -9976,15 +10151,41 @@
           "item": "base:raw_meat",
           "chance": 1,
           "min": 1,
-          "max": 4
+          "max": 4,
+          "size": true
         },
         {
           "item": "base:leather",
           "chance": 0.8,
           "min": 1,
-          "max": 2
+          "max": 2,
+          "size": true
         }
       ],
+      "life": {
+        "wild": {
+          "chance_per_minute": 0.1,
+          "seasons": [
+            "winter"
+          ]
+        },
+        "cooldown": 2400,
+        "grow_seconds": 3600,
+        "baby_scale": 0.5,
+        "litter": [
+          1,
+          2
+        ],
+        "crowd": 3,
+        "off_young": [
+          "attack_melee"
+        ],
+        "defend_young": {
+          "radius": 16,
+          "seconds": 10,
+          "damage": 7
+        }
+      },
       "parts": [
         {
           "size": [
@@ -13055,7 +13256,14 @@
           "do": "swim"
         }
       ],
-      "drops": [],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 1,
+          "min": 4,
+          "max": 8
+        }
+      ],
       "parts": [
         {
           "size": [
@@ -15322,1251 +15530,10 @@
       }
     },
     {
-      "id": "nordic_animals:moose",
-      "type": "hostile",
-      "health": 28,
-      "width": 1.1,
-      "height": 2.2,
-      "speed": 1.9,
-      "chase_speed": 4.8,
-      "habitat": {
-        "biomes": [
-          "base:tundra",
-          "#tundra",
-          "#forest",
-          "#swamp"
-        ],
-        "group": [
-          1,
-          1
-        ],
-        "weight": 1
-      },
-      "behaviors": [
-        {
-          "do": "follow",
-          "distance": 2,
-          "max": 32,
-          "run": true
-        },
-        {
-          "do": "nordic_animals:family"
-        },
-        {
-          "do": "retaliate",
-          "damage": 7,
-          "range": 1.9,
-          "cooldown": 1.35,
-          "give_up": 9
-        },
-        {
-          "do": "attack_melee",
-          "when": "provoked",
-          "damage": 7,
-          "range": 1.9,
-          "cooldown": 1.35,
-          "chase_range": 20,
-          "give_up": 10
-        },
-        {
-          "do": "wander",
-          "radius": 10,
-          "idle": [
-            3,
-            8
-          ]
-        }
-      ],
-      "drops": [
-        {
-          "item": "base:raw_meat",
-          "chance": 1.0,
-          "min": 2,
-          "max": 4
-        },
-        {
-          "item": "base:leather",
-          "chance": 1.0,
-          "min": 1,
-          "max": 2
-        }
-      ],
-      "parts": [
-        {
-          "size": [
-            0.125,
-            1.19,
-            0.14
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "color": "#988471",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.205,
-            0.65,
-            0.235
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "color": "#533a2e",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.149,
-            0.22,
-            0.176
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0,
-            -0.62,
-            -0.014
-          ],
-          "color": "#988471",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.151,
-            0.079,
-            0.177
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0,
-            -1.136,
-            -0.012
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.069,
-            0.071,
-            0.201
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            -0.039,
-            -1.169,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.069,
-            0.071,
-            0.201
-          ],
-          "pivot": [
-            -0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0.039,
-            -1.169,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.125,
-            1.19,
-            0.14
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "color": "#988471",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.205,
-            0.65,
-            0.235
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "color": "#533a2e",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.149,
-            0.22,
-            0.176
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0,
-            -0.62,
-            -0.014
-          ],
-          "color": "#988471",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.151,
-            0.079,
-            0.177
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0,
-            -1.136,
-            -0.012
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.069,
-            0.071,
-            0.201
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            -0.039,
-            -1.169,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.069,
-            0.071,
-            0.201
-          ],
-          "pivot": [
-            0.29,
-            1.24,
-            -0.49
-          ],
-          "offset": [
-            0.039,
-            -1.169,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.119,
-            1.08,
-            0.134
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "color": "#988471",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.212,
-            0.55,
-            0.31
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            0,
-            -0.033
-          ],
-          "color": "#533a2e",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.148,
-            0.23,
-            0.176
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            -0.52,
-            0.035
-          ],
-          "color": "#988471",
-          "anim": "leg_b",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.144,
-            0.076,
-            0.169
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            -1.031,
-            -0.014
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.065,
-            0.067,
-            0.187
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            -0.037,
-            -1.063,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.065,
-            0.067,
-            0.187
-          ],
-          "pivot": [
-            -0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0.037,
-            -1.063,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_b"
-        },
-        {
-          "size": [
-            0.119,
-            1.08,
-            0.134
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "color": "#988471",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.212,
-            0.55,
-            0.31
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            0,
-            -0.033
-          ],
-          "color": "#533a2e",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.148,
-            0.23,
-            0.176
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            -0.52,
-            0.035
-          ],
-          "color": "#988471",
-          "anim": "leg_a",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.144,
-            0.076,
-            0.169
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0,
-            -1.031,
-            -0.014
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.065,
-            0.067,
-            0.187
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            -0.037,
-            -1.063,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.065,
-            0.067,
-            0.187
-          ],
-          "pivot": [
-            0.27,
-            1.13,
-            0.6
-          ],
-          "offset": [
-            0.037,
-            -1.063,
-            -0.031
-          ],
-          "color": "#302925",
-          "anim": "leg_a"
-        },
-        {
-          "size": [
-            0.79,
-            0.65,
-            1.48
-          ],
-          "pos": [
-            0,
-            1.346,
-            0.055
-          ],
-          "color": "#533a2e",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.89,
-            0.69,
-            0.64
-          ],
-          "pos": [
-            0,
-            1.384,
-            -0.399
-          ],
-          "color": "#493329",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.71,
-            0.41,
-            0.58
-          ],
-          "pos": [
-            0,
-            1.634,
-            -0.417
-          ],
-          "rot": [
-            -9,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.675,
-            0.28,
-            0.53
-          ],
-          "pos": [
-            0,
-            1.567,
-            0.007
-          ],
-          "rot": [
-            -12,
-            0,
-            0
-          ],
-          "color": "#493329",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.706,
-            0.541,
-            0.51
-          ],
-          "pos": [
-            0,
-            1.319,
-            0.678
-          ],
-          "rot": [
-            10,
-            0,
-            0
-          ],
-          "color": "#533a2e",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.634,
-            0.246,
-            0.87
-          ],
-          "pos": [
-            0,
-            1.11,
-            0.113
-          ],
-          "color": "#493329",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.487,
-            0.556,
-            0.47
-          ],
-          "pos": [
-            0,
-            1.513,
-            -0.655
-          ],
-          "rot": [
-            -19,
-            0,
-            0
-          ],
-          "color": "#493329",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.139,
-            0.142,
-            0.165
-          ],
-          "pos": [
-            0,
-            1.367,
-            0.929
-          ],
-          "rot": [
-            37,
-            0,
-            0
-          ],
-          "color": "#533a2e",
-          "anim": "tail",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.105,
-            0.163,
-            0.095
-          ],
-          "pos": [
-            0,
-            1.277,
-            0.982
-          ],
-          "rot": [
-            24,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "anim": "tail",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.35,
-            0.34,
-            0.38
-          ],
-          "pos": [
-            0,
-            1.664,
-            -0.835
-          ],
-          "color": "#533a2e",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.115,
-            0.187,
-            0.25
-          ],
-          "pos": [
-            -0.132,
-            1.551,
-            -0.865
-          ],
-          "color": "#493329",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.115,
-            0.187,
-            0.25
-          ],
-          "pos": [
-            0.132,
-            1.551,
-            -0.865
-          ],
-          "color": "#493329",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.275,
-            0.239,
-            0.391
-          ],
-          "pos": [
-            0,
-            1.577,
-            -1.067
-          ],
-          "rot": [
-            -12,
-            0,
-            0
-          ],
-          "color": "#533a2e",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.316,
-            0.224,
-            0.254
-          ],
-          "pos": [
-            0,
-            1.496,
-            -1.274
-          ],
-          "rot": [
-            -7,
-            0,
-            0
-          ],
-          "color": "#493329",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.309,
-            0.135,
-            0.094
-          ],
-          "pos": [
-            0,
-            1.49,
-            -1.407
-          ],
-          "rot": [
-            -7,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "anim": "head",
-          "texture": "base:mob_skin"
-        },
-        {
-          "size": [
-            0.24,
-            0.103,
-            0.365
-          ],
-          "pos": [
-            0,
-            1.382,
-            -1.141
-          ],
-          "rot": [
-            -4,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.166,
-            0.202,
-            0.176
-          ],
-          "pos": [
-            0,
-            1.357,
-            -0.843
-          ],
-          "rot": [
-            -12,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.107,
-            0.179,
-            0.102
-          ],
-          "pos": [
-            0,
-            1.233,
-            -0.823
-          ],
-          "rot": [
-            -17,
-            0,
-            0
-          ],
-          "color": "#3b2a24",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.111,
-            0.166,
-            0.075
-          ],
-          "pos": [
-            -0.204,
-            1.817,
-            -0.685
-          ],
-          "rot": [
-            12,
-            0,
-            37
-          ],
-          "color": "#533a2e",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.111,
-            0.166,
-            0.075
-          ],
-          "pos": [
-            0.204,
-            1.817,
-            -0.685
-          ],
-          "rot": [
-            12,
-            0,
-            -37
-          ],
-          "color": "#533a2e",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.065,
-            0.104,
-            0.024
-          ],
-          "pos": [
-            -0.216,
-            1.836,
-            -0.721
-          ],
-          "rot": [
-            12,
-            0,
-            37
-          ],
-          "color": "#988471",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.065,
-            0.104,
-            0.024
-          ],
-          "pos": [
-            0.216,
-            1.836,
-            -0.721
-          ],
-          "rot": [
-            12,
-            0,
-            -37
-          ],
-          "color": "#988471",
-          "anim": "head",
-          "texture": "base:mob_fur"
-        },
-        {
-          "size": [
-            0.02,
-            0.09,
-            0.09
-          ],
-          "pos": [
-            -0.183,
-            1.702,
-            -0.936
-          ],
-          "color": "#f3eee6",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.02,
-            0.09,
-            0.09
-          ],
-          "pos": [
-            0.183,
-            1.702,
-            -0.936
-          ],
-          "color": "#f3eee6",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.014,
-            0.059,
-            0.057
-          ],
-          "pos": [
-            -0.198,
-            1.7,
-            -0.949
-          ],
-          "color": "#191615",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.014,
-            0.059,
-            0.057
-          ],
-          "pos": [
-            0.198,
-            1.7,
-            -0.949
-          ],
-          "color": "#191615",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.058,
-            0.039,
-            0.018
-          ],
-          "pos": [
-            -0.088,
-            1.51,
-            -1.452
-          ],
-          "rot": [
-            -7,
-            0,
-            -13
-          ],
-          "color": "#251e1b",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.058,
-            0.039,
-            0.018
-          ],
-          "pos": [
-            0.088,
-            1.51,
-            -1.452
-          ],
-          "rot": [
-            -7,
-            0,
-            13
-          ],
-          "color": "#251e1b",
-          "anim": "head"
-        },
-        {
-          "size": [
-            0.08,
-            0.202,
-            0.105
-          ],
-          "pos": [
-            -0.205,
-            1.875,
-            -0.83
-          ],
-          "rot": [
-            0,
-            0,
-            49
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.25,
-            0.064,
-            0.29
-          ],
-          "pos": [
-            -0.366,
-            1.982,
-            -0.81
-          ],
-          "rot": [
-            0,
-            0,
-            -22
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.15,
-            0.062,
-            0.22
-          ],
-          "pos": [
-            -0.45,
-            2.019,
-            -0.785
-          ],
-          "rot": [
-            0,
-            0,
-            -26
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.046,
-            0.147,
-            0.055
-          ],
-          "pos": [
-            -0.507,
-            2.103,
-            -0.76
-          ],
-          "rot": [
-            0,
-            0,
-            15
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.052,
-            0.164,
-            0.065
-          ],
-          "pos": [
-            -0.419,
-            2.118,
-            -0.663
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.052,
-            0.163,
-            0.067
-          ],
-          "pos": [
-            -0.36,
-            2.071,
-            -0.955
-          ],
-          "rot": [
-            -25,
-            0,
-            -8
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.08,
-            0.202,
-            0.105
-          ],
-          "pos": [
-            0.205,
-            1.875,
-            -0.83
-          ],
-          "rot": [
-            0,
-            0,
-            -49
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.25,
-            0.064,
-            0.29
-          ],
-          "pos": [
-            0.366,
-            1.982,
-            -0.81
-          ],
-          "rot": [
-            0,
-            0,
-            22
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.15,
-            0.062,
-            0.22
-          ],
-          "pos": [
-            0.45,
-            2.019,
-            -0.785
-          ],
-          "rot": [
-            0,
-            0,
-            26
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.046,
-            0.147,
-            0.055
-          ],
-          "pos": [
-            0.507,
-            2.103,
-            -0.76
-          ],
-          "rot": [
-            0,
-            0,
-            -15
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.052,
-            0.164,
-            0.065
-          ],
-          "pos": [
-            0.419,
-            2.118,
-            -0.663
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        },
-        {
-          "size": [
-            0.052,
-            0.163,
-            0.067
-          ],
-          "pos": [
-            0.36,
-            2.071,
-            -0.955
-          ],
-          "rot": [
-            -25,
-            0,
-            8
-          ],
-          "color": "#c6b698",
-          "anim": "head",
-          "texture": "base:mob_horn"
-        }
-      ],
-      "sounds": {
-        "idle": "nordic_animals:moose_call",
-        "hurt": "base:moose_hurt",
-        "die": "base:moose_die"
-      }
-    },
-    {
       "id": "nordic_animals:magpie",
-      "sounds": {"idle": "nordic_animals:small_bird"},
+      "sounds": {
+        "idle": "nordic_animals:small_bird"
+      },
       "type": "passive",
       "health": 7,
       "width": 0.43,
@@ -17646,7 +16613,9 @@
     },
     {
       "id": "nordic_animals:bullfinch",
-      "sounds": {"idle": "nordic_animals:small_bird"},
+      "sounds": {
+        "idle": "nordic_animals:small_bird"
+      },
       "type": "passive",
       "health": 4,
       "width": 0.3,

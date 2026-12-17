@@ -1,4 +1,3 @@
-local family = require("family")
 local reindeer_id = "nordic_animals:reindeer"
 local update_interval = 0.4
 local order_seconds = 0.8
@@ -33,13 +32,13 @@ end
 local function update_herds(mobs, just_hurt)
     local positions, uids = {}, {}
     for _, mob in ipairs(mobs) do
-        -- kalver med mor følger mora (mother.lua), ikke flokken
-        if mob.id == reindeer_id and not family.young[mob.uid] then
+        -- kalver følger mora (motorens flokk i `life`), ikke denne flokken
+        if mob.id == reindeer_id and not (mob.life and mob.life.baby) then
             positions[mob.uid] = mob
             uids[#uids + 1] = mob.uid
         end
     end
-    if just_hurt and not positions[just_hurt.uid] and not family.young[just_hurt.uid] then
+    if just_hurt and not positions[just_hurt.uid] then
         positions[just_hurt.uid] = just_hurt
         uids[#uids + 1] = just_hurt.uid
     end
@@ -128,7 +127,17 @@ tnx.on("mob_hurt", function(event)
     if event.id ~= reindeer_id or event.health <= 0
         or (event.cause ~= "player" and event.cause ~= "mob") then return end
     local mobs = tnx.mobs.list()
-    local positions = update_herds(mobs, event)
+    -- En skadet kalv skremmer flokken til mora.
+    local hurt = event
+    for _, mob in ipairs(mobs) do
+        if mob.uid == event.uid and mob.life and mob.life.baby and mob.life.mother then
+            for _, other in ipairs(mobs) do
+                if other.uid == mob.life.mother then hurt = other break end
+            end
+            break
+        end
+    end
+    local positions = update_herds(mobs, hurt == event and event or nil)
     local threats, attacker = mobs, event.attacker_uid
     if event.cause == "player" then threats, attacker = tnx.players.list(), event.player end
     local threat
@@ -139,9 +148,9 @@ tnx.on("mob_hurt", function(event)
             break
         end
     end
-    local herd = herd_by_uid[event.uid]
+    local herd = herd_by_uid[hurt.uid]
     if not herd then return end
-    start_flee(herd, event, threat)
+    start_flee(herd, hurt, threat)
     move_herd(herd, positions)
 end)
 
@@ -167,15 +176,3 @@ tnx.on("world_started", function()
     herds, herd_by_uid = {}, {}
     elapsed = 0
 end)
-
-local M = {}
-
--- Skremmer flokken til et reinsdyr (for eksempel når kalven hennes blir skadet). Gir false uten flokk.
-function M.scare(reindeer, threat)
-    local herd = herd_by_uid[reindeer.uid]
-    if not herd then return false end
-    start_flee(herd, reindeer, threat)
-    return true
-end
-
-return M

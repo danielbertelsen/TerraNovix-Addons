@@ -1,5 +1,16 @@
 # Nordic Animals: endringer
 
+## 0.5.0
+- Bruker dyrelivet i motoren (`life` i mobs.json, API 1.165) i stedet for egen Lua: mat, paring, unger som vokser fra 0,5 til full størrelse, villparing i yngletida (`wild` med årstider), kullstørrelse og tetthet (`crowd`). Krever nå API 1.165.
+- Ulv og isbjørn: valpene jakter ikke og angriper ikke (`off_young`), og mora angriper den som skader ungen (`defend_young`).
+- Ungene følger mora gjennom flokkatferden `herd`, som nå står hos alle de 10 dyrene som får unger. En skadet reinkalv skremmer fortsatt flokken til mora.
+- Tamdyr: den som mater geit, rein, hund eller katt først, blir eier (hendelsen `mob_fed`). Med tom hånd slår eieren «følg meg» av og på som før.
+- Elgen er nå basens elg (`base:moose`). Addonen erstatter den ikke lenger, men gir den Nordic-biomene (`#tundra`, `#swamp`) og elgbrølet. Egne lyder på basens bjørn og høne er fjernet.
+- Drops: katt, hund, ekorn og knølhval dropper kjøtt (hunden også skinn), og kjøtt, skinn og fjær er mindre fra en unge (`size`).
+- Fjernet: species.lua, life.lua, family.lua, mother.lua og disable.json. Ingen alderdom lenger: dyrene dør ikke av seg selv etter 30 døgn (tettheten holder bestanden nede).
+- Tillatelser: `players.affect` og `players.items` trengs ikke lenger.
+- Testet i ekte spill i skyen (to matede geiter fikk eier og to kje på 0,5, to ulver fikk valper som ikke jakter, `modify_mob` på elgen uten advarsel). Ikke spilltestet på PC.
+
 ## 0.4.1
 - Kategorien «Verden» (`category: world`) i Hent addons. Ingen endring i spillet.
 

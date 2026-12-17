@@ -263,8 +263,11 @@ fire("ui_closed", { player = 7, window = "nordic_smithing_smelter" })
 tnx.players.list = function() return { { id = 7, x = -1.5, y = 2, z = 3.5, frame = 0 } } end
 fire("block_used", { player = 7, block = CTRL, x = 1, y = 2, z = 3, frame = 0, item = "" })
 local fcanvas = find(last(), function(x) return x.type == "canvas" end)
-local lava = find(fcanvas.shapes, function(sh) return sh.id == "f_tnx:lava" end)
+local lava = find(fcanvas.shapes, function(sh) return sh.id == "f_tnx_lava" end)
 check(lava and lava.tip == "nordic_smithing.smelter.tip_fuel" and lava.tip_args.capacity == 16 and lava.fill == "#ff6a1a", "brenseltanken har et lag for lava med tooltip")
+local bad_ids = 0
+for _, sh in ipairs(fcanvas.shapes) do if sh.id and not sh.id:match("^[a-z0-9_]+$") or (sh.id and #sh.id > 32) then bad_ids = bad_ids + 1 end end
+check(bad_ids == 0, "alle form-id-er er gyldige (a-z, 0-9, _, høyst 32), også med lava i tanken (bug 343)")
 check(find(fcanvas.shapes, function(sh) return sh.tip == "nordic_smithing.smelter.tip_fuel_room" and sh.tip_args.free ~= nil end), "hover på tom del viser ledig plass")
 -- breaking it: the liquid fuel in the drained buffers comes back as filled buckets (the stub has no items.filled: nothing given)
 tnx.machines.drain = function() return { items = { ["tnx:lava"] = 13, ["nordic_smithing:liquid_fuel"] = 2, ["base:coal"] = 1 } } end

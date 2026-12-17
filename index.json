@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-17T16:12:04Z",
+  "generated": "2026-12-17T17:19:35Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -141,7 +141,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside (ghost blocks show where the bricks go), fired with coal, logs or liquid fuel such as lava (hatches for items, fuel and liquid fuel). Ore and ingots melt into a tank of molten metal; raw ore gives 1.5x. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
       "api": "1.168",
       "requires": [],
@@ -157,9 +157,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 68593,
-      "url": "releases/nordic_smithing/nordic_smithing-0.8.0.zip",
-      "sha256": "d2e4c9f20a315bd1764dfdc41428f1986845f347577627ba885722609340ff03",
+      "size": 68706,
+      "url": "releases/nordic_smithing/nordic_smithing-0.8.1.zip",
+      "sha256": "3bb3b0a02169b9d3c6564daf3dbd900e02bf206a5c8f6abbb1ec165152e80006",
       "validated_api": "1.168",
       "versions": [
         "0.1.0",
@@ -172,7 +172,8 @@
         "0.6.0",
         "0.6.1",
         "0.7.0",
-        "0.8.0"
+        "0.8.0",
+        "0.8.1"
       ]
     },
     {

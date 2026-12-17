@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.8.1 (krever API 1.168, core 0.30.2)
+- **Rettet (bug 343):** smievinduet åpnes ikke lenger med feil («shapes[7].id must be 1-32 lower case letters, digits and _») når brenseltanken har lava. Formen til et lag i brenseltanken heter nå `f_tnx_lava` (kolonet i væskens id er byttet med `_`).
+
 ## 0.8.0 (krever API 1.168, core 0.30.0)
 Daniels ønske 17-12: rør inn i luka for flytende brensel.
 - **Brenseltanken er en maskinbuffer** (`#tnx:fuel`, væsketanker i core, punkt 339) i stedet for data i addonen. Luka for flytende brensel tar derfor **rør og varenett** i tillegg til bøtter, og tanken vises som vanlig i `machines.info`. Rommer 2 m³ per celle inni smelteverket.

@@ -1,0 +1,38 @@
+"""Sjekker dataene i mobs.json (flukt, jakt, temming, dyreliv). Kjør fra repo-roten:
+    python3 addons/nordic_animals/tests/test_data.py
+Logikken ligger i motoren (API 1.167); her sjekkes bare at feltene er satt som planlagt."""
+import json, pathlib, sys
+
+root = pathlib.Path(__file__).resolve().parent.parent / "src"
+mobs = {m["id"].split(":")[1]: m for m in json.loads((root / "mobs.json").read_text(encoding="utf-8"))["mobs"]}
+fails = 0
+
+
+def check(what, ok):
+    global fails
+    print(("  ok   " if ok else "  FEIL ") + what)
+    fails += 0 if ok else 1
+
+
+def beh(name, do):
+    return next((b for b in mobs[name]["behaviors"] if b["do"] == do), None)
+
+
+for n in ("reindeer", "red_deer", "goat"):
+    f, h = beh(n, "flee"), beh(n, "herd")
+    check(f"{n}: flykter ved skade, syn og alarm og husker faren", f and set(f["when"]) == {"hurt", "saw", "alarm"} and f["remember"] > 0)
+    check(f"{n}: flokken gir alarm", h and h.get("alarm", 0) > 0)
+    check(f"{n}: ulv er en trussel", "nordic_animals:wolf" in f["from"])
+check("rein og hjort er redde for spillere, geita ikke", all("player" in beh(n, "flee")["from"] for n in ("reindeer", "red_deer")) and "player" not in beh("goat", "flee")["from"])
+check("ekornet flykter til et tre", beh("squirrel", "flee")["to"] == "tree" and "climb" in mobs["squirrel"])
+w = beh("wolf", "hunt")
+check("ulven jakter i flokk og velger unge og svake", w["pack"] > 0 and w["prefer"] == ["young", "weak"])
+check("elg krever tre ulver", w["min_pack"] == {"base:moose": 3})
+check("ulv og rev blir mette etter et drap", w["sated"] > 0 and beh("fox", "hunt")["sated"] > 0)
+check("valper og revunger jakter ikke", mobs["wolf"]["life"]["off_young"] == ["hunt"] and mobs["fox"]["life"]["off_young"] == ["hunt"])
+check("geit, rein, hund og katt kan temmes", all(mobs[n]["life"].get("tame") for n in ("goat", "reindeer", "dog", "cat")))
+check("alle landdyr med unger har life og herd", all("life" in mobs[n] and beh(n, "herd") for n in
+      ("fox", "hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear")))
+check("ingen atferd fra Lua er igjen", not any(b["do"].startswith("nordic_animals:") for m in mobs.values() for b in m["behaviors"]))
+print("Alle sjekker OK" if not fails else f"{fails} feil")
+sys.exit(1 if fails else 0)

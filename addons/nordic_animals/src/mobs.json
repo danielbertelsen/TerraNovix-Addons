@@ -41,7 +41,8 @@
           "chase_range": 10,
           "range": 1.2,
           "damage": 2,
-          "cooldown": 1.2
+          "cooldown": 1.2,
+          "sated": 300
         },
         {
           "do": "herd",
@@ -2048,9 +2049,6 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:herd_fear"
-        },
-        {
           "do": "avoid",
           "from": [
             "nordic_animals:wolf"
@@ -2059,13 +2057,28 @@
         },
         {
           "do": "flee",
-          "when": "hurt",
-          "seconds": 9
+          "seconds": 7,
+          "when": [
+            "hurt",
+            "saw",
+            "alarm"
+          ],
+          "from": [
+            "nordic_animals:wolf",
+            "nordic_animals:polar_bear",
+            "base:bear",
+            "player"
+          ],
+          "range": 12,
+          "to": "away",
+          "remember": 120,
+          "keep_away": 14
         },
         {
           "do": "herd",
           "radius": 12,
-          "spread": 4
+          "spread": 4,
+          "alarm": 16
         },
         {
           "do": "wander",
@@ -3323,18 +3336,7 @@
             0
           ]
         }
-      ],
-      "senses": {
-        "sight": 18,
-        "fov": 300,
-        "hearing": 10,
-        "see": [
-          "nordic_animals:wolf",
-          "nordic_animals:polar_bear",
-          "base:bear",
-          "player"
-        ]
-      }
+      ]
     },
     {
       "id": "nordic_animals:goat",
@@ -3369,9 +3371,6 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:herd_fear"
-        },
-        {
           "do": "avoid",
           "from": [
             "nordic_animals:wolf"
@@ -3380,13 +3379,27 @@
         },
         {
           "do": "flee",
-          "when": "hurt",
-          "seconds": 6
+          "seconds": 7,
+          "when": [
+            "hurt",
+            "saw",
+            "alarm"
+          ],
+          "from": [
+            "nordic_animals:wolf",
+            "nordic_animals:polar_bear",
+            "base:bear"
+          ],
+          "range": 12,
+          "to": "away",
+          "remember": 120,
+          "keep_away": 14
         },
         {
           "do": "herd",
           "radius": 10,
-          "spread": 3
+          "spread": 3,
+          "alarm": 16
         },
         {
           "do": "wander",
@@ -3433,7 +3446,10 @@
           1,
           2
         ],
-        "crowd": 7
+        "crowd": 7,
+        "tame": {
+          "chance": 0.5
+        }
       },
       "parts": [
         {
@@ -4575,17 +4591,7 @@
         }
       ],
       "fall_safe": 6,
-      "fall_multiplier": 0.5,
-      "senses": {
-        "sight": 18,
-        "fov": 300,
-        "hearing": 10,
-        "see": [
-          "nordic_animals:wolf",
-          "nordic_animals:polar_bear",
-          "base:bear"
-        ]
-      }
+      "fall_multiplier": 0.5
     },
     {
       "id": "nordic_animals:cat",
@@ -4651,7 +4657,10 @@
           1,
           3
         ],
-        "crowd": 5
+        "crowd": 5,
+        "tame": {
+          "chance": 0.8
+        }
       },
       "parts": [
         {
@@ -5750,7 +5759,10 @@
           1,
           3
         ],
-        "crowd": 5
+        "crowd": 5,
+        "tame": {
+          "chance": 0.8
+        }
       },
       "parts": [
         {
@@ -6744,7 +6756,12 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:squirrel_escape"
+          "do": "flee",
+          "seconds": 7,
+          "when": [
+            "hurt"
+          ],
+          "to": "tree"
         },
         {
           "do": "herd",
@@ -7764,9 +7781,6 @@
       },
       "behaviors": [
         {
-          "do": "nordic_animals:herd_fear"
-        },
-        {
           "do": "avoid",
           "from": [
             "nordic_animals:wolf"
@@ -7775,13 +7789,28 @@
         },
         {
           "do": "flee",
-          "when": "hurt",
-          "seconds": 8
+          "seconds": 7,
+          "when": [
+            "hurt",
+            "saw",
+            "alarm"
+          ],
+          "from": [
+            "nordic_animals:wolf",
+            "nordic_animals:polar_bear",
+            "base:bear",
+            "player"
+          ],
+          "range": 12,
+          "to": "away",
+          "remember": 120,
+          "keep_away": 14
         },
         {
           "do": "herd",
           "radius": 14,
-          "spread": 5
+          "spread": 5,
+          "alarm": 16
         },
         {
           "do": "wander",
@@ -7827,7 +7856,10 @@
           1,
           1
         ],
-        "crowd": 12
+        "crowd": 12,
+        "tame": {
+          "chance": 0.5
+        }
       },
       "parts": [
         {
@@ -9044,18 +9076,7 @@
             0
           ]
         }
-      ],
-      "senses": {
-        "sight": 18,
-        "fov": 300,
-        "hearing": 10,
-        "see": [
-          "nordic_animals:wolf",
-          "nordic_animals:polar_bear",
-          "base:bear",
-          "player"
-        ]
-      }
+      ]
     },
     {
       "id": "nordic_animals:wolf",
@@ -9097,6 +9118,7 @@
           "do": "hunt",
           "prey": [
             "player",
+            "base:moose",
             "nordic_animals:red_deer",
             "nordic_animals:reindeer",
             "nordic_animals:hare"
@@ -9104,7 +9126,16 @@
           "chase_range": 13,
           "range": 1.924,
           "damage": 4,
-          "cooldown": 1.25
+          "cooldown": 1.25,
+          "pack": 16,
+          "prefer": [
+            "young",
+            "weak"
+          ],
+          "min_pack": {
+            "base:moose": 3
+          },
+          "sated": 600
         },
         {
           "do": "herd",

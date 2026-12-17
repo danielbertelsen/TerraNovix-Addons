@@ -1,26 +1,24 @@
 {
   "format": 1,
-  "generated": "2026-12-17T14:46:55Z",
+  "generated": "2026-12-17T15:22:59Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.6.0",
-      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, young that grow up, mothers that protect them, and animals you can feed and tame.",
-      "api": "1.165",
+      "version": "0.7.0",
+      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame.",
+      "api": "1.167",
       "requires": [],
       "depends": [],
       "optional_depends": [
         "nordic_biomes"
       ],
       "permissions": [
-        "mobs.control",
-        "data.store",
-        "entities.edit"
+        "data.store"
       ],
-      "size": 353966,
-      "url": "releases/nordic_animals/nordic_animals-0.6.0.zip",
-      "sha256": "0480fe10ee7ae17385ed4ce677ef148ced4992ac31337f26eb740f3cc1e15321",
+      "size": 346972,
+      "url": "releases/nordic_animals/nordic_animals-0.7.0.zip",
+      "sha256": "30cdf79d6a7933405626db34c3ecabcd39ab5221185d491c509d06bb9001935f",
       "validated_api": "1.167",
       "versions": [
         "0.2.7",
@@ -29,7 +27,8 @@
         "0.4.0",
         "0.4.1",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.7.0"
       ]
     },
     {

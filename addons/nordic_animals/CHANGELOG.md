@@ -1,5 +1,11 @@
 # Nordic Animals: endringer
 
+## 0.6.0
+- Flokk og fare (punkt 3): villrein, hjort og geit har sanser (syn 18 blokker, 300 grader, hørsel 10). Ser et dyr en ulv, isbjørn eller bjørn (rein og hjort også en spiller innen 10 blokker, ikke eieren), eller blir det skadet, flykter alle av samme art innen 16 blokker samlet bort fra faren i 7 s. De husker stedet i 2 minutter (`memory` `nordic_animals:danger`) og går unna det etterpå. Den gamle reinflokken med fast formasjon (reindeer_herd.lua) er erstattet av motorens `herd` og denne felles frykten.
+- Rovdyr og byttedyr (punkt 4): ulver jakter i flokk og velger unger først, så det svakeste dyret (minst helse). En voksen elg tas bare av en flokk på minst tre. Når ulvene har drept, er de mette i 10 minutter (ingen jakt). Reven jakter hare, rype og høne og er mett i 5 minutter etter et bytte. Ulven unngår bjørn og isbjørn, og rein og geit unngår ulv.
+- Valpene til reven jakter heller ikke (`off_young`).
+- Testet i ekte spill i skyen. Ikke spilltestet på PC.
+
 ## 0.5.0
 - Bruker dyrelivet i motoren (`life` i mobs.json, API 1.165) i stedet for egen Lua: mat, paring, unger som vokser fra 0,5 til full størrelse, villparing i yngletida (`wild` med årstider), kullstørrelse og tetthet (`crowd`). Krever nå API 1.165.
 - Ulv og isbjørn: valpene jakter ikke og angriper ikke (`off_young`), og mora angriper den som skader ungen (`defend_young`).

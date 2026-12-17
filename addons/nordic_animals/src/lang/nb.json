@@ -3,12 +3,6 @@
   "locale": "nb",
   "name": "Norsk bokmål",
   "strings": {
-    "nordic_animals.feed.owned": "Dyret stoler på deg nå",
-    "nordic_animals.feed.grow": "Ungen vokser",
-    "nordic_animals.feed.not_ready": "Dyret er ikke klart for unger ennå",
-    "nordic_animals.feed.love": "Dyret er klart til å pare seg",
-    "nordic_animals.feed.follow": "Dyret følger deg",
-    "nordic_animals.feed.stay": "Dyret blir her",
     "mob.nordic_animals.fox": "Rødrev",
     "mob.nordic_animals.hare": "Fjellhare",
     "mob.nordic_animals.red_deer": "Hjort",

@@ -1,5 +1,13 @@
 # Nordic Animals: endringer
 
+## 0.7.0
+- Flukt, frykt, jakt og temming er nå data i mobs.json og kjører i motoren (core punkt 324 og 325, API 1.167). Krever API 1.167.
+- Rein, hjort og geit: `flee` med `when` skadet, så noe eller alarm, `from` ulv, isbjørn og bjørn (rein og hjort også spillere), `remember` 120 s og `keep_away`, og `alarm` i `herd`, så hele flokken flykter samlet.
+- Ulv: `hunt` med `pack` (flokken angriper samme bytte), `prefer` unge og svake, `min_pack` (elg krever tre ulver) og `sated` (mett 10 minutter etter et drap). Rev: mett 5 minutter. Ekorn: `flee` med `to: tree`.
+- Temming: `life.tame` på geit, villrein (50 %), hund og katt (80 %). Den som mater, blir eier med sjansen, og eieren slår «følg meg» og «bli her» av og på med tom hånd. Meldingene og markeringen over dyret kommer fra motoren.
+- Fjernet: herd_fear.lua, predators.lua, feed.lua og ekornflukten. Bare ulvehylet, elgendringen og modellene er igjen i Lua. Tillatelsene `mobs.control` og `entities.edit` trengs ikke lenger.
+- Ny test `tests/test_data.py` (sjekker feltene i mobs.json). Testet i ekte spill i skyen. Ikke spilltestet på PC.
+
 ## 0.6.0
 - Flokk og fare (punkt 3): villrein, hjort og geit har sanser (syn 18 blokker, 300 grader, hørsel 10). Ser et dyr en ulv, isbjørn eller bjørn (rein og hjort også en spiller innen 10 blokker, ikke eieren), eller blir det skadet, flykter alle av samme art innen 16 blokker samlet bort fra faren i 7 s. De husker stedet i 2 minutter (`memory` `nordic_animals:danger`) og går unna det etterpå. Den gamle reinflokken med fast formasjon (reindeer_herd.lua) er erstattet av motorens `herd` og denne felles frykten.
 - Rovdyr og byttedyr (punkt 4): ulver jakter i flokk og velger unger først, så det svakeste dyret (minst helse). En voksen elg tas bare av en flokk på minst tre. Når ulvene har drept, er de mette i 10 minutter (ingen jakt). Reven jakter hare, rype og høne og er mett i 5 minutter etter et bytte. Ulven unngår bjørn og isbjørn, og rein og geit unngår ulv.

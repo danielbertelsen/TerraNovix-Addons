@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-17T06:18:11Z",
+  "generated": "2026-12-17T06:31:49Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "18 Nordic animals with natural spawning, flying birds, herd behavior, young that grow up, mothers that protect them, and animals you can feed and tame.",
       "api": "1.105",
       "requires": [],
@@ -20,15 +20,16 @@
         "players.affect",
         "players.items"
       ],
-      "size": 426803,
-      "url": "releases/nordic_animals/nordic_animals-0.4.0.zip",
-      "sha256": "6bf5dcc5a4532eb2f7ad1d79c4560397c7d41fc2d51cfa6964af8a1e72f5e99a",
+      "size": 426810,
+      "url": "releases/nordic_animals/nordic_animals-0.4.1.zip",
+      "sha256": "5c056fe6f861bfbdf1e7ed2ca26f5d15fe2f306ebf7fe93f59de5b8b8d5fa816",
       "validated_api": "1.163",
       "versions": [
         "0.2.7",
         "0.2.14",
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.4.1"
       ]
     },
     {

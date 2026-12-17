@@ -96,7 +96,9 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
         local h = math.max(3, math.floor(TH * math.min(fuels[f], fcap) / fcap + 0.5))
         fy = math.max(TY, fy - h)
         local info = tnx.fluids and tnx.fluids.get(f)
-        shapes[#shapes + 1] = { kind = "rect", id = "f_" .. f, x = FX + 2, y = fy, w = FW - 4, h = h, width = 0,
+        -- a shape id is 1-32 of a-z, 0-9 and _, so "tnx:lava" becomes f_tnx_lava (the colon of a fluid id is not allowed; bug 343)
+        local fid = ("f_" .. f:lower():gsub("[^a-z0-9_]", "_")):sub(1, 32)
+        shapes[#shapes + 1] = { kind = "rect", id = fid, x = FX + 2, y = fy, w = FW - 4, h = h, width = 0,
             fill = (info and info.color) or "#ff6a1a",
             tip = TEXT .. "tip_fuel", tip_args = { name = f:match(":(.*)") or f, amount = string.format("%.1f", fuels[f]), capacity = fuel_cap } }
     end

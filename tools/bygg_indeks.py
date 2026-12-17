@@ -5,7 +5,7 @@
   python tools/bygg_indeks.py bygg             bygger manglende zip-er i releases/ og skriver index.json
   python tools/bygg_indeks.py endret <base>    skriver id-ene til addoner som er endret siden git-referansen <base>
 
-Regler (se docs/Addon-marked-plan.md i spillrepoet):
+Regler (markedsplanen ligger i spillrepoet):
 - addons/<id>/src/mod.json er sannheten. Mappenavnet må være lik `id`, `version` må være semver,
   og `permissions` må stå i mod.json (en offisiell addon skal si hva den trenger).
 - En utgitt versjon (releases/<id>/<id>-<versjon>.zip) endres aldri. Endres src uten at `version`

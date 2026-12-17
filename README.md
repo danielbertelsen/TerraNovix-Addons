@@ -1,6 +1,6 @@
 # TerraNovix official addons
 
-Marked for TerraNovix-addons. Repoet inneholder bare struktur, verktøy og CI. Spillet henter `index.json` herfra (senere steg, ikke bygget ennå). Planen står i [docs/Addon-marked-plan.md](docs/Addon-marked-plan.md).
+Marked for TerraNovix-addons. Repoet inneholder bare struktur, verktøy og CI. Spillet henter `index.json` herfra (senere steg, ikke bygget ennå). Lisens: se [LICENSE.md](LICENSE.md), kilder: [KREDITT.md](KREDITT.md).
 
 ```
 index.json                       generert av CI, aldri for hånd
@@ -8,7 +8,6 @@ addons/<id>/src/                 addonens filer (mod.json øverst)
 addons/<id>/CHANGELOG.md         valgfritt
 releases/<id>/<id>-<versjon>.zip ferdige zip-er, bygges av CI, fjernes aldri
 docs/api/                        API-docs fra spillrepoet (liste, oversikt, endringslogg), kopiert av sync_validator
-docs/                            planer
 tools/bygg_indeks.py             sjekk, bygg og indeks
 tools/sync_validator.py          henter validatoren fra spillrepoet
 tools/validator/                 kopi av validate_addon.py med det den trenger

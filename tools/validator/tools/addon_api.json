@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 164
+  "minor": 165
  },
  "functions": {
   "register_animation": {
@@ -2020,6 +2020,16 @@
    "run": true,
    "signature": "map.layer_shown(player, layer)"
   },
+  "mobs.get_life": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.get_life(uid)"
+  },
+  "mobs.set_life": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_life(uid, fields)"
+  },
   "mobs.attack": {
    "register": false,
    "run": true,
@@ -3052,6 +3062,11 @@
   "mob_equipped",
   "mob_unequipped",
   "mob_used",
+  "mob_fed",
+  "mob_harvested",
+  "mob_bred",
+  "mob_hatched",
+  "mob_grown",
   "mob_think",
   "item_used",
   "block_used",
@@ -3443,7 +3458,8 @@
   "machine_capacity",
   "frame_open_top",
   "ui_canvas_tip",
-  "ui_close_key"
+  "ui_close_key",
+  "mob_life_api"
  ],
  "permissions": [
   "world.edit",
@@ -3577,6 +3593,7 @@
   "mobs.teleport": "mobs.control",
   "mobs.push": "mobs.control",
   "mobs.set_look": "mobs.control",
+  "mobs.set_life": "mobs.control",
   "mobs.play_clip": "mobs.control",
   "mobs.stop_clip": "mobs.control",
   "entities.push": "mobs.control",

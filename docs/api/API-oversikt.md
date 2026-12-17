@@ -387,6 +387,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.162 | `capacity` i `machines.configure`: egne kapasiteter per maskin, også for trakter, nett og vinduets maskinplasser ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
 | 1.163 | `open_top` i ramme-multiblokker (boks uten tak) og rennende væske ut av menyene ([[docs/Multiblokker\|Multiblokker]]) |
 | 1.164 | `tip` på former i `canvas` (tooltip) og E lukker addon-vinduer ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
+| 1.165 | Dyrelivet for addons: `mobs.get_life`, `mobs.set_life`, `life` i `mobs.list`, hendelsene `mob_fed`, `mob_harvested`, `mob_bred`, `mob_hatched`, `mob_grown`, og `wild`, `off_young`, `defend_young` i `life` ([[docs/Dyreliv\|Dyreliv]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

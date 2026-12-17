@@ -3,7 +3,6 @@
     "nordic_animals:bear_breath": { "file": "bear_breath.ogg", "volume": 0.32, "cooldown": 12 },
     "nordic_animals:bear_growl": { "file": "bear_growl.ogg", "volume": 0.65, "cooldown": 3 },
     "nordic_animals:small_bird": { "files": ["bird_1.ogg", "bird_2.ogg"], "volume": 0.36, "cooldown": 6 },
-    "nordic_animals:chicken_cluck": { "files": ["chicken_1.ogg", "chicken_2.ogg", "chicken_3.ogg"], "volume": 0.42, "cooldown": 5 },
     "nordic_animals:goat_idle": { "files": ["goat_1.ogg", "goat_2.ogg", "goat_3.ogg"], "volume": 0.48, "cooldown": 7 },
     "nordic_animals:moose_call": { "files": ["moose_1.ogg", "moose_2.ogg"], "volume": 0.48, "cooldown": 15 },
     "nordic_animals:wolf_growl": { "file": "wolf_growl.ogg", "volume": 0.58, "cooldown": 4 },

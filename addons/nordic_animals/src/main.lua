@@ -1,8 +1,12 @@
 require("wolf_howl")
 require("reindeer_herd")
-require("life")
-require("mother")
 require("feed")
+
+-- Elgen er basens (base:moose). Den får også Nordic Biomes sine merkelapper og elgbrølet.
+tnx.modify_mob("base:moose", {
+    habitat = { biomes = { "base:tundra", "#tundra", "#forest", "base:swamp", "#swamp" }, group = { 1, 1 }, weight = 1 },
+    sounds = { idle = "nordic_animals:moose_call", hurt = "base:moose_hurt", die = "base:moose_die" },
+})
 
 -- Data-defined mobs are registered before GLB assets. Add the models after both are loaded.
 local animated_animals = {

@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.165 (2026-12-17, punkt 318: dyrelivet for addons)
+- **Hendelser fra dyrelivet** (`life`): `mob_fed` (mat, med `player`, `item`, `what` = `love`/`grow`/`wait`), `mob_harvested` (bøtte, saks: `what` = produktet eller `wait`, `count`), `mob_bred` (`partner`, `babies`), `mob_hatched` (`babies`, `item`) og `mob_grown`. Mat til dyr med `life` gir fortsatt ingen `mob_used`, så addonen gjør den som mater til eier i `mob_fed`. Ungene står i `mobs.list` i samme hendelse.
+- **`life` i `mobs.list`** og de nye hendelsene: `{ baby, grow, mother, love, cooldown, products, egg }`. **`mobs.get_life(uid)`** gir det samme for ett dyr, og **`mobs.set_life(uid, fields)`** endrer det (`baby`, `grow`, `mother`, `love`, `cooldown`, `products`, `egg`; trenger `mobs.control`), så en addon kan sette i gang paring uten mat.
+- **Nye felt i `life`**: `wild` (`true` eller `{ chance_per_minute, seasons }`: voksne dyr blir parringsklare av seg selv i yngletida, og er villige når et annet kommer), `off_young` (atferder som er av for unger, for eksempel `["hunt"]`) og `defend_young` (`true` eller `{ radius, seconds, damage }`: moren angriper den som skader ungen).
+- Egenskapen `mob_life_api`. Core 0.26.0. Ingen brudd. Docs: [[docs/Dyreliv|Dyreliv]]. Tester: `native/bench/mob_life_test.cpp`, `game/tools/test_mob_life_api.gd`.
+
 ## 1.164 (2026-12-17, punkt 321: tooltip på tegneflaten, E lukker addon-vinduer)
 - **`tip` (og `tip_args`) på former i `canvas`**: en tekst (språknøkkel eller tekst, høyst 200 tegn) som vises som tooltip når musa er over formen; den øverste formen med `tip` under musa vinner. `tip_args` er som `args` på `text`. En flate med `tip` tar imot musa også uten `press`. Egenskapen `ui_canvas_tip`.
 - **E (inventartasten) lukker addon-vinduet** som Esc, og addonen får `ui_closed`. Har et tekstfelt eller søkefelt i vinduet fokus, får feltet tasten og vinduet lukkes ikke. Egenskapen `ui_close_key`.

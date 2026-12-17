@@ -2,7 +2,7 @@
 
 Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
 
-**Versjon nå: 1.164** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 266 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+**Versjon nå: 1.166** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 595 funksjoner, 209 hendelser, 268 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
 
 ## Hvor står hva
 | Du vil | Les |
@@ -388,6 +388,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.163 | `open_top` i ramme-multiblokker (boks uten tak) og rennende væske ut av menyene ([[docs/Multiblokker\|Multiblokker]]) |
 | 1.164 | `tip` på former i `canvas` (tooltip) og E lukker addon-vinduer ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
 | 1.165 | Dyrelivet for addons: `mobs.get_life`, `mobs.set_life`, `life` i `mobs.list`, hendelsene `mob_fed`, `mob_harvested`, `mob_bred`, `mob_hatched`, `mob_grown`, og `wild`, `off_young`, `defend_young` i `life` ([[docs/Dyreliv\|Dyreliv]]) |
+| 1.166 | `block_menu` i `ui.open`: knapp som åpner blokkmenyen (kreativpaletten) ved siden av vinduet ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

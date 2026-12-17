@@ -4,6 +4,9 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.166 (2026-12-17, punkt 322: knapp for blokkmenyen i addon-vinduer)
+- **`block_menu = true` i `ui.open`**: vinduet får en «Blokker»-knapp i toppen som åpner blokkmenyen (kreativpaletten med søk) som eget panel på høyre side av vinduene. I kreativ modus virker den som en spawner: klikk legger en full stabel i spillerens inventar, høyreklikk én. Vinduets `slots` med `inventory = "all"` viser den ved neste oppdatering (to ganger i sekundet), så den kan dras videre til maskinplassene. I overlevelse gir menyen ingenting; plassen er holdt av til oppskrifter (ikke laget ennå). Egenskapen `ui_block_menu`.
+- Core 0.27.0. Ingen brudd, ingen ny protokoll (feltet følger vinduet i `S_MOD_UI`). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `game/tools/test_addon_block_menu.gd`, `native/bench/ui_rich_test.cpp`.
 ## 1.165 (2026-12-17, punkt 318: dyrelivet for addons)
 - **Hendelser fra dyrelivet** (`life`): `mob_fed` (mat, med `player`, `item`, `what` = `love`/`grow`/`wait`), `mob_harvested` (bøtte, saks: `what` = produktet eller `wait`, `count`), `mob_bred` (`partner`, `babies`), `mob_hatched` (`babies`, `item`) og `mob_grown`. Mat til dyr med `life` gir fortsatt ingen `mob_used`, så addonen gjør den som mater til eier i `mob_fed`. Ungene står i `mobs.list` i samme hendelse.
 - **`life` i `mobs.list`** og de nye hendelsene: `{ baby, grow, mother, love, cooldown, products, egg }`. **`mobs.get_life(uid)`** gir det samme for ett dyr, og **`mobs.set_life(uid, fields)`** endrer det (`baby`, `grow`, `mother`, `love`, `cooldown`, `products`, `egg`; trenger `mobs.control`), så en addon kan sette i gang paring uten mat.

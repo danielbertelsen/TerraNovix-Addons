@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 165
+  "minor": 166
  },
  "functions": {
   "register_animation": {
@@ -3459,7 +3459,8 @@
   "frame_open_top",
   "ui_canvas_tip",
   "ui_close_key",
-  "mob_life_api"
+  "mob_life_api",
+  "ui_block_menu"
  ],
  "permissions": [
   "world.edit",

@@ -160,7 +160,7 @@ function W.render(player, force)
     widgets[#widgets + 1] = { type = "button", id = "cast_all", text = TEXT .. "cast_all", enabled = next(contents) ~= nil }
     widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", inline = true, enabled = info.manual == "off" }
     widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", inline = true, enabled = info.manual ~= "off" }
-    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, widgets = widgets })
+    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, block_menu = true, widgets = widgets }) -- API 1.166: «Blokker»-knappen
 end
 
 tnx.on("block_used", function(e)

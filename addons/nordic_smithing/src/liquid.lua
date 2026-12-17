@@ -1,18 +1,9 @@
--- The smelter's tank of liquid fuel (lava, and the fluids of other addons that have properties.fuel), kept by the addon
--- (tnx.data, saved with the world). Like the metal tank (tank.lua) it is not a machine buffer: a fluid cannot be one.
--- The fuel drive only burns items, so feed() moves the liquid into one hidden buffer item (ITEM) a unit at a time.
--- One unit of that item burns UNIT seconds, so a fluid with a burn time of 60 s per m3 (a bucket) gives 6 units.
-local L = { PER_CELL = 2, UNIT = 10, LAVA = 60, KEEP = 4, ITEM = "nordic_smithing:liquid_fuel" }
-
-local KEY = "fueltanks"
-local tanks -- "x,y,z" -> { [fluid id] = m3 }
-
-local function all()
-    if not tanks then tanks = tnx.data.get(KEY) or {} end
-    return tanks
-end
-local function key(x, y, z) return x .. "," .. y .. "," .. z end
-local function save() tnx.data.set(KEY, tanks) end
+-- Liquid fuel in the smelter (core 339, API 1.168). The tank is a machine buffer: `#tnx:fuel` holds every fluid that has
+-- the tag tnx:fuel (a fluid says it with `tags = { "tnx:fuel" }` in register_fluid; lava, a standard type, is added below).
+-- Pipes, hatches and buckets fill it like any other buffer. The fuel drive only burns items, so feed() moves liquid into
+-- one hidden buffer item (ITEM) a unit at a time: one unit burns UNIT seconds, so a fluid that burns 60 s per m3 gives 6.
+local L = { PER_CELL = 2, UNIT = 10, LAVA = 60, KEEP = 4, TAG = "tnx:fuel", ITEM = "nordic_smithing:liquid_fuel" }
+L.GROUP = "#" .. L.TAG
 
 -- Seconds one m3 of the fluid burns, or nil when it is not a fuel. Lava always is; others say it in properties.fuel
 -- (a number of seconds per m3, or true for the lava value).
@@ -26,53 +17,36 @@ function L.burn(fluid)
     return nil
 end
 
-function L.get(x, y, z)
-    local out = {}
-    for f, n in pairs(all()[key(x, y, z)] or {}) do out[f] = n end
-    return out
+function L.capacity(volume) return L.PER_CELL * math.max(1, volume or 1) end
+
+-- What is in the tank: { [fluid id] = m3 } from the machine's buffers, and the total.
+function L.get(x, y, z, info)
+    info = info or tnx.machines.info(x, y, z)
+    local out, total = {}, 0
+    for id, b in pairs(info and info.buffers or {}) do
+        if b.group == L.GROUP and (b.amount or 0) > 1e-9 then out[id] = b.amount; total = total + b.amount end
+    end
+    return out, total
 end
 
-function L.total(x, y, z)
-    local sum = 0
-    for _, n in pairs(all()[key(x, y, z)] or {}) do sum = sum + n end
-    return sum
-end
-
-function L.capacity(volume) return L.PER_CELL * math.max(0, volume or 0) end
-
+-- Pours m3 of a fluid into the tank; gives how much went in (0 when the fluid is no fuel of the tank or it is full).
 function L.add(x, y, z, fluid, m3)
-    if m3 <= 0 then return end
-    local t = all()
-    local k = key(x, y, z)
-    t[k] = t[k] or {}
-    t[k][fluid] = (t[k][fluid] or 0) + m3
-    save()
+    local ok, r = pcall(tnx.machines.insert, x, y, z, fluid, m3)
+    return ok and tonumber(r) or 0
 end
 
-local function remove(x, y, z, fluid, m3)
-    local t = all()
-    local k = key(x, y, z)
-    if not (t[k] and t[k][fluid]) then return end
-    t[k][fluid] = t[k][fluid] - m3
-    if t[k][fluid] <= 1e-6 then t[k][fluid] = nil end
-    if next(t[k]) == nil then t[k] = nil end
-    save()
-end
-
-function L.clear(x, y, z)
-    local t = all()
-    local k = key(x, y, z)
-    local was = t[k] or {}
-    if t[k] then t[k] = nil; save() end
-    return was
+-- Takes m3 back out (a bucket that could not be emptied).
+function L.take(x, y, z, fluid, m3)
+    local ok, r = pcall(tnx.machines.extract, x, y, z, fluid, m3)
+    return ok and tonumber(r) or 0
 end
 
 -- Moves liquid into the hidden fuel buffer while it has less than KEEP units and the fuel group has room.
 function L.feed(x, y, z)
-    local held = all()[key(x, y, z)]
-    if not held then return end
     local info = tnx.machines.info(x, y, z)
     if not info or not info.formed then return end
+    local held, total = L.get(x, y, z, info)
+    if total <= 0 then return end
     local have = info.buffers and info.buffers[L.ITEM] and info.buffers[L.ITEM].amount or 0
     local room = L.KEEP - have
     local g = info.groups and info.groups["nordic_smithing:fuel"]
@@ -85,18 +59,16 @@ function L.feed(x, y, z)
     for _, f in ipairs(ids) do
         local burn = L.burn(f)
         if burn and room > 0 then
-            local n = math.min(room, math.floor((held[f] or 0) * burn / L.UNIT + 1e-9))
+            local n = math.min(room, math.floor(held[f] * burn / L.UNIT + 1e-9))
             if n > 0 then
-                local did = tonumber(tnx.machines.insert(x, y, z, L.ITEM, n)) or 0
-                if did > 0 then
-                    remove(x, y, z, f, did * L.UNIT / burn)
-                    room = room - did
-                end
+                local m3 = n * L.UNIT / burn
+                local took = L.take(x, y, z, f, m3)
+                local did = took > 0 and (tonumber(select(2, pcall(tnx.machines.insert, x, y, z, L.ITEM, n))) or 0) or 0
+                if did < n and took > 0 then L.add(x, y, z, f, took * (n - did) / n) end -- what did not burn goes back
+                room = room - did
             end
         end
     end
 end
-
-function L.reset() tanks = nil end
 
 return L

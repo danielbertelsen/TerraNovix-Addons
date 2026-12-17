@@ -1,5 +1,13 @@
 # Nordic Smithing: endringer
 
+## 0.8.0 (krever API 1.168, core 0.30.0)
+Daniels ønske 17-12: rør inn i luka for flytende brensel.
+- **Brenseltanken er en maskinbuffer** (`#tnx:fuel`, væsketanker i core, punkt 339) i stedet for data i addonen. Luka for flytende brensel tar derfor **rør og varenett** i tillegg til bøtter, og tanken vises som vanlig i `machines.info`. Rommer 2 m³ per celle inni smelteverket.
+- **Hvilke væsker som er brensel:** alle med merkelappen `tnx:fuel`. Lava får den av Smithing selv; en annen addon skriver `tags = { "tnx:fuel" }` og `properties = { fuel = <sekunder per m³> }` i `register_fluid` (se docs/Utvide-smelteverket.md).
+- Mating, enheter og bøttehelling som i 0.7.0. Brytes kontrolleren, gis væsken som fylte bøtter, og den skjulte brenselgjenstanden gis aldri.
+- Brenseldata fra 0.7.0 i verdensdata (`fueltanks`) leses ikke lenger (0.7.0 var ikke spilltestet).
+- Tester: motortesten setter lava rett i tanken og ser at den mates inn i brenseldriften; vindustesten dekker bøtter, full tank og tegning.
+
 ## 0.7.0 (krever API 1.167, core 0.28.0)
 Daniels ønske 17-12: luker og flytende brensel.
 - **Tre luker** som kan stå i veggen i stedet for en murstein (de teller som vegg, ikke i hjørner): **varelukke** (`item_hatch`), **brenselluke** (`fuel_hatch`) og **luke for flytende brensel** (`liquid_fuel_hatch`). Hver koster 2 smelteverksmurstein og en jernbarre, kull eller en bøtte.

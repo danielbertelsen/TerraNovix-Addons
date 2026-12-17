@@ -1,7 +1,7 @@
 -- The hatches of the smelter (core 326, API 1.167): wall blocks that hoppers, item networks and pipes use as if they
 -- were the controller. Here the player uses them too: right-click with ore or fuel to put the stack in, and right-click
 -- the liquid fuel hatch with a bucket of lava (or another fluid with properties.fuel) to pour it into the fuel tank.
--- Hoppers and networks work only on the item and fuel hatch (a machine buffer); the liquid fuel hatch takes buckets.
+-- The liquid fuel hatch also takes pipes and networks: the tank is a machine buffer (`#tnx:fuel`, core 339).
 local smelter = require("smelter")
 local liquid = require("liquid")
 
@@ -32,16 +32,18 @@ local function put(player, c, kind, held)
     return nil
 end
 
--- Pours a filled bucket into the fuel tank when it holds a fuel and there is room.
+-- Pours a filled bucket into the fuel tank when it holds a fuel and there is room (the tank is a machine buffer).
 local function pour(player, c, held)
     local f = held and held.item and tnx.items.fluid(held.item)
     if not f then return "need_bucket" end
     if not liquid.burn(f.fluid) then return "not_fuel_fluid" end
-    local s = tnx.multiblock.info(c.x, c.y, c.z) or {}
-    if liquid.capacity(s.volume) - liquid.total(c.x, c.y, c.z) < f.amount then return "fuel_tank_full" end
-    local poured = tnx.inventory.empty_held(player, f.fluid)
-    if not poured then return "need_bucket" end
-    liquid.add(c.x, c.y, c.z, poured.fluid, poured.amount)
+    local did = liquid.add(c.x, c.y, c.z, f.fluid, f.amount)
+    if did <= 0 then -- not in the tank's tag (no buffer for it), or no room at all
+        local info = tnx.machines.info(c.x, c.y, c.z)
+        return info and info.buffers and info.buffers[f.fluid] and "fuel_tank_full" or "not_fuel_fluid"
+    end
+    if did < f.amount - 1e-9 then liquid.take(c.x, c.y, c.z, f.fluid, did); return "fuel_tank_full" end
+    if not tnx.inventory.empty_held(player, f.fluid) then liquid.take(c.x, c.y, c.z, f.fluid, did); return "need_bucket" end
     return nil
 end
 
@@ -69,6 +71,6 @@ tnx.on("tick", function(e)
     for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do liquid.feed(s.x, s.y, s.z) end
 end)
 
-tnx.on("world_stopping", function() liquid.reset(); elapsed = 0 end)
+tnx.on("world_stopping", function() elapsed = 0 end)
 
 return H

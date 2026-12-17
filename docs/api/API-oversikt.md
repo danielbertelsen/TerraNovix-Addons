@@ -389,6 +389,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.164 | `tip` på former i `canvas` (tooltip) og E lukker addon-vinduer ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
 | 1.165 | Dyrelivet for addons: `mobs.get_life`, `mobs.set_life`, `life` i `mobs.list`, hendelsene `mob_fed`, `mob_harvested`, `mob_bred`, `mob_hatched`, `mob_grown`, og `wild`, `off_young`, `defend_young` i `life` ([[docs/Dyreliv\|Dyreliv]]) |
 | 1.166 | `block_menu` i `ui.open`: knapp som åpner blokkmenyen (kreativpaletten) ved siden av vinduet ([[docs/Vinduer-fra-addons\|Vinduer fra addons]]) |
+| 1.168 | Væsketanker i maskiner (`tags` på væsker gir `#merkelapp`-buffere, rør og luker fyller dem, [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) og bøtte mot væskekilde i verden ([[docs/Væskebeholdere\|Væskebeholdere]]) |
 | 1.167 | Flukt og jakt (`flee` med `when`/`to`/`remember`/`alarm`, `hunt` med `pack`/`prefer`/`min_pack`/`sated`, [[docs/Mobs\|Mobs]]), temming (`tame` i `life`, `mob_tamed`, [[docs/Dyreliv\|Dyreliv]]), luker i multiblokker (`hatches`, [[docs/Multiblokker\|Multiblokker]]) og væskebeholdere (`items.fluid`, `items.filled`, `inventory.fill_held`, `inventory.empty_held`, [[docs/Væskebeholdere\|Væskebeholdere]]) |
 
 ## Holde dette ved like

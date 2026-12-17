@@ -201,9 +201,27 @@ tnx.items.fluid = function(item) return buckets[item] and { fluid = buckets[item
 tnx.inventory.empty_held = function(p, f) emptied[#emptied + 1] = f; return { fluid = f, amount = 1 } end
 tnx.inventory.held = function() return { item = "base:coal", count = 3 } end
 tnx.inventory.take = function() end
+-- the liquid fuel tank is a machine buffer group: lava and petrol share 16 m3
+machine.buffers["tnx:lava"] = { amount = 0, capacity = 16, group = "#tnx:fuel" }
+machine.buffers["mymod:petrol"] = { amount = 0, capacity = 16, group = "#tnx:fuel" }
+local function fuel_total() return machine.buffers["tnx:lava"].amount + machine.buffers["mymod:petrol"].amount end
 tnx.machines.insert = function(x, y, z, id, n)
     if id == "base:stone" then error("no buffer") end
-    inserted[#inserted + 1] = { id = id, n = n }; return n
+    local b = machine.buffers[id]
+    if b and b.group == "#tnx:fuel" then
+        local did = math.max(0, math.min(n, 16 - fuel_total()))
+        b.amount = b.amount + did
+        return did
+    end
+    inserted[#inserted + 1] = { id = id, n = n }
+    if id == "nordic_smithing:liquid_fuel" then machine.buffers[id] = machine.buffers[id] or { amount = 0, capacity = 16, group = "nordic_smithing:fuel" }; machine.buffers[id].amount = machine.buffers[id].amount + n end
+    return n
+end
+tnx.machines.extract = function(x, y, z, id, n)
+    local b = machine.buffers[id]
+    local took = math.min(n, b and b.amount or 0)
+    if b then b.amount = b.amount - took end
+    return took
 end
 machine.groups = { ["nordic_smithing:fuel"] = { amount = 2, capacity = 16 } }
 structure.hatches = { { x = 5, y = 2, z = 3, block = "nordic_smithing:item_hatch" }, { x = 6, y = 2, z = 3, block = "nordic_smithing:fuel_hatch" },
@@ -212,6 +230,7 @@ local hatches = require("hatches")
 local liquid = require("liquid")
 check(hatches.controller(7, 2, 3) and hatches.controller(7, 2, 3).x == 1 and hatches.controller(9, 9, 9) == nil, "luka finner kontrolleren sin")
 check(tnx.machine_def.buffers["nordic_smithing:liquid_fuel"].port == "none", "den skjulte brenselbufferen er intern")
+check(tnx.machine_def.buffers["#tnx:fuel"].port == "in" and tnx.machine_def.buffers["#tnx:fuel"].capacity == 2, "tanken for flytende brensel er en #tnx:fuel-buffer")
 check(tnx.machine_def.drives[1].fuel["nordic_smithing:liquid_fuel"] == 10, "flytende brensel brenner 10 sekunder per enhet")
 fire("block_used", { player = 7, block = "nordic_smithing:fuel_hatch", x = 6, y = 2, z = 3, frame = 0, item = "base:coal" })
 check(inserted[1] and inserted[1].id == "base:coal" and inserted[1].n == 3, "kull i hånda går inn gjennom brenselluka")
@@ -227,18 +246,18 @@ check(messages[#messages] == "nordic_smithing.smelter.hatch_not_fuel_fluid" and 
 fire("block_used", { player = 7, block = "nordic_smithing:liquid_fuel_hatch", x = 7, y = 2, z = 3, frame = 0, item = "base:coal" })
 check(messages[#messages] == "nordic_smithing.smelter.hatch_need_bucket", "uten bøtte")
 fire("block_used", { player = 7, block = "nordic_smithing:liquid_fuel_hatch", x = 7, y = 2, z = 3, frame = 0, item = "base:bucket_lava" })
-check(#emptied == 1 and liquid.get(1, 2, 3)["tnx:lava"] == 1 and data.fueltanks["1,2,3"]["tnx:lava"] == 1, "lavabøtta helles i brenseltanken og lagres")
+check(#emptied == 1 and machine.buffers["tnx:lava"].amount == 1, "lavabøtta helles i brenseltanken (maskinbufferen)")
 fire("block_used", { player = 7, block = "nordic_smithing:liquid_fuel_hatch", x = 7, y = 2, z = 3, frame = 0, item = "base:bucket_mymod_petrol" })
-check(liquid.get(1, 2, 3)["mymod:petrol"] == 1, "en annen addons væske med properties.fuel godtas")
+check(machine.buffers["mymod:petrol"].amount == 1, "en annen addons væske med properties.fuel godtas")
 check(liquid.capacity(8) == 16 and liquid.burn("tnx:lava") == 60 and liquid.burn("mymod:petrol") == 120 and liquid.burn("tnx:water") == nil, "kapasitet og brenntid")
-liquid.add(1, 2, 3, "tnx:lava", 13.5)
+machine.buffers["tnx:lava"].amount = 15
 fire("block_used", { player = 7, block = "nordic_smithing:liquid_fuel_hatch", x = 7, y = 2, z = 3, frame = 0, item = "base:bucket_lava" })
-check(messages[#messages] == "nordic_smithing.smelter.hatch_fuel_tank_full" and #emptied == 2, "full brenseltank tar ikke imot mer")
--- the tank feeds the hidden buffer: 4 units at once (it keeps at most 4), lava 10 s per unit = 1/6 m3 per unit
+check(messages[#messages] == "nordic_smithing.smelter.hatch_fuel_tank_full" and #emptied == 2, "full brenseltank tar ikke imot mer, og bøtta beholdes")
+-- the tank feeds the hidden buffer: 4 units at once (it keeps at most 4); petrol (120 s/m3) first, sorted on id
 inserted = {}
 fire("tick", { dt = 1.1 })
 check(inserted[1] and inserted[1].id == "nordic_smithing:liquid_fuel" and inserted[1].n == 4, "tanken mater den skjulte bufferen med fire enheter")
-check(math.abs(liquid.get(1, 2, 3)["mymod:petrol"] - (1 - 4 * 10 / 120)) < 1e-6 and liquid.get(1, 2, 3)["tnx:lava"] == 14.5, "væsken går ut av tanken i takt med enhetene (bensin først, sortert på id)")
+check(math.abs(machine.buffers["mymod:petrol"].amount - (1 - 4 * 10 / 120)) < 1e-6 and machine.buffers["tnx:lava"].amount == 15, "væsken går ut av tanken i takt med enhetene")
 -- the window draws the tank as layers with hover text
 fire("ui_closed", { player = 7, window = "nordic_smithing_smelter" })
 tnx.players.list = function() return { { id = 7, x = -1.5, y = 2, z = 3.5, frame = 0 } } end
@@ -247,9 +266,11 @@ local fcanvas = find(last(), function(x) return x.type == "canvas" end)
 local lava = find(fcanvas.shapes, function(sh) return sh.id == "f_tnx:lava" end)
 check(lava and lava.tip == "nordic_smithing.smelter.tip_fuel" and lava.tip_args.capacity == 16 and lava.fill == "#ff6a1a", "brenseltanken har et lag for lava med tooltip")
 check(find(fcanvas.shapes, function(sh) return sh.tip == "nordic_smithing.smelter.tip_fuel_room" and sh.tip_args.free ~= nil end), "hover på tom del viser ledig plass")
--- breaking it gives the liquid fuel back as buckets (none here: the stub has no items.filled), nothing breaks
+-- breaking it: the liquid fuel in the drained buffers comes back as filled buckets (the stub has no items.filled: nothing given)
+tnx.machines.drain = function() return { items = { ["tnx:lava"] = 13, ["nordic_smithing:liquid_fuel"] = 2, ["base:coal"] = 1 } } end
+given = {}
 fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 2, z = 3, player = 7 })
-check(next(liquid.get(1, 2, 3)) == nil, "kontrollen brytes: brenseltanken tømmes")
+check(given["tnx:lava"] == nil and given["nordic_smithing:liquid_fuel"] == nil and given["base:coal"] == 1, "væske og den skjulte gjenstanden gis aldri som gjenstander")
 
 -- walking away closes it
 tnx.players.list = function() return { { id = 7, x = 40, y = 2, z = 3, frame = 0 } } end

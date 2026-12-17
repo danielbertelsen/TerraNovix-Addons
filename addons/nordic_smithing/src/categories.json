@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_smithing:smithing",
+      "icon": "nordic_smithing:smelter_controller",
+      "order": 76
+    }
+  ]
+}

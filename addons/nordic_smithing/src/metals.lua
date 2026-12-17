@@ -48,7 +48,8 @@ for _, m in ipairs(M.list) do
     m.fluid = "metal:" .. m.id
     local d = DATA[m.id] or { 7000, 1200, "#ff9040" }
     m.density, m.melt, m.color = d[1], d[2], d[3]
-    tnx.register_fluid({ id = m.fluid, shared = true, density = m.density, color = m.color, temperature = m.melt + 100 })
+    tnx.register_fluid({ id = m.fluid, shared = true, density = m.density, color = m.color, temperature = m.melt + 100,
+                         category = "nordic_smithing:smithing" }) -- the source block in our tab (when this addon makes it)
 end
 
 -- Members of the smelter's tags from Nordic Ores (base metals are in tags.json).

@@ -17,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.162","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.163","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}
@@ -214,7 +214,7 @@ int main(int argc, char **argv) {
 		std::string errs = errors();
 		CHECK_MSG(errs.empty(), errs);
 		CHECK_MSG(a.opens == 1 && a.first == "nordic_smithing.smelter.not_built", a.first);
-		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 25, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
+		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 16, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
 		{ // dragging full stacks of coal and iron ore from the bag into the fuel and input slots (Daniel's play test, 16-12):
 		  // as much as there is room for goes in (fuel 16, input 16 before the box is built), the rest stays with the player
 			auto drag = [&](const char *from, int fs, const char *to, int ts, int n) {
@@ -245,7 +245,7 @@ int main(int argc, char **argv) {
 		}
 		CHECK(press("show_3"));
 		a = actions();
-		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 97, std::to_string(a.ghost_cells));
+		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 72, std::to_string(a.ghost_cells));
 		CHECK(press("build"));
 		errs = errors();
 		CHECK_MSG(errs.empty(), errs);
@@ -361,15 +361,16 @@ int main(int argc, char **argv) {
 		CHECK_MSG(has(s, "fluid true"), s);
 	}
 
-	{ // 0.4.0: a tap in the east wall (where the glass is) pours into a casting basin outside, one block lower
-		std::printf("tappekran og støpebenk: en barreform gir en jernbarre fra tanken\n");
+	{ // 0.5.0: a drain in the east wall (where the glass is), a faucet outside it, a casting basin right below the faucet
+		std::printf("tappeåpning, kran og støpebenk: kranen heller én jernbarre i formen når den brukes\n");
 		const double before = units(X, Y + 1, Z + 1, "iron");
-		const int TX = X + 4, TY = Y + 1, TZ = Z + 2, BX = X + 5, BY = Y, BZ = Z + 2;
+		const int TX = X + 4, TY = Y + 1, TZ = Z + 2, FX = X + 5, FY = Y + 1, FZ = Z + 2, BX = X + 5, BY = Y, BZ = Z + 2;
 		e.w.place(e.mm, TX, TY, TZ, "nordic_smithing:smelter_tap");
 		e.w.place(e.mm, BX, BY - 1, BZ, "base:stone");
 		e.w.place(e.mm, BX, BY, BZ, "nordic_smithing:casting_basin");
+		e.w.place(e.mm, FX, FY, FZ, "nordic_smithing:faucet_re");
 		seconds(e, 3);
-		CHECK_MSG(has(mi(), "formed=true"), mi()); // the tap counts as wall
+		CHECK_MSG(has(mi(), "formed=true"), mi()); // the drain counts as wall
 		e.mm.set_players({ { 1, double(BX) + 1.5, double(BY), double(BZ) + 0.5, 0 } });
 		{
 			ModValue counts = ModValue::map(), p1 = ModValue::map(), players = ModValue::map(), st = ModValue::map();
@@ -381,47 +382,72 @@ int main(int argc, char **argv) {
 			st.set("players", players);
 			e.mm.set_game_state(st);
 		}
-		auto use_basin = [&](const char *item) {
+		std::string fx; // every effect set since the last look (as JSON)
+		auto look = [&]() {
+			for (const ModAction &x : e.mm.take_actions())
+				if (x.type == ModAction::Type::Ui && x.key == "fx_set") fx += to_json(x.args) + "\n";
+		};
+		auto use_block = [&](const char *block, int x, int y, int z, const char *item) {
 			ModValue a = ModValue::map();
 			a.set("player", ModValue::integer(1));
-			a.set("block", ModValue::string("nordic_smithing:casting_basin"));
-			a.set("x", ModValue::integer(BX)); a.set("y", ModValue::integer(BY)); a.set("z", ModValue::integer(BZ));
+			a.set("block", ModValue::string(block));
+			a.set("x", ModValue::integer(x)); a.set("y", ModValue::integer(y)); a.set("z", ModValue::integer(z));
 			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(item));
 			e.mm.dispatch("block_used", a);
 			std::map<std::string, int64_t> took, given;
 			for (const ModAction &x : e.mm.take_actions()) {
 				if (x.type == ModAction::Type::Game && x.key == "take" && x.player == 1) took[x.args.get_string("item")] += x.args.get_int("count");
 				if (x.type == ModAction::Type::Game && x.key == "give" && x.player == 1) given[x.args.get_string("item")] += x.args.get_int("count");
+				if (x.type == ModAction::Type::Ui && x.key == "fx_set") fx += to_json(x.args) + "\n";
 			}
 			return std::make_pair(took, given);
 		};
+		auto use_basin = [&](const char *item) { return use_block("nordic_smithing:casting_basin", BX, BY, BZ, item); };
+		auto use_faucet = [&]() { return use_block("nordic_smithing:faucet_re", FX, FY, FZ, ""); };
+		seconds(e, 1);
+		look();
+		CHECK_MSG(has(fx, "nordic_smithing:metal_surface_3x3"), "metallet vises inni smelteverket");
+		fx.clear();
+		use_faucet();
 		seconds(e, 2);
 		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before, "uten form tappes ingenting");
 		auto r = use_basin("nordic_smithing:ingot_mould");
 		CHECK_MSG(r.first["nordic_smithing:ingot_mould"] == 1, "formen tas fra spilleren");
-		seconds(e, 1);
+		CHECK_MSG(has(fx, "nordic_smithing:ingot_mould"), "formen vises oppå benken: " + fx);
+		seconds(e, 2);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before, "formen alene tapper ingenting (kranen må brukes)");
+		fx.clear();
+		use_faucet();
 		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 1, std::to_string(units(X, Y + 1, Z + 1, "iron")));
+		CHECK_MSG(has(fx, "nordic_smithing:metal_stream") && has(fx, "nordic_smithing:molten_iron"), "strålen vises: " + fx);
+		seconds(e, 1.5);
+		look();
+		CHECK_MSG(has(fx, "nordic_smithing:metal_fill"), "metallet stiger i formen");
 		r = use_basin("");
 		CHECK_MSG(r.second.empty(), "ikke ferdig ennå (helles og kjøles)");
 		seconds(e, 6);
+		look();
+		CHECK_MSG(has(fx, "\"nordic_smithing:ingot\"") && has(fx, "nordic_smithing:solid_iron"), "barren vises i formen");
 		r = use_basin("");
 		CHECK_MSG(r.second["base:iron_ingot"] == 1, "en jernbarre er ferdig");
-		seconds(e, 6); // the mould is still in: the next ingot is poured by itself
+		seconds(e, 7);
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 1, "kranen heller ikke av seg selv");
+		use_faucet();
+		use_faucet(); // busy: the mould is full
+		seconds(e, 7);
 		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, std::to_string(units(X, Y + 1, Z + 1, "iron")));
-		{ // closing the tap: nothing more is poured
-			ModValue a = ModValue::map();
-			a.set("player", ModValue::integer(1));
-			a.set("block", ModValue::string("nordic_smithing:smelter_tap"));
-			a.set("x", ModValue::integer(TX)); a.set("y", ModValue::integer(TY)); a.set("z", ModValue::integer(TZ));
-			a.set("frame", ModValue::integer(0)); a.set("item", ModValue::string(""));
-			e.mm.dispatch("block_used", a);
-		}
 		r = use_basin("");
 		CHECK_MSG(r.second["base:iron_ingot"] == 1, "den andre barren");
-		seconds(e, 6);
-		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, "stengt kran tapper ikke");
 		r = use_basin("");
 		CHECK_MSG(r.second["nordic_smithing:ingot_mould"] == 1, "tom hånd på tom benk gir formen tilbake");
+		{ // a faucet with no drain next to it pours nothing
+			e.w.place(e.mm, BX, BY, BZ + 3, "nordic_smithing:casting_basin");
+			e.w.place(e.mm, FX, FY, FZ + 3, "nordic_smithing:faucet");
+			use_block("nordic_smithing:casting_basin", BX, BY, BZ + 3, "nordic_smithing:ingot_mould");
+			use_block("nordic_smithing:faucet", FX, FY, FZ + 3, "");
+			seconds(e, 1);
+			CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 2, "kran uten tappeåpning");
+		}
 		e.mm.take_actions();
 	}
 

@@ -5,7 +5,7 @@
     "nordic_smithing.smelter.title": "Smelter",
     "nordic_smithing.smelter.built": "✔ Built: inside {x}×{y}×{z}, speed ×{speed}, the tank holds {capacity} ingots",
     "nordic_smithing.smelter.not_built": "✘ Not built yet",
-    "nordic_smithing.smelter.how_to_build": "Build a closed box of smelter bricks with this controller in the middle of a wall. The inside must be air, from 1×1×1 to 3×3×3 (glass is fine in the walls, not on the edges). The floor is one layer below the controller. The see-through blocks show where the bricks go; red means something is in the way and must go.",
+    "nordic_smithing.smelter.how_to_build": "Build a box of smelter bricks without a roof, with this controller in the middle of a wall. The inside must be air, from 1×1×1 to 3×3×3 (glass is fine in the walls, not on the edges). The floor is one layer below the controller. The see-through blocks show where the bricks go; red means something is in the way and must go.",
     "nordic_smithing.smelter.ghost_missing": "Showing {n}×{n}×{n}: {missing} bricks missing",
     "nordic_smithing.smelter.show": "Show the blueprint for the inside size:",
     "nordic_smithing.smelter.size_1": "1×1×1",
@@ -53,8 +53,10 @@
     "block.nordic_smithing.metal_cobalt": "Molten Cobalt",
     "block.nordic_smithing.metal_platinum": "Molten Platinum",
     "block.nordic_smithing.metal_chromium": "Molten Chromium",
-    "block.nordic_smithing.smelter_tap": "Smelter tap",
+    "block.nordic_smithing.smelter_tap": "Smelter drain",
     "block.nordic_smithing.casting_basin": "Casting basin",
-    "item.nordic_smithing.ingot_mould": "Ingot mould"
+    "item.nordic_smithing.ingot_mould": "Ingot mould",
+    "block.nordic_smithing.faucet": "Faucet",
+    "itemcat.nordic_smithing.smithing": "Nordic Smithing"
   }
 }

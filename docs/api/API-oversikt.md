@@ -2,7 +2,7 @@
 
 Dette er stedet å begynne når du skal finne noe i mod-API-et. Siden peker videre og gjentar ikke innholdet i temadokumentene.
 
-**Versjon nå: 1.162** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 263 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
+**Versjon nå: 1.163** (`MOD_API_VERSION` og `MOD_API_MINOR` i `native/src/core/mod/api/api_version.h`): 593 funksjoner, 204 hendelser, 264 egenskaper og 12 tillatelser. Tallene kommer fra `tools/addon_api.json`, som `python tools/api_extract.py` lager fra C++-kilden. Står det et annet versjonsnummer i et dokument, er det versjonen delen kom i, ikke versjonen nå.
 
 ## Hvor står hva
 | Du vil | Les |
@@ -91,7 +91,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Trådløse signaler (kanal, rekkevidde, forsinkelse) | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.73 | `wireless` | F40 |
 | 1.74 | Dra-plasser i vinduer: elementet `slots`, hendelsen `ui_move` |
 | Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56, 1.114, 1.125, 1.158, 1.162 | `machines`, `fuel_drive`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual`, `machine_facing`, `machine_states`, `machine_screen`, `machine_capacity` | F43, F45 |
-| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124 | `multiblocks`, `multiblock_frames` | F18 |
+| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
 | Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105, 1.119 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear` | F26, F27, F28 |
@@ -385,6 +385,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.160 | Dyreliv: `life` på dyr (unger, vekst, produkter, egg, temperatur), atferden `herd`, `size` på drops, `hatch` og `leftover` på gjenstander |
 | 1.161 | Klippet sau med egen hud: `empty_look` på et produkt i `life.products`, `textures` og `tints` i dyrets utseende |
 | 1.162 | `capacity` i `machines.configure`: egne kapasiteter per maskin, også for trakter, nett og vinduets maskinplasser ([[docs/Maskiner-og-produksjon\|Maskiner og produksjon]]) |
+| 1.163 | `open_top` i ramme-multiblokker (boks uten tak) og rennende væske ut av menyene ([[docs/Multiblokker\|Multiblokker]]) |
 
 ## Holde dette ved like
 Etter en API-endring: skriv den i [[docs/API-endringslogg|API-endringslogg]], oppdater temadokumentet, kjør `python tools/api_extract.py` og `python tools/api_docs.py` (lager `docs/API-liste.md`), og oppdater versjonen øverst, tabellen «Områdene», funksjonslisten og «Versjonene» her. `python tools/test_gpt_verktoy.py` sier fra hvis en funksjon eller hendelse mangler i docs.

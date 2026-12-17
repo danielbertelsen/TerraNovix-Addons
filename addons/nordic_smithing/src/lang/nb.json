@@ -5,7 +5,7 @@
     "nordic_smithing.smelter.title": "Smelteverk",
     "nordic_smithing.smelter.built": "✔ Ferdig bygget: innvendig {x}×{y}×{z}, fart ×{speed}, tanken tar {capacity} barrer",
     "nordic_smithing.smelter.not_built": "✘ Ikke ferdig bygget",
-    "nordic_smithing.smelter.how_to_build": "Bygg en lukket boks av smelteverksmurstein med denne kontrollen midt i en vegg. Innsiden skal være luft, fra 1×1×1 til 3×3×3 (glass går fint i veggene, ikke i kantene). Gulvet ligger ett lag under kontrollen. De gjennomsiktige blokkene viser hvor mursteinene skal stå; røde betyr at noe står i veien og må fjernes.",
+    "nordic_smithing.smelter.how_to_build": "Bygg en boks uten tak av smelteverksmurstein med denne kontrollen midt i en vegg. Innsiden skal være luft, fra 1×1×1 til 3×3×3 (glass går fint i veggene, ikke i kantene). Gulvet ligger ett lag under kontrollen. De gjennomsiktige blokkene viser hvor mursteinene skal stå; røde betyr at noe står i veien og må fjernes.",
     "nordic_smithing.smelter.ghost_missing": "Viser {n}×{n}×{n}: {missing} murstein mangler",
     "nordic_smithing.smelter.show": "Vis byggetegning for innvendig størrelse:",
     "nordic_smithing.smelter.size_1": "1×1×1",
@@ -53,8 +53,10 @@
     "block.nordic_smithing.metal_cobalt": "Flytende kobolt",
     "block.nordic_smithing.metal_platinum": "Flytende platina",
     "block.nordic_smithing.metal_chromium": "Flytende krom",
-    "block.nordic_smithing.smelter_tap": "Tappekran",
+    "block.nordic_smithing.smelter_tap": "Tappeåpning",
     "block.nordic_smithing.casting_basin": "Støpebenk",
-    "item.nordic_smithing.ingot_mould": "Barreform"
+    "item.nordic_smithing.ingot_mould": "Barreform",
+    "block.nordic_smithing.faucet": "Kran",
+    "itemcat.nordic_smithing.smithing": "Nordic Smithing"
   }
 }

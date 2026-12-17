@@ -1,5 +1,15 @@
 # Nordic Smithing: endringer
 
+## 0.5.0 (krever API 1.163, core 0.23.0)
+Daniels ønsker 17-12.
+- **Tappeåpning i stedet for tappekran:** blokka i sideveggen (`nordic_smithing:smelter_tap`, samme id og oppskrift som før) heter nå «Tappeåpning» og gir bare tilgang til tanken. Den tapper ingenting selv.
+- **Kran** (`nordic_smithing:faucet`, 2 jernbarrer + 1 smelteverksmurstein): en modellblokk som settes rett utenfor tappeåpningen (den snur seg mot deg). Høyreklikk på kranen heller én barre av metallet det er mest av ned i formen i støpebenken rett under. Mens den heller, vises en stråle av flytende metall og et svakt lys.
+- **Støpebenken er en modell med fordypning på toppen.** Barreformen vises oppå når du legger den i, metallet stiger gradvis i formen mens det helles (3 s), kjøles (3 s) og vises så som en barre i formen. Høyreklikk med tom hånd for å ta barren. Benken heller ikke av seg selv lenger: bruk kranen for hver barre.
+- **Smelteverket har ikke tak** (`open_top` i core, API 1.163): du ser ned i det, og det flytende metallet vises som en flate som stiger med tanken (i fargen til metallet det er mest av). Byggetegningen viser ikke lenger noe tak. Et smelteverk med tak virker fortsatt.
+- **Egen fane «Nordic Smithing»** i blokkmenyen (kategorien `nordic_smithing:smithing`) med alle blokker og gjenstander, også de flytende metallene når denne addonen lager dem. Rennende metall vises ikke lenger i menyen (rettet i core 0.23.0, gjelder også vann og lava).
+- Plassholdermodeller og -teksturer lages av `tools/lag_modeller.py` (GPT kan bytte dem, se GPT-NOTAT.md).
+- Tester: motortesten bygger tappeåpning, kran og benk ved et 3×3×3, sjekker at kranen bare heller når den brukes, at form, stråle, stigende metall, barre og metallflaten i smelteverket vises (effektene), og at en kran uten tappeåpning ikke heller. Ikke spilltestet.
+
 ## 0.4.0 (krever API 1.162, core 0.22.0)
 Daniels ønsker 16-12.
 - **Større smelteverk, større inngang:** 16 i et lite (og før det er bygget), 32 fra 2×2×2 (8 celler inni) og 64 i et 3×3×3. Bruker kapasitet per maskin i core (`machines.configure{ capacity }`, API 1.162).

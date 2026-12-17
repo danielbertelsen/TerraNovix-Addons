@@ -105,6 +105,8 @@ check(bag and bag.inventory == "all" and bag.size == nil and bag.accepts == nil,
 local canvas = find(w, function(x) return x.type == "canvas" end)
 check(canvas and canvas.press, "tanken er en tegning som kan klikkes")
 local layer = canvas and find(canvas.shapes, function(sh) return sh.id == "m_iron" end)
+check(layer and layer.tip == "nordic_smithing.smelter.tip_iron" and layer.tip_args.units and layer.tip_args.percent, "hover over jernlaget viser hva og hvor mye (API 1.164)")
+check(canvas and canvas.shapes[1].tip == "nordic_smithing.smelter.tip_room" and canvas.shapes[1].tip_args.free ~= nil, "hover over tom del av tanken viser ledig plass")
 check(layer ~= nil, "jern er et lag i tanken")
 
 -- casting: one ingot by clicking the layer, everything with the button; the machine starts again

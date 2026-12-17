@@ -57,6 +57,24 @@
     "block.nordic_smithing.casting_basin": "Støpebenk",
     "item.nordic_smithing.ingot_mould": "Barreform",
     "block.nordic_smithing.faucet": "Kran",
-    "itemcat.nordic_smithing.smithing": "Nordic Smithing"
+    "itemcat.nordic_smithing.smithing": "Nordic Smithing",
+    "nordic_smithing.smelter.tip_iron": "Flytende jern: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_copper": "Flytende kobber: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_gold": "Flytende gull: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_tin": "Flytende tinn: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_zinc": "Flytende sink: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_lead": "Flytende bly: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_silver": "Flytende sølv: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_aluminium": "Flytende aluminium: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_nickel": "Flytende nikkel: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_titanium": "Flytende titan: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_tungsten": "Flytende wolfram: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_uranium": "Flytende uran: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_lithium": "Flytende litium: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_cobalt": "Flytende kobolt: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_platinum": "Flytende platina: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_chromium": "Flytende krom: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_other": "{name}: {units} barrer ({percent} % av tanken)",
+    "nordic_smithing.smelter.tip_room": "Ledig plass: {free} av {capacity} barrer"
   }
 }

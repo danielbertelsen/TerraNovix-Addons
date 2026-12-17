@@ -57,6 +57,24 @@
     "block.nordic_smithing.casting_basin": "Casting basin",
     "item.nordic_smithing.ingot_mould": "Ingot mould",
     "block.nordic_smithing.faucet": "Faucet",
-    "itemcat.nordic_smithing.smithing": "Nordic Smithing"
+    "itemcat.nordic_smithing.smithing": "Nordic Smithing",
+    "nordic_smithing.smelter.tip_iron": "Molten Iron: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_copper": "Molten Copper: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_gold": "Molten Gold: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_tin": "Molten Tin: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_zinc": "Molten Zinc: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_lead": "Molten Lead: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_silver": "Molten Silver: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_aluminium": "Molten Aluminium: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_nickel": "Molten Nickel: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_titanium": "Molten Titanium: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_tungsten": "Molten Tungsten: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_uranium": "Molten Uranium: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_lithium": "Molten Lithium: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_cobalt": "Molten Cobalt: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_platinum": "Molten Platinum: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_chromium": "Molten Chromium: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_other": "{name}: {units} ingots ({percent} % of the tank)",
+    "nordic_smithing.smelter.tip_room": "Free room: {free} of {capacity} ingots"
   }
 }

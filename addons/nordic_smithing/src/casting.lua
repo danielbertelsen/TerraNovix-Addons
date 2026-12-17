@@ -167,7 +167,7 @@ function C.pour(x, y, z, turn)
     return "pouring"
 end
 
--- The molten metal inside each formed smelter: a surface as wide as the inside, as high as the tank is full.
+-- The molten metal inside each formed smelter: as wide as the inside, as high as the tank is full, with sides.
 local function show_surfaces()
     local now = {}
     for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do
@@ -179,8 +179,15 @@ local function show_surfaces()
             local fill = cap > 0 and math.min(1, total / cap) or 0
             local sx, sz = math.min(3, info.size.x), math.min(3, info.size.z)
             local metal = C.pick(tank.get(s.x, s.y, s.z)) or "default"
-            local def = { model = { id = P .. "metal_surface_" .. sx .. "x" .. sz, texture = molten(metal),
-                                    offset = { y = math.max(0.02, fill * info.size.y - 0.04) } },
+            -- Blocks of metal one high, as wide as the inside: the top one is moved down so its top is where the metal
+            -- stands (what pokes below the floor is hidden in the bricks), full ones fill below it. The sides show
+            -- through windows. At most three parts (the inside is at most 3 high).
+            local level = math.max(0.03, fill * info.size.y)
+            local body = { id = P .. "metal_body_" .. sx .. "x" .. sz, texture = molten(metal) }
+            local parts = {}
+            for k = 0, math.ceil(level) - 2 do parts[#parts + 1] = { id = body.id, texture = body.texture, offset = { y = k } } end
+            parts[#parts + 1] = { id = body.id, texture = body.texture, offset = { y = level - 1 } }
+            local def = { model = parts,
                           light = { color = "#ff8a3a", energy = 0.8 + fill, range = 4 }, range = 48 }
             show(id, info.min.x, info.min.y, info.min.z, def)
             now[id] = true

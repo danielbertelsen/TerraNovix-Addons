@@ -406,7 +406,7 @@ int main(int argc, char **argv) {
 		auto use_faucet = [&]() { return use_block("nordic_smithing:faucet_re", FX, FY, FZ, ""); };
 		seconds(e, 1);
 		look();
-		CHECK_MSG(has(fx, "nordic_smithing:metal_surface_3x3"), "metallet vises inni smelteverket");
+		CHECK_MSG(has(fx, "nordic_smithing:metal_body_3x3"), "metallet vises inni smelteverket");
 		fx.clear();
 		use_faucet();
 		seconds(e, 2);

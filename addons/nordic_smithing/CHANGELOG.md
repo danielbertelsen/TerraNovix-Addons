@@ -1,5 +1,9 @@
 # Nordic Smithing: endringer
 
+## 0.6.0 (krever API 1.164, core 0.25.0)
+- **Hover over tanken** i smievinduet viser hva og hvor mye som er der: «Flytende jern: 23 barrer (5 % av tanken)» over hvert lag, og «Ledig plass: 409 av 432 barrer» over den tomme delen (`tip` på former i tegneflaten, API 1.164). Viktig når metaller blandes.
+- **E lukker smievinduet** som Esc (core 0.25.0, ingen endring i addonen).
+
 ## 0.5.1 (krever API 1.163, core 0.23.0)
 - **Metallet i smelteverket har vegger:** det vises som en kloss av flytende metall som fyller innsiden opp til der metallet står, ikke bare en flate, så det ser riktig ut gjennom glass i veggene. Modellene heter nå `metal_body_<x>x<z>` (én blokk høye, stables).
 

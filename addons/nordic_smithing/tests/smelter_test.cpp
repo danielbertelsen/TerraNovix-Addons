@@ -17,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.163","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.164","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}

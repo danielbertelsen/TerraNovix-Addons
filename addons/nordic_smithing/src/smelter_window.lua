@@ -1,6 +1,7 @@
 -- The smelter window: built or not (and ghost blocks to build by), state, a drawing of the tank and the temperature,
 -- one input slot, one fuel slot, what the player carries that fits, casting and the on/off switch.
 local smelter = require("smelter")
+local metals = require("metals")
 local build = require("smelter_build")
 local tank = require("tank")
 
@@ -52,7 +53,8 @@ end
 local function drawing(contents, capacity, temp)
     local shapes = {}
     local TX, TY, TW, TH = 12, 12, 120, 176
-    shapes[#shapes + 1] = { kind = "rect", x = TX, y = TY, w = TW, h = TH, fill = "#1a1410", color = "#6b5a48", width = 2 }
+    shapes[#shapes + 1] = { kind = "rect", x = TX, y = TY, w = TW, h = TH, fill = "#1a1410", color = "#6b5a48", width = 2,
+        tip = TEXT .. "tip_room", tip_args = { capacity = capacity } } -- free room is filled in below
     local list = {}
     for metal, units in pairs(contents) do list[#list + 1] = { metal = metal, units = units } end
     table.sort(list, function(a, b) return a.metal < b.metal end)
@@ -62,7 +64,12 @@ local function drawing(contents, capacity, temp)
         local m = smelter.metal(l.metal) or {}
         local h = math.max(3, math.floor(TH * math.min(l.units, cap) / cap + 0.5))
         y = math.max(TY, y - h)
-        shapes[#shapes + 1] = { kind = "rect", id = "m_" .. l.metal, x = TX + 2, y = y, w = TW - 4, h = h, fill = m.color or "#ff9040", width = 0 }
+        -- API 1.164: hover shows what and how much (the metal's own text, or the name another addon gave it)
+        local pct = math.floor(100 * l.units / cap + 0.5)
+        local own = metals.by_id[l.metal] ~= nil
+        shapes[#shapes + 1] = { kind = "rect", id = "m_" .. l.metal, x = TX + 2, y = y, w = TW - 4, h = h, fill = m.color or "#ff9040", width = 0,
+            tip = TEXT .. (own and ("tip_" .. l.metal) or "tip_other"),
+            tip_args = { units = math.floor(l.units), percent = pct, name = m.name or l.metal } }
         local ty = 14 + (i - 1) * 18
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = ty, size = 14, color = m.color or "#ff9040",
             text = m.name or ("block.nordic_smithing.metal_" .. l.metal) }
@@ -73,6 +80,7 @@ local function drawing(contents, capacity, temp)
     end
     local total = 0
     for _, l in ipairs(list) do total = total + l.units end
+    shapes[1].tip_args.free = math.max(0, math.floor(capacity - total))
     shapes[#shapes + 1] = { kind = "text", x = TX, y = TY + TH + 4, size = 13, color = "#a99d8d",
         text = TEXT .. "tank_amount", args = { units = math.floor(total), capacity = capacity } }
     -- thermometer at the right: red up to the temperature, marks at "melts" and "full speed"

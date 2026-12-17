@@ -1,5 +1,6 @@
 require("wolf_howl")
-require("reindeer_herd")
+require("herd_fear")
+require("predators")
 require("feed")
 
 -- Elgen er basens (base:moose). Den får også Nordic Biomes sine merkelapper og elgbrølet.

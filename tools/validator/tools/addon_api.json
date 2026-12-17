@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 167
+  "minor": 168
  },
  "functions": {
   "register_animation": {
@@ -3487,7 +3487,9 @@
   "mob_flee",
   "mob_alarm",
   "mob_pack_hunt",
-  "mob_tame"
+  "mob_tame",
+  "machine_fluid_tanks",
+  "bucket_pickup"
  ],
  "permissions": [
   "world.edit",

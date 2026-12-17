@@ -20,12 +20,12 @@ end
 - `units`: hvor mange barrer metallet blir til i tanken. Rå malm gir 2 → 3 (1,5×). Har malmen allerede fått en bonus et annet sted (knust, vasket), bruk 1 → 1. En barre er alltid 1 → 1.
 - `ingot` er det spilleren får når metallet støpes fra tanken; `color` farger laget i tanken; `name` er teksten ved laget (språknøkkel eller tekst).
 - Gjenstandene må finnes før merkelappen fylles.
-- Motoren tar høyst 64 buffere per maskin. Med Nordic Ores bruker smelteverket 54 (den skjulte bufferen for flytende brensel er en av dem), så det er plass til fire nye metaller med malm og barre.
+- Motoren tar høyst 64 buffere per maskin. Med Nordic Ores bruker smelteverket 55 (den skjulte bufferen og tanken for flytende brensel er to av dem, og hver væske med `tnx:fuel` blir en til), så det er plass til tre nye metaller med malm og barre.
 - Nordic Ores' metaller legges inn av Smithing selv (fra registeret `nordic_ores:materials`).
 
 ## Eget flytende brensel
-Smelteverket brenner lava og enhver væske som har `properties.fuel` når den kommer i en bøtte (core 0.28.0, `container`/`fluid`) og helles i luka for flytende brensel.
+Smelteverket brenner lava og enhver væske som har merkelappen `tnx:fuel` (core 0.30.0, væsketanker). Tanken er en maskinbuffer, så rør, varenett og bøtter i luka for flytende brensel fyller den.
 ```lua
-tnx.register_fluid({ id = "mymod:petrol", properties = { fuel = 120 } }) -- sekunder smelteverket brenner per m3 (true = som lava, 60)
+tnx.register_fluid({ id = "mymod:petrol", tags = { "tnx:fuel" }, properties = { fuel = 120 } }) -- sekunder smelteverket brenner per m3 (true = som lava, 60)
 ```
-Bøtta spillet lager for væsken (`base:bucket_mymod_petrol`) tas imot av luka uten mer. Mating til ovnen skjer i enheter på 10 sekunder.
+`tags` gjør væsken til en del av tanken (uten den når ikke rør og luke den), og `properties.fuel` sier hvor lenge den brenner (uten den regnes den ikke som brensel). Bøtta spillet lager for væsken (`base:bucket_mymod_petrol`) tas imot av luka uten mer. Mating til ovnen skjer i enheter på 10 sekunder.

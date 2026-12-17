@@ -17,7 +17,7 @@ static ModFiles driver() {
 	ModFiles d;
 	d.folder = "smith_test";
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
-	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.167","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.168","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = {}
@@ -29,7 +29,8 @@ static ModFiles driver() {
 				local function b(id) local x = i.buffers[id] return x and x.amount or -1 end
 				tnx.log("info", string.format("mi %s %s formed=%s enabled=%s temp=%.0f speed=%.2f iron=%g ingot=%g coal=%g tin=%g cr=%g", i.state, tostring(i.reason), tostring(i.formed),
 					tostring(i.enabled), d.temperature or -1, i.speed or -1, b("base:iron_ore"), b("base:iron_ingot"), b("base:coal"), b("nordic_ores:raw_tin"), b("nordic_ores:crushed_iron"))
-					.. string.format(" incap=%g", i.buffers["base:iron_ore"].capacity))
+					.. string.format(" incap=%g lava=%g liq=%g lavacap=%g", i.buffers["base:iron_ore"].capacity, b("tnx:lava"), b("nordic_smithing:liquid_fuel"),
+						i.buffers["tnx:lava"] and i.buffers["tnx:lava"].capacity or -1))
 			elseif e.name == "mb" then
 				local s = tnx.multiblock.info(a[1], a[2], a[3])
 				tnx.log("info", string.format("mb formed=%s volume=%s", tostring(s and s.formed), tostring(s and s.volume)))
@@ -516,6 +517,18 @@ int main(int argc, char **argv) {
 		CHECK_MSG(r.first.empty() && has(r.second, "hatch_need_bucket"), "luka for flytende brensel vil ha bøtte: " + r.second);
 		e.mm.take_log();
 		e.mm.take_actions();
+		{ // 0.8.0: the tank for liquid fuel is a machine buffer (core 339): lava poured in feeds the fire through the hidden item
+			std::printf("flytende brensel: lava i tanken mater brenseldriften\n");
+			s = mi();
+			CHECK_MSG(field(s, "lavacap") == 54, "tanken rommer 2 m3 per celle (3x3x3): " + s);
+			CHECK(has(ins("tnx:lava", 3), "ins 3"));
+			seconds(e, 3);
+			s = mi();
+			CHECK_MSG(field(s, "liq") > 0 && field(s, "lava") < 3, "lava blir til brensel: " + s);
+			CHECK_MSG(field(s, "lava") <= 3 - 10.0 / 60 + 1e-6, "minst én enhet (10 s) lava er tatt ut av tanken: " + s);
+			CHECK_MSG(!has(ins("base:stone", 1), "ins 1"), "stein nektes fortsatt");
+			e.cmd("take", { cx, cy, cz, "tnx:lava", "100" }, "take ");
+		}
 	}
 
 	s = e.cmd("nbuf", { cx, cy, cz }, "nbuf ");

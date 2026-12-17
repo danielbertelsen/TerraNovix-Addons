@@ -35,6 +35,10 @@ local buffers = { [IN] = { capacity = 16, port = "in" } } -- a small smelter; bi
 for _, id in ipairs(M.FUEL_IDS) do buffers[id] = { capacity = 16, group = FUEL, port = "in" } end
 -- Liquid fuel burns through one hidden item (liquid.lua feeds it from the fuel tank); no slot, hopper or hatch touches it.
 buffers[liquid.ITEM] = { capacity = 16, group = FUEL, port = "none" }
+-- The tank for liquid fuel: every fluid with the tag tnx:fuel shares this capacity (liquid.PER_CELL m3 per cell inside).
+buffers[liquid.GROUP] = { capacity = liquid.capacity(1), port = "in" }
+-- Lava is a standard type, so the tag is added here; other fluids say tags = { "tnx:fuel" } in register_fluid.
+tnx.add_to_tag(liquid.TAG, { "tnx:lava" })
 local BURN = { [liquid.ITEM] = liquid.UNIT }
 for id, secs in pairs(M.FUEL) do BURN[id] = secs end
 
@@ -46,7 +50,7 @@ tnx.register_multiblock({
     hatches = {
         { block = M.ITEM_HATCH, buffers = { IN }, mode = "in" },
         { block = M.FUEL_HATCH, buffers = { FUEL }, mode = "in" },
-        { block = M.LIQUID_HATCH, buffers = { liquid.ITEM }, mode = "in" },
+        { block = M.LIQUID_HATCH, buffers = { liquid.GROUP }, mode = "in" },
     },
 })
 
@@ -128,7 +132,7 @@ end
 local function apply_size(x, y, z)
     local s = tnx.multiblock.info(x, y, z)
     if s and s.formed and s.volume then
-        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume), capacity = { [IN] = M.input_for(s.volume) } })
+        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume), capacity = { [IN] = M.input_for(s.volume), [liquid.GROUP] = liquid.capacity(s.volume) } })
     end
     M.gate(x, y, z)
 end
@@ -163,11 +167,12 @@ tnx.on("before_machine_remove", function(e)
     if e.machine ~= ID then return end
     local out = {}
     for item, amount in pairs(tnx.machines.drain(e.x, e.y, e.z).items or {}) do
-        if item ~= liquid.ITEM then out[item] = (out[item] or 0) + math.floor(amount) end
-    end
-    for fluid, m3 in pairs(liquid.clear(e.x, e.y, e.z)) do -- the liquid fuel comes back as filled buckets
-        local full = tnx.items.filled and tnx.items.filled("base:bucket", fluid)
-        if full then out[full] = (out[full] or 0) + math.floor(m3) end
+        if liquid.burn(item) then -- liquid fuel comes back as filled buckets
+            local full = tnx.items.filled and tnx.items.filled("base:bucket", item)
+            if full then out[full] = (out[full] or 0) + math.floor(amount) end
+        elseif item ~= liquid.ITEM then
+            out[item] = (out[item] or 0) + math.floor(amount)
+        end
     end
     for metal, units in pairs(tank.clear(e.x, e.y, e.z)) do
         local m = M.metal(metal)

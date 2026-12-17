@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 166
+  "minor": 167
  },
  "functions": {
   "register_animation": {
@@ -999,6 +999,26 @@
    "register": false,
    "run": true,
    "signature": "mods.times()"
+  },
+  "items.fluid": {
+   "register": false,
+   "run": true,
+   "signature": "items.fluid(item)"
+  },
+  "items.filled": {
+   "register": false,
+   "run": true,
+   "signature": "items.filled(container, fluid)"
+  },
+  "inventory.fill_held": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.fill_held(player, fluid [, available])"
+  },
+  "inventory.empty_held": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.empty_held(player [, fluid])"
   },
   "register_fluid": {
    "register": true,
@@ -3067,6 +3087,7 @@
   "mob_bred",
   "mob_hatched",
   "mob_grown",
+  "mob_tamed",
   "mob_think",
   "item_used",
   "block_used",
@@ -3460,7 +3481,13 @@
   "ui_canvas_tip",
   "ui_close_key",
   "mob_life_api",
-  "ui_block_menu"
+  "ui_block_menu",
+  "multiblock_hatches",
+  "fluid_items",
+  "mob_flee",
+  "mob_alarm",
+  "mob_pack_hunt",
+  "mob_tame"
  ],
  "permissions": [
   "world.edit",
@@ -3553,6 +3580,8 @@
   "inventory.set_slot_data": "players.items",
   "inventory.set_slot_state": "players.items",
   "inventory.select": "players.items",
+  "inventory.fill_held": "players.items",
+  "inventory.empty_held": "players.items",
   "items.drop": "players.items",
   "mobs.spawn": "mobs.control",
   "mobs.damage": "mobs.control",

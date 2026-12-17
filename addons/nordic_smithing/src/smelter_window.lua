@@ -4,6 +4,7 @@ local smelter = require("smelter")
 local metals = require("metals")
 local build = require("smelter_build")
 local tank = require("tank")
+local liquid = require("liquid")
 
 local TEXT = "nordic_smithing.smelter."
 local WINDOW = "nordic_smithing_smelter"
@@ -50,9 +51,9 @@ function W.reason_key(info, x, y, z)
 end
 
 -- The tank (layers of molten metal, bottom up, each a shape to click) and a thermometer.
-local function drawing(contents, capacity, temp)
+local function drawing(contents, capacity, temp, fuels, fuel_cap)
     local shapes = {}
-    local TX, TY, TW, TH = 12, 12, 120, 176
+    local TX, TY, TW, TH = 54, 12, 110, 176
     shapes[#shapes + 1] = { kind = "rect", x = TX, y = TY, w = TW, h = TH, fill = "#1a1410", color = "#6b5a48", width = 2,
         tip = TEXT .. "tip_room", tip_args = { capacity = capacity } } -- free room is filled in below
     local list = {}
@@ -73,7 +74,7 @@ local function drawing(contents, capacity, temp)
         local ty = 14 + (i - 1) * 18
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = ty, size = 14, color = m.color or "#ff9040",
             text = m.name or ("block.nordic_smithing.metal_" .. l.metal) }
-        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 140, y = ty, size = 14, color = "#dbc6a9", text = tostring(math.floor(l.units)) }
+        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 125, y = ty, size = 14, color = "#dbc6a9", text = tostring(math.floor(l.units)) }
     end
     if #list == 0 then
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = 14, size = 14, color = "#a99d8d", text = TEXT .. "tank_empty" }
@@ -83,6 +84,26 @@ local function drawing(contents, capacity, temp)
     shapes[1].tip_args.free = math.max(0, math.floor(capacity - total))
     shapes[#shapes + 1] = { kind = "text", x = TX, y = TY + TH + 4, size = 13, color = "#a99d8d",
         text = TEXT .. "tank_amount", args = { units = math.floor(total), capacity = capacity } }
+    -- the small tank of liquid fuel at the left (API 1.167 hatch): layers by fluid, hover says what and how much
+    local FX, FW = 12, 30
+    shapes[#shapes + 1] = { kind = "rect", x = FX, y = TY, w = FW, h = TH, fill = "#1a1410", color = "#6b5a48", width = 2,
+        tip = TEXT .. "tip_fuel_room", tip_args = { capacity = fuel_cap, free = 0 } }
+    local flist, ftotal = {}, 0
+    for f, m3 in pairs(fuels) do flist[#flist + 1] = f; ftotal = ftotal + m3 end
+    table.sort(flist)
+    local fy, fcap = TY + TH, math.max(fuel_cap, 1)
+    for _, f in ipairs(flist) do
+        local h = math.max(3, math.floor(TH * math.min(fuels[f], fcap) / fcap + 0.5))
+        fy = math.max(TY, fy - h)
+        local info = tnx.fluids and tnx.fluids.get(f)
+        shapes[#shapes + 1] = { kind = "rect", id = "f_" .. f, x = FX + 2, y = fy, w = FW - 4, h = h, width = 0,
+            fill = (info and info.color) or "#ff6a1a",
+            tip = TEXT .. "tip_fuel", tip_args = { name = f:match(":(.*)") or f, amount = string.format("%.1f", fuels[f]), capacity = fuel_cap } }
+    end
+    shapes[#shapes - #flist].tip_args.free = string.format("%.1f", math.max(0, fuel_cap - ftotal))
+    shapes[#shapes + 1] = { kind = "text", x = FX, y = TY + TH + 22, size = 13, color = #flist > 0 and "#e7b36a" or "#a99d8d",
+        text = TEXT .. (#flist > 0 and "fuel_tank_amount" or "fuel_tank_empty"),
+        args = { amount = string.format("%.1f", ftotal), capacity = fuel_cap } }
     -- thermometer at the right: red up to the temperature, marks at "melts" and "full speed"
     local HX, HY, HW, HH = 380, 12, 22, 176
     local function at(t) return HY + HH - math.floor(HH * math.max(0, math.min(t, smelter.MAX_TEMP)) / smelter.MAX_TEMP + 0.5) end
@@ -94,7 +115,7 @@ local function drawing(contents, capacity, temp)
     shapes[#shapes + 1] = { kind = "text", x = HX - 92, y = at(smelter.MIN_TEMP) - 8, size = 12, color = "#e7b36a", text = TEXT .. "mark_melt" }
     shapes[#shapes + 1] = { kind = "text", x = HX - 92, y = at(smelter.FULL_TEMP) - 8, size = 12, color = "#e7b36a", text = TEXT .. "mark_full" }
     shapes[#shapes + 1] = { kind = "text", x = HX - 18, y = HY + HH + 4, size = 13, color = "#e0602a", text = temp .. " °C" }
-    return { type = "canvas", id = "tank", width = 420, height = 210, background = "#231e1a", press = true, shapes = shapes }
+    return { type = "canvas", id = "tank", width = 420, height = 232, background = "#231e1a", press = true, shapes = shapes }
 end
 
 function W.render(player, force)
@@ -109,12 +130,15 @@ function W.render(player, force)
     local progress = math.floor((info.progress or 0) * 100 + 0.5)
     local contents = tank.get(s.x, s.y, s.z)
     local capacity = smelter.capacity(s.x, s.y, s.z)
+    local lfuel = liquid.get(s.x, s.y, s.z)
+    local fuel_cap = liquid.capacity(structure.volume)
     local inputs, fuels = ids_with(info, smelter.IN), ids_with(info, smelter.FUEL)
     local ghost, ghost_n = build.current(player, s)
     local missing = ghost and build.missing(ghost) or 0
 
     local parts = { key, temp, progress, tostring(formed), structure.volume or 0, info.manual or "", capacity, ghost_n or 0, missing }
     for metal, units in pairs(contents) do parts[#parts + 1] = metal .. "=" .. units end
+    for f, m3 in pairs(lfuel) do parts[#parts + 1] = f .. "=" .. string.format("%.2f", m3) end
     for _, id in ipairs(inputs) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
     for _, id in ipairs(fuels) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
     local signature = table.concat(parts, "/")
@@ -145,7 +169,7 @@ function W.render(player, force)
     if key == "working" then
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
     end
-    widgets[#widgets + 1] = drawing(contents, capacity, temp)
+    widgets[#widgets + 1] = drawing(contents, capacity, temp, lfuel, fuel_cap)
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "cast_hint", size = 13, color = "#a99d8d" }
 
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "input", size = 15, color = "#a99d8d" }

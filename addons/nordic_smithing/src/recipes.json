@@ -5,6 +5,9 @@
     {"id": "nordic_smithing:smelter_tap", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_smithing:smelter_bricks", "count": 2}, {"item": "base:iron_ingot", "count": 1}], "result": {"item": "nordic_smithing:smelter_tap", "count": 1}},
     {"id": "nordic_smithing:casting_basin", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_smithing:smelter_bricks", "count": 5}], "result": {"item": "nordic_smithing:casting_basin", "count": 1}},
     {"id": "nordic_smithing:ingot_mould", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:clay", "count": 3}], "result": {"item": "nordic_smithing:ingot_mould", "count": 1}},
-    {"id": "nordic_smithing:faucet", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 2}, {"item": "nordic_smithing:smelter_bricks", "count": 1}], "result": {"item": "nordic_smithing:faucet", "count": 1}}
+    {"id": "nordic_smithing:faucet", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 2}, {"item": "nordic_smithing:smelter_bricks", "count": 1}], "result": {"item": "nordic_smithing:faucet", "count": 1}},
+    {"id": "nordic_smithing:item_hatch", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_smithing:smelter_bricks", "count": 2}, {"item": "base:iron_ingot", "count": 1}], "result": {"item": "nordic_smithing:item_hatch", "count": 1}},
+    {"id": "nordic_smithing:fuel_hatch", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_smithing:smelter_bricks", "count": 2}, {"item": "base:coal", "count": 1}], "result": {"item": "nordic_smithing:fuel_hatch", "count": 1}},
+    {"id": "nordic_smithing:liquid_fuel_hatch", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_smithing:smelter_bricks", "count": 2}, {"item": "base:bucket", "count": 1}], "result": {"item": "nordic_smithing:liquid_fuel_hatch", "count": 1}}
   ]
 }

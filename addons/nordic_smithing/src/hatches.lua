@@ -1,0 +1,74 @@
+-- The hatches of the smelter (core 326, API 1.167): wall blocks that hoppers, item networks and pipes use as if they
+-- were the controller. Here the player uses them too: right-click with ore or fuel to put the stack in, and right-click
+-- the liquid fuel hatch with a bucket of lava (or another fluid with properties.fuel) to pour it into the fuel tank.
+-- Hoppers and networks work only on the item and fuel hatch (a machine buffer); the liquid fuel hatch takes buckets.
+local smelter = require("smelter")
+local liquid = require("liquid")
+
+local P = "nordic_smithing:"
+local TEXT = "nordic_smithing.smelter."
+local KIND = { [smelter.ITEM_HATCH] = "item", [smelter.FUEL_HATCH] = "fuel", [smelter.LIQUID_HATCH] = "liquid" }
+
+local H = {}
+
+-- The controller a hatch at (x, y, z) belongs to: { x, y, z } or nil when the smelter is not built.
+function H.controller(x, y, z)
+    for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do
+        local info = tnx.multiblock.info(s.x, s.y, s.z)
+        for _, h in ipairs(info and info.hatches or {}) do
+            if h.x == x and h.y == y and h.z == z then return { x = s.x, y = s.y, z = s.z } end
+        end
+    end
+end
+
+-- Puts the held stack into the machine (item hatch: only what the input takes; fuel hatch: only fuel).
+local function put(player, c, kind, held)
+    if not held or not held.item or held.item == "" then return "need_item" end
+    if kind == "fuel" and not smelter.FUEL[held.item] then return "not_fuel" end
+    local ok, r = pcall(tnx.machines.insert, c.x, c.y, c.z, held.item, held.count or 1) -- an item no buffer takes is an error
+    local n = ok and tonumber(r) or 0
+    if n <= 0 then return kind == "fuel" and "fuel_full" or "not_smeltable" end
+    tnx.inventory.take(player, held.item, n)
+    return nil
+end
+
+-- Pours a filled bucket into the fuel tank when it holds a fuel and there is room.
+local function pour(player, c, held)
+    local f = held and held.item and tnx.items.fluid(held.item)
+    if not f then return "need_bucket" end
+    if not liquid.burn(f.fluid) then return "not_fuel_fluid" end
+    local s = tnx.multiblock.info(c.x, c.y, c.z) or {}
+    if liquid.capacity(s.volume) - liquid.total(c.x, c.y, c.z) < f.amount then return "fuel_tank_full" end
+    local poured = tnx.inventory.empty_held(player, f.fluid)
+    if not poured then return "need_bucket" end
+    liquid.add(c.x, c.y, c.z, poured.fluid, poured.amount)
+    return nil
+end
+
+tnx.on("block_used", function(e)
+    local kind = KIND[e.block]
+    if not kind or (e.frame or 0) ~= 0 then return end
+    local c = H.controller(e.x, e.y, e.z)
+    local why
+    if not c then
+        why = "hatch_unbuilt"
+    elseif kind == "liquid" then
+        why = pour(e.player, c, { item = e.item })
+    else
+        local held = tnx.inventory.held(e.player)
+        why = put(e.player, c, kind, held)
+    end
+    if why then tnx.players.message(e.player, TEXT .. "hatch_" .. why) end
+end)
+
+local elapsed = 0
+tnx.on("tick", function(e)
+    elapsed = elapsed + e.dt
+    if elapsed < 1 then return end
+    elapsed = 0
+    for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do liquid.feed(s.x, s.y, s.z) end
+end)
+
+tnx.on("world_stopping", function() liquid.reset(); elapsed = 0 end)
+
+return H

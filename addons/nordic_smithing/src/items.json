@@ -6,6 +6,7 @@
       "color": "#b07a50",
       "texture": "nordic_smithing:ingot_mould",
       "stack": 16
-    }
+    },
+    {"id": "nordic_smithing:liquid_fuel", "inventory": "none", "color": "#ff6a1a", "texture": "nordic_smithing:ingot_mould", "stack": 1}
   ]
 }

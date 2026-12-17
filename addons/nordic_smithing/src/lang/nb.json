@@ -75,6 +75,22 @@
     "nordic_smithing.smelter.tip_platinum": "Flytende platina: {units} barrer ({percent} % av tanken)",
     "nordic_smithing.smelter.tip_chromium": "Flytende krom: {units} barrer ({percent} % av tanken)",
     "nordic_smithing.smelter.tip_other": "{name}: {units} barrer ({percent} % av tanken)",
-    "nordic_smithing.smelter.tip_room": "Ledig plass: {free} av {capacity} barrer"
+    "nordic_smithing.smelter.tip_room": "Ledig plass: {free} av {capacity} barrer",
+    "block.nordic_smithing.item_hatch": "Varelukke",
+    "block.nordic_smithing.fuel_hatch": "Brenselluke",
+    "block.nordic_smithing.liquid_fuel_hatch": "Luke for flytende brensel",
+    "item.nordic_smithing.liquid_fuel": "Flytende brensel",
+    "nordic_smithing.smelter.tip_fuel": "{name}: {amount} m³ av {capacity} m³",
+    "nordic_smithing.smelter.tip_fuel_room": "Ledig plass: {free} m³ av {capacity} m³ flytende brensel",
+    "nordic_smithing.smelter.fuel_tank_empty": "Ingen flytende brensel",
+    "nordic_smithing.smelter.fuel_tank_amount": "Brensel {amount} / {capacity} m³",
+    "nordic_smithing.smelter.hatch_unbuilt": "Smelteverket er ikke bygget ferdig.",
+    "nordic_smithing.smelter.hatch_need_item": "Hold malm eller brensel i hånda.",
+    "nordic_smithing.smelter.hatch_not_fuel": "Dette er ikke brensel.",
+    "nordic_smithing.smelter.hatch_fuel_full": "Det er ikke plass til mer brensel.",
+    "nordic_smithing.smelter.hatch_not_smeltable": "Det kan ikke smeltes, eller inngangen er full.",
+    "nordic_smithing.smelter.hatch_need_bucket": "Hold en bøtte med lava eller annet flytende brensel.",
+    "nordic_smithing.smelter.hatch_not_fuel_fluid": "Den væsken brenner ikke.",
+    "nordic_smithing.smelter.hatch_fuel_tank_full": "Brenseltanken er full."
   }
 }

@@ -29,3 +29,6 @@ Smelteverket brenner lava og enhver væske som har merkelappen `tnx:fuel` (core 
 tnx.register_fluid({ id = "mymod:petrol", tags = { "tnx:fuel" }, properties = { fuel = 120 } }) -- sekunder smelteverket brenner per m3 (true = som lava, 60)
 ```
 `tags` gjør væsken til en del av tanken (uten den når ikke rør og luke den), og `properties.fuel` sier hvor lenge den brenner (uten den regnes den ikke som brensel). Bøtta spillet lager for væsken (`base:bucket_mymod_petrol`) tas imot av luka uten mer. Mating til ovnen skjer i enheter på 10 sekunder.
+
+## Legeringer
+Smithing blander bronse, messing og stål av seg selv når tanken har delene (`src/alloys.lua`): `parts` er enheter av de smeltede metallene i tanken, `units` det som kommer ut, `item` en gjenstand fra inngangen som brukes opp (koks til stål). Metallene som trengs må finnes i tanken (tinn og sink kommer fra Nordic Ores). Barrene til legeringene smelter tilbake 1:1. En annen addon som vil ha en ny legering, registrerer metallet som vanlig (se over) og kan be om en plass i `alloys.lua` i en PR.

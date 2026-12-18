@@ -1,5 +1,24 @@
 # Nordic Smithing: endringer
 
+## 0.10.0 (krever API 1.168, core 0.30.2)
+Steg 3: ambolt, esse, utstyr og slipebenk.
+- **Ambolt og esse** er moduler til arbeidsbenken (innenfor 4 blokker, som smie-eksempelet): ambolten gir `smithing`, essen gir `forge`. Ambolt = 4 jernbarrer, esse = 4 smelteverkstein + 2 jernbarrer, begge på arbeidsbenken.
+- **Verktøy:** nye verktøymaterialer bronse (tier 2, krever ambolt) og stål (tier 3, krever ambolt og esse) gir hakke, øks, spade og sverd (og hoder/montering) av seg selv. Stål tas fra merkelappen `nordic_smithing:steel_ingots` (egen stålbarre og Machines' stålbarre).
+- **Rustning:** hjelm, brynje, bukser og støvler i bronse (1/3/2/1 poeng) og stål (3/5/4/2), på arbeidsbenken med ambolt (stål også esse).
+- **Slipebenk:** høyreklikk med et slitt verktøy (kobber, jern, gull, bronse, stål) og ha en barre av samme metall i sekken: en fjerdedel av levetiden slipes tilbake per barre. Rustning slites ikke ennå.
+- Stålbarre er nå en egen gjenstand som alltid finnes. Plassholdertekstur: ambolt bruker basens, esse og slipebenk lånte basetekstur.
+
+## 0.9.0 (krever API 1.168, core 0.30.2)
+Steg 2: legeringer og valg av metall.
+- **Legeringer blandes av seg selv** i tanken (ingen knapper): har tanken delene til en legering, blir de legeringen, som en oppskrift. Bronse = 3 kobber + 1 tinn, messing = 3 kobber + 1 sink (begge trenger Nordic Ores) og stål = 4 jern + 1 koks. Koks lages av 2 kull på arbeidsbenken og legges i inngangen; uten koks blir jern værende jern. Resultatet er flytende metall i tanken (`metal:bronze`, `metal:brass`, `metal:steel`) som kan støpes som annet metall, og barrene smelter tilbake 1:1.
+- **Barrer:** egne bronse- og messingbarrer. Stål bruker Nordic Machines' `nordic_machines:steel_ingot` når den er lastet (ny valgfri avhengighet), ellers en egen stålbarre.
+- **Valg av metall:** klikk på et lag i tanken for å velge hva kranen heller (ellers metallet det er mest av). Vinduet viser valget. Klikket støper ingenting.
+- Plassholderbarrene har bare farge (ingen tekstur ennå).
+
+## 0.8.2 (krever API 1.168, core 0.30.2)
+- **Rettet:** i kreativ brukes bøtta ikke lenger opp når den helles i luka for flytende brensel, og kull/malm i hånda blir værende når de legges inn gjennom luka (verdensregelen `mode` avgjør; en spillers egen `gamemode` er ikke synlig for Lua ennå).
+- **Fjernet:** klikk på et metall i tanken støper ikke lenger en barre (støp med kranen og støpebenken, eller knappen «Støp alt til barrer»).
+
 ## 0.8.1 (krever API 1.168, core 0.30.2)
 - **Rettet (bug 343):** smievinduet åpnes ikke lenger med feil («shapes[7].id must be 1-32 lower case letters, digits and _») når brenseltanken har lava. Formen til et lag i brenseltanken heter nå `f_tnx_lava` (kolonet i væskens id er byttet med `_`).
 

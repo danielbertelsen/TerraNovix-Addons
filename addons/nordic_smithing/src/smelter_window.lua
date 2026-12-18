@@ -4,6 +4,8 @@ local smelter = require("smelter")
 local metals = require("metals")
 local build = require("smelter_build")
 local tank = require("tank")
+local alloys = require("alloys")
+local casting = require("casting")
 local liquid = require("liquid")
 
 local TEXT = "nordic_smithing.smelter."
@@ -138,7 +140,9 @@ function W.render(player, force)
     local ghost, ghost_n = build.current(player, s)
     local missing = ghost and build.missing(ghost) or 0
 
-    local parts = { key, temp, progress, tostring(formed), structure.volume or 0, info.manual or "", capacity, ghost_n or 0, missing }
+    local picked = tank.preferred(s.x, s.y, s.z)
+    local coke = info.buffers and info.buffers[alloys.COKE] and math.floor(info.buffers[alloys.COKE].amount) or 0
+    local parts = { tostring(picked), coke, key, temp, progress, tostring(formed), structure.volume or 0, info.manual or "", capacity, ghost_n or 0, missing }
     for metal, units in pairs(contents) do parts[#parts + 1] = metal .. "=" .. units end
     for f, m3 in pairs(lfuel) do parts[#parts + 1] = f .. "=" .. string.format("%.2f", m3) end
     for _, id in ipairs(inputs) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
@@ -172,8 +176,14 @@ function W.render(player, force)
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
     end
     widgets[#widgets + 1] = drawing(contents, capacity, temp, lfuel, fuel_cap)
-    widgets[#widgets + 1] = { type = "label", text = TEXT .. "cast_hint", size = 13, color = "#a99d8d" }
-
+    widgets[#widgets + 1] = { type = "label", text = TEXT .. "alloys", size = 13, color = "#a99d8d" }
+    -- the faucet pours the metal picked by a click on its layer (else the one there is most of)
+    if next(contents) then
+        local pour = casting.pick(contents, picked)
+        local pm = pour and smelter.metal(pour)
+        widgets[#widgets + 1] = { type = "label", text = TEXT .. "pour_pick", size = 14, color = "#a99d8d",
+            args = { name = pm and (pm.name or pm.id) or "-" } }
+    end
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "input", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "input", size = 1, inline = true,
         machine = { x = s.x, y = s.y, z = s.z, buffers = { smelter.IN } } }
@@ -216,7 +226,7 @@ tnx.on("ui_action", function(e)
         local r = build.build(e.player, s)
         if r and r.placed == 0 and next(r.missing or {}) then tnx.players.message(e.player, TEXT .. "no_bricks") end
     elseif b == "tank" and (e.shape or ""):match("^m_") then
-        smelter.cast(e.player, s.x, s.y, s.z, e.shape:sub(3), 1)
+        tank.prefer(s.x, s.y, s.z, e.shape:sub(3)) -- a click on a layer picks what the faucet pours (casting nothing)
     elseif b == "cast_all" then
         for metal, units in pairs(tank.get(s.x, s.y, s.z)) do smelter.cast(e.player, s.x, s.y, s.z, metal, units) end
     end

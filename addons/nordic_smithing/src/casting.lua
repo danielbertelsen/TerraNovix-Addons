@@ -107,8 +107,9 @@ function C.source(x, y, z)
     return nil
 end
 
--- The metal a faucet draws: the one with the most units (by id when even).
-function C.pick(contents)
+-- The metal a faucet draws: the one the player picked in the window when the tank has it, else the one with the most units (by id when even).
+function C.pick(contents, preferred)
+    if preferred and (contents[preferred] or 0) >= 1 then return preferred end
     local best, n = nil, 0
     for metal, units in pairs(contents) do
         if units >= 1 and (units > n or (units == n and best and metal < best)) then best, n = metal, units end
@@ -153,7 +154,7 @@ function C.pour(x, y, z, turn)
     if basin.metal or basin.ready then return "busy" end
     local c = C.source(x, y, z)
     if not c then return "no_smelter" end
-    local metal = C.pick(tank.get(c.x, c.y, c.z))
+    local metal = C.pick(tank.get(c.x, c.y, c.z), tank.preferred(c.x, c.y, c.z))
     local m = metal and smelter.metal(metal)
     if not (m and m.ingot) then return "empty" end
     if tank.take(c.x, c.y, c.z, metal, 1) ~= 1 then return "empty" end

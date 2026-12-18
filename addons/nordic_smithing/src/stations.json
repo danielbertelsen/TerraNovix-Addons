@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "modules": [
+    {
+      "block": "nordic_smithing:anvil",
+      "provides": [
+        "smithing"
+      ],
+      "tier": 2
+    },
+    {
+      "block": "nordic_smithing:forge",
+      "provides": [
+        "forge"
+      ],
+      "tier": 2
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_logistics:logistics",
+      "icon": "nordic_logistics:vacuum_pipe",
+      "order": 77
+    }
+  ]
+}

@@ -92,6 +92,21 @@ int main(int argc, char **argv) {
 		CHECK_MSG(s2["base:desert"] > 0.5 && s3["base:desert"] == 0, "ørkenvalget");
 	}
 
+	// Med årstider (rules.seasons) lager generatoren ingen tundra, så vidda må stå på egne ben (rarity og priority).
+	std::printf("årstider på\n");
+	{
+		std::map<std::string, double> sum;
+		for (uint32_t seed = 1; seed <= 3; seed++) {
+			VkWorld w;
+			w.game = game, w.addons = { addon }, w.seed = seed, w.seasons = true;
+			w.build();
+			for (const auto &[k, v] : shares(w.gen(), 12288, 48)) sum[k] += v / 3.0;
+		}
+		std::printf("  vidde %.2f %%, granskog %.2f %%, myr %.2f %%, slette %.2f %%\n", sum[N("vidda")], sum[N("bilberry_spruce_forest")], sum[N("bog")], sum["base:plains"]);
+		CHECK_MSG(sum[N("vidda")] > 8, "vidda er nesten borte med årstider");
+		CHECK_MSG(sum["base:tundra"] == 0, "tundra med årstider");
+	}
+
 	// Huler: tell blokker i 3 x 3 chunker (y 0..447) rundt et sted, med valget på og av.
 	const auto count_at = [&](VkWorld &w, int x, int z, const std::string &block) {
 		const Region r = make_region(w.gen(), floor_div(x, CHUNK_SIZE) - 1, floor_div(z, CHUNK_SIZE) - 1, 3, 3, 14, 0, true);

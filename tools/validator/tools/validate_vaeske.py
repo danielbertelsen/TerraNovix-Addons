@@ -24,9 +24,10 @@ def _str(v):
 
 
 def delte_navnerom(tekst):
-    """Navnerommene til delte væsker (register_fluid med shared = true, API 1.122): `metal` i `metal:iron`. De trenger ikke stå i depends."""
+    """Navnerommene til delte væsker (register_fluid med shared = true, API 1.122): `metal` i `metal:iron`, og delte ressurser
+    (register_resource med shared = true, API 1.169). De trenger ikke stå i depends."""
     ut = set()
-    for m in re.finditer(r"\btnx\.register_fluid\s*\(\s*", tekst):
+    for m in re.finditer(r"\btnx\.register_(?:fluid|resource)\s*\(\s*", tekst):
         t = _tabell(tekst, m.end())
         if t is None:
             continue

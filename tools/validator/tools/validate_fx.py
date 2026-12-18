@@ -17,7 +17,7 @@ import re
 
 from validate_skjema import _linje, _tabell, _toppfelt
 
-EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips"}
+EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips", "foam", "smoke", "smoke_thin"}
 FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
 SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align"}
 DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}

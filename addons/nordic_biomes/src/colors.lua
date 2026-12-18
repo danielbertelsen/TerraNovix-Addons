@@ -1,0 +1,17 @@
+-- Biomfarger (API 1.175): en faktor på fargen til gress og løv med fargeprofil i hvert biom. Spillet blander glatt
+-- mellom biomene. Hvit (#ffffff) er nøytral.
+local P = "nordic_biomes:"
+for id, color in pairs({
+  vidda = "#d8d0a8",                  -- brunt og gulgrått av lav og lyng
+  bog = "#b8b88a",                    -- gulgrønn myr
+  highlands = "#c4ccc0",              -- gråblått høyfjell
+  mountain_plateau = "#ccd0b8",
+  pine_heath = "#e8e0b8",             -- tørr furumo
+  bilberry_spruce_forest = "#b8d8b0", -- dyp, mørk granskog
+  birch_hillside = "#e0f0c0",         -- lys bjørkeli
+  oak_grove = "#d0e8b8",
+  hay_meadow = "#fff4b0",             -- gyllen slåtteeng
+  hill_pasture = "#f0f4c8",
+}) do
+  tnx.register_biome_color({ id = P .. id, color = color })
+end

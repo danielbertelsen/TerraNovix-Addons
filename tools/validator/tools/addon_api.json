@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 168
+  "minor": 176
  },
  "functions": {
   "register_animation": {
@@ -189,6 +189,16 @@
    "register": false,
    "run": true,
    "signature": "atmosphere.watches()"
+  },
+  "register_attach_points": {
+   "register": true,
+   "run": false,
+   "signature": "register_attach_points(definition)"
+  },
+  "curves.attach_points": {
+   "register": false,
+   "run": true,
+   "signature": "curves.attach_points(x, y, z)"
   },
   "multiblock.plan": {
    "register": false,
@@ -1210,6 +1220,16 @@
    "run": false,
    "signature": "register_climate(definition)"
   },
+  "register_season_profile": {
+   "register": true,
+   "run": false,
+   "signature": "register_season_profile(definition)"
+  },
+  "register_biome_color": {
+   "register": true,
+   "run": false,
+   "signature": "register_biome_color(definition)"
+  },
   "register_mob": {
    "register": true,
    "run": false,
@@ -1604,6 +1624,66 @@
    "register": false,
    "run": true,
    "signature": "grid.repair(x, y, z)"
+  },
+  "grid.set_ports": {
+   "register": false,
+   "run": true,
+   "signature": "grid.set_ports(x, y, z, ports)"
+  },
+  "grid.link": {
+   "register": false,
+   "run": true,
+   "signature": "grid.link(id, spec)"
+  },
+  "grid.unlink": {
+   "register": false,
+   "run": true,
+   "signature": "grid.unlink(id)"
+  },
+  "grid.links": {
+   "register": false,
+   "run": true,
+   "signature": "grid.links([filter])"
+  },
+  "register_transformer": {
+   "register": true,
+   "run": false,
+   "signature": "register_transformer(definition)"
+  },
+  "grid.transformer": {
+   "register": false,
+   "run": true,
+   "signature": "grid.transformer(x, y, z)"
+  },
+  "grid.transformers": {
+   "register": false,
+   "run": true,
+   "signature": "grid.transformers([filter])"
+  },
+  "grid.set_voltage": {
+   "register": false,
+   "run": true,
+   "signature": "grid.set_voltage(x, y, z, voltage)"
+  },
+  "register_grid_node_type": {
+   "register": true,
+   "run": false,
+   "signature": "register_grid_node_type(definition)"
+  },
+  "bind_grid_node": {
+   "register": true,
+   "run": false,
+   "signature": "bind_grid_node(binding)"
+  },
+  "grid.node_types": {
+   "register": true,
+   "run": true,
+   "signature": "grid.node_types([mod])"
+  },
+  "grid.set_variant": {
+   "register": false,
+   "run": true,
+   "signature": "grid.set_variant(x, y, z, block [, player])"
   },
   "hud.set": {
    "register": false,
@@ -3167,6 +3247,9 @@
   "grid_merged",
   "grid_overloaded",
   "grid_overload_ended",
+  "grid_link_removed",
+  "grid_edge_overloaded",
+  "grid_edge_overload_ended",
   "grid_leak_started",
   "fluid_phase_changed",
   "order_done",
@@ -3489,7 +3572,21 @@
   "mob_pack_hunt",
   "mob_tame",
   "machine_fluid_tanks",
-  "bucket_pickup"
+  "bucket_pickup",
+  "grid_conveyors",
+  "shared_resources",
+  "block_conveyor",
+  "grid_node_ports",
+  "grid_node_power",
+  "grid_links",
+  "grid_edge_limits",
+  "curve_event_blocks",
+  "grid_transformers",
+  "grid_voltages",
+  "attach_points",
+  "grid_node_types",
+  "grid_variant_swap",
+  "curve_groups"
  ],
  "permissions": [
   "world.edit",
@@ -3509,6 +3606,11 @@
   "world.set_block": "world.edit",
   "world.dig": "world.edit",
   "grid.repair": "world.edit",
+  "grid.set_ports": "world.edit",
+  "grid.set_variant": "world.edit",
+  "grid.link": "world.edit",
+  "grid.set_voltage": "world.edit",
+  "grid.unlink": "world.edit",
   "build.place": "world.edit",
   "world.move_region": "world.edit",
   "subgrids.assemble": "world.edit",

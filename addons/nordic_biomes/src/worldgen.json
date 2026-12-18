@@ -4241,7 +4241,7 @@
         0,
         1
       ],
-      "rarity": 0.05,
+      "rarity": 0.85,
       "scale": 0.002,
       "height": {
         "base": 10,
@@ -4292,7 +4292,8 @@
           "structure": "nordic_biomes:mountain_birch",
           "per4096": 5
         }
-      ]
+      ],
+      "priority": 5
     }
   ],
   "biome_options": [

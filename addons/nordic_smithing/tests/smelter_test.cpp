@@ -280,10 +280,10 @@ int main(int argc, char **argv) {
 		CHECK_MSG(has(a.canvas, "m_iron"), a.canvas);
 		CHECK(press("tank", 60, 185)); // the bottom of the tank: the iron layer
 		a = actions();
-		CHECK_MSG(a.given["base:iron_ingot"] == 1, std::to_string(a.given["base:iron_ingot"]));
+		CHECK_MSG(a.given["base:iron_ingot"] == 0, std::to_string(a.given["base:iron_ingot"])); // clicking the tank casts nothing (0.8.2)
 		CHECK(press("cast_all"));
 		a = actions();
-		CHECK_MSG(a.given["base:iron_ingot"] == 8, std::to_string(a.given["base:iron_ingot"])); // 6 ore = 9 units, 1 already cast
+		CHECK_MSG(a.given["base:iron_ingot"] == 9, std::to_string(a.given["base:iron_ingot"])); // 6 ore = 9 units
 		errs = errors();
 		CHECK_MSG(errs.empty(), errs);
 	}

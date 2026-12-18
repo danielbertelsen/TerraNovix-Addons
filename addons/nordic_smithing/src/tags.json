@@ -1,7 +1,28 @@
 {
   "tags": {
-    "nordic_smithing:smeltable": ["base:iron_ore", "base:copper_ore", "base:gold_ore", "base:iron_ingot", "base:copper_ingot", "base:gold_ingot"],
-    "nordic_smithing:raw_ore": ["base:iron_ore", "base:copper_ore", "base:gold_ore"],
-    "nordic_smithing:ingots": ["base:iron_ingot", "base:copper_ingot", "base:gold_ingot"]
+    "nordic_smithing:smeltable": [
+      "base:iron_ore",
+      "base:copper_ore",
+      "base:gold_ore",
+      "base:iron_ingot",
+      "base:copper_ingot",
+      "base:gold_ingot",
+      "nordic_smithing:coke",
+      "nordic_smithing:steel_ingot"
+    ],
+    "nordic_smithing:raw_ore": [
+      "base:iron_ore",
+      "base:copper_ore",
+      "base:gold_ore"
+    ],
+    "nordic_smithing:ingots": [
+      "base:iron_ingot",
+      "base:copper_ingot",
+      "base:gold_ingot",
+      "nordic_smithing:steel_ingot"
+    ],
+    "nordic_smithing:steel_ingots": [
+      "nordic_smithing:steel_ingot"
+    ]
   }
 }

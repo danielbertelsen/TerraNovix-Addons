@@ -12,6 +12,7 @@
 local metals = require("metals")
 local tank = require("tank")
 local liquid = require("liquid")
+local alloys = require("alloys")
 
 local P = "nordic_smithing:"
 local ID = P .. "smelter"
@@ -74,7 +75,7 @@ local function melt(id, time, inputs, metal, units)
     tnx.register_machine_recipe({ id = id, machine = ID, time = time, inputs = inputs })
 end
 for _, m in ipairs(metals.list) do
-    melt(P .. "smelt_" .. m.id, 8, { [m.raw] = 2 }, m.id, 3)
+    if m.raw then melt(P .. "smelt_" .. m.id, 8, { [m.raw] = 2 }, m.id, 3) end
     if m.crushed then melt(P .. "smelt_crushed_" .. m.id, 4, { [m.crushed] = 1 }, m.id, 1) end
     melt(P .. "smelt_ingot_" .. m.id, 3, { [m.ingot] = 1 }, m.id, 1)
 end
@@ -144,6 +145,7 @@ tnx.on("machine_done", function(e)
     local r = M.melts[e.recipe]
     if not r then return end
     tank.add(e.x, e.y, e.z, r.metal, r.units * (e.count or 1))
+    M.mix(e.x, e.y, e.z)
     M.gate(e.x, e.y, e.z)
 end)
 
@@ -155,6 +157,37 @@ function M.cast(player, x, y, z, metal, n)
     if got > 0 then tnx.inventory.give(player, m.ingot, got) end
     M.gate(x, y, z)
     return got
+end
+
+-- Mixes alloys in the tank by themselves: as long as the tank holds the parts of an alloy (and the coke it needs is in the
+-- input), the parts become the alloy. Gives how many mixes were made.
+function M.mix(x, y, z)
+    local made = 0
+    for _ = 1, 16 do
+        local did = false
+        for _, a in ipairs(alloys.list) do
+            local have = tank.get(x, y, z)
+            local ok = true
+            for metal, n in pairs(a.parts) do
+                if (have[metal] or 0) < n then ok = false end
+            end
+            if ok and a.item then
+                local info = tnx.machines.info(x, y, z)
+                local b = info and info.buffers and info.buffers[a.item]
+                if not b or b.amount < 1 then ok = false end
+            end
+            if ok then
+                for metal, n in pairs(a.parts) do tank.take(x, y, z, metal, n) end
+                if a.item then tnx.machines.extract(x, y, z, a.item, 1) end
+                tank.add(x, y, z, a.id, a.units)
+                did = true
+                made = made + 1
+            end
+        end
+        if not did then break end
+    end
+    if made > 0 then M.gate(x, y, z) end
+    return made
 end
 
 -- Structures already in a world that was loaded give no formed event: size them once the world is running.

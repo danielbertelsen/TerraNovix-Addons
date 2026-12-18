@@ -7,6 +7,163 @@
       "texture": "nordic_smithing:ingot_mould",
       "stack": 16
     },
-    {"id": "nordic_smithing:liquid_fuel", "inventory": "none", "color": "#ff6a1a", "texture": "nordic_smithing:ingot_mould", "stack": 1}
-  ]
+    {
+      "id": "nordic_smithing:liquid_fuel",
+      "inventory": "none",
+      "color": "#ff6a1a",
+      "texture": "nordic_smithing:ingot_mould",
+      "stack": 1
+    },
+    {
+      "id": "nordic_smithing:bronze_ingot",
+      "category": "nordic_smithing:smithing",
+      "color": "#d9a05a",
+      "stack": 64
+    },
+    {
+      "id": "nordic_smithing:brass_ingot",
+      "category": "nordic_smithing:smithing",
+      "color": "#e8c25a",
+      "stack": 64
+    },
+    {
+      "id": "nordic_smithing:coke",
+      "category": "nordic_smithing:smithing",
+      "color": "#3a3633",
+      "stack": 64
+    },
+    {
+      "id": "nordic_smithing:bronze_helmet",
+      "category": "combat",
+      "color": "#d9a05a",
+      "icon": "generic",
+      "equip": "head",
+      "armor": 1,
+      "worn": {
+        "color": "#d9a05a"
+      }
+    },
+    {
+      "id": "nordic_smithing:bronze_chestplate",
+      "category": "combat",
+      "color": "#d9a05a",
+      "icon": "generic",
+      "equip": "chest",
+      "armor": 3,
+      "worn": {
+        "color": "#d9a05a"
+      }
+    },
+    {
+      "id": "nordic_smithing:bronze_leggings",
+      "category": "combat",
+      "color": "#d9a05a",
+      "icon": "generic",
+      "equip": "legs",
+      "armor": 2,
+      "worn": {
+        "color": "#d9a05a"
+      }
+    },
+    {
+      "id": "nordic_smithing:bronze_boots",
+      "category": "combat",
+      "color": "#d9a05a",
+      "icon": "generic",
+      "equip": "feet",
+      "armor": 1,
+      "worn": {
+        "color": "#d9a05a",
+        "parts": [
+          "leg_r",
+          "leg_l"
+        ]
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_helmet",
+      "category": "combat",
+      "color": "#c4ccd6",
+      "icon": "generic",
+      "equip": "head",
+      "armor": 3,
+      "worn": {
+        "color": "#c4ccd6"
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_chestplate",
+      "category": "combat",
+      "color": "#c4ccd6",
+      "icon": "generic",
+      "equip": "chest",
+      "armor": 5,
+      "worn": {
+        "color": "#c4ccd6"
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_leggings",
+      "category": "combat",
+      "color": "#c4ccd6",
+      "icon": "generic",
+      "equip": "legs",
+      "armor": 4,
+      "worn": {
+        "color": "#c4ccd6"
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_boots",
+      "category": "combat",
+      "color": "#c4ccd6",
+      "icon": "generic",
+      "equip": "feet",
+      "armor": 2,
+      "worn": {
+        "color": "#c4ccd6",
+        "parts": [
+          "leg_r",
+          "leg_l"
+        ]
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_ingot",
+      "category": "nordic_smithing:smithing",
+      "color": "#c4ccd6",
+      "stack": 64
+    }
+  ],
+  "tool_materials": {
+    "nordic_smithing:bronze": {
+      "weight": 1.3,
+      "ingredient": "nordic_smithing:bronze_ingot",
+      "tier": 2,
+      "speed": 5.5,
+      "durability": 200,
+      "attack": 1.8,
+      "color": "#d9a05a",
+      "repair": "nordic_smithing:bronze_ingot",
+      "time": 1.8,
+      "needs": [
+        "smithing"
+      ]
+    },
+    "nordic_smithing:steel": {
+      "weight": 1.5,
+      "ingredient": "#nordic_smithing:steel_ingots",
+      "tier": 3,
+      "speed": 7.5,
+      "durability": 500,
+      "attack": 2.5,
+      "color": "#c4ccd6",
+      "repair": "#nordic_smithing:steel_ingots",
+      "time": 2.5,
+      "needs": [
+        "smithing",
+        "forge"
+      ]
+    }
+  }
 }

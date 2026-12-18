@@ -11,6 +11,13 @@ local KIND = { [smelter.ITEM_HATCH] = "item", [smelter.FUEL_HATCH] = "fuel", [sm
 
 local H = {}
 
+-- In creative nothing is used up (the stack or the bucket stays in the hand). The world rule `mode` decides; a player's own
+-- `gamemode` command is not visible to Lua yet.
+local function creative()
+    local ok, mode = pcall(function() return tnx.rules.get("mode") end)
+    return ok and mode == "creative"
+end
+
 -- The controller a hatch at (x, y, z) belongs to: { x, y, z } or nil when the smelter is not built.
 function H.controller(x, y, z)
     for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do
@@ -28,7 +35,7 @@ local function put(player, c, kind, held)
     local ok, r = pcall(tnx.machines.insert, c.x, c.y, c.z, held.item, held.count or 1) -- an item no buffer takes is an error
     local n = ok and tonumber(r) or 0
     if n <= 0 then return kind == "fuel" and "fuel_full" or "not_smeltable" end
-    tnx.inventory.take(player, held.item, n)
+    if not creative() then tnx.inventory.take(player, held.item, n) end
     return nil
 end
 
@@ -43,7 +50,7 @@ local function pour(player, c, held)
         return info and info.buffers and info.buffers[f.fluid] and "fuel_tank_full" or "not_fuel_fluid"
     end
     if did < f.amount - 1e-9 then liquid.take(c.x, c.y, c.z, f.fluid, did); return "fuel_tank_full" end
-    if not tnx.inventory.empty_held(player, f.fluid) then liquid.take(c.x, c.y, c.z, f.fluid, did); return "need_bucket" end
+    if not creative() and not tnx.inventory.empty_held(player, f.fluid) then liquid.take(c.x, c.y, c.z, f.fluid, did); return "need_bucket" end
     return nil
 end
 
@@ -68,7 +75,7 @@ tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
     if elapsed < 1 then return end
     elapsed = 0
-    for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do liquid.feed(s.x, s.y, s.z) end
+    for _, s in ipairs(tnx.multiblock.list(smelter.ID)) do liquid.feed(s.x, s.y, s.z); smelter.mix(s.x, s.y, s.z) end -- coke put in later also makes steel
 end)
 
 tnx.on("world_stopping", function() elapsed = 0 end)

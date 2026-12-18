@@ -64,7 +64,19 @@ function T.clear(x, y, z)
     return was
 end
 
+-- The metal the faucet pours when it can (the player picks it in the window); nil = the one there is most of.
+local picks
+local function all_picks()
+    if not picks then picks = tnx.data.get("picks") or {} end
+    return picks
+end
+function T.preferred(x, y, z) return all_picks()[key(x, y, z)] end
+function T.prefer(x, y, z, metal)
+    all_picks()[key(x, y, z)] = metal
+    tnx.data.set("picks", picks)
+end
+
 -- A new world: read again.
-function T.reset() tanks = nil end
+function T.reset() tanks, picks = nil, nil end
 
 return T

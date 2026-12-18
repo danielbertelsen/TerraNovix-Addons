@@ -24,7 +24,7 @@ local blocks = {}
 tnx = {
     register_multiblock = function() end, register_machine = function(d) tnx.machine_def = d end,
     register_machine_recipe = function(r) tnx.recipes = tnx.recipes or {}; tnx.recipes[#tnx.recipes + 1] = r end,
-    register_fluid = function() end, register_extension_point = function() end,
+    register_fluid = function() end, register_item = function() end, register_extension_point = function() end,
     add_to_tag = function() end, log = function() end,
     mods = { is_loaded = function() return false end }, extensions = { list = function() return {} end },
     on = function(name, fn) handlers[name] = handlers[name] or {}; table.insert(handlers[name], fn) end,
@@ -62,7 +62,7 @@ local build = require("smelter_build")
 local tank = require("tank")
 
 -- recipes: raw 2 -> 3, ingot 1 -> 1, only inputs (the tank is the output)
-check(#tnx.recipes == 6, "seks oppskrifter uten Ores (malm og barre for jern, kobber, gull), fikk " .. #tnx.recipes)
+check(#tnx.recipes == 9, "ni oppskrifter uten Ores (malm og barre for jern, kobber, gull, pluss barrene til bronse, messing og stål), fikk " .. #tnx.recipes)
 for _, r in ipairs(tnx.recipes) do check(r.outputs == nil, r.id .. " har bare inputs") end
 check(smelter.melts["nordic_smithing:smelt_iron"].units == 3 and smelter.melts["nordic_smithing:smelt_ingot_iron"].units == 1, "malm gir 3, barre 1")
 check(tnx.machine_def.drives[1].kind == "fuel" and tnx.machine_def.groups["nordic_smithing:fuel"] == 16, "brenseldrift og brenselgruppe")
@@ -110,13 +110,28 @@ check(layer and layer.tip == "nordic_smithing.smelter.tip_iron" and layer.tip_ar
 check(canvas and canvas.shapes[1].tip == "nordic_smithing.smelter.tip_room" and canvas.shapes[1].tip_args.free ~= nil, "hover over tom del av tanken viser ledig plass")
 check(layer ~= nil, "jern er et lag i tanken")
 
--- casting: one ingot by clicking the layer, everything with the button; the machine starts again
+-- casting: clicking the tank does nothing (0.8.2); everything with the button; the machine starts again
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "tank", shape = "m_iron" })
-check(given["base:iron_ingot"] == 1 and tank.get(1, 2, 3).iron == 126, "klikk på jern støper én barre")
+check(given["base:iron_ingot"] == nil and tank.get(1, 2, 3).iron == 127, "klikk på tanken støper ingenting")
 check(configured[#configured].enabled == false, "fortsatt ikke plass til en smelting (3)")
+-- 0.9.0: a click on a layer picks what the faucet pours; steel is mixed from 4 iron and 1 coal
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "tank", shape = "m_copper" })
+check(tank.preferred(1, 2, 3) == "copper" and given["base:copper_ingot"] == nil and tank.get(1, 2, 3).copper == 1, "klikk på et lag velger metallet kranen heller (støper ingenting)")
+check(require("casting").pick(tank.get(1, 2, 3), "copper") == "copper" and require("casting").pick(tank.get(1, 2, 3), "tin") == "iron", "valgt metall brukes når tanken har det, ellers mest av")
+tnx.machines.extract = function(x, y, z, id, n) machine.buffers[id].amount = machine.buffers[id].amount - n; return n end
+local smelter = require("smelter")
+check(smelter.mix(1, 2, 3) == 0 and tank.get(1, 2, 3).steel == nil, "uten koks blir jern ikke til stål")
+machine.buffers["nordic_smithing:coke"] = { amount = 1, capacity = 16, group = "#nordic_smithing:smeltable" }
+tank.add(1, 2, 3, "copper", 2)
+tank.add(1, 2, 3, "tin", 1)
+check(smelter.mix(1, 2, 3) == 2 and tank.get(1, 2, 3).bronze == 4 and tank.get(1, 2, 3).copper == nil, "3 kobber + 1 tinn blandes til 4 bronse av seg selv")
+check(tank.get(1, 2, 3).steel == 4 and tank.get(1, 2, 3).iron == 123 and machine.buffers["nordic_smithing:coke"].amount == 0, "med koks i inngangen: 4 jern + 1 koks gir 4 stål")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "cast_all" })
+check(given["base:iron_ingot"] == 123 and given["nordic_smithing:steel_ingot"] == 4 and given["nordic_smithing:bronze_ingot"] == 4, "støp alt gir også stålbarrer")
+tank.add(1, 2, 3, "iron", 4)
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "cast_all" })
 check(configured[#configured].enabled == true, "plass i tanken igjen: maskinen går")
-check(given["base:iron_ingot"] == 127 and given["base:copper_ingot"] == 1 and next(tank.get(1, 2, 3)) == nil, "støp alt tømmer tanken til barrer")
+check(given["base:iron_ingot"] == 127 and next(tank.get(1, 2, 3)) == nil, "støp alt tømmer tanken til barrer")
 
 -- nothing changed: no redraw; a change redraws
 local n = #opened
@@ -279,6 +294,39 @@ check(given["tnx:lava"] == nil and given["nordic_smithing:liquid_fuel"] == nil a
 tnx.players.list = function() return { { id = 7, x = 40, y = 2, z = 3, frame = 0 } } end
 fire("tick", { dt = 0.6 })
 check(#closed >= 1, "vinduet lukkes når spilleren går")
+
+
+-- 0.8.2: in creative nothing is used up (bucket and stacks stay in the hand)
+tnx.rules = { get = function(name) return name == "mode" and "creative" or nil end }
+local took = 0
+tnx.inventory.take = function() took = took + 1 end
+tnx.inventory.held = function() return { item = "base:coal", count = 3 } end
+local before = #emptied
+machine.buffers["tnx:lava"].amount = 0
+fire("block_used", { player = 7, block = "nordic_smithing:liquid_fuel_hatch", x = 7, y = 2, z = 3, frame = 0, item = "base:bucket_lava" })
+check(#emptied == before and machine.buffers["tnx:lava"].amount == 1, "kreativ: lavabøtta beholdes, tanken fylles")
+fire("block_used", { player = 7, block = "nordic_smithing:fuel_hatch", x = 6, y = 2, z = 3, frame = 0, item = "base:coal" })
+check(took == 0, "kreativ: kull og malm brukes ikke opp i luka")
+tnx.rules = { get = function() return "survival" end }
+fire("block_used", { player = 7, block = "nordic_smithing:fuel_hatch", x = 6, y = 2, z = 3, frame = 0, item = "base:coal" })
+check(took == 1, "survival: stabelen tas fra hånda")
+
+-- 0.10.0: the grindstone grinds a worn tool back with an ingot of its metal
+local grind = require("grindstone")
+check(grind.material("nordic_smithing:bronze_pickaxe") and grind.material("base:iron_sword") and not grind.material("nordic_smithing:bronze_helmet")
+      and not grind.material("base:iron_pickaxe_head"), "slipebenken kjenner verktøy av metall, ikke rustning eller hoder")
+local held, ingots, setdata, taken = { item = "nordic_smithing:steel_axe", count = 1, data = { wear = 300, handle = "x" } }, { ["nordic_smithing:steel_ingot"] = 0 }, nil, 0
+tnx.inventory.held = function() return held end
+tnx.inventory.count = function(p, id) return ingots[id] or 0 end
+tnx.inventory.take = function() taken = taken + 1 end
+tnx.inventory.set_held_data = function(p, d) setdata = d end
+check(grind.use(7) == "no_ingot" and setdata == nil, "uten barre slipes ingenting")
+ingots["nordic_smithing:steel_ingot"] = 2
+check(grind.use(7) == "ground" and taken == 1 and setdata.wear == 175 and setdata.handle == "x", "en barre gir en fjerdedel av levetiden tilbake og beholder resten av dataene")
+held.data = { wear = 0 }
+check(grind.use(7) == "fine", "et uslitt verktøy slipes ikke")
+held = { item = "base:stone", count = 1 }
+check(grind.use(7) == "no_tool", "andre ting slipes ikke")
 
 print(fails == 0 and "test_window: alt ok" or ("test_window: " .. fails .. " feil"))
 if fails > 0 then error("test_window feilet") end

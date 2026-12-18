@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "itemcat.nordic_logistics.logistics": "Logistikk",
+    "nordic_logistics.filter_set": "Filter satt: bare {item} slipper gjennom",
+    "nordic_logistics.filter_cleared": "Filter fjernet: alt slipper gjennom",
+    "nordic_logistics.filter_hint": "Høyreklikk med en gjenstand i hånden for å filtrere på den; med tom hånd fjernes filteret",
+    "nordic_logistics.no_filter_here": "Denne blokka har ikke filter",
+    "nordic_logistics.filter_usage": "Bruk: /nl_filter x y z [gjenstand]  (uten gjenstand fjernes filteret)",
+    "block.nordic_logistics.vacuum_pipe": "Vakuumrør",
+    "block.nordic_logistics.extractor": "Uttrekker",
+    "block.nordic_logistics.inserter": "Innsetter",
+    "block.nordic_logistics.sorter": "Sorterer",
+    "block.nordic_logistics.crate": "Lagerkasse",
+    "block.nordic_logistics.belt": "Transportbånd",
+    "block.nordic_logistics.belt_fast": "Raskt transportbånd",
+    "block.nordic_logistics.belt_junction": "Bånd-knutepunkt"
+  }
+}

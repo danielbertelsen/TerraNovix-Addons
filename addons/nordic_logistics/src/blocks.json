@@ -1,0 +1,145 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_logistics:vacuum_pipe",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#9aa3ad",
+      "shape": "boxes",
+      "connects": {
+        "sides": 6,
+        "to": [
+          "self",
+          "grid"
+        ],
+        "post": [
+          0.3,
+          0.3,
+          0.3,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "arm": [
+          0.35,
+          0.35,
+          0.0,
+          0.65,
+          0.65,
+          0.5
+        ]
+      },
+      "textures": {
+        "all": "nordic_logistics:vacuum_pipe"
+      }
+    },
+    {
+      "id": "nordic_logistics:extractor",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#c07a30",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:extractor"
+      }
+    },
+    {
+      "id": "nordic_logistics:inserter",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#3a8a5a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:inserter"
+      }
+    },
+    {
+      "id": "nordic_logistics:sorter",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#6a5ab0",
+      "shape": "cube",
+      "rotates": true,
+      "textures": {
+        "front": "nordic_logistics:sorter_front",
+        "all": "nordic_logistics:sorter"
+      }
+    },
+    {
+      "id": "nordic_logistics:crate",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#8a6a3a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:crate"
+      }
+    },
+    {
+      "id": "nordic_logistics:belt",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#2c2c2c",
+      "shape": "cube",
+      "rotates": true,
+      "conveyor": {
+        "speed": 1.5
+      },
+      "textures": {
+        "top": "nordic_logistics:belt_top",
+        "front": "nordic_logistics:belt_front",
+        "all": "nordic_logistics:belt"
+      }
+    },
+    {
+      "id": "nordic_logistics:belt_fast",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#3a2c2c",
+      "shape": "cube",
+      "rotates": true,
+      "conveyor": {
+        "speed": 3.0
+      },
+      "textures": {
+        "top": "nordic_logistics:belt_fast_top",
+        "front": "nordic_logistics:belt_front",
+        "all": "nordic_logistics:belt"
+      }
+    },
+    {
+      "id": "nordic_logistics:belt_junction",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#505a66",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:belt_junction"
+      }
+    }
+  ]
+}

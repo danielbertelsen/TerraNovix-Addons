@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "itemcat.nordic_logistics.logistics": "Logistics",
+    "nordic_logistics.filter_set": "Filter set: only {item} passes",
+    "nordic_logistics.filter_cleared": "Filter cleared: everything passes",
+    "nordic_logistics.filter_hint": "Right-click with an item in hand to filter on it; with an empty hand to clear the filter",
+    "nordic_logistics.no_filter_here": "This block has no filter",
+    "nordic_logistics.filter_usage": "Usage: /nl_filter x y z [item]  (no item clears the filter)",
+    "block.nordic_logistics.vacuum_pipe": "Vacuum Pipe",
+    "block.nordic_logistics.extractor": "Extractor",
+    "block.nordic_logistics.inserter": "Inserter",
+    "block.nordic_logistics.sorter": "Sorter",
+    "block.nordic_logistics.crate": "Logistics Crate",
+    "block.nordic_logistics.belt": "Conveyor Belt",
+    "block.nordic_logistics.belt_fast": "Fast Conveyor Belt",
+    "block.nordic_logistics.belt_junction": "Belt Junction"
+  }
+}

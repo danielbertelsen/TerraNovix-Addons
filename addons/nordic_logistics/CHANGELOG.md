@@ -1,0 +1,8 @@
+# Nordic Logistics: endringer
+
+## 0.3.0 (krever API 1.171, core 0.36.0)
+Steg 0–2 i én utgivelse.
+- **Steg 0, oppsett:** addonen bruker de felles standardressursene `tnx:items` (API 1.169), så rør og bånd kobles til andre addons' maskiner, kister og tanker uten avhengighet. Avhenger av `base` og `nordic_machines` (rørdeler, tannhjul og plater bestilles derfra). Data genereres av `tools/lag_data.py`. Test: `tests/kjor_tester.sh <terranovix-checkout>` (ekte motor, ingen Godot).
+- **Steg 1, vakuumrør:** vakuumrør (kobler på seks sider og mot alle noder med port, 32 gjenstander/s), uttrekker (tar fra kister og ovner ved siden av), innsetter (legger i kister og ovner), sorterer (enveis, snur med blokka; høyreklikk med en gjenstand i hånden slipper bare den gjennom, tom hånd fjerner filteret) og lagerkasse (512 i 8 slag). `/nl_filter x y z [gjenstand]` setter filter på de andre blokkene. Tingene går umiddelbart (ingen «på vei»).
+- **Steg 2, bånd:** transportbånd (8/s, 1,5 blokker/s) og raskt bånd (16/s, 3 blokker/s): rettede ledere som fører fra det som står bak til det som står foran, i rad uten forsinkelse, kan stå side om side uten å blande seg, svinger ved at ett peker inn i siden av neste, og flytter spillere, dyr og gjenstander som står oppå. Rullende overflate og kasser tegnes av spillet (`belt_view`). Knutepunkt (`belt_junction`) deler ett bånd i flere eller slår flere sammen. Ikke med ennå: stigende bånd (bånd er vannrette), sving som egen blokk.
+- Ikke spilltestet visuelt (seks-siders rørtilkobling og båndtegning kjører i Godot); motortesten dekker nett, filter og retning.

@@ -1,0 +1,168 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_logistics:vacuum_pipe",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "base:glass",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:vacuum_pipe",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_logistics:extractor",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:extractor",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:inserter",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        },
+        {
+          "item": "base:stick",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:inserter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:sorter",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:sorter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:crate",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:chest",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:crate",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:belt",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:leather",
+          "count": 3
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:belt",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_logistics:belt_fast",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_logistics:belt",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:belt_fast",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_logistics:belt_junction",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 3
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:belt_junction",
+        "count": 1
+      }
+    }
+  ]
+}

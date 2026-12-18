@@ -1,0 +1,21 @@
+-- Vacuum pipes for items. A pipe is a conductor in tnx:items; the net hands things from sources to receivers at once
+-- (a vacuum pipe is instant, nothing is "on its way"). `connects` in blocks.json makes the pipe look joined on six sides.
+local R = "tnx:items"
+
+-- 32 items/s through a pipe (the weakest block of a net sets how much the whole net moves).
+tnx.register_grid_node({ block = "nordic_logistics:vacuum_pipe", resource = R, role = "conductor", rate = 32 })
+
+-- Extractor: pulls from a chest or furnace next to it into the net (container = "in"). Low priority, so the net empties it.
+tnx.register_grid_node({ block = "nordic_logistics:extractor", resource = R, role = "storage", rate = 8, capacity = 16, slots = 2,
+                         container = "in" })
+
+-- Inserter: puts net items into a chest or furnace next to it (container = "out"). High priority, so it fills first.
+tnx.register_grid_node({ block = "nordic_logistics:inserter", resource = R, role = "storage", rate = 8, capacity = 16, slots = 2,
+                         container = "out" })
+
+-- Sorter: a one-way valve (in at the back, out at the front, turns with the block) that lets through what its filter allows.
+tnx.register_grid_node({ block = "nordic_logistics:sorter", resource = R, role = "valve", rate = 16,
+                         ports = { south = "in", north = "out" }, rotates = true })
+
+-- Crate: stores up to 512 things in 8 kinds; a high-priority crate with a filter pulls its items out of the others.
+tnx.register_grid_node({ block = "nordic_logistics:crate", resource = R, role = "storage", rate = 16, capacity = 512, slots = 8 })

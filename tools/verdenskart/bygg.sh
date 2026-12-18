@@ -23,8 +23,9 @@ bygg() { # kilde objekt
 }
 
 jobber=$(nproc)
-for s in "$N"/src/core/*.cpp "$N"/src/core/mod/*.cpp "$N"/lua/*.c; do
-	d=$(basename "$(dirname "$s")"); b=$(basename "$s"); o="$OBJ/$d.${b%.*}.o"
+# Alle .cpp under core (core/mod har undermapper fra TerraNovix PR 390) og Lua-kjernen.
+for s in $(find "$N/src/core" -name '*.cpp' | sort) "$N"/lua/*.c; do
+	r=${s#"$N"/}; r=${r//\//.}; o="$OBJ/${r%.*}.o"
 	bygg "$s" "$o" &
 	while [ "$(jobs -rp | wc -l)" -ge "$jobber" ]; do sleep 0.2; done
 done

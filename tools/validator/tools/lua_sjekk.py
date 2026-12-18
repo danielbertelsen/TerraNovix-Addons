@@ -222,6 +222,6 @@ def id_sjekk(toks, f, modid):
                 elif dyp == 1 and toks[j][0] == "name" and toks[j][1] == "shared" and j + 2 < n and toks[j + 1][1] == "=" and toks[j + 2][1] == "true":
                     delt = True  # API 1.122: register_fluid med shared = true har en id i et felles navnerom (metal:iron)
                 j += 1
-            if delt and toks[i + 2][1] == "register_fluid":
+            if delt and toks[i + 2][1] in ("register_fluid", "register_resource"):  # API 1.169: delte ressurser (logistics:steam)
                 funn = funn[:start] + [x for x in funn[start:] if "ugyldige tegn" in x[3]]
     return funn

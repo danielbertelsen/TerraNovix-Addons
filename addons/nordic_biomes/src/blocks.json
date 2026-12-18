@@ -27,7 +27,8 @@
       "transparent": "cutout",
       "flammable": 60,
       "burn": 45,
-      "tint": "#85a574"
+      "tint": "#85a574",
+      "season": "evergreen"
     },
     {
       "id": "nordic_biomes:pine_planks",
@@ -68,7 +69,8 @@
       "transparent": "cutout",
       "tint": "#9ebd62",
       "flammable": 60,
-      "burn": 45
+      "burn": 45,
+      "season": "deciduous"
     },
     {
       "id": "nordic_biomes:birch_planks",
@@ -105,7 +107,13 @@
         "bottom": "base:dirt"
       },
       "tool": "shovel",
-      "tint": "#749454"
+      "tint": "#749454",
+      "season": {
+        "profile": "grass",
+        "faces": [
+          "top"
+        ]
+      }
     },
     {
       "id": "nordic_biomes:leaf_floor",
@@ -141,7 +149,8 @@
       "textures": {
         "all": "nordic_biomes:heather"
       },
-      "transparent": "cutout"
+      "transparent": "cutout",
+      "season": "grass"
     },
     {
       "id": "nordic_biomes:bilberry",
@@ -161,7 +170,8 @@
             "max": 2
           }
         ]
-      }
+      },
+      "season": "grass"
     },
     {
       "id": "nordic_biomes:hazel",
@@ -171,7 +181,8 @@
       "textures": {
         "all": "nordic_biomes:hazel"
       },
-      "transparent": "cutout"
+      "transparent": "cutout",
+      "season": "deciduous"
     },
     {
       "id": "nordic_biomes:pine_sapling",
@@ -338,7 +349,8 @@
         "all": "base:berry_bush"
       },
       "transparent": "cutout",
-      "drops": "nordic_biomes:bilberry_picked"
+      "drops": "nordic_biomes:bilberry_picked",
+      "season": "grass"
     },
     {
       "id": "nordic_biomes:pine_branch",
@@ -391,6 +403,12 @@
         "top": "nordic_biomes:meadow_turf_top",
         "side": "nordic_biomes:meadow_turf_side",
         "bottom": "base:dirt"
+      },
+      "season": {
+        "profile": "grass",
+        "faces": [
+          "top"
+        ]
       }
     },
     {
@@ -466,7 +484,8 @@
       "color": "#778950",
       "textures": {
         "all": "nordic_biomes:short_meadow_grass"
-      }
+      },
+      "season": "grass"
     },
     {
       "id": "nordic_biomes:marble",

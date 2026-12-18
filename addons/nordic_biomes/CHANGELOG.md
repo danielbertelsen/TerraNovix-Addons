@@ -1,5 +1,13 @@
 # Nordic Biomes: endringer
 
+## 0.6.0
+- Bruker API 1.175. Krever spill med API 1.175 (årstidsfarger og biomfarger fra addoner).
+- **Vidda finnes også med årstider på.** Med årstider lager generatoren ingen tundra, så vidda (som tok over tundraen) falt fra ca. 21 % til 1 % av landet. Nå har vidda egen sjeldenhet (0,85) og `priority` 5: ca. 17 % med årstider, 22 % uten (snitt av tre verdener).
+- **Frøplanter og blåbær vokser av motorens klokke** (`register_update`): motoren finner blokkene selv og regner med tiden mens chunken var ulastet eller spilleren sov. Egen tikk, kø og lagring i `tnx.data` er fjernet, og tillatelsen `data.store` trengs ikke lenger.
+- **Årstidsfarger** på bjørkeløv og hassel (løvtre), furubar (eviggrønn), lyng, blåbær, plukket blåbærlyng og lavt enggress (gress), og toppen av mosegulv og engtorv.
+- **Biomfarger** (`colors.lua`): gress og løv får egen tone i hvert addonbiom (gulere på vidda og furumoa, friskere i bjørkelia og på enga, gråere i høyfjellet).
+- Testet med den ekte generatoren (også med årstider på) og motorsjekken på core main (API 1.176), ikke spilltestet.
+
 ## 0.5.0
 - Bruker API 1.108 (huler og biomer fra addoner). Krever spill med API 1.108 og rettelsen av core-bug 203 (TerraNovix PR 368; huler med biomliste ble nesten borte og ulike etter chunk-rekkefølge).
 - **Hulepynten er data** i stedet for Lua-krok: gulv, tak og pynt står i `caves` i `worldgen.json`. Verden lages raskere (kroken kostet ca. 1,45x), og pynten følger hulene:

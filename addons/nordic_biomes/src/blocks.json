@@ -40,7 +40,11 @@
       },
       "tool": "axe",
       "flammable": 20,
-      "burn": 12
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ]
     },
     {
       "id": "nordic_biomes:birch_log",
@@ -82,7 +86,11 @@
       },
       "tool": "axe",
       "flammable": 20,
-      "burn": 12
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ]
     },
     {
       "id": "nordic_biomes:needle_floor",
@@ -551,6 +559,789 @@
         "all": "base:stone"
       },
       "tint": "#ddd5c6"
+    },
+    {
+      "id": "nordic_biomes:alder_log",
+      "shape": "rounded",
+      "color": "#5a4a3e",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:alder_bark",
+        "top": "nordic_biomes:alder_log_end",
+        "bottom": "nordic_biomes:alder_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:alder_leaves",
+      "shape": "rounded",
+      "color": "#4f7a45",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tint": "#4f7a45",
+      "season": "deciduous",
+      "drops": [
+        {
+          "item": "nordic_biomes:alder_cone",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:alder_planks",
+      "shape": "rounded",
+      "color": "#d9a878",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tint": "#d9a878"
+    },
+    {
+      "id": "nordic_biomes:alder_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:alder_cone",
+      "color": "#4f7a45",
+      "textures": {
+        "all": "nordic_biomes:alder_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:aspen_log",
+      "shape": "rounded",
+      "color": "#a8a090",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:aspen_bark",
+        "top": "nordic_biomes:aspen_log_end",
+        "bottom": "nordic_biomes:aspen_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:aspen_leaves",
+      "shape": "rounded",
+      "color": "#8fc060",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tint": "#8fc060",
+      "season": "deciduous",
+      "drops": [
+        {
+          "item": "nordic_biomes:aspen_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:aspen_planks",
+      "shape": "rounded",
+      "color": "#e8d9a8",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_pale"
+      },
+      "tint": "#e8d9a8"
+    },
+    {
+      "id": "nordic_biomes:aspen_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:aspen_seed",
+      "color": "#8fc060",
+      "textures": {
+        "all": "nordic_biomes:aspen_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:rowan_log",
+      "shape": "rounded",
+      "color": "#7a6a5a",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:rowan_bark",
+        "top": "nordic_biomes:rowan_log_end",
+        "bottom": "nordic_biomes:rowan_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:rowan_leaves",
+      "shape": "rounded",
+      "color": "#6f9a4f",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tint": "#6f9a4f",
+      "season": "deciduous",
+      "drops": [
+        {
+          "item": "nordic_biomes:rowan_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        },
+        {
+          "item": "nordic_biomes:rowan_berry",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:rowan_planks",
+      "shape": "rounded",
+      "color": "#e8b890",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tint": "#e8b890"
+    },
+    {
+      "id": "nordic_biomes:rowan_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:rowan_seed",
+      "color": "#6f9a4f",
+      "textures": {
+        "all": "nordic_biomes:rowan_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:willow_log",
+      "shape": "rounded",
+      "color": "#6b5a42",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:willow_bark",
+        "top": "nordic_biomes:willow_log_end",
+        "bottom": "nordic_biomes:willow_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:willow_leaves",
+      "shape": "rounded",
+      "color": "#9cbc5c",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tint": "#9cbc5c",
+      "season": "deciduous",
+      "drops": [
+        {
+          "item": "nordic_biomes:willow_seed",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:willow_planks",
+      "shape": "rounded",
+      "color": "#e0c890",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_pale"
+      },
+      "tint": "#e0c890"
+    },
+    {
+      "id": "nordic_biomes:willow_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:willow_seed",
+      "color": "#9cbc5c",
+      "textures": {
+        "all": "nordic_biomes:willow_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:juniper_log",
+      "shape": "rounded",
+      "color": "#8a6a50",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:juniper_bark",
+        "top": "nordic_biomes:juniper_log_end",
+        "bottom": "nordic_biomes:juniper_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:juniper_leaves",
+      "shape": "rounded",
+      "color": "#4c6a4a",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:needles"
+      },
+      "tint": "#4c6a4a",
+      "season": "evergreen",
+      "drops": [
+        {
+          "item": "nordic_biomes:juniper_berry",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:juniper_planks",
+      "shape": "rounded",
+      "color": "#c8946a",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tint": "#c8946a"
+    },
+    {
+      "id": "nordic_biomes:juniper_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:juniper_berry",
+      "color": "#4c6a4a",
+      "textures": {
+        "all": "nordic_biomes:juniper_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:larch_log",
+      "shape": "rounded",
+      "color": "#8a5a3a",
+      "hardness": 1,
+      "tool": "axe",
+      "tree": "log",
+      "flammable": 12,
+      "burn": 8,
+      "textures": {
+        "side": "nordic_biomes:larch_bark",
+        "top": "nordic_biomes:larch_log_end",
+        "bottom": "nordic_biomes:larch_log_end"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:larch_leaves",
+      "shape": "rounded",
+      "color": "#8cae5a",
+      "hardness": 0.2,
+      "tree": "leaves",
+      "transparent": "cutout",
+      "flammable": 60,
+      "burn": 45,
+      "textures": {
+        "all": "base:needles"
+      },
+      "tint": "#8cae5a",
+      "season": "deciduous",
+      "drops": [
+        {
+          "item": "nordic_biomes:larch_cone",
+          "chance": 0.05
+        },
+        {
+          "item": "base:stick",
+          "chance": 0.1
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:larch_planks",
+      "shape": "rounded",
+      "color": "#d49a68",
+      "hardness": 1,
+      "tool": "axe",
+      "category": "building",
+      "flammable": 20,
+      "burn": 12,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "tint": "#d49a68"
+    },
+    {
+      "id": "nordic_biomes:larch_sapling",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "drops": "nordic_biomes:larch_cone",
+      "color": "#8cae5a",
+      "textures": {
+        "all": "nordic_biomes:larch_sapling"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:dandelion",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f2d21c",
+      "textures": {
+        "all": "nordic_biomes:dandelion"
+      },
+      "drops": "nordic_biomes:dandelion",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:cornflower",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#3a5fd0",
+      "textures": {
+        "all": "nordic_biomes:cornflower"
+      },
+      "drops": "nordic_biomes:cornflower",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:buttercup",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f4e04a",
+      "textures": {
+        "all": "nordic_biomes:buttercup"
+      },
+      "drops": "nordic_biomes:buttercup",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:rosebay_willowherb",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#c0449c",
+      "textures": {
+        "all": "nordic_biomes:rosebay_willowherb"
+      },
+      "drops": "nordic_biomes:rosebay_willowherb",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:thistle",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#a04cb0",
+      "textures": {
+        "all": "nordic_biomes:thistle"
+      },
+      "drops": "nordic_biomes:thistle",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:wood_anemone",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f6f6f2",
+      "textures": {
+        "all": "nordic_biomes:wood_anemone"
+      },
+      "drops": "nordic_biomes:wood_anemone",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:lily_of_the_valley",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f4f6f0",
+      "textures": {
+        "all": "nordic_biomes:lily_of_the_valley"
+      },
+      "drops": "nordic_biomes:lily_of_the_valley",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:marsh_marigold",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f4cc14",
+      "textures": {
+        "all": "nordic_biomes:marsh_marigold"
+      },
+      "drops": "nordic_biomes:marsh_marigold",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:cotton_grass",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f6f4ee",
+      "textures": {
+        "all": "nordic_biomes:cotton_grass"
+      },
+      "drops": "nordic_biomes:cotton_grass",
+      "season": "grass",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:yarrow",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f0ece0",
+      "textures": {
+        "all": "nordic_biomes:yarrow"
+      },
+      "drops": "nordic_biomes:yarrow",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:chanterelle",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#e8b43a",
+      "textures": {
+        "all": "nordic_biomes:chanterelle"
+      },
+      "drops": [
+        {
+          "item": "nordic_biomes:chanterelle_cap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:porcini",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#8a5a34",
+      "textures": {
+        "all": "nordic_biomes:porcini"
+      },
+      "drops": [
+        {
+          "item": "nordic_biomes:porcini_cap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:orange_bolete",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#c8602c",
+      "textures": {
+        "all": "nordic_biomes:orange_bolete"
+      },
+      "drops": [
+        {
+          "item": "nordic_biomes:orange_bolete_cap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:fly_agaric",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#c8281c",
+      "textures": {
+        "all": "nordic_biomes:fly_agaric"
+      },
+      "drops": [
+        {
+          "item": "nordic_biomes:fly_agaric_cap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:water_lily",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#f0b4d0",
+      "firm": true,
+      "needs_below": [
+        "base:water"
+      ],
+      "textures": {
+        "all": "nordic_biomes:water_lily"
+      },
+      "drops": "nordic_biomes:water_lily",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:seagrass",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#4c8a4a",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:kelp"
+      ],
+      "textures": {
+        "all": "nordic_biomes:seagrass"
+      },
+      "drops": "nordic_biomes:seagrass",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:ivy",
+      "ladder": {
+        "thickness": 0.06
+      },
+      "transparent": "cutout",
+      "hardness": 0.1,
+      "color": "#4f7a3a",
+      "flammable": 40,
+      "burn": 20,
+      "textures": {
+        "all": "nordic_biomes:ivy"
+      },
+      "season": "evergreen",
+      "sound": "grass",
+      "category": "decor"
+    },
+    {
+      "id": "nordic_biomes:gneiss",
+      "shape": "rounded",
+      "color": "#8e8f92",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "nordic_biomes:gneiss"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:gabbro",
+      "shape": "rounded",
+      "color": "#3f4348",
+      "hardness": 2.0,
+      "tool": "pickaxe",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "nordic_biomes:gabbro"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:tuff",
+      "shape": "rounded",
+      "color": "#80796a",
+      "hardness": 1.2,
+      "tool": "pickaxe",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "nordic_biomes:tuff"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:limestone",
+      "shape": "rounded",
+      "color": "#cfc9b4",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "nordic_biomes:limestone"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:coarse_dirt",
+      "shape": "rounded",
+      "color": "#7a5c44",
+      "hardness": 0.6,
+      "tool": "shovel",
+      "sound": "dirt",
+      "textures": {
+        "all": "nordic_biomes:coarse_dirt"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:packed_ice",
+      "shape": "rounded",
+      "color": "#a8c9e8",
+      "hardness": 1.0,
+      "tool": "pickaxe",
+      "sound": "glass",
+      "textures": {
+        "all": "nordic_biomes:packed_ice"
+      },
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:blue_ice",
+      "shape": "rounded",
+      "color": "#6fa8e0",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "sound": "glass",
+      "textures": {
+        "all": "nordic_biomes:blue_ice"
+      },
+      "category": "natural"
     }
   ]
 }

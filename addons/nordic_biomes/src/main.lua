@@ -1,6 +1,7 @@
 require("bilberries")
 require("loot")
 require("colors")
+require("flora")
 local models = require("trees")
 local prefix = "nordic_biomes:"
 local saplings, soil = {}, {["base:dirt"]=true, ["base:grass"]=true, ["base:moss"]=true}

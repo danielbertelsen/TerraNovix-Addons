@@ -1,3 +1,11 @@
+-- disable.json slår av basens furu og bjørk (blokkene). Oppskriftene deres blir stående og gir 12 advarsler ved verdenslasting
+-- («lager/bruker ..., som ikke finnes»), så de tas bort her (punkt 426).
+for _, tree in ipairs({ "pine", "birch" }) do
+  for _, part in ipairs({ "planks", "planks_slab", "planks_stair" }) do
+    tnx.remove_recipe("base:" .. tree .. "_" .. part)
+  end
+end
+
 require("bilberries")
 require("loot")
 require("colors")

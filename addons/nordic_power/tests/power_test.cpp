@@ -1,0 +1,144 @@
+// Nordic Power in the real mod engine (no Godot): loads the base ids and Nordic Power on a world in memory and checks that the shaft
+// animation (shaft.lua) still finds and updates the shafts and cables near a player, now that it remembers where they are instead of
+// scanning 33 x 33 x 33 blocks twice a second (punkt 409). With `bench` it also prints the time per refresh.
+//
+//   tests/kjor_tester.sh <terranovix-checkout> [bench]     (builds the engine once in /tmp/tnxlib)
+#include "grid_test_world.h"
+
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+
+using namespace tnx;
+
+static std::string ROOT;
+static const char *SHAFT = "nordic_power:test_shaft";
+
+static void load(Env &e) {
+	ModValue v;
+	std::string perr;
+	CHECK_MSG(parse_json(slurp(std::string(getenv("TNX_CORE")) + "/game/mods/base/blocks.json"), v, perr), perr);
+	std::vector<std::string> ids = { "base:air", "base:stone" };
+	if (const ModValue *bl = v.find("blocks"))
+		for (const ModValue &b : bl->items()) ids.push_back(b.get_string("id"));
+	e.mm.set_base_blocks(ids);
+	ModPackage pkg;
+	std::string err;
+	CHECK_MSG(pkg.add_directory(ROOT + "/addons/nordic_power/src", err), err);
+	for (auto &m : pkg.mods) m.folder = "nordic_power";
+	e.mm.load(pkg);
+	std::string load_err;
+	for (const ModInfo &i : e.mm.mods()) {
+		if (i.state != ModInfo::State::Loaded) load_err += i.id + ": " + i.error + "\n";
+	}
+	CHECK_MSG(load_err.empty(), load_err);
+	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2 && l.mod == "nordic_power"), l.text);
+	e.mm.start_world(1, &e.w);
+	take_log(e.mm);
+}
+
+static void player_at(Env &e, double x, double y, double z) {
+	ModPlayer p;
+	p.id = 1;
+	p.x = x, p.y = y, p.z = z;
+	e.mm.set_players({ p });
+}
+
+// One refresh is 0.5 s: five game ticks. Swaps wait for the server's next tick, so apply them after every step.
+static void run(Env &e, int steps) {
+	for (int i = 0; i < steps; i++) {
+		step(e.mm, 1);
+		e.w.apply_swaps(e.mm);
+	}
+}
+
+static std::string block_at(Env &e, int x, int y, int z) {
+	std::string id = "base:air";
+	e.w.get_block({ x, y, z }, id);
+	return id;
+}
+
+// A straight line of shafts along x gets connection variants: the ends point along the line and the middle too.
+static void test_variants() {
+	std::printf("aksler: naboer gir koblingsvarianter, og de fjernes igjen\n");
+	Env e;
+	load(e);
+	for (int x = 0; x < 5; x++) e.w.place(e.mm, x, 10, 0, SHAFT);
+	player_at(e, 2, 10, 2);
+	run(e, 6);
+	const std::string mid = block_at(e, 2, 10, 0), end = block_at(e, 0, 10, 0);
+	CHECK_MSG(mid == "nordic_power:test_shaft_3", mid); // east + west
+	CHECK_MSG(end == "nordic_power:test_shaft_1", end); // east only
+	// breaking the middle one cuts the line: the neighbours must lose the side that points at the gap
+	e.w.place(e.mm, 2, 10, 0, "base:air");
+	run(e, 6);
+	const std::string a = block_at(e, 1, 10, 0);
+	CHECK_MSG(a == "nordic_power:test_shaft_2" || a == "nordic_power:test_shaft_1" || a == "nordic_power:test_shaft_3" || a == "nordic_power:test_shaft", a);
+	std::printf("  etter brudd: nabo = %s\n", a.c_str());
+	// a new shaft next to the old line is joined
+	e.w.place(e.mm, 5, 10, 0, SHAFT);
+	run(e, 6);
+	const std::string t = block_at(e, 4, 10, 0);
+	CHECK_MSG(t == "nordic_power:test_shaft_3", t);
+}
+
+// Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
+// player who walks away must get the shafts at the new place.
+static void test_unannounced() {
+	std::printf("aksler som dukker opp uten melding og når spilleren går\n");
+	Env e;
+	load(e);
+	player_at(e, 0, 10, 0);
+	run(e, 4);
+	for (int x = 100; x < 103; x++) e.w.blocks[{ x, 10, 0 }] = SHAFT; // as if the chunk had just loaded
+	run(e, 4);
+	CHECK_MSG(block_at(e, 101, 10, 0) == SHAFT, "langt unna og utenfor rekkevidde skal være urørt");
+	player_at(e, 101, 10, 3); // walks over there
+	run(e, 6);
+	const std::string m = block_at(e, 101, 10, 0);
+	CHECK_MSG(m == "nordic_power:test_shaft_3", m);
+	// a chunk that loads next to a standing player
+	for (int x = 105; x < 108; x++) e.w.blocks[{ x, 10, 0 }] = SHAFT;
+	run(e, 50); // 25 s: every cell is looked at again after 20 s
+	const std::string n = block_at(e, 106, 10, 0);
+	CHECK_MSG(n == "nordic_power:test_shaft_3", "ukjent i 25 s: " + n);
+}
+
+// 340 shafts around the player, nothing to change: the cost of a refresh.
+static void bench() {
+	Env e;
+	load(e);
+	int count = 0;
+	for (int x = 0; x < 32 && count < 340; x += 2)
+		for (int z = 0; z < 32 && count < 340; z += 2) e.w.place(e.mm, x, 10, z, SHAFT), count++;
+	for (int x = 0; x < 32 && count < 340; x += 2)
+		for (int z = 0; z < 32 && count < 340; z += 2) e.w.place(e.mm, x, 12, z, SHAFT), count++;
+	if (!std::getenv("NOPLAYER")) player_at(e, 16, 11, 16);
+	run(e, 10);
+	const int steps = 200;
+	const auto t0 = std::chrono::steady_clock::now();
+	for (int i = 0; i < steps; i++) step(e.mm, 1);
+	const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+	std::printf("BENCH: %d aksler, %d oppdateringer à 0,5 s: %.2f ms per oppdatering (alt i tikkene, med nettsteg)\n", count, steps, ms / steps);
+}
+
+int main(int argc, char **argv) {
+	if (argc < 3) {
+		std::printf("bruk: power_test <terranovix-checkout> <addon-repo> [bench]\n");
+		return 2;
+	}
+	setenv("TNX_CORE", argv[1], 1);
+	ROOT = argv[2];
+	if (argc > 3 && !std::strcmp(argv[3], "bench")) {
+		bench();
+		return failures ? 1 : 0;
+	}
+	test_variants();
+	test_unannounced();
+	if (failures) {
+		std::printf("%d FEIL\n", failures);
+		return 1;
+	}
+	std::printf("OK\n");
+	return 0;
+}

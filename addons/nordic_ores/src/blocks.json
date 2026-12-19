@@ -6322,6 +6322,691 @@
       "textures": {
         "all": "nordic_ores:item_output_hatch"
       }
+    },
+    {
+      "id": "nordic_ores:iron_block",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c9c9cf",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#c9c9cf"
+    },
+    {
+      "id": "nordic_ores:raw_iron_block",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c9c9cf",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#c9c9cf"
+    },
+    {
+      "id": "nordic_ores:raw_copper_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c8794a",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#c8794a"
+    },
+    {
+      "id": "nordic_ores:gold_block",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#e8c040",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#e8c040"
+    },
+    {
+      "id": "nordic_ores:raw_gold_block",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#e8c040",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#e8c040"
+    },
+    {
+      "id": "nordic_ores:tin_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#b6b8c2",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#b6b8c2"
+    },
+    {
+      "id": "nordic_ores:raw_tin_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#b6b8c2",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#b6b8c2"
+    },
+    {
+      "id": "nordic_ores:zinc_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#8fa7a6",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#8fa7a6"
+    },
+    {
+      "id": "nordic_ores:raw_zinc_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#8fa7a6",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#8fa7a6"
+    },
+    {
+      "id": "nordic_ores:lead_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#716d91",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#716d91"
+    },
+    {
+      "id": "nordic_ores:raw_lead_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#716d91",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#716d91"
+    },
+    {
+      "id": "nordic_ores:silver_block",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c6d3dd",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#c6d3dd"
+    },
+    {
+      "id": "nordic_ores:raw_silver_block",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c6d3dd",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#c6d3dd"
+    },
+    {
+      "id": "nordic_ores:aluminium_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a78e82",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#a78e82"
+    },
+    {
+      "id": "nordic_ores:raw_aluminium_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a78e82",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#a78e82"
+    },
+    {
+      "id": "nordic_ores:nickel_block",
+      "shape": "cube",
+      "hardness": 5.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a9a767",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#a9a767"
+    },
+    {
+      "id": "nordic_ores:raw_nickel_block",
+      "shape": "cube",
+      "hardness": 4.0,
+      "tool": "pickaxe",
+      "tier": 2,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a9a767",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#a9a767"
+    },
+    {
+      "id": "nordic_ores:titanium_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a0a5b7",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#a0a5b7"
+    },
+    {
+      "id": "nordic_ores:raw_titanium_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a0a5b7",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#a0a5b7"
+    },
+    {
+      "id": "nordic_ores:tungsten_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#646675",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#646675"
+    },
+    {
+      "id": "nordic_ores:raw_tungsten_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#646675",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#646675"
+    },
+    {
+      "id": "nordic_ores:uranium_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#9cab53",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#9cab53"
+    },
+    {
+      "id": "nordic_ores:raw_uranium_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#9cab53",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#9cab53"
+    },
+    {
+      "id": "nordic_ores:lithium_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#b79ebc",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#b79ebc"
+    },
+    {
+      "id": "nordic_ores:raw_lithium_block",
+      "shape": "cube",
+      "hardness": 2.8000000000000003,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#b79ebc",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#b79ebc"
+    },
+    {
+      "id": "nordic_ores:cobalt_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#5675a5",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#5675a5"
+    },
+    {
+      "id": "nordic_ores:raw_cobalt_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#5675a5",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#5675a5"
+    },
+    {
+      "id": "nordic_ores:platinum_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#baccbf",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#baccbf"
+    },
+    {
+      "id": "nordic_ores:raw_platinum_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#baccbf",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#baccbf"
+    },
+    {
+      "id": "nordic_ores:chromium_block",
+      "shape": "cube",
+      "hardness": 7.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#6d8c83",
+      "textures": {
+        "all": "nordic_ores:metal_block"
+      },
+      "_gen": true,
+      "tint": "#6d8c83"
+    },
+    {
+      "id": "nordic_ores:raw_chromium_block",
+      "shape": "cube",
+      "hardness": 5.6000000000000005,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#6d8c83",
+      "textures": {
+        "all": "nordic_ores:raw_block"
+      },
+      "_gen": true,
+      "tint": "#6d8c83"
+    },
+    {
+      "id": "nordic_ores:copper_block",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c8794a",
+      "textures": {
+        "all": "nordic_ores:copper_block"
+      },
+      "_gen": true
+    },
+    {
+      "id": "nordic_ores:copper_block_exposed",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#b0825a",
+      "textures": {
+        "all": "nordic_ores:copper_block_exposed"
+      },
+      "_gen": true
+    },
+    {
+      "id": "nordic_ores:copper_block_weathered",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#6a9a80",
+      "textures": {
+        "all": "nordic_ores:copper_block_weathered"
+      },
+      "_gen": true
+    },
+    {
+      "id": "nordic_ores:copper_block_oxidized",
+      "shape": "cube",
+      "hardness": 3.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#4aa890",
+      "textures": {
+        "all": "nordic_ores:copper_block_oxidized"
+      },
+      "_gen": true
+    },
+    {
+      "id": "nordic_ores:coal_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#2b2b30",
+      "textures": {
+        "all": "nordic_ores:coal_block"
+      },
+      "_gen": true
+    },
+    {
+      "id": "nordic_ores:sulfur_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#d5c75c",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#d5c75c"
+    },
+    {
+      "id": "nordic_ores:salt_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#eeeeee",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#eeeeee"
+    },
+    {
+      "id": "nordic_ores:quartz_block",
+      "shape": "cube",
+      "hardness": 6.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#ebe6dc",
+      "textures": {
+        "all": "nordic_ores:gem_block"
+      },
+      "_gen": true,
+      "tint": "#ebe6dc"
+    },
+    {
+      "id": "nordic_ores:graphite_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#4a4a52",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#4a4a52"
+    },
+    {
+      "id": "nordic_ores:limestone_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#d6d0bc",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#d6d0bc"
+    },
+    {
+      "id": "nordic_ores:phosphate_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#a89868",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#a89868"
+    },
+    {
+      "id": "nordic_ores:potash_block",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#c88a78",
+      "textures": {
+        "all": "nordic_ores:mineral_block"
+      },
+      "_gen": true,
+      "tint": "#c88a78"
+    },
+    {
+      "id": "nordic_ores:fluorite_block",
+      "shape": "cube",
+      "hardness": 6.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#9a7ad8",
+      "textures": {
+        "all": "nordic_ores:gem_block"
+      },
+      "_gen": true,
+      "tint": "#9a7ad8"
+    },
+    {
+      "id": "nordic_ores:diamond_block",
+      "shape": "cube",
+      "hardness": 6.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#5ee0e0",
+      "textures": {
+        "all": "nordic_ores:gem_block"
+      },
+      "_gen": true,
+      "tint": "#5ee0e0"
+    },
+    {
+      "id": "nordic_ores:quartz_bricks",
+      "shape": "cube",
+      "hardness": 3.0,
+      "tool": "pickaxe",
+      "tier": 3,
+      "category": "nordic_ores:storage",
+      "sound": "stone",
+      "color": "#ebe6dc",
+      "textures": {
+        "all": "nordic_ores:quartz_bricks"
+      },
+      "_gen": true,
+      "tint": "#ebe6dc"
     }
   ]
 }

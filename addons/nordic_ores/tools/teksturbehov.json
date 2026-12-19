@@ -1,0 +1,12 @@
+{
+  "metal_block": "Metallblokk (jevn, avfaset plate, gråtone; tint farger den)",
+  "raw_block": "Råmalmblokk (grov stein med malmårer, gråtone)",
+  "copper_block": "Copper block (kobber, rent)",
+  "copper_block_exposed": "Exposed copper block (kobber, grønne flekker)",
+  "copper_block_weathered": "Weathered copper block (kobber, halvt grønn)",
+  "copper_block_oxidized": "Oxidized copper block (kobber, helt turkis)",
+  "coal_block": "Kullblokk (svart, matte klumper)",
+  "mineral_block": "Mineralblokk (kornet, matt, gråtone; tint farger den)",
+  "gem_block": "Edelsteinblokk (fasetter, glans, gråtone; tint farger den)",
+  "quartz_bricks": "Kvartsmurstein (murstein-mønster, gråtone; tint farger den)"
+}

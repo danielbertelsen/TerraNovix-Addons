@@ -1,0 +1,615 @@
+{
+  "items": [
+    {
+      "id": "nordic_farming:potato",
+      "category": "food",
+      "color": "#5f9a42",
+      "texture": "nordic_farming:potato",
+      "stack": 64,
+      "food": 1,
+      "block": "nordic_farming:potato_1"
+    },
+    {
+      "id": "nordic_farming:carrot",
+      "category": "food",
+      "color": "#e88a2a",
+      "texture": "nordic_farming:carrot",
+      "stack": 64,
+      "food": 2,
+      "block": "nordic_farming:carrot_1"
+    },
+    {
+      "id": "nordic_farming:turnip",
+      "category": "food",
+      "color": "#d8c8e0",
+      "texture": "nordic_farming:turnip",
+      "stack": 64,
+      "food": 2,
+      "block": "nordic_farming:turnip_1"
+    },
+    {
+      "id": "nordic_farming:onion",
+      "category": "food",
+      "color": "#d8b060",
+      "texture": "nordic_farming:onion",
+      "stack": 64,
+      "food": 1,
+      "block": "nordic_farming:onion_1"
+    },
+    {
+      "id": "nordic_farming:cabbage",
+      "category": "food",
+      "color": "#7fc86a",
+      "texture": "nordic_farming:cabbage",
+      "stack": 64,
+      "food": 2
+    },
+    {
+      "id": "nordic_farming:cabbage_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:cabbage_seeds",
+      "stack": 64,
+      "block": "nordic_farming:cabbage_1"
+    },
+    {
+      "id": "nordic_farming:pea",
+      "category": "food",
+      "color": "#5fb04a",
+      "texture": "nordic_farming:pea",
+      "stack": 64,
+      "food": 1
+    },
+    {
+      "id": "nordic_farming:pea_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:pea_seeds",
+      "stack": 64,
+      "block": "nordic_farming:pea_1"
+    },
+    {
+      "id": "nordic_farming:barley",
+      "category": "nordic_farming:farming",
+      "color": "#d8c05a",
+      "texture": "nordic_farming:barley",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:barley_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:barley_seeds",
+      "stack": 64,
+      "block": "nordic_farming:barley_1"
+    },
+    {
+      "id": "nordic_farming:rye",
+      "category": "nordic_farming:farming",
+      "color": "#c8a850",
+      "texture": "nordic_farming:rye",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:rye_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:rye_seeds",
+      "stack": 64,
+      "block": "nordic_farming:rye_1"
+    },
+    {
+      "id": "nordic_farming:oats",
+      "category": "nordic_farming:farming",
+      "color": "#e0d078",
+      "texture": "nordic_farming:oats",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:oats_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:oats_seeds",
+      "stack": 64,
+      "block": "nordic_farming:oats_1"
+    },
+    {
+      "id": "nordic_farming:flax",
+      "category": "nordic_farming:farming",
+      "color": "#7f98d8",
+      "texture": "nordic_farming:flax",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:flax_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:flax_seeds",
+      "stack": 64,
+      "block": "nordic_farming:flax_1"
+    },
+    {
+      "id": "nordic_farming:woad",
+      "category": "nordic_farming:farming",
+      "color": "#4a7a8a",
+      "texture": "nordic_farming:woad",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:woad_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:woad_seeds",
+      "stack": 64,
+      "block": "nordic_farming:woad_1"
+    },
+    {
+      "id": "nordic_farming:madder",
+      "category": "nordic_farming:farming",
+      "color": "#b8503a",
+      "texture": "nordic_farming:madder",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:madder_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:madder_seeds",
+      "stack": 64,
+      "block": "nordic_farming:madder_1"
+    },
+    {
+      "id": "nordic_farming:weld",
+      "category": "nordic_farming:farming",
+      "color": "#e0d048",
+      "texture": "nordic_farming:weld",
+      "stack": 64
+    },
+    {
+      "id": "nordic_farming:weld_seeds",
+      "category": "nordic_farming:farming",
+      "color": "#c9b45a",
+      "texture": "nordic_farming:weld_seeds",
+      "stack": 64,
+      "block": "nordic_farming:weld_1"
+    },
+    {
+      "id": "nordic_farming:herring",
+      "category": "food",
+      "food": 1,
+      "color": "#9fb4c4",
+      "texture": "nordic_farming:herring",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_herring",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_herring",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_herring",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_herring",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cod",
+      "category": "food",
+      "food": 1,
+      "color": "#b8a47c",
+      "texture": "nordic_farming:cod",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_cod",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_cod",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_cod",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_cod",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:salmon",
+      "category": "food",
+      "food": 1,
+      "color": "#e0825a",
+      "texture": "nordic_farming:salmon",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_salmon",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_salmon",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_salmon",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_salmon",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:trout",
+      "category": "food",
+      "food": 1,
+      "color": "#a89a6a",
+      "texture": "nordic_farming:trout",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_trout",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_trout",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_trout",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_trout",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:pike",
+      "category": "food",
+      "food": 1,
+      "color": "#7f9a5a",
+      "texture": "nordic_farming:pike",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_pike",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_pike",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_pike",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_pike",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:perch",
+      "category": "food",
+      "food": 1,
+      "color": "#a8a05a",
+      "texture": "nordic_farming:perch",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:cooked_perch",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_farming:cooked_perch",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:smoked_perch",
+      "category": "food",
+      "food": 7,
+      "color": "#9a6a3a",
+      "texture": "nordic_farming:smoked_perch",
+      "stack": 16
+    },
+    {
+      "id": "nordic_farming:barley_flour",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:barley_flour",
+      "stack": 64,
+      "color": "#e4d8b8"
+    },
+    {
+      "id": "nordic_farming:rye_flour",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:rye_flour",
+      "stack": 64,
+      "color": "#e4d8b8"
+    },
+    {
+      "id": "nordic_farming:oat_flour",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:oat_flour",
+      "stack": 64,
+      "color": "#e4d8b8"
+    },
+    {
+      "id": "nordic_farming:wheat_flour",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:wheat_flour",
+      "stack": 64,
+      "color": "#f0e8d0"
+    },
+    {
+      "id": "nordic_farming:rye_dough",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:rye_dough",
+      "stack": 64,
+      "color": "#e8d8b0"
+    },
+    {
+      "id": "nordic_farming:rye_bread",
+      "category": "food",
+      "texture": "nordic_farming:rye_bread",
+      "stack": 64,
+      "food": 7,
+      "color": "#c98b4a"
+    },
+    {
+      "id": "nordic_farming:barley_dough",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:barley_dough",
+      "stack": 64,
+      "color": "#e8d8b0"
+    },
+    {
+      "id": "nordic_farming:barley_bread",
+      "category": "food",
+      "texture": "nordic_farming:barley_bread",
+      "stack": 64,
+      "food": 5,
+      "color": "#c98b4a"
+    },
+    {
+      "id": "nordic_farming:wheat_dough",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:wheat_dough",
+      "stack": 64,
+      "color": "#e8d8b0"
+    },
+    {
+      "id": "nordic_farming:wheat_bread",
+      "category": "food",
+      "texture": "nordic_farming:wheat_bread",
+      "stack": 64,
+      "food": 6,
+      "color": "#c98b4a"
+    },
+    {
+      "id": "nordic_farming:baked_potato",
+      "category": "food",
+      "texture": "nordic_farming:baked_potato",
+      "stack": 64,
+      "food": 5,
+      "color": "#d8a85a"
+    },
+    {
+      "id": "nordic_farming:lefse",
+      "category": "food",
+      "texture": "nordic_farming:lefse",
+      "stack": 64,
+      "food": 6,
+      "color": "#e8dcc0"
+    },
+    {
+      "id": "nordic_farming:lefse_dough",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:lefse_dough",
+      "stack": 64,
+      "color": "#e8dcc0"
+    },
+    {
+      "id": "nordic_farming:bowl",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:bowl",
+      "stack": 16,
+      "color": "#a8784a"
+    },
+    {
+      "id": "nordic_farming:porridge",
+      "category": "food",
+      "texture": "nordic_farming:porridge",
+      "stack": 16,
+      "food": 6,
+      "color": "#c8a060",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
+      "id": "nordic_farming:vegetable_stew",
+      "category": "food",
+      "texture": "nordic_farming:vegetable_stew",
+      "stack": 16,
+      "food": 9,
+      "color": "#c8a060",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
+      "id": "nordic_farming:fish_soup",
+      "category": "food",
+      "texture": "nordic_farming:fish_soup",
+      "stack": 16,
+      "food": 9,
+      "color": "#c8a060",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
+      "id": "nordic_farming:cabbage_soup",
+      "category": "food",
+      "texture": "nordic_farming:cabbage_soup",
+      "stack": 16,
+      "food": 7,
+      "color": "#c8a060",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
+      "id": "nordic_farming:pea_soup",
+      "category": "food",
+      "texture": "nordic_farming:pea_soup",
+      "stack": 16,
+      "food": 7,
+      "color": "#c8a060",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
+      "id": "nordic_farming:smoked_meat",
+      "category": "food",
+      "texture": "nordic_farming:smoked_meat",
+      "stack": 64,
+      "food": 10,
+      "color": "#8a4a2a"
+    },
+    {
+      "id": "nordic_farming:linen_thread",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:linen_thread",
+      "stack": 64,
+      "color": "#d8d0b0"
+    },
+    {
+      "id": "nordic_farming:fishing_rod",
+      "category": "tools",
+      "texture": "nordic_farming:fishing_rod",
+      "stack": 1,
+      "color": "#a8784a",
+      "icon": "generic"
+    },
+    {
+      "id": "nordic_farming:dye_red",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_red",
+      "stack": 64,
+      "color": "#b8402a"
+    },
+    {
+      "id": "nordic_farming:dye_orange",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_orange",
+      "stack": 64,
+      "color": "#e08030"
+    },
+    {
+      "id": "nordic_farming:dye_yellow",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_yellow",
+      "stack": 64,
+      "color": "#e0c838"
+    },
+    {
+      "id": "nordic_farming:dye_lime",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_lime",
+      "stack": 64,
+      "color": "#a8d048"
+    },
+    {
+      "id": "nordic_farming:dye_green",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_green",
+      "stack": 64,
+      "color": "#4a8a3a"
+    },
+    {
+      "id": "nordic_farming:dye_cyan",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_cyan",
+      "stack": 64,
+      "color": "#3a9aa0"
+    },
+    {
+      "id": "nordic_farming:dye_light_blue",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_light_blue",
+      "stack": 64,
+      "color": "#7aaae0"
+    },
+    {
+      "id": "nordic_farming:dye_blue",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_blue",
+      "stack": 64,
+      "color": "#3a5aa8"
+    },
+    {
+      "id": "nordic_farming:dye_purple",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_purple",
+      "stack": 64,
+      "color": "#7a3a98"
+    },
+    {
+      "id": "nordic_farming:dye_magenta",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_magenta",
+      "stack": 64,
+      "color": "#b83a98"
+    },
+    {
+      "id": "nordic_farming:dye_pink",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_pink",
+      "stack": 64,
+      "color": "#e898b0"
+    },
+    {
+      "id": "nordic_farming:dye_brown",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_brown",
+      "stack": 64,
+      "color": "#7a5030"
+    },
+    {
+      "id": "nordic_farming:dye_black",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_black",
+      "stack": 64,
+      "color": "#222222"
+    },
+    {
+      "id": "nordic_farming:dye_gray",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_gray",
+      "stack": 64,
+      "color": "#6a6a6a"
+    },
+    {
+      "id": "nordic_farming:dye_light_gray",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_light_gray",
+      "stack": 64,
+      "color": "#a8a8a8"
+    },
+    {
+      "id": "nordic_farming:dye_white",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:dye_white",
+      "stack": 64,
+      "color": "#f0f0f0"
+    }
+  ],
+  "tool_types": {
+    "hoe": {
+      "block_tool": "shovel",
+      "attack": 2,
+      "pattern": [
+        "MM ",
+        " S ",
+        " S "
+      ]
+    }
+  }
+}

@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Genererer data og plassholdertekstur for Nordic Farming (blocks/items/recipes/tags/stations/lang/textures).
+Kjør: python3 tools/lag_data.py   (fra addons/nordic_farming). Resultatet i src/ sjekkes inn."""
+import json, random
+from pathlib import Path
+from PIL import Image
+
+SRC = Path(__file__).resolve().parent.parent / "src"
+M = "nordic_farming:"
+EN, NB = {}, {}
+blocks, items, recipes = [], [], []
+tags = {}
+
+
+def tr(key, en, nb):
+    EN[key], NB[key] = en, nb
+
+
+# ---- grøder: id, en, nb, selv-planting?, frø-en, frø-nb, stadiefarger, sekunder per trinn, avling, kategori
+CROPS = [
+    # id        en            nb           seeds  colors(1,2,3)                       sec  yield food  crop_en  crop_nb
+    ("potato",  "Potato",     "Potet",     False, ("#8fbf5a", "#6fa84a", "#5f9a42"), 220, (2, 4), 2),
+    ("carrot",  "Carrot",     "Gulrot",    False, ("#8fcf5a", "#6fb84a", "#e88a2a"), 200, (2, 3), 2),
+    ("turnip",  "Turnip",     "Nepe",      False, ("#9fcf6a", "#7fb85a", "#d8c8e0"), 180, (2, 3), 2),
+    ("onion",   "Onion",      "Løk",       False, ("#8fcf6a", "#6fb85a", "#d8b060"), 200, (2, 3), 1),
+    ("cabbage", "Cabbage",    "Kål",       True,  ("#8fcf7a", "#6fb86a", "#7fc86a"), 260, (1, 2), 2),
+    ("pea",     "Pea",        "Erter",     True,  ("#8fd06a", "#6fc05a", "#5fb04a"), 200, (2, 4), 1),
+    ("barley",  "Barley",     "Bygg",      True,  ("#9fcf5a", "#b8c85a", "#d8c05a"), 240, (1, 3), 0),
+    ("rye",     "Rye",        "Rug",       True,  ("#8fbf5a", "#a8b85a", "#c8a850"), 250, (1, 3), 0),
+    ("oats",    "Oats",       "Havre",     True,  ("#9fcf6a", "#b8cc6a", "#e0d078"), 230, (1, 3), 0),
+    ("flax",    "Flax",       "Lin",       True,  ("#8fcf7a", "#7fc0b0", "#7f98d8"), 240, (1, 3), 0),
+    ("woad",    "Woad",       "Vaid",      True,  ("#7fb86a", "#5f9a6a", "#4a7a8a"), 260, (1, 2), 0),
+    ("madder",  "Madder",     "Krapp",     True,  ("#8fb86a", "#7fa05a", "#b8503a"), 280, (1, 2), 0),
+    ("weld",    "Weld",       "Reseda",    True,  ("#9fcf6a", "#a8c85a", "#e0d048"), 240, (1, 2), 0),
+]
+CROP_FOOD = {"potato": 1, "carrot": 2, "turnip": 2, "onion": 1, "cabbage": 2, "pea": 1}
+CROP_COLOR = {c[0]: c[4][2] for c in CROPS}
+CROP_ITEM_NAME = {"oats": ("Oats", "Havre"), "pea": ("Peas", "Erter")}
+
+for cid, en, nb, seeds, cols, sec, (ymin, ymax), _ in CROPS:
+    ci = M + cid
+    seed_item = (M + cid + "_seeds") if seeds else ci
+    for n in (1, 2, 3):
+        d = {"id": f"{ci}_{n}", "shape": "cross", "transparent": "cutout", "season": "crop", "sound": "crop",
+             "placeable": False, "needs_below": ["base:farmland"], "hardness": 0.0, "color": cols[n - 1],
+             "category": M + "farming", "textures": {"all": f"{ci}_{n}"}}
+        if n < 3:
+            d["drops"] = [{"item": seed_item, "chance": 0.5 if n == 1 else 0.7}]
+        else:
+            d["drops"] = [{"item": ci, "min": ymin, "max": ymax}] + ([{"item": seed_item, "min": 1, "max": 2}] if seeds else [{"item": ci, "chance": 0.5}])
+        blocks.append(d)
+        stage = ["Sprout", "Green", "Ripe"][n - 1]
+        stage_nb = ["spire", "grønn", "moden"][n - 1]
+        tr(f"block.nordic_farming.{cid}_{n}", f"{en} ({stage.lower()})", f"{nb} ({stage_nb})")
+    nm = CROP_ITEM_NAME.get(cid, (en, nb))
+    it = {"id": ci, "category": "food" if cid in CROP_FOOD else M + "farming", "color": CROP_COLOR[cid], "texture": ci, "stack": 64}
+    if cid in CROP_FOOD:
+        it["food"] = CROP_FOOD[cid]
+    if not seeds:
+        it["block"] = f"{ci}_1"
+    items.append(it)
+    tr(f"item.nordic_farming.{cid}", nm[0], nm[1])
+    if seeds:
+        items.append({"id": ci + "_seeds", "category": M + "farming", "color": "#c9b45a", "texture": ci + "_seeds", "stack": 64, "block": f"{ci}_1"})
+        tr(f"item.nordic_farming.{cid}_seeds", f"{en} seeds", f"{nb}frø" if cid not in ("oats", "pea") else ("Oat seeds" if False else f"{nb}frø"))
+
+NAMES_FIX = {"item.nordic_farming.oats_seeds": ("Oat seeds", "Havrefrø"), "item.nordic_farming.pea_seeds": ("Pea seeds", "Erterfrø"),
+             "item.nordic_farming.flax_seeds": ("Flax seeds", "Linfrø"), "item.nordic_farming.madder_seeds": ("Madder seeds", "Krappfrø"),
+             "item.nordic_farming.weld_seeds": ("Weld seeds", "Resedafrø"), "item.nordic_farming.woad_seeds": ("Woad seeds", "Vaidfrø"),
+             "item.nordic_farming.cabbage_seeds": ("Cabbage seeds", "Kålfrø"), "item.nordic_farming.barley_seeds": ("Barley seeds", "Byggfrø"),
+             "item.nordic_farming.rye_seeds": ("Rye seeds", "Rugfrø")}
+for k, (a, b) in NAMES_FIX.items():
+    tr(k, a, b)
+
+tags["nordic_farming:root_crops"] = [M + c for c in ("potato", "carrot", "turnip", "onion")]
+tags["nordic_farming:grains"] = [M + "barley", M + "rye", M + "oats", "base:wheat"]
+tags["nordic_farming:wild_seeds"] = [M + c + "_seeds" for c in ("barley", "rye", "oats", "flax", "pea", "cabbage")] + [M + "turnip", M + "onion"]
+
+# ---- fisk
+FISH = [("herring", "Herring", "Sild", 30), ("cod", "Cod", "Torsk", 25), ("salmon", "Salmon", "Laks", 12),
+        ("trout", "Trout", "Ørret", 15), ("pike", "Pike", "Gjedde", 8), ("perch", "Perch", "Abbor", 10)]
+FISH_COL = {"herring": "#9fb4c4", "cod": "#b8a47c", "salmon": "#e0825a", "trout": "#a89a6a", "pike": "#7f9a5a", "perch": "#a8a05a"}
+tags["nordic_farming:raw_fish"] = []
+tags["nordic_farming:cooked_fish"] = []
+for fid, en, nb, _ in FISH:
+    items.append({"id": M + fid, "category": "food", "food": 1, "color": FISH_COL[fid], "texture": M + fid, "stack": 16})
+    items.append({"id": M + "cooked_" + fid, "category": "food", "food": 6, "color": "#c98b5a", "texture": M + "cooked_" + fid, "stack": 16})
+    items.append({"id": M + "smoked_" + fid, "category": "food", "food": 7, "color": "#9a6a3a", "texture": M + "smoked_" + fid, "stack": 16})
+    tr(f"item.nordic_farming.{fid}", f"Raw {en.lower()}", f"Rå {nb.lower()}")
+    tr(f"item.nordic_farming.cooked_{fid}", f"Cooked {en.lower()}", f"Stekt {nb.lower()}")
+    tr(f"item.nordic_farming.smoked_{fid}", f"Smoked {en.lower()}", f"Røkt {nb.lower()}")
+    tags["nordic_farming:raw_fish"].append(M + fid)
+    tags["nordic_farming:cooked_fish"] += [M + "cooked_" + fid, M + "smoked_" + fid]
+    recipes.append({"id": M + "cook_" + fid, "type": "smelting", "input": M + fid, "time": 8, "result": {"item": M + "cooked_" + fid}})
+    recipes.append({"id": M + "smoke_" + fid, "type": "process", "station": M + "smokehouse", "needs": ["smoking"], "time": 20,
+                    "ingredients": [M + fid, "#base:fuel_wood"], "result": {"item": M + "smoked_" + fid}})
+
+# ---- mat og mel
+def item(id_, en, nb, **kw):
+    d = {"id": M + id_, "category": kw.pop("category", M + "farming"), "texture": M + id_, "stack": kw.pop("stack", 64)}
+    d.update(kw)
+    items.append(d)
+    tr(f"item.nordic_farming.{id_}", en, nb)
+
+for g, en, nb in (("barley", "Barley", "bygg"), ("rye", "Rye", "rug"), ("oats", "Oat", "havre")):
+    flour = "oat_flour" if g == "oats" else g + "_flour"
+    item(flour, f"{en} flour", f"{nb.capitalize()}mel", color="#e4d8b8")
+    recipes.append({"id": M + "mill_" + flour, "type": "process", "station": M + "quern", "needs": ["milling"], "time": 3,
+                    "ingredients": [M + g], "result": {"item": M + flour, "count": 1}})
+item("wheat_flour", "Wheat flour", "Hvetemel", color="#f0e8d0")
+recipes.append({"id": M + "mill_wheat_flour", "type": "process", "station": M + "quern", "needs": ["milling"], "time": 3,
+                "ingredients": ["base:wheat"], "result": {"item": M + "wheat_flour"}})
+for d_, en, nb, fl, food in (("rye", "Rye bread", "Rugbrød", "rye_flour", 7), ("barley", "Barley bread", "Byggbrød", "barley_flour", 5),
+                             ("wheat", "Wheat bread", "Hvetebrød", "wheat_flour", 6)):
+    item(d_ + "_dough", en.replace("bread", "dough"), nb.replace("brød", "deig"), color="#e8d8b0")
+    recipes.append({"id": M + d_ + "_dough", "type": "process", "ingredients": [{"item": M + fl, "count": 3}], "result": {"item": M + d_ + "_dough"}})
+    item(d_ + "_bread", en, nb, category="food", food=food, color="#c98b4a")
+    recipes.append({"id": M + "bake_" + d_ + "_bread", "type": "smelting", "input": M + d_ + "_dough", "time": 8, "result": {"item": M + d_ + "_bread"}})
+item("baked_potato", "Baked potato", "Bakt potet", category="food", food=5, color="#d8a85a")
+recipes.append({"id": M + "bake_potato", "type": "smelting", "input": M + "potato", "time": 8, "result": {"item": M + "baked_potato"}})
+item("lefse", "Lefse", "Lefse", category="food", food=6, color="#e8dcc0")
+recipes.append({"id": M + "lefse", "type": "smelting", "input": M + "lefse_dough", "time": 6, "result": {"item": M + "lefse"}})
+item("lefse_dough", "Lefse dough", "Lefsedeig", color="#e8dcc0")
+recipes.append({"id": M + "lefse_dough", "type": "process", "ingredients": [M + "potato", M + "potato", M + "wheat_flour"], "result": {"item": M + "lefse_dough", "count": 2}})
+item("bowl", "Wooden bowl", "Trebolle", stack=16, color="#a8784a")
+recipes.append({"id": M + "bowl", "type": "process", "station": "base:workbench", "ingredients": ["#base:planks"], "result": {"item": M + "bowl", "count": 2}})
+for sid, en, nb, food, ing in (
+    ("porridge", "Oat porridge", "Havregrøt", 6, [(M + "oat_flour", 2)]),
+    ("vegetable_stew", "Vegetable stew", "Grønnsaksgryte", 9, [(M + "potato", 1), (M + "carrot", 1), (M + "turnip", 1), (M + "onion", 1)]),
+    ("fish_soup", "Fish soup", "Fiskesuppe", 9, [("#nordic_farming:raw_fish", 1), (M + "potato", 1), (M + "onion", 1)]),
+    ("cabbage_soup", "Cabbage soup", "Kålsuppe", 7, [(M + "cabbage", 1), (M + "potato", 1)]),
+    ("pea_soup", "Pea soup", "Ertesuppe", 7, [(M + "pea", 2), (M + "onion", 1)]),
+):
+    item(sid, en, nb, category="food", food=food, stack=16, color="#c8a060", leftover=M + "bowl")
+    recipes.append({"id": M + "cook_" + sid, "type": "process", "station": M + "kitchen", "needs": ["cooking"], "time": 6,
+                    "ingredients": [{"item": i, "count": c} for i, c in ing] + [M + "bowl"], "result": {"item": M + sid}})
+item("smoked_meat", "Smoked meat", "Røkt kjøtt", category="food", food=10, color="#8a4a2a")
+recipes.append({"id": M + "smoke_meat", "type": "process", "station": M + "smokehouse", "needs": ["smoking"], "time": 20,
+                "ingredients": ["base:raw_meat", "#base:fuel_wood"], "result": {"item": M + "smoked_meat"}})
+
+# ---- lin og fiskestang, hakke
+item("linen_thread", "Linen thread", "Lintråd", color="#d8d0b0")
+recipes.append({"id": M + "linen_thread", "type": "process", "ingredients": [{"item": M + "flax", "count": 2}], "result": {"item": M + "linen_thread"}})
+item("fishing_rod", "Fishing rod", "Fiskestang", stack=1, category="tools", color="#a8784a", icon="generic")
+recipes.append({"id": M + "fishing_rod", "type": "process", "station": "base:workbench",
+                "ingredients": [{"item": "base:stick", "count": 3}, {"item": M + "linen_thread", "count": 2}], "result": {"item": M + "fishing_rod"}})
+tr("tool.hoe", "Hoe", "Hakke")
+tr("itemcat.nordic_farming.farming", "Nordic Farming", "Nordic Farming")
+
+# ---- fargestoff
+DYES = [("red", "Red", "Rød", "#b8402a"), ("orange", "Orange", "Oransje", "#e08030"), ("yellow", "Yellow", "Gul", "#e0c838"),
+        ("lime", "Lime", "Lime", "#a8d048"), ("green", "Green", "Grønn", "#4a8a3a"), ("cyan", "Cyan", "Turkis", "#3a9aa0"),
+        ("light_blue", "Light blue", "Lyseblå", "#7aaae0"), ("blue", "Blue", "Blå", "#3a5aa8"), ("purple", "Purple", "Lilla", "#7a3a98"),
+        ("magenta", "Magenta", "Magenta", "#b83a98"), ("pink", "Pink", "Rosa", "#e898b0"), ("brown", "Brown", "Brun", "#7a5030"),
+        ("black", "Black", "Svart", "#222222"), ("gray", "Gray", "Grå", "#6a6a6a"), ("light_gray", "Light gray", "Lysegrå", "#a8a8a8"),
+        ("white", "White", "Hvit", "#f0f0f0")]
+tags["nordic_farming:dyes"] = []
+for did, en, nb, col in DYES:
+    item("dye_" + did, f"{en} dye", f"{nb} fargestoff", color=col)
+    tags["nordic_farming:dyes"].append(M + "dye_" + did)
+D = lambda c: M + "dye_" + c
+BASE_DYE = {"red": M + "madder", "yellow": M + "weld", "blue": M + "woad", "black": "base:coal", "white": M + "wheat_flour"}
+for c, src in BASE_DYE.items():
+    recipes.append({"id": M + "make_dye_" + c, "type": "process", "ingredients": [src], "result": {"item": D(c), "count": 2}})
+MIX = {"orange": ("red", "yellow"), "green": ("yellow", "blue"), "lime": ("green", "white"), "cyan": ("blue", "green"),
+       "light_blue": ("blue", "white"), "purple": ("red", "blue"), "pink": ("red", "white"), "magenta": ("purple", "pink"),
+       "brown": ("red", "green"), "gray": ("black", "white"), "light_gray": ("gray", "white")}
+for c, (a, b) in MIX.items():
+    recipes.append({"id": M + "mix_dye_" + c, "type": "process", "ingredients": [D(a), D(b)], "result": {"item": D(c), "count": 2}})
+
+# ---- stasjoner (blokker)
+STAT = [("quern", "Quern", "Håndkvern", "milling", "#8a8a84", "base:stone"),
+        ("kitchen", "Kitchen hearth", "Kjøkkenkjel", "cooking", "#3a3a3e", "base:iron_ingot"),
+        ("smokehouse", "Smokehouse", "Røykeovn", "smoking", "#6a4a32", "base:oak_planks")]
+stations = []
+for sid, en, nb, prov, col, tex in STAT:
+    blocks.append({"id": M + sid, "shape": "cube", "hardness": 2.0, "tool": "pickaxe" if sid != "smokehouse" else "axe", "category": M + "farming",
+                   "sound": "stone" if sid != "smokehouse" else "wood", "color": col, "textures": {"all": f"{M}{sid}"}})
+    tr(f"block.nordic_farming.{sid}", en, nb)
+    tr(f"station.nordic_farming.{sid}", en, nb)
+    stations.append({"id": M + sid, "block": M + sid, "tier": 1, "provides": [prov], "radius": 4, "max_modules": 4})
+recipes += [
+    {"id": M + "quern", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:building_stone", "count": 4}, "base:stick"], "result": {"item": M + "quern"}},
+    {"id": M + "kitchen", "type": "process", "station": "base:workbench", "ingredients": ["base:furnace", {"item": "base:iron_ingot", "count": 2}], "result": {"item": M + "kitchen"}},
+    {"id": M + "smokehouse", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}, "base:furnace"], "result": {"item": M + "smokehouse"}},
+]
+
+# ---- skrivning
+(SRC / "blocks.json").write_text(json.dumps({"blocks": blocks}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "items.json").write_text(json.dumps({
+    "items": items,
+    "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM ", " S ", " S "]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "recipes.json").write_text(json.dumps({"recipes": recipes}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "tags.json").write_text(json.dumps({"tags": tags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "stations.json").write_text(json.dumps({"format": 1, "stations": stations}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "categories.json").write_text(json.dumps({"categories": [{"id": M + "farming", "icon": M + "potato", "order": 77}]}, indent=2) + "\n", encoding="utf-8")
+EN.update(json.loads((SRC.parent / "tools" / "lang_extra_en.json").read_text(encoding="utf-8")))
+NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(encoding="utf-8")))
+(SRC / "lang" / "en.json").write_text(json.dumps({"strings": EN}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "lang" / "nb.json").write_text(json.dumps({"strings": NB}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+lua = "-- Generert av tools/lag_data.py. Ikke rediger for hånd.\nreturn {\n  crops = {\n"
+for c in CROPS:
+    lua += '    { id = "%s", seconds = %d },\n' % (c[0], c[5])
+lua += "  },\n  fish = {\n"
+for f in FISH:
+    lua += '    { id = "%s", weight = %d },\n' % (f[0], f[3])
+lua += "  },\n  wild = {\n"
+for w in tags["nordic_farming:wild_seeds"]:
+    lua += '    "%s",\n' % w
+lua += "  },\n}\n"
+(SRC / "data.lua").write_text(lua, encoding="utf-8")
+
+# ---- tekstur (16x16 plassholdere, tegnet i kode)
+rng = random.Random(7)
+def hexrgb(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+def save(sub, name, im):
+    p = SRC / "textures" / "nordic_farming" / sub / (name + ".png"); im.save(p)
+def shade(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c)
+for cid, en, nb, seeds, cols, sec, _y, _ in CROPS:
+    for n in (1, 2, 3):
+        im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load()
+        base = hexrgb(cols[n - 1]); stems = hexrgb(cols[1])
+        h = (4, 8, 13)[n - 1]
+        for x in (3, 7, 11, 14):
+            hh = h - rng.randint(0, 2)
+            for y in range(16 - hh, 16):
+                px[x, y] = shade(stems, 0.8 + 0.2 * rng.random()) + (255,)
+            px[x, 16 - hh] = base + (255,)
+            if n == 3:
+                for dy in range(0, 3):
+                    px[x, 16 - hh + dy] = base + (255,)
+                    if x + 1 < 16: px[x + 1, 16 - hh + dy + 1] = shade(base, 0.85) + (255,)
+        save("plants", f"{cid}_{n}", im)
+    # item
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load()
+    col = hexrgb(CROP_COLOR[cid])
+    for y in range(5, 12):
+        for x in range(4, 12):
+            if (x - 7.5) ** 2 / 14 + (y - 8) ** 2 / 9 < 1: px[x, y] = shade(col, 0.85 + 0.3 * rng.random()) + (255,)
+    save("items", cid, im)
+    if seeds:
+        im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load()
+        for _ in range(9):
+            x, y = rng.randint(3, 12), rng.randint(5, 12); px[x, y] = shade(hexrgb("#c9b45a"), 0.8 + 0.3 * rng.random()) + (255,)
+        save("items", cid + "_seeds", im)
+def blob(name, col, shape="round"):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load(); c = hexrgb(col)
+    for y in range(16):
+        for x in range(16):
+            if shape == "round" and (x - 7.5) ** 2 + (y - 7.5) ** 2 < 30: px[x, y] = shade(c, 0.85 + 0.3 * rng.random()) + (255,)
+            if shape == "fish" and ((x - 7.5) ** 2 / 30 + (y - 7.5) ** 2 / 8 < 1 or (x > 11 and abs(y - 7.5) < (x - 10))): px[x, y] = shade(c, 0.85 + 0.3 * rng.random()) + (255,)
+            if shape == "bowl" and y > 7 and (x - 7.5) ** 2 / 36 + (y - 8) ** 2 / 25 < 1: px[x, y] = shade(c, 0.85 + 0.3 * rng.random()) + (255,)
+    save("items", name, im)
+for it_ in items:
+    n = it_["id"].split(":")[1]
+    if (SRC / "textures" / "nordic_farming" / "items" / (n + ".png")).exists(): continue
+    if n in ("fishing_rod", "linen_thread") or "bowl" in n or n.startswith(("dye_", )):
+        blob(n, it_["color"], "bowl" if n == "bowl" else "round"); continue
+    if any(n == f[0] or n.endswith("_" + f[0]) for f in FISH):
+        blob(n, it_["color"], "fish"); continue
+    blob(n, it_.get("color", "#c8a060"), "round")
+for sid, en, nb, prov, col, tex in STAT:
+    im = Image.new("RGBA", (16, 16), hexrgb(col) + (255,)); px = im.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = shade(hexrgb(col), 0.8 + 0.3 * rng.random()) + (255,)
+    save("blocks", sid, im)
+print("ok", len(blocks), "blokker", len(items), "gjenstander", len(recipes), "oppskrifter")

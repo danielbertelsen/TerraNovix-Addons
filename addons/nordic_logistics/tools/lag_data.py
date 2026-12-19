@@ -9,6 +9,8 @@ MOD = "nordic_logistics"
 CAT = f"{MOD}:logistics"
 
 HALF = [[0, 0, 0, 1, 0.5, 1]]
+# Rising belt: four steps, 0.25 higher towards the front (north, the way the belt goes). A player standing on it is pushed forward and walks up.
+STEPS = [[0, 0, 0.75, 1, 0.25, 1], [0, 0, 0.5, 1, 0.5, 0.75], [0, 0, 0.25, 1, 0.75, 0.5], [0, 0, 0, 1, 1.0, 0.25]]
 PIPE = {"sides": 6, "to": ["self", "grid"], "post": [0.3, 0.3, 0.3, 0.7, 0.7, 0.7], "arm": [0.35, 0.35, 0.0, 0.65, 0.65, 0.5]}
 
 # id, extra fields, name en, name nb, colour for the placeholder texture
@@ -22,6 +24,10 @@ BLOCKS = [
     # Half-block belts (a model, see tools/lag_modeller.py): the game draws the rolling surface on top (belt_view in belts.lua).
     ("belt", {"shape": "model", "model": "belt", "rotates": True, "conveyor": {"speed": 1.5}, "collision": HALF, "hit": HALF,
               "textures": {"top": f"{MOD}:belt_top", "all": f"{MOD}:belt"}}, "Conveyor Belt", "Transportbånd", "#2c2c2c"),
+    # A belt that rises one block (API 1.179, punkt 395): in at the back, out UP, so the belt on top takes over (belts.lua). The game draws the
+    # rolling surface and the items on a 45 degree slope; the model is a wedge from 0.05 at the back to 1 at the front.
+    ("belt_rise", {"shape": "model", "model": "belt_rise", "rotates": True, "conveyor": {"speed": 1.5}, "collision": STEPS, "hit": STEPS,
+              "textures": {"top": f"{MOD}:belt_top", "all": f"{MOD}:belt"}}, "Rising Conveyor Belt", "Stigende transportbånd", "#2c2c2c"),
     ("belt_fast", {"shape": "model", "model": "belt_fast", "rotates": True, "conveyor": {"speed": 3.0}, "collision": HALF, "hit": HALF,
               "textures": {"top": f"{MOD}:belt_fast_top", "all": f"{MOD}:belt"}}, "Fast Conveyor Belt", "Raskt transportbånd", "#3a2c2c"),
     # Step 3: liquids (tnx:fluid). Glass pipe like the vacuum pipe, but blue-tinted.
@@ -32,7 +38,7 @@ BLOCKS = [
     ("tank", {"shape": "cube", "transparent": "blend", "textures": {"all": f"{MOD}:tank"}}, "Fluid Tank", "Væsketank", "#a0c8dc"),
     ("shutoff_valve", {"shape": "boxes", "boxes": [[0.3, 0.3, 0.3, 0.7, 0.7, 0.7], [0.2, 0.2, 0.2, 0.8, 0.8, 0.8]], "textures": {"all": f"{MOD}:shutoff_valve"}}, "Shutoff Valve", "Stengekran", "#b03a2a"),
     # Step 4: gas (tnx:gas). Metal pipes, compressor, gas tank.
-    ("gas_pipe", {"shape": "boxes", "connects": PIPE, "textures": {"all": f"{MOD}:gas_pipe"}}, "Gas Pipe", "Gassrør", "#c0b040"),
+    ("gas_pipe", {"shape": "boxes", "transparent": "blend", "connects": PIPE, "textures": {"all": f"{MOD}:gas_pipe"}}, "Gas Pipe", "Gassrør", "#c0b040"),
     ("compressor", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:compressor_front", "all": f"{MOD}:compressor"}}, "Compressor", "Kompressor", "#8a7a2a"),
     ("gas_tank", {"shape": "cube", "textures": {"all": f"{MOD}:gas_tank"}}, "Gas Tank", "Gasstank", "#9a9a5a"),
     ("belt_junction", {"shape": "cube", "textures": {"all": f"{MOD}:belt_junction"}}, "Belt Junction", "Bånd-knutepunkt", "#505a66"),
@@ -47,6 +53,7 @@ RECIPES = [
     ("crate", 1, [r("base:chest"), r("nordic_machines:plate_iron", 4)]),
     ("belt", 6, [r("base:leather", 3), r("nordic_machines:gear_iron")]),
     ("belt_fast", 4, [r(f"{MOD}:belt", 4), r("nordic_machines:plate_iron", 2)]),
+    ("belt_rise", 2, [r(f"{MOD}:belt", 2), r("nordic_machines:plate_iron")]),
     ("fluid_pipe", 4, [r("nordic_machines:pipe_segment", 2), r("base:glass")]),
     ("pump", 1, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron", 2), r("nordic_machines:plate_iron", 2)]),
     ("fluid_intake", 1, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron"), r("base:bucket")]),
@@ -134,15 +141,22 @@ def main():
             make(name, color, kind)
     make("belt_fast_top", "#5a3a2c", "stripes")
     make("intake_bottom", "#1f3a5a", "ring")
+    p = tex / "gas_pipe.png" # glass-like too (API 1.179): the gas inside is drawn through it
+    if not p.exists() or Image.open(p).mode != "RGBA":
+        g = Image.new("RGBA", (64, 64), (225, 215, 150, 90))
+        dg = ImageDraw.Draw(g)
+        dg.rectangle([0, 0, 63, 63], outline=(150, 135, 50, 235), width=4)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        g.save(p)
     p = tex / "fluid_pipe.png"
-    if not p.exists():
+    if not p.exists() or Image.open(p).mode != "RGBA":
         g = Image.new("RGBA", (64, 64), (150, 200, 235, 80))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(60, 100, 140, 230), width=4)
         dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
         g.save(p)
     p = tex / "tank.png"
-    if not p.exists():
+    if not p.exists() or Image.open(p).mode != "RGBA":
         g = Image.new("RGBA", (64, 64), (190, 225, 240, 50))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(90, 95, 100, 255), width=5)

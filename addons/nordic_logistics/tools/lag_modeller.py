@@ -115,5 +115,19 @@ def modeller():
         m.skriv(ROT / "models" / f"{navn}.glb")
 
 
+    # Rising belt (API 1.179, punkt 395): a wedge from 0.05 high at the back (+z) to 1 at the front (-z), the slope in the belt-top material.
+    m = Modell("belt_rise")
+    yb, yf = 0.05, 1.0
+    m.farger["top"] = "#3c3c3c"
+    m.farger["side"] = "#5b6470"
+    m.quad("top", (-.5, yb, .5), (.5, yb, .5), (.5, yf, -.5), (-.5, yf, -.5))
+    m.quad("side", (-.5, 0, .5), (.5, 0, .5), (.5, yb, .5), (-.5, yb, .5))
+    m.quad("side", (.5, 0, -.5), (-.5, 0, -.5), (-.5, yf, -.5), (.5, yf, -.5))
+    m.quad("bottom", (-.5, 0, -.5), (.5, 0, -.5), (.5, 0, .5), (-.5, 0, .5))
+    m.quad("side", (.5, 0, .5), (.5, 0, -.5), (.5, yf, -.5), (.5, yb, .5))
+    m.quad("side", (-.5, 0, -.5), (-.5, 0, .5), (-.5, yb, .5), (-.5, yf, -.5))
+    m.skriv(ROT / "models" / "belt_rise.glb")
+
+
 if __name__ == "__main__":
     modeller()

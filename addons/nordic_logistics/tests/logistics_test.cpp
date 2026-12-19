@@ -173,6 +173,27 @@ static void test_belts(const char *belt, const char *label) {
 	CHECK_MSG(near(w.amount(2, 14, 2, IRON), 4), S(int(w.amount(2, 14, 2, IRON))));
 }
 
+static void test_rise() {
+	std::printf("stigende bånd: inn vest, ut opp, knutepunkt oppå og bånd videre\n");
+	Env e;
+	load(e);
+	FakeWorld &w = e.w;
+	w.place(e.mm, 0, 10, 0, "nordic_logistics:crate");
+	w.place(e.mm, 1, 10, 0, "nordic_logistics:belt_rise_rw"); // in west, out up
+	w.place(e.mm, 1, 11, 0, "nordic_logistics:belt_junction");
+	w.place(e.mm, 2, 11, 0, "nordic_logistics:belt_rw");
+	w.place(e.mm, 3, 11, 0, "nordic_logistics:crate");
+	e.run(2);
+	CHECK_MSG(e.cmd("x_info", { "1", "10", "0" }, "info") == "info conveyor tnx:items", all_of(e.log));
+	e.cmd("x_insert", { "0", "10", "0", IRON, "10" }, "insert");
+	CHECK_MSG(e.cmd("x_send", { "0", "10", "0", "3", "11", "0", IRON, "5" }, "send").find("send ok=true") == 0, all_of(e.log));
+	e.run(1);
+	CHECK_MSG(w.item(1, 10, 0) == IRON, "the ramp says what it carries: " + w.item(1, 10, 0));
+	e.run(9);
+	CHECK_MSG(near(w.amount(3, 11, 0, IRON), 5), "opp: " + S(int(w.amount(3, 11, 0, IRON))));
+	CHECK_MSG(e.cmd("x_send", { "3", "11", "0", "0", "10", "0", IRON, "1" }, "send").find("send ok=false") == 0, all_of(e.log)); // not back down
+}
+
 static const char *WATER = "tnx:water";
 
 // x0 intake, x1 pipe, x2 the given middle block, x3 pipe, x4 tank, all on row y.
@@ -208,7 +229,9 @@ static void test_fluids() {
 	CHECK_MSG(e.cmd("x_info", { "1", "10", "0" }, "info") == "info conductor tnx:fluid", all_of(e.log));
 	CHECK_MSG(e.cmd("x_info", { "2", "10", "0" }, "info") == "info valve tnx:fluid", all_of(e.log));
 	for (int y : { 10, 20, 30 }) e.cmd("x_insert", { "0", S(y), "0", WATER, "2" }, "insert");
-	e.run(10);
+	e.run(1);
+	CHECK_MSG(w.item(1, 10, 0) == WATER && w.state_int(1, 10, 0, "arms_out") == 1, w.item(1, 10, 0) + " " + S(w.state_int(1, 10, 0, "arms_out"))); // the pipe before the pump shows the water going east (API 1.179)
+	e.run(9);
 	CHECK_MSG(near(w.amount(4, 10, 0, WATER), 2), "fram: " + std::to_string(w.amount(4, 10, 0, WATER)));
 	CHECK_MSG(near(w.amount(4, 20, 0, WATER), 0), "baklengs: " + std::to_string(w.amount(4, 20, 0, WATER)));
 	CHECK_MSG(near(w.amount(4, 30, 0, WATER), 2), "åpen ventil: " + std::to_string(w.amount(4, 30, 0, WATER)));
@@ -241,7 +264,13 @@ static void test_gas() {
 	w.place(e.mm, 4, 10, 0, "nordic_logistics:gas_tank");
 	e.run(2);
 	CHECK_MSG(e.cmd("x_insert", { "0", "10", "0", "tnx:oxygen", "8" }, "insert") == "insert 8", all_of(e.log));
-	e.run(60);
+	e.run(2);
+	// API 1.179 (punkt 392 og 394): the pipes say what goes through and which way (arms_in/arms_out: bit 0 east, bit 1 west).
+	CHECK_MSG(w.item(3, 10, 0) == "tnx:oxygen" && w.item(1, 10, 0) == "tnx:oxygen", w.item(3, 10, 0) + " " + w.item(1, 10, 0));
+	CHECK_MSG(w.state_int(3, 10, 0, "arms_in") == 2 && w.state_int(3, 10, 0, "arms_out") == 1, S(w.state_int(3, 10, 0, "arms_in")) + "/" + S(w.state_int(3, 10, 0, "arms_out")));
+	CHECK_MSG(w.state_int(1, 10, 0, "arms_in") == 2 && w.state_int(1, 10, 0, "arms_out") == 1, S(w.state_int(1, 10, 0, "arms_in")) + "/" + S(w.state_int(1, 10, 0, "arms_out")));
+	CHECK_MSG(w.item(4, 10, 0) == "tnx:oxygen", "the tank says what it holds: " + w.item(4, 10, 0));
+	e.run(58);
 	const double got = w.amount(4, 10, 0, "tnx:oxygen");
 	CHECK_MSG(near(got, 4.8), "kompressor: " + std::to_string(got)); // stops at 600 of 1000 kPa: 4.8 of 8 m3
 	CHECK_MSG(e.cmd("x_pressure", { "4", "10", "0" }, "pressure") == "pressure 600", all_of(e.log));
@@ -259,6 +288,7 @@ int main(int argc, char **argv) {
 	test_sorter();
 	test_belts("belt", "vanlig");
 	test_belts("belt_fast", "raskt");
+	test_rise();
 	test_fluids();
 	test_gas();
 	std::printf("OK\n");

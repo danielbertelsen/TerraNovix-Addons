@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T17:01:46Z",
+  "generated": "2026-12-19T19:44:43Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -22,7 +22,7 @@
       "size": 353545,
       "url": "releases/nordic_animals/nordic_animals-0.8.0.zip",
       "sha256": "5176b55e92ef726966b915fa5ffa0b1a2a855c5067c483a0d5c8a063631a2174",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -61,7 +61,7 @@
       "size": 246093,
       "url": "releases/nordic_biomes/nordic_biomes-0.7.3.zip",
       "sha256": "24330b41fd085a55c1279e644043cdf3370e361c6e89282e7558b2035c207d44",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -94,7 +94,7 @@
       "size": 101627,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.0.zip",
       "sha256": "8054494f2411d368ef31c0a14c41328b1cb66c6dfba99cb912fcda404962d983",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -122,7 +122,7 @@
       "size": 68389,
       "url": "releases/nordic_farming/nordic_farming-0.1.2.zip",
       "sha256": "5bce890bc390ac8c957461606d9c8c1a76d5b2dfcd686a5edd90133f9c93c062",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -132,9 +132,9 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
-      "api": "1.171",
+      "api": "1.179",
       "requires": [],
       "depends": [
         "base",
@@ -144,14 +144,15 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 18861,
-      "url": "releases/nordic_logistics/nordic_logistics-0.5.0.zip",
-      "sha256": "872f5e1073b16dbb4a0aff17354d47f482790a07bd1e338eec8178f09c6105f8",
-      "validated_api": "1.176",
+      "size": 20859,
+      "url": "releases/nordic_logistics/nordic_logistics-0.6.0.zip",
+      "sha256": "a11d08d85707b7dfd0e127fcbbd5ad2ae04698a9605be995c9deba733bc4a8f1",
+      "validated_api": "1.179",
       "versions": [
         "0.3.0",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {
@@ -172,7 +173,7 @@
       "size": 51187,
       "url": "releases/nordic_machines/nordic_machines-0.2.0.zip",
       "sha256": "6294dccb809eaacc42cf6d80a6d5183e5e8b8c62a97228a475c7ff2b2bf3af62",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.0",
         "0.2.0"
@@ -197,7 +198,7 @@
       "size": 2423494,
       "url": "releases/nordic_ores/nordic_ores-0.6.0.zip",
       "sha256": "697b58969c24463c7ec5aea377e3301f3baba70a0ba6af7e2758accc3e980919",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -258,7 +259,7 @@
       "size": 1471309,
       "url": "releases/nordic_power/nordic_power-0.2.6.zip",
       "sha256": "6cbc9f41fadfd8267bfea63a5562454e9e148c61ef14df04ec78c0d2dc8766fc",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -288,7 +289,7 @@
       "size": 73646,
       "url": "releases/nordic_smithing/nordic_smithing-0.10.0.zip",
       "sha256": "975ffe2e9fbfa68936e2f84b231cb57a37eb10642f4a7f9ae66f370fea494716",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -322,7 +323,7 @@
       "size": 5696,
       "url": "releases/nordic_villages/nordic_villages-0.2.0.zip",
       "sha256": "e7cc6d042008a3c309e0bd33d357b9acbe6fc07006fb197ebe0bc1065206618b",
-      "validated_api": "1.176",
+      "validated_api": "1.179",
       "versions": [
         "0.1.7",
         "0.2.0"

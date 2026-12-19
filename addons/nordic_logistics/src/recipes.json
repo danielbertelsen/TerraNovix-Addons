@@ -146,6 +146,25 @@
       }
     },
     {
+      "id": "nordic_logistics:belt_rise",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_logistics:belt",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:belt_rise",
+        "count": 2
+      }
+    },
+    {
       "id": "nordic_logistics:fluid_pipe",
       "type": "process",
       "station": "base:workbench",

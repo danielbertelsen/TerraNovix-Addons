@@ -1,5 +1,13 @@
 # Nordic Logistics: endringer
 
+## 0.6.0 (krever API 1.179, core 0.57.0)
+Det som går gjennom synes nå (core-punkt 392–396).
+- **Bånd viser de ekte gjenstandene** (`cargo = "item"`): ikonet eller kuben til det som går gjennom, med tetthet etter hvor mye som går, i stedet for fargede kasser.
+- **Glassrør viser innholdet** (`pipe_view`): gjenstandene i vakuumrøret beveger seg langs røret i flytretningen, og i væske- og gassrør rennende væske med væskens tekstur og farge. Gassrøret er nå glass (gjennomsiktig) som væskerøret.
+- **Tanken tegner væsken med sin egen tekstur og farge** (vann, lava, olje, addons' væsker), og bytter når innholdet bytter. Teksturene til væskerør, gassrør og tank er nå gjennomsiktige plassholdere (de var uten alfa, så glasset var ugjennomsiktig).
+- **Stigende bånd** (`belt_rise`): inn bak, ut oppover, tegnet som en skråning på 45° som stiger en blokk, med steg-kollisjon som fører spilleren fremover og opp. Legg et bånd-knutepunkt oppå og fortsett med vanlige bånd derfra. Kan ikke ses fra siden som en jevn skråning (modellen er fra 0,05 til 1, tegningen fra 0,05 til 1,05).
+- Ikke spilltestet visuelt; motortesten dekker nodene (`tests/kjor_tester.sh`).
+
 ## 0.5.0 (krever API 1.171)
 Steg 3 (væsker) og steg 4 (gass), mens core-punktene for synlig flyt venter. Alt går på de felles ressursene `tnx:fluid` og `tnx:gas`, så rørene fyller også andre addons' tanker og maskintanker.
 - **Væsker:** glassrør (2 m3/s, kobler på seks sider), pumpe (enveis, inn bak og ut foran, snur med blokka, fyller til 300 kPa), inntak (tar kildeblokker fra verden under seg), utløp (setter væske ut i verden under seg), tank (16 m3, glass med fyllnivå) og stengeventil (høyreklikk åpner og stenger).

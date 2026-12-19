@@ -21,6 +21,420 @@
         "item": "nordic_biomes:birch_planks",
         "count": 4
       }
+    },
+    {
+      "id": "nordic_biomes:pine_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:pine_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:pine_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:pine_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:pine_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:pine_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:birch_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:birch_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:birch_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:birch_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:birch_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:birch_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:alder_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:alder_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:alder_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:aspen_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:aspen_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:aspen_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:rowan_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:rowan_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:rowan_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:willow_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:willow_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:willow_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:juniper_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:juniper_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:juniper_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:larch_planks",
+      "type": "process",
+      "ingredients": [
+        "nordic_biomes:larch_log"
+      ],
+      "result": {
+        "item": "nordic_biomes:larch_planks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:ivy",
+      "type": "shapeless",
+      "ingredients": [
+        "base:fern",
+        "base:fern"
+      ],
+      "result": {
+        "item": "nordic_biomes:ivy",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_biomes:gneiss_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:gneiss",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:gneiss_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:gneiss_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:gneiss",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:gneiss_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:gabbro_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:gabbro",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:gabbro_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:gabbro_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:gabbro",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:gabbro_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:tuff_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:tuff",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:tuff_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:tuff_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:tuff",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:tuff_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:limestone_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:limestone",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:limestone_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:limestone_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:limestone",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:limestone_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:alder_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:alder_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:alder_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:alder_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:alder_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:alder_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:aspen_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:aspen_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:aspen_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:aspen_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:aspen_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:aspen_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:rowan_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:rowan_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:rowan_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:rowan_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:rowan_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:rowan_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:willow_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:willow_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:willow_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:willow_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:willow_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:willow_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:juniper_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:juniper_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:juniper_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:juniper_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:juniper_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:juniper_planks_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_biomes:larch_planks_slab",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:larch_planks",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:larch_planks_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_biomes:larch_planks_stair",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_biomes:larch_planks",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_biomes:larch_planks_stair",
+        "count": 4
+      }
     }
   ]
 }

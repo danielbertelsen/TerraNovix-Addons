@@ -4,15 +4,39 @@
       "nordic_biomes:pine_log",
       "nordic_biomes:birch_log",
       "nordic_biomes:pine_branch",
-      "nordic_biomes:birch_branch"
+      "nordic_biomes:birch_branch",
+      "nordic_biomes:alder_log",
+      "nordic_biomes:aspen_log",
+      "nordic_biomes:rowan_log",
+      "nordic_biomes:willow_log",
+      "nordic_biomes:juniper_log",
+      "nordic_biomes:larch_log"
     ],
     "base:leaves": [
       "nordic_biomes:pine_leaves",
-      "nordic_biomes:birch_leaves"
+      "nordic_biomes:birch_leaves",
+      "nordic_biomes:alder_leaves",
+      "nordic_biomes:aspen_leaves",
+      "nordic_biomes:rowan_leaves",
+      "nordic_biomes:willow_leaves",
+      "nordic_biomes:juniper_leaves",
+      "nordic_biomes:larch_leaves"
     ],
     "base:planks": [
       "nordic_biomes:pine_planks",
-      "nordic_biomes:birch_planks"
+      "nordic_biomes:birch_planks",
+      "nordic_biomes:alder_planks",
+      "nordic_biomes:aspen_planks",
+      "nordic_biomes:rowan_planks",
+      "nordic_biomes:willow_planks",
+      "nordic_biomes:juniper_planks",
+      "nordic_biomes:larch_planks"
+    ],
+    "nordic_building_blocks:base_wall_rocks": [
+      "nordic_biomes:gneiss",
+      "nordic_biomes:gabbro",
+      "nordic_biomes:tuff",
+      "nordic_biomes:limestone"
     ]
   }
 }

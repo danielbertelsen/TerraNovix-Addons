@@ -254,6 +254,76 @@ int main(int argc, char **argv) {
 		(void)c;
 	}
 
+
+	// Flora, bergarter og treslag (0.7.0, punkt 397).
+	std::printf("flora, bergarter og treslag\n");
+	{
+		VkWorld w = make(game, addon, 7);
+		CHECK_MSG(w.s && w.s->warnings.empty(), w.log);
+		const Setup &s = *w.s;
+		for (const char *nw : { "alder_log", "aspen_log", "rowan_log", "willow_log", "juniper_log", "larch_log", "gneiss", "gabbro", "tuff", "limestone", "coarse_dirt",
+					 "packed_ice", "blue_ice", "chanterelle", "porcini", "fly_agaric", "orange_bolete", "dandelion", "cotton_grass", "water_lily", "seagrass", "ivy" })
+			CHECK_MSG(s.id(N(nw)) != AIR, nw);
+		struct Want {
+			const char *block;
+			std::vector<std::string> biomes;
+		};
+		const Want wants[] = {
+			{ "gneiss", { N("highlands"), N("vidda"), N("mountain_plateau") } }, { "gabbro", { N("highlands"), N("pine_heath") } },
+			{ "tuff", { N("highlands"), N("pine_heath") } }, { "limestone", { N("pine_heath"), N("hill_pasture") } },
+			{ "packed_ice", { N("highlands") } }, { "coarse_dirt", { N("oak_grove"), N("bilberry_spruce_forest"), N("birch_hillside") } },
+			{ "dandelion", { N("hay_meadow"), N("hill_pasture") } }, { "wood_anemone", { N("birch_hillside"), N("oak_grove") } },
+			{ "cotton_grass", { N("bog") } }, { "marsh_marigold", { N("bog") } }, { "chanterelle", { N("bilberry_spruce_forest"), N("pine_heath") } },
+			{ "porcini", { N("bilberry_spruce_forest"), N("pine_heath") } }, { "alder_log", { N("bog") } }, { "willow_log", { N("bog") } },
+			{ "aspen_log", { N("birch_hillside") } }, { "rowan_log", { N("birch_hillside"), N("oak_grove") } },
+			{ "juniper_log", { N("pine_heath") } }, { "larch_log", { N("pine_heath"), N("bilberry_spruce_forest") } },
+		};
+		for (const Want &want : wants) {
+			long n = 0;
+			for (const std::string &b : want.biomes) {
+				int x = 0, z = 0;
+				if (!find_spot(w.gen(), { b }, x, z)) continue;
+				for (int k = 0; k < 2; k++) {
+					const Region r = make_region(w.gen(), floor_div(x + k * 160, CHUNK_SIZE) - 3, floor_div(z, CHUNK_SIZE) - 3, 7, 7, 14, 0, true);
+					n += long(count_block(r, s.id(N(want.block))));
+				}
+			}
+			std::printf("  %-16s %ld\n", want.block, n);
+			CHECK_MSG(n > 0, want.block);
+		}
+		// Vannplanter: nøkkerose på en innsjø, sjøgress i havet. Bruk de første innsjøene og kystene som finnes.
+		long lily = 0, grass = 0;
+		int lakes = 0, coasts = 0;
+		for (int r = 64; r < 5000 && (lakes < 6 || coasts < 4); r += 96)
+			for (int a = 0; a < 48 && (lakes < 6 || coasts < 4); a++) {
+				const int x = int(std::lround(r * std::cos(a * 0.1309))), z = int(std::lround(r * std::sin(a * 0.1309)));
+				const TerrainSample q = w.gen().sample(x, z);
+				if (q.water <= q.height || q.water - q.height < 2) continue;
+				const bool sea = q.biome == Biome::Ocean || q.biome == Biome::Coast;
+				if ((sea && coasts >= 4) || (!sea && lakes >= 6)) continue;
+				(sea ? coasts : lakes)++;
+				const Region reg = make_region(w.gen(), floor_div(x, CHUNK_SIZE) - 1, floor_div(z, CHUNK_SIZE) - 1, 3, 3, 14, 0, true);
+				lily += long(count_block(reg, s.id(N("water_lily"))));
+				grass += long(count_block(reg, s.id(N("seagrass"))));
+			}
+		std::printf("  innsjøer %d, kyster %d: nøkkerose %ld, sjøgress %ld\n", lakes, coasts, lily, grass);
+		CHECK(lily > 0);
+		CHECK(grass > 0);
+		// Valget «Vannplanter» av: ingen.
+		VkWorld off = make(game, addon, 7, { { "nordic_biomes_water_plants", false } });
+		long lily_off = 0;
+		for (int r = 64; r < 3000 && lily_off == 0; r += 96)
+			for (int a = 0; a < 48; a++) {
+				const int x = int(std::lround(r * std::cos(a * 0.1309))), z = int(std::lround(r * std::sin(a * 0.1309)));
+				const TerrainSample q = off.gen().sample(x, z);
+				if (q.water <= q.height || q.biome == Biome::Ocean || q.biome == Biome::Coast) continue;
+				const Region reg = make_region(off.gen(), floor_div(x, CHUNK_SIZE) - 1, floor_div(z, CHUNK_SIZE) - 1, 3, 3, 14, 0, true);
+				lily_off += long(count_block(reg, off.s->id(N("water_lily"))) + count_block(reg, off.s->id(N("seagrass"))));
+				break;
+			}
+		CHECK_MSG(lily_off == 0, "vannplanter med valget av");
+	}
+
 	std::printf(failures ? "%d FEIL\n" : "alt OK\n", failures);
 	return failures ? 1 : 0;
 }

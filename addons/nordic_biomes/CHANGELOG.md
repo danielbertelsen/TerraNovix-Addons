@@ -1,5 +1,18 @@
 # Nordic Biomes: endringer
 
+## 0.7.0
+- **Flora, bergarter og treslag** (punkt 397). Bruker API 1.175 som før. Alt nytt innhold lages av `tools/lag_data.py` (rediger der, ikke i de genererte delene).
+- **Seks nye treslag:** or, osp, rogn, pil, einer og lerk, hver med stokk, løv eller bar, planker (med trapp og halvblokk), spire og frø/kongle/bær. To former per art i `worldgen.json`, og spirene vokser til samme tre (`trees_gen.lua`). Rogn gir rognebær (mat). Lerk skifter farge om høsten. Plassert i skog, lyngmo, myr, bjørkeli og vidde; or og pil i myr.
+- **Furu og bjørk fra Biomes erstatter basens** (`disable.json` slår av `base:pine_*` og `base:birch_*`). Biomes' furu- og bjørkeplanker har nå trapp og halvblokk, med oppskrifter.
+- **Sopp:** kantarell, steinsopp, rødskrubb og fluesopp i skog og lyngmo. De spiselige gir mat og kan plantes.
+- **Ville blomster:** løvetann, kornblomst, soleie, geitrams, tistel, hvitveis, liljekonvall, soleihov, myrull og ryllik, fordelt på eng, bjørkeli, eikelund, myr og vidde.
+- **Vannplanter:** nøkkerose på ferskvann og sjøgress på grunn bunn i innsjøer og hav (generatorkrok, grunn: ti prøver per chunk, bare der vannflata ligger). Valget «Vannplanter» slår den av.
+- **Eføy** (stigeplate som kan klatres, lages av to bregner).
+- **Bergarter og jord:** gneis, gabbro, tuff, kalkstein (alle med trapp og halvblokk, og mur når Nordic Building Blocks er på), grov jord, pakket is og blåis. Bergartene ligger som store bergkropper under jorda og som flekker i overflata i høyfjell, vidde, lyngmo og beite.
+- Biomene hentet ut av `worldgen.json`: planter (opptil 255 per256 per biom, sjekket av skriptet), trær, flekker og malmårer er utvidet. `optional_depends`: nordic_building_blocks (bergartsmurene).
+- Plassholdertekstur (16×16, tegnet i kode) for alt nytt; behovet står i artifacten «Missing textures».
+- Testet: validator `--streng`, `generator_test` (ny del «flora, bergarter og treslag»: alle nye blokker og trær finnes i riktige biomer, nøkkerose og sjøgress finnes, og valget av gir ingen) og Godot-testen `tests/nb_godot_test.gd` (basens furu og bjørk er av, alt lastes uten feil sammen med Building Blocks og Power, former og stige finnes). Ikke spilltestet.
+
 ## 0.6.0
 - Bruker API 1.175. Krever spill med API 1.175 (årstidsfarger og biomfarger fra addoner).
 - **Vidda finnes også med årstider på.** Med årstider lager generatoren ingen tundra, så vidda (som tok over tundraen) falt fra ca. 21 % til 1 % av landet. Nå har vidda egen sjeldenhet (0,85) og `priority` 5: ca. 17 % med årstider, 22 % uten (snitt av tre verdener).

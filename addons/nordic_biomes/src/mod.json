@@ -3,7 +3,7 @@
   "id": "nordic_biomes",
   "name": "Nordic Biomes",
   "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "api": "1.175",
   "main": "main.lua",
   "world_options": [
@@ -102,6 +102,12 @@
       "type": "toggle",
       "default": true,
       "tab": "addons"
+    },
+    {
+      "id": "nordic_biomes_water_plants",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
     }
   ],
   "category": "world",
@@ -119,5 +125,8 @@
     "loot_tables",
     "update_profiles",
     "update_intervals"
+  ],
+  "optional_depends": [
+    "nordic_building_blocks"
   ]
 }

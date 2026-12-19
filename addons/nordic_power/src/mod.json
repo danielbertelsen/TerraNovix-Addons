@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "nordic_power",
+  "name": "Nordic Power",
+  "version": "0.2.4",
+  "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
+  "api": "1.176",
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [
+    "base"
+  ],
+  "requires": [
+    "resource_grid",
+    "standard_resources",
+    "ui_windows",
+    "content_lists",
+    "block_use",
+    "world_rules",
+    "areas",
+    "cancelable_events",
+    "fx",
+    "fx_models",
+    "timers",
+    "world_scan",
+    "raycast",
+    "grid_ports",
+    "multiblocks",
+    "formed_models",
+    "build_aid",
+    "curves",
+    "curve_tool",
+    "curve_collision",
+    "curve_attach",
+    "grid_links",
+    "grid_edge_limits",
+    "grid_transformers",
+    "curve_event_blocks",
+    "attach_points",
+    "grid_node_types",
+    "grid_variant_swap",
+    "curve_groups",
+    "machines",
+    "machine_screen"
+  ],
+  "permissions": [
+    "world.edit",
+    "events.cancel"
+  ]
+}

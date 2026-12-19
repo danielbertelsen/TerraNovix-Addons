@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T10:52:03Z",
+  "generated": "2026-12-19T11:19:41Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -163,6 +163,61 @@
         "0.3.1",
         "0.4.0",
         "0.5.0"
+      ]
+    },
+    {
+      "id": "nordic_power",
+      "name": "Nordic Power",
+      "version": "0.2.4",
+      "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
+      "api": "1.176",
+      "requires": [
+        "resource_grid",
+        "standard_resources",
+        "ui_windows",
+        "content_lists",
+        "block_use",
+        "world_rules",
+        "areas",
+        "cancelable_events",
+        "fx",
+        "fx_models",
+        "timers",
+        "world_scan",
+        "raycast",
+        "grid_ports",
+        "multiblocks",
+        "formed_models",
+        "build_aid",
+        "curves",
+        "curve_tool",
+        "curve_collision",
+        "curve_attach",
+        "grid_links",
+        "grid_edge_limits",
+        "grid_transformers",
+        "curve_event_blocks",
+        "attach_points",
+        "grid_node_types",
+        "grid_variant_swap",
+        "curve_groups",
+        "machines",
+        "machine_screen"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [],
+      "permissions": [
+        "world.edit",
+        "events.cancel"
+      ],
+      "size": 1319713,
+      "url": "releases/nordic_power/nordic_power-0.2.4.zip",
+      "sha256": "289a5aec282e6899879607c88d9b3d6a014d68b066e35b5bff58da6b2d2a68da",
+      "validated_api": "1.176",
+      "versions": [
+        "0.2.4"
       ]
     },
     {

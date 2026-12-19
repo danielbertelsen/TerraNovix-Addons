@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T16:10:13Z",
+  "generated": "2026-12-19T17:01:46Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -211,7 +211,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
       "api": "1.176",
       "requires": [
@@ -255,13 +255,14 @@
         "world.edit",
         "events.cancel"
       ],
-      "size": 1320906,
-      "url": "releases/nordic_power/nordic_power-0.2.5.zip",
-      "sha256": "50357be299f473c4d03795cc4d53e1cf9bb0a4fbcded81b0ac49dcbc516d9a90",
+      "size": 1471309,
+      "url": "releases/nordic_power/nordic_power-0.2.6.zip",
+      "sha256": "6cbc9f41fadfd8267bfea63a5562454e9e148c61ef14df04ec78c0d2dc8766fc",
       "validated_api": "1.176",
       "versions": [
         "0.2.4",
-        "0.2.5"
+        "0.2.5",
+        "0.2.6"
       ]
     },
     {

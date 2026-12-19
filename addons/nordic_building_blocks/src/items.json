@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": "nordic_building_blocks:brick",
+      "category": "nordic_building_blocks:stone",
+      "texture": "nordic_building_blocks:brick_item",
+      "color": "#b0604c",
+      "stack": 64,
+      "_gen": 1
+    }
+  ]
+}

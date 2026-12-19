@@ -172,22 +172,46 @@
       "id": "nordic_building_blocks:tile_ridge",
       "type": "process",
       "station": "base:workbench",
-      "ingredients": [{"item": "nordic_building_blocks:tile_roof", "count": 2}],
-      "result": {"item": "nordic_building_blocks:tile_ridge", "count": 2}
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:tile_roof",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:tile_ridge",
+        "count": 2
+      }
     },
     {
       "id": "nordic_building_blocks:tile_eave",
       "type": "process",
       "station": "base:workbench",
-      "ingredients": [{"item": "nordic_building_blocks:tile_roof", "count": 1}],
-      "result": {"item": "nordic_building_blocks:tile_eave", "count": 2}
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:tile_roof",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:tile_eave",
+        "count": 2
+      }
     },
     {
       "id": "nordic_building_blocks:timber_bracket",
       "type": "process",
       "station": "base:workbench",
-      "ingredients": [{"item": "#base:planks", "count": 2}],
-      "result": {"item": "nordic_building_blocks:timber_bracket", "count": 2}
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:timber_bracket",
+        "count": 2
+      }
     },
     {
       "id": "nordic_building_blocks:framed_window",
@@ -221,6 +245,705 @@
       "result": {
         "item": "nordic_building_blocks:barn_gate",
         "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cobblestone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:pebble",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:cobblestone",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_cobblestone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:cobblestone",
+          "count": 1
+        },
+        {
+          "item": "base:moss",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:mossy_cobblestone",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_stone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:stone",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_stone",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_granite",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:granite",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_granite",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_slate",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:slate",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_slate",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_basalt",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:basalt",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_basalt",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smelt_brick",
+      "_gen": 1,
+      "type": "smelting",
+      "input": "base:clay",
+      "time": 8,
+      "result": {
+        "item": "nordic_building_blocks:brick"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:brick",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_stone_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:stone_bricks",
+          "count": 1
+        },
+        {
+          "item": "base:moss",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:mossy_stone_bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cracked_stone_bricks",
+      "_gen": 1,
+      "type": "smelting",
+      "input": "base:stone_bricks",
+      "time": 8,
+      "result": {
+        "item": "nordic_building_blocks:cracked_stone_bricks"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_stone_bricks",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "S",
+        "S"
+      ],
+      "key": {
+        "S": "base:stone_bricks_slab"
+      },
+      "result": {
+        "item": "nordic_building_blocks:chiseled_stone_bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:granite_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:granite",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:granite_bricks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:basalt_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:basalt",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:basalt_bricks",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smooth_sandstone",
+      "_gen": 1,
+      "type": "smelting",
+      "input": "base:sandstone",
+      "time": 8,
+      "result": {
+        "item": "nordic_building_blocks:smooth_sandstone"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_sandstone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:sandstone",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:cut_sandstone",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_sandstone",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "S",
+        "S"
+      ],
+      "key": {
+        "S": "base:sandstone_slab"
+      },
+      "result": {
+        "item": "nordic_building_blocks:chiseled_sandstone",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:slate_tiles",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:slate",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:slate_tiles",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cobblestone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:cobblestone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:cobblestone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_cobblestone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:mossy_cobblestone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:mossy_cobblestone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_stone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:polished_stone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:polished_stone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_granite_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:polished_granite"
+      },
+      "result": {
+        "item": "nordic_building_blocks:polished_granite_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_slate_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:polished_slate"
+      },
+      "result": {
+        "item": "nordic_building_blocks:polished_slate_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_basalt_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:polished_basalt"
+      },
+      "result": {
+        "item": "nordic_building_blocks:polished_basalt_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_stone_bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:mossy_stone_bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:mossy_stone_bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cracked_stone_bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:cracked_stone_bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:cracked_stone_bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_stone_bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:chiseled_stone_bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:chiseled_stone_bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:granite_bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:granite_bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:granite_bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:basalt_bricks_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:basalt_bricks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:basalt_bricks_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smooth_sandstone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:smooth_sandstone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:smooth_sandstone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_sandstone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:cut_sandstone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:cut_sandstone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_sandstone_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:chiseled_sandstone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:chiseled_sandstone_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:slate_tiles_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "nordic_building_blocks:slate_tiles"
+      },
+      "result": {
+        "item": "nordic_building_blocks:slate_tiles_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:rock_wall",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SSS"
+      ],
+      "key": {
+        "S": "#nordic_building_blocks:base_wall_rocks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:rock_wall",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hatch",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "PPP"
+      ],
+      "key": {
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:hatch",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_building_blocks:gate",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SPS",
+        "SPS"
+      ],
+      "key": {
+        "S": "base:stick",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:gate",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bark_block",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "LL",
+        "LL"
+      ],
+      "key": {
+        "L": "#base:logs"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bark_block",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wool_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:wool",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wool_white",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:carpet_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wool_white",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:carpet_white",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:glass_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:glass",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:glass_white",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_white",
+          "count": 6
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:pane_white",
+        "count": 16
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smelt_terracotta_white",
+      "_gen": 1,
+      "type": "smelting",
+      "input": "base:clay",
+      "time": 10,
+      "result": {
+        "item": "nordic_building_blocks:terracotta_white"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:concrete_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:sand",
+          "count": 4
+        },
+        {
+          "item": "base:gravel",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:concrete_white",
+        "count": 8
       }
     }
   ]

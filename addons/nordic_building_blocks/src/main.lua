@@ -1,3 +1,5 @@
+require("colors")
+require("strip")
 require("barn_gate")
 
 local window = "nordic_building_blocks:framed_window"

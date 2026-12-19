@@ -1,0 +1,66 @@
+// Nordic Building Blocks i den ekte modmotoren (uten Godot): lasting uten advarsler og at øks mot stokk gir avbarket stokk.
+// Materialvariantene (falluke, avbarket stokk ...) lages av spillets GDScript og testes i bb_godot_test.gd; her får motoren
+// de ferdige id-ene som «basblokker» så Lua kan se dem.
+#include "grid_test_world.h"
+
+struct TW : FakeWorld {
+	bool set_block(const BlockPos &bp, const std::string &id) override {
+		if (bp.frame != 0) return false;
+		blocks[{ bp.x, bp.y, bp.z }] = id;
+		return true;
+	}
+};
+static ModValue S(const std::string &s) { return ModValue::string(s); }
+static ModValue I(int i) { return ModValue::integer(i); }
+
+int main(int argc, char **argv) {
+	if (argc < 3) { std::printf("bruk: bb_test <terranovix-checkout> <addon-repo>\n"); return 2; }
+	std::printf("== bb_test ==\n");
+	ModManager mm;
+	TW w;
+	ModPackage pkg;
+	std::string err;
+	ModValue v;
+	std::string perr;
+	CHECK_MSG(parse_json(slurp(std::string(argv[1]) + "/game/mods/base/blocks.json"), v, perr), perr);
+	std::vector<std::string> ids = { "base:air", "nordic_building_blocks:stripped_log_oak" };
+	if (const ModValue *bl = v.find("blocks"))
+		for (const ModValue &b : bl->items()) ids.push_back(b.get_string("id"));
+	mm.set_base_blocks(ids);
+	CHECK_MSG(pkg.add_directory(std::string(argv[2]) + "/addons/nordic_building_blocks/src", err), err);
+	for (auto &m : pkg.mods) if (m.folder == "src") m.folder = "nordic_building_blocks";
+	mm.load(pkg);
+	std::string load_err;
+	for (const ModInfo &i : mm.mods()) if (i.state != ModInfo::State::Loaded) load_err += i.id + ": " + i.error + "\n";
+	CHECK_MSG(load_err.empty(), load_err);
+	if (!load_err.empty()) return 1;
+	for (const ModLogEntry &l : mm.take_log()) {
+		if (l.level >= 1) std::printf("logg [%s] %s\n", l.mod.c_str(), l.text.c_str());
+		CHECK_MSG(l.level < 1, l.text);
+	}
+	mm.start_world(1, &w);
+	take_log(mm);
+	auto use = [&](const std::string &item, int x, int y, int z) {
+		ModValue a = ModValue::map();
+		a.set("player", I(1)); a.set("item", S(item)); a.set("count", I(1)); a.set("has_target", ModValue::boolean(true));
+		a.set("x", I(x)); a.set("y", I(y)); a.set("z", I(z));
+		mm.dispatch("item_used", a);
+		for (int i = 0; i < 5; i++) mm.tick(TICK_STEP);
+		take_log(mm);
+	};
+	auto at = [&](int x, int y, int z) { auto it = w.blocks.find({ x, y, z }); return it == w.blocks.end() ? std::string("air") : it->second; };
+	std::printf("avbarking: øks mot stokk\n");
+	w.place(mm, 0, 20, 0, "base:oak_log");
+	w.place(mm, 2, 20, 0, "base:oak_log");
+	w.place(mm, 4, 20, 0, "base:stone");
+	use("base:iron_axe", 0, 20, 0);
+	CHECK_MSG(at(0, 20, 0) == "nordic_building_blocks:stripped_log_oak", at(0, 20, 0));
+	use("base:iron_pickaxe", 2, 20, 0);
+	CHECK_MSG(at(2, 20, 0) == "base:oak_log", "hakke gjør ingenting: " + at(2, 20, 0));
+	use("base:iron_axe", 4, 20, 0);
+	CHECK_MSG(at(4, 20, 0) == "base:stone", "øks mot stein gjør ingenting");
+	use("base:iron_axe", 0, 20, 0); // allerede avbarket: ingen ny endring
+	CHECK(at(0, 20, 0) == "nordic_building_blocks:stripped_log_oak");
+	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");
+	return failures == 0 ? 0 : 1;
+}

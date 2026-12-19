@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T11:25:51Z",
+  "generated": "2026-12-19T11:54:29Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -66,25 +66,28 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.2.5",
-      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, and connecting walls and panes.",
+      "version": "0.3.0",
+      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete.",
       "api": "1.67",
       "requires": [],
       "depends": [],
-      "optional_depends": [],
+      "optional_depends": [
+        "nordic_farming"
+      ],
       "permissions": [
         "events.cancel",
         "world.edit",
         "players.items",
         "data.store"
       ],
-      "size": 78335,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.2.5.zip",
-      "sha256": "34981e6f2818c17d2a0d5fa518cd79455dd408cfd76ef1cfef1224b731efa163",
+      "size": 95316,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.3.0.zip",
+      "sha256": "e6d87aef6afd98dc5264b58be157b74b4d0ccdfec45b3b13c4bc2288c01bf157",
       "validated_api": "1.176",
       "versions": [
         "0.1.9",
-        "0.2.5"
+        "0.2.5",
+        "0.3.0"
       ]
     },
     {

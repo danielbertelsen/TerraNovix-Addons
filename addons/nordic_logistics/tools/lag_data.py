@@ -24,6 +24,17 @@ BLOCKS = [
               "textures": {"top": f"{MOD}:belt_top", "all": f"{MOD}:belt"}}, "Conveyor Belt", "Transportbånd", "#2c2c2c"),
     ("belt_fast", {"shape": "model", "model": "belt_fast", "rotates": True, "conveyor": {"speed": 3.0}, "collision": HALF, "hit": HALF,
               "textures": {"top": f"{MOD}:belt_fast_top", "all": f"{MOD}:belt"}}, "Fast Conveyor Belt", "Raskt transportbånd", "#3a2c2c"),
+    # Step 3: liquids (tnx:fluid). Glass pipe like the vacuum pipe, but blue-tinted.
+    ("fluid_pipe", {"shape": "boxes", "transparent": "blend", "connects": PIPE, "textures": {"all": f"{MOD}:fluid_pipe"}}, "Fluid Pipe", "Væskerør", "#9fc8e8"),
+    ("pump", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:pump_front", "all": f"{MOD}:pump"}}, "Pump", "Pumpe", "#3a6a9a"),
+    ("fluid_intake", {"shape": "cube", "textures": {"bottom": f"{MOD}:intake_bottom", "all": f"{MOD}:fluid_intake"}}, "Fluid Intake", "Væskeinntak", "#2f5a7a"),
+    ("fluid_outlet", {"shape": "cube", "textures": {"bottom": f"{MOD}:intake_bottom", "all": f"{MOD}:fluid_outlet"}}, "Fluid Outlet", "Væskeutløp", "#4f7a9a"),
+    ("tank", {"shape": "cube", "transparent": "blend", "textures": {"all": f"{MOD}:tank"}}, "Fluid Tank", "Væsketank", "#a0c8dc"),
+    ("shutoff_valve", {"shape": "boxes", "boxes": [[0.3, 0.3, 0.3, 0.7, 0.7, 0.7], [0.2, 0.2, 0.2, 0.8, 0.8, 0.8]], "textures": {"all": f"{MOD}:shutoff_valve"}}, "Shutoff Valve", "Stengekran", "#b03a2a"),
+    # Step 4: gas (tnx:gas). Metal pipes, compressor, gas tank.
+    ("gas_pipe", {"shape": "boxes", "connects": PIPE, "textures": {"all": f"{MOD}:gas_pipe"}}, "Gas Pipe", "Gassrør", "#c0b040"),
+    ("compressor", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:compressor_front", "all": f"{MOD}:compressor"}}, "Compressor", "Kompressor", "#8a7a2a"),
+    ("gas_tank", {"shape": "cube", "textures": {"all": f"{MOD}:gas_tank"}}, "Gas Tank", "Gasstank", "#9a9a5a"),
     ("belt_junction", {"shape": "cube", "textures": {"all": f"{MOD}:belt_junction"}}, "Belt Junction", "Bånd-knutepunkt", "#505a66"),
 ]
 
@@ -36,6 +47,15 @@ RECIPES = [
     ("crate", 1, [r("base:chest"), r("nordic_machines:plate_iron", 4)]),
     ("belt", 6, [r("base:leather", 3), r("nordic_machines:gear_iron")]),
     ("belt_fast", 4, [r(f"{MOD}:belt", 4), r("nordic_machines:plate_iron", 2)]),
+    ("fluid_pipe", 4, [r("nordic_machines:pipe_segment", 2), r("base:glass")]),
+    ("pump", 1, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron", 2), r("nordic_machines:plate_iron", 2)]),
+    ("fluid_intake", 1, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron"), r("base:bucket")]),
+    ("fluid_outlet", 1, [r("nordic_machines:pipe_segment", 2), r("base:bucket")]),
+    ("tank", 1, [r("base:glass", 4), r("nordic_machines:plate_iron", 4)]),
+    ("shutoff_valve", 1, [r("nordic_machines:pipe_segment", 1), r("nordic_machines:plate_iron", 1), r("base:stick")]),
+    ("gas_pipe", 4, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:plate_iron")]),
+    ("compressor", 1, [r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron", 3), r("nordic_machines:plate_iron", 3)]),
+    ("gas_tank", 1, [r("nordic_machines:plate_iron", 8)]),
     ("belt_junction", 1, [r("nordic_machines:plate_iron", 3), r("nordic_machines:gear_iron")]),
 ]
 
@@ -46,6 +66,8 @@ LANG = {
         f"{MOD}.filter_cleared": "Filter cleared: everything passes",
         f"{MOD}.filter_hint": "Right-click with an item in hand to filter on it; with an empty hand to clear the filter",
         f"{MOD}.no_filter_here": "This block has no filter",
+        f"{MOD}.valve_open": "Valve open",
+        f"{MOD}.valve_closed": "Valve closed",
         f"{MOD}.filter_usage": "Usage: /nl_filter x y z [item]  (no item clears the filter)",
     },
     "nb": {
@@ -54,6 +76,8 @@ LANG = {
         f"{MOD}.filter_cleared": "Filter fjernet: alt slipper gjennom",
         f"{MOD}.filter_hint": "Høyreklikk med en gjenstand i hånden for å filtrere på den; med tom hånd fjernes filteret",
         f"{MOD}.no_filter_here": "Denne blokka har ikke filter",
+        f"{MOD}.valve_open": "Stengekranen er åpen",
+        f"{MOD}.valve_closed": "Stengekranen er stengt",
         f"{MOD}.filter_usage": "Bruk: /nl_filter x y z [gjenstand]  (uten gjenstand fjernes filteret)",
     },
 }
@@ -109,6 +133,20 @@ def main():
             kind = "arrow" if name.endswith("front") else "stripes" if name.startswith("belt") else "ring" if name in ("extractor", "inserter", "sorter") else "plain"
             make(name, color, kind)
     make("belt_fast_top", "#5a3a2c", "stripes")
+    make("intake_bottom", "#1f3a5a", "ring")
+    p = tex / "fluid_pipe.png"
+    if not p.exists():
+        g = Image.new("RGBA", (64, 64), (150, 200, 235, 80))
+        dg = ImageDraw.Draw(g)
+        dg.rectangle([0, 0, 63, 63], outline=(60, 100, 140, 230), width=4)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        g.save(p)
+    p = tex / "tank.png"
+    if not p.exists():
+        g = Image.new("RGBA", (64, 64), (190, 225, 240, 50))
+        dg = ImageDraw.Draw(g)
+        dg.rectangle([0, 0, 63, 63], outline=(90, 95, 100, 255), width=5)
+        g.save(p)
     make("belt_top", "#3c3c3c", "stripes")
 
 if __name__ == "__main__":

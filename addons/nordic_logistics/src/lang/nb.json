@@ -5,6 +5,8 @@
     "nordic_logistics.filter_cleared": "Filter fjernet: alt slipper gjennom",
     "nordic_logistics.filter_hint": "Høyreklikk med en gjenstand i hånden for å filtrere på den; med tom hånd fjernes filteret",
     "nordic_logistics.no_filter_here": "Denne blokka har ikke filter",
+    "nordic_logistics.valve_open": "Stengekranen er åpen",
+    "nordic_logistics.valve_closed": "Stengekranen er stengt",
     "nordic_logistics.filter_usage": "Bruk: /nl_filter x y z [gjenstand]  (uten gjenstand fjernes filteret)",
     "block.nordic_logistics.vacuum_pipe": "Vakuumrør",
     "block.nordic_logistics.extractor": "Uttrekker",
@@ -13,6 +15,15 @@
     "block.nordic_logistics.crate": "Lagerkasse",
     "block.nordic_logistics.belt": "Transportbånd",
     "block.nordic_logistics.belt_fast": "Raskt transportbånd",
+    "block.nordic_logistics.fluid_pipe": "Væskerør",
+    "block.nordic_logistics.pump": "Pumpe",
+    "block.nordic_logistics.fluid_intake": "Væskeinntak",
+    "block.nordic_logistics.fluid_outlet": "Væskeutløp",
+    "block.nordic_logistics.tank": "Væsketank",
+    "block.nordic_logistics.shutoff_valve": "Stengekran",
+    "block.nordic_logistics.gas_pipe": "Gassrør",
+    "block.nordic_logistics.compressor": "Kompressor",
+    "block.nordic_logistics.gas_tank": "Gasstank",
     "block.nordic_logistics.belt_junction": "Bånd-knutepunkt"
   }
 }

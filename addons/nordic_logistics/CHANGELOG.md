@@ -1,5 +1,13 @@
 # Nordic Logistics: endringer
 
+## 0.5.0 (krever API 1.171)
+Steg 3 (væsker) og steg 4 (gass), mens core-punktene for synlig flyt venter. Alt går på de felles ressursene `tnx:fluid` og `tnx:gas`, så rørene fyller også andre addons' tanker og maskintanker.
+- **Væsker:** glassrør (2 m3/s, kobler på seks sider), pumpe (enveis, inn bak og ut foran, snur med blokka, fyller til 300 kPa), inntak (tar kildeblokker fra verden under seg), utløp (setter væske ut i verden under seg), tank (16 m3, glass med fyllnivå) og stengeventil (høyreklikk åpner og stenger).
+- **Gass:** gassrør (tåler 1200 kPa), kompressor (enveis, fyller til 600 kPa) og gasstank (8 m3, full ved 1000 kPa).
+- Pumper og kompressorer trenger ikke strøm ennå: ingen addon lager `tnx:power` i dag. Kommer det en strømaddon, legges `power` på dem.
+- Fyllnivået i tanken har én fast farge til core-punkt 396 (væskens tekstur) er bygget. Væske som synes inne i glassrøret venter på core-punkt 394.
+- Motortesten dekker pumperetning, stengeventil, tanktyper og kompressortrykk. Ikke spilltestet.
+
 ## 0.4.0 (krever API 1.171)
 Mer som BuildCraft og Create (Daniels ønske 2026-12-19).
 - **Bånd er halvblokker** (modellen `belt.glb`/`belt_fast.glb` fra `tools/lag_modeller.py`): ramme, sidekanter og båndflate i halv høyde, kollisjon og treff i halv høyde. Den rullende flaten (`belt_view`) tegnes nå på båndflaten, så du ser hvilken vei båndet går. Spillere, dyr og gjenstander står på halvblokka og flyttes som før.

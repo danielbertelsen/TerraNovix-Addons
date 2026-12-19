@@ -146,6 +146,189 @@
       }
     },
     {
+      "id": "nordic_logistics:fluid_pipe",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "base:glass",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:fluid_pipe",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_logistics:pump",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:pump",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:fluid_intake",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        },
+        {
+          "item": "base:bucket",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:fluid_intake",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:fluid_outlet",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "base:bucket",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:fluid_outlet",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:tank",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:glass",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:tank",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:shutoff_valve",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 1
+        },
+        {
+          "item": "base:stick",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:shutoff_valve",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:gas_pipe",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:gas_pipe",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_logistics:compressor",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 3
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:compressor",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:gas_tank",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 8
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:gas_tank",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_logistics:belt_junction",
       "type": "process",
       "station": "base:workbench",

@@ -2,12 +2,19 @@
   "format": 1,
   "id": "nordic_animals",
   "name": "Nordic Animals",
-  "version": "0.7.0",
-  "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame.",
+  "version": "0.8.0",
+  "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, and a saddle and reins to ride a tamed reindeer.",
   "api": "1.167",
   "category": "world",
   "runtime": "lua",
   "main": "main.lua",
-  "optional_depends": ["nordic_biomes"],
-  "permissions": ["data.store"]
+  "optional_depends": [
+    "nordic_biomes"
+  ],
+  "permissions": [
+    "data.store",
+    "players.items",
+    "players.move",
+    "mobs.control"
+  ]
 }

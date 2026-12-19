@@ -1,6 +1,7 @@
 require("colors")
 require("strip")
 require("barn_gate")
+require("crafts")
 
 local window = "nordic_building_blocks:framed_window"
 local muntin = "base:stick"

@@ -19,6 +19,18 @@
     "mob.nordic_animals.ptarmigan": "Rock ptarmigan",
     "mob.nordic_animals.magpie": "Eurasian magpie",
     "mob.nordic_animals.bullfinch": "Eurasian bullfinch",
-    "mob.nordic_animals.common_gull": "Common gull"
+    "mob.nordic_animals.common_gull": "Common gull",
+    "item.nordic_animals.string": "String",
+    "item.nordic_animals.bone": "Bone",
+    "item.nordic_animals.sinew": "Sinew",
+    "item.nordic_animals.fur": "Fur",
+    "item.nordic_animals.tallow": "Tallow",
+    "item.nordic_animals.saddle": "Saddle",
+    "item.nordic_animals.reins": "Reins",
+    "itemcat.nordic_animals.parts": "Animal parts",
+    "mod.nordic_animals.saddled": "The reindeer is saddled. Use the reins to ride it (sneak to get off).",
+    "mod.nordic_animals.not_owner": "Only the owner can saddle or ride this animal.",
+    "mod.nordic_animals.not_saddled": "It needs a saddle first.",
+    "mod.nordic_animals.cannot": "This animal cannot be saddled."
   }
 }

@@ -1,5 +1,14 @@
 # Nordic Animals: endringer
 
+## 0.8.0 (punkt 405)
+Dyredeler, sal og tøyler. Ingenting i core eller base er endret (basens dyr får nye drops med `modify_mob`).
+- **Nye gjenstander** (kategori «Dyredeler»): snor, ben, sene, pels, talg, sal og tøyler.
+- **Drops:** ulv, isbjørn (mye pels), rev og basens bjørn gir pels; hjort, villrein, geit, hund, isbjørn, basens bjørn, elg og ku gir ben, sener og talg. Mengden følger dyrets størrelse. Basens drops for bjørn, elg og ku står uendret med i `parts.lua` (`drops` byttes ut i hele, så en annen addon som endrer disse dyrene sine drops, kan komme i konflikt).
+- **Oppskrifter ved arbeidsbenken:** snor av tre ull eller to sener; sal (lær, snor, jernbarre); tøyler (snor, lær). Nordic Building Blocks sin rokk gir mer snor, og stearinlys lages av snor og talg der.
+- **Ri på villrein** (`riding.lua`): eieren av en tam villrein høyreklikker med salen, så med tøylene i hånden for å sette seg på. Fram styrer reinen dit du ser, snik går av. Bare eieren kan sale og ri. Bruker `mob_used`, `seats.sit`, `seat_input` og `mobs.steer`; salen lagres på dyret (`mobs.set_data`). Nye tillatelser: `players.items`, `players.move`, `mobs.control`.
+- Ikke med: salen dropper ikke igjen når reinen dør, og bare villrein kan ri (flere arter er én linje i `riding.lua`). Ridinga er ikke prøvd i spillet ennå.
+- Plassholdertekstur: sju 16x16 gjenstandsbilder tegnet i kode (kilde i PR-en). Ønsket til de ekte bildene står i «Missing textures».
+
 ## 0.7.0
 - Flukt, frykt, jakt og temming er nå data i mobs.json og kjører i motoren (core punkt 324 og 325, API 1.167). Krever API 1.167.
 - Rein, hjort og geit: `flee` med `when` skadet, så noe eller alarm, `from` ulv, isbjørn og bjørn (rein og hjort også spillere), `remember` 120 s og `keep_away`, og `alarm` i `herd`, så hele flokken flykter samlet.

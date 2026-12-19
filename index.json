@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "generated": "2026-12-19T14:06:45Z",
+  "generated": "2026-12-19T14:07:34Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.7.0",
-      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame.",
+      "version": "0.8.0",
+      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, and a saddle and reins to ride a tamed reindeer.",
       "api": "1.167",
       "requires": [],
       "depends": [],
@@ -14,11 +14,14 @@
         "nordic_biomes"
       ],
       "permissions": [
-        "data.store"
+        "data.store",
+        "players.items",
+        "players.move",
+        "mobs.control"
       ],
-      "size": 346972,
-      "url": "releases/nordic_animals/nordic_animals-0.7.0.zip",
-      "sha256": "30cdf79d6a7933405626db34c3ecabcd39ab5221185d491c509d06bb9001935f",
+      "size": 353545,
+      "url": "releases/nordic_animals/nordic_animals-0.8.0.zip",
+      "sha256": "5176b55e92ef726966b915fa5ffa0b1a2a855c5067c483a0d5c8a063631a2174",
       "validated_api": "1.176",
       "versions": [
         "0.2.7",
@@ -28,7 +31,8 @@
         "0.4.1",
         "0.5.0",
         "0.6.0",
-        "0.7.0"
+        "0.7.0",
+        "0.8.0"
       ]
     },
     {
@@ -70,13 +74,14 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.3.0",
-      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete.",
+      "version": "0.4.0",
+      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.67",
       "requires": [],
       "depends": [],
       "optional_depends": [
-        "nordic_farming"
+        "nordic_farming",
+        "nordic_animals"
       ],
       "permissions": [
         "events.cancel",
@@ -84,14 +89,15 @@
         "players.items",
         "data.store"
       ],
-      "size": 95316,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.3.0.zip",
-      "sha256": "e6d87aef6afd98dc5264b58be157b74b4d0ccdfec45b3b13c4bc2288c01bf157",
+      "size": 101627,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.0.zip",
+      "sha256": "8054494f2411d368ef31c0a14c41328b1cb66c6dfba99cb912fcda404962d983",
       "validated_api": "1.176",
       "versions": [
         "0.1.9",
         "0.2.5",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {
@@ -173,7 +179,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
       "api": "1.101",
       "requires": [],
@@ -186,9 +192,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2356363,
-      "url": "releases/nordic_ores/nordic_ores-0.5.0.zip",
-      "sha256": "0b87e4254c473cd94e5510b8b9d363e6dc01e295a50285eb8a245a3d5299061a",
+      "size": 2423494,
+      "url": "releases/nordic_ores/nordic_ores-0.6.0.zip",
+      "sha256": "697b58969c24463c7ec5aea377e3301f3baba70a0ba6af7e2758accc3e980919",
       "validated_api": "1.176",
       "versions": [
         "0.1.3",
@@ -196,7 +202,8 @@
         "0.3.0",
         "0.3.1",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {

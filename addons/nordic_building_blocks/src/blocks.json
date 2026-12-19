@@ -3692,6 +3692,482 @@
         "all": "nordic_building_blocks:concrete"
       },
       "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:table",
+      "_gen": 1,
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0,
+          0.8125,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0.0625,
+          0,
+          0.0625,
+          0.1875,
+          0.8125,
+          0.1875
+        ],
+        [
+          0.8125,
+          0,
+          0.0625,
+          0.9375,
+          0.8125,
+          0.1875
+        ],
+        [
+          0.0625,
+          0,
+          0.8125,
+          0.1875,
+          0.8125,
+          0.9375
+        ],
+        [
+          0.8125,
+          0,
+          0.8125,
+          0.9375,
+          0.8125,
+          0.9375
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:bench",
+      "_gen": 1,
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0,
+          0.375,
+          0.2,
+          1,
+          0.5,
+          0.8
+        ],
+        [
+          0.0625,
+          0,
+          0.3,
+          0.1875,
+          0.375,
+          0.7
+        ],
+        [
+          0.8125,
+          0,
+          0.3,
+          0.9375,
+          0.375,
+          0.7
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:shelf",
+      "_gen": 1,
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0,
+          0.4375,
+          0.25,
+          1,
+          0.5625,
+          1
+        ],
+        [
+          0,
+          0.25,
+          0.75,
+          0.125,
+          0.4375,
+          1
+        ],
+        [
+          0.875,
+          0.25,
+          0.75,
+          1,
+          0.4375,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:bookshelf",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "flammable": 30,
+      "tint": "#9a7048",
+      "shape": "cube",
+      "textures": {
+        "top": "nordic_building_blocks:workwood",
+        "bottom": "nordic_building_blocks:workwood",
+        "side": "nordic_building_blocks:books"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hay_bale",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "grass",
+      "hardness": 0.5,
+      "tool": "axe",
+      "flammable": 60,
+      "tint": "#d6b84a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:hay"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:scaffolding",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 0.5,
+      "tool": "axe",
+      "flammable": 20,
+      "tint": "#b08a58",
+      "climb": true,
+      "transparent": "cutout",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "nordic_building_blocks:workwood"
+      },
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          0.125,
+          1,
+          0.125
+        ],
+        [
+          0.875,
+          0,
+          0,
+          1,
+          1,
+          0.125
+        ],
+        [
+          0,
+          0,
+          0.875,
+          0.125,
+          1,
+          1
+        ],
+        [
+          0.875,
+          0,
+          0.875,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0.875,
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:iron_bars",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tint": "#7a7e86",
+      "transparent": "cutout",
+      "textures": {
+        "all": "nordic_building_blocks:iron"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chain",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tint": "#5f636b",
+      "transparent": "cutout",
+      "shape": "boxes",
+      "shape_full": "base:stone",
+      "textures": {
+        "all": "nordic_building_blocks:iron"
+      },
+      "boxes": [
+        [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:candle",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 0.1,
+      "tool": "axe",
+      "tint": "#f2e8c0",
+      "light": 10,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "nordic_building_blocks:wax"
+      },
+      "boxes": [
+        [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          0.375,
+          0.5625
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:stonecutter_bench",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "wood",
+      "hardness": 2,
+      "tool": "axe",
+      "tint": "#a0a4aa",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "nordic_building_blocks:workwood"
+      },
+      "boxes": [
+        [
+          0,
+          0.5,
+          0,
+          1,
+          0.75,
+          1
+        ],
+        [
+          0.0625,
+          0,
+          0.0625,
+          0.25,
+          0.5,
+          0.9375
+        ],
+        [
+          0.75,
+          0,
+          0.0625,
+          0.9375,
+          0.5,
+          0.9375
+        ],
+        [
+          0.3,
+          0.75,
+          0.3,
+          0.7,
+          0.8125,
+          0.7
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:spinning_wheel",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tint": "#b89060",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "nordic_building_blocks:workwood"
+      },
+      "boxes": [
+        [
+          0.1,
+          0,
+          0.1,
+          0.9,
+          0.0625,
+          0.9
+        ],
+        [
+          0.15,
+          0.0625,
+          0.4,
+          0.25,
+          0.6,
+          0.6
+        ],
+        [
+          0.75,
+          0.0625,
+          0.4,
+          0.85,
+          0.6,
+          0.6
+        ],
+        [
+          0.2,
+          0.55,
+          0.3,
+          0.8,
+          0.95,
+          0.7
+        ]
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:lectern",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tint": "#a58058",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "nordic_building_blocks:workwood"
+      },
+      "boxes": [
+        [
+          0.2,
+          0,
+          0.2,
+          0.8,
+          0.0625,
+          0.8
+        ],
+        [
+          0.4,
+          0.0625,
+          0.4,
+          0.6,
+          0.8,
+          0.6
+        ],
+        [
+          0.1,
+          0.8,
+          0.2,
+          0.9,
+          0.875,
+          0.8
+        ],
+        [
+          0.1,
+          0.875,
+          0.2,
+          0.9,
+          1,
+          0.3
+        ]
+      ]
     }
   ]
 }

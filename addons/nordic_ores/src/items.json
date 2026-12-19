@@ -325,5 +325,8 @@
       "stack": 1,
       "texture": "nordic_ores:geological_scanner"
     }
-  ]
+  ],
+  "fuel": {
+    "nordic_ores:coal_block": 800
+  }
 }

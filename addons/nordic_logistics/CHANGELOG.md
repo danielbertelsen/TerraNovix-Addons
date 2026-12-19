@@ -1,5 +1,11 @@
 # Nordic Logistics: endringer
 
+## 0.4.0 (krever API 1.171)
+Mer som BuildCraft og Create (Daniels ønske 2026-12-19).
+- **Bånd er halvblokker** (modellen `belt.glb`/`belt_fast.glb` fra `tools/lag_modeller.py`): ramme, sidekanter og båndflate i halv høyde, kollisjon og treff i halv høyde. Den rullende flaten (`belt_view`) tegnes nå på båndflaten, så du ser hvilken vei båndet går. Spillere, dyr og gjenstander står på halvblokka og flyttes som før.
+- **Vakuumrør er glass** (`transparent = blend`, tekstur med alfa), så det som går gjennom kan vises inni når spillet kan tegne det.
+- Ikke med ennå (trenger core): de virkelige gjenstandene synlige på båndet og i røret (i dag tegnes små kasser på båndet, ingenting i røret). Foreslått som core-punkt.
+
 ## 0.3.0 (krever API 1.171, core 0.36.0)
 Steg 0–2 i én utgivelse.
 - **Steg 0, oppsett:** addonen bruker de felles standardressursene `tnx:items` (API 1.169), så rør og bånd kobles til andre addons' maskiner, kister og tanker uten avhengighet. Avhenger av `base` og `nordic_machines` (rørdeler, tannhjul og plater bestilles derfra). Data genereres av `tools/lag_data.py`. Test: `tests/kjor_tester.sh <terranovix-checkout>` (ekte motor, ingen Godot).

@@ -7,8 +7,9 @@
       "tier": 0,
       "category": "nordic_logistics:logistics",
       "sound": "stone",
-      "color": "#9aa3ad",
+      "color": "#cfe6f2",
       "shape": "boxes",
+      "transparent": "blend",
       "connects": {
         "sides": 6,
         "to": [
@@ -98,14 +99,34 @@
       "category": "nordic_logistics:logistics",
       "sound": "stone",
       "color": "#2c2c2c",
-      "shape": "cube",
+      "shape": "model",
+      "model": "belt",
       "rotates": true,
       "conveyor": {
         "speed": 1.5
       },
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "hit": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
       "textures": {
         "top": "nordic_logistics:belt_top",
-        "front": "nordic_logistics:belt_front",
         "all": "nordic_logistics:belt"
       }
     },
@@ -117,14 +138,34 @@
       "category": "nordic_logistics:logistics",
       "sound": "stone",
       "color": "#3a2c2c",
-      "shape": "cube",
+      "shape": "model",
+      "model": "belt_fast",
       "rotates": true,
       "conveyor": {
         "speed": 3.0
       },
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
+      "hit": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.5,
+          1
+        ]
+      ],
       "textures": {
         "top": "nordic_logistics:belt_fast_top",
-        "front": "nordic_logistics:belt_front",
         "all": "nordic_logistics:belt"
       }
     },

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-18T23:53:58Z",
+  "generated": "2026-12-19T10:29:24Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -90,7 +90,7 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate) and conveyor belts that carry items and whatever stands on them. Pipes connect on all six sides and to any machine, chest or tank with a port. Fluid and gas pipes, pumps and tanks follow.",
       "api": "1.171",
       "requires": [],
@@ -102,12 +102,13 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 9986,
-      "url": "releases/nordic_logistics/nordic_logistics-0.3.0.zip",
-      "sha256": "6d7c77ee0584d017aec549e1610efb498c9da8adfd54e0fec3884d58d889fcd0",
+      "size": 12811,
+      "url": "releases/nordic_logistics/nordic_logistics-0.4.0.zip",
+      "sha256": "6de4e8dda4068a2726613d665867cf8755fa2a67f87a0cfde4068ae7c2af5a64",
       "validated_api": "1.176",
       "versions": [
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {

@@ -1,0 +1,728 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_farming:cook_herring",
+      "type": "smelting",
+      "input": "nordic_farming:herring",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_herring"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_herring",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:herring",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_herring"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_cod",
+      "type": "smelting",
+      "input": "nordic_farming:cod",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_cod"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_cod",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:cod",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_cod"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_salmon",
+      "type": "smelting",
+      "input": "nordic_farming:salmon",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_salmon"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_salmon",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:salmon",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_salmon"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_trout",
+      "type": "smelting",
+      "input": "nordic_farming:trout",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_trout"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_trout",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:trout",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_trout"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_pike",
+      "type": "smelting",
+      "input": "nordic_farming:pike",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_pike"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_pike",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:pike",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_pike"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_perch",
+      "type": "smelting",
+      "input": "nordic_farming:perch",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:cooked_perch"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_perch",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "nordic_farming:perch",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_perch"
+      }
+    },
+    {
+      "id": "nordic_farming:mill_barley_flour",
+      "type": "process",
+      "station": "nordic_farming:quern",
+      "needs": [
+        "milling"
+      ],
+      "time": 3,
+      "ingredients": [
+        "nordic_farming:barley"
+      ],
+      "result": {
+        "item": "nordic_farming:barley_flour",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_farming:mill_rye_flour",
+      "type": "process",
+      "station": "nordic_farming:quern",
+      "needs": [
+        "milling"
+      ],
+      "time": 3,
+      "ingredients": [
+        "nordic_farming:rye"
+      ],
+      "result": {
+        "item": "nordic_farming:rye_flour",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_farming:mill_oat_flour",
+      "type": "process",
+      "station": "nordic_farming:quern",
+      "needs": [
+        "milling"
+      ],
+      "time": 3,
+      "ingredients": [
+        "nordic_farming:oats"
+      ],
+      "result": {
+        "item": "nordic_farming:oat_flour",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_farming:mill_wheat_flour",
+      "type": "process",
+      "station": "nordic_farming:quern",
+      "needs": [
+        "milling"
+      ],
+      "time": 3,
+      "ingredients": [
+        "base:wheat"
+      ],
+      "result": {
+        "item": "nordic_farming:wheat_flour"
+      }
+    },
+    {
+      "id": "nordic_farming:rye_dough",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_farming:rye_flour",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:rye_dough"
+      }
+    },
+    {
+      "id": "nordic_farming:bake_rye_bread",
+      "type": "smelting",
+      "input": "nordic_farming:rye_dough",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:rye_bread"
+      }
+    },
+    {
+      "id": "nordic_farming:barley_dough",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_farming:barley_flour",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:barley_dough"
+      }
+    },
+    {
+      "id": "nordic_farming:bake_barley_bread",
+      "type": "smelting",
+      "input": "nordic_farming:barley_dough",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:barley_bread"
+      }
+    },
+    {
+      "id": "nordic_farming:wheat_dough",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_farming:wheat_flour",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:wheat_dough"
+      }
+    },
+    {
+      "id": "nordic_farming:bake_wheat_bread",
+      "type": "smelting",
+      "input": "nordic_farming:wheat_dough",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:wheat_bread"
+      }
+    },
+    {
+      "id": "nordic_farming:bake_potato",
+      "type": "smelting",
+      "input": "nordic_farming:potato",
+      "time": 8,
+      "result": {
+        "item": "nordic_farming:baked_potato"
+      }
+    },
+    {
+      "id": "nordic_farming:lefse",
+      "type": "smelting",
+      "input": "nordic_farming:lefse_dough",
+      "time": 6,
+      "result": {
+        "item": "nordic_farming:lefse"
+      }
+    },
+    {
+      "id": "nordic_farming:lefse_dough",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:potato",
+        "nordic_farming:potato",
+        "nordic_farming:wheat_flour"
+      ],
+      "result": {
+        "item": "nordic_farming:lefse_dough",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:bowl",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        "#base:planks"
+      ],
+      "result": {
+        "item": "nordic_farming:bowl",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:cook_porridge",
+      "type": "process",
+      "station": "nordic_farming:kitchen",
+      "needs": [
+        "cooking"
+      ],
+      "time": 6,
+      "ingredients": [
+        {
+          "item": "nordic_farming:oat_flour",
+          "count": 2
+        },
+        "nordic_farming:bowl"
+      ],
+      "result": {
+        "item": "nordic_farming:porridge"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_vegetable_stew",
+      "type": "process",
+      "station": "nordic_farming:kitchen",
+      "needs": [
+        "cooking"
+      ],
+      "time": 6,
+      "ingredients": [
+        {
+          "item": "nordic_farming:potato",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:carrot",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:turnip",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:onion",
+          "count": 1
+        },
+        "nordic_farming:bowl"
+      ],
+      "result": {
+        "item": "nordic_farming:vegetable_stew"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_fish_soup",
+      "type": "process",
+      "station": "nordic_farming:kitchen",
+      "needs": [
+        "cooking"
+      ],
+      "time": 6,
+      "ingredients": [
+        {
+          "item": "#nordic_farming:raw_fish",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:potato",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:onion",
+          "count": 1
+        },
+        "nordic_farming:bowl"
+      ],
+      "result": {
+        "item": "nordic_farming:fish_soup"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_cabbage_soup",
+      "type": "process",
+      "station": "nordic_farming:kitchen",
+      "needs": [
+        "cooking"
+      ],
+      "time": 6,
+      "ingredients": [
+        {
+          "item": "nordic_farming:cabbage",
+          "count": 1
+        },
+        {
+          "item": "nordic_farming:potato",
+          "count": 1
+        },
+        "nordic_farming:bowl"
+      ],
+      "result": {
+        "item": "nordic_farming:cabbage_soup"
+      }
+    },
+    {
+      "id": "nordic_farming:cook_pea_soup",
+      "type": "process",
+      "station": "nordic_farming:kitchen",
+      "needs": [
+        "cooking"
+      ],
+      "time": 6,
+      "ingredients": [
+        {
+          "item": "nordic_farming:pea",
+          "count": 2
+        },
+        {
+          "item": "nordic_farming:onion",
+          "count": 1
+        },
+        "nordic_farming:bowl"
+      ],
+      "result": {
+        "item": "nordic_farming:pea_soup"
+      }
+    },
+    {
+      "id": "nordic_farming:smoke_meat",
+      "type": "process",
+      "station": "nordic_farming:smokehouse",
+      "needs": [
+        "smoking"
+      ],
+      "time": 20,
+      "ingredients": [
+        "base:raw_meat",
+        "#base:fuel_wood"
+      ],
+      "result": {
+        "item": "nordic_farming:smoked_meat"
+      }
+    },
+    {
+      "id": "nordic_farming:linen_thread",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_farming:flax",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:linen_thread"
+      }
+    },
+    {
+      "id": "nordic_farming:fishing_rod",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:stick",
+          "count": 3
+        },
+        {
+          "item": "nordic_farming:linen_thread",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:fishing_rod"
+      }
+    },
+    {
+      "id": "nordic_farming:make_dye_red",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:madder"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_red",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:make_dye_yellow",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:weld"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_yellow",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:make_dye_blue",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:woad"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_blue",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:make_dye_black",
+      "type": "process",
+      "ingredients": [
+        "base:coal"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_black",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:make_dye_white",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:wheat_flour"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_white",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_orange",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_red",
+        "nordic_farming:dye_yellow"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_orange",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_green",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_yellow",
+        "nordic_farming:dye_blue"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_green",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_lime",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_green",
+        "nordic_farming:dye_white"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_lime",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_cyan",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_blue",
+        "nordic_farming:dye_green"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_cyan",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_light_blue",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_blue",
+        "nordic_farming:dye_white"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_light_blue",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_purple",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_red",
+        "nordic_farming:dye_blue"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_purple",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_pink",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_red",
+        "nordic_farming:dye_white"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_pink",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_magenta",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_purple",
+        "nordic_farming:dye_pink"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_magenta",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_brown",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_red",
+        "nordic_farming:dye_green"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_brown",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_gray",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_black",
+        "nordic_farming:dye_white"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_gray",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:mix_dye_light_gray",
+      "type": "process",
+      "ingredients": [
+        "nordic_farming:dye_gray",
+        "nordic_farming:dye_white"
+      ],
+      "result": {
+        "item": "nordic_farming:dye_light_gray",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_farming:quern",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:building_stone",
+          "count": 4
+        },
+        "base:stick"
+      ],
+      "result": {
+        "item": "nordic_farming:quern"
+      }
+    },
+    {
+      "id": "nordic_farming:kitchen",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        "base:furnace",
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_farming:kitchen"
+      }
+    },
+    {
+      "id": "nordic_farming:smokehouse",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 6
+        },
+        "base:furnace"
+      ],
+      "result": {
+        "item": "nordic_farming:smokehouse"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "stations": [
+    {
+      "id": "nordic_farming:quern",
+      "block": "nordic_farming:quern",
+      "tier": 1,
+      "provides": [
+        "milling"
+      ],
+      "radius": 4,
+      "max_modules": 4
+    },
+    {
+      "id": "nordic_farming:kitchen",
+      "block": "nordic_farming:kitchen",
+      "tier": 1,
+      "provides": [
+        "cooking"
+      ],
+      "radius": 4,
+      "max_modules": 4
+    },
+    {
+      "id": "nordic_farming:smokehouse",
+      "block": "nordic_farming:smokehouse",
+      "tier": 1,
+      "provides": [
+        "smoking"
+      ],
+      "radius": 4,
+      "max_modules": 4
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+-- Generert av tools/lag_data.py. Ikke rediger for hånd.
+return {
+  crops = {
+    { id = "potato", seconds = 220 },
+    { id = "carrot", seconds = 200 },
+    { id = "turnip", seconds = 180 },
+    { id = "onion", seconds = 200 },
+    { id = "cabbage", seconds = 260 },
+    { id = "pea", seconds = 200 },
+    { id = "barley", seconds = 240 },
+    { id = "rye", seconds = 250 },
+    { id = "oats", seconds = 230 },
+    { id = "flax", seconds = 240 },
+    { id = "woad", seconds = 260 },
+    { id = "madder", seconds = 280 },
+    { id = "weld", seconds = 240 },
+  },
+  fish = {
+    { id = "herring", weight = 30 },
+    { id = "cod", weight = 25 },
+    { id = "salmon", weight = 12 },
+    { id = "trout", weight = 15 },
+    { id = "pike", weight = 8 },
+    { id = "perch", weight = 10 },
+  },
+  wild = {
+    "nordic_farming:barley_seeds",
+    "nordic_farming:rye_seeds",
+    "nordic_farming:oats_seeds",
+    "nordic_farming:flax_seeds",
+    "nordic_farming:pea_seeds",
+    "nordic_farming:cabbage_seeds",
+    "nordic_farming:turnip",
+    "nordic_farming:onion",
+  },
+}

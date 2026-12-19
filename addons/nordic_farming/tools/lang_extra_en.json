@@ -1,0 +1,9 @@
+{
+  "nordic_farming.fish.cast": "You cast the line. Wait for a bite.",
+  "nordic_farming.fish.bite": "A bite! Reel in now!",
+  "nordic_farming.fish.nothing": "Nothing bit.",
+  "nordic_farming.fish.lost": "It got away.",
+  "nordic_farming.fish.caught": "You caught something!",
+  "nordic_farming.fish.reeled": "You reel in the empty line.",
+  "nordic_farming.hoe.tilled": "Soil tilled."
+}

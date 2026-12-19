@@ -1,0 +1,66 @@
+{
+  "tags": {
+    "nordic_farming:root_crops": [
+      "nordic_farming:potato",
+      "nordic_farming:carrot",
+      "nordic_farming:turnip",
+      "nordic_farming:onion"
+    ],
+    "nordic_farming:grains": [
+      "nordic_farming:barley",
+      "nordic_farming:rye",
+      "nordic_farming:oats",
+      "base:wheat"
+    ],
+    "nordic_farming:wild_seeds": [
+      "nordic_farming:barley_seeds",
+      "nordic_farming:rye_seeds",
+      "nordic_farming:oats_seeds",
+      "nordic_farming:flax_seeds",
+      "nordic_farming:pea_seeds",
+      "nordic_farming:cabbage_seeds",
+      "nordic_farming:turnip",
+      "nordic_farming:onion"
+    ],
+    "nordic_farming:raw_fish": [
+      "nordic_farming:herring",
+      "nordic_farming:cod",
+      "nordic_farming:salmon",
+      "nordic_farming:trout",
+      "nordic_farming:pike",
+      "nordic_farming:perch"
+    ],
+    "nordic_farming:cooked_fish": [
+      "nordic_farming:cooked_herring",
+      "nordic_farming:smoked_herring",
+      "nordic_farming:cooked_cod",
+      "nordic_farming:smoked_cod",
+      "nordic_farming:cooked_salmon",
+      "nordic_farming:smoked_salmon",
+      "nordic_farming:cooked_trout",
+      "nordic_farming:smoked_trout",
+      "nordic_farming:cooked_pike",
+      "nordic_farming:smoked_pike",
+      "nordic_farming:cooked_perch",
+      "nordic_farming:smoked_perch"
+    ],
+    "nordic_farming:dyes": [
+      "nordic_farming:dye_red",
+      "nordic_farming:dye_orange",
+      "nordic_farming:dye_yellow",
+      "nordic_farming:dye_lime",
+      "nordic_farming:dye_green",
+      "nordic_farming:dye_cyan",
+      "nordic_farming:dye_light_blue",
+      "nordic_farming:dye_blue",
+      "nordic_farming:dye_purple",
+      "nordic_farming:dye_magenta",
+      "nordic_farming:dye_pink",
+      "nordic_farming:dye_brown",
+      "nordic_farming:dye_black",
+      "nordic_farming:dye_gray",
+      "nordic_farming:dye_light_gray",
+      "nordic_farming:dye_white"
+    ]
+  }
+}

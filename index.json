@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T11:19:41Z",
+  "generated": "2026-12-19T11:25:51Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -85,6 +85,29 @@
       "versions": [
         "0.1.9",
         "0.2.5"
+      ]
+    },
+    {
+      "id": "nordic_farming",
+      "name": "Nordic Farming",
+      "version": "0.1.0",
+      "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
+      "api": "1.168",
+      "requires": [],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [],
+      "permissions": [
+        "world.edit",
+        "players.items"
+      ],
+      "size": 68125,
+      "url": "releases/nordic_farming/nordic_farming-0.1.0.zip",
+      "sha256": "38adffbe403fa1296063eeaa4a49bfa54a1296db9fda3151768d7866a4bf8d31",
+      "validated_api": "1.176",
+      "versions": [
+        "0.1.0"
       ]
     },
     {

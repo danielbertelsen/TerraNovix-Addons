@@ -132,6 +132,8 @@
     "block.nordic_biomes.coarse_dirt": "Coarse dirt",
     "block.nordic_biomes.packed_ice": "Packed ice",
     "block.nordic_biomes.blue_ice": "Blue ice",
-    "setting.nordic_biomes_water_plants.label": "Water plants (water lilies, seagrass)"
+    "setting.nordic_biomes_water_plants.label": "Water plants (water lilies, seagrass)",
+    "block.nordic_biomes.oak_leaves": "Oak leaves",
+    "block.nordic_biomes.spruce_needles": "Spruce needles"
   }
 }

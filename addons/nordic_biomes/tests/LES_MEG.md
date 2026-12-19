@@ -29,3 +29,14 @@ godot --headless --path /sti/til/terranovix/game --import
 godot --headless --path /sti/til/terranovix/game --script res://tools/nb_godot_test.gd -- <mappe med addon-mapper (id som navn)> nordic_building_blocks nordic_power
 ```
 (`bash tools/godot_oppsett.sh` i spillrepoet ordner Godot og bygget i skyen. Mappa må ha addon-mappene `nordic_biomes`, `nordic_building_blocks` og `nordic_power`, lagd av `src/` til hver.)
+
+
+## Trekanter og tid for land (0.7.3, `trekant_test.cpp`)
+Måler trekanter per chunk i eikeskog, granskog og basens skog (nivå 0, 1 og 2) og ms per chunk for å lage land, uten Godot. Bruker de avrundede kantene fra `edges` i `blocks.json`.
+```
+bash tools/verdenskart/bygg.sh /sti/til/terranovix /tmp/nb_trekant addons/nordic_biomes/tests/trekant_test.cpp
+/tmp/nb_trekant /sti/til/terranovix addons/nordic_biomes/src            # trekanter
+GENTID=1 /tmp/nb_trekant /sti/til/terranovix addons/nordic_biomes/src   # bare tid for land (uten argument for addon: basen alene)
+TRAADER=1 /tmp/nb_trekant /sti/til/terranovix addons/nordic_biomes/src  # land med 1 og 4 tråder
+STRIP=leaves|logs|trees|plants  # tar bort slike blokker før meshingen (for å se hva de koster)
+```

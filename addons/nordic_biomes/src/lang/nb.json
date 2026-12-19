@@ -132,6 +132,8 @@
     "block.nordic_biomes.coarse_dirt": "Grov jord",
     "block.nordic_biomes.packed_ice": "Pakket is",
     "block.nordic_biomes.blue_ice": "Blåis",
-    "setting.nordic_biomes_water_plants.label": "Vannplanter (nøkkerose, sjøgress)"
+    "setting.nordic_biomes_water_plants.label": "Vannplanter (nøkkerose, sjøgress)",
+    "block.nordic_biomes.oak_leaves": "Eikeløv",
+    "block.nordic_biomes.spruce_needles": "Granbar"
   }
 }

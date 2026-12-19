@@ -28,7 +28,12 @@
       "flammable": 60,
       "burn": 45,
       "tint": "#85a574",
-      "season": "evergreen"
+      "season": "evergreen",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      }
     },
     {
       "id": "nordic_biomes:pine_planks",
@@ -74,7 +79,12 @@
       "tint": "#9ebd62",
       "flammable": 60,
       "burn": 45,
-      "season": "deciduous"
+      "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      }
     },
     {
       "id": "nordic_biomes:birch_planks",
@@ -561,6 +571,70 @@
       "tint": "#ddd5c6"
     },
     {
+      "id": "nordic_biomes:oak_leaves",
+      "season": "deciduous",
+      "sound": "leaves",
+      "tree": "leaves",
+      "flammable": 60,
+      "burn": 20,
+      "hardness": 0.2,
+      "drops": [
+        {
+          "item": "base:stick",
+          "chance": 0.12
+        },
+        {
+          "item": "base:apple",
+          "chance": 0.03
+        }
+      ],
+      "color": "#6ccb5f",
+      "shape": "rounded",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
+      "textures": {
+        "all": "base:leaves"
+      },
+      "tint": "#6ccb5f",
+      "transparent": "cutout",
+      "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:spruce_needles",
+      "season": "evergreen",
+      "sound": "leaves",
+      "tree": "leaves",
+      "flammable": 60,
+      "burn": 20,
+      "hardness": 0.2,
+      "drops": [
+        {
+          "item": "base:stick",
+          "chance": 0.12
+        },
+        {
+          "item": "base:apple",
+          "chance": 0.03
+        }
+      ],
+      "color": "#4fa3a5",
+      "shape": "rounded",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
+      "textures": {
+        "all": "base:needles"
+      },
+      "tint": "#4fa3a5",
+      "transparent": "cutout",
+      "category": "natural"
+    },
+    {
       "id": "nordic_biomes:alder_log",
       "shape": "rounded",
       "color": "#5a4a3e",
@@ -590,6 +664,11 @@
       },
       "tint": "#4f7a45",
       "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:alder_cone",
@@ -662,6 +741,11 @@
       },
       "tint": "#8fc060",
       "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:aspen_seed",
@@ -734,6 +818,11 @@
       },
       "tint": "#6f9a4f",
       "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:rowan_seed",
@@ -810,6 +899,11 @@
       },
       "tint": "#9cbc5c",
       "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:willow_seed",
@@ -882,6 +976,11 @@
       },
       "tint": "#4c6a4a",
       "season": "evergreen",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:juniper_berry",
@@ -954,6 +1053,11 @@
       },
       "tint": "#8cae5a",
       "season": "deciduous",
+      "edges": {
+        "sharp": [
+          "horizontal"
+        ]
+      },
       "drops": [
         {
           "item": "nordic_biomes:larch_cone",

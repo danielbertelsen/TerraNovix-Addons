@@ -114,6 +114,23 @@ def build_tree(sp, variant):
     return cells
 
 
+NB6 = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
+
+
+def tidy_cells(cells, prune_n=2, fill_n=3):
+    """Ryddigere krone (punkt 411): fjerner løv som henger fast med høyst `prune_n` naboer og fyller luft som har minst
+    `fill_n` løvnaboer. Glatte kroner gir 12-30 % færre trekanter nær spilleren (flatene slås sammen)."""
+    cells = dict(cells)
+    for c in [c for c, ch in cells.items() if ch == "L"]:
+        if sum(1 for d in NB6 if (c[0] + d[0], c[1] + d[1], c[2] + d[2]) in cells) <= prune_n:
+            del cells[c]
+    cand = {(c[0] + d[0], c[1] + d[1], c[2] + d[2]) for c in cells for d in NB6} - set(cells)
+    add = [c for c in cand if sum(1 for d in NB6 if cells.get((c[0] + d[0], c[1] + d[1], c[2] + d[2])) == "L") >= fill_n]
+    for c in add:
+        cells[c] = "L"
+    return cells
+
+
 def hash_str(s):
     h = 0
     for ch in s:
@@ -122,7 +139,7 @@ def hash_str(s):
 
 
 def structure(sp, variant, log, leaves):
-    cells = build_tree(sp, variant)
+    cells = tidy_cells(build_tree(sp, variant))
     W = 13
     A = 6
     maxy = max(k[1] for k in cells)
@@ -177,13 +194,25 @@ TAGS = {"base:logs": [], "base:leaves": [], "base:planks": [], "nordic_building_
 saplings_models = {}
 structures = []
 
+# Løv med skarpe vannrette kanter (punkt 411): de avrundede toppene og undersidene gir mange trekanter nær spilleren (−14 til −24 % i skog);
+# de loddrette kantene er avrundet som før, så omrisset sett fra siden er det samme.
+LEAF_EDGES = {"sharp": ["horizontal"]}
+# Eik og gran bruker basens løv; her egne kopier (samme utseende, tre og drops) med LEAF_EDGES.
+blk({"id": M + "oak_leaves", "season": "deciduous", "sound": "leaves", "tree": "leaves", "flammable": 60, "burn": 20, "hardness": 0.2,
+     "drops": [{"item": "base:stick", "chance": 0.12}, {"item": "base:apple", "chance": 0.03}], "color": "#6ccb5f", "shape": "rounded",
+     "edges": LEAF_EDGES, "textures": {"all": "base:leaves"}, "tint": "#6ccb5f", "transparent": "cutout"}, "Oak leaves", "Eikeløv")
+blk({"id": M + "spruce_needles", "season": "evergreen", "sound": "leaves", "tree": "leaves", "flammable": 60, "burn": 20, "hardness": 0.2,
+     "drops": [{"item": "base:stick", "chance": 0.12}, {"item": "base:apple", "chance": 0.03}], "color": "#4fa3a5", "shape": "rounded",
+     "edges": LEAF_EDGES, "textures": {"all": "base:needles"}, "tint": "#4fa3a5", "transparent": "cutout"}, "Spruce needles", "Granbar")
+TAGS["base:leaves"] += [M + "oak_leaves", M + "spruce_needles"]
+
 for (sp, en, nb, bark, leaf, kind, season, ptex, ptint, seed, seed_en, seed_nb) in TREES:
     log, leaves, planks, sap = f"{M}{sp}_log", f"{M}{sp}_leaves", f"{M}{sp}_planks", f"{M}{sp}_sapling"
     blk({"id": log, "shape": "rounded", "color": bark, "hardness": 1, "tool": "axe", "tree": "log", "flammable": 12, "burn": 8,
          "textures": {"side": f"{M}{sp}_bark", "top": f"{M}{sp}_log_end", "bottom": f"{M}{sp}_log_end"}}, f"{en} log", f"{nb}stokk")
     lv = {"id": leaves, "shape": "rounded", "color": leaf, "hardness": 0.2, "tree": "leaves", "transparent": "cutout", "flammable": 60, "burn": 45,
           "textures": {"all": "base:needles" if kind == "needles" else "base:leaves"}, "tint": leaf, "season": season,
-          "drops": [{"item": M + seed, "chance": 0.05}, {"item": "base:stick", "chance": 0.1}]}
+          "edges": LEAF_EDGES, "drops": [{"item": M + seed, "chance": 0.05}, {"item": "base:stick", "chance": 0.1}]}
     if sp == "rowan":
         lv["drops"].append({"item": M + "rowan_berry", "chance": 0.1})
     blk(lv, f"{en} leaves" if kind == "leaves" else f"{en} needles", f"{nb}løv" if kind == "leaves" else f"{nb}bar")
@@ -508,6 +537,8 @@ bj["blocks"] = [b for b in bj["blocks"] if b["id"] not in GEN_B_IDS]
 for b in bj["blocks"]:
     if b["id"] in (M + n for n in OLD_PLANK_SHAPES):
         b["shapes"] = ["slab", "stair"]
+    if b["id"] in (M + "pine_leaves", M + "birch_leaves"):
+        b["edges"] = LEAF_EDGES
 bj["blocks"] += GEN_BLOCKS
 dump("blocks.json", bj)
 

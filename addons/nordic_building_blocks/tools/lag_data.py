@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genererer steindeler, tredeler og fargede blokker for Nordic Building Blocks (0.3.0 og 0.4.0).
+"""Genererer steindeler, tredeler, fargede blokker, møbler og yrkesblokker for Nordic Building Blocks (0.3.0 og 0.4.0).
 Kjør fra addons/nordic_building_blocks:  python3 tools/lag_data.py
 Skriptet fjerner først alt det selv har laget (felt `_gen`) fra blocks.json, recipes.json, categories.json og lang/*.json,
 og legger det til på nytt. Håndskrevne oppføringer røres ikke. Plassholdertekstur tegnes i kode (gråtoner + `tint`)."""
@@ -92,6 +92,20 @@ def pattern(kind):
                 n = 215 + rng.randint(-10, 10) + (6 if y % 5 == 0 else 0)
             elif kind == "concrete":
                 n = 225 + rng.randint(-6, 6)
+            elif kind == "books":
+                n = 200 + rng.randint(-8, 8)
+                if y % 8 in (0, 7) or x % 3 == 0: n = 110 + (x * 7 + y * 3) % 50
+            elif kind == "hay":
+                n = 200 + rng.randint(-25, 25) if (x + y // 2) % 3 else 170
+                if y % 8 == 0: n = 120
+            elif kind == "iron":
+                n = 190 + rng.randint(-14, 14)
+                if x in (0, 15) or y in (0, 15): n = 120
+            elif kind == "wax":
+                n = 235 + rng.randint(-6, 6)
+            elif kind == "workwood":
+                n = 200 + rng.randint(-12, 12) + (14 if y % 4 == 0 else 0)
+                if x % 8 == 7: n -= 40
             elif kind == "brick_item":
                 px[x, y] = (0, 0, 0, 0)
                 if 3 <= y <= 11 and 1 <= x <= 14:
@@ -261,6 +275,72 @@ cat_doc["categories"] += [
     {"id": CAT_WOOD, "icon": "base:oak_log", "order": 13, "_gen": 1},
     {"id": CAT_COLOR, "icon": M + "wool_red", "order": 14, "_gen": 1},
 ]
+
+# ------------------------------------------------------------------ 405: møbler og yrkesblokker
+pat("books", "books", "Bokhylle (sidene): rader med bokrygger i ulike farger på to hyller, mørk ramme. Gråtoner nå.")
+pat("hay", "hay", "Høyballe: tette, gylne strå som løper vannrett, med et bånd av tvunnet strå. Gråtoner nå.")
+pat("iron", "iron", "Jernrist og kjetting: matt, mørkt smijern med små lyse kanter. Gråtoner nå.")
+pat("wax", "wax", "Stearin: lys, jevn voks, svakt gul. Gråtoner nå.")
+pat("workwood", "workwood", "Arbeidstre til stenhoggerbenk, rokk og lesepult: slitt eik med synlige årer og skjøter. Gråtoner nå.")
+BX = lambda *a: [list(x) for x in a]
+INH2 = ["hardness", "flammable", "tool"]
+FURN = {"category": CAT_WOOD, "sound": "wood", "hardness": 1.5, "tool": "axe", "shape": "boxes", "shape_full": "base:oak_planks"}
+# bord, benk, hylle: ett sett per treslag (#base:planks)
+mv = {"tag": "#base:planks", "inherit": INH2}
+blk("table", "Table", "Bord", material_variants=mv, textures={"all": "{material}"}, **FURN,
+    boxes=BX((0, 0.8125, 0, 1, 1, 1), (0.0625, 0, 0.0625, 0.1875, 0.8125, 0.1875), (0.8125, 0, 0.0625, 0.9375, 0.8125, 0.1875),
+             (0.0625, 0, 0.8125, 0.1875, 0.8125, 0.9375), (0.8125, 0, 0.8125, 0.9375, 0.8125, 0.9375)))
+blk("bench", "Bench", "Benk", material_variants=mv, textures={"all": "{material}"}, **FURN,
+    boxes=BX((0, 0.375, 0.2, 1, 0.5, 0.8), (0.0625, 0, 0.3, 0.1875, 0.375, 0.7), (0.8125, 0, 0.3, 0.9375, 0.375, 0.7)))
+blk("shelf", "Shelf", "Hylle", material_variants=mv, textures={"all": "{material}"}, **FURN,
+    boxes=BX((0, 0.4375, 0.25, 1, 0.5625, 1), (0, 0.25, 0.75, 0.125, 0.4375, 1), (0.875, 0.25, 0.75, 1, 0.4375, 1)))
+rcp("table", type="shaped", station=WB, pattern=["PPP", "S S", "S S"], key={"P": "#base:planks", "S": "base:stick"}, result=S(M + "table"))
+rcp("bench", type="shaped", station=WB, pattern=["PPP", "S S"], key={"P": "#base:planks", "S": "base:stick"}, result=S(M + "bench", 2))
+rcp("shelf", type="shaped", station=WB, pattern=["PPP", "P P"], key={"P": "#base:planks"}, result=S(M + "shelf", 2))
+# bokhylle, høyballe, stillas
+blk("bookshelf", "Bookshelf", "Bokhylle", category=CAT_WOOD, sound="wood", hardness=1.5, tool="axe", flammable=30, tint="#9a7048",
+    shape="cube", textures={"top": M + "workwood", "bottom": M + "workwood", "side": M + "books"})
+rcp("bookshelf", type="shaped", station=WB, pattern=["PPP", "LLL", "PPP"], key={"P": "#base:planks", "L": "base:leather"}, result=S(M + "bookshelf"))
+blk("hay_bale", "Hay bale", "Høyballe", category=CAT_WOOD, sound="grass", hardness=0.5, tool="axe", flammable=60, tint="#d6b84a",
+    shape="cube", textures={"all": M + "hay"})
+rcp("hay_bale", type="shaped", station=WB, pattern=["WWW", "WWW", "WWW"], key={"W": "base:wheat"}, result=S(M + "hay_bale"))
+rcp("hay_bale_back", type="process", station=WB, ingredients=[S(M + "hay_bale")], result=S("base:wheat", 9))
+blk("scaffolding", "Scaffolding", "Stillas", category=CAT_WOOD, sound="wood", hardness=0.5, tool="axe", flammable=20, tint="#b08a58",
+    climb=True, transparent="cutout", shape="boxes", shape_full="base:oak_planks", textures={"all": M + "workwood"},
+    boxes=BX((0, 0, 0, 0.125, 1, 0.125), (0.875, 0, 0, 1, 1, 0.125), (0, 0, 0.875, 0.125, 1, 1), (0.875, 0, 0.875, 1, 1, 1),
+             (0, 0.875, 0, 1, 1, 1)))
+rcp("scaffolding", type="shaped", station=WB, pattern=["SPS", "S S", "S S"], key={"S": "base:stick", "P": "#base:planks"}, result=S(M + "scaffolding", 6))
+# jernrist, kjetting, stearin
+blk("iron_bars", "Iron bars", "Jernrist", category=CAT_STONE, sound="stone", hardness=3, tool="pickaxe", tint="#7a7e86", transparent="cutout",
+    textures={"all": M + "iron"}, connects={"to": ["self", "solid", "#nordic_building_blocks:walls"], "post": [0.4375, 0, 0.4375, 0.5625, 1, 0.5625],
+                                         "arm": [0.4375, 0, 0, 0.5625, 1, 0.4375]})
+rcp("iron_bars", type="shaped", station=WB, pattern=["III", "III"], key={"I": "base:iron_ingot"}, result=S(M + "iron_bars", 16))
+blk("chain", "Chain", "Kjetting", category=CAT_STONE, sound="stone", hardness=3, tool="pickaxe", tint="#5f636b", transparent="cutout",
+    shape="boxes", shape_full="base:stone", textures={"all": M + "iron"}, boxes=BX((0.4375, 0, 0.4375, 0.5625, 1, 0.5625)))
+rcp("chain", type="shaped", station=WB, pattern=["I", "I"], key={"I": "base:iron_ingot"}, result=S(M + "chain", 3))
+blk("candle", "Candle", "Stearinlys", category=CAT_WOOD, sound="wood", hardness=0.1, tool="axe", tint="#f2e8c0", light=10,
+    shape="boxes", shape_full="base:oak_planks", textures={"all": M + "wax"}, boxes=BX((0.4375, 0, 0.4375, 0.5625, 0.375, 0.5625)))
+# stenhoggerbenk, rokk (moduler for arbeidsbenken), lesepult
+blk("stonecutter_bench", "Stonecutter's bench", "Stenhoggerbenk", category=CAT_STONE, sound="wood", hardness=2, tool="axe", tint="#a0a4aa",
+    shape="boxes", shape_full="base:oak_planks", textures={"all": M + "workwood"},
+    boxes=BX((0, 0.5, 0, 1, 0.75, 1), (0.0625, 0, 0.0625, 0.25, 0.5, 0.9375), (0.75, 0, 0.0625, 0.9375, 0.5, 0.9375), (0.3, 0.75, 0.3, 0.7, 0.8125, 0.7)))
+rcp("stonecutter_bench", type="shaped", station=WB, pattern=["III", "PPP", "P P"], key={"I": "base:iron_ingot", "P": "#base:planks"}, result=S(M + "stonecutter_bench"))
+blk("spinning_wheel", "Spinning wheel", "Rokk", category=CAT_WOOD, sound="wood", hardness=1.5, tool="axe", tint="#b89060",
+    shape="boxes", shape_full="base:oak_planks", textures={"all": M + "workwood"},
+    boxes=BX((0.1, 0, 0.1, 0.9, 0.0625, 0.9), (0.15, 0.0625, 0.4, 0.25, 0.6, 0.6), (0.75, 0.0625, 0.4, 0.85, 0.6, 0.6),
+             (0.2, 0.55, 0.3, 0.8, 0.95, 0.7)))
+rcp("spinning_wheel", type="shaped", station=WB, pattern=[" S ", "PSP", "P P"], key={"S": "base:stick", "P": "#base:planks"}, result=S(M + "spinning_wheel"))
+blk("lectern", "Lectern", "Lesepult", category=CAT_WOOD, sound="wood", hardness=1.5, tool="axe", tint="#a58058",
+    shape="boxes", shape_full="base:oak_planks", textures={"all": M + "workwood"},
+    boxes=BX((0.2, 0, 0.2, 0.8, 0.0625, 0.8), (0.4, 0.0625, 0.4, 0.6, 0.8, 0.6), (0.1, 0.8, 0.2, 0.9, 0.875, 0.8), (0.1, 0.875, 0.2, 0.9, 1, 0.3)))
+rcp("lectern", type="shaped", station=WB, pattern=["PPP", " S ", " P "], key={"S": "base:stick", "P": "#base:planks"}, result=S(M + "lectern"))
+# stenhogging: 1 til 1 med benk i nærheten (modulen «stonecutting», se stations.json)
+for sid in ("polished_stone", "polished_granite", "polished_slate", "polished_basalt", "granite_bricks", "basalt_bricks", "cut_sandstone", "slate_tiles"):
+    src = {"polished_stone": "base:stone", "polished_granite": "base:granite", "polished_slate": "base:slate", "polished_basalt": "base:basalt",
+           "granite_bricks": "base:granite", "basalt_bricks": "base:basalt", "cut_sandstone": "base:sandstone", "slate_tiles": "base:slate"}[sid]
+    rcp("cut_" + sid, type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S(src)], result=S(M + sid))
+rcp("cut_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S(M + "bricks"))
+rcp("cut_stone_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S("base:stone_bricks"))
 
 # ------------------------------------------------------------------ skriv ut
 blocks_doc["blocks"] += blocks

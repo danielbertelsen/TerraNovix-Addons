@@ -1,5 +1,15 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.0 (punkt 405)
+Møbler og yrkesblokker. Alt er vanlig addon-data og Lua, ingenting i core eller base er endret.
+- **Møbler:** bord, benk og hylle i hvert treslag (`#base:planks`, boksformer), bokhylle, høyballe (9 hvete, kan lages tilbake til hvete), lesepult (pynt) og stearinlys (lys 10).
+- **Bygg:** stillas (kan klatres gjennom, `climb`; du kan ikke stå oppå det ennå), jernrist (kobler seg til naboer som glassruter) og kjetting.
+- **Arbeidsbenken får to moduler** (`stations.json`): **stenhoggerbenk** (`stonecutting`) lar deg lage polert stein, granitt- og basaltmurstein, skiferfliser, kuttet sandstein, teglblokker og steinmurstein 1 til 1 i stedet for 4 til 4. **Rokk** (`spinning`) gir mer snor av ull og sener enn håndarbeid.
+- **Nordic Animals (valgfri):** stearinlys lages av snor og talg, og rokka bruker snor og sener. Oppskriftene ligger i `crafts.lua` og registreres bare når `nordic_animals` er lastet (som fargene med Farming). Uten Animals finnes blokkene (kreativ/juks), men oppskriftene for stearin og spinning mangler.
+- Plassholdertekstur: fem nye grå mønstre (bokhylle, høy, jern, voks, arbeidstre) med `tint`. Ønsket til de ekte teksturene står i `tools/teksturbehov.json` og i artifacten «Missing textures».
+- Ikke med: skilt, maleri og gjenstandsramme (trenger tekst/bilde på blokk i kjernen), vevstol, lykt i hengende utgave.
+- Tester: `tests/kjor_tester.sh` (ekte modmotor, laster også sammen med Animals og Farming) og `tests/bb_godot_test.gd` (møblene per treslag, stillas, oppskrifter, stenhoggerkrav).
+
 ## 0.3.0 (punkt 398 og 399)
 Stein, tredeler og farger. Alt er vanlig addon-data og Lua, ingenting i core eller base er endret.
 - **Stein (punkt 398):** 16 nye byggesteiner, hver med halvblokk, trapp og mur: kampestein, mosegrodd kampestein, polert stein, granitt, skifer og basalt, teglstein, mosegrodde, sprukne og meislede steinmurstein, granitt- og basaltmurstein, glatt, kuttet og meislet sandstein og skiferfliser. Én mur per bergart (stein, granitt, skifer, basalt, sandstein) lages av en mal. Teglstein (gjenstand) smeltes av leire; sprukne murstein og glatt sandstein smeltes i ovn; resten lages ved arbeidsbenken. Basen mangler halvblokk og trapp for basalt, så de finnes bare for byggestein-variantene her.

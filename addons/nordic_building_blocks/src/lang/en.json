@@ -169,6 +169,18 @@
     "block.nordic_building_blocks.concrete_white": "White concrete",
     "itemcat.nordic_building_blocks.stone": "Nordic stone",
     "itemcat.nordic_building_blocks.wood": "Nordic timber",
-    "itemcat.nordic_building_blocks.colors": "Nordic colours"
+    "itemcat.nordic_building_blocks.colors": "Nordic colours",
+    "block.nordic_building_blocks.table": "Table",
+    "block.nordic_building_blocks.bench": "Bench",
+    "block.nordic_building_blocks.shelf": "Shelf",
+    "block.nordic_building_blocks.bookshelf": "Bookshelf",
+    "block.nordic_building_blocks.hay_bale": "Hay bale",
+    "block.nordic_building_blocks.scaffolding": "Scaffolding",
+    "block.nordic_building_blocks.iron_bars": "Iron bars",
+    "block.nordic_building_blocks.chain": "Chain",
+    "block.nordic_building_blocks.candle": "Candle",
+    "block.nordic_building_blocks.stonecutter_bench": "Stonecutter's bench",
+    "block.nordic_building_blocks.spinning_wheel": "Spinning wheel",
+    "block.nordic_building_blocks.lectern": "Lectern"
   }
 }

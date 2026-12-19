@@ -945,6 +945,423 @@
         "item": "nordic_building_blocks:concrete_white",
         "count": 8
       }
+    },
+    {
+      "id": "nordic_building_blocks:table",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "S S",
+        "S S"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:table",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bench",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "S S"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bench",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_building_blocks:shelf",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "P P"
+      ],
+      "key": {
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:shelf",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bookshelf",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "LLL",
+        "PPP"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "L": "base:leather"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bookshelf",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hay_bale",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        "WWW"
+      ],
+      "key": {
+        "W": "base:wheat"
+      },
+      "result": {
+        "item": "nordic_building_blocks:hay_bale",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hay_bale_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:hay_bale",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "base:wheat",
+        "count": 9
+      }
+    },
+    {
+      "id": "nordic_building_blocks:scaffolding",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SPS",
+        "S S",
+        "S S"
+      ],
+      "key": {
+        "S": "base:stick",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:scaffolding",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_building_blocks:iron_bars",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "III",
+        "III"
+      ],
+      "key": {
+        "I": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_building_blocks:iron_bars",
+        "count": 16
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chain",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "I",
+        "I"
+      ],
+      "key": {
+        "I": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_building_blocks:chain",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:stonecutter_bench",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "III",
+        "PPP",
+        "P P"
+      ],
+      "key": {
+        "I": "base:iron_ingot",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:stonecutter_bench",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:spinning_wheel",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        " S ",
+        "PSP",
+        "P P"
+      ],
+      "key": {
+        "S": "base:stick",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:spinning_wheel",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lectern",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        " S ",
+        " P "
+      ],
+      "key": {
+        "S": "base:stick",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:lectern",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_polished_stone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:stone",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_stone",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_polished_granite",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:granite",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_granite",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_polished_slate",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:slate",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_slate",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_polished_basalt",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:basalt",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:polished_basalt",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_granite_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:granite",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:granite_bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_basalt_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:basalt",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:basalt_bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_cut_sandstone",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:sandstone",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:cut_sandstone",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_slate_tiles",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:slate",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:slate_tiles",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:stone",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:bricks",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_stone_bricks",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "needs": [
+        "stonecutting"
+      ],
+      "time": 1,
+      "ingredients": [
+        {
+          "item": "base:stone",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "base:stone_bricks",
+        "count": 1
+      }
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "nordic_animals:string",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:string",
+      "stack": 64,
+      "color": "#e8e0cc"
+    },
+    {
+      "id": "nordic_animals:bone",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:bone",
+      "stack": 64,
+      "color": "#e6e0d0"
+    },
+    {
+      "id": "nordic_animals:sinew",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:sinew",
+      "stack": 64,
+      "color": "#c9a98a"
+    },
+    {
+      "id": "nordic_animals:fur",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:fur",
+      "stack": 64,
+      "color": "#7a6048"
+    },
+    {
+      "id": "nordic_animals:tallow",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:tallow",
+      "stack": 64,
+      "color": "#efe6c4"
+    },
+    {
+      "id": "nordic_animals:saddle",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:saddle",
+      "stack": 1,
+      "color": "#8a5a34"
+    },
+    {
+      "id": "nordic_animals:reins",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:reins",
+      "stack": 64,
+      "color": "#6e4a2a"
+    }
+  ]
+}

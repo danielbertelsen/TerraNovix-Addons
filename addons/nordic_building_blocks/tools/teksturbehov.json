@@ -58,5 +58,30 @@
   "navn": "concrete",
   "mappe": "blocks",
   "beskrivelse": "Betong: jevn, matt overflate med fin tekstur. Gråtoner."
+ },
+ {
+  "navn": "books",
+  "mappe": "blocks",
+  "beskrivelse": "Bokhylle (sidene): rader med bokrygger i ulike farger på to hyller, mørk ramme. Gråtoner nå."
+ },
+ {
+  "navn": "hay",
+  "mappe": "blocks",
+  "beskrivelse": "Høyballe: tette, gylne strå som løper vannrett, med et bånd av tvunnet strå. Gråtoner nå."
+ },
+ {
+  "navn": "iron",
+  "mappe": "blocks",
+  "beskrivelse": "Jernrist og kjetting: matt, mørkt smijern med små lyse kanter. Gråtoner nå."
+ },
+ {
+  "navn": "wax",
+  "mappe": "blocks",
+  "beskrivelse": "Stearin: lys, jevn voks, svakt gul. Gråtoner nå."
+ },
+ {
+  "navn": "workwood",
+  "mappe": "blocks",
+  "beskrivelse": "Arbeidstre til stenhoggerbenk, rokk og lesepult: slitt eik med synlige årer og skjøter. Gråtoner nå."
  }
 ]

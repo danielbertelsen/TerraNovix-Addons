@@ -65,6 +65,13 @@
           "min": 1,
           "max": 1,
           "size": true
+        },
+        {
+          "item": "nordic_animals:fur",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
         }
       ],
       "life": {
@@ -2103,6 +2110,27 @@
           "min": 1,
           "max": 1,
           "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 0.6,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:tallow",
+          "chance": 0.4,
+          "min": 1,
+          "max": 1,
+          "size": true
         }
       ],
       "life": {
@@ -3421,6 +3449,20 @@
         {
           "item": "base:leather",
           "chance": 0.38,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.3,
           "min": 1,
           "max": 1,
           "size": true
@@ -5741,6 +5783,13 @@
           "min": 1,
           "max": 1,
           "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 0.4,
+          "min": 1,
+          "max": 1,
+          "size": true
         }
       ],
       "life": {
@@ -7835,6 +7884,27 @@
           "min": 1,
           "max": 2,
           "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 0.7,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.6,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:tallow",
+          "chance": 0.4,
+          "min": 1,
+          "max": 1,
+          "size": true
         }
       ],
       "life": {
@@ -9165,6 +9235,27 @@
           "min": 1,
           "max": 1,
           "size": true
+        },
+        {
+          "item": "nordic_animals:fur",
+          "chance": 0.8,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 0.5,
+          "min": 1,
+          "max": 1,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.3,
+          "min": 1,
+          "max": 1,
+          "size": true
         }
       ],
       "life": {
@@ -10267,6 +10358,34 @@
         },
         {
           "item": "base:leather",
+          "chance": 0.8,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:fur",
+          "chance": 1.0,
+          "min": 2,
+          "max": 3,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 1.0,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.7,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:tallow",
           "chance": 0.8,
           "min": 1,
           "max": 2,

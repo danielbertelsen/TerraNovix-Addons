@@ -1,0 +1,71 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_animals:string_from_wool",
+      "type": "process",
+      "station": "base:workbench",
+      "time": 4,
+      "ingredients": [
+        {
+          "item": "base:wool",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_animals:string",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_animals:string_from_sinew",
+      "type": "process",
+      "station": "base:workbench",
+      "time": 3,
+      "ingredients": [
+        {
+          "item": "nordic_animals:sinew",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_animals:string",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_animals:saddle",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "LLL",
+        "SIS"
+      ],
+      "key": {
+        "L": "base:leather",
+        "S": "nordic_animals:string",
+        "I": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_animals:saddle",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_animals:reins",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "S S",
+        "SLS"
+      ],
+      "key": {
+        "S": "nordic_animals:string",
+        "L": "base:leather"
+      },
+      "result": {
+        "item": "nordic_animals:reins",
+        "count": 1
+      }
+    }
+  ]
+}

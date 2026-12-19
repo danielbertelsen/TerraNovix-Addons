@@ -1,4 +1,4 @@
-return {
+local M = {
   pine = {log="nordic_biomes:pine_log", leaves="nordic_biomes:pine_leaves", branch="nordic_biomes:pine_branch", rows={
     {0,0,"      T"},
     {1,0,"      T"},
@@ -235,3 +235,6 @@ return {
     {13,0,"         L"},
   }},
 }
+-- Nye treslag (0.7.0): spiremodellene er generert av tools/lag_data.py.
+for k, v in pairs(require("trees_gen")) do M[k] = v end
+return M

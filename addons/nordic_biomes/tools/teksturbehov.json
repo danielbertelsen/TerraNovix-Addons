@@ -1,0 +1,320 @@
+[
+  {
+    "id": "nordic_biomes:alder_bark",
+    "file": "textures/nordic_biomes/blocks/alder_bark.png",
+    "format": "16×16, blokk",
+    "what": "Alder-bark, sidene på stokken (loddrette riller i #5a4a3e)."
+  },
+  {
+    "id": "nordic_biomes:alder_log_end",
+    "file": "textures/nordic_biomes/blocks/alder_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Alder-stokk sett fra enden: årringer, kant av bark i #5a4a3e."
+  },
+  {
+    "id": "nordic_biomes:alder_sapling",
+    "file": "textures/nordic_biomes/plants/alder_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av alder: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:alder_cone",
+    "file": "textures/nordic_biomes/items/alder_cone.png",
+    "format": "16×16, gjenstand",
+    "what": "Alder cone: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:aspen_bark",
+    "file": "textures/nordic_biomes/blocks/aspen_bark.png",
+    "format": "16×16, blokk",
+    "what": "Aspen-bark, sidene på stokken (loddrette riller i #a8a090)."
+  },
+  {
+    "id": "nordic_biomes:aspen_log_end",
+    "file": "textures/nordic_biomes/blocks/aspen_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Aspen-stokk sett fra enden: årringer, kant av bark i #a8a090."
+  },
+  {
+    "id": "nordic_biomes:aspen_sapling",
+    "file": "textures/nordic_biomes/plants/aspen_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av aspen: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:aspen_seed",
+    "file": "textures/nordic_biomes/items/aspen_seed.png",
+    "format": "16×16, gjenstand",
+    "what": "Aspen seed: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:rowan_bark",
+    "file": "textures/nordic_biomes/blocks/rowan_bark.png",
+    "format": "16×16, blokk",
+    "what": "Rowan-bark, sidene på stokken (loddrette riller i #7a6a5a)."
+  },
+  {
+    "id": "nordic_biomes:rowan_log_end",
+    "file": "textures/nordic_biomes/blocks/rowan_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Rowan-stokk sett fra enden: årringer, kant av bark i #7a6a5a."
+  },
+  {
+    "id": "nordic_biomes:rowan_sapling",
+    "file": "textures/nordic_biomes/plants/rowan_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av rowan: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:rowan_seed",
+    "file": "textures/nordic_biomes/items/rowan_seed.png",
+    "format": "16×16, gjenstand",
+    "what": "Rowan seed: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:willow_bark",
+    "file": "textures/nordic_biomes/blocks/willow_bark.png",
+    "format": "16×16, blokk",
+    "what": "Willow-bark, sidene på stokken (loddrette riller i #6b5a42)."
+  },
+  {
+    "id": "nordic_biomes:willow_log_end",
+    "file": "textures/nordic_biomes/blocks/willow_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Willow-stokk sett fra enden: årringer, kant av bark i #6b5a42."
+  },
+  {
+    "id": "nordic_biomes:willow_sapling",
+    "file": "textures/nordic_biomes/plants/willow_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av willow: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:willow_seed",
+    "file": "textures/nordic_biomes/items/willow_seed.png",
+    "format": "16×16, gjenstand",
+    "what": "Willow seed: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:juniper_bark",
+    "file": "textures/nordic_biomes/blocks/juniper_bark.png",
+    "format": "16×16, blokk",
+    "what": "Juniper-bark, sidene på stokken (loddrette riller i #8a6a50)."
+  },
+  {
+    "id": "nordic_biomes:juniper_log_end",
+    "file": "textures/nordic_biomes/blocks/juniper_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Juniper-stokk sett fra enden: årringer, kant av bark i #8a6a50."
+  },
+  {
+    "id": "nordic_biomes:juniper_sapling",
+    "file": "textures/nordic_biomes/plants/juniper_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av juniper: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:juniper_berry",
+    "file": "textures/nordic_biomes/items/juniper_berry.png",
+    "format": "16×16, gjenstand",
+    "what": "Juniper berry: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:larch_bark",
+    "file": "textures/nordic_biomes/blocks/larch_bark.png",
+    "format": "16×16, blokk",
+    "what": "Larch-bark, sidene på stokken (loddrette riller i #8a5a3a)."
+  },
+  {
+    "id": "nordic_biomes:larch_log_end",
+    "file": "textures/nordic_biomes/blocks/larch_log_end.png",
+    "format": "16×16, blokk",
+    "what": "Larch-stokk sett fra enden: årringer, kant av bark i #8a5a3a."
+  },
+  {
+    "id": "nordic_biomes:larch_sapling",
+    "file": "textures/nordic_biomes/plants/larch_sapling.png",
+    "format": "16×16, plante",
+    "what": "Spire av larch: liten kvist med noen blad, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:larch_cone",
+    "file": "textures/nordic_biomes/items/larch_cone.png",
+    "format": "16×16, gjenstand",
+    "what": "Larch cone: liten frøkapsel/kongle/bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:rowan_berry",
+    "file": "textures/nordic_biomes/items/rowan_berry.png",
+    "format": "16×16, gjenstand",
+    "what": "Rognebær: en liten klase røde bær, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:dandelion",
+    "file": "textures/nordic_biomes/plants/dandelion.png",
+    "format": "16×16, plante",
+    "what": "Dandelion: flower-formet vill blomst i #f2d21c, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:cornflower",
+    "file": "textures/nordic_biomes/plants/cornflower.png",
+    "format": "16×16, plante",
+    "what": "Cornflower: flower-formet vill blomst i #3a5fd0, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:buttercup",
+    "file": "textures/nordic_biomes/plants/buttercup.png",
+    "format": "16×16, plante",
+    "what": "Buttercup: flower-formet vill blomst i #f4e04a, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:rosebay_willowherb",
+    "file": "textures/nordic_biomes/plants/rosebay_willowherb.png",
+    "format": "16×16, plante",
+    "what": "Rosebay willowherb: spike-formet vill blomst i #c0449c, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:thistle",
+    "file": "textures/nordic_biomes/plants/thistle.png",
+    "format": "16×16, plante",
+    "what": "Thistle: thistle-formet vill blomst i #a04cb0, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:wood_anemone",
+    "file": "textures/nordic_biomes/plants/wood_anemone.png",
+    "format": "16×16, plante",
+    "what": "Wood anemone: flower-formet vill blomst i #f6f6f2, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:lily_of_the_valley",
+    "file": "textures/nordic_biomes/plants/lily_of_the_valley.png",
+    "format": "16×16, plante",
+    "what": "Lily of the valley: bells-formet vill blomst i #f4f6f0, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:marsh_marigold",
+    "file": "textures/nordic_biomes/plants/marsh_marigold.png",
+    "format": "16×16, plante",
+    "what": "Marsh marigold: flower-formet vill blomst i #f4cc14, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:cotton_grass",
+    "file": "textures/nordic_biomes/plants/cotton_grass.png",
+    "format": "16×16, plante",
+    "what": "Cotton grass: puff-formet vill blomst i #f6f4ee, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:yarrow",
+    "file": "textures/nordic_biomes/plants/yarrow.png",
+    "format": "16×16, plante",
+    "what": "Yarrow: umbel-formet vill blomst i #f0ece0, grønn stilk, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:chanterelle",
+    "file": "textures/nordic_biomes/plants/chanterelle.png",
+    "format": "16×16, plante",
+    "what": "Chanterelle: trumpet-sopp, hatt i #e8b43a, stilk i #f2dca0, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:chanterelle_cap",
+    "file": "textures/nordic_biomes/items/chanterelle_cap.png",
+    "format": "16×16, gjenstand",
+    "what": "Chanterelle: plukket sopp som ikon, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:porcini",
+    "file": "textures/nordic_biomes/plants/porcini.png",
+    "format": "16×16, plante",
+    "what": "Porcini: cap-sopp, hatt i #8a5a34, stilk i #e8dcc0, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:porcini_cap",
+    "file": "textures/nordic_biomes/items/porcini_cap.png",
+    "format": "16×16, gjenstand",
+    "what": "Porcini: plukket sopp som ikon, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:orange_bolete",
+    "file": "textures/nordic_biomes/plants/orange_bolete.png",
+    "format": "16×16, plante",
+    "what": "Orange birch bolete: cap-sopp, hatt i #c8602c, stilk i #e0d8cc, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:orange_bolete_cap",
+    "file": "textures/nordic_biomes/items/orange_bolete_cap.png",
+    "format": "16×16, gjenstand",
+    "what": "Orange birch bolete: plukket sopp som ikon, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:fly_agaric",
+    "file": "textures/nordic_biomes/plants/fly_agaric.png",
+    "format": "16×16, plante",
+    "what": "Fly agaric: spotted-sopp, hatt i #c8281c, stilk i #f2eee6, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:fly_agaric_cap",
+    "file": "textures/nordic_biomes/items/fly_agaric_cap.png",
+    "format": "16×16, gjenstand",
+    "what": "Fly agaric: plukket sopp som ikon, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:water_lily",
+    "file": "textures/nordic_biomes/plants/water_lily.png",
+    "format": "16×16, plante",
+    "what": "Nøkkerose: flatt, rundt grønt blad med en rosa/hvit blomst. Bør helst være flatt på vannet (nå en kryssblokk)."
+  },
+  {
+    "id": "nordic_biomes:seagrass",
+    "file": "textures/nordic_biomes/plants/seagrass.png",
+    "format": "16×16, plante",
+    "what": "Sjøgress: smale lange grønne blad som bølger, gjennomsiktig bakgrunn."
+  },
+  {
+    "id": "nordic_biomes:ivy",
+    "file": "textures/nordic_biomes/blocks/ivy.png",
+    "format": "16×16, blokk",
+    "what": "Eføy på vegg: tett mønster av mørkegrønne hjerteformede blad med årer, gjennomsiktig mellom bladene."
+  },
+  {
+    "id": "nordic_biomes:gneiss",
+    "file": "textures/nordic_biomes/blocks/gneiss.png",
+    "format": "16×16, blokk",
+    "what": "Gneiss: banded berg i #8e8f92 (lyst nok til å vise mønsteret)."
+  },
+  {
+    "id": "nordic_biomes:gabbro",
+    "file": "textures/nordic_biomes/blocks/gabbro.png",
+    "format": "16×16, blokk",
+    "what": "Gabbro: speckled berg i #3f4348 (lyst nok til å vise mønsteret)."
+  },
+  {
+    "id": "nordic_biomes:tuff",
+    "file": "textures/nordic_biomes/blocks/tuff.png",
+    "format": "16×16, blokk",
+    "what": "Tuff: porous berg i #80796a (lyst nok til å vise mønsteret)."
+  },
+  {
+    "id": "nordic_biomes:limestone",
+    "file": "textures/nordic_biomes/blocks/limestone.png",
+    "format": "16×16, blokk",
+    "what": "Limestone: layered berg i #cfc9b4 (lyst nok til å vise mønsteret)."
+  },
+  {
+    "id": "nordic_biomes:coarse_dirt",
+    "file": "textures/nordic_biomes/blocks/coarse_dirt.png",
+    "format": "16×16, blokk",
+    "what": "Grov jord: brun jord med mye småstein og grus, ujevn."
+  },
+  {
+    "id": "nordic_biomes:packed_ice",
+    "file": "textures/nordic_biomes/blocks/packed_ice.png",
+    "format": "16×16, blokk",
+    "what": "Pakket is: tett, lys blå is med hvite luftbobler og sprekker."
+  },
+  {
+    "id": "nordic_biomes:blue_ice",
+    "file": "textures/nordic_biomes/blocks/blue_ice.png",
+    "format": "16×16, blokk",
+    "what": "Blåis: dyp, glassaktig blå is med lyse streker, mørkere enn pakket is."
+  }
+]

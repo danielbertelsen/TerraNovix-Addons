@@ -1,0 +1,4 @@
+{
+  "blocks": ["base:pine_log", "base:pine_needles", "base:pine_planks", "base:birch_log", "base:birch_leaves", "base:birch_planks"],
+  "items": ["base:pine_planks_slab", "base:pine_planks_stair", "base:birch_planks_slab", "base:birch_planks_stair"]
+}

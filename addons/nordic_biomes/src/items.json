@@ -35,6 +35,86 @@
       "color": "#45568e",
       "stack": 64,
       "food": 2
+    },
+    {
+      "id": "nordic_biomes:alder_cone",
+      "block": "nordic_biomes:alder_sapling",
+      "color": "#4f7a45",
+      "stack": 64,
+      "texture": "nordic_biomes:alder_cone"
+    },
+    {
+      "id": "nordic_biomes:aspen_seed",
+      "block": "nordic_biomes:aspen_sapling",
+      "color": "#8fc060",
+      "stack": 64,
+      "texture": "nordic_biomes:aspen_seed"
+    },
+    {
+      "id": "nordic_biomes:rowan_seed",
+      "block": "nordic_biomes:rowan_sapling",
+      "color": "#6f9a4f",
+      "stack": 64,
+      "texture": "nordic_biomes:rowan_seed"
+    },
+    {
+      "id": "nordic_biomes:willow_seed",
+      "block": "nordic_biomes:willow_sapling",
+      "color": "#9cbc5c",
+      "stack": 64,
+      "texture": "nordic_biomes:willow_seed"
+    },
+    {
+      "id": "nordic_biomes:juniper_berry",
+      "block": "nordic_biomes:juniper_sapling",
+      "color": "#4c6a4a",
+      "stack": 64,
+      "texture": "nordic_biomes:juniper_berry"
+    },
+    {
+      "id": "nordic_biomes:larch_cone",
+      "block": "nordic_biomes:larch_sapling",
+      "color": "#8cae5a",
+      "stack": 64,
+      "texture": "nordic_biomes:larch_cone"
+    },
+    {
+      "id": "nordic_biomes:rowan_berry",
+      "color": "#c8382c",
+      "stack": 64,
+      "food": 1,
+      "texture": "nordic_biomes:rowan_berry"
+    },
+    {
+      "id": "nordic_biomes:chanterelle_cap",
+      "block": "nordic_biomes:chanterelle",
+      "color": "#e8b43a",
+      "stack": 64,
+      "texture": "nordic_biomes:chanterelle_cap",
+      "food": 2
+    },
+    {
+      "id": "nordic_biomes:porcini_cap",
+      "block": "nordic_biomes:porcini",
+      "color": "#8a5a34",
+      "stack": 64,
+      "texture": "nordic_biomes:porcini_cap",
+      "food": 3
+    },
+    {
+      "id": "nordic_biomes:orange_bolete_cap",
+      "block": "nordic_biomes:orange_bolete",
+      "color": "#c8602c",
+      "stack": 64,
+      "texture": "nordic_biomes:orange_bolete_cap",
+      "food": 2
+    },
+    {
+      "id": "nordic_biomes:fly_agaric_cap",
+      "block": "nordic_biomes:fly_agaric",
+      "color": "#c8281c",
+      "stack": 64,
+      "texture": "nordic_biomes:fly_agaric_cap"
     }
   ]
 }

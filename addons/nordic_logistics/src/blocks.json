@@ -170,6 +170,195 @@
       }
     },
     {
+      "id": "nordic_logistics:fluid_pipe",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#9fc8e8",
+      "shape": "boxes",
+      "transparent": "blend",
+      "connects": {
+        "sides": 6,
+        "to": [
+          "self",
+          "grid"
+        ],
+        "post": [
+          0.3,
+          0.3,
+          0.3,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "arm": [
+          0.35,
+          0.35,
+          0.0,
+          0.65,
+          0.65,
+          0.5
+        ]
+      },
+      "textures": {
+        "all": "nordic_logistics:fluid_pipe"
+      }
+    },
+    {
+      "id": "nordic_logistics:pump",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#3a6a9a",
+      "shape": "cube",
+      "rotates": true,
+      "textures": {
+        "front": "nordic_logistics:pump_front",
+        "all": "nordic_logistics:pump"
+      }
+    },
+    {
+      "id": "nordic_logistics:fluid_intake",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#2f5a7a",
+      "shape": "cube",
+      "textures": {
+        "bottom": "nordic_logistics:intake_bottom",
+        "all": "nordic_logistics:fluid_intake"
+      }
+    },
+    {
+      "id": "nordic_logistics:fluid_outlet",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#4f7a9a",
+      "shape": "cube",
+      "textures": {
+        "bottom": "nordic_logistics:intake_bottom",
+        "all": "nordic_logistics:fluid_outlet"
+      }
+    },
+    {
+      "id": "nordic_logistics:tank",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#a0c8dc",
+      "shape": "cube",
+      "transparent": "blend",
+      "textures": {
+        "all": "nordic_logistics:tank"
+      }
+    },
+    {
+      "id": "nordic_logistics:shutoff_valve",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#b03a2a",
+      "shape": "boxes",
+      "boxes": [
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.7,
+          0.7,
+          0.7
+        ],
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.8,
+          0.8,
+          0.8
+        ]
+      ],
+      "textures": {
+        "all": "nordic_logistics:shutoff_valve"
+      }
+    },
+    {
+      "id": "nordic_logistics:gas_pipe",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#c0b040",
+      "shape": "boxes",
+      "connects": {
+        "sides": 6,
+        "to": [
+          "self",
+          "grid"
+        ],
+        "post": [
+          0.3,
+          0.3,
+          0.3,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "arm": [
+          0.35,
+          0.35,
+          0.0,
+          0.65,
+          0.65,
+          0.5
+        ]
+      },
+      "textures": {
+        "all": "nordic_logistics:gas_pipe"
+      }
+    },
+    {
+      "id": "nordic_logistics:compressor",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#8a7a2a",
+      "shape": "cube",
+      "rotates": true,
+      "textures": {
+        "front": "nordic_logistics:compressor_front",
+        "all": "nordic_logistics:compressor"
+      }
+    },
+    {
+      "id": "nordic_logistics:gas_tank",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#9a9a5a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:gas_tank"
+      }
+    },
+    {
       "id": "nordic_logistics:belt_junction",
       "hardness": 1.5,
       "tool": "pickaxe",

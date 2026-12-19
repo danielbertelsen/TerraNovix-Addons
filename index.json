@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T10:29:24Z",
+  "generated": "2026-12-19T10:52:03Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -90,8 +90,8 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.4.0",
-      "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate) and conveyor belts that carry items and whatever stands on them. Pipes connect on all six sides and to any machine, chest or tank with a port. Fluid and gas pipes, pumps and tanks follow.",
+      "version": "0.5.0",
+      "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.171",
       "requires": [],
       "depends": [
@@ -102,13 +102,14 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 12811,
-      "url": "releases/nordic_logistics/nordic_logistics-0.4.0.zip",
-      "sha256": "6de4e8dda4068a2726613d665867cf8755fa2a67f87a0cfde4068ae7c2af5a64",
+      "size": 18861,
+      "url": "releases/nordic_logistics/nordic_logistics-0.5.0.zip",
+      "sha256": "872f5e1073b16dbb4a0aff17354d47f482790a07bd1e338eec8178f09c6105f8",
       "validated_api": "1.176",
       "versions": [
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.5.0"
       ]
     },
     {

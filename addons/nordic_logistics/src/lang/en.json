@@ -5,6 +5,8 @@
     "nordic_logistics.filter_cleared": "Filter cleared: everything passes",
     "nordic_logistics.filter_hint": "Right-click with an item in hand to filter on it; with an empty hand to clear the filter",
     "nordic_logistics.no_filter_here": "This block has no filter",
+    "nordic_logistics.valve_open": "Valve open",
+    "nordic_logistics.valve_closed": "Valve closed",
     "nordic_logistics.filter_usage": "Usage: /nl_filter x y z [item]  (no item clears the filter)",
     "block.nordic_logistics.vacuum_pipe": "Vacuum Pipe",
     "block.nordic_logistics.extractor": "Extractor",
@@ -13,6 +15,15 @@
     "block.nordic_logistics.crate": "Logistics Crate",
     "block.nordic_logistics.belt": "Conveyor Belt",
     "block.nordic_logistics.belt_fast": "Fast Conveyor Belt",
+    "block.nordic_logistics.fluid_pipe": "Fluid Pipe",
+    "block.nordic_logistics.pump": "Pump",
+    "block.nordic_logistics.fluid_intake": "Fluid Intake",
+    "block.nordic_logistics.fluid_outlet": "Fluid Outlet",
+    "block.nordic_logistics.tank": "Fluid Tank",
+    "block.nordic_logistics.shutoff_valve": "Shutoff Valve",
+    "block.nordic_logistics.gas_pipe": "Gas Pipe",
+    "block.nordic_logistics.compressor": "Compressor",
+    "block.nordic_logistics.gas_tank": "Gas Tank",
     "block.nordic_logistics.belt_junction": "Belt Junction"
   }
 }

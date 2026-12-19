@@ -1,7 +1,8 @@
 // Nordic Logistics in the real mod engine (no Godot): loads base ids, Nordic Machines, Nordic Logistics and a small driver addon on a
 // world in memory and checks: everything loads without errors; vacuum pipes join crates (send works, the items arrive);
 // a sorter's filter lets one item through and refuses another; belts carry forward and refuse to go backwards, fast belts too;
-// a junction splits one belt into two; the block_used handler sets and clears the sorter's filter.
+// a junction splits one belt into two; the block_used handler sets and clears the sorter's filter; water goes from an intake through a
+// pump into a tank but not backwards through a turned pump; a closed shutoff valve stops it; a compressor fills a gas tank.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib)
 #include "grid_test_world.h"
@@ -27,6 +28,9 @@ static ModFiles driver_mod() {
 			elseif e.name == "x_info" then
 				local i = tnx.grid.info(n(1), n(2), n(3))
 				tnx.log("info", "info " .. tostring(i and i.role) .. " " .. tostring(i and i.resource))
+			elseif e.name == "x_pressure" then
+				local i = tnx.grid.info(n(1), n(2), n(3))
+				tnx.log("info", string.format("pressure %.0f", i and i.network and i.network.pressure or -1))
 			elseif e.name == "x_filter" then
 				local f = tnx.transport.filter(n(1), n(2), n(3))
 				tnx.log("info", "filter " .. (f and f.block and f.block.allow and f.block.allow[1] and "allow" or "none") .. " " .. tostring(f and f.block and f.block.allow and f.block.allow[1]))
@@ -169,6 +173,81 @@ static void test_belts(const char *belt, const char *label) {
 	CHECK_MSG(near(w.amount(2, 14, 2, IRON), 4), S(int(w.amount(2, 14, 2, IRON))));
 }
 
+static const char *WATER = "tnx:water";
+
+// x0 intake, x1 pipe, x2 the given middle block, x3 pipe, x4 tank, all on row y.
+static void fluid_line(Env &e, int y, const std::string &mid) {
+	e.w.place(e.mm, 0, y, 0, "nordic_logistics:fluid_intake");
+	e.w.place(e.mm, 1, y, 0, "nordic_logistics:fluid_pipe");
+	e.w.place(e.mm, 2, y, 0, mid);
+	e.w.place(e.mm, 3, y, 0, "nordic_logistics:fluid_pipe");
+	e.w.place(e.mm, 4, y, 0, "nordic_logistics:tank");
+}
+
+static void use_block(Env &e, const char *block, int x, int y) {
+	ModValue a = ModValue::map();
+	a.set("player", ModValue::integer(1));
+	a.set("block", ModValue::string(block));
+	a.set("x", ModValue::integer(x));
+	a.set("y", ModValue::integer(y));
+	a.set("z", ModValue::integer(0));
+	a.set("item", ModValue::string(""));
+	e.mm.dispatch("block_used", a);
+	e.run(1);
+}
+
+static void test_fluids() {
+	std::printf("væsker: inntak - pumpe - tank, ikke baklengs gjennom pumpa, stengeventil stopper\n");
+	Env e;
+	load(e);
+	FakeWorld &w = e.w;
+	fluid_line(e, 10, "nordic_logistics:pump_rw"); // in west, out east
+	fluid_line(e, 20, "nordic_logistics:pump_re"); // turned the other way
+	fluid_line(e, 30, "nordic_logistics:shutoff_valve");
+	e.run(2);
+	CHECK_MSG(e.cmd("x_info", { "1", "10", "0" }, "info") == "info conductor tnx:fluid", all_of(e.log));
+	CHECK_MSG(e.cmd("x_info", { "2", "10", "0" }, "info") == "info valve tnx:fluid", all_of(e.log));
+	for (int y : { 10, 20, 30 }) e.cmd("x_insert", { "0", S(y), "0", WATER, "2" }, "insert");
+	e.run(10);
+	CHECK_MSG(near(w.amount(4, 10, 0, WATER), 2), "fram: " + std::to_string(w.amount(4, 10, 0, WATER)));
+	CHECK_MSG(near(w.amount(4, 20, 0, WATER), 0), "baklengs: " + std::to_string(w.amount(4, 20, 0, WATER)));
+	CHECK_MSG(near(w.amount(4, 30, 0, WATER), 2), "åpen ventil: " + std::to_string(w.amount(4, 30, 0, WATER)));
+	// Close the valve: new water stays in the intake. Open it: it flows on.
+	e.mm.set_players({ { 1, 2.5, 31.0, 2.5, 0 } });
+	e.mm.on_client_added(1);
+	use_block(e, "nordic_logistics:shutoff_valve", 2, 30);
+	e.cmd("x_insert", { "0", "30", "0", WATER, "2" }, "insert");
+	e.run(10);
+	CHECK_MSG(near(w.amount(4, 30, 0, WATER), 2) && near(w.amount(0, 30, 0, WATER), 2),
+			"stengt: " + std::to_string(w.amount(4, 30, 0, WATER)) + " " + std::to_string(w.amount(0, 30, 0, WATER)));
+	use_block(e, "nordic_logistics:shutoff_valve", 2, 30);
+	e.run(10);
+	CHECK_MSG(near(w.amount(4, 30, 0, WATER), 4), "åpnet: " + std::to_string(w.amount(4, 30, 0, WATER)));
+	// A gas tank takes no liquid, a liquid tank no gas.
+	w.place(e.mm, 10, 40, 0, "nordic_logistics:gas_tank");
+	CHECK_MSG(e.cmd("x_insert", { "10", "40", "0", WATER, "1" }, "insert") == "insert 0", all_of(e.log));
+	CHECK_MSG(e.cmd("x_insert", { "4", "10", "0", "tnx:oxygen", "1" }, "insert") == "insert 0", all_of(e.log));
+}
+
+static void test_gas() {
+	std::printf("gass: gasstank - rør - kompressor - rør - gasstank, til 600 kPa\n");
+	Env e;
+	load(e);
+	FakeWorld &w = e.w;
+	w.place(e.mm, 0, 10, 0, "nordic_logistics:gas_tank");
+	w.place(e.mm, 1, 10, 0, "nordic_logistics:gas_pipe");
+	w.place(e.mm, 2, 10, 0, "nordic_logistics:compressor_rw");
+	w.place(e.mm, 3, 10, 0, "nordic_logistics:gas_pipe");
+	w.place(e.mm, 4, 10, 0, "nordic_logistics:gas_tank");
+	e.run(2);
+	CHECK_MSG(e.cmd("x_insert", { "0", "10", "0", "tnx:oxygen", "8" }, "insert") == "insert 8", all_of(e.log));
+	e.run(60);
+	const double got = w.amount(4, 10, 0, "tnx:oxygen");
+	CHECK_MSG(near(got, 4.8), "kompressor: " + std::to_string(got)); // stops at 600 of 1000 kPa: 4.8 of 8 m3
+	CHECK_MSG(e.cmd("x_pressure", { "4", "10", "0" }, "pressure") == "pressure 600", all_of(e.log));
+	CHECK_MSG(w.amount(0, 10, 0, "tnx:oxygen") < 8 - 4.8 + 1e-6, std::to_string(w.amount(0, 10, 0, "tnx:oxygen")));
+}
+
 int main(int argc, char **argv) {
 	if (argc < 3) {
 		std::printf("bruk: logistics_test <terranovix-checkout> <addon-repo>\n");
@@ -180,6 +259,8 @@ int main(int argc, char **argv) {
 	test_sorter();
 	test_belts("belt", "vanlig");
 	test_belts("belt_fast", "raskt");
+	test_fluids();
+	test_gas();
 	std::printf("OK\n");
 	return 0;
 }

@@ -13,7 +13,7 @@ end
 
 local function raining()
   local w = tnx.weather and tnx.weather.get and tnx.weather.get()
-  return w ~= nil and (w.precipitation or 0) > 0 and w.type ~= "snow"
+  return w ~= nil and w.precipitation == "rain"
 end
 
 for _, crop in ipairs(data.crops) do

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T12:38:06Z",
+  "generated": "2026-12-19T14:06:45Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -34,7 +34,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.175",
       "requires": [
@@ -54,16 +54,17 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 246227,
-      "url": "releases/nordic_biomes/nordic_biomes-0.7.0.zip",
-      "sha256": "243c0716f56f216cf6ea53837f87a247b5c1d2f4c2b3b57ad6c4aeea35f0a480",
+      "size": 246478,
+      "url": "releases/nordic_biomes/nordic_biomes-0.7.1.zip",
+      "sha256": "3db380ab5368e3df4f523605f2b1d04783b343542a18e5ae7ebdcfb62df5c4c4",
       "validated_api": "1.176",
       "versions": [
         "0.3.7",
         "0.4.0",
         "0.5.0",
         "0.6.0",
-        "0.7.0"
+        "0.7.0",
+        "0.7.1"
       ]
     },
     {
@@ -96,10 +97,12 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
-      "requires": [],
+      "requires": [
+        "raycast"
+      ],
       "depends": [
         "base"
       ],
@@ -108,13 +111,14 @@
         "world.edit",
         "players.items"
       ],
-      "size": 68184,
-      "url": "releases/nordic_farming/nordic_farming-0.1.1.zip",
-      "sha256": "f348bf524f2229e7c8e5ff6ca94823df3d4a10f7d0b2a3f3a937bc5adf8b1acc",
+      "size": 68389,
+      "url": "releases/nordic_farming/nordic_farming-0.1.2.zip",
+      "sha256": "5bce890bc390ac8c957461606d9c8c1a76d5b2dfcd686a5edd90133f9c93c062",
       "validated_api": "1.176",
       "versions": [
         "0.1.0",
-        "0.1.1"
+        "0.1.1",
+        "0.1.2"
       ]
     },
     {

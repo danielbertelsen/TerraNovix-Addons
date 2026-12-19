@@ -16,14 +16,17 @@ tnx.on_generate({ stage = "final", y_min = 96, y_max = 360 }, function(g)
     local z = g.z0 + g.random(0, g.size - 1)
     local s = g.surface(x, z)
     local floor, surface = s.height, s.water
-    if surface and surface > floor and surface >= y0 and surface <= y1 and floor >= y0 then
+    -- Hver blokk må ligge i denne chunken, men ikke hele vannsøylen: havflata (128) er en chunkgrense, så bunnen
+    -- ligger nesten alltid i chunken under flata.
+    if surface and surface > floor then
       local depth = surface - floor
       local biome = s.biome
       local sea = biome == "base:ocean" or biome == "base:coast"
-      if not sea and g.random(1, 100) <= 22 and g.get(x, surface - 1, z) == "base:water" and air(g.get(x, surface, z)) then
+      if not sea and surface - 1 >= y0 and surface <= y1 and g.random(1, 100) <= 22
+          and g.get(x, surface - 1, z) == "base:water" and air(g.get(x, surface, z)) then
         g.set(x, surface, z, LILY)
-      elseif depth <= 7 and BOTTOMS[g.get(x, floor - 1, z) or ""] and g.get(x, floor, z) == "base:water"
-          and g.random(1, 100) <= (sea and 55 or 18) then
+      elseif depth <= 7 and floor - 1 >= y0 and floor <= y1 and BOTTOMS[g.get(x, floor - 1, z) or ""]
+          and g.get(x, floor, z) == "base:water" and g.random(1, 100) <= (sea and 55 or 18) then
         g.set(x, floor, z, GRASS)
       end
     end

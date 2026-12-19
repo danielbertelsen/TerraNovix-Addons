@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.1.1
+- Retting: feilmelding i loggen hver gang en spiller forlot verdenen (`player_left` gir `id`, ikke `player`), så fisketilstanden ble heller ikke ryddet.
+
 ## 0.1.0 (krever API 1.168)
 Første utgave: åker, kjøkken, fiske og fargestoff. Alt er vanlig addon-data og Lua, ingenting i core eller base er endret.
 - **13 vekster** som vokser i tre trinn (spire, grønn, moden) på åker (`base:farmland`): potet, gulrot, nepe, løk (settes av selve roten), kål, erter, bygg, rug, havre, lin (frø) og fargeplantene vaid, krapp og reseda. Veksten er `register_update` + `block_update` (motoren holder tiden over fravær og søvn), står stille om vinteren og går litt raskere i regn. Uten åker under vokser ikke planten.

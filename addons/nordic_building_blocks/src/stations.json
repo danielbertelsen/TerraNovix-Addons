@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "modules": [
+    {
+      "block": "nordic_building_blocks:stonecutter_bench",
+      "provides": [
+        "stonecutting"
+      ],
+      "tier": 1
+    },
+    {
+      "block": "nordic_building_blocks:spinning_wheel",
+      "provides": [
+        "spinning"
+      ],
+      "tier": 1
+    }
+  ]
+}

@@ -74,6 +74,18 @@ func _run() -> void:
 	var cp := blocks.get_info(ids.call("carpet_red"))
 	_check(cp != null and cp.boxes.size() == 1, "teppe er en flat boks")
 	_check(ids.call("pane_red_cn") != 0, "glassrute kobler")
+	# møbler og yrkesblokker (punkt 405)
+	for t in ["table", "bench", "shelf"]:
+		var tp: Dictionary = blocks.templates.get(M + t, {})
+		_check(tp.get("variants", {}).size() == 4, t + ": ett sett per treslag: " + str(tp.get("variants", {}).keys()))
+		_check(ids.call(t + "_oak") != 0 and ids.call(t + "_spruce") != 0, "finnes: " + t + "_oak, " + t + "_spruce")
+	for n in ["bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "candle", "stonecutter_bench", "spinning_wheel", "lectern"]:
+		_check(ids.call(n) != 0, "finnes: " + n)
+	var tb := blocks.get_info(ids.call("table_oak"))
+	_check(tb != null and tb.boxes.size() == 5, "bordet er fem bokser (plate og fire bein)")
+	var sc := blocks.get_info(ids.call("scaffolding"))
+	_check(sc != null and sc.climb, "stillaset kan klatres")
+	_check(ids.call("iron_bars_cn") != 0, "jernrist kobler")
 	# oppskrifter og merkelapper
 	var items = ItemRegistry.load_base()
 	items.add_blocks(blocks)
@@ -100,6 +112,16 @@ func _run() -> void:
 			if String(k).begins_with(M + r) or String(k).begins_with(M + "smelt_" + r):
 				found = true
 		_check(found, "oppskrift finnes: " + r)
+	for r in ["table", "bench", "shelf", "bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "stonecutter_bench", "spinning_wheel", "lectern", "cut_polished_stone", "cut_bricks"]:
+		var f2 := false
+		for k in recipes.recipes.keys():
+			if String(k).begins_with(M + r):
+				f2 = true
+		_check(f2, "oppskrift finnes: " + r)
+	var cut = recipes.recipes.get(M + "cut_polished_stone")
+	_check(cut != null and cut.needs.has("stonecutting"), "stenhogging krever modulen stonecutting")
+	if recipes.recipes.has(M + "candle"):
+		print("stearin og rokke-oppskrifter lastet (Animals er med)")
 	_check(items.tag_members("#nordic_building_blocks:wool").size() == 16, "ullmerkelapp har 16: " + str(items.tag_members("#nordic_building_blocks:wool").size()))
 	for l in mods.get_log() if mods.has_method("get_log") else []:
 		print("mod-logg: ", l)

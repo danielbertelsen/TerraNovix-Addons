@@ -19,6 +19,18 @@
     "mob.nordic_animals.ptarmigan": "Fjellrype",
     "mob.nordic_animals.magpie": "Skjære",
     "mob.nordic_animals.bullfinch": "Dompap",
-    "mob.nordic_animals.common_gull": "Fiskemåke"
+    "mob.nordic_animals.common_gull": "Fiskemåke",
+    "item.nordic_animals.string": "Snor",
+    "item.nordic_animals.bone": "Ben",
+    "item.nordic_animals.sinew": "Sene",
+    "item.nordic_animals.fur": "Pels",
+    "item.nordic_animals.tallow": "Talg",
+    "item.nordic_animals.saddle": "Sal",
+    "item.nordic_animals.reins": "Tøyler",
+    "itemcat.nordic_animals.parts": "Dyredeler",
+    "mod.nordic_animals.saddled": "Reinen har fått sal. Bruk tøylene for å ri (snik for å gå av).",
+    "mod.nordic_animals.not_owner": "Bare eieren kan sale eller ri dette dyret.",
+    "mod.nordic_animals.not_saddled": "Det trenger en sal først.",
+    "mod.nordic_animals.cannot": "Dette dyret kan ikke saltes."
   }
 }

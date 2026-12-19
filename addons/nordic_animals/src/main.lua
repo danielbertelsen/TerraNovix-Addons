@@ -1,4 +1,6 @@
 require("wolf_howl")
+require("parts")
+require("riding")
 
 -- Elgen er basens (base:moose). Den får også Nordic Biomes sine merkelapper og elgbrølet.
 tnx.modify_mob("base:moose", {

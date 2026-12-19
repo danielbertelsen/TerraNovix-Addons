@@ -169,6 +169,18 @@
     "block.nordic_building_blocks.concrete_white": "Hvit betong",
     "itemcat.nordic_building_blocks.stone": "Nordisk stein",
     "itemcat.nordic_building_blocks.wood": "Nordisk tre",
-    "itemcat.nordic_building_blocks.colors": "Nordiske farger"
+    "itemcat.nordic_building_blocks.colors": "Nordiske farger",
+    "block.nordic_building_blocks.table": "Bord",
+    "block.nordic_building_blocks.bench": "Benk",
+    "block.nordic_building_blocks.shelf": "Hylle",
+    "block.nordic_building_blocks.bookshelf": "Bokhylle",
+    "block.nordic_building_blocks.hay_bale": "Høyballe",
+    "block.nordic_building_blocks.scaffolding": "Stillas",
+    "block.nordic_building_blocks.iron_bars": "Jernrist",
+    "block.nordic_building_blocks.chain": "Kjetting",
+    "block.nordic_building_blocks.candle": "Stearinlys",
+    "block.nordic_building_blocks.stonecutter_bench": "Stenhoggerbenk",
+    "block.nordic_building_blocks.spinning_wheel": "Rokk",
+    "block.nordic_building_blocks.lectern": "Lesepult"
   }
 }

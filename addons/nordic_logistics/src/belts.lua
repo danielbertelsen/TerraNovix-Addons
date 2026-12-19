@@ -4,9 +4,15 @@
 local R = "tnx:items"
 
 tnx.register_grid_node({ block = "nordic_logistics:belt", resource = R, role = "conveyor", rate = 8, rotates = true,
-                         belt_view = { color = "#3c3c3c", height = 0.46, speed = 1.5, cargo_color = "#c08040" } })
+                         belt_view = { color = "#3c3c3c", height = 0.46, speed = 1.5, cargo = "item" } })
 tnx.register_grid_node({ block = "nordic_logistics:belt_fast", resource = R, role = "conveyor", rate = 16, rotates = true,
-                         belt_view = { color = "#5a3a2c", height = 0.46, speed = 3.0, cargo_color = "#e0a050" } })
+                         belt_view = { color = "#5a3a2c", height = 0.46, speed = 3.0, cargo = "item" } })
+
+-- Rising belt (API 1.179): in at the back, out UP. The game draws it as a 45 degree slope that rises one block; put a belt junction on top
+-- of it (it takes from below and gives to a belt leading away) and continue with ordinary belts from there.
+tnx.register_grid_node({ block = "nordic_logistics:belt_rise", resource = R, role = "conveyor", rate = 8, rotates = true,
+                         ports = { south = "in", up = "out" },
+                         belt_view = { color = "#3c3c3c", height = 0.05, speed = 1.5, cargo = "item" } })
 
 -- Junction: an undirected piece with all six ports. Belts pointing into it give, belts leading away take, so it splits one
 -- belt into several or merges several into one; it also lets belts meet pipes, chests and machines.

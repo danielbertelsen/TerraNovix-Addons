@@ -3,7 +3,9 @@
 local R = "tnx:items"
 
 -- 32 items/s through a pipe (the weakest block of a net sets how much the whole net moves).
-tnx.register_grid_node({ block = "nordic_logistics:vacuum_pipe", resource = R, role = "conductor", rate = 32 })
+-- `pipe_view` (API 1.179): the glass shows the real items moving along the pipe, the way they go.
+tnx.register_grid_node({ block = "nordic_logistics:vacuum_pipe", resource = R, role = "conductor", rate = 32,
+                         pipe_view = { speed = 3.0, cargo_size = 0.2, cargo_count = 2 } })
 
 -- Extractor: pulls from a chest or furnace next to it into the net (container = "in"). Low priority, so the net empties it.
 tnx.register_grid_node({ block = "nordic_logistics:extractor", resource = R, role = "storage", rate = 8, capacity = 16, slots = 2,

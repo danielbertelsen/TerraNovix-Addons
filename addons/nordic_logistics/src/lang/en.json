@@ -14,6 +14,7 @@
     "block.nordic_logistics.sorter": "Sorter",
     "block.nordic_logistics.crate": "Logistics Crate",
     "block.nordic_logistics.belt": "Conveyor Belt",
+    "block.nordic_logistics.belt_rise": "Rising Conveyor Belt",
     "block.nordic_logistics.belt_fast": "Fast Conveyor Belt",
     "block.nordic_logistics.fluid_pipe": "Fluid Pipe",
     "block.nordic_logistics.pump": "Pump",

@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 176
+  "minor": 179
  },
  "functions": {
   "register_animation": {
@@ -3586,7 +3586,13 @@
   "attach_points",
   "grid_node_types",
   "grid_variant_swap",
-  "curve_groups"
+  "curve_groups",
+  "fluid_levels_15",
+  "infinite_fluids",
+  "fluid_currents",
+  "grid_item_state",
+  "belt_cargo_item",
+  "pipe_view"
  ],
  "permissions": [
   "world.edit",

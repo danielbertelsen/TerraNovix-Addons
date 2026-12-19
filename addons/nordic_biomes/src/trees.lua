@@ -49,7 +49,7 @@ local M = {
     {13,4,"    LLLLL"},
     {13,5,"     LLL"},
   }},
-  spruce = {log="base:spruce_log", leaves="base:spruce_needles", rows={
+  spruce = {log="base:spruce_log", leaves="nordic_biomes:spruce_needles", rows={
     {0,0,"      T"},
     {1,0,"      T"},
     {2,-4,"     LLL"},
@@ -157,7 +157,7 @@ local M = {
     {11,1,"       L"},
     {12,0,"       L"},
   }},
-  oak = {log="base:oak_log", leaves="base:oak_leaves", rows={
+  oak = {log="base:oak_log", leaves="nordic_biomes:oak_leaves", rows={
     {0,0,"      T"},
     {1,0,"      T"},
     {2,0,"      T"},

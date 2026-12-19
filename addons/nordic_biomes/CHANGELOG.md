@@ -1,5 +1,13 @@
 # Nordic Biomes: endringer
 
+## 0.7.3
+- **Raskere skog (punkt 411).** Nær skogen er trekanttallet per chunk (full detalj, den dyreste delen i tegning og skygge) målt i skyen med `tests/trekant_test.cpp`: eikeskog 15 724 → 12 890 (−18 %), granskog 19 123 → 13 692 (−28 %), nivå 1 (−6 % og −14 %). Tre tiltak:
+  - Alt løv og all bar har `edges: { sharp: ["horizontal"] }`: toppene og undersidene av løvblokkene er skarpe, de loddrette kantene er avrundet som før (omrisset sett fra siden er det samme). Størst del av gevinsten.
+  - Eik og gran har egne løvblokker (`nordic_biomes:oak_leaves`, `nordic_biomes:spruce_needles`, samme utseende, tre og drops som basens) siden en addon ikke kan endre basens blokker. Strukturene og spirene bruker dem. Verdener laget med 0.7.2 beholder basens løv i de gamle trærne (de ser likt ut).
+  - Ryddigere kroner: løv som henger fast med høyst to naboer fjernes og små hull fylles, så flatene kan slås sammen. Nye treslag gjør det i `tools/lag_data.py` (`tidy_cells`), de eldre (furu, gran, bjørk, eik, myrfuru, fjellbjørk) er rettet én gang med `tools/rydd_gamle_kroner.py`.
+- Ny måling `tests/trekant_test.cpp`: trekanter per chunk (nivå 0–2) og tid for å lage land, i eikeskog, granskog og basens skog (se `tests/LES_MEG.md`).
+- Landgenereringen (punkt 417) er målt: se PR-beskrivelsen. Ingen endring i hulene i denne versjonen (ytelsen deres ligger i kjernen).
+
 ## 0.7.2
 - Retting (punkt 426): verdenslasting ga 12 advarsler fordi basens oppskrifter for furu- og bjørkeplanker (planker, halvblokk, trapp) ble stående etter at `disable.json` slo av blokkene. Oppskriftene fjernes nå med `tnx.remove_recipe` i `main.lua`. Ingen endring i core eller basen trengtes.
 

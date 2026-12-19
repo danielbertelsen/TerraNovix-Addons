@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.6.0 (krever API 1.101)
+- Nye oppbevaringsblokker (punkt 401), 46 stk: ingotblokker for alle 17 metaller (jern, kobber og gull bruker base-ingots), råmalmblokker for de samme 17, mineralblokker (kull, svovel, salt, kvarts, grafitt, kalkstein, fosfat, kalium, fluoritt, diamant) og kvartsmurstein. Oppskrift 9 → 1 og tilbake på arbeidsbenken (kvartsmurstein: 4 kvartsblokker gir 4). Kullblokka er brensel (800 s i ovnen). Ny fane «Metall- og mineralblokker» og merkelappene `#nordic_ores:storage_blocks` og `#nordic_ores:metal_blocks`.
+- Kobberblokka oksiderer i fire trinn (ny, preget, værslitt, oksidert) når minst én side har luft; snitt 40 minutter per trinn, raskere i regn, og tiden regnes av `dt` (også etter søvn). Øks skraper ett trinn tilbake. Bare dekor. Voksing venter til Farming har bivoks.
+- Alt genereres av `tools/lag_blokker.py` (rediger der, ikke JSON for hånd). Teksturene er plassholdere (tint per blokk); behovene står i `tools/teksturbehov.json`.
+- Tester: `tests/kjor_tester.sh <TerraNovix>` (motoren uten Godot).
+- Ikke spilltestet.
+
 ## 0.5.0 (krever API 1.101)
 - Knuseren tar malm fra andre addoner: bufferne er nå merkelappene `#nordic_ores:crushable` (inn) og `#nordic_ores:crushed_materials` (ut). En annen addon legger malmen og den knuste varen i merkelappene og registrerer en oppskrift på knuseren. Se `docs/Utvide-knuseren.md`.
 - Inngang har nå felles plass 32 for alle malmer, utgang 64 (før 16 og 32 per vare).

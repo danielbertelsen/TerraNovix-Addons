@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_ores:storage",
+      "icon": "nordic_ores:iron_block",
+      "order": 60
+    }
+  ]
+}

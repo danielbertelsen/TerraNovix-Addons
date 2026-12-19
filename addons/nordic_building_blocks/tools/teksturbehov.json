@@ -1,0 +1,62 @@
+[
+ {
+  "navn": "cobble",
+  "mappe": "blocks",
+  "beskrivelse": "Kampestein: rundede steiner med tydelige fuger. Gråtoner, lyse og mørke steiner; farges med tint."
+ },
+ {
+  "navn": "bricks",
+  "mappe": "blocks",
+  "beskrivelse": "Murstein/tegl i løpende forband (hvert andre skift forskjøvet), mørke fuger. Gråtoner."
+ },
+ {
+  "navn": "bricks_cracked",
+  "mappe": "blocks",
+  "beskrivelse": "Som bricks, men med tydelige sprekker. Gråtoner."
+ },
+ {
+  "navn": "bricks_chiseled",
+  "mappe": "blocks",
+  "beskrivelse": "Meislet murstein: ramme og et utskåret felt (for eksempel en rune eller rute) midt på. Gråtoner."
+ },
+ {
+  "navn": "polished",
+  "mappe": "blocks",
+  "beskrivelse": "Polert, jevn stein med nesten usynlig kornet struktur og svak glans. Gråtoner."
+ },
+ {
+  "navn": "tiles",
+  "mappe": "blocks",
+  "beskrivelse": "Fliser (store firkanter) med smale fuger, som skifer- eller sandsteinsfliser. Gråtoner."
+ },
+ {
+  "navn": "brick_item",
+  "mappe": "items",
+  "beskrivelse": "Gjenstand: én teglstein sett fra siden (rødbrun, 16x16 med gjennomsiktig bakgrunn). Gråtoner nå, farges med `color`."
+ },
+ {
+  "navn": "wool",
+  "mappe": "blocks",
+  "beskrivelse": "Ull: tett, litt ujevn vevd struktur, ingen mønster. Gråtoner (farges med tint)."
+ },
+ {
+  "navn": "carpet",
+  "mappe": "blocks",
+  "beskrivelse": "Teppe: som ull, men flatere og med en smal kant. Gråtoner."
+ },
+ {
+  "navn": "glass",
+  "mappe": "blocks",
+  "beskrivelse": "Farget glass: nesten helt lys, lett kant og et lite glimt øverst til venstre. Gråtoner med gjennomsiktighet."
+ },
+ {
+  "navn": "terracotta",
+  "mappe": "blocks",
+  "beskrivelse": "Brent leire: matt, jevn, med svake vannrette bånd. Gråtoner."
+ },
+ {
+  "navn": "concrete",
+  "mappe": "blocks",
+  "beskrivelse": "Betong: jevn, matt overflate med fin tekstur. Gråtoner."
+ }
+]

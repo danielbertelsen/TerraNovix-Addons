@@ -104,9 +104,26 @@
         "bottom": "base:stone"
       },
       "connects": {
-        "to": ["self", "solid"],
-        "post": [0.25, 0, 0.25, 0.75, 1, 0.75],
-        "arm": [0.3125, 0, 0, 0.6875, 0.875, 0.5]
+        "to": [
+          "self",
+          "solid"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
       }
     },
     {
@@ -321,8 +338,35 @@
       "rotates": true,
       "hardness": 1.5,
       "tool": "pickaxe",
-      "textures": {"all": "nordic_building_blocks:terracotta_roof"},
-      "collision": [[0, 0, 0.06, 1, 0.1, 0.94], [0, 0.1, 0.25, 1, 0.24, 0.75], [0, 0.24, 0.375, 1, 0.32, 0.625]]
+      "textures": {
+        "all": "nordic_building_blocks:terracotta_roof"
+      },
+      "collision": [
+        [
+          0,
+          0,
+          0.06,
+          1,
+          0.1,
+          0.94
+        ],
+        [
+          0,
+          0.1,
+          0.25,
+          1,
+          0.24,
+          0.75
+        ],
+        [
+          0,
+          0.24,
+          0.375,
+          1,
+          0.32,
+          0.625
+        ]
+      ]
     },
     {
       "id": "nordic_building_blocks:tile_eave",
@@ -334,8 +378,30 @@
       "place": "face_away",
       "hardness": 1.5,
       "tool": "pickaxe",
-      "textures": {"all": "nordic_building_blocks:terracotta_roof"},
-      "collision": [[0, 0, 0, 1, 0.08, 1], {"box": [0, 0.08, 0, 1, 0.28, 1], "slope": "s"}]
+      "textures": {
+        "all": "nordic_building_blocks:terracotta_roof"
+      },
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.08,
+          1
+        ],
+        {
+          "box": [
+            0,
+            0.08,
+            0,
+            1,
+            0.28,
+            1
+          ],
+          "slope": "s"
+        }
+      ]
     },
     {
       "id": "nordic_building_blocks:timber_bracket",
@@ -347,9 +413,59 @@
       "place": "face_player",
       "hardness": 2,
       "tool": "axe",
-      "material_variants": {"tag": "#base:planks", "inherit": ["hardness", "flammable", "tool"]},
-      "textures": {"all": "{material}"},
-      "collision": [[0.3125, 0, 0, 0.6875, 1, 0.16], [0.3125, 0.8, 0.16, 0.6875, 1, 0.94], [0.3125, 0.2, 0.16, 0.6875, 0.4, 0.38], [0.3125, 0.4, 0.24, 0.6875, 0.6, 0.62], [0.3125, 0.6, 0.45, 0.6875, 0.8, 0.84]]
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "collision": [
+        [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          1,
+          0.16
+        ],
+        [
+          0.3125,
+          0.8,
+          0.16,
+          0.6875,
+          1,
+          0.94
+        ],
+        [
+          0.3125,
+          0.2,
+          0.16,
+          0.6875,
+          0.4,
+          0.38
+        ],
+        [
+          0.3125,
+          0.4,
+          0.24,
+          0.6875,
+          0.6,
+          0.62
+        ],
+        [
+          0.3125,
+          0.6,
+          0.45,
+          0.6875,
+          0.8,
+          0.84
+        ]
+      ]
     },
     {
       "id": "nordic_building_blocks:framed_window",
@@ -359,7 +475,14 @@
       "hardness": 0.7,
       "sound": "wood",
       "boxes": [
-        [0, 0, 0.4921875, 1, 1, 0.5078125]
+        [
+          0,
+          0,
+          0.4921875,
+          1,
+          1,
+          0.5078125
+        ]
       ],
       "textures": {
         "all": "base:planks_pale",
@@ -376,7 +499,14 @@
       "hardness": 0.7,
       "sound": "wood",
       "boxes": [
-        [0, 0, 0.4921875, 1, 1, 0.5078125]
+        [
+          0,
+          0,
+          0.4921875,
+          1,
+          1,
+          0.5078125
+        ]
       ],
       "textures": {
         "all": "base:planks_pale",
@@ -408,8 +538,22 @@
       "hardness": 0.7,
       "sound": "wood",
       "boxes": [
-        [0, 0.125, 0.4921875, 1, 1, 0.5078125],
-        [0, 0, 0.25, 1, 0.125, 0.75]
+        [
+          0,
+          0.125,
+          0.4921875,
+          1,
+          1,
+          0.5078125
+        ],
+        [
+          0,
+          0,
+          0.25,
+          1,
+          0.125,
+          0.75
+        ]
       ],
       "textures": {
         "all": "base:planks_pale",
@@ -441,8 +585,22 @@
       "hardness": 0.7,
       "sound": "wood",
       "boxes": [
-        [0, 0.125, 0.4921875, 1, 1, 0.5078125],
-        [0, 0, 0.25, 1, 0.125, 0.75]
+        [
+          0,
+          0.125,
+          0.4921875,
+          1,
+          1,
+          0.5078125
+        ],
+        [
+          0,
+          0,
+          0.25,
+          1,
+          0.125,
+          0.75
+        ]
       ],
       "textures": {
         "all": "base:planks_pale",
@@ -594,6 +752,2946 @@
           0.56
         ]
       ]
+    },
+    {
+      "id": "nordic_building_blocks:cobblestone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:cobble"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cobblestone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "textures": {
+        "all": "nordic_building_blocks:cobble"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_cobblestone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#7f9a7c",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:cobble"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_cobblestone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#7f9a7c",
+      "textures": {
+        "all": "nordic_building_blocks:cobble"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_stone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#9a9fa8",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_stone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#9a9fa8",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_granite",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 2.2,
+      "tool": "pickaxe",
+      "tint": "#b39d94",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_granite_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 2.2,
+      "tool": "pickaxe",
+      "tint": "#b39d94",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_slate",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#66718a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_slate_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#66718a",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_basalt",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 2.4,
+      "tool": "pickaxe",
+      "tint": "#4a4d55",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:polished_basalt_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 2.4,
+      "tool": "pickaxe",
+      "tint": "#4a4d55",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#b0604c",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#b0604c",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_stone_bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#7f9a7c",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:mossy_stone_bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#7f9a7c",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cracked_stone_bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_cracked"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cracked_stone_bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_cracked"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_stone_bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_chiseled"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_stone_bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.6,
+      "tool": "pickaxe",
+      "tint": "#8d9199",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_chiseled"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:granite_bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 2.2,
+      "tool": "pickaxe",
+      "tint": "#b39d94",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:granite_bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 2.2,
+      "tool": "pickaxe",
+      "tint": "#b39d94",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:basalt_bricks",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 2.4,
+      "tool": "pickaxe",
+      "tint": "#4a4d55",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:basalt_bricks_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 2.4,
+      "tool": "pickaxe",
+      "tint": "#4a4d55",
+      "textures": {
+        "all": "nordic_building_blocks:bricks"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smooth_sandstone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:smooth_sandstone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "textures": {
+        "all": "nordic_building_blocks:polished"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_sandstone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:tiles"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:cut_sandstone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "textures": {
+        "all": "nordic_building_blocks:tiles"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_sandstone",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_chiseled"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:chiseled_sandstone_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 0.8,
+      "tool": "pickaxe",
+      "tint": "#dcc487",
+      "textures": {
+        "all": "nordic_building_blocks:bricks_chiseled"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:slate_tiles",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#5b667a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:tiles"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:slate_tiles_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#5b667a",
+      "textures": {
+        "all": "nordic_building_blocks:tiles"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:rock_wall",
+      "_gen": 1,
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "material_variants": {
+        "tag": "#nordic_building_blocks:base_wall_rocks",
+        "inherit": [
+          "hardness",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:walls"
+        ],
+        "post": [
+          0.25,
+          0,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ],
+        "arm": [
+          0.3125,
+          0,
+          0,
+          0.6875,
+          0.875,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hatch",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 2,
+      "tool": "axe",
+      "trapdoor": {
+        "thickness": 0.1875
+      },
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:gate",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 2,
+      "tool": "axe",
+      "door": {
+        "thickness": 0.125,
+        "height": 1
+      },
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:stripped_log",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:logs",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material:top}"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bark_block",
+      "_gen": 1,
+      "category": "nordic_building_blocks:wood",
+      "sound": "wood",
+      "hardness": 2,
+      "tool": "axe",
+      "material_variants": {
+        "tag": "#base:logs",
+        "inherit": [
+          "hardness",
+          "flammable",
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material:side}"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wool_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:wool_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.8,
+      "tool": "axe",
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "flammable": 30,
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:carpet_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:carpet_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "hardness": 0.3,
+      "tool": "axe",
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:carpet"
+      },
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "collision": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "flammable": 30
+    },
+    {
+      "id": "nordic_building_blocks:glass_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b8402ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e08030b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e0c838b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8d048b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#4a8a3ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a9aa0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7aaae0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a5aa8b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a3a98b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b83a98b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e898b0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a5030b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#222222b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#6a6a6ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8a8a8b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:glass_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#f0f0f0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "shape": "cube",
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_building_blocks:pane_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b8402ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e08030b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e0c838b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8d048b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#4a8a3ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a9aa0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7aaae0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a5aa8b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a3a98b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b83a98b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e898b0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a5030b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#222222b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#6a6a6ab0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8a8a8b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:pane_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#f0f0f0b0",
+      "textures": {
+        "all": "nordic_building_blocks:glass"
+      },
+      "transparent": "blend",
+      "connects": {
+        "to": [
+          "self",
+          "solid",
+          "#nordic_building_blocks:glass"
+        ],
+        "post": [
+          0.4375,
+          0,
+          0.4375,
+          0.5625,
+          1,
+          0.5625
+        ],
+        "arm": [
+          0.4375,
+          0,
+          0,
+          0.5625,
+          1,
+          0.4375
+        ]
+      }
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:terracotta_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.4,
+      "tool": "pickaxe",
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:terracotta"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
+    },
+    {
+      "id": "nordic_building_blocks:concrete_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "stone",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:concrete"
+      },
+      "shape": "cube"
     }
   ]
 }

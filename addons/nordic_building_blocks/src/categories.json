@@ -4,6 +4,24 @@
       "id": "nordic_building_blocks:building",
       "icon": "nordic_building_blocks:foundation",
       "order": 11
+    },
+    {
+      "id": "nordic_building_blocks:stone",
+      "icon": "nordic_building_blocks:cobblestone",
+      "order": 12,
+      "_gen": 1
+    },
+    {
+      "id": "nordic_building_blocks:wood",
+      "icon": "base:oak_log",
+      "order": 13,
+      "_gen": 1
+    },
+    {
+      "id": "nordic_building_blocks:colors",
+      "icon": "nordic_building_blocks:wool_red",
+      "order": 14,
+      "_gen": 1
     }
   ]
 }

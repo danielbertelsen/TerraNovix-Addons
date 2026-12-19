@@ -1,4 +1,8 @@
 # Nordic Power: endringer
 
+## 0.2.5 (krever API 1.176)
+- **Mindre hakking** (punkt 409): akselanimasjonen skannet 33×33×33 blokker rundt hver spiller to ganger i sekundet for å finne aksler og kabler (ca. 5 ms, opptil 43 ms med 340 kraftlinjer). Nå husker den hvor de står, per celle på 16×16×16: en celle skannes når en spiller kommer nær, holdes oppdatert fra `block_changed`, og skannes på nytt hver 20. sekund (tidligere hvis noe ikke var lastet). En aksel regner ut koblingsvarianten sin på nytt bare når en nabo har endret seg. Målt med 340 aksler i kjerne-motoren: 6,5 → 1,9 ms per oppdatering (1,2 ms av det er nettsteget som uansett går). Kabler gjør samme arbeid som før per oppdatering.
+- Ny test: `tests/power_test.cpp` (`bash tests/kjor_tester.sh <terranovix>`, `bench` som andre argument måler tiden).
+
 ## 0.2.4 (krever API 1.176)
 Første versjon i repoet: elektrisk og mekanisk kraft (kabler, aksler, generatorer og forbrukere, transformatorer, master og mastetopper, gjennomføringer og terminaler).

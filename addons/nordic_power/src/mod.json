@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_power",
   "name": "Nordic Power",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
   "api": "1.176",
   "runtime": "lua",

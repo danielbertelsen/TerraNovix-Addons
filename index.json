@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T14:07:34Z",
+  "generated": "2026-12-19T15:11:20Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -38,7 +38,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.175",
       "requires": [
@@ -58,9 +58,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 246478,
-      "url": "releases/nordic_biomes/nordic_biomes-0.7.1.zip",
-      "sha256": "3db380ab5368e3df4f523605f2b1d04783b343542a18e5ae7ebdcfb62df5c4c4",
+      "size": 246540,
+      "url": "releases/nordic_biomes/nordic_biomes-0.7.2.zip",
+      "sha256": "3c7534f58b34a3ce8181f9e01a960804f7c581eb4cf69ec16d219fd9a595ac11",
       "validated_api": "1.176",
       "versions": [
         "0.3.7",
@@ -68,7 +68,8 @@
         "0.5.0",
         "0.6.0",
         "0.7.0",
-        "0.7.1"
+        "0.7.1",
+        "0.7.2"
       ]
     },
     {
@@ -209,7 +210,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
       "api": "1.176",
       "requires": [
@@ -253,12 +254,13 @@
         "world.edit",
         "events.cancel"
       ],
-      "size": 1319713,
-      "url": "releases/nordic_power/nordic_power-0.2.4.zip",
-      "sha256": "289a5aec282e6899879607c88d9b3d6a014d68b066e35b5bff58da6b2d2a68da",
+      "size": 1320906,
+      "url": "releases/nordic_power/nordic_power-0.2.5.zip",
+      "sha256": "50357be299f473c4d03795cc4d53e1cf9bb0a4fbcded81b0ac49dcbc516d9a90",
       "validated_api": "1.176",
       "versions": [
-        "0.2.4"
+        "0.2.4",
+        "0.2.5"
       ]
     },
     {

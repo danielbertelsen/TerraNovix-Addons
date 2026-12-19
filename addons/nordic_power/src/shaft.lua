@@ -70,24 +70,118 @@ local function rotor_models(mask, rpm)
   return models
 end
 
+-- Where the track blocks (shafts and cables) are is remembered per 16 x 16 x 16 cell. A cell is scanned once when a player comes
+-- near, kept up to date from block_changed, and scanned again now and then (a chunk that loaded late, a subgrid that moved). Before
+-- this, the whole 33 x 33 x 33 box around every player was scanned twice a second (punkt 409).
+local cell_size = 16
+local rescan_after = 40   -- refreshes (0.5 s each): every cell is checked again after 20 s
+local forget_after = 240  -- a cell nobody was near for 2 minutes is dropped
+local new_cells_per_refresh = 9
+local stale_cells_per_refresh = 2
+local cells = {}
+local now = 0
+local tracked = {}
+
+local function is_track(id)
+  local known = tracked[id]
+  if known == nil then
+    known = id ~= "base:air" and tnx.world.has_tag(id, track_tag) or false
+    tracked[id] = known
+  end
+  return known
+end
+
+local function cell_key(frame, cx, cy, cz)
+  return string.format("%d:%d:%d:%d", frame, cx, cy, cz)
+end
+
+local function scan_cell(cell)
+  local x, y, z = cell.cx * cell_size, cell.cy * cell_size, cell.cz * cell_size
+  local scan = tnx.world.scan(
+    { x = x, y = y, z = z, frame = cell.frame },
+    { x = x + cell_size - 1, y = y + cell_size - 1, z = z + cell_size - 1, frame = cell.frame },
+    { blocks = { track_tag }, max = cell_size * cell_size * cell_size }
+  )
+  local tracks = {}
+  for _, pos in ipairs(scan.positions) do tracks[key(pos)] = pos end
+  cell.tracks = tracks
+  -- Chunks that are not loaded yet: look again soon, not after 20 s.
+  cell.scanned = scan.unloaded > 0 and now - rescan_after + 4 or now
+end
+
+local function note_block_change(e)
+  local frame = e.frame or 0
+  local cell = cells[cell_key(frame, math.floor(e.x / cell_size), math.floor(e.y / cell_size), math.floor(e.z / cell_size))]
+  if not cell then return end
+  local pos = { x = e.x, y = e.y, z = e.z, frame = frame, block = e.new }
+  cell.tracks[key(pos)] = is_track(e.new) and pos or nil
+  -- The shafts next to it have to look at their connections again.
+  for _, dir in ipairs(directions) do
+    local near = neighbor_of(pos, dir)
+    local other = cells[cell_key(frame, math.floor(near.x / cell_size), math.floor(near.y / cell_size), math.floor(near.z / cell_size))]
+    local entry = other and other.tracks[key(near)]
+    if entry then entry.checked = nil end
+  end
+end
+
 local function nearby_tracks()
-  local by_key = {}
-  for _, player in ipairs(tnx.players.list()) do
-    local x, y, z = math.floor(player.x), math.floor(player.y), math.floor(player.z)
+  now = now + 1
+  local wanted = {}
+  local fresh, stale = new_cells_per_refresh, stale_cells_per_refresh
+  local players = tnx.players.list()
+  for _, player in ipairs(players) do
     local frame = player.frame or 0
-    local scan = tnx.world.scan(
-      { x = x - visible_range, y = math.max(0, y - visible_range), z = z - visible_range, frame = frame },
-      { x = x + visible_range, y = y + visible_range, z = z + visible_range, frame = frame },
-      { blocks = { track_tag }, max = 4096 }
-    )
-    for _, pos in ipairs(scan.positions) do
-      local dx, dy, dz = pos.x + .5 - player.x, pos.y + .43 - player.y, pos.z + .5 - player.z
-      local distance = dx * dx + dy * dy + dz * dz
-      if distance <= visible_range * visible_range then
-        local id = key(pos)
-        local previous = by_key[id]
-        if not previous or distance < previous.distance then
-          by_key[id] = { id = id, pos = pos, distance = distance }
+    local x0 = math.floor((player.x - visible_range) / cell_size)
+    local x1 = math.floor((player.x + visible_range) / cell_size)
+    local y0 = math.max(0, math.floor((player.y - visible_range) / cell_size))
+    local y1 = math.floor((player.y + visible_range) / cell_size)
+    local z0 = math.floor((player.z - visible_range) / cell_size)
+    local z1 = math.floor((player.z + visible_range) / cell_size)
+    for cx = x0, x1 do
+      for cy = y0, y1 do
+        for cz = z0, z1 do
+          local k = cell_key(frame, cx, cy, cz)
+          if not wanted[k] then
+            local cell = cells[k]
+            if not cell then
+              if fresh > 0 then
+                fresh = fresh - 1
+                cell = { frame = frame, cx = cx, cy = cy, cz = cz, tracks = {}, scanned = now }
+                cells[k] = cell
+                scan_cell(cell)
+              end
+            elseif now - cell.scanned >= rescan_after and stale > 0 then
+              stale = stale - 1
+              scan_cell(cell)
+            end
+            if cell then
+              cell.used = now
+              wanted[k] = cell
+            end
+          end
+        end
+      end
+    end
+  end
+  for k, cell in pairs(cells) do
+    if now - (cell.used or 0) > forget_after then cells[k] = nil end
+  end
+
+  local by_key = {}
+  local limit = visible_range * visible_range
+  for _, player in ipairs(players) do
+    local frame = player.frame or 0
+    for _, cell in pairs(wanted) do
+      if cell.frame == frame then
+        for id, pos in pairs(cell.tracks) do
+          local dx, dy, dz = pos.x + .5 - player.x, pos.y + .43 - player.y, pos.z + .5 - player.z
+          local distance = dx * dx + dy * dy + dz * dz
+          if distance <= limit then
+            local previous = by_key[id]
+            if not previous or distance < previous.distance then
+              by_key[id] = { id = id, pos = pos, distance = distance }
+            end
+          end
         end
       end
     end
@@ -143,12 +237,20 @@ local function refresh(blocks)
   local changed = 0
   for _, entry in ipairs(nearby) do
     if blocks[entry.pos.block].shaft then
-      local id, mask = track_variant(entry, blocks)
-      entry.mask = mask
-      if changed < 128 and id ~= entry.pos.block then
-        cable.swap(entry.pos, id, blocks)
-        changed = changed + 1
+      -- Only a shaft whose neighbours changed (or that was just found) works out its variant again.
+      local pos = entry.pos
+      if not pos.checked then
+        local id, mask = track_variant(entry, blocks)
+        pos.mask = mask
+        if id == pos.block then
+          pos.checked = true
+        elseif changed < 128 then
+          cable.swap(pos, id, blocks)
+          changed = changed + 1
+        end
       end
+      entry.mask = pos.mask or 0
+      local mask = entry.mask
       if mask ~= 0 and #animated < effect_limit then
         local rpm = speeds[entry.id]
         if rpm == nil then rpm, budget = component_speed(entry.pos, speeds, blocks, budget) end
@@ -189,8 +291,12 @@ end
 return function(blocks)
   tnx.on("world_started", function()
     active = {}
+    cells = {}
     tnx.timers.every(.5, "shaft_animation")
   end)
+  tnx.on("block_changed", note_block_change)
+  -- Blocks that move with a subgrid or a region give no block_changed: forget what we knew.
+  tnx.on("region_moved", function() cells = {} end)
   tnx.on("timer", function(e)
     if e.name == "shaft_animation" then refresh(blocks) end
   end)

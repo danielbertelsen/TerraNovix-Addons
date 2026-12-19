@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.7.2
+- Retting (punkt 426): verdenslasting ga 12 advarsler fordi basens oppskrifter for furu- og bjørkeplanker (planker, halvblokk, trapp) ble stående etter at `disable.json` slo av blokkene. Oppskriftene fjernes nå med `tnx.remove_recipe` i `main.lua`. Ingen endring i core eller basen trengtes.
+
 ## 0.7.1
 - Retting: sjøgress kom aldri på havbunnen, fordi vannflata og bunnen ligger i hver sin chunk ved havnivå. Kroken krever nå bare at blokkene den setter ligger i chunken.
 

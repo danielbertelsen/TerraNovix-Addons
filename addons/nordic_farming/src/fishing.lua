@@ -56,4 +56,4 @@ tnx.on("timer", function(e)
   end
 end)
 
-tnx.on("player_left", function(e) state[e.player] = nil end)
+tnx.on("player_left", function(e) state[e.id] = nil end)

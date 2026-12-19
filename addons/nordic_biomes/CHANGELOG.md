@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.7.1
+- Retting: sjøgress kom aldri på havbunnen, fordi vannflata og bunnen ligger i hver sin chunk ved havnivå. Kroken krever nå bare at blokkene den setter ligger i chunken.
+
 ## 0.7.0
 - **Flora, bergarter og treslag** (punkt 397). Bruker API 1.175 som før. Alt nytt innhold lages av `tools/lag_data.py` (rediger der, ikke i de genererte delene).
 - **Seks nye treslag:** or, osp, rogn, pil, einer og lerk, hver med stokk, løv eller bar, planker (med trapp og halvblokk), spire og frø/kongle/bær. To former per art i `worldgen.json`, og spirene vokser til samme tre (`trees_gen.lua`). Rogn gir rognebær (mat). Lerk skifter farge om høsten. Plassert i skog, lyngmo, myr, bjørkeli og vidde; or og pil i myr.

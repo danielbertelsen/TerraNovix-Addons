@@ -124,6 +124,16 @@ int main(int argc, char **argv) {
 	update(0, 20, 0, "nordic_farming:potato_3"); // ripe plants are not registered: nothing happens
 	CHECK(at(e, 0, 20, 0) == "nordic_farming:potato_3");
 
+	std::printf("vekst i regn (weather.get().precipitation er en tekst)\n");
+	ModValue rain = ModValue::map();
+	rain.set("type", ModValue::string("base:rain"));
+	rain.set("precipitation", ModValue::string("rain"));
+	e.mm.set_weather_state(rain);
+	e.w.place(e.mm, 2, 19, 0, "base:farmland");
+	e.w.place(e.mm, 2, 20, 0, "nordic_farming:potato_1");
+	update(2, 20, 0, "nordic_farming:potato_1");
+	CHECK_MSG(at(e, 2, 20, 0) == "nordic_farming:potato_2", at(e, 2, 20, 0));
+
 	std::printf("hakke: gress blir åker, bare med fri luft over\n");
 	e.w.place(e.mm, 10, 19, 10, "base:grass");
 	e.w.place(e.mm, 12, 19, 12, "base:grass");
@@ -140,8 +150,17 @@ int main(int argc, char **argv) {
 	e.mm.on_client_added(1);
 	take_log(e.mm);
 	e.mm.take_actions();
+	auto look_at = [&](double pitch) { // yaw pi: looks towards +z, where the water is
+		ModValue st = ModValue::map(), pl = ModValue::map(), one = ModValue::map();
+		one.set("yaw", ModValue::number(3.14159265));
+		one.set("pitch", ModValue::number(pitch));
+		one.set("eye", ModValue::number(1.62));
+		pl.set("1", one);
+		st.set("players", pl);
+		e.mm.set_game_state(st);
+	};
 	auto use_rod = [&]() {
-		dispatch(e, "item_used", { { "player", I(1) }, { "item", S("nordic_farming:fishing_rod") }, { "count", I(1) }, { "has_target", ModValue::boolean(true) }, { "x", I(20) }, { "y", I(19) }, { "z", I(20) } });
+		dispatch(e, "item_used", { { "player", I(1) }, { "item", S("nordic_farming:fishing_rod") }, { "count", I(1) }, { "has_target", ModValue::boolean(false) }, { "x", I(0) }, { "y", I(0) }, { "z", I(0) } }); // the player's target ray goes through water
 	};
 	std::vector<ModAction> seen;
 	auto pump = [&](double secs, const std::string &until) { // tick until a message with this key shows (or the time is up)
@@ -154,6 +173,10 @@ int main(int argc, char **argv) {
 	};
 	auto has_key = [&](const std::string &k) { for (const ModAction &a : seen) if (a.key == k) return true; return false; };
 	auto gave = [&]() { for (const ModAction &a : seen) if (a.key == "give" && a.player == 1) return a.args.get_string("item"); return std::string(); };
+	look_at(0.5); // up in the air: no cast
+	use_rod();
+	CHECK(!pump(0.2, "nordic_farming.fish.cast"));
+	look_at(-0.7);
 	use_rod();
 	CHECK(pump(0.1, "nordic_farming.fish.cast"));
 	CHECK_MSG(pump(16, "nordic_farming.fish.bite"), "napp innen 16 s");

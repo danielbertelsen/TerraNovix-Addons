@@ -1,5 +1,9 @@
 # Nordic Farming: endringer
 
+## 0.1.2 (krever API 1.168, evnen raycast)
+- Retting: ingen vekster vokste. `weather.get().precipitation` er en tekst (`"rain"`, `"snow"` eller tom), ikke et tall, så vekstfunksjonen stoppet med en feil hver gang.
+- Retting: fiskestanga kunne ikke kaste. Spillerens sikte går gjennom vann, så stanga skyter nå en egen stråle (8 blokker) som også treffer vann.
+
 ## 0.1.1
 - Retting: feilmelding i loggen hver gang en spiller forlot verdenen (`player_left` gir `id`, ikke `player`), så fisketilstanden ble heller ikke ryddet.
 

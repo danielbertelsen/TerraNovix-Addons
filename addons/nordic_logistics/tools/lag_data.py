@@ -8,19 +8,22 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 MOD = "nordic_logistics"
 CAT = f"{MOD}:logistics"
 
+HALF = [[0, 0, 0, 1, 0.5, 1]]
 PIPE = {"sides": 6, "to": ["self", "grid"], "post": [0.3, 0.3, 0.3, 0.7, 0.7, 0.7], "arm": [0.35, 0.35, 0.0, 0.65, 0.65, 0.5]}
 
 # id, extra fields, name en, name nb, colour for the placeholder texture
 BLOCKS = [
-    ("vacuum_pipe", {"shape": "boxes", "connects": PIPE, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#9aa3ad"),
+    # Glass pipe: see-through (transparent = blend, the texture has alpha) so what goes through can be shown inside.
+    ("vacuum_pipe", {"shape": "boxes", "transparent": "blend", "connects": PIPE, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#cfe6f2"),
     ("extractor", {"shape": "cube", "textures": {"all": f"{MOD}:extractor"}}, "Extractor", "Uttrekker", "#c07a30"),
     ("inserter", {"shape": "cube", "textures": {"all": f"{MOD}:inserter"}}, "Inserter", "Innsetter", "#3a8a5a"),
     ("sorter", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:sorter_front", "all": f"{MOD}:sorter"}}, "Sorter", "Sorterer", "#6a5ab0"),
     ("crate", {"shape": "cube", "textures": {"all": f"{MOD}:crate"}}, "Logistics Crate", "Lagerkasse", "#8a6a3a"),
-    ("belt", {"shape": "cube", "rotates": True, "conveyor": {"speed": 1.5},
-              "textures": {"top": f"{MOD}:belt_top", "front": f"{MOD}:belt_front", "all": f"{MOD}:belt"}}, "Conveyor Belt", "Transportbånd", "#2c2c2c"),
-    ("belt_fast", {"shape": "cube", "rotates": True, "conveyor": {"speed": 3.0},
-              "textures": {"top": f"{MOD}:belt_fast_top", "front": f"{MOD}:belt_front", "all": f"{MOD}:belt"}}, "Fast Conveyor Belt", "Raskt transportbånd", "#3a2c2c"),
+    # Half-block belts (a model, see tools/lag_modeller.py): the game draws the rolling surface on top (belt_view in belts.lua).
+    ("belt", {"shape": "model", "model": "belt", "rotates": True, "conveyor": {"speed": 1.5}, "collision": HALF, "hit": HALF,
+              "textures": {"top": f"{MOD}:belt_top", "all": f"{MOD}:belt"}}, "Conveyor Belt", "Transportbånd", "#2c2c2c"),
+    ("belt_fast", {"shape": "model", "model": "belt_fast", "rotates": True, "conveyor": {"speed": 3.0}, "collision": HALF, "hit": HALF,
+              "textures": {"top": f"{MOD}:belt_fast_top", "all": f"{MOD}:belt"}}, "Fast Conveyor Belt", "Raskt transportbånd", "#3a2c2c"),
     ("belt_junction", {"shape": "cube", "textures": {"all": f"{MOD}:belt_junction"}}, "Belt Junction", "Bånd-knutepunkt", "#505a66"),
 ]
 
@@ -93,6 +96,13 @@ def main():
         elif kind == "ring":
             d.ellipse([14, 14, 49, 49], outline=(230, 230, 230), width=4)
         im.save(p)
+    p = tex / "vacuum_pipe.png"
+    if not p.exists():
+        g = Image.new("RGBA", (64, 64), (200, 225, 240, 70))
+        dg = ImageDraw.Draw(g)
+        dg.rectangle([0, 0, 63, 63], outline=(120, 140, 155, 230), width=4)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        g.save(p)
     for bid, extra, en, nb, color in BLOCKS:
         for t in set(extra.get("textures", {}).values()):
             name = t.split(":")[1]

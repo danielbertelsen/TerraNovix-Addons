@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 182
+  "minor": 186
  },
  "functions": {
   "register_animation": {
@@ -809,6 +809,11 @@
    "register": false,
    "run": true,
    "signature": "ents.cancel(id)"
+  },
+  "ents.follow": {
+   "register": false,
+   "run": true,
+   "signature": "ents.follow(id, path [, options])"
   },
   "ents.give": {
    "register": false,
@@ -2595,6 +2600,11 @@
    "run": true,
    "signature": "seats.sit(rider, target [, options])"
   },
+  "seats.input": {
+   "register": false,
+   "run": true,
+   "signature": "seats.input(rider)"
+  },
   "seats.leave": {
    "register": false,
    "run": true,
@@ -2764,6 +2774,11 @@
    "register": false,
    "run": true,
    "signature": "subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])"
+  },
+  "subgrids.spawn": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.spawn(structure, x, y, z [, yaw [, tag]])"
   },
   "subgrids.disassemble": {
    "register": false,
@@ -3108,6 +3123,11 @@
   "subgrid_joint_limit",
   "subgrid_collided",
   "vehicle_hit",
+  "block_entered",
+  "block_left",
+  "ent_path_node",
+  "ent_path_end",
+  "ent_path_blocked",
   "subgrid_boarded",
   "subgrid_left",
   "grid_shore_connected",
@@ -3165,6 +3185,8 @@
   "mob_tamed",
   "mob_think",
   "item_used",
+  "item_use_start",
+  "item_use_end",
   "block_used",
   "item_eaten",
   "item_picked_up",
@@ -3595,7 +3617,11 @@
   "grid_values",
   "grid_converters",
   "grid_voltage_events",
-  "grid_shaft"
+  "grid_shaft",
+  "item_hold",
+  "screen_images",
+  "block_contact",
+  "ent_follow"
  ],
  "permissions": [
   "world.edit",
@@ -3623,6 +3649,7 @@
   "build.place": "world.edit",
   "world.move_region": "world.edit",
   "subgrids.assemble": "world.edit",
+  "subgrids.spawn": "world.edit",
   "subgrids.disassemble": "world.edit",
   "subgrids.move_to": "world.edit",
   "subgrids.move_by": "world.edit",
@@ -3715,6 +3742,7 @@
   "ents.remove": "mobs.control",
   "ents.move_to": "mobs.control",
   "ents.cancel": "mobs.control",
+  "ents.follow": "mobs.control",
   "ents.give": "mobs.control",
   "ents.take": "mobs.control",
   "ents.equip": "mobs.control",

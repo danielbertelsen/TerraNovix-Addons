@@ -68,15 +68,18 @@ function cable.swap(pos, id, blocks)
   return tnx.world.set_block(pos, id)
 end
 
-local function prepare(nearby, blocks)
-  local pending, wanted_rises = {}, {}
+local function prepare(nearby, blocks, wanted_rises, unsettled)
+  local pending = {}
   local writes, rises = 0, 0
+  for _ in pairs(wanted_rises) do rises = rises + 1 end
   local players
   local function replace(pos, id)
     local k = key(pos)
     if writes < 64 and not pending[k] and cable.swap(pos, id, blocks) then
       pending[k] = true
       writes = writes + 1
+    else
+      unsettled[k] = true
     end
   end
   for _, entry in ipairs(nearby) do
@@ -90,23 +93,27 @@ local function prepare(nearby, blocks)
         if not (both_cables(current, wall) and wall.mount == current.corner and both_cables(current, top) and top.mount == "f" and solid(support_id)) then
           replace(pos, "base:air")
         end
+      else
+        unsettled[key(pos)] = true
       end
     elseif current.cable and current.mount ~= "f" then
       local above = adjacent(pos, directions[3])
       local _, top, support = corner_neighbors(above, current.mount)
       local support_id = tnx.world.get_block(support)
       local top_cable = blocks[tnx.world.get_block(top)]
+      if not support_id then unsettled[key(pos)] = true end
       if support_id and not solid(support_id) then
         replace(pos, cable_id("f", 0))
       elseif solid(support_id) and both_cables(current, top_cable) and top_cable.mount == "f"
           and tnx.world.get_block(above) == "base:air" then
         players = players or tnx.players.list()
-        if can_build(above, players) then replace(above, edge_id(current.mount)) end
+        if can_build(above, players) then replace(above, edge_id(current.mount)) else unsettled[key(pos)] = true end
       end
     elseif current.cable then
       local below_id = tnx.world.get_block(adjacent(pos, directions[4]))
       local below = blocks[below_id]
       local above = blocks[tnx.world.get_block(adjacent(pos, directions[3]))]
+      if not below_id then unsettled[key(pos)] = true end
       if below_id and not solid(below_id) and (both_cables(current, below) or both_cables(current, above)) then
         for _, mount in ipairs(mount_order) do
           if solid(tnx.world.get_block(adjacent(pos, directions[mounts[mount]]))) then
@@ -118,11 +125,12 @@ local function prepare(nearby, blocks)
       if not pending[key(pos)] and both_cables(current, above) and above.mount and above.mount ~= "f" and rises < rise_limit
           and solid(tnx.world.get_block(adjacent(pos, directions[mounts[above.mount]]))) then
         wanted_rises[key(pos)] = { pos = pos, mount = above.mount }
+        pos.rise = wanted_rises[key(pos)]
         rises = rises + 1
       end
     end
   end
-  return pending, wanted_rises
+  return pending
 end
 
 local function show_rises(wanted)
@@ -189,36 +197,60 @@ function cable.mount_for_placement(event)
 end
 
 local function shape_mask(pos, current, blocks, rise)
-  local mask = 0
+  local mask, incomplete = 0, false
   for bit, i in ipairs(planes[current.mount]) do
     local block = tnx.world.get_block(adjacent(pos, directions[i]))
     local neighbor = blocks[block]
     local flag = 1 << (bit - 1)
     local connected = neighbor and ((neighbor.cable and allows(neighbor, opposite[i]))
       or neighbor.cable_terminal or neighbor.electric or (neighbor.cable_ports and neighbor.cable_ports[opposite[i]]))
+    if not block then incomplete = true end
     if not (rise and i == 3) and (connected or (not block and (current.mask & flag) ~= 0)) then
       mask = mask | flag
     end
   end
-  return mask
+  return mask, incomplete
 end
 
--- Every cable only looks at its own neighbours now: the voltage no longer decides the block (it flows in the grid, punkt 433/435).
+-- A cable that has settled is left alone until a block within two steps changes (shaft.lua clears `checked`, punkt 454).
 function cable.sync(nearby, blocks)
-  local pending, wanted_rises = prepare(nearby, blocks)
-  local rises = show_rises(wanted_rises)
-  local writes = 128
+  local todo, wanted_rises, unsettled = {}, {}, {}
   for _, entry in ipairs(nearby) do
     local pos = entry.pos
     local current = blocks[pos.block]
-    if current.cable and not pending[key(pos)] then
+    if current and current.cable then
+      if pos.checked then
+        if pos.rise then wanted_rises[key(pos)] = pos.rise end
+      else
+        pos.rise = nil
+        todo[#todo + 1] = entry
+      end
+    end
+  end
+  local pending = prepare(todo, blocks, wanted_rises, unsettled)
+  local rises = show_rises(wanted_rises)
+  local writes = 128
+  for _, entry in ipairs(todo) do
+    local pos = entry.pos
+    local k = key(pos)
+    local current = blocks[pos.block]
+    if not pending[k] then
       local current_id = tnx.world.get_block(pos)
-      local next_id = current.corner and edge_id(current.corner)
-        or cable_id(current.mount, shape_mask(pos, current, blocks, rises[key(pos)]))
+      local next_id, incomplete = nil, false
+      if current.corner then
+        next_id = edge_id(current.corner)
+      else
+        local mask
+        mask, incomplete = shape_mask(pos, current, blocks, rises[k])
+        next_id = cable_id(current.mount, mask)
+      end
       if current_id and next_id ~= current_id then
-        cable.swap(pos, next_id, blocks)
-        writes = writes - 1
-        if writes == 0 then return end
+        if writes > 0 then
+          cable.swap(pos, next_id, blocks)
+          writes = writes - 1
+        end
+      elseif current_id and not incomplete and not unsettled[k] then
+        pos.checked = true
       end
     end
   end

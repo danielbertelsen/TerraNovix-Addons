@@ -33,7 +33,7 @@ end
 local function register_terminal_node(voltage)
   tnx.register_grid_node_type({
     id = terminal_type(voltage), resource = "tnx:power",
-    role = "conductor", voltage = voltage, rate = 1e9,
+    role = "conductor", max_voltage = voltage * 1.1, rate = 1e9,
   })
   tnx.bind_grid_node({ block = terminal_id(voltage), node_type = terminal_type(voltage) })
 end
@@ -98,10 +98,10 @@ return function(blocks)
 
   local small = prefix .. "transformer_230_1"
   block(small, "#5b6b70", "transformer_230_1")
-  blocks[small] = { cable_ports = { [1] = 1000, [2] = 230 } }
-  tnx.register_transformer({
-    id = small, block = small, rate = 4600, efficiency = .97, reversible = true,
-    a = { face = "west", voltage = 230 }, b = { face = "east", voltage = 1000 },
+  blocks[small] = { cable_ports = { [1] = true, [2] = true } }
+  tnx.register_grid_node({
+    id = small, block = small, role = "converter", rate = 4600, efficiency = .97, ratio = 1000 / 230, reversible = true,
+    a = { face = "west" }, b = { face = "east" },
   })
   block(prefix .. "pylon_section", "#77818b", "pylon_section")
   block(prefix .. "transformer_frame", "#49545e")
@@ -165,7 +165,7 @@ return function(blocks)
 
   local function matching_terminal(endpoint, voltage)
     return endpoint and line_endpoints[endpoint.block] == voltage
-      and endpoint.grid and endpoint.grid.resource == "tnx:power" and endpoint.grid.voltage == voltage
+      and endpoint.grid and endpoint.grid.resource == "tnx:power"
   end
 
   tnx.on("before_curve_place", function(e)
@@ -187,6 +187,7 @@ return function(blocks)
     if e.mod ~= "nordic_power" or not spec then return end
     local result = tnx.grid.link(e.id, {
       curve = e.id, from = e.from_block, to = e.to_block, player = e.player, max_current = 20,
+      max_voltage = spec.voltage * 1.1,
     })
     if not result.ok then
       tnx.curves.remove(e.id)

@@ -1,5 +1,15 @@
 # Nordic Power: endringer
 
+## 0.3.0 (krever API 1.182)
+Over på den nye strøm- og akselmodellen (punkt 433/434/435): spenning, strøm og turtall er verdier som flyter i nettet, ikke en blokk per verdi. **1663 → 208 blokker i taggene (kabler 132, aksler 76) pluss 4 kreative enheter, master og trafoer.** Gamle verdener med de gamle blokk-id-ene virker ikke (ingen bakoverkompatibilitet).
+- **Én kabel** (`nordic_power:test_cable`, én nodetype: 20 A, 1000 V, 0,005 ohm per blokk, spenningsfall regnes). Kabelen skifter form etter naboene som før, men ikke lenger etter spenning. 1 kV-kabelen er borte (samme kabel).
+- **Fire kreative enheter** (generator og forbruker, elektrisk og mekanisk) i stedet for 1240. Vinduet setter verdiene per blokk med `grid.set` (spenning 12/24/48/230 V og strøm; turtall 60–600 og moment) og av/på med tilstanden `enabled`. En generator med en annen spenning enn nettets sterkeste kilde gir ingenting (`status = "conflict"`).
+- **Aksler** er én nodetype (`tnx:shaft`, 100 N·m). Animasjonen leser turtallet fra nettet (`grid.info(...).rpm`, med fortegn) i stedet for å lete etter generatorer selv.
+- **Transformatorer** er omformere (`role = "converter"`, `ratio` = høy/lav spenning): liten 230 V/1 kV (blokk) og tre multiblokker 1/22, 22/132 og 132/420 kV. Statusvinduet bruker `grid.converter`.
+- Luftlinjene sjekker bare at endene er riktig type terminal; luftspennet får `max_voltage` 10 % over linjespenningen (melding `grid_overvoltage` ved brudd).
+- Test: `tests/power_test.cpp` har ny `test_grid` (generator-kabel-forbruker, spenning 24 → 48 V med `grid.set`, avvist verdi, aksel med turtall og moment, omformer).
+- Ikke spilltestet; PC-målingen (mål ≤1 ms per nettsteg) tas med Daniel.
+
 ## 0.2.6 (krever API 1.176)
 - **Mindre addon** (punkt 412): modellene (`src/models`, 327 .glb-filer) er sveiset: like hjørnepunkter (posisjon, normal, UV) deles og trekantene ligger i en indeksliste. Mappa går fra 12,0 til 8,7 MB (zip-en blir 1,32 → 1,47 MB, siden de like punktene var lette å pakke). Utseendet er likt: for alle 280 filer som endret seg er trekantene (posisjon, normal, UV), materialer og noder sjekket mot de gamle filene.
 - Ingen endring i Lua, blokk-id-er eller oppførsel.

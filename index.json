@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-19T19:44:43Z",
+  "generated": "2026-12-20T08:51:54Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -22,7 +22,7 @@
       "size": 353545,
       "url": "releases/nordic_animals/nordic_animals-0.8.0.zip",
       "sha256": "5176b55e92ef726966b915fa5ffa0b1a2a855c5067c483a0d5c8a063631a2174",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -61,7 +61,7 @@
       "size": 246093,
       "url": "releases/nordic_biomes/nordic_biomes-0.7.3.zip",
       "sha256": "24330b41fd085a55c1279e644043cdf3370e361c6e89282e7558b2035c207d44",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -94,7 +94,7 @@
       "size": 101627,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.0.zip",
       "sha256": "8054494f2411d368ef31c0a14c41328b1cb66c6dfba99cb912fcda404962d983",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -122,7 +122,7 @@
       "size": 68389,
       "url": "releases/nordic_farming/nordic_farming-0.1.2.zip",
       "sha256": "5bce890bc390ac8c957461606d9c8c1a76d5b2dfcd686a5edd90133f9c93c062",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -147,7 +147,7 @@
       "size": 20859,
       "url": "releases/nordic_logistics/nordic_logistics-0.6.0.zip",
       "sha256": "a11d08d85707b7dfd0e127fcbbd5ad2ae04698a9605be995c9deba733bc4a8f1",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -173,7 +173,7 @@
       "size": 51187,
       "url": "releases/nordic_machines/nordic_machines-0.2.0.zip",
       "sha256": "6294dccb809eaacc42cf6d80a6d5183e5e8b8c62a97228a475c7ff2b2bf3af62",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.1.0",
         "0.2.0"
@@ -182,9 +182,9 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
-      "api": "1.101",
+      "api": "1.181",
       "requires": [],
       "depends": [
         "base"
@@ -195,10 +195,10 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2423494,
-      "url": "releases/nordic_ores/nordic_ores-0.6.0.zip",
-      "sha256": "697b58969c24463c7ec5aea377e3301f3baba70a0ba6af7e2758accc3e980919",
-      "validated_api": "1.179",
+      "size": 2423547,
+      "url": "releases/nordic_ores/nordic_ores-0.7.0.zip",
+      "sha256": "e52dc353e29afc4d627874bd37ab2c2f001d91d55a7bc451e6e4431a24797298",
+      "validated_api": "1.182",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -206,15 +206,16 @@
         "0.3.1",
         "0.4.0",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.7.0"
       ]
     },
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.2.6",
+      "version": "0.3.0",
       "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
-      "api": "1.176",
+      "api": "1.182",
       "requires": [
         "resource_grid",
         "standard_resources",
@@ -239,7 +240,10 @@
         "curve_attach",
         "grid_links",
         "grid_edge_limits",
-        "grid_transformers",
+        "grid_converters",
+        "grid_values",
+        "grid_shaft",
+        "grid_voltage_events",
         "curve_event_blocks",
         "attach_points",
         "grid_node_types",
@@ -256,14 +260,15 @@
         "world.edit",
         "events.cancel"
       ],
-      "size": 1471309,
-      "url": "releases/nordic_power/nordic_power-0.2.6.zip",
-      "sha256": "6cbc9f41fadfd8267bfea63a5562454e9e148c61ef14df04ec78c0d2dc8766fc",
-      "validated_api": "1.179",
+      "size": 1447918,
+      "url": "releases/nordic_power/nordic_power-0.3.0.zip",
+      "sha256": "06c62f23705b1bf43127d4c9472a71532d7c0dc2fdd4d8625d27bac2cf39a458",
+      "validated_api": "1.182",
       "versions": [
         "0.2.4",
         "0.2.5",
-        "0.2.6"
+        "0.2.6",
+        "0.3.0"
       ]
     },
     {
@@ -289,7 +294,7 @@
       "size": 73646,
       "url": "releases/nordic_smithing/nordic_smithing-0.10.0.zip",
       "sha256": "975ffe2e9fbfa68936e2f84b231cb57a37eb10642f4a7f9ae66f370fea494716",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -323,7 +328,7 @@
       "size": 5696,
       "url": "releases/nordic_villages/nordic_villages-0.2.0.zip",
       "sha256": "e7cc6d042008a3c309e0bd33d357b9acbe6fc07006fb197ebe0bc1065206618b",
-      "validated_api": "1.179",
+      "validated_api": "1.182",
       "versions": [
         "0.1.7",
         "0.2.0"

@@ -24,7 +24,7 @@ local function shaft_mask(entry, blocks)
     local id = tnx.world.get_block(neighbor_of(entry.pos, dir))
     local config = blocks[id]
     local flag = 1 << (i - 1)
-    if (config and (config.shaft or config.rpm)) or (not id and (old_mask & flag) ~= 0) then
+    if (config and (config.shaft or config.mechanical)) or (not id and (old_mask & flag) ~= 0) then
       mask = mask | flag
     end
   end
@@ -195,44 +195,10 @@ local function nearby_tracks()
   return result
 end
 
-local function component_speed(start, known_speeds, blocks, budget)
-  local component = { start }
-  local visited = { [key(start)] = true }
-  local rpm = 0
-  local index = 1
-  while component[index] and budget > 0 do
-    local pos = component[index]
-    index = index + 1
-    budget = budget - 1
-    for _, dir in ipairs(directions) do
-      local neighbor = neighbor_of(pos, dir)
-      local id = key(neighbor)
-      if not visited[id] then
-        visited[id] = true
-        local block = tnx.world.get_block(neighbor)
-        local config = blocks[block]
-        if config and config.shaft then
-          component[#component + 1] = neighbor
-        else
-          if config and config.family == "mechanical_generator" and config.enabled then
-            rpm = rpm == 0 and config.rpm or math.min(rpm, config.rpm)
-          end
-        end
-      end
-    end
-  end
-  -- A partial search cannot establish the speed of the whole component.
-  if component[index] then rpm = 0 end
-  for _, pos in ipairs(component) do known_speeds[key(pos)] = rpm end
-  return rpm, budget
-end
-
 local function refresh(blocks)
   local nearby = nearby_tracks()
   cable.sync(nearby, blocks)
   local desired = {}
-  local speeds = {}
-  local budget = 768
   local animated = {}
   local changed = 0
   for _, entry in ipairs(nearby) do
@@ -252,9 +218,9 @@ local function refresh(blocks)
       entry.mask = pos.mask or 0
       local mask = entry.mask
       if mask ~= 0 and #animated < effect_limit then
-        local rpm = speeds[entry.id]
-        if rpm == nil then rpm, budget = component_speed(entry.pos, speeds, blocks, budget) end
-        desired[entry.id] = rpm
+        -- The grid knows the speed of the whole shaft network (punkt 434).
+        local info = tnx.grid.info(entry.pos)
+        desired[entry.id] = info and info.rpm or 0
         animated[#animated + 1] = entry
       end
     end

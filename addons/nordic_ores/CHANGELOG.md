@@ -1,5 +1,8 @@
 # Nordic Ores: endringer
 
+## 0.7.0 (krever API 1.181)
+- Maskinene bruker den felles strømressursen `tnx:power` (punkt 435) i stedet for en egen: en kabel fra Nordic Power kan nå mate knuseren. Forbrukeren tar imot 80–120 % av oppgitt spenning (`accepts`). Aksel (sveiv og kreativ motor) er som før.
+
 ## 0.6.0 (krever API 1.101)
 - Nye oppbevaringsblokker (punkt 401), 46 stk: ingotblokker for alle 17 metaller (jern, kobber og gull bruker base-ingots), råmalmblokker for de samme 17, mineralblokker (kull, svovel, salt, kvarts, grafitt, kalkstein, fosfat, kalium, fluoritt, diamant) og kvartsmurstein. Oppskrift 9 → 1 og tilbake på arbeidsbenken (kvartsmurstein: 4 kvartsblokker gir 4). Kullblokka er brensel (800 s i ovnen). Ny fane «Metall- og mineralblokker» og merkelappene `#nordic_ores:storage_blocks` og `#nordic_ores:metal_blocks`.
 - Kobberblokka oksiderer i fire trinn (ny, preget, værslitt, oksidert) når minst én side har luft; snitt 40 minutter per trinn, raskere i regn, og tiden regnes av `dt` (også etter søvn). Øks skraper ett trinn tilbake. Bare dekor. Voksing venter til Farming har bivoks.

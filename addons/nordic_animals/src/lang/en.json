@@ -31,6 +31,7 @@
     "mod.nordic_animals.saddled": "The reindeer is saddled. Use the reins to ride it (sneak to get off).",
     "mod.nordic_animals.not_owner": "Only the owner can saddle or ride this animal.",
     "mod.nordic_animals.not_saddled": "It needs a saddle first.",
+    "mod.nordic_animals.key_grunt": "Reindeer grunt (when riding)",
     "mod.nordic_animals.cannot": "This animal cannot be saddled."
   }
 }

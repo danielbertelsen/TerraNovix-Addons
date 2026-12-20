@@ -106,7 +106,13 @@ local function scan_cell(cell)
     { blocks = { track_tag }, max = cell_size * cell_size * cell_size }
   )
   local tracks = {}
-  for _, pos in ipairs(scan.positions) do tracks[key(pos)] = pos end
+  local old = cell.tracks or {}
+  for _, pos in ipairs(scan.positions) do
+    -- Keep what is already known (settled cables, shaft speed) when the block is the same.
+    local k = key(pos)
+    local before = old[k]
+    tracks[k] = before and before.block == pos.block and before or pos
+  end
   cell.tracks = tracks
   -- Chunks that are not loaded yet: look again soon, not after 20 s.
   cell.scanned = scan.unloaded > 0 and now - rescan_after + 4 or now
@@ -119,11 +125,16 @@ local function note_block_change(e)
   local pos = { x = e.x, y = e.y, z = e.z, frame = frame, block = e.new }
   cell.tracks[key(pos)] = is_track(e.new) and pos or nil
   -- The shafts next to it have to look at their connections again.
-  for _, dir in ipairs(directions) do
-    local near = neighbor_of(pos, dir)
-    local other = cells[cell_key(frame, math.floor(near.x / cell_size), math.floor(near.y / cell_size), math.floor(near.z / cell_size))]
-    local entry = other and other.tracks[key(near)]
-    if entry then entry.checked = nil end
+  -- Cables look two blocks away (corners, rises), so everything within two steps is looked at again.
+  for dx = -2, 2 do
+    for dy = -2, 2 do
+      for dz = -2, 2 do
+        local near = { x = pos.x + dx, y = pos.y + dy, z = pos.z + dz, frame = frame }
+        local other = cells[cell_key(frame, math.floor(near.x / cell_size), math.floor(near.y / cell_size), math.floor(near.z / cell_size))]
+        local entry = other and other.tracks[key(near)]
+        if entry then entry.checked = nil end
+      end
+    end
   end
 end
 

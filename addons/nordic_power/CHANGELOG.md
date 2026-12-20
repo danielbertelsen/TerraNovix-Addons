@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.3.2 (punkt 454)
+Kabelskriptet er lett: en kabel som har funnet sin form (og ikke venter på noe) sjekkes ikke igjen før en blokk innen to steg endres, i stedet for seks oppslag per kabel hvert halvsekund (85 % av addonens tid med 340 nett). En skanning av cellen hver 20. sekund beholder det den vet. Samme utseende og samme blokker. Ikke PC-målt.
+
 ## 0.3.1 (punkt 449)
 Hakket fra akslene borte: `grid.info` bygger hele nettrapporten, så turtallet leses nå for fire aksler per halvsekund og beholdes på akselen (hver leses på nytt etter ca. 3 s) i stedet for for opptil 20 hvert halvsekund. Ny aksel får turtall i løpet av få oppdateringer.
 

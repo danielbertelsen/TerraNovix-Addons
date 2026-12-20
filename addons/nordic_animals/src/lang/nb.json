@@ -31,6 +31,7 @@
     "mod.nordic_animals.saddled": "Reinen har fått sal. Bruk tøylene for å ri (snik for å gå av).",
     "mod.nordic_animals.not_owner": "Bare eieren kan sale eller ri dette dyret.",
     "mod.nordic_animals.not_saddled": "Det trenger en sal først.",
+    "mod.nordic_animals.key_grunt": "Rein grynter (når du rir)",
     "mod.nordic_animals.cannot": "Dette dyret kan ikke saltes."
   }
 }

@@ -19,7 +19,7 @@ from validate_skjema import _linje, _tabell, _toppfelt
 
 EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips", "foam", "smoke", "smoke_thin"}
 FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
-SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align"}
+SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align", "image"}  # image: API 1.183
 DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}
 DEL_TALL = {"speed": (0, 8), "scale": (0.1, 4), "turn": (0, 3)}
 BEVEGELSE = {"spin": ("rpm", -600, 600), "slide": ("distance", -2, 2), "swing": ("degrees", 0, 180)}

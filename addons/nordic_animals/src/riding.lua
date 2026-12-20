@@ -1,5 +1,5 @@
 -- Sal og tøyler: eieren setter en sal på en tam villrein (høyreklikk med salen) og rir den med tøylene i hånden.
--- Alt er vanlig API: mob_used, seats.sit, seat_input og mobs.steer. Salen lagres på dyret (mobs.set_data).
+-- Alt er vanlig API: mob_used, seats.sit (drive) og key_pressed. Salen lagres på dyret (mobs.set_data).
 local rideable = { ["nordic_animals:reindeer"] = true }
 local saddle, reins = "nordic_animals:saddle", "nordic_animals:reins"
 
@@ -30,23 +30,22 @@ tnx.on("mob_used", function(e)
     elseif not saddled then
         say(e.player, "mod.nordic_animals.not_saddled")
     else
-        tnx.seats.sit("player:" .. e.player, "mob:" .. e.uid, { tag = "nordic_animals" })
+        tnx.seats.sit("player:" .. e.player, "mob:" .. e.uid, { tag = "nordic_animals", drive = true })
     end
 end)
 
-local function look_of(player)
-    for _, p in ipairs(tnx.players.list()) do
-        if p.id == player then return p end
-    end
-end
-
--- Fram styrer dyret dit rytteren ser; snik går av (seats.sit sneak_leaves).
-tnx.on("seat_input", function(e)
-    if e.kind ~= "entity" or not tostring(e.entity):find("^mob:") or e.forward <= 0.1 then
-        return
-    end
-    local p = look_of(e.player)
-    if p and p.look then
-        pcall(tnx.mobs.steer, tonumber(e.entity:sub(5)), p.x + p.look.x * 6, p.z + p.look.z * 6, e.sprint, 1)
+-- Motoren styrer reinen selv fra tastene og blikket (drive, API 1.186): fram dit rytteren ser, til siden, løp med sprint.
+-- H (kan endres under Kontroller) får dyret til å grynte.
+tnx.register_key({ id = "grunt", key = "H", text = "mod.nordic_animals.key_grunt" })
+tnx.on("key_pressed", function(e)
+    if e.key ~= "grunt" then return end
+    local seat = tnx.seats.get("player:" .. e.player)
+    if not seat or seat.tag ~= "nordic_animals" or seat.kind ~= "entity" then return end
+    local uid = tonumber(tostring(seat.entity):sub(5))
+    for _, m in ipairs(tnx.mobs.list()) do
+        if m.uid == uid then
+            pcall(tnx.play_sound, "nordic_animals:goat_idle", m.x, m.y, m.z, 0.8, 0.6)
+            return
+        end
     end
 end)

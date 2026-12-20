@@ -4,6 +4,27 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.186 (2026-12-20, punkt 429 felles styring fra tastene til den som sitter)
+- **`tnx.seats.input(rider)`:** tastene rytteren holder nå, `{ forward, strafe, jump, sneak, sprint, yaw, dir = { x, z } }` (eller `nil` før spilleren har sendt noe). `dir` er verdensretningen tastene ber om (fram = dit spilleren ser, til siden relativt til blikket, lengde 0 til 1). Les den hvert tikk i stedet for å vente på `seat_input`, som bare kommer når en tast endres. De samme inndataene styrer et ridedyr, et tog, en båt eller et annet kjøretøy.
+- **`seats.sit(rider, mob, { drive = true })`:** motoren styrer dyret selv hvert tikk etter tastene og blikket (fram, til siden, `sprint` = løp), uten Lua. Bare for dyr; en blokk eller en entitet styres av addonen med `seats.input`.
+- **`seat_input`** har fått `yaw`, og klienten sender blikkretningen mens spilleren går, så retningen er fersk.
+- Core 0.69.0. Ingen brudd, ingen ny protokoll (`seat` i svaret fra klienten har feltet `yaw`). Test: `native/bench/projectile_test.cpp`.
+
+## 1.185 (2026-12-20, punkt 451 kjøretøy fra en struktur, punkt 452 glatt stempel)
+- **`subgrids.spawn(structure, x, y, z [, yaw [, tag]])`:** lager et kjøretøy rett fra en registrert struktur (`register_structure`), uten å bygge den i verden først. Malens anker står i `x, y, z`, `yaw` rundes til en kvart omdreining, dreide blokkvarianter og komponentverdier (`states`) følger med. `{ ok, id, blocks }` straks og `subgrid_assembled` i neste tick; `unknown_structure`, `empty`, `too_big`, `not_loaded`, `blocked`, `wrong_frame`. Tillatelse `world.edit`. Se [[docs/Subgrids|Subgrids]]. Egenskapen `subgrids`.
+- **Glatt `world.move_region`:** ingen API-endring. Klienten tegner en flytting som en glidende kopi i ca. 0,25 s (nytt `VoxelWorld.slide_region`, `ClientWorld::set_slide_hidden`), så stempel, porter og heiser ikke hopper. Se [[docs/Heis-og-tog|Heis og tog]], «Glatt visning».
+- Core 0.64.0. Ingen brudd, ingen ny protokoll. Tester: `native/bench/subgrid_spawn_test.cpp`, `game/tools/test_region_slide.gd`.
+
+## 1.184 (2026-12-20, punkt 450 kontaktblokker, punkt 453 entiteter langs en bane)
+- **`contact = true` på en blokk:** hendelsene `block_entered` og `block_left` (`ref, kind, type, uid, block, x, y, z, frame`, og `reason = "gone"` når den som sto der er borte) når en spiller, et dyr, en NPC, en entitet, en gjenstand på bakken eller et kjøretøy kommer inn i eller går ut av blokkas celle. Sjekket hvert tikk i C++ på serveren (også dedikert), bare når en kontaktblokk finnes og noen lytter. Til trykkplater, snubletråder og detektorskinner. Se [[docs/Kontaktblokker|Kontaktblokker]]. Egenskapen `block_contact`.
+- **`ents.follow(id, path [, options])`:** en entitet glir langs en bane (`paths.create` eller en kurve med `path = true`) med stigning og sving, flyttet av motoren hvert tikk (en vogn, en taubanegondol). `speed`, `accel`, `decel`, `reverse`, `at`, `stop_at` og `push` (en spiller dytter den langs banen). Hendelsene `ent_path_node`, `ent_path_end` og `ent_path_blocked`. `ents.cancel` og `ents.remove` tar den av banen, `ents.get` har `follow`. Se [[docs/Entitetsslag|Entitetsslag]], «Langs en bane». Egenskapen `ent_follow`.
+- Core 0.63.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/ent_follow_test.cpp`; api_test `carts.lua` (`/api_test_tripwire`, `/api_test_cart`).
+
+## 1.183 (2026-12-20, punkt 442 hold og slipp, punkt 443 bilde på blokkskjerm)
+- **`hold = { max, slow }` på en gjenstand:** bruken begynner når høyreknappen går ned og slutter når den slippes. Nye hendelser `item_use_start` og `item_use_end` (`held_seconds`, `charge` 0..1, `canceled`); spillet viser en lade-indikator og saktner gangen. Gjenstanden gir ikke `item_used`. Se [[docs/Gjenstander-API|Gjenstander-API]], «Hold og slipp». Egenskapen `item_hold`.
+- **`screen.image`** i `fx.set` og maskineffekter: et bilde fra addonens `textures/` på blokkskjermen (et maleri). Se [[docs/Effekter-fra-addons|Effekter fra addons]]. Egenskapen `screen_images`.
+- Core 0.62.0. Ingen brudd, ingen ny protokoll (C_ITEM_EVENT tar de to nye hendelsene). Tester: `item_hold_test.cpp`, `test_item_hold.gd`; api_test `holdbow.lua`.
+
 ## 1.182 (2026-12-20, punkt 434: ny strømmodell, trinn 2: mekanisk kraft)
 Se [[docs/Energi-og-nett|Energi og nett]], «Mekanisk kraft». Bryter med addons som brukte `voltage`, `max_current`, `current`, `max_voltage` eller `resistance` på `tnx:shaft` (de heter nå `rpm`, `max_torque`, `torque`, `max_rpm`; motstand finnes ikke på aksel).
 - **`tnx:shaft` har turtall og moment:** den sterkeste kilden setter turtallet (`rpm`) i akselnettet, momentet (`max_torque`, `torque`) går gjennom blokkene, effekten er `rpm × 2π/60 × N·m`. Navnene gjelder i `register_grid_node`, `ranges`, `grid.set` og `grid.info` (`rpm`, `torque`, `overspeed`, `network.rpm`, `network.rated_rpm`).

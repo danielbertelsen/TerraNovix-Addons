@@ -7,6 +7,9 @@ local directions = {
   { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 },
 }
 local active = {}
+-- grid.info builds the whole network report, so the speed is read for a few shafts per refresh and kept on the entry (punkt 449).
+local rpm_polls_per_refresh = 4
+local rpm_max_age = 6  -- refreshes (0.5 s each)
 
 local function key(pos)
   return string.format("%d:%d:%d:%d", pos.frame or 0, pos.x, pos.y, pos.z)
@@ -201,6 +204,7 @@ local function refresh(blocks)
   local desired = {}
   local animated = {}
   local changed = 0
+  local polls = rpm_polls_per_refresh
   for _, entry in ipairs(nearby) do
     if blocks[entry.pos.block].shaft then
       -- Only a shaft whose neighbours changed (or that was just found) works out its variant again.
@@ -219,8 +223,13 @@ local function refresh(blocks)
       local mask = entry.mask
       if mask ~= 0 and #animated < effect_limit then
         -- The grid knows the speed of the whole shaft network (punkt 434).
-        local info = tnx.grid.info(entry.pos)
-        desired[entry.id] = info and info.rpm or 0
+        if polls > 0 and (not pos.rpm_at or now - pos.rpm_at >= rpm_max_age) then
+          polls = polls - 1
+          local info = tnx.grid.info(pos)
+          pos.rpm = info and info.rpm or 0
+          pos.rpm_at = now
+        end
+        desired[entry.id] = pos.rpm or 0
         animated[#animated + 1] = entry
       end
     end

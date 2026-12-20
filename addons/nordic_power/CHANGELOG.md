@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.3.1 (punkt 449)
+Hakket fra akslene borte: `grid.info` bygger hele nettrapporten, så turtallet leses nå for fire aksler per halvsekund og beholdes på akselen (hver leses på nytt etter ca. 3 s) i stedet for for opptil 20 hvert halvsekund. Ny aksel får turtall i løpet av få oppdateringer.
+
 ## 0.3.0 (krever API 1.182)
 Over på den nye strøm- og akselmodellen (punkt 433/434/435): spenning, strøm og turtall er verdier som flyter i nettet, ikke en blokk per verdi. **1663 → 208 blokker i taggene (kabler 132, aksler 76) pluss 4 kreative enheter, master og trafoer.** Gamle verdener med de gamle blokk-id-ene virker ikke (ingen bakoverkompatibilitet).
 - **Én kabel** (`nordic_power:test_cable`, én nodetype: 20 A, 1000 V, 0,005 ohm per blokk, spenningsfall regnes). Kabelen skifter form etter naboene som før, men ikke lenger etter spenning. 1 kV-kabelen er borte (samme kabel).

@@ -124,7 +124,8 @@ local function prepare(nearby, blocks, wanted_rises, unsettled)
       end
       if not pending[key(pos)] and both_cables(current, above) and above.mount and above.mount ~= "f" and rises < rise_limit
           and solid(tnx.world.get_block(adjacent(pos, directions[mounts[above.mount]]))) then
-        wanted_rises[key(pos)] = { pos = pos, mount = above.mount }
+        -- A copy: pos.rise points back here, and fx.set cannot take a table that refers to itself.
+        wanted_rises[key(pos)] = { pos = { x = pos.x, y = pos.y, z = pos.z, frame = pos.frame }, mount = above.mount }
         pos.rise = wanted_rises[key(pos)]
         rises = rises + 1
       end

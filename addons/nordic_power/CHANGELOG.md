@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.3.3 (punkt 454)
+Rettet krasj fra 0.3.2: med en stigende kabel feilet `fx.set` (tabell som peker på seg selv) i hver timer, og ingen kabler skiftet form etterpå.
+
 ## 0.3.2 (punkt 454)
 Kabelskriptet er lett: en kabel som har funnet sin form (og ikke venter på noe) sjekkes ikke igjen før en blokk innen to steg endres, i stedet for seks oppslag per kabel hvert halvsekund (85 % av addonens tid med 340 nett). En skanning av cellen hver 20. sekund beholder det den vet. Samme utseende og samme blokker. Ikke PC-målt.
 

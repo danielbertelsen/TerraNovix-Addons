@@ -14,6 +14,26 @@ using namespace tnx;
 static std::string ROOT;
 static const char *SHAFT = "nordic_power:test_shaft";
 
+static ModFiles driver() {
+	ModFiles d;
+	d.folder = "drv";
+	d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.182","main":"main.lua","depends":["nordic_power"]})" });
+	d.files.push_back({ "main.lua", R"(
+		tnx.on("command", function(e)
+			local a = e.args or {}
+			local x, y, z = tonumber(a[1]), tonumber(a[2]), tonumber(a[3])
+			if e.name == "x_set" then
+				local r = tnx.grid.set(x, y, z, { [a[4]] = tonumber(a[5]) })
+				tnx.log("info", "set " .. tostring(r.ok) .. " " .. tostring(r.reason))
+			elseif e.name == "x_conv" then
+				local c = tnx.grid.converter(x, y, z)
+				tnx.log("info", "conv " .. tostring(c and c.ratio))
+			end
+		end)
+	)" });
+	return d;
+}
+
 static void load(Env &e) {
 	ModValue v;
 	std::string perr;
@@ -26,6 +46,7 @@ static void load(Env &e) {
 	std::string err;
 	CHECK_MSG(pkg.add_directory(ROOT + "/addons/nordic_power/src", err), err);
 	for (auto &m : pkg.mods) m.folder = "nordic_power";
+	pkg.mods.push_back(driver());
 	e.mm.load(pkg);
 	std::string load_err;
 	for (const ModInfo &i : e.mm.mods()) {
@@ -82,6 +103,36 @@ static void test_variants() {
 	CHECK_MSG(t == "nordic_power:test_shaft_3", t);
 }
 
+constexpr double K = 2 * 3.14159265358979323846 / 60.0;
+
+// punkt 435: one cable type, voltage and current are values per block (grid.set), a shaft network has one speed.
+static void test_grid() {
+	std::printf("strøm og aksel: verdier per blokk, ingen blokk per spenning\n");
+	Env e;
+	load(e);
+	e.w.place(e.mm, 0, 10, 0, "nordic_power:electric_generator");
+	for (int x = 1; x < 4; x++) e.w.place(e.mm, x, 10, 0, "nordic_power:test_cable");
+	e.w.place(e.mm, 4, 10, 0, "nordic_power:electric_consumer");
+	e.run(15);
+	CHECK_MSG(near(e.w.flow(4, 10, 0), 24 * 5, 0.5), "24 V x 5 A: " + std::to_string(e.w.flow(4, 10, 0)));
+	e.cmd("x_set", { "0", "10", "0", "voltage", "48" }, "set ");
+	e.run(15);
+	CHECK_MSG(near(e.w.flow(4, 10, 0), 48 * 5, 0.5), "48 V x 5 A: " + std::to_string(e.w.flow(4, 10, 0)));
+	// a speed outside ranges is refused
+	CHECK(e.cmd("x_set", { "0", "10", "0", "voltage", "50" }, "set ").find("out_of_range") != std::string::npos);
+	e.w.place(e.mm, 0, 12, 0, "nordic_power:mechanical_generator");
+	e.w.place(e.mm, 1, 12, 0, "nordic_power:test_shaft");
+	e.w.place(e.mm, 2, 12, 0, "nordic_power:test_shaft");
+	e.w.place(e.mm, 3, 12, 0, "nordic_power:mechanical_consumer");
+	player_at(e, 2, 12, 2); // the shaft animation reads the speed from the grid
+	e.run(30);
+	CHECK_MSG(near(e.w.flow(3, 12, 0), 120 * K * 5, 0.5), "120 rpm x 5 Nm: " + std::to_string(e.w.flow(3, 12, 0)));
+	e.w.place(e.mm, 4, 12, 0, "nordic_power:transformer_230_1");
+	e.run(5);
+	CHECK_MSG(e.cmd("x_conv", { "4", "12", "0" }, "conv ").find("4.3") != std::string::npos, "omformeren finnes");
+	for (const std::string &l : e.log) CHECK_MSG(l.find("error") == std::string::npos && l.find("Error") == std::string::npos, l);
+}
+
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
 // player who walks away must get the shafts at the new place.
 static void test_unannounced() {
@@ -135,6 +186,7 @@ int main(int argc, char **argv) {
 	}
 	test_variants();
 	test_unannounced();
+	test_grid();
 	if (failures) {
 		std::printf("%d FEIL\n", failures);
 		return 1;

@@ -4,6 +4,30 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.182 (2026-12-20, punkt 434: ny strømmodell, trinn 2: mekanisk kraft)
+Se [[docs/Energi-og-nett|Energi og nett]], «Mekanisk kraft». Bryter med addons som brukte `voltage`, `max_current`, `current`, `max_voltage` eller `resistance` på `tnx:shaft` (de heter nå `rpm`, `max_torque`, `torque`, `max_rpm`; motstand finnes ikke på aksel).
+- **`tnx:shaft` har turtall og moment:** den sterkeste kilden setter turtallet (`rpm`) i akselnettet, momentet (`max_torque`, `torque`) går gjennom blokkene, effekten er `rpm × 2π/60 × N·m`. Navnene gjelder i `register_grid_node`, `ranges`, `grid.set` og `grid.info` (`rpm`, `torque`, `overspeed`, `network.rpm`, `network.rated_rpm`).
+- **Overlast gjør akselen saktere:** nettet går med turtallet ganger andelen forbrukerne får. `tnx:grid_node.rpm` har turtallet nå, med fortegn etter retningen.
+- **Omformere med to ressurser** (`a.resource`, `b.resource`): elmotor (strøm til aksel) og generator (aksel til strøm). **Negativ `ratio`** på et gir snur retningen.
+- **Kjeder og reimer:** `grid.link` mellom to akselnoder gir `kind = "chain"` og tar `ratio`, `max_torque`, `max_rpm` og `loss`. `ratio = 1` slår akslene sammen; en annen ratio gjør kjeden til en omformer. Nye `reason`: `not_shaft`, `shaft_needs_chain`, `resistance_on_shaft`, `bad_ratio`.
+- **Maskiner og rotorer:** en maskin med akseldrift på en akselnode får turtall og moment fra nettet (`machines.configure` trengs ikke); rotorer følger med, og momentet de trenger blir last i akselnettet. En rotor kan følge en vanlig akselblokk.
+- Egenskapen `grid_shaft`. Test `native/bench/grid_shaft_test.cpp`, api_test `axles.lua` (`/api_test_axle`).
+
+## 1.181 (2026-12-20, punkt 433: ny strømmodell, trinn 1: elektrisk kjerne)
+**Bryter med gamle addons** (Daniel: ingen bakoverkompatibilitet, gamle verdener slettes). Se [[docs/Energi-og-nett|Energi og nett]], «Spenning i nettet», «Verdier per blokk», «Spenningsfall», «Omformere» og «Lagret topologi».
+- **Nett etter ressurs:** spenningen deler ikke nett lenger. Den sterkeste kilden (mest W, så `priority`, så lavest plass) setter spenningen i nettet; en kilde med en annen spenning gir ingenting (`status = "conflict"`). Uten egen kilde kommer spenningen over en omformer (ganger `ratio`), en ventil eller et lager. `voltage` på en leder eller forbruker betyr ingenting (motoren advarer).
+- **Nye verdier i `register_grid_node`:** `max_current` (A; kilde og leder, kan erstatte `rate`), `current` (A, forbruker), `max_voltage` og `resistance` (ohm; leder, også `grid.link`), `accepts = { min, max }` (forbruker), og `ranges` (verdiene én blokk kan få: liste eller `{ min, max }` per felt).
+- **`grid.set(x, y, z, values)`** gir én plassert node egne verdier innenfor `ranges` (`false` = typens igjen), i tilstanden `tnx:grid_values`. Erstatter `voltages`, `grid.set_voltage` og `tnx:grid_voltage`.
+- **Spenningsfall:** `resistance` gir tap I²R og fall I·R på veien fra kilden (med forrige stegs strøm); `grid.info` gir `voltage` ved blokka, `drop`, `values`, `ranges`, `status`, `overvoltage`, `current`, og `network.voltage`, `governor`, `conflicts`.
+- **Omformere:** `register_grid_node({ role = "converter", ratio, efficiency, rate, a, b, block | multiblock, ... })` erstatter `register_transformer`; `grid.converter` og `grid.converters` erstatter `grid.transformer(s)`; `reason = "voltage_conflict"` når begge sider har egne kilder som `ratio` ikke passer.
+- **Hendelser:** `grid_voltage_conflict`, `grid_voltage_mismatch`, `grid_overvoltage` og `_ended`-variantene.
+- **Lagret topologi:** nett (og signalnett) finnes bare igjen når nodene endres; et kutt gjelder straks, nye blokker venter `addons.sim.grid_rebuild` / `signal_rebuild` sekunder uten nye (spillet 1 s / 0,3 s, høyst 5 s). 2400 kantkabler: 7,5 → ca. 1,5 ms per nettsteg.
+- Egenskapene `grid_values`, `grid_converters` og `grid_voltage_events`; `grid_transformers` og `grid_voltages` er borte. Core 0.60.0. Ingen ny protokoll. Tester: `native/bench/grid_values_test.cpp`, `grid_power_test.cpp`, `grid_topo_test.cpp`.
+
+## 1.180 (2026-12-19, punkt 347: spillerens egen modus til Lua)
+- **`mode`** (`"creative"` eller `"survival"`) i `players.list()` og `entities.get("player:<id>")`: spillerens egen spillmodus, også den kommandoen `gamemode` ga hen, ikke bare verdensregelen `mode`. En addon (som luker i Nordic Smithing) kan nå sjekke `mode` på spilleren i stedet for `rules.get("mode")`. Serveren eier modusen (`net/server_commands.gd`), og den følger med øyeblikksbildet til modene (`mod_bridge.snapshot`), så den er riktig også på dedikert server. Mangler feltet (ingen server ennå), bruk verdensregelen.
+- Core 0.58.0. Ingen brudd, ingen ny protokoll.
+
 ## 1.179 (2026-12-19, punkt 392–396: gjenstander og væske vises i bånd, rør og tanker)
 - **`item` i tilstanden `tnx:grid_node`** (tekst): gjenstanden eller væsken (id-en, uten data) som sist gikk gjennom blokka i en typet ressurs: en leder, et bånd eller en ventil viser det det mest gikk gjennom nettet i siste steg (tom når ingenting gikk), et lager viser det det har mest av, en kilde det den lager. Lages av motoren ved siden av `flow` og `level`, lagres med blokka, og alle klienter får den (også i flerspiller). Brukes til å tegne det som går gjennom.
 - **`arms_in` og `arms_out`** (hele tall 0–63): for en leder med `pipe_view` flatene innholdet kommer inn fra og går ut av i siste steg (bit per flate: east, west, up, down, south, north). Motoren regner det ut fra hvem som ga og hvem som tok (korteste vei fra leverandørene mot mottakerne); blindveier og rør som står har 0.

@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 179
+  "minor": 182
  },
  "functions": {
   "register_animation": {
@@ -1645,25 +1645,20 @@
    "run": true,
    "signature": "grid.links([filter])"
   },
-  "register_transformer": {
-   "register": true,
-   "run": false,
-   "signature": "register_transformer(definition)"
-  },
-  "grid.transformer": {
+  "grid.set": {
    "register": false,
    "run": true,
-   "signature": "grid.transformer(x, y, z)"
+   "signature": "grid.set(x, y, z, values)"
   },
-  "grid.transformers": {
+  "grid.converter": {
    "register": false,
    "run": true,
-   "signature": "grid.transformers([filter])"
+   "signature": "grid.converter(x, y, z)"
   },
-  "grid.set_voltage": {
+  "grid.converters": {
    "register": false,
    "run": true,
-   "signature": "grid.set_voltage(x, y, z, voltage)"
+   "signature": "grid.converters([filter])"
   },
   "register_grid_node_type": {
    "register": true,
@@ -3250,6 +3245,12 @@
   "grid_link_removed",
   "grid_edge_overloaded",
   "grid_edge_overload_ended",
+  "grid_voltage_conflict",
+  "grid_voltage_conflict_ended",
+  "grid_voltage_mismatch",
+  "grid_voltage_mismatch_ended",
+  "grid_overvoltage",
+  "grid_overvoltage_ended",
   "grid_leak_started",
   "fluid_phase_changed",
   "order_done",
@@ -3581,8 +3582,6 @@
   "grid_links",
   "grid_edge_limits",
   "curve_event_blocks",
-  "grid_transformers",
-  "grid_voltages",
   "attach_points",
   "grid_node_types",
   "grid_variant_swap",
@@ -3592,7 +3591,11 @@
   "fluid_currents",
   "grid_item_state",
   "belt_cargo_item",
-  "pipe_view"
+  "pipe_view",
+  "grid_values",
+  "grid_converters",
+  "grid_voltage_events",
+  "grid_shaft"
  ],
  "permissions": [
   "world.edit",
@@ -3615,7 +3618,7 @@
   "grid.set_ports": "world.edit",
   "grid.set_variant": "world.edit",
   "grid.link": "world.edit",
-  "grid.set_voltage": "world.edit",
+  "grid.set": "world.edit",
   "grid.unlink": "world.edit",
   "build.place": "world.edit",
   "world.move_region": "world.edit",

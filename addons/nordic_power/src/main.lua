@@ -5,19 +5,20 @@ local voltages = { 12, 24, 48, 230 }
 local speeds = { 60, 120, 180, 240, 300, 360, 420, 480, 540, 600 }
 local blocks = {}
 local sessions = {}
-local node_types = {}
 
 local category = prefix .. "power"
 tnx.register_category({ id = category, order = 75, icon = prefix .. "mast_foot_132_wide" })
 
-local function device_id(family, first, second, enabled)
-  return string.format("%s%s_%d_%d%s", prefix, family, first, second, enabled and "" or "_off")
-end
+-- Voltage and speed are values that flow in the grid (punkt 433/434), so one cable type and one shaft type serve every variant.
+local cable_node = prefix .. "cable_node"
+tnx.register_grid_node_type({ id = cable_node, resource = "tnx:power", role = "conductor",
+  max_current = 20, max_voltage = 1000, resistance = 0.005, segment_limit = true })
+local shaft_node = prefix .. "shaft_node"
+tnx.register_grid_node_type({ id = shaft_node, resource = "tnx:shaft", role = "conductor", max_torque = 100 })
 
-local function register(id, family, color, visible, config, resource, role, watts)
+local function register(id, family, color, visible, config, node_type, node)
   config.name = "block.nordic_power." .. family
   config.family = family
-  config.watts = watts
   blocks[id] = config
   tnx.register_block({
     id = id, name_key = config.name, color = color, shape = "model",
@@ -25,74 +26,53 @@ local function register(id, family, color, visible, config, resource, role, watt
     textures = { all = config.texture or "nordic_power:workshop_metals" },
     inventory = visible and "creative" or "none", category = visible and category or nil,
   })
-  if config.enabled ~= false and not config.no_node then
-    if config.cable or config.shaft then
-      local type_id = config.cable and (prefix .. "cable_node_" .. config.voltage) or (prefix .. "shaft_node")
-      if not node_types[type_id] then
-        tnx.register_grid_node_type({
-          id = type_id, resource = resource, role = role, rate = watts, voltage = config.voltage,
-          segment_limit = config.cable and true or nil,
-        })
-        node_types[type_id] = true
-      end
-      config.node_type = type_id
-      tnx.bind_grid_node({ block = id, node_type = type_id, ports = config.ports })
-    else
-      tnx.register_grid_node({ block = id, resource = resource, role = role, rate = watts, voltage = config.voltage })
-    end
+  if node_type then
+    config.node_type = node_type
+    tnx.bind_grid_node({ block = id, node_type = node_type, ports = config.ports })
+  elseif node then
+    node.block = id
+    tnx.register_grid_node(node)
   end
 end
 
+-- fields: { window widget, grid value }
 local devices = {
-  { id = "electric_generator", color = "#bf864f", electric = true, role = "source" },
-  { id = "electric_consumer", color = "#545fb1", electric = true, role = "consumer" },
-  { id = "mechanical_generator", color = "#708842", role = "source" },
-  { id = "mechanical_consumer", color = "#9b5351", role = "consumer" },
+  { id = "electric_generator", color = "#bf864f", electric = true, fields = { { "voltage", "voltage" }, { "amps", "max_current" } },
+    node = { resource = "tnx:power", role = "source", voltage = 24, max_current = 5,
+      ranges = { voltage = voltages, max_current = { min = 1, max = 10 } } } },
+  { id = "electric_consumer", color = "#545fb1", electric = true, fields = { { "amps", "current" } },
+    node = { resource = "tnx:power", role = "consumer", current = 5, accepts = { min = 10, max = 260 },
+      ranges = { current = { min = 1, max = 10 } } } },
+  { id = "mechanical_generator", color = "#708842", fields = { { "rpm", "rpm" }, { "torque", "max_torque" } },
+    node = { resource = "tnx:shaft", role = "source", rpm = 120, max_torque = 5,
+      ranges = { rpm = speeds, max_torque = { min = 1, max = 10 } } } },
+  { id = "mechanical_consumer", color = "#9b5351", fields = { { "torque", "torque" } },
+    node = { resource = "tnx:shaft", role = "consumer", torque = 5, accepts = { min = 20, max = 700 },
+      ranges = { torque = { min = 1, max = 10 } } } },
 }
+local sliders = { amps = { 1, 10, 1 }, rpm = { 60, 600, 60 }, torque = { 1, 10, 1 } }
 
 for _, device in ipairs(devices) do
-  local resource = device.electric and "tnx:power" or "tnx:shaft"
-  local first_values = device.electric and voltages or speeds
-  local default_first = device.electric and 24 or 120
-  for _, first in ipairs(first_values) do
-    for second = 1, 10 do
-      for _, enabled in ipairs({ true, false }) do
-        local config = { enabled = enabled }
-        local watts = first * second
-        if device.electric then
-          config.voltage = first
-          config.amps = second
-        else
-          config.rpm = first
-          config.torque = second
-          watts = watts * 2 * math.pi / 60
-        end
-        local visible = enabled and first == default_first and second == 5
-        register(device_id(device.id, first, second, enabled), device.id, device.color, visible,
-          config, resource, device.role, watts)
-      end
-    end
-  end
+  register(prefix .. device.id, device.id, device.color, true,
+    { fields = device.fields, node = device.node, electric = device.electric, mechanical = not device.electric }, nil, device.node)
 end
 
 local voltage_options = {}
 for _, voltage in ipairs(voltages) do
   voltage_options[#voltage_options + 1] = { id = "v" .. voltage, text = voltage .. " V" }
 end
-cable.register(register, voltages)
-register(prefix .. "test_shaft", "test_shaft", "#727981", true,
-  { shaft = true, mask = 0 }, "tnx:shaft", "conductor", 1000)
+cable.register(register, cable_node)
+register(prefix .. "test_shaft", "test_shaft", "#727981", true, { shaft = true, mask = 0 }, shaft_node)
 for mask = 1, 63 do
   local model = "test_shaft_" .. mask
-  register(prefix .. model, "test_shaft", "#727981", false,
-    { shaft = true, model = model, mask = mask }, "tnx:shaft", "conductor", 1000)
+  register(prefix .. model, "test_shaft", "#727981", false, { shaft = true, model = model, mask = mask }, shaft_node)
 end
 
 for _, mask in ipairs({ 4, 8, 12 }) do
   for _, wall in ipairs({ 1, 2, 5, 6 }) do
     local model = "test_shaft_" .. mask .. "_wall_" .. wall
     register(prefix .. model, "test_shaft", "#727981", false,
-      { shaft = true, model = model, mask = mask, wall = wall }, "tnx:shaft", "conductor", 1000)
+      { shaft = true, model = model, mask = mask, wall = wall }, shaft_node)
   end
 end
 
@@ -111,38 +91,26 @@ end
 
 local function open_panel(player, pos, id)
   local config = blocks[id]
+  local info = tnx.grid.info(pos) or {}
+  local own = info.values or {}
   local widgets = {}
-  if config.voltage then
-    widgets[#widgets + 1] = { type = "choice", id = "voltage", text = ui .. "voltage",
-      options = voltage_options, value = "v" .. config.voltage }
+  for _, field in ipairs(config.fields) do
+    local value = own[field[2]] or config.node[field[2]]
+    if field[1] == "voltage" then
+      widgets[#widgets + 1] = { type = "choice", id = "voltage", text = ui .. "voltage",
+        options = voltage_options, value = "v" .. value }
+    else
+      local s = sliders[field[1]]
+      widgets[#widgets + 1] = { type = "slider", id = field[1], text = ui .. field[1],
+        min = s[1], max = s[2], step = s[3], value = value }
+    end
   end
-  if config.amps then
-    widgets[#widgets + 1] = { type = "slider", id = "amps", text = ui .. "amps",
-      min = 1, max = 10, step = 1, value = config.amps }
-  end
-  if config.rpm then
-    widgets[#widgets + 1] = { type = "slider", id = "rpm", text = ui .. "rpm",
-      min = 60, max = 600, step = 60, value = config.rpm }
-    widgets[#widgets + 1] = { type = "slider", id = "torque", text = ui .. "torque",
-      min = 1, max = 10, step = 1, value = config.torque }
-  end
-  if config.enabled ~= nil then
-    widgets[#widgets + 1] = { type = "toggle", id = "enabled", text = ui .. "enabled",
-      value = config.enabled }
-  end
-
-  local grid = config.enabled ~= false and tnx.grid.info(pos) or nil
-  local watts = grid and math.abs(grid.flow) or nil
-  if config.enabled == false then watts = 0 end
-  widgets[#widgets + 1] = { type = "label",
-    text = ui .. "capacity",
-    args = { watts = string.format("%.1f", config.watts) } }
-  widgets[#widgets + 1] = watts and
-    { type = "label", text = ui .. "flow", args = { watts = string.format("%.1f", watts) } }
+  widgets[#widgets + 1] = { type = "toggle", id = "enabled", text = ui .. "enabled", value = info.enabled ~= false }
+  widgets[#widgets + 1] = info.flow
+    and { type = "label", text = ui .. "flow", args = { watts = string.format("%.1f", math.abs(info.flow)) } }
     or { type = "label", text = ui .. "waiting" }
-  if config.voltage and watts then
-    widgets[#widgets + 1] = { type = "label", text = ui .. "actual_amps",
-      args = { amps = string.format("%.2f", watts / config.voltage) } }
+  if config.electric and info.current then
+    widgets[#widgets + 1] = { type = "label", text = ui .. "actual_amps", args = { amps = string.format("%.2f", info.current) } }
   end
   widgets[#widgets + 1] = { type = "button", id = "apply", text = ui .. "apply", close = true }
   widgets[#widgets + 1] = { type = "button", id = "refresh", text = ui .. "refresh" }
@@ -154,13 +122,12 @@ tnx.on("before_block_change", function(e)
   local config = blocks[e.new]
   if e.player <= 0 or not config or config.manual_build then return end
   if tnx.rules.get("mode") ~= "creative" then return false end
-  local voltage = cable.placement_voltage(e.new)
-  if voltage ~= nil then return cable.mount_for_placement(e, voltage) end
+  return cable.mount_for_placement(e)
 end)
 
 tnx.on("block_used", function(e)
   local config = blocks[e.block]
-  if not config or config.enabled == nil then return end
+  if not config or not config.fields then return end
   local pos = { x = e.x, y = e.y, z = e.z, frame = e.frame or 0 }
   if can_edit(e.player, pos) then open_panel(e.player, pos, e.block) end
 end)
@@ -183,17 +150,14 @@ tnx.on("ui_action", function(e)
   end
 
   local config = blocks[current]
-  local values = e.values
-  local voltage = values.voltage and tonumber(values.voltage:match("^v(%d+)$"))
-  local next_id
-  if config.amps and voltage and values.amps then
-    next_id = device_id(config.family, voltage, values.amps, values.enabled == true)
-  elseif config.rpm and values.rpm and values.torque then
-    next_id = device_id(config.family, values.rpm, values.torque, values.enabled == true)
+  local values, set = e.values, {}
+  for _, field in ipairs(config.fields) do
+    local v = values[field[1]]
+    if field[1] == "voltage" then v = v and tonumber(v:match("^v(%d+)$")) end
+    if v then set[field[2]] = v end
   end
-  if next_id and next_id ~= current and blocks[next_id] then
-    tnx.world.set_block(pos, next_id)
-  end
+  tnx.grid.set(pos, set)
+  tnx.components.set_block(pos, "tnx:grid_node", { enabled = values.enabled == true })
 end)
 
 tnx.on("ui_closed", function(e)

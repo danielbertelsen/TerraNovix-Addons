@@ -93,9 +93,9 @@ return function(block)
       formed_model = { id = prefix .. model, offset = options.offset,
         hide = options.cabinet and { "F", "R" } or { "C", "F", "R" } },
     })
-    tnx.register_transformer({
-      id = official_id, multiblock = official_id, rate = spec.rate, efficiency = spec.efficiency, reversible = true,
-      a = { block = low, voltage = spec.low }, b = { block = high, voltage = spec.high },
+    tnx.register_grid_node({
+      id = official_id, role = "converter", multiblock = official_id, rate = spec.rate, efficiency = spec.efficiency,
+      ratio = spec.high / spec.low, reversible = true, a = { block = low }, b = { block = high },
     })
     if options.cabinet then
       -- This machine definition only provides the core's right-click override.
@@ -155,7 +155,7 @@ return function(block)
   end)
 
   local function show(player, pos, cabinet)
-    local readings = tnx.grid.transformer(pos)
+    local readings = tnx.grid.converter(pos)
     local info = tnx.multiblock.info(pos)
     local function side(reading)
       local network = reading and reading.at and tnx.grid.info(reading.at)

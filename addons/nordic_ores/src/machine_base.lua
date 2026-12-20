@@ -14,7 +14,7 @@
 -- base.define({ id, text, controller, panel, pattern, key, input_tag, output_tag, recipes, formed_model,
 --               shaft = { rpm, torque, min_rpm }, electric = { rate, voltage }, fx, capacity_in, capacity_out })
 local PREFIX = "nordic_ores:"
-local POWER = PREFIX .. "power"
+local POWER = "tnx:power" -- the shared grid (punkt 435): a Nordic Power cable can feed the machines
 local ITEMS = PREFIX .. "items"
 local INPUT_HATCH = PREFIX .. "item_input_hatch"
 local OUTPUT_HATCH = PREFIX .. "item_output_hatch"
@@ -23,7 +23,6 @@ local REACH2 = 36
 local M = { machines = {}, by_id = {}, POWER = POWER, ITEMS = ITEMS, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATCH }
 
 -- Shared resources and hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output).
-tnx.register_resource({ id = POWER, unit = "W" })
 tnx.register_resource({ id = ITEMS, kind = "item", unit = "1/s", typed = true })
 tnx.register_grid_node({ block = INPUT_HATCH, resource = ITEMS, role = "storage", rate = 8, capacity = 32, slots = 8,
     container = "in" })
@@ -250,7 +249,7 @@ function M.define(def)
         [def.output_tag] = { capacity = def.capacity_out, port = "out" },
     }
     tnx.register_grid_node({ block = def.controller, resource = POWER, role = "consumer", rate = def.electric.rate,
-        voltage = def.electric.voltage })
+        accepts = { min = def.electric.voltage * 0.8, max = def.electric.voltage * 1.2 } })
     tnx.register_machine({
         id = def.id, block = def.controller, multiblock = def.id, buffers = buffers, fx = def.fx,
         drives = {

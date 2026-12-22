@@ -1,0 +1,6 @@
+{
+  "categories": [
+    { "id": "nordic_circuits:circuits", "icon": "nordic_circuits:and_gate", "order": 30 },
+    { "id": "nordic_circuits:lamps", "icon": "nordic_circuits:lamp_yellow", "order": 31 }
+  ]
+}

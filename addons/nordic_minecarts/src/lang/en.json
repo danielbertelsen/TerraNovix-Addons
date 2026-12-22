@@ -1,0 +1,8 @@
+{ "format": 1, "locale": "en", "strings": {
+  "itemcat.nordic_minecarts.rails": "Rails",
+  "item.nordic_minecarts.rail": "Rail",
+  "item.nordic_minecarts.rail_tool": "Rail tool",
+  "item.nordic_minecarts.wrench": "Rail wrench",
+  "item.nordic_minecarts.minecart": "Minecart",
+  "block.nordic_minecarts.cart": "Minecart"
+} }

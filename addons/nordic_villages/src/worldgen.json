@@ -2202,7 +2202,7 @@
       "arch": "base:stone_bricks",
       "arch_depth": 4,
       "pier": "base:stone_bricks",
-      "pier_every": 16,
+      "pier_every": 10,
       "pier_width": 2
     },
     {
@@ -2226,7 +2226,7 @@
       "deck_depth": 2,
       "rail": "base:stone_brick_wall",
       "pier": "base:stone_bricks",
-      "pier_every": 14,
+      "pier_every": 10,
       "pier_width": 2,
       "arch_depth": 5
     }

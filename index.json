@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-20T21:09:58Z",
+  "generated": "2026-12-22T06:39:34Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -22,7 +22,7 @@
       "size": 353677,
       "url": "releases/nordic_animals/nordic_animals-0.8.1.zip",
       "sha256": "cb09e0386b5a07c2da6b880bee6aea961b9270376e88934f2fda05f8f016e79c",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -39,11 +39,12 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.7.3",
+      "version": "0.8.0",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-      "api": "1.175",
+      "api": "1.188",
       "requires": [
         "worldgen_caves",
+        "worldgen_stamps",
         "cave_lakes",
         "cave_decor",
         "cave_structures",
@@ -59,10 +60,10 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 246093,
-      "url": "releases/nordic_biomes/nordic_biomes-0.7.3.zip",
-      "sha256": "24330b41fd085a55c1279e644043cdf3370e361c6e89282e7558b2035c207d44",
-      "validated_api": "1.186",
+      "size": 294319,
+      "url": "releases/nordic_biomes/nordic_biomes-0.8.0.zip",
+      "sha256": "4e90a38bbb063d33cdf9aed95c99a9b4c099de0d1eb83e3d9c106ad48bbdf6e7",
+      "validated_api": "1.188",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -71,7 +72,8 @@
         "0.7.0",
         "0.7.1",
         "0.7.2",
-        "0.7.3"
+        "0.7.3",
+        "0.8.0"
       ]
     },
     {
@@ -95,7 +97,7 @@
       "size": 101627,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.0.zip",
       "sha256": "8054494f2411d368ef31c0a14c41328b1cb66c6dfba99cb912fcda404962d983",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -123,7 +125,7 @@
       "size": 68389,
       "url": "releases/nordic_farming/nordic_farming-0.1.2.zip",
       "sha256": "5bce890bc390ac8c957461606d9c8c1a76d5b2dfcd686a5edd90133f9c93c062",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -148,7 +150,7 @@
       "size": 20859,
       "url": "releases/nordic_logistics/nordic_logistics-0.6.0.zip",
       "sha256": "a11d08d85707b7dfd0e127fcbbd5ad2ae04698a9605be995c9deba733bc4a8f1",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -174,7 +176,7 @@
       "size": 51187,
       "url": "releases/nordic_machines/nordic_machines-0.2.0.zip",
       "sha256": "6294dccb809eaacc42cf6d80a6d5183e5e8b8c62a97228a475c7ff2b2bf3af62",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.0",
         "0.2.0"
@@ -199,7 +201,7 @@
       "size": 2423547,
       "url": "releases/nordic_ores/nordic_ores-0.7.0.zip",
       "sha256": "e52dc353e29afc4d627874bd37ab2c2f001d91d55a7bc451e6e4431a24797298",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -264,7 +266,7 @@
       "size": 1448548,
       "url": "releases/nordic_power/nordic_power-0.3.3.zip",
       "sha256": "93bdb0f553f1cc7ba002810425021d4be4bb45fc3565cb21fb6161b2c60d19a1",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -298,7 +300,7 @@
       "size": 73646,
       "url": "releases/nordic_smithing/nordic_smithing-0.10.0.zip",
       "sha256": "975ffe2e9fbfa68936e2f84b231cb57a37eb10642f4a7f9ae66f370fea494716",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -332,7 +334,7 @@
       "size": 5696,
       "url": "releases/nordic_villages/nordic_villages-0.2.0.zip",
       "sha256": "e7cc6d042008a3c309e0bd33d357b9acbe6fc07006fb197ebe0bc1065206618b",
-      "validated_api": "1.186",
+      "validated_api": "1.188",
       "versions": [
         "0.1.7",
         "0.2.0"

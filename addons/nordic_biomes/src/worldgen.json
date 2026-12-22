@@ -7099,5 +7099,90 @@
       ],
       "option": "nordic_biomes_cave_roots"
     }
+  ],
+  "stamps": [
+    {
+      "id": "nordic_biomes:alpedal",
+      "file": "stamps/alpedal.bin",
+      "width": 384,
+      "height": 384,
+      "res": 4,
+      "lo": -8.0,
+      "hi": 247.0,
+      "rotation": "free",
+      "weight": 0.5,
+      "land_min": 10,
+      "land_max": 90,
+      "blend": 96,
+      "links": [
+        {
+          "kind": "water_in",
+          "at": [
+            207.5,
+            0.0
+          ],
+          "flow": 500
+        },
+        {
+          "kind": "water_out",
+          "at": [
+            196.9,
+            383
+          ]
+        },
+        {
+          "kind": "road",
+          "at": [
+            0.0,
+            245.0
+          ],
+          "width": 5
+        },
+        {
+          "kind": "road",
+          "at": [
+            383,
+            192.5
+          ],
+          "width": 5
+        },
+        {
+          "kind": "bridge",
+          "at": [
+            155.3,
+            275.0
+          ],
+          "width": 6
+        },
+        {
+          "kind": "building",
+          "at": [
+            82.5,
+            235.0
+          ]
+        },
+        {
+          "kind": "building",
+          "at": [
+            112.5,
+            252.5
+          ]
+        },
+        {
+          "kind": "building",
+          "at": [
+            100.0,
+            220.0
+          ]
+        },
+        {
+          "kind": "building",
+          "at": [
+            252.5,
+            192.5
+          ]
+        }
+      ]
+    }
   ]
 }

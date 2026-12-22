@@ -4,6 +4,17 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.188 (2026-12-22, punkt 507 stempler)
+- **`register_stamp(definition)`** og `stamps` i `worldgen.json` ([[docs/Stempler|Stempler]]): et ferdig stykke land (en rå fil med én byte per punkt, 8–1024 punkter per side, 1–16 blokker per punkt, høyst 4096 blokker på tvers) som verdenskartet i `base:regions`-verdener får FØR vannet regnes. Felt: `id`, `file` (i `worldgen.json`) eller `data`, `width`, `height`, `res`, `lo`, `hi`, `rotation` (0, 45, 90 eller `"free"`), `weight`, `spacing`, `blend`, `land_min`, `land_max`, `blocks` (`rivers`, `villages`, `roads`: hva stempelet sperrer av flaten sin) og `links` (`water_in`, `water_out`, `road`, `bridge`, `building`).
+- Grov del (16 blokker per punkt) går inn i verdenskartet; finere del legges til per kolonne og dempes til null nær vann. Elver sperres der `blocks` har `rivers`; landsbyer og veier holdes unna med `villages` og `roads`.
+- Nye `.bin`-filer under `stamps/` tas med i addon-pakken. Ny kommando `/find stamp <navn>`.
+- Core 0.75.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/stamp_test.cpp`.
+
+## 1.187 (2026-12-21, punkt 499 flateledninger)
+- **`shape = "wire"` i `register_block`:** tynne ledninger som festes til siden av blokka man klikker på, med flere flater i samme rute, rundt inner- og ytterhjørner, og én flate som knuses om gangen. Addonen registrerer én blokk med `wire = { width, height }` og valgfritt én `model` (et rett stykke); kjernen lager de 63 variantene og klipper og dreier modellen. Virker med `register_grid_node` og `register_signal_node`. Se [[docs/Flateledninger|Flateledninger]]. Egenskapen `face_wires`.
+- `grid.set_ports` avviser en flateledning.
+- Core 0.74.0. Ingen brudd, ingen ny protokoll. Tester: `native/bench/face_wire_test.cpp`, `game/tools/test_face_wires.gd`; api_test `wires.lua` (`/api_test_wires`).
+
 ## 1.186 (2026-12-20, punkt 429 felles styring fra tastene til den som sitter)
 - **`tnx.seats.input(rider)`:** tastene rytteren holder nå, `{ forward, strafe, jump, sneak, sprint, yaw, dir = { x, z } }` (eller `nil` før spilleren har sendt noe). `dir` er verdensretningen tastene ber om (fram = dit spilleren ser, til siden relativt til blikket, lengde 0 til 1). Les den hvert tikk i stedet for å vente på `seat_input`, som bare kommer når en tast endres. De samme inndataene styrer et ridedyr, et tog, en båt eller et annet kjøretøy.
 - **`seats.sit(rider, mob, { drive = true })`:** motoren styrer dyret selv hvert tikk etter tastene og blikket (fram, til siden, `sprint` = løp), uten Lua. Bare for dyr; en blokk eller en entitet styres av addonen med `seats.input`.

@@ -1,5 +1,11 @@
 # Nordic Biomes: endringer
 
+## 0.8.0
+- **Første stempel: «Alpedal» (punkt 507, `register_stamp`, API 1.188).** Et ferdig landskap på 1536 × 1536 blokker (4 blokker per punkt), laget etter promobildet: en åpen dal med en bekk som kommer inn fra nordkanten og faller ned en kant (en foss, laget av kjernens fossetrinn), snødekte fjell rundt, en rund landsbyeng i vest, en terrassert li og en klippe i øst, og en kløft sørøst med et sted for en bru. Stempelet er bare landform; vannet regnes av kjernen etterpå. Det dreies trinnløst (`rotation: "free"`), har tilkoblingspunkter for vann inn og ut, to veier, en bru og fire hus (`links`), og ligger i omtrent hver andre celle på 2300 blokker der landet rundt er mellom 10 og 90 blokker over havet.
+- Filen `src/stamps/alpedal.bin` lages av `tools/lag_stempel_alpedal.py` (et høydekart, en byte per punkt; kjør skriptet for å lage det på nytt eller som mal for flere stempler). Leter du etter det i en verden: `/find stamp alpedal`.
+- Lekkasjetest: `tools/stempel_lekkasje.sh addons/nordic_biomes/src` i spillrepoet. Måling 22-12 (5 frø, 13 steder): ni steder uten flere feil enn uten stempelet; tre steder 1–2 lekkasjer på én blokk og ett sted med 65 bratte bekkekolonner like utenfor kanten (uten stempelet var det 135, 95 og 47 på tre av de samme stedene). Se PR-beskrivelsen.
+- Krever core 0.75.0 / API 1.188.
+
 ## 0.7.3
 - **Raskere skog (punkt 411).** Nær skogen er trekanttallet per chunk (full detalj, den dyreste delen i tegning og skygge) målt i skyen med `tests/trekant_test.cpp`: eikeskog 15 724 → 12 890 (−18 %), granskog 19 123 → 13 692 (−28 %), nivå 1 (−6 % og −14 %). Tre tiltak:
   - Alt løv og all bar har `edges: { sharp: ["horizontal"] }`: toppene og undersidene av løvblokkene er skarpe, de loddrette kantene er avrundet som før (omrisset sett fra siden er det samme). Størst del av gevinsten.

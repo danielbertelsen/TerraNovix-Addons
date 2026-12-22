@@ -1,5 +1,9 @@
 # Nordic Circuits: endringer
 
+## 0.3.0 (krever API 1.196: blokkdreining opp/ned og eget lager i addonblokker)
+- Knapper, stempel og dispenser kan vende opp og ned (klikk på gulv eller tak). Spak og knapper sitter riktig på alle fire vegger, og stempelhodet følger retningen til stempelet.
+- Dispenseren har eget lager med 9 plasser (høyreklikk, trakt eller bånd) i stedet for å ta fra kista bak seg.
+
 ## 0.2.0 (krever API 1.195: porter og buntkabel i kjernen)
 - Portene (OG, ELLER, IKKE, RS-lås, forsinker) regnes av kjernen i C++ i stedet for en PLS per port: ingen grense på 512 porter, ingen Lua per port. Samme blokker og samme oppførsel; utgangen kommer 0,2 s etter inngangene.
 - Isolerte ledninger i 16 farger: hver farge er sin egen kanal, så to farger ved siden av hverandre kobles ikke. De kobles til rød ledning, porter, lamper og innganger.

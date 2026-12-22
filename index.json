@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-22T21:37:58Z",
+  "generated": "2026-12-22T21:43:17Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -110,9 +110,9 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, and a dispenser.",
-      "api": "1.195",
+      "api": "1.196",
       "requires": [
         "face_wires",
         "signals",
@@ -124,7 +124,9 @@
         "ground_items",
         "digging",
         "signal_gates",
-        "signal_bundles"
+        "signal_bundles",
+        "block_turn_up_down",
+        "turned_boxes"
       ],
       "depends": [
         "base"
@@ -136,13 +138,14 @@
         "world.edit",
         "players.items"
       ],
-      "size": 16806,
-      "url": "releases/nordic_circuits/nordic_circuits-0.2.0.zip",
-      "sha256": "5267c023ce2f37738000934f4af165c5c9eacca5202948abccea084a4961eda3",
+      "size": 16908,
+      "url": "releases/nordic_circuits/nordic_circuits-0.3.0.zip",
+      "sha256": "f64295b88f3d2c40400d616dd0c12ede52a4c8497bac9299f61851134356afe0",
       "validated_api": "1.196",
       "versions": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     {

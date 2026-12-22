@@ -1,5 +1,6 @@
 -- Felles hjelpere: retning fra blokk-id-ens dreiing, og naboceller.
--- Dreide blokker heter <id> (forsiden mot sør), <id>_rw (vest), <id>_rn (nord), <id>_re (øst).
+-- Dreide blokker heter <id> (forsiden mot sør), <id>_rw (vest), <id>_rn (nord), <id>_re (øst), og med up_down
+-- <id>_ru (opp) og <id>_rd (ned). SUFFIX er bare de fire vannrette (portene).
 local U = {}
 
 U.M = "nordic_circuits:"
@@ -11,12 +12,14 @@ local FACES = {
   ["_rw"] = { front = "west",  back = "east",  left = "south", right = "north", d = { -1, 0, 0 } },
   ["_rn"] = { front = "north", back = "south", left = "west",  right = "east",  d = { 0, 0, -1 } },
   ["_re"] = { front = "east",  back = "west",  left = "north", right = "south", d = { 1, 0, 0 } },
+  ["_ru"] = { d = { 0, 1, 0 } },
+  ["_rd"] = { d = { 0, -1, 0 } },
 }
 U.FACES = FACES
 
 -- "nordic_circuits:piston_rw" -> "nordic_circuits:piston", "_rw"
 function U.split(id)
-  local base, suf = id:match("^(.-)(_r[wne])$")
+  local base, suf = id:match("^(.-)(_r[wneud])$")
   if base then return base, suf end
   return id, ""
 end

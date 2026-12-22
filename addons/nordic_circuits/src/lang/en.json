@@ -54,6 +54,23 @@
     "block.nordic_circuits.lamp_pink_on": "Pink lamp (on)",
     "nordic_circuits.delay": "Delay: {s} s",
     "itemcat.nordic_circuits.circuits": "Circuits",
-    "itemcat.nordic_circuits.lamps": "Lamps"
+    "itemcat.nordic_circuits.lamps": "Lamps",
+    "block.nordic_circuits.insulated_white": "Insulated wire (white)",
+    "block.nordic_circuits.insulated_light_gray": "Insulated wire (light grey)",
+    "block.nordic_circuits.insulated_gray": "Insulated wire (grey)",
+    "block.nordic_circuits.insulated_black": "Insulated wire (black)",
+    "block.nordic_circuits.insulated_brown": "Insulated wire (brown)",
+    "block.nordic_circuits.insulated_red": "Insulated wire (red)",
+    "block.nordic_circuits.insulated_orange": "Insulated wire (orange)",
+    "block.nordic_circuits.insulated_yellow": "Insulated wire (yellow)",
+    "block.nordic_circuits.insulated_lime": "Insulated wire (lime)",
+    "block.nordic_circuits.insulated_green": "Insulated wire (green)",
+    "block.nordic_circuits.insulated_cyan": "Insulated wire (cyan)",
+    "block.nordic_circuits.insulated_light_blue": "Insulated wire (light blue)",
+    "block.nordic_circuits.insulated_blue": "Insulated wire (blue)",
+    "block.nordic_circuits.insulated_purple": "Insulated wire (purple)",
+    "block.nordic_circuits.insulated_magenta": "Insulated wire (magenta)",
+    "block.nordic_circuits.insulated_pink": "Insulated wire (pink)",
+    "block.nordic_circuits.bundled": "Bundled cable"
   }
 }

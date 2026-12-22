@@ -5,7 +5,7 @@ local U = require("util")
 local M = U.M
 local C = M .. "circuits"
 
-local function emitter(id) tnx.register_signal_node({ block = id, role = "emitter", max = 15, rotates = true }) end
+local function emitter(id) tnx.register_signal_node({ block = id, role = "emitter", channel = "*", max = 15, rotates = true }) end
 
 -- Spak og knapp sitter på veggen spilleren klikker på: baksiden (nord i grunnstillingen) mot veggen.
 local LEVER_OFF = { { 0.3, 0.25, 0, 0.7, 0.75, 0.125 }, { 0.44, 0.2, 0.125, 0.56, 0.5, 0.5 } }
@@ -38,7 +38,7 @@ for id, p in pairs(PLATES) do
     or { { 0.0625, 0, 0.0625, 0.9375, 0.0625, 0.9375 } }
   tnx.register_block({ id = M .. id, shape = "boxes", boxes = boxes, hardness = 0.5, contact = true, category = C,
     textures = { all = p.tex }, color = "#8a8a8a" })
-  tnx.register_signal_node({ block = M .. id, role = "emitter", max = 15 })
+  tnx.register_signal_node({ block = M .. id, role = "emitter", channel = "*", max = 15 })
 end
 
 local function key(e) return e.x .. "," .. e.y .. "," .. e.z end

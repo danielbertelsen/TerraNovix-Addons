@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.196 (2026-12-22, punkt 525 og 518 blokkdreining)
+- **`rotates` på `shape = "boxes"`** (punkt 525): boksene dreies om midten av cella i de fire variantene (`_rw`, `_rn`, `_re`), og plasseringen velger retning som for terninger og modeller. Før ble ingenting satt (spillet lette etter et skråtak). Knapper, spaker og stempelhoder som skrives mot nordveggen i dreining 0 (forsiden mot sør) sitter riktig på alle vegger.
+- **`up_down = true`** sammen med `rotates` på en terning eller boksblokk (punkt 518): to varianter til, `_ru` (forsiden opp) og `_rd` (forsiden ned). Blokka slik den er skrevet vippes en kvart omdreining om øst-vest-aksen, så baksiden (nord) går ned eller opp. Klikk på et gulv gir forsiden opp, i et tak forsiden ned (`place = "face_away"` motsatt); på en vegg som før. Teksturene `front`, `back`, `top` og `bottom` følger med.
+- Nett- og signalnoder, maskiner (`sides`, `machines.info` gir `turn` 4/5 og `facing` `u`/`d`) dreies med. Effekter (`fx`) og festepunkter på `_ru`/`_rd` står som skrevet (ikke vippet). Modeller (`shape = "model"`) og skråtak får ikke `up_down`.
+- Egenskapene `block_turn_up_down` og `turned_boxes`. Core 0.84.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/machine_facing_test.cpp`, `game/tools/test_turned_boxes.gd`.
+
 ## 1.195 (2026-12-22, punkt 517 og 520 porter og buntkabel)
 - **`role = "gate"`** i `register_signal_node`: en logikkport regnet i C++ uten Lua ([[docs/Signal-og-data|Signaler]]). Felt: `logic` (`and`, `or`, `not`, `xor`, `nand`, `nor`, `latch`, `delay`), `inputs` (flater eller sider, standard venstre, høyre og bak), `output` (standard `front`), `set`/`reset` (lås), `delay` (1–50 steg). Utgangen er `max` eller 0, ett steg etter inngangene, og bare ut av utgangsflata. Dreies med `rotates`.
 - **`signal.set_delay(x, y, z, steps)`**: forsinkelsen for én forsinker (lagres i feltet `delay` i `tnx:signal_node`). Trenger `world.edit`.

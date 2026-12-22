@@ -8,4 +8,7 @@ GODOT="${GODOT:-/tmp/gd/Godot_v4.5-stable_linux.x86_64}"
 MODS=$(mktemp -d)
 cp -r "$HERE/../src" "$MODS/nordic_minecarts"
 cp -r "$HERE/nm_test" "$MODS/nm_test"
-cd "$CORE" && timeout 300 "$GODOT" --headless --path game --script "$HERE/nm_godot_test.gd" -- "$MODS" 2>&1 | grep -E "  ok |FEIL|ALT OK|ERROR: \[mod|WARNING: \[mod|\[mod nordic|SCRIPT ERROR"
+cd "$CORE"
+for V in straight branch; do
+  timeout 400 "$GODOT" --headless --path game --script "$HERE/nm_godot_test.gd" -- "$MODS" $V 2>&1 | grep -E "  ok |FEIL|ALT OK|ERROR: \[mod|WARNING: \[mod|\[mod nordic|SCRIPT ERROR"
+done

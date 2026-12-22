@@ -2,13 +2,13 @@
   "format": 1,
   "id": "nordic_minecarts",
   "name": "Nordic Minecarts",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
-  "api": "1.187",
+  "api": "1.193",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
   "requires": [ "curves", "curve_tool", "curve_ride", "subgrids", "subgrid_paths", "seats" ],
-  "permissions": [ "world.edit", "players.items", "players.move" ]
+  "permissions": [ "world.edit", "players.items", "players.move", "data.store" ]
 }

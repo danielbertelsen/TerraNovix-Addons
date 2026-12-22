@@ -4,5 +4,8 @@
   "item.nordic_minecarts.rail_tool": "Skinnelegger",
   "item.nordic_minecarts.wrench": "Skinnenøkkel",
   "item.nordic_minecarts.minecart": "Gruvevogn",
+  "item.nordic_minecarts.switch_key": "Sporvekselnøkkel",
+  "nordic_minecarts.switch.branch": "Sporveksel satt til avgrening.",
+  "nordic_minecarts.switch.straight": "Sporveksel satt til rett fram.",
   "block.nordic_minecarts.cart": "Gruvevogn"
 } }

@@ -43,7 +43,12 @@ def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, 
     d = np.abs(X - rx[:, None])
     floor = (floor_n + (floor_s - floor_n) * (Z / map_h))                           # faller sørover, forlenges i marginene
     warp = 14 * (g.fbm(260, seed) - 0.5)                                             # veggene er ikke rette
-    xs = X + warp
+    zr = np.arange(g.H)
+    bend1 = 90 * np.sin(Z[:, 0] / 520.0 + seed) + 140 * (np.interp(Z[:, 0], np.arange(40) * 400.0 - g.mz - 100, np.random.default_rng(seed).random(40)) - 0.5)
+    bend1 = soft(bend1, 41)
+    rx = rx + bend1                                                                    # hele dalen svinger, elva med
+    d = np.abs(X - rx[:, None])
+    xs = X + warp - bend1[:, None]
     def prof(t, xs, side):                                                            # side -1 = vest (hevet utover mot x<0), 1 = øst
         xp, yp = np.array(t, float).T
         v = np.interp(xs, xp, yp)
@@ -59,8 +64,8 @@ def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, 
     far = S(25, 110, wall)
     wall = wall * (1 + far * (1.25 * (g.fbm(420, seed + 20) - 0.5) + 0.6 * (g.ridged(170, seed + 24) - 0.55)))
     wall = wall + far * (34 * (g.ridged(120, seed + 27) - 0.5) + 10 * (g.ridged(45, seed + 28) - 0.5))
-    wob = 150 * (g.fbm(330, seed + 31) - 0.5)                                         # ujevn ytterkant
-    wall = wall * (0.6 + 0.4 * S(0, mx, g.ex + wob)) * S(0, mz, g.ez + wob)      # fjell fortsetter på sidene, dalen åpner seg mot lavland i nord og sør
+    wob = 420 * (g.fbm(520, seed + 31) - 0.5)                                         # ujevn ytterkant
+    wall = wall * (0.12 + 0.88 * S(0, mx * 0.9, g.ex + wob)) * S(0, mz, g.ez + wob * 0.6)      # fjell fortsetter på sidene, dalen åpner seg mot lavland i nord og sør
     h = floor + wall + 0.35 * (g.fbm(60, seed + 13) - 0.5) * S(0, 25, d)
     h -= groove[0] * np.exp(-(d / groove[1]) ** 2)                                    # grunn renne der elva skal gå
     h += 0.012 * np.minimum(d, 100) * S(0, 12, d) * 0                                 # (dalbunnen er flat ellers)

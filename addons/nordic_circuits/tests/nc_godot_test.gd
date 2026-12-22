@@ -152,7 +152,7 @@ func _main() -> void:
 	lv.call("delay", B)
 	check("forsinkeren følger etter", await _until(func(): return out.call("delay")))
 
-	# 5) isolerte ledninger og buntkabel (API 1.193): spak -> rød -> hvit -> bunt -> bunt -> hvit -> lampe; blå av bunten -> lampe
+	# 5) isolerte ledninger og buntkabel (API 1.195): spak -> rød -> hvit -> bunt -> bunt -> hvit -> lampe; blå av bunten -> lampe
 	var s := Vector3i(X - 4, top, X + 13)
 	put(s, M + "lever")
 	put(s + Vector3i(1, 0, 0), M + "wire")

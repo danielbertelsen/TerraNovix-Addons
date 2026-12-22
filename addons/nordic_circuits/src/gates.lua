@@ -1,5 +1,5 @@
 -- Logikkporter og forsinker (som gates i Red Power): flate plater med inngang på sidene og baksiden og utgang foran.
--- Kjernen regner portene i C++ (signalnettet, API 1.193, role = "gate"): ingen Lua eller PLS per port, og utgangen kommer
+-- Kjernen regner portene i C++ (signalnettet, API 1.195, role = "gate"): ingen Lua eller PLS per port, og utgangen kommer
 -- ett steg (0,2 s) etter inngangene.
 local U = require("util")
 local M = U.M

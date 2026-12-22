@@ -8,7 +8,7 @@ tnx.register_block({ id = M .. "wire", shape = "wire", color = "#b3261e", hardne
   category = M .. "circuits", textures = { all = M .. "wire" }, wire = { width = 0.1875, height = 0.0625 } })
 tnx.register_signal_node({ block = M .. "wire", role = "repeater", channel = "*", max = 15 })
 
--- Isolerte ledninger i 16 farger (kjernen, API 1.193): hver farge er sin egen kanal, så to farger ved siden av hverandre
+-- Isolerte ledninger i 16 farger (kjernen, API 1.195): hver farge er sin egen kanal, så to farger ved siden av hverandre
 -- kobles ikke. De kobles til rød ledning, porter og lamper, og til buntkabelen på sin egen farge.
 -- Buntkabelen fører alle 16 fargene side om side.
 local COLORS = {

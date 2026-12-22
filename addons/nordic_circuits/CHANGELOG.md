@@ -1,6 +1,6 @@
 # Nordic Circuits: endringer
 
-## 0.2.0 (krever API 1.193: porter og buntkabel i kjernen)
+## 0.2.0 (krever API 1.195: porter og buntkabel i kjernen)
 - Portene (OG, ELLER, IKKE, RS-lås, forsinker) regnes av kjernen i C++ i stedet for en PLS per port: ingen grense på 512 porter, ingen Lua per port. Samme blokker og samme oppførsel; utgangen kommer 0,2 s etter inngangene.
 - Isolerte ledninger i 16 farger: hver farge er sin egen kanal, så to farger ved siden av hverandre kobles ikke. De kobles til rød ledning, porter, lamper og innganger.
 - Buntkabel som fører alle 16 fargene side om side.

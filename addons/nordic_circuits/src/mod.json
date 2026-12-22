@@ -4,7 +4,7 @@
   "name": "Nordic Circuits",
   "version": "0.2.0",
   "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, and a dispenser.",
-  "api": "1.193",
+  "api": "1.195",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",

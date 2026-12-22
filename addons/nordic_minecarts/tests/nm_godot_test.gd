@@ -54,10 +54,10 @@ func _main() -> void:
 	world.host = true
 	world.start()
 	world.viewer_position = Vector3(X, 72, X)
-	check("chunkene lastes", await _until(func(): return world.is_block_loaded(Vector3i(X, 120, X)) and world.is_block_loaded(Vector3i(X + 20, 70, X + 20)), 20000))
+	check("chunkene lastes", await _until(func(): return world.is_block_loaded(Vector3i(X, 120, X)) and world.is_block_loaded(Vector3i(X + 35, 70, X + 39)), 20000))
 	# flatt gulv under skinnene, luft over
-	for x in range(X - 2, X + 24):
-		for z in range(X - 2, X + 24):
+	for x in range(X - 2, X + 36):
+		for z in range(X - 2, X + 40):
 			world.set_block(Vector3i(x, 69, z), ids["base:stone"])
 			for y in range(70, 74):
 				world.set_block(Vector3i(x, y, z), 0)
@@ -67,6 +67,13 @@ func _main() -> void:
 	host.emit_event("command", { "player": 1, "name": "nm_rail", "args": ["70"] })
 	check("skinnen (kurve + bane) lages", await _until(func(): return _stone(0)))
 
+	host.emit_event("command", { "player": 1, "name": "nm_rail2", "args": ["70"] })
+	check("skinne nr. 2 ved enden av nr. 1", await _until(func(): return _stone(4)))
+	host.emit_event("command", { "player": 1, "name": "nm_rail3", "args": ["70"] })
+	check("avgrening ved samme blokk", await _until(func(): return _stone(6)))
+	var branch := OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "branch"
+	if branch:
+		host.emit_event("item_used", { "player": 1, "item": M + "switch_key", "has_target": true, "x": 60, "y": 69, "z": 60 })
 	host.emit_event("item_used", { "player": 1, "item": M + "minecart", "has_target": true, "x": X + 2, "y": 69, "z": X })
 	await _wait(1.0)
 	host.emit_event("seat_input", { "player": 1, "forward": 1, "strafe": 0 })
@@ -76,5 +83,10 @@ func _main() -> void:
 	check("én vogn er satt ut", _stone(1))
 	check("vogna følger banen", _stone(2))
 	check("vogna har flyttet seg", _stone(3))
+	await _wait(20.0)
+	host.emit_event("command", { "player": 1, "name": "nm_check2", "args": [] })
+	await _wait(0.5)
+	check("vogna passerer skjøten", _stone(5))
+	check("riktig gren (%s)" % ("avgrening" if branch else "rett fram"), _stone(7) == branch)
 	print("nm_godot_test: ", "ALT OK" if failures == 0 else "%d feil" % failures)
 	quit(failures)

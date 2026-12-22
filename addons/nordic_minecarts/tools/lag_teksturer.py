@@ -25,3 +25,4 @@ tex("items", "rail", (0, 0, 0, 0), lambda d: (d.rectangle([3, 0, 5, 15], fill=GR
 tex("items", "rail_tool", (60, 60, 64, 255), lambda d: d.rectangle([3, 7, 12, 8], fill=GRAA))
 tex("items", "wrench", (176, 138, 80, 255))
 tex("items", "minecart", (108, 112, 120, 255), lambda d: d.rectangle([2, 5, 13, 11], outline=(40, 40, 44, 255)))
+tex("items", "switch_key", (192, 160, 64, 255))

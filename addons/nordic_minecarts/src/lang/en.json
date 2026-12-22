@@ -4,5 +4,8 @@
   "item.nordic_minecarts.rail_tool": "Rail tool",
   "item.nordic_minecarts.wrench": "Rail wrench",
   "item.nordic_minecarts.minecart": "Minecart",
+  "item.nordic_minecarts.switch_key": "Switch key",
+  "nordic_minecarts.switch.branch": "Switch set to the branch.",
+  "nordic_minecarts.switch.straight": "Switch set to straight ahead.",
   "block.nordic_minecarts.cart": "Minecart"
 } }

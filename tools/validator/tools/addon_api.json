@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 195
+  "minor": 196
  },
  "functions": {
   "register_animation": {
@@ -3649,7 +3649,9 @@
   "worldgen_map_roads",
   "worldgen_bridges",
   "signal_gates",
-  "signal_bundles"
+  "signal_bundles",
+  "block_turn_up_down",
+  "turned_boxes"
  ],
  "permissions": [
   "world.edit",

@@ -9,6 +9,8 @@
 | `src/recipes.lua` | Arbeidsbenk. |
 | `tests/nm_godot_test.gd` | Ekte verden i Godot: skinne, vogn settes ut, kjører. `bash tests/kjor_godot_test.sh <terranovix>`. |
 
-**Kjente grenser (ikke gjort):** ingen sporveksel, signalskinner, drevne skinner eller bremseskinner; vogna kan ikke plukkes opp igjen (bare tas av skinnen); flere vogner kobles ikke; styring bare W/S (fram/bak langs banen). Skinnene har ingen kollisjon (man går over dem).
+**Sporveksel (0.2.0):** skinnelegger bruker `center`, `split` og `radius` (core 0.81). I enden av en bane bruker `cart.lua` `curves.at_point` og fortsetter på skinnen som peker videre i kjøreretningen (punktnavnet «dot» > 0,2); ved flere grener velger sporvekselnøkkelen (`tnx.data` per blokk, `sw:x:y:z`) rett fram eller avgrening.
+
+**Kjente grenser (ikke gjort):** ingen signalskinner, drevne skinner eller bremseskinner; vekselen kan ikke styres av signal ennå; en vogn som kjører over en skinne som deles på nytt må kjøre på nytt (banen får ny id); vogna kan ikke plukkes opp igjen (bare tas av skinnen); flere vogner kobles ikke; styring bare W/S (fram/bak langs banen). Skinnene har ingen kollisjon (man går over dem).
 
 **Teksturer:** plassholdere, oppført i artifacten «Missing textures». `textures/nordic_minecarts/{blocks,items}/<navn>.png`, 16x16.

@@ -16,9 +16,13 @@ tnx.register_curve_profile({
 })
 
 tnx.register_item({ id = M .. "rail", stack = 64, category = C, color = RAIL, texture = M .. "rail" })
--- Skinnelegger: høyreklikk start, sikt, høyreklikk slutt. 1 skinne per 2 blokker. Banen (path) følger med til vogna.
+-- Skinnelegger: høyreklikk start, sikt, høyreklikk slutt; endene legges midt i blokka, musehjulet endrer buradius, og en
+-- ende på midten av en skinne lager en sporveksel (core 0.81, punkt 523). 1 skinne per 2 blokker. Banen (path) følger med til vogna.
 tnx.register_item({ id = M .. "rail_tool", stack = 1, category = C, color = RAIL, texture = M .. "rail_tool",
-  curve_tool = { profile = M .. "rail", max_length = 48, path = true, cost = { item = M .. "rail", per_block = 0.5 } } })
+  curve_tool = { profile = M .. "rail", max_length = 48, path = true, center = true, split = true,
+    radius = { min = 3, max = 32, default = 8 }, cost = { item = M .. "rail", per_block = 0.5 } } })
+-- Sporvekselnøkkel: bytter hvilken gren vogna tar i en sporveksel (se cart.lua).
+tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
 -- Skrunøkkel: høyreklikk nær en skinne tar den bort og gir skinner tilbake.
 tnx.register_item({ id = M .. "wrench", stack = 1, category = C, color = "#b08a50", texture = M .. "wrench" })
 

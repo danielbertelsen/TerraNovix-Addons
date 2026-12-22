@@ -54,6 +54,23 @@
     "block.nordic_circuits.lamp_pink_on": "Rosa lampe (på)",
     "nordic_circuits.delay": "Forsinkelse: {s} s",
     "itemcat.nordic_circuits.circuits": "Kretser",
-    "itemcat.nordic_circuits.lamps": "Lamper"
+    "itemcat.nordic_circuits.lamps": "Lamper",
+    "block.nordic_circuits.insulated_white": "Isolert ledning (hvit)",
+    "block.nordic_circuits.insulated_light_gray": "Isolert ledning (lysegrå)",
+    "block.nordic_circuits.insulated_gray": "Isolert ledning (grå)",
+    "block.nordic_circuits.insulated_black": "Isolert ledning (svart)",
+    "block.nordic_circuits.insulated_brown": "Isolert ledning (brun)",
+    "block.nordic_circuits.insulated_red": "Isolert ledning (rød)",
+    "block.nordic_circuits.insulated_orange": "Isolert ledning (oransje)",
+    "block.nordic_circuits.insulated_yellow": "Isolert ledning (gul)",
+    "block.nordic_circuits.insulated_lime": "Isolert ledning (limegrønn)",
+    "block.nordic_circuits.insulated_green": "Isolert ledning (grønn)",
+    "block.nordic_circuits.insulated_cyan": "Isolert ledning (turkis)",
+    "block.nordic_circuits.insulated_light_blue": "Isolert ledning (lyseblå)",
+    "block.nordic_circuits.insulated_blue": "Isolert ledning (blå)",
+    "block.nordic_circuits.insulated_purple": "Isolert ledning (lilla)",
+    "block.nordic_circuits.insulated_magenta": "Isolert ledning (magenta)",
+    "block.nordic_circuits.insulated_pink": "Isolert ledning (rosa)",
+    "block.nordic_circuits.bundled": "Buntkabel"
   }
 }

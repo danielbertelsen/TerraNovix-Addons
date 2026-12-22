@@ -24,6 +24,12 @@ r("delay", { { "base:stone", 3 }, { WIRE, 1 }, { "base:stick", 1 } })
 r("lamp_white", { { "base:glass", 1 }, { "base:torch", 1 }, { WIRE, 1 } })
 r("piston", { { "#base:planks", 3 }, { "base:stone", 4 }, { "base:iron_ingot", 1 }, { WIRE, 1 } })
 r("dispenser", { { "base:stone", 7 }, { WIRE, 1 }, { "base:stick", 1 } })
+r("insulated_white", { { WIRE, 4 }, { "base:wool", 1 } }, 4)
+r("bundled", { { "#" .. M .. "insulated", 6 }, { "base:wool", 1 } })
+
+local insulated = {}
+for c in pairs(WIRE_COLORS) do insulated[#insulated + 1] = M .. "insulated_" .. c end
+tnx.add_to_tag(M .. "insulated", insulated)
 
 local lamps = {}
 for c in pairs(LAMP_COLORS) do lamps[#lamps + 1] = M .. "lamp_" .. c end
@@ -33,5 +39,8 @@ if tnx.mods.is_loaded("nordic_farming") then
     tnx.register_recipe({ id = M .. "dye_lamp_" .. c, type = "process", station = "base:workbench",
       ingredients = { { item = "#" .. M .. "lamps", count = 1 }, { item = "nordic_farming:dye_" .. c, count = 1 } },
       result = { item = M .. "lamp_" .. c, count = 1 } })
+    tnx.register_recipe({ id = M .. "dye_insulated_" .. c, type = "process", station = "base:workbench",
+      ingredients = { { item = "#" .. M .. "insulated", count = 4 }, { item = "nordic_farming:dye_" .. c, count = 1 } },
+      result = { item = M .. "insulated_" .. c, count = 4 } })
   end
 end

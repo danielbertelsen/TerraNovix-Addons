@@ -6,7 +6,7 @@ local DISPENSER = M .. "dispenser"
 
 tnx.register_block({ id = DISPENSER, rotates = true, hardness = 1.5, sound = "stone", tool = "pickaxe", category = M .. "circuits",
   textures = { all = M .. "dispenser_side", front = M .. "dispenser_front" } })
-tnx.register_signal_node({ block = DISPENSER, role = "receiver", max = 15, rotates = true })
+tnx.register_signal_node({ block = DISPENSER, role = "receiver", channel = "*", max = 15, rotates = true })
 
 local BASES = { [DISPENSER] = true }
 

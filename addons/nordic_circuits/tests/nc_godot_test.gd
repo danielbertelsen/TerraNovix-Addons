@@ -152,7 +152,23 @@ func _main() -> void:
 	lv.call("delay", B)
 	check("forsinkeren følger etter", await _until(func(): return out.call("delay")))
 
-	# 5) stempel: skyver to steiner, setter hodet, trekker inn
+	# 5) isolerte ledninger og buntkabel (API 1.193): spak -> rød -> hvit -> bunt -> bunt -> hvit -> lampe; blå av bunten -> lampe
+	var s := Vector3i(X - 4, top, X + 13)
+	put(s, M + "lever")
+	put(s + Vector3i(1, 0, 0), M + "wire")
+	put(s + Vector3i(2, 0, 0), M + "insulated_white")
+	put(s + Vector3i(3, 0, 0), M + "bundled")
+	put(s + Vector3i(4, 0, 0), M + "bundled")
+	put(s + Vector3i(5, 0, 0), M + "insulated_white")
+	put(s + Vector3i(6, 0, 0), M + "lamp_white")
+	put(s + Vector3i(4, 0, 1), M + "insulated_blue")
+	put(s + Vector3i(4, 0, 2), M + "lamp_blue")
+	await _until(func(): return _name(s + Vector3i(4, 0, 2)) == M + "lamp_blue", 3000)
+	use(s)
+	check("hvit går gjennom buntkabelen", await _until(func(): return lit(s + Vector3i(6, 0, 0), "white")))
+	check("blå i samme bunt er av", not await _until(func(): return lit(s + Vector3i(4, 0, 2), "blue"), 1500))
+
+	# 6) stempel: skyver to steiner, setter hodet, trekker inn
 	var p := Vector3i(X + 2, top, X + 8)
 	put(p, M + "piston")
 	put(p + Vector3i(0, 0, 1), "base:stone")

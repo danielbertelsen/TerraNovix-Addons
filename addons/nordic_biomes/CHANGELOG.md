@@ -1,5 +1,13 @@
 # Nordic Biomes: endringer
 
+## 0.8.0
+- **Første stempel: «Alpedal» (punkt 511, `register_stamp`, API 1.188).** Et ferdig landskap på 1536 × 1920 blokker (2 blokker per punkt) etter promobildet, med mål fra GPTs kart og snitt: et langt, ujevnt fjellvatn mellom spisse fjell, en foss på ca. 60 blokker, en elv i et juv gjennom dalen, en bekk på østsida, en flate til landsbyen i vest og en til industrien i øst.
+- Bare landform og knutepunkter (`links`): vann inn (vatnet og bekken) og ut, to veier inn, bru og vei på en rampe på hver side av juvet, og sju husplasser. Bru, skinner, veier og hus kommer med punkt 512–514. Gress, stein, snø og trær kommer fra biomet.
+- Dreies trinnløst; kjernen snur det så elva renner ut mot det laveste landet. Finn det med `/find stamp alpedal`.
+- `src/stamps/alpedal.bin` lages av `tools/lag_stempel_alpedal.py`.
+- Lekkasjer (målt i skyen 22-12, 8 frø, 27 steder): 0.
+- Krever core 0.76.0 / API 1.188 (med 0.75.0 lekker elvebreddene, og vatnet kan tømmes).
+
 ## 0.7.3
 - **Raskere skog (punkt 411).** Nær skogen er trekanttallet per chunk (full detalj, den dyreste delen i tegning og skygge) målt i skyen med `tests/trekant_test.cpp`: eikeskog 15 724 → 12 890 (−18 %), granskog 19 123 → 13 692 (−28 %), nivå 1 (−6 % og −14 %). Tre tiltak:
   - Alt løv og all bar har `edges: { sharp: ["horizontal"] }`: toppene og undersidene av løvblokkene er skarpe, de loddrette kantene er avrundet som før (omrisset sett fra siden er det samme). Størst del av gevinsten.

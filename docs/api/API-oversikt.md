@@ -398,6 +398,8 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.182 | Ny strømmodell trinn 2 (punkt 434): mekanisk kraft på `tnx:shaft` med `rpm`, `max_torque`, `torque`, `max_rpm` (turtall settes av den sterkeste kilden, overlast gjør akselen saktere); gir med `ratio` (negativ snur), elmotor og generator med ulik ressurs på sidene; kjeder og reimer med `grid.link` (`kind = "chain"`, `ratio`); maskiner og rotorer får turtallet fra nettet. |
 | 1.185 | Kjøretøy rett fra en struktur: `subgrids.spawn(structure, x, y, z [, yaw [, tag]])` (punkt 451). Glatt visning av `world.move_region` på klienten (punkt 452, ingen API-endring). |
 | 1.186 | Felles styring fra tastene til den som sitter: `tnx.seats.input(rider)` (taster, blikkretning `yaw` og verdensretning `dir`) og `seats.sit(.., { drive = true })` som styrer et ridedyr i motoren (punkt 429). |
+| 1.187 | Flateledninger: `shape = "wire"` i `register_block`, festet til flata man klikker, strøm og signal rundt hjørner, én modell per type (punkt 499, [[docs/Flateledninger\|Flateledninger]]) |
+| 1.188 | Stempler: `register_stamp` / `stamps` i `worldgen.json` (ferdige landskap i verdenskartet, rotasjon, tilkoblingspunkter, sperring av elver/landsbyer/veier; punkt 507, [[docs/Stempler\|Stempler]]) |
 | 1.180 | Spillerens egen modus: `mode` i `players.list()` og `entities.get` (`creative`/`survival`, også etter `gamemode`) |
 | 1.178 | Elveblokker: blokkfeltet `fluid_currents` på en væskekilde lager 8 × 15 blokker som alltid renner én vei (`fluid_current` 0–7); generatoren legger elver av basens vann ([[docs/Elver|Elver]]) |
 | 1.176 | `curve_tool.group`: trefasede luftlinjer med to klikk, én leder per festepunktnavn, ett spenn for nett, lagring og fjerning ([[docs/Kurver\|Kurver]]) |

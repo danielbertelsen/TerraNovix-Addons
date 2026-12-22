@@ -1,5 +1,10 @@
 # Nordic Biomes: endringer
 
+## 0.10.0
+- **Tre nye stempler (punkt 511):** «Myr» (03, med tre uregelmessige tjern), «V-dal med bekk» (04) og «Juv med foss og kulp» (05, sjeldnere). Bare landform og knutepunkter.
+- `tools/lag_stempler_dal2.py` lager `myr.bin`, `vdal.bin`, `juv.bin` og innslagene i `worldgen.json`.
+- Lekkasjer (skyen 22-12, 6 frø, alle stempler, 36 steder): 0.
+
 ## 0.9.0
 - **To nye stempler (punkt 511):** «Bred U-dal med elv» (02A, kart 620 × 1750 blokker) og «Trang U-dal med elv» (02B, kart 340 × 1200, med urvifte i øst). Mål fra GPTs kart og snitt; fjellmassiv med skar og topper ut på sidene, dalen svinger, åpner seg mot lavland i nord og sør. Bare landform og knutepunkter (vann inn nord, ut sør).
 - `tools/lag_stempler_dal.py` lager `src/stamps/dal_bred.bin`, `dal_trang.bin` og innslagene i `worldgen.json` (`--fjord` lager også et utkast til fjord 01, ikke med i utgivelsen).

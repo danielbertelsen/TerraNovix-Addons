@@ -34,7 +34,7 @@ class Grid:
 
 def soft(v, k): return np.convolve(np.pad(v, k // 2, mode='edge'), np.ones(k) / k, 'valid')
 
-def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, east, groove, flow, seed, east2=None, fan=None, mx=520, mz=300, res=2):
+def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, east, groove, flow, seed, east2=None, fan=None, mx=520, mz=300, res=2, floor_tab=None):
     """Dal med elv: veggene er faste x-verdier (snitt A-A), elva slynger seg i dalbunnen (kartet)."""
     g = Grid(map_w, map_h, mx, mz, mx, mz, res)
     X, Z = g.X, g.Z
@@ -42,6 +42,7 @@ def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, 
     rx = soft(np.interp(Z[:, 0], R[:, 1], R[:, 0]), max(3, int(41 / res) | 1))      # elvas x per rad
     d = np.abs(X - rx[:, None])
     floor = (floor_n + (floor_s - floor_n) * (Z / map_h))                           # faller sørover, forlenges i marginene
+    if floor_tab: floor = np.interp(Z, [a for a, b in floor_tab], [b for a, b in floor_tab])   # eller en tabell (z, høyde)
     warp = 14 * (g.fbm(260, seed) - 0.5)                                             # veggene er ikke rette
     zr = np.arange(g.H)
     bend1 = 90 * np.sin(Z[:, 0] / 520.0 + seed) + 140 * (np.interp(Z[:, 0], np.arange(40) * 400.0 - g.mz - 100, np.random.default_rng(seed).random(40)) - 0.5)

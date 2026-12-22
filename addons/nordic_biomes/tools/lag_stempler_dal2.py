@@ -14,12 +14,13 @@ def myr():
     # B-B: dalbunnen langs myra (x fra sør, Y - 155), z fra nord = 1450 - x
     bb = [(0, 0), (130, 0), (220, 1), (260, 1), (400, 1), (450, 6), (480, 5), (520, 2), (560, 1), (640, 2), (680, 3), (735, 5), (780, 4), (860, 4), (1000, 6), (1200, 8), (1440, 9)]
     tab = sorted((1450 - a, b) for a, b in bb)
-    g, h, rx, fl = valley('myr', 490, 1450, 1.0, (323, 0), [(323, 0), (323, 1450)], 0, 0, wx, ex, (0.0, 10.0), 0, 301, mx=360, mz=280, res=2, floor_tab=tab)
+    g, h, rx, fl = valley('myr', 490, 1450, 1.0, (0, 0), [(323, 0), (323, 1450)], 0, 0, wx, ex, (0.0, 10.0), 0, 301, mx=360, mz=280, res=2, floor_tab=tab)
     X, Z = g.X, g.Z
     cx = rx[:, None] + 0 * X
     # (midt-x, z, halvakse x, halvakse z, vannflate, bunn): pyttene 1-3 etter kartet (1,22 blokk per px)
     for ox, pz, ax, az, surf, bot in [(13, 1121, 41, 73, 0.0, -2.0), (-30, 880, 40, 58, 1.0, 0.0), (9, 631, 29, 46, 3.0, 2.0)]:
         r = np.hypot((X - cx - ox) / ax, (Z - pz) / az)
+        r = r * (1 + 1.1 * (g.fbm(90, 351 + int(pz)) - 0.5) + 0.5 * (g.fbm(35, 361 + int(pz)) - 0.5))    # uregelmessig strandlinje med viker og tanger
         bowl = np.interp(r, [0, 0.55, 0.9, 1.0, 1.25], [bot, bot + 0.2, surf - 0.4, surf + 0.6, surf + 1.4])
         h = np.where(r < 1.25, np.minimum(h, bowl), h)
     # tørr kolle mellom pytt 1 og 2, og lave tuer på vestsida
@@ -38,7 +39,7 @@ def vdal():
 
 def juv():
     """05: 110 x 450 blokker, nær loddrette vegger, foss 23 blokker på en bergterskel, kulp, berghylle i øst. Høyde 0 = Y 148 (bekken i sør)."""
-    g = Grid(110, 450, 160, 150, 160, 120, 2)
+    g = Grid(110, 450, 320, 150, 320, 120, 2)
     X, Z = g.X, g.Z
     CX = 55.0
     cx = CX + 6 * np.sin(Z / 70.0) * S(0, 40, Z) * S(440, 400, Z) + 0 * X          # bekken slynger litt
@@ -50,7 +51,7 @@ def juv():
     hw = np.interp(zz, [0, 120, 150, 215, 270, 300, 450], [8, 9, 14, 33, 18, 10, 12])[:, None] + 3 * (g.fbm(60, 411) - 0.5)
     # platået (Y 218 = 70 over bekken i sør), faller av mot kantene av stempelet
     wob = 120 * (g.fbm(260, 421) - 0.5)
-    P = (70 + 5 * (g.fbm(110, 431) - 0.5)) * S(0, 150, g.ex + wob) * S(0, 140, g.ez + wob * 0.6)
+    P = (70 + 5 * (g.fbm(110, 431) - 0.5)) * (0.35 + 0.65 * S(0, 280, g.ex + wob)) * S(0, 140, g.ez + wob * 0.6)
     u = np.maximum(d - hw, 0)
     shape = np.where(u > 30, 1.0, (1 - np.exp(-u / 4.5)) * (1 - 0.18 * g.ridged(30, 441) * S(30, 12, u)))   # nær loddrett, litt trinn
     h = np.minimum(P, chan + np.maximum(P - chan, 0) * shape)
@@ -78,9 +79,9 @@ if __name__ == '__main__':
                 {"kind": "water_out", "at": [round(float((np.interp(g.map_h + 120, g.Z[:, 0], rx) + g.mx) / g.res), 1), g.H - 1]}], 1.0, 2, 90, 96),
             ('juv', juv, -10.0, 120.0, lambda g, rx: [
                 {"kind": "water_in", "at": g.pt(float(rx[int((-60 + g.mz) / g.res)]), -60), "flow": 220},
-                {"kind": "water_out", "at": [round(float((rx[-1] + g.mx) / g.res), 1), g.H - 1]}], 1.0, 2, 90, 16)]:
+                {"kind": "water_out", "at": [round(float((rx[-1] + g.mx) / g.res), 1), g.H - 1]}], 0.4, 2, 90, 16)]:
         out = fn(); g, h, rx = out
-        e = stamp_entry(g, sid, lo, hi, links(g, rx), wgt, lmin, lmax, blend=blend)
+        e = stamp_entry(g, sid, lo, hi, links(g, rx), wgt, lmin, lmax, blend=blend, **({'spacing': 2000} if sid == 'juv' else {}))
         write(g, h, e, lo, hi, here); ent.append(e); shapes[sid] = h; shapes['res_' + sid] = g.res
     path = os.path.join(here, '..', 'src', 'worldgen.json')
     doc = json.load(open(path, encoding='utf-8'))

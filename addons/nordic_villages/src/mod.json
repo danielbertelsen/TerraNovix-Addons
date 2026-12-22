@@ -2,9 +2,9 @@
   "format": 1,
   "id": "nordic_villages",
   "name": "Nordic Villages",
-  "version": "0.3.0",
-  "description": "Village squares, homes, workshops and a bakery with a kitchen garden. Gravel paths link buildings to the square, and in base:regions worlds gravel main roads link the villages, with wooden bridges over water. With Nordic Building Blocks installed, villages also get timber houses with tiled roofs.",
-  "api": "1.191",
+  "version": "0.4.0",
+  "description": "Village squares, homes, workshops and a bakery with a kitchen garden. Gravel paths link buildings to the square, and in base:regions worlds gravel main roads link the villages, with timber and stone bridges, culverts over creeks and viaducts over deep valleys. With Nordic Building Blocks installed, villages also get timber houses with tiled roofs.",
+  "api": "1.192",
   "permissions": [],
   "depends": [
     "base"

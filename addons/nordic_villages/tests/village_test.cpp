@@ -65,6 +65,8 @@ static void run(bool with_bb) {
 	size_t skipped = 0;
 	for (const std::string &w : s.warnings) skipped += w.find("timber_house") != std::string::npos;
 	CHECK((skipped == 0) == with_bb);
+	CHECK(s.ts.bridges.size() == 5); // the five kinds of bridge (API 1.192), base blocks only
+	for (const std::string &w : s.warnings) CHECK(w.find("bridge") == std::string::npos);
 	size_t sites = 0;
 	std::mutex gate_m;
 	s.gen->set_structure_gate([&](const VillageSite &) {

@@ -401,6 +401,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.187 | Flateledninger: `shape = "wire"` i `register_block`, festet til flata man klikker, strøm og signal rundt hjørner, én modell per type (punkt 499, [[docs/Flateledninger\|Flateledninger]]) |
 | 1.188 | Stempler: `register_stamp` / `stamps` i `worldgen.json` (ferdige landskap i verdenskartet, rotasjon, tilkoblingspunkter, sperring av elver/landsbyer/veier; punkt 507, [[docs/Stempler\|Stempler]]) |
 | 1.180 | Spillerens egen modus: `mode` i `players.list()` og `entities.get` (`creative`/`survival`, også etter `gamemode`) |
+| 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.191 | Hovedveier i verdenskartet: `"network": true` på `register_road` med veiprofil (skulder, grøft), krav (stigning, bru, tunnel, kostnader) og bestillinger av bruer og tunneler (punkt 513, [[docs/Veier\|Veier]]) |
 | 1.178 | Elveblokker: blokkfeltet `fluid_currents` på en væskekilde lager 8 × 15 blokker som alltid renner én vei (`fluid_current` 0–7); generatoren legger elver av basens vann ([[docs/Elver|Elver]]) |
 | 1.176 | `curve_tool.group`: trefasede luftlinjer med to klikk, én leder per festepunktnavn, ett spenn for nett, lagring og fjerning ([[docs/Kurver\|Kurver]]) |

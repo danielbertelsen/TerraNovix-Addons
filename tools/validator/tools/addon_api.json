@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 191
+  "minor": 192
  },
  "functions": {
   "register_animation": {
@@ -1154,6 +1154,11 @@
    "register": true,
    "run": false,
    "signature": "register_stamp(definition)"
+  },
+  "register_bridge": {
+   "register": true,
+   "run": false,
+   "signature": "register_bridge(definition)"
   },
   "on_generate": {
    "register": true,
@@ -3631,7 +3636,8 @@
   "worldgen_stamps",
   "worldgen_sites",
   "worldgen_site_hooks",
-  "worldgen_map_roads"
+  "worldgen_map_roads",
+  "worldgen_bridges"
  ],
  "permissions": [
   "world.edit",

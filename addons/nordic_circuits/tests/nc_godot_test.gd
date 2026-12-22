@@ -1,6 +1,7 @@
 extends SceneTree
 ## Nordic Circuits i en ekte verden (Godot + modmotor + signalnett i C++): ledning uten tap, spak, knapp, trykkplate, lamper,
-## logikkporter (PLS), forsinker og stempel. Dispenseren trenger kistene i spillserveren og er ikke med her.
+## logikkporter, forsinker,
+## stempel, plassering opp/ned (punkt 518) og dispenserens eget lager (519; kistene kobles til som i spillserveren).
 ## Kjør fra spillrepoet: godot --headless --path game --script <denne filen> -- <mappe med addon-mapper (id som navn)>
 const X := 40
 const M := "nordic_circuits:"
@@ -180,6 +181,78 @@ func _main() -> void:
 	check("hodet står foran", await _until(func(): return _name(p + Vector3i(0, 0, 1)) == M + "piston_head"))
 	use(p + Vector3i(1, 0, 0))
 	check("hodet trekkes inn", await _until(func(): return _name(p + Vector3i(0, 0, 1)) == "base:air"))
+
+	# 7) knapp, stempel og dispenser på gulv, tak og vegger (518/525); spaken på alle fire vegger
+	for kind in ["stone_button", "wood_button", "piston", "dispenser", "lever"]:
+		var bl = bi.get_info(world.find_block(M + kind))
+		var at := func(normal: Vector3i, yaw: float) -> String:
+			return world.block_name(bi.placement_id(bl, Vector3i.ZERO, normal, Vector3(0.5, 0.5, 0.5), yaw))
+		var walls := {}
+		for i in 4:
+			walls[at.call(Vector3i(1, 0, 0), i * PI / 2.0)] = true
+		check("%s: fire veggretninger %s" % [kind, str(walls.keys())], walls.size() == 4)
+		if kind != "lever":
+			check(kind + ": gulv gir _ru, tak _rd", at.call(Vector3i.UP, 0.0) == M + kind + "_ru" and at.call(Vector3i.DOWN, 0.0) == M + kind + "_rd")
+
+	# knapp på gulvet: virker og går tilbake som gulvknapp
+	var fb := Vector3i(X + 7, top, X - 3)
+	put(fb, M + "stone_button_ru")
+	put(fb + Vector3i(1, 0, 0), M + "lamp_red")
+	await _until(func(): return _name(fb + Vector3i(1, 0, 0)) == M + "lamp_red", 3000)
+	use(fb)
+	check("gulvknappen tenner lampa", await _until(func(): return lit(fb + Vector3i(1, 0, 0))))
+	check("gulvknappen går tilbake", await _until(func(): return _name(fb) == M + "stone_button_ru", 5000))
+
+	# stempel opp og ned
+	var up := Vector3i(X + 9, top, X + 8)
+	put(up, M + "piston_ru")
+	put(up + Vector3i(0, 1, 0), "base:stone")
+	put(up + Vector3i(1, 0, 0), M + "lever")
+	await _until(func(): return _name(up + Vector3i(1, 0, 0)) == M + "lever", 3000)
+	use(up + Vector3i(1, 0, 0))
+	check("stempelet skyver opp", await _until(func(): return _name(up + Vector3i(0, 2, 0)) == "base:stone" and _name(up + Vector3i(0, 1, 0)) == M + "piston_head_ru"))
+	use(up + Vector3i(1, 0, 0))
+	check("hodet trekkes ned igjen", await _until(func(): return _name(up + Vector3i(0, 1, 0)) == "base:air"))
+	var down := Vector3i(X + 9, top + 2, X + 12)
+	put(down, M + "piston_rd")
+	put(down + Vector3i(1, 0, 0), M + "lever")
+	await _until(func(): return _name(down + Vector3i(1, 0, 0)) == M + "lever", 3000)
+	use(down + Vector3i(1, 0, 0))
+	check("stempelet setter hodet ned", await _until(func(): return _name(down + Vector3i(0, -1, 0)) == M + "piston_head_rd"))
+
+	# 8) dispenser: eget lager; inn i kista foran, ellers ut som drop
+	var items = load("res://scripts/items.gd").load_base()
+	items.add_blocks(bi)
+	var cont = load("res://scripts/containers.gd").new()
+	root.add_child(cont)
+	cont.setup(items, load("res://scripts/recipes.gd").load_base(items))
+	cont.slots_at = func(c: Vector3i, _f: int) -> int: return bi.get_info(world.get_block(c)).storage_slots
+	var drops = load("res://scripts/drops.gd").new()
+	root.add_child(drops)
+	drops.setup(world, bi, items, null, JSON.parse_string(FileAccess.get_file_as_string("res://data/inventory.json")))
+	var q = load("res://scripts/game_query.gd").new()
+	q.setup(cont, drops, items, func(c: Vector3i) -> String:
+		var k = bi.get_info(world.get_block(c))
+		return k.interact if k != null else "")
+	host.set_game_query(q.handle)
+	var count := func(c: Vector3i) -> int:
+		return int(q.handle({ "op": "containers_count", "x": c.x, "y": c.y, "z": c.z, "item": "base:stick" }).get("count", -1))
+	for suf in ["_ru", ""]:
+		var d := Vector3i(X + 4 + (3 if suf == "" else 0), top, X + 13)
+		var front: Vector3i = d + (Vector3i(0, 1, 0) if suf == "_ru" else Vector3i(0, 0, 1))
+		put(d, M + "dispenser" + suf)
+		if suf == "_ru":
+			put(front, "base:chest")
+		put(d + Vector3i(1, 0, 0), M + "lever")
+		await _until(func(): return _name(d + Vector3i(1, 0, 0)) == M + "lever", 3000)
+		q.handle({ "op": "containers_insert", "x": d.x, "y": d.y, "z": d.z, "item": "base:stick", "count": 3 })
+		check("dispenser%s har 9 plasser" % suf, int(q.handle({ "op": "containers_list", "x": d.x, "y": d.y, "z": d.z }).get("size", 0)) == 9)
+		use(d + Vector3i(1, 0, 0))
+		check("dispenser%s gir fra seg én" % suf, await _until(func(): return count.call(d) == 2))
+		if suf == "_ru":
+			check("pinnen havnet i kista over", count.call(front) == 1)
+		else:
+			check("pinnen ble kastet ut", not q.handle({ "op": "drops_list", "x": front.x, "y": front.y, "z": front.z, "radius": 8, "max": 10 }).get("items", []).is_empty())
 
 	world.stop()
 	world.queue_free()

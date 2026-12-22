@@ -169,15 +169,16 @@ if __name__ == '__main__':
                  {"kind": "water_out", "at": [round(float((np.interp(g.map_h + 200, g.Z[:, 0], rx) + g.mx) / g.res), 1), g.H - 1]}]
         e = stamp_entry(g, sid, lo, hi, links, wgt, lmin, lmax)
         write(g, h, e, lo, hi, here); ent.append(e); shapes[sid] = h; shapes['res_' + sid] = g.res
-    g, h, xc, xw, xe = fjord()
-    lo, hi = -100.0, 240.0
-    links = [{"kind": "water_in", "at": g.pt(385, -60), "flow": 220},
-             {"kind": "water_out", "at": [round(float((np.interp(1500, g.zz, xc[:, 0]) + g.mx) / g.res), 1), g.H - 1]}]
-    e = stamp_entry(g, 'fjord', lo, hi, links, 0.5, 4, 90)
-    write(g, h, e, lo, hi, here); ent.append(e); shapes['fjord'] = h; shapes['res_fjord'] = 2
+    if '--fjord' in sys.argv:                                                           # fjorden er ikke ferdig (venter på kyststempel)
+        g, h, xc, xw, xe = fjord()
+        lo, hi = -100.0, 240.0
+        links = [{"kind": "water_in", "at": g.pt(385, -60), "flow": 220},
+                 {"kind": "water_out", "at": [round(float((np.interp(1500, g.zz, xc[:, 0]) + g.mx) / g.res), 1), g.H - 1]}]
+        e = stamp_entry(g, 'fjord', lo, hi, links, 0.5, 4, 90)
+        write(g, h, e, lo, hi, here); ent.append(e); shapes['fjord'] = h; shapes['res_fjord'] = 2
     path = os.path.join(here, '..', 'src', 'worldgen.json')
     doc = json.load(open(path, encoding='utf-8'))
-    keep = [s for s in doc["stamps"] if s["id"] not in {x["id"] for x in ent}]
+    keep = [s for s in doc["stamps"] if s["id"] not in {x["id"] for x in ent} and s["id"] != "nordic_biomes:fjord"]
     new = keep + ent
     if new != doc["stamps"]:
         text = open(path, encoding='utf-8').read()

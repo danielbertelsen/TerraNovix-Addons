@@ -4,6 +4,22 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.191 (2026-12-22, punkt 513 hovedveier)
+- **`"network": true`** på en vei (`register_road` / `roads`): i `base:regions`-verdener legges veien i verdenskartet etter vannet, mellom landsbyflatene (knutepunktene fra `s.knot`) og stemplenes `road`/`bridge`-punkter, med rutesøk der bratt land og vannkryssing koster mye ([[docs/Veier|Veier]]). Veien bestiller bruer over vann og dype senkninger og tunneler der det er billigere enn å gå over fjellet; 513 legger et enkelt brudekke.
+- Nye felt: `stamps`, `shoulder`, `shoulder_surface`, `ditch`, `max_grade`, `links`, `max_length`, `bridge_span`, `bridge_clearance`, `bridge_cost`, `climb_cost`, `steep_cost`, `tunnel_min`, `tunnel_max`, `tunnel_cost`. Docs lister hvilke felt som virker for hovedveier.
+- Egenskapen `worldgen_map_roads`. Core 0.79.0. Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/road_map_test.cpp`.
+
+## 1.190 (2026-12-22, punkt 512 landsbyflater, steg 2)
+- **Site-krok**: `on_generate({ stage = "site", structure = "mod:landsby" }, function(s) ... end)` kjøres én gang per landsbyflate når verdenskartet lages ([[docs/Landsbyflater|Landsbyflater]]). `s` har flata (midte, radius, terrasser, tomtene `s.plots`) og `s.house`, `s.area`, `s.road`, `s.knot`, `s.land`, `s.ground`, `s.random`. Husene og gatene erstatter barna og stiene; ubrukte tomter jevnes aldri ut.
+- `placement.site.shape`: nye former `"terrain"` (kanten følger terrenget) og `"plots"` (bare det kroken bruker jevnes; standard med krok). Nytt felt `plot` (tomtestørrelse).
+- Core fjerner trær og planter på flater, tomter og gater. `g.surface(x, z).site` forteller om kolonnen er en slik plass.
+- Egenskapen `worldgen_site_hooks`. Ingen brudd, ingen ny protokoll. Test: `native/bench/site_test.cpp`.
+
+## 1.189 (2026-12-22, punkt 512 landsbyflater)
+- **`placement.site`** på en struktur ([[docs/Landsbyflater|Landsbyflater]]): i `base:regions`-verdener får landsbyen en flate med terrasser som verdenskartet finner etter vannet. Felt: `size` (S/M/L eller radius), `shape`, `terraces`, `step`, `max_cut`, `max_fill`, `land`, `above_water`, `water_distance`, `blend`, `min_distance`, `tries` og `options` (verdensvalg som styrer `chance`, `spacing` og `min_distance`).
+- Stempler: ny lenke `site` med `radius` og `structure`; slike flater legges før flatene i villmarka.
+- Egenskapen `worldgen_sites`. Regionkart versjon 8. Core 0.78.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/site_test.cpp`.
+
 ## 1.188 (2026-12-22, punkt 507 stempler)
 - **`register_stamp(definition)`** og `stamps` i `worldgen.json` ([[docs/Stempler|Stempler]]): et ferdig stykke land (en rå fil med én byte per punkt, 8–1024 punkter per side, 1–16 blokker per punkt, høyst 4096 blokker på tvers) som verdenskartet i `base:regions`-verdener får FØR vannet regnes. Felt: `id`, `file` (i `worldgen.json`) eller `data`, `width`, `height`, `res`, `lo`, `hi`, `rotation` (0, 45, 90 eller `"free"`), `weight`, `spacing`, `blend`, `land_min`, `land_max`, `blocks` (`rivers`, `villages`, `roads`: hva stempelet sperrer av flaten sin) og `links` (`water_in`, `water_out`, `road`, `bridge`, `building`).
 - Grov del (16 blokker per punkt) går inn i verdenskartet; finere del legges til per kolonne og dempes til null nær vann. Elver sperres der `blocks` har `rivers`; landsbyer og veier holdes unna med `villages` og `roads`.

@@ -187,6 +187,13 @@
         "spacing": 176,
         "chance": 90,
         "max_slope": 5,
+        "site": {
+          "size": "M",
+          "max_cut": 10,
+          "max_fill": 8,
+          "above_water": 3,
+          "min_distance": 600
+        },
         "biomes": [
           "#temperate"
         ],
@@ -2143,18 +2150,17 @@
   "roads": [
     {
       "id": "nordic_villages:country_road",
-      "surface": "base:stone",
+      "surface": "base:gravel",
       "base": "base:stone",
       "bridge": "base:oak_planks",
       "structure": "nordic_villages:well_square",
-      "width": 3,
-      "link_chance": 100,
-      "max_cut": 5,
-      "max_bridge_depth": 10,
-      "max_fill": 4,
-      "max_climb": 6,
-      "detours": 4,
-      "flat_bridges": true
+      "network": true,
+      "width": 5,
+      "shoulder": 1,
+      "ditch": 1,
+      "max_grade": 9,
+      "max_cut": 4,
+      "max_fill": 3
     }
   ]
 }

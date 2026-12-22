@@ -8,7 +8,7 @@ local MAX_PUSH = 12
 
 tnx.register_block({ id = PISTON, rotates = true, hardness = 1.5, sound = "stone", tool = "pickaxe", category = M .. "circuits",
   textures = { all = M .. "piston_side", front = M .. "piston_front", back = M .. "piston_back" } })
-tnx.register_signal_node({ block = PISTON, role = "receiver", max = 15, rotates = true })
+tnx.register_signal_node({ block = PISTON, role = "receiver", channel = "*", max = 15, rotates = true })
 -- hodet: plate ytterst og stang tilbake til stempelet (forsiden mot sør i grunnstillingen)
 tnx.register_block({ id = HEAD, shape = "boxes", rotates = true, hardness = 1.5, sound = "stone", placeable = false, drops = {},
   boxes = { { 0, 0, 0.75, 1, 1, 1 }, { 0.375, 0.375, 0, 0.625, 0.625, 0.75 } }, textures = { all = M .. "piston_front" } })

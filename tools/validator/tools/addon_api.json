@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 188
+  "minor": 195
  },
  "functions": {
   "register_animation": {
@@ -449,6 +449,11 @@
    "register": false,
    "run": true,
    "signature": "curves.nearest(id, x, y, z)"
+  },
+  "curves.at_point": {
+   "register": false,
+   "run": true,
+   "signature": "curves.at_point(x, y, z)"
   },
   "curves.profiles": {
    "register": false,
@@ -1154,6 +1159,11 @@
    "register": true,
    "run": false,
    "signature": "register_stamp(definition)"
+  },
+  "register_bridge": {
+   "register": true,
+   "run": false,
+   "signature": "register_bridge(definition)"
   },
   "on_generate": {
    "register": true,
@@ -2660,6 +2670,11 @@
    "run": true,
    "signature": "signal.set(x, y, z, level)"
   },
+  "signal.set_delay": {
+   "register": false,
+   "run": true,
+   "signature": "signal.set_delay(x, y, z, steps)"
+  },
   "signal.send": {
    "register": false,
    "run": true,
@@ -3628,7 +3643,13 @@
   "block_contact",
   "ent_follow",
   "face_wires",
-  "worldgen_stamps"
+  "worldgen_stamps",
+  "worldgen_sites",
+  "worldgen_site_hooks",
+  "worldgen_map_roads",
+  "worldgen_bridges",
+  "signal_gates",
+  "signal_bundles"
  ],
  "permissions": [
   "world.edit",
@@ -3667,6 +3688,7 @@
   "subgrids.set_hit_entities": "world.edit",
   "subgrids.set_ease": "world.edit",
   "signal.set": "world.edit",
+  "signal.set_delay": "world.edit",
   "wireless.set": "world.edit",
   "wireless.set_channel": "world.edit",
   "machines.insert": "world.edit",

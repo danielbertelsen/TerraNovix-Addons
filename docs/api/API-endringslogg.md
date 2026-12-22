@@ -4,6 +4,41 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.195 (2026-12-22, punkt 517 og 520 porter og buntkabel)
+- **`role = "gate"`** i `register_signal_node`: en logikkport regnet i C++ uten Lua ([[docs/Signal-og-data|Signaler]]). Felt: `logic` (`and`, `or`, `not`, `xor`, `nand`, `nor`, `latch`, `delay`), `inputs` (flater eller sider, standard venstre, høyre og bak), `output` (standard `front`), `set`/`reset` (lås), `delay` (1–50 steg). Utgangen er `max` eller 0, ett steg etter inngangene, og bare ut av utgangsflata. Dreies med `rotates`.
+- **`signal.set_delay(x, y, z, steps)`**: forsinkelsen for én forsinker (lagres i feltet `delay` i `tnx:signal_node`). Trenger `world.edit`.
+- **`channel = "*"`**: noden kobler til alle kanaler (rød ledning, porter og lamper som i Red Power), men ikke til buntkabel. Isolerte ledninger er noder med hver sin kanal.
+- **`bundle = { kanaler }`** på en `wire` eller `repeater`: en buntkabel som fører opptil 32 kanaler side om side. Den kobles til andre buntkabler og til noder med en av kanalene. `signal.info` gir `channels`.
+- Egenskapene `signal_gates` og `signal_bundles`. Core 0.83.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/signal_gate_test.cpp`.
+
+## 1.194 (2026-12-22, punkt 519 eget lager i addonblokker)
+- **`storage = { slots }`** på `register_block` (1–108 plasser): blokka er en kiste med så mange plasser, med kistevindu, lagring, flerspiller og `containers.*` ([[docs/Kister-og-gjenstander-pa-bakken|Kister og gjenstander på bakken]]). Kan ikke brukes sammen med `shape = "wire"`/`"fluid"` eller en annen `interact` enn `"chest"`. Core 0.82.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/storage_test.cpp`, `game/tools/test_storage_block.gd`.
+
+## 1.193 (2026-12-22, punkt 523 skinner med kurveverktøyet)
+- **`curve_tool`** får `center` (frie ender midt i blokka), `radius = { min, max, default }` (rett strekk + sirkelbue + rett strekk, frie ender langs aksene, musehjulet endrer radiusen) og `split` (sporveksel: en ende midt på en kurve med samme profil deler den) ([[docs/Kurver|Kurver]]). `curve_placed`/`before_curve_place` får `radius`, `split_from` og `split_to`. Ny melding `curve_tool.too_tight`.
+- **`curves.at_point(x, y, z)`**: kurvene med en ende i samme blokk, med retningen inn i kurven.
+- Spillet sender nå punktene spilleren siktet på (ikke de festede); serveren fester selv som før. Core 0.81.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/curve_rail_test.cpp`.
+
+## 1.192 (2026-12-22, punkt 514 bruer)
+- **`register_bridge`** / `bridges` i `worldgen.json`: brutyper som hovedveiene bygger der de bestiller en bru ([[docs/Bruer|Bruer]]). Valg: `roads`, `over` (`creek`, `river`, `lake`, `dip`), `min_length`/`max_length`, `min_height`/`max_height`, `priority`. Utseende: `style` (`deck` eller `culvert`), `deck`, `deck_depth`, `rail`, `rail_height`, `pier`, `pier_every`, `pier_width`, `arch`, `arch_depth`, `pipe`, `opening`. Uten en type som passer legges veiens enkle dekke som før. Vannet endres aldri. Høyst 16 per addon.
+- Egenskapen `worldgen_bridges`. Core 0.80.0. Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/bridge_map_test.cpp`.
+
+## 1.191 (2026-12-22, punkt 513 hovedveier)
+- **`"network": true`** på en vei (`register_road` / `roads`): i `base:regions`-verdener legges veien i verdenskartet etter vannet, mellom landsbyflatene (knutepunktene fra `s.knot`) og stemplenes `road`/`bridge`-punkter, med rutesøk der bratt land og vannkryssing koster mye ([[docs/Veier|Veier]]). Veien bestiller bruer over vann og dype senkninger og tunneler der det er billigere enn å gå over fjellet; 513 legger et enkelt brudekke.
+- Nye felt: `stamps`, `shoulder`, `shoulder_surface`, `ditch`, `max_grade`, `links`, `max_length`, `bridge_span`, `bridge_clearance`, `bridge_cost`, `climb_cost`, `steep_cost`, `tunnel_min`, `tunnel_max`, `tunnel_cost`. Docs lister hvilke felt som virker for hovedveier.
+- Egenskapen `worldgen_map_roads`. Core 0.79.0. Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/road_map_test.cpp`.
+
+## 1.190 (2026-12-22, punkt 512 landsbyflater, steg 2)
+- **Site-krok**: `on_generate({ stage = "site", structure = "mod:landsby" }, function(s) ... end)` kjøres én gang per landsbyflate når verdenskartet lages ([[docs/Landsbyflater|Landsbyflater]]). `s` har flata (midte, radius, terrasser, tomtene `s.plots`) og `s.house`, `s.area`, `s.road`, `s.knot`, `s.land`, `s.ground`, `s.random`. Husene og gatene erstatter barna og stiene; ubrukte tomter jevnes aldri ut.
+- `placement.site.shape`: nye former `"terrain"` (kanten følger terrenget) og `"plots"` (bare det kroken bruker jevnes; standard med krok). Nytt felt `plot` (tomtestørrelse).
+- Core fjerner trær og planter på flater, tomter og gater. `g.surface(x, z).site` forteller om kolonnen er en slik plass.
+- Egenskapen `worldgen_site_hooks`. Ingen brudd, ingen ny protokoll. Test: `native/bench/site_test.cpp`.
+
+## 1.189 (2026-12-22, punkt 512 landsbyflater)
+- **`placement.site`** på en struktur ([[docs/Landsbyflater|Landsbyflater]]): i `base:regions`-verdener får landsbyen en flate med terrasser som verdenskartet finner etter vannet. Felt: `size` (S/M/L eller radius), `shape`, `terraces`, `step`, `max_cut`, `max_fill`, `land`, `above_water`, `water_distance`, `blend`, `min_distance`, `tries` og `options` (verdensvalg som styrer `chance`, `spacing` og `min_distance`).
+- Stempler: ny lenke `site` med `radius` og `structure`; slike flater legges før flatene i villmarka.
+- Egenskapen `worldgen_sites`. Regionkart versjon 8. Core 0.78.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/site_test.cpp`.
+
 ## 1.188 (2026-12-22, punkt 507 stempler)
 - **`register_stamp(definition)`** og `stamps` i `worldgen.json` ([[docs/Stempler|Stempler]]): et ferdig stykke land (en rå fil med én byte per punkt, 8–1024 punkter per side, 1–16 blokker per punkt, høyst 4096 blokker på tvers) som verdenskartet i `base:regions`-verdener får FØR vannet regnes. Felt: `id`, `file` (i `worldgen.json`) eller `data`, `width`, `height`, `res`, `lo`, `hi`, `rotation` (0, 45, 90 eller `"free"`), `weight`, `spacing`, `blend`, `land_min`, `land_max`, `blocks` (`rivers`, `villages`, `roads`: hva stempelet sperrer av flaten sin) og `links` (`water_in`, `water_out`, `road`, `bridge`, `building`).
 - Grov del (16 blokker per punkt) går inn i verdenskartet; finere del legges til per kolonne og dempes til null nær vann. Elver sperres der `blocks` har `rivers`; landsbyer og veier holdes unna med `villages` og `roads`.

@@ -1,5 +1,16 @@
 # Nordic Biomes: endringer
 
+## 0.10.0
+- **Tre nye stempler (punkt 511):** «Myr» (03, med tre uregelmessige tjern), «V-dal med bekk» (04) og «Juv med foss og kulp» (05, sjeldnere). Bare landform og knutepunkter.
+- `tools/lag_stempler_dal2.py` lager `myr.bin`, `vdal.bin`, `juv.bin` og innslagene i `worldgen.json`.
+- Lekkasjer (skyen 22-12, 6 frø, alle stempler, 36 steder): 0.
+
+## 0.9.0
+- **To nye stempler (punkt 511):** «Bred U-dal med elv» (02A, kart 620 × 1750 blokker) og «Trang U-dal med elv» (02B, kart 340 × 1200, med urvifte i øst). Mål fra GPTs kart og snitt; fjellmassiv med skar og topper ut på sidene, dalen svinger, åpner seg mot lavland i nord og sør. Bare landform og knutepunkter (vann inn nord, ut sør).
+- `tools/lag_stempler_dal.py` lager `src/stamps/dal_bred.bin`, `dal_trang.bin` og innslagene i `worldgen.json` (`--fjord` lager også et utkast til fjord 01, ikke med i utgivelsen).
+- Lekkasjer (skyen 22-12, 6 frø, alle stempler): 0.
+- Krever core 0.80.2 (zip-utpakkeren tok ikke med `.bin` før).
+
 ## 0.8.0
 - **Første stempel: «Alpedal» (punkt 511, `register_stamp`, API 1.188).** Et ferdig landskap på 1536 × 1920 blokker (2 blokker per punkt) etter promobildet, med mål fra GPTs kart og snitt: et langt, ujevnt fjellvatn mellom spisse fjell, en foss på ca. 60 blokker, en elv i et juv gjennom dalen, en bekk på østsida, en flate til landsbyen i vest og en til industrien i øst.
 - Bare landform og knutepunkter (`links`): vann inn (vatnet og bekken) og ut, to veier inn, bru og vei på en rampe på hver side av juvet, og sju husplasser. Bru, skinner, veier og hus kommer med punkt 512–514. Gress, stein, snø og trær kommer fra biomet.

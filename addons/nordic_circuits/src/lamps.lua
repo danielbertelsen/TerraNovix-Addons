@@ -19,8 +19,8 @@ for c, hex in pairs(COLORS) do
   tnx.register_block({ id = off, hardness = 0.5, sound = "glass", category = M .. "lamps", tint = dim(hex), textures = { all = M .. "lamp" } })
   tnx.register_block({ id = on, hardness = 0.5, sound = "glass", category = M .. "lamps", tint = hex, light = 15, emissive = 3,
     placeable = false, drops = { { item = off } }, textures = { all = M .. "lamp" } })
-  tnx.register_signal_node({ block = off, role = "receiver", max = 15 })
-  tnx.register_signal_node({ block = on, role = "receiver", max = 15 })
+  tnx.register_signal_node({ block = off, role = "receiver", channel = "*", max = 15 })
+  tnx.register_signal_node({ block = on, role = "receiver", channel = "*", max = 15 })
   OFF[off], ON[on] = on, off
 end
 LAMP_COLORS = COLORS -- recipes.lua

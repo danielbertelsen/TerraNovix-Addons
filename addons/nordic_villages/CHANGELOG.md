@@ -1,5 +1,24 @@
 # Nordic Villages: endringer
 
+## 0.4.1
+- Steinbru og viadukt har pilarer hver 10. blokk (før 16 og 14), etter PC-testen av bruene: for langt mellom føttene.
+
+## 0.4.0 (krever API 1.192, core 0.80.0)
+- **Ekte bruer på landeveien** (punkt 514, `bridges` i `worldgen.json`, docs/Bruer.md i core). Core velger typen etter hva brua krysser, lengde og høyde:
+  - `culvert`: stikkrenne over bekker (høyst 32 lang og 10 høy), fylling med rør av steinmur og 2 blokker luft over vannet.
+  - `timber_bridge`: trebru av granplanker med stokkrekkverk og stokkpilarer over bekker og elver (høyst 40 lang).
+  - `stone_bridge`: steinbru med murrekkverk, buer og pilarer på tørt land over elver, innsjøer og lange bekkekryssinger.
+  - `trestle`: trebukk med stokkpilarer hver 6. blokk over grunne senkninger (høyst 8 høy).
+  - `viaduct`: viadukt av steinmur med pilarer hver 14. blokk og buer over dype daler (også stempelbrua i Alpedal).
+- Bare base-blokker, så bruene virker uten andre addons. Pilarene står aldri i vannet, og vannet endres ikke.
+- Testet i skyen (5 seeds med Nordic Biomes): 0 lekkasjer ved 100 bruer over vann, 3D-bilder av hver type. Ikke spilltestet.
+
+## 0.3.0 (krever API 1.191, core 0.79.0)
+- **Hovedveier mellom landsbyene** i `base:regions`-verdener (punkt 513): `country_road` er nå en hovedvei (`"network": true`) som core legger i verdenskartet mellom torgene. Grus, 5 bred med skulder og grøft, stein under, eikedekke over vann og dype senkninger, høyst 9 % stigning. Core velger ruta, skjærer og fyller i lia og bestiller bruer og tunneler (docs/Veier.md i core).
+- **Torget får en flate** (punkt 512): `site` med størrelse M, høyst 10 graving og 8 fylling, 3 over flomhøyden og 600 blokker mellom landsbyene. Husene settes rundt som før.
+- I andre verdenstyper enn `base:regions` blir det ingen landevei lenger (hovedveier finnes bare der). Stiene mellom husene er som før.
+- Testet i skyen (2 seeds med Nordic Biomes og Building Blocks): 63–68 landsbyer, 2–6 av dem uten vei i bratt land, 0 hull i veien over vann, 0 lekkasjer ved 15 bruer. `tests/kjor_tester.sh` OK. Ikke spilltestet med denne addonen (veiene er PC-testet med en testaddon med de samme veitallene).
+
 ## 0.2.0 (krever API 1.159, core 0.20.0)
 - **Nytt hus: `nordic_villages:timber_house`**, bygd og eksportert av Daniel med strukturverktøyet (punkt 304): tømmerhus av eik med dør, to senger, kiste, vinduer og flisetak. Det står som barn av torget (1–2 stk, radius 22–38) og blir med i landsbyene i nye chunker.
 - Huset har `turn_blocks` (dører, senger og takfliser følger dreiningen), `requires: ["nordic_building_blocks"]`, en `entrance`-markør og en `path`-markør. Uten Nordic Building Blocks hopper generatoren over huset (advarsel i loggen), og resten av landsbyen bygges som før. Derfor er Building Blocks bare `optional_depends`.

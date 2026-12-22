@@ -67,6 +67,8 @@ func _main() -> void:
 	host.emit_event("command", { "player": 1, "name": "nm_rail", "args": ["70"] })
 	check("skinnen (kurve + bane) lages", await _until(func(): return _stone(0)))
 
+	host.emit_event("command", { "player": 1, "name": "nm_rail2", "args": ["70"] })
+	check("skinne nr. 2 ved enden av nr. 1", await _until(func(): return _stone(4)))
 	host.emit_event("item_used", { "player": 1, "item": M + "minecart", "has_target": true, "x": X + 2, "y": 69, "z": X })
 	await _wait(1.0)
 	host.emit_event("seat_input", { "player": 1, "forward": 1, "strafe": 0 })
@@ -76,5 +78,9 @@ func _main() -> void:
 	check("én vogn er satt ut", _stone(1))
 	check("vogna følger banen", _stone(2))
 	check("vogna har flyttet seg", _stone(3))
+	await _wait(9.0)
+	host.emit_event("command", { "player": 1, "name": "nm_check2", "args": [] })
+	await _wait(0.5)
+	check("vogna passerer skjøten til skinne nr. 2", _stone(5))
 	print("nm_godot_test: ", "ALT OK" if failures == 0 else "%d feil" % failures)
 	quit(failures)

@@ -6,6 +6,16 @@ tnx.on("command", function(e)
     local r = tnx.curves.create("nordic_minecarts:t1", { profile = "nordic_minecarts:rail", path = true,
       points = { { x = 40.5, y = y + .1, z = 40.5 }, { x = 52.5, y = y + .1, z = 40.5 }, { x = 60.5, y = y + .1, z = 46.5 }, { x = 60.5, y = y + .1, z = 60.5 } } })
     mark(0, r.ok)
+  elseif e.name == "nm_rail2" then
+    local y = e.args and tonumber(e.args[1]) or 70
+    local r = tnx.curves.create("nordic_minecarts:t2", { profile = "nordic_minecarts:rail", path = true,
+      points = { { x = 60.5, y = y + .1, z = 60.5 }, { x = 60.5, y = y + .1, z = 76.5 } } })
+    mark(4, r.ok)
+  elseif e.name == "nm_check2" then
+    local g
+    for _, s in ipairs(tnx.subgrids.list()) do g = tnx.subgrids.get(type(s) == "table" and s.id or s) end
+    tnx.log("info", "NM cart z=" .. tostring(g and g.z))
+    mark(5, g and g.z > 63)
   elseif e.name == "nm_check" then
     local n = tnx.curves.nearest("nordic_minecarts:t1", 42.5, 70, 40.5)
     tnx.log("info", "NM nearest " .. tostring(n and n.distance) .. " x=" .. tostring(n and n.x) .. " y=" .. tostring(n and n.y) .. " z=" .. tostring(n and n.z))

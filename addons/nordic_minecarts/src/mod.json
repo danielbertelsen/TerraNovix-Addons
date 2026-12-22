@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_minecarts",
   "name": "Nordic Minecarts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
   "api": "1.187",
   "category": "technology",

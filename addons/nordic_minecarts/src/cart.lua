@@ -75,11 +75,51 @@ local function drive(player, e)
   local dir = (e.forward or 0) > 0 and 1 or ((e.forward or 0) < 0 and -1 or 0)
   if dir == d.dir then return end
   d.dir = dir
+  d.speed = e.sprint and FAST or SPEED
   if dir == 0 then tnx.subgrids.stop(d.id) return end
   tnx.subgrids.follow(d.id, d.path, { speed = e.sprint and FAST or SPEED, accel = 3, decel = 5, reverse = dir < 0,
     axles = { front = 0.35, rear = -0.35 } })
 end
 tnx.on("seat_input", function(e) drive(e.player, e) end)
+
+-- Skjøter: hver skinne er sin egen bane. Når vogna når enden, hopper den over på en annen skinne som starter eller slutter
+-- like ved (innen 2 blokker) og fortsetter videre bort fra skjøten. Skjer bare i enden av en bane, ikke hvert bilde.
+local JOIN = 2.0
+local function dist(a, b)
+  local dx, dy, dz = a.x - b.x, a.y - b.y, a.z - b.z
+  return math.sqrt(dx * dx + dy * dy + dz * dz)
+end
+
+local function next_rail(from_id, pos)
+  local best, bd, rev
+  for _, id in ipairs(tnx.curves.list()) do
+    local c = id ~= from_id and tnx.curves.get(id)
+    if c and c.profile == M .. "rail" and c.points and #c.points >= 2 then
+      local ds, de = dist(pos, c.points[1]), dist(pos, c.points[#c.points])
+      local d, r = ds, false
+      if de < ds then d, r = de, true end
+      if d <= JOIN and (not bd or d < bd) then best, bd, rev = id, d, r end
+    end
+  end
+  return best, rev
+end
+
+tnx.on("subgrid_path_end", function(e)
+  if e.ok == false then return end
+  for _, d in pairs(driven) do
+    if d.id == e.id and d.dir ~= 0 then
+      local g = tnx.subgrids.get(d.id)
+      if not g then return end
+      local id, rev = next_rail(d.path, g)
+      if id then
+        d.path = id
+        tnx.subgrids.follow(d.id, id, { speed = d.speed or SPEED, accel = 3, decel = 5, reverse = rev,
+          axles = { front = 0.35, rear = -0.35 } })
+      end
+      return
+    end
+  end
+end)
 
 tnx.on("seat_left", function(e)
   local d = driven[e.rider]

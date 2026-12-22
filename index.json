@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-22T14:07:52Z",
+  "generated": "2026-12-22T15:44:05Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -221,7 +221,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
       "api": "1.187",
       "requires": [
@@ -241,12 +241,13 @@
         "players.items",
         "players.move"
       ],
-      "size": 6041,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.1.0.zip",
-      "sha256": "2deed3328e539bd7ebb3436c8916cee3f18c7a2971a66f70d89b9443fe7b4a62",
+      "size": 6510,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.1.1.zip",
+      "sha256": "9200e14a22666436125e5d4f3108c3c28f725a4fd7677c93d4224a567ec8681c",
       "validated_api": "1.188",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.1.1"
       ]
     },
     {

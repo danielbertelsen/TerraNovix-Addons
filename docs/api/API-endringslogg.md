@@ -4,6 +4,10 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.192 (2026-12-22, punkt 514 bruer)
+- **`register_bridge`** / `bridges` i `worldgen.json`: brutyper som hovedveiene bygger der de bestiller en bru ([[docs/Bruer|Bruer]]). Valg: `roads`, `over` (`creek`, `river`, `lake`, `dip`), `min_length`/`max_length`, `min_height`/`max_height`, `priority`. Utseende: `style` (`deck` eller `culvert`), `deck`, `deck_depth`, `rail`, `rail_height`, `pier`, `pier_every`, `pier_width`, `arch`, `arch_depth`, `pipe`, `opening`. Uten en type som passer legges veiens enkle dekke som før. Vannet endres aldri. Høyst 16 per addon.
+- Egenskapen `worldgen_bridges`. Core 0.80.0. Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/bridge_map_test.cpp`.
+
 ## 1.191 (2026-12-22, punkt 513 hovedveier)
 - **`"network": true`** på en vei (`register_road` / `roads`): i `base:regions`-verdener legges veien i verdenskartet etter vannet, mellom landsbyflatene (knutepunktene fra `s.knot`) og stemplenes `road`/`bridge`-punkter, med rutesøk der bratt land og vannkryssing koster mye ([[docs/Veier|Veier]]). Veien bestiller bruer over vann og dype senkninger og tunneler der det er billigere enn å gå over fjellet; 513 legger et enkelt brudekke.
 - Nye felt: `stamps`, `shoulder`, `shoulder_surface`, `ditch`, `max_grade`, `links`, `max_length`, `bridge_span`, `bridge_clearance`, `bridge_cost`, `climb_cost`, `steep_cost`, `tunnel_min`, `tunnel_max`, `tunnel_cost`. Docs lister hvilke felt som virker for hovedveier.

@@ -34,7 +34,7 @@ class Grid:
 
 def soft(v, k): return np.convolve(np.pad(v, k // 2, mode='edge'), np.ones(k) / k, 'valid')
 
-def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, east, groove, flow, seed, east2=None, fan=None, mx=260, mz=300, res=2):
+def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, east, groove, flow, seed, east2=None, fan=None, mx=520, mz=300, res=2):
     """Dal med elv: veggene er faste x-verdier (snitt A-A), elva slynger seg i dalbunnen (kartet)."""
     g = Grid(map_w, map_h, mx, mz, mx, mz, res)
     X, Z = g.X, g.Z
@@ -52,6 +52,7 @@ def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, 
     if east2 is not None and fan is not None:                                         # urvifta: litt annen østside
         eh = eh * (1 - fan) + prof(east2, xs, 1) * fan
     wall = np.where(xs < rx[:, None], wh, eh)
+    wall = 200 * np.tanh(wall / 200)                                                  # fjellet flater ut i stedet for å stige uendelig
     rough = (g.ridged(70, seed + 5) - 0.5) * 0.22 * np.minimum(wall, 90) * S(8, 40, wall) + (g.fbm(24, seed + 9) - 0.5) * 0.08 * wall * S(8, 40, wall)
     wall = np.maximum(wall + rough, 0)
     # fjellmassivet utenfor dalen: kammen bølger (skar og topper), og sidedaler skjærer inn, så det ikke blir rette rygger
@@ -59,7 +60,7 @@ def valley(name, map_w, map_h, px_scale, px0, river_px, floor_n, floor_s, west, 
     wall = wall * (1 + far * (1.25 * (g.fbm(420, seed + 20) - 0.5) + 0.6 * (g.ridged(170, seed + 24) - 0.55)))
     wall = wall + far * (34 * (g.ridged(120, seed + 27) - 0.5) + 10 * (g.ridged(45, seed + 28) - 0.5))
     wob = 150 * (g.fbm(330, seed + 31) - 0.5)                                         # ujevn ytterkant
-    wall = wall * (0.4 + 0.6 * S(0, mx, g.ex + wob)) * S(0, mz, g.ez + wob)      # fjell fortsetter på sidene, dalen åpner seg mot lavland i nord og sør
+    wall = wall * (0.6 + 0.4 * S(0, mx, g.ex + wob)) * S(0, mz, g.ez + wob)      # fjell fortsetter på sidene, dalen åpner seg mot lavland i nord og sør
     h = floor + wall + 0.35 * (g.fbm(60, seed + 13) - 0.5) * S(0, 25, d)
     h -= groove[0] * np.exp(-(d / groove[1]) ** 2)                                    # grunn renne der elva skal gå
     h += 0.012 * np.minimum(d, 100) * S(0, 12, d) * 0                                 # (dalbunnen er flat ellers)
@@ -89,7 +90,7 @@ def build():
     wb = [(0, 124), (20, 116), (40, 91), (80, 34), (100, 15), (118, 5), (145, 2), (157, 0)]
     eb = [(157, 0), (175, 1), (195, 4), (225, 12), (232, 18), (250, 42), (275, 80), (300, 112), (320, 127), (340, 133)]
     eb2 = [(157, 0), (175, 3), (195, 10), (225, 24), (232, 32), (250, 50), (275, 83), (300, 114), (320, 127), (340, 133)]
-    gB0 = Grid(340, 1200, 260, 300, 260, 300, 2)
+    gB0 = Grid(340, 1200, 520, 300, 520, 300, 2)
     fan = np.exp(-(((gB0.Z - 620) / 130) ** 2)) * S(150, 175, gB0.X)                  # urvifta ligger øst for elva ved z 510-750
     gB, hB, rxB, fB = valley('dal_trang', 340, 1200, 1.099, (197, 148), B, 9, 0, wb, eb, (3.0, 11.0), 720, 201, east2=eb2, fan=fan)
     out['dal_trang'] = (gB, hB, rxB, 720, 1.0, 2, 90)
@@ -158,7 +159,7 @@ if __name__ == '__main__':
     ent = []
     shapes = {}
     for sid, (g, h, rx, flow, wgt, lmin, lmax) in build().items():
-        lo, hi = -10.0, 260.0
+        lo, hi = -10.0, 300.0
         links = [{"kind": "water_in", "at": g.pt(float(np.interp(-150, g.Z[:, 0], rx)), -150), "flow": flow},
                  {"kind": "water_out", "at": [round(float((np.interp(g.map_h + 200, g.Z[:, 0], rx) + g.mx) / g.res), 1), g.H - 1]}]
         e = stamp_entry(g, sid, lo, hi, links, wgt, lmin, lmax)

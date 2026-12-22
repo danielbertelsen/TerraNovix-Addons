@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.4.1
+- Steinbru og viadukt har pilarer hver 10. blokk (før 16 og 14), etter PC-testen av bruene: for langt mellom føttene.
+
 ## 0.4.0 (krever API 1.192, core 0.80.0)
 - **Ekte bruer på landeveien** (punkt 514, `bridges` i `worldgen.json`, docs/Bruer.md i core). Core velger typen etter hva brua krysser, lengde og høyde:
   - `culvert`: stikkrenne over bekker (høyst 32 lang og 10 høy), fylling med rør av steinmur og 2 blokker luft over vannet.

@@ -19,6 +19,8 @@ def flate(navn, bunn, tegn=None):
 GATE = (150, 150, 145, 255)
 RED = (200, 40, 30, 255)
 flate("wire", (180, 38, 30, 255))
+flate("insulated", (235, 235, 230, 255), lambda d: d.line([0, 8, 15, 8], fill=(200, 200, 195, 255)))
+flate("bundled", (60, 60, 70, 255), lambda d: [d.line([0, y, 15, y], fill=(90, 90, 100, 255)) for y in (4, 8, 12)])
 flate("tripwire", (220, 220, 210, 255))
 flate("lever", (110, 90, 68, 255))
 flate("lamp", (235, 235, 230, 255), lambda d: d.rectangle([3, 3, 12, 12], outline=(200, 200, 195, 255)))

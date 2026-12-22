@@ -1,5 +1,9 @@
 # Nordic Circuits: endringer
 
+## 0.4.0 (krever API 1.197: ledninger som lyser)
+- Rød ledning heter nå bar ledning, og den lyser mens den fører signal.
+- Forsinkeren går 0,2, 0,4, 0,6, 0,8 og 1,0 s (høyreklikk), og en pinne på plata viser tiden.
+
 ## 0.3.0 (krever API 1.196: blokkdreining opp/ned og eget lager i addonblokker)
 - Knapper, stempel og dispenser kan vende opp og ned (klikk på gulv eller tak). Spak og knapper sitter riktig på alle fire vegger, og stempelhodet følger retningen til stempelet.
 - Dispenseren har eget lager med 9 plasser (høyreklikk, trakt eller bånd) i stedet for å ta fra kista bak seg.

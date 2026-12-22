@@ -152,6 +152,14 @@ func _main() -> void:
 	check("RS nullstilles", await _until(func(): return not out.call("rs_latch")))
 	lv.call("delay", B)
 	check("forsinkeren følger etter", await _until(func(): return out.call("delay")))
+	var dg: Vector3i = gates["delay"]
+	for name in ["delay_2", "delay_3", "delay_4", "delay_5", "delay"]:
+		use(dg)
+		check("høyreklikk gir %s, fortsatt mot nord" % name, await _until(func(): return _name(dg) == M + name + "_rn"))
+	for i in 4:
+		use(dg)
+		await _until(func(): return _name(dg) != M + ("delay" if i == 0 else "delay_%d" % (i + 1)) + "_rn")
+	check("1 s: utgangen lyser fortsatt", await _until(func(): return _name(dg) == M + "delay_5_rn" and out.call("delay")))
 
 	# 5) isolerte ledninger og buntkabel (API 1.195): spak -> rød -> hvit -> bunt -> bunt -> hvit -> lampe; blå av bunten -> lampe
 	var s := Vector3i(X - 4, top, X + 13)

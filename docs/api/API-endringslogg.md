@@ -4,6 +4,11 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.197 (2026-12-22, ledninger som lyser med signal)
+- **`wire.lit`** (0 til 3) i `register_block` med `shape = "wire"`: ledningen tegnes med så mye `emissive` mens den fører signal. Egenskapen `wire_lit`.
+- Rettet: en flateledning som går inn i en tynnere ledning (eller en port) hadde åpen ende.
+- Core 0.85.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/face_wire_test.cpp`.
+
 ## 1.196 (2026-12-22, punkt 525 og 518 blokkdreining)
 - **`rotates` på `shape = "boxes"`** (punkt 525): boksene dreies om midten av cella i de fire variantene (`_rw`, `_rn`, `_re`), og plasseringen velger retning som for terninger og modeller. Før ble ingenting satt (spillet lette etter et skråtak). Knapper, spaker og stempelhoder som skrives mot nordveggen i dreining 0 (forsiden mot sør) sitter riktig på alle vegger.
 - **`up_down = true`** sammen med `rotates` på en terning eller boksblokk (punkt 518): to varianter til, `_ru` (forsiden opp) og `_rd` (forsiden ned). Blokka slik den er skrevet vippes en kvart omdreining om øst-vest-aksen, så baksiden (nord) går ned eller opp. Klikk på et gulv gir forsiden opp, i et tak forsiden ned (`place = "face_away"` motsatt); på en vegg som før. Teksturene `front`, `back`, `top` og `bottom` følger med.

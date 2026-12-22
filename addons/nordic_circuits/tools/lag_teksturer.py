@@ -29,6 +29,7 @@ flate("or_gate", GATE, lambda d: (d.rectangle([2, 6, 5, 8], fill=RED), d.rectang
 flate("not_gate", GATE, lambda d: (d.ellipse([5, 9, 11, 15], outline=(30, 30, 30, 255))))
 flate("rs_latch", GATE, lambda d: (d.rectangle([1, 3, 4, 6], fill=(40, 160, 40, 255)), d.rectangle([11, 3, 14, 6], fill=(40, 40, 160, 255))))
 flate("delay", GATE, lambda d: (d.rectangle([6, 4, 10, 7], fill=(230, 200, 60, 255))))
+flate("delay_pin", (230, 60, 40, 255))
 flate("piston_side", (120, 120, 118, 255), lambda d: d.rectangle([0, 0, 15, 4], fill=(160, 120, 70, 255)))
 flate("piston_front", (160, 120, 70, 255), lambda d: d.rectangle([6, 6, 9, 9], fill=(90, 90, 90, 255)))
 flate("piston_back", (110, 110, 108, 255))

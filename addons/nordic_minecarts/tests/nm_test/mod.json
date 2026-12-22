@@ -1,0 +1,2 @@
+{ "format": 1, "id": "nm_test", "name": "nm test", "version": "0.0.1", "api": "1.187", "runtime": "lua", "main": "main.lua",
+  "depends": [ "base", "nordic_minecarts" ], "requires": [ "curves", "subgrids", "subgrid_paths" ], "permissions": [ "world.edit", "players.items" ] }

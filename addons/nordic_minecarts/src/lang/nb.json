@@ -1,0 +1,8 @@
+{ "format": 1, "locale": "nb", "strings": {
+  "itemcat.nordic_minecarts.rails": "Skinner",
+  "item.nordic_minecarts.rail": "Skinne",
+  "item.nordic_minecarts.rail_tool": "Skinnelegger",
+  "item.nordic_minecarts.wrench": "Skinnenøkkel",
+  "item.nordic_minecarts.minecart": "Gruvevogn",
+  "block.nordic_minecarts.cart": "Gruvevogn"
+} }

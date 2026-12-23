@@ -39,7 +39,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Verdensgenerering: terreng, biomer, malm, strukturer, veier | [[docs/Moddutvikling\|Moddutvikling]] | 1.0, 1.51 | `worldgen`, `worldgen_road_decor` | F08, F09, F10, F13 |
 | Bestilte deler: `on_demand`, bestilling og skjulte oppskrifter | [[docs/Bestilte-deler\|Bestilte deler]] | 1.106 | `item_orders`, `empty_tags` | F31 |
 | Finne genererte strukturer (landsbyer, hvelv) | [[docs/Strukturer-fra-Lua\|Strukturer fra Lua]] | 1.116 | `structure_find` | F10 |
-| Huler fra addons | [[docs/Huler-fra-addons\|Huler fra addons]] | 1.45, 1.108 | `worldgen_caves`, `cave_lakes`, `cave_decor`, `cave_structures` | F08 |
+| Huler fra addons | [[docs/Huler-fra-addons\|Huler fra addons]] | 1.45, 1.108, 1.199 | `worldgen_caves`, `cave_lakes`, `cave_decor`, `cave_structures`, `cave_looks` | F08 |
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
 | Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86, 1.118 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen` | F07, F49 |
@@ -404,6 +404,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.196 | Blokkdreining: `rotates` virker på `shape = "boxes"` (knapper, spaker), og `up_down = true` gir `_ru`/`_rd` (forsiden opp og ned) for terninger og boksblokker, også for nett- og signalnoder og maskiner (punkt 525 og 518, [[docs/Blokkmodeller\|Blokkmodeller]]) |
 | 1.197 | `wire.lit` (0–3): en flateledning lyser av seg selv (`emissive`) mens den fører signal ([[docs/Flateledninger\|Flateledninger]]) |
 | 1.198 | Tunneltyper for hovedveiene: `register_tunnel` / `tunnels` i worldgen.json (høyde, foring mot væske, portal, lamper; punkt 515, [[docs/Tunneler\|Tunneler]]) |
+| 1.199 | Utseende på generatorens egne huler: `register_cave` med `shape = "look"` (gulv, tak, vegg, pynt etter biom); huletall i `terrain_profile.caves` (punkt 459, [[docs/Huler\|Huler]]) |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

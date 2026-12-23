@@ -5,7 +5,7 @@
 - andelen av landet per biom (tre frø): ingen av biomene er nesten borte, ingen tar for mye, og grunnspillets tundra, ørken, skog og fjelltopper er erstattet;
 - at vidda finnes også med årstider på (da lager generatoren ingen tundra);
 - at valgene virker (vidde av gir tundra tilbake, ørkenvalget av gir ørken);
-- at hver hule lager noe (marmor, is, vann, mer hulrom) og ingenting når valget er av;
+- at hver hule lager noe (marmor, is, røtter, grus, hulemose) og ingenting når valget er av;
 - at pynten står riktig (istapp og røtter under fast tak, dryppstein inntil fast stein, hulemose med luft eller pynt over);
 - at trollskatten (kiste) og bjørnehiet finnes i hulene;
 - (0.7.0) at alle nye blokker, trær, flora, bergarter og vannplanter finnes i riktige biomer, og at valget «Vannplanter» av gir ingen;

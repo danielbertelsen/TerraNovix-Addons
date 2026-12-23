@@ -107,7 +107,7 @@ int main(int argc, char **argv) {
 		CHECK_MSG(sum["base:tundra"] == 0, "tundra med årstider");
 	}
 
-	// Huler: tell blokker i 3 x 3 chunker (y 0..447) rundt et sted, med valget på og av.
+	// Huler (0.11.0: utseende på kjernens egne huler): tell blokker i 3 x 3 chunker (y 0..447) rundt et sted, med valget på og av.
 	const auto count_at = [&](VkWorld &w, int x, int z, const std::string &block) {
 		const Region r = make_region(w.gen(), floor_div(x, CHUNK_SIZE) - 1, floor_div(z, CHUNK_SIZE) - 1, 3, 3, 14, 0, true);
 		return count_block(r, w.s->id(block));
@@ -119,8 +119,10 @@ int main(int argc, char **argv) {
 	const std::vector<CaveCase> cases = {
 		{ "nordic_biomes_cave_karst", "nordic_biomes:marble", { N("pine_heath"), N("bilberry_spruce_forest"), N("oak_grove") } },
 		{ "nordic_biomes_cave_ice", "base:ice", { N("highlands") } },
-		{ "nordic_biomes_cave_bog_spring", "base:water", { N("bog") } },
+		{ "nordic_biomes_cave_bog_spring", "nordic_biomes:hanging_roots", { N("bog") } },
 		{ "nordic_biomes_cave_roots", "nordic_biomes:hanging_roots", { N("pine_heath"), N("bilberry_spruce_forest"), N("oak_grove") } },
+		{ "nordic_biomes_cave_mountain_hall", "base:gravel", { N("highlands") } },
+		{ "nordic_biomes_cave_giant_hall", "nordic_biomes:cave_moss", { N("vidda"), N("bog") } },
 	};
 	std::printf("huler\n");
 	for (const CaveCase &c : cases) {
@@ -134,32 +136,6 @@ int main(int argc, char **argv) {
 		std::printf("  %-32s %s: på %ld, av %ld\n", c.option, c.block, on, off);
 		CHECK_MSG(on > off + 200, std::string(c.option) + " lager ingenting");
 	}
-	// Hallene (bergsal, jotunsal): mer hulrom under bakken med valget på.
-	// Jotunsalene er store og sjeldne, så de trenger flere steder enn bergsalene for å gi et stabilt tall.
-	for (const auto &[opt, biomes, y0, y1, seeds] : std::vector<std::tuple<std::string, std::vector<std::string>, int, int, uint32_t>>{
-				 { "nordic_biomes_cave_mountain_hall", { N("highlands") }, 140, 300, 4 },
-				 { "nordic_biomes_cave_giant_hall", { N("pine_heath"), N("vidda"), N("bog"), N("bilberry_spruce_forest") }, 50, 118, 10 } }) {
-		long on = 0, off = 0;
-		for (uint32_t seed = 1; seed <= seeds; seed++) {
-			VkWorld a = make(game, addon, seed), b = make(game, addon, seed, { { opt, false } });
-			int x, z;
-			if (!find_spot(a.gen(), biomes, x, z)) continue;
-			const int ccx = floor_div(x, CHUNK_SIZE), ccz = floor_div(z, CHUNK_SIZE), ny = (y1 + CHUNK_SIZE) / CHUNK_SIZE;
-			for (VkWorld *w : { &a, &b }) {
-				const Region r = make_region(w->gen(), ccx - 3, ccz - 3, 7, 7, ny, 0, true);
-				long n = 0;
-				for (int wz = (ccz - 3) * 32; wz < (ccz + 4) * 32; wz += 2)
-					for (int wx = (ccx - 3) * 32; wx < (ccx + 4) * 32; wx += 2) {
-						const int top = std::min(y1, w->gen().sample(wx, wz).height - 2); // bare under bakken
-						for (int y = y0; y <= top; y++) n += region_get(r, wx, y, wz) == AIR;
-					}
-				(w == &a ? on : off) += n;
-			}
-		}
-		std::printf("  %-32s hulrom: på %ld, av %ld\n", opt.c_str(), on, off);
-		CHECK_MSG(on > off + off / 10, opt + " gir lite ekstra hulrom");
-	}
-
 	std::printf("hulepynt\n");
 	{
 		long icicles = 0, roots = 0, drip = 0, moss = 0, bad = 0;

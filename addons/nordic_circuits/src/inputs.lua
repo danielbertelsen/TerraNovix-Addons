@@ -13,7 +13,7 @@ local LEVER_OFF = { { 0.3, 0.25, 0, 0.7, 0.75, 0.125 }, { 0.44, 0.2, 0.125, 0.56
 local LEVER_ON = { { 0.3, 0.25, 0, 0.7, 0.75, 0.125 }, { 0.44, 0.5, 0.125, 0.56, 0.8, 0.5 } }
 for _, v in ipairs({ { "lever", LEVER_OFF, true }, { "lever_on", LEVER_ON, false } }) do
   tnx.register_block({ id = M .. v[1], shape = "boxes", boxes = v[2], rotates = true, hardness = 0.5, sound = "wood",
-    color = "#6b5a44", category = C, placeable = v[3], drops = { { item = M .. "lever" } }, textures = { all = M .. "lever" } })
+    color = "#6b5a44", category = C, interact = "mod", placeable = v[3], drops = { { item = M .. "lever" } }, textures = { all = M .. "lever" } })
   emitter(M .. v[1])
 end
 
@@ -22,7 +22,7 @@ local BUTTON_TIME = { stone_button = 1.0, wood_button = 1.5 }
 for _, b in ipairs({ { "stone_button", "base:stone", "stone" }, { "wood_button", "base:oak_planks", "wood" } }) do
   for _, on in ipairs({ false, true }) do
     tnx.register_block({ id = M .. b[1] .. (on and "_on" or ""), shape = "boxes", rotates = true, up_down = true, hardness = 0.5, sound = b[3],
-      boxes = { { 0.35, 0.4, 0, 0.65, 0.6, on and 0.0625 or 0.125 } }, category = C, placeable = not on,
+      boxes = { { 0.35, 0.4, 0, 0.65, 0.6, on and 0.0625 or 0.125 } }, category = C, interact = "mod", placeable = not on,
       drops = { { item = M .. b[1] } }, textures = { all = b[2] } })
     emitter(M .. b[1] .. (on and "_on" or ""))
   end

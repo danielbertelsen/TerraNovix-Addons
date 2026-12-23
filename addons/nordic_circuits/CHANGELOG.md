@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.4.1
+- Høyreklikk på spak, knapp og forsinker med en blokk i hånda setter ikke lenger blokken oppå (snik + høyreklikk bygger som før).
+
 ## 0.4.0 (krever API 1.197: ledninger som lyser)
 - Rød ledning heter nå bar ledning, og den lyser mens den fører signal.
 - Forsinkeren går 0,2, 0,4, 0,6, 0,8 og 1,0 s (høyreklikk), og en pinne på plata viser tiden.

@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_ores",
   "name": "Nordic Ores",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
   "category": "world",
   "api": "1.181",
@@ -10,6 +10,9 @@
   "main": "main.lua",
   "depends": [
     "base"
+  ],
+  "optional_depends": [
+    "nordic_biomes"
   ],
   "permissions": [
     "world.edit",

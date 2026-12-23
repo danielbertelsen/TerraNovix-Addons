@@ -9,8 +9,15 @@
       "lake": { "width_min": 12, "width_max": 42, "depth_min": 2, "depth_max": 6, "bank_min": 4, "bank_max": 12, "rim": 1, "wall": 0 }
     },
     "_kommentar_caves": "Punkt 459: hulene i den nye generatoren (docs/Huler.md). large, small og entrances = store haller (høyst 4), små rom (høyst 40) og innganger (høyst 8) per region på 512 x 512 blokker i snitt; size = størrelsen på de store hallene (0.6-1.6); links = sjansen per side for en gang inn i naboregionen (over ca. 0.45 henger nesten hele landet sammen); loops = sjansen for en ekstra gang mellom to nære rom.",
-    "caves": { "large": 3, "small": 20, "entrances": 3, "size": 1, "links": 0.35, "loops": 0.35 }
+    "caves": { "large": 3, "small": 20, "entrances": 3, "size": 1, "links": 0.35, "loops": 0.35, "places": 0.5 },
+    "_kommentar_rocks": "Punkt 459 steg 4: bergartene i den nye generatoren (docs/Bergarter.md). layers = andelen av lagene som er en annen bergart enn stein; thickness = hvor tykt et lag er i snitt; fold = hvor mye lagene bukter seg opp og ned (blokker); zones = andelen av rutene på zone_size blokker som har en kuppel av en bergart nedenfra. layers og zones 0 = bare stein.",
+    "rocks": { "layers": 0.5, "thickness": 11, "fold": 45, "zones": 0.3, "zone_size": 340 }
   },
+  "rocks": [
+    { "block": "base:slate", "shape": "layer", "weight": 10, "y_min": 60, "y_max": 512, "ores": { "base:coal_ore": 1.8, "base:gold_ore": 1.4, "base:iron_ore": 0.8 } },
+    { "block": "base:basalt", "shape": "layer", "weight": 4, "y_min": 60, "y_max": 280, "ores": { "base:iron_ore": 1.8, "base:copper_ore": 1.6, "base:coal_ore": 0.2 } },
+    { "block": "base:granite", "shape": "zone", "weight": 10, "y_min": 0, "y_max": 340, "deepstone": true, "ores": { "base:gold_ore": 2, "base:iron_ore": 0.7, "base:coal_ore": 0.2 } }
+  ],
   "biome_roles": {
     "plains": { "id": "base:plains", "tags": ["temperate", "grassland", "open"] },
     "forest": { "id": "base:forest", "tags": ["temperate", "forest"] },

@@ -6,9 +6,9 @@
     "base:logs": ["base:oak_log", "base:spruce_log", "base:birch_log", "base:pine_log"],
     "base:leaves": ["base:oak_leaves", "base:spruce_needles", "base:birch_leaves", "base:pine_needles", "base:bush_leaves"],
     "base:sticks": ["base:stick"],
-    "base:stone_tool_material": ["base:stone", "base:granite", "base:slate"],
-    "base:building_stone": ["base:stone", "base:granite", "base:slate"],
-    "base:rocks": ["base:stone", "base:granite", "base:slate", "base:pebble"],
+    "base:stone_tool_material": ["base:stone", "base:granite", "base:slate", "base:basalt"],
+    "base:building_stone": ["base:stone", "base:granite", "base:slate", "base:basalt"],
+    "base:rocks": ["base:stone", "base:granite", "base:slate", "base:basalt", "base:pebble"],
     "base:fuel_wood": ["#base:logs", "#base:planks", "base:stick"],
     "base:ingots": ["base:copper_ingot", "base:iron_ingot", "base:gold_ingot"],
     "base:ores": ["base:coal_ore", "base:copper_ore", "base:iron_ore", "base:gold_ore", "base:diamond_ore"]

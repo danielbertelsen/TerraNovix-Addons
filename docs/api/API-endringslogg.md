@@ -4,6 +4,18 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.202 (2026-12-23, punkt 459 bergarter)
+- **`register_rock`** / `rocks` i `worldgen.json`: bergarter i lag (`shape = "layer"`) eller soner (`"zone"`) med vekt, høyde og `ores` (hvor mye det er av hver malm i bergarten) ([[docs/Bergarter|Bergarter]]). Lag, soner og `ores` gjelder `base:regions`; i andre verdenstyper blir bergarten klumper i steinen. Høyst 32 per addon.
+- Malm og bassenger som kan erstatte `base:stone` (standard for `replaces`), kan også ligge i bergartene.
+- Nye tall i `terrain_profile`: `rocks.layers`, `rocks.thickness`, `rocks.fold`, `rocks.zones` og `rocks.zone_size`.
+- Egenskapen `worldgen_rocks`. Core 0.91.0. Ingen brudd, ingen ny protokoll, regionkartet uendret; huler, jord og vann er de samme. Test: `native/bench/rocks_test.cpp`.
+
+## 1.200 (2026-12-23, punkt 459 underjordiske steder)
+- **`placement.where = "place"`** med `place = { parts, ends, size, weight }` i `register_structure`: et sted under bakken satt sammen av deler som møtes i dører ([[docs/Underjordiske-steder|Underjordiske steder]]). Dørene er markører av typen `door`, og hoveddelen har markøren `entrance`. Bare i `base:regions`: huleplanen gir stedet plass og fører en gang til inngangen.
+- Nytt tall i `terrain_profile`: `caves.places` (0 til 2, standard 0.5).
+- `structures.find` gir `kind = "place"`.
+- Egenskapen `worldgen_places`. Core 0.89.0. Ingen brudd, ingen ny protokoll, regionkartet uendret; verdener uten et slikt sted får samme huler som før. Test: `native/bench/place_test.cpp`.
+
 ## 1.199 (2026-12-23, punkt 459 huler)
 - **`shape = "look"`** i `register_cave` / `caves`: hogger ingenting, men kler hulene generatoren lager selv, med `floor`, `ceiling`, `wall` og `decor` etter biom og høyde ([[docs/Huler-fra-addons|Huler fra addons]]). Den første som passer, vinner.
 - Verdener av typen `base:regions` har nye, planlagte huler ([[docs/Huler|Huler]]) i stedet for støyhulene. Nye tall i `terrain_profile`: `caves.large`, `caves.small`, `caves.entrances`, `caves.size`, `caves.links` og `caves.loops`. `caves.tunnel`, `caves.hall_threshold` og `caves.lava_threshold` gjelder nå bare de andre verdenstypene.

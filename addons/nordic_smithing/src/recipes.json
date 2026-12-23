@@ -10,7 +10,7 @@
           "count": 2
         },
         {
-          "item": "base:stone",
+          "item": "#base:building_stone",
           "count": 2
         }
       ],
@@ -218,7 +218,7 @@
       "station": "base:workbench",
       "ingredients": [
         {
-          "item": "base:stone",
+          "item": "#base:building_stone",
           "count": 4
         },
         {

@@ -513,6 +513,8 @@ save("plants", "water_lily", plant(draw_water_lily))
 save("plants", "seagrass", plant(draw_seagrass))
 save("blocks", "ivy", plant(draw_ivy))
 for rid, en, nb, col, hard, pat in ROCKS:
+    if rid == "limestone":
+        continue  # laget av basens steintekstur (0.13.0)
     save("blocks", rid, noise_tile(col, 0.08, pat))
 save("blocks", "coarse_dirt", noise_tile("#7a5c44", 0.12, "stones"))
 save("blocks", "packed_ice", noise_tile("#a8c9e8", 0.06, "ice"))
@@ -646,11 +648,7 @@ for b in wj["biomes"]:
     tot = sum(p["per256"] for p in b.get("plants", []))
     assert tot <= 255, (key, tot)
     assert sum(s["per256"] for s in b.get("speckle", [])) <= 255, key
-GEN_ORES = [
-    {"block": M + "gneiss", "y_min": 20, "y_max": 260, "attempts": 5, "size_min": 14, "size_max": 40},
-    {"block": M + "gabbro", "y_min": 10, "y_max": 200, "attempts": 3, "size_min": 12, "size_max": 32},
-    {"block": M + "tuff", "y_min": 40, "y_max": 200, "attempts": 3, "size_min": 10, "size_max": 28},
-    {"block": M + "limestone", "y_min": 50, "y_max": 170, "attempts": 4, "size_min": 14, "size_max": 36},
+GEN_ORES = [  # gneis, gabbro, tuff og kalkstein ligger i "rocks" i worldgen.json (0.13.0)
     {"block": M + "packed_ice", "y_min": 150, "y_max": 330, "attempts": 3, "size_min": 8, "size_max": 20},
     {"block": M + "blue_ice", "y_min": 190, "y_max": 340, "attempts": 2, "size_min": 5, "size_max": 12},
 ]

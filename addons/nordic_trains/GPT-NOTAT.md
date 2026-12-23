@@ -14,6 +14,7 @@
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
 
 **Må huskes**
+- `subgrids.spawn` med `yaw` dreier blokkene i malen, ikke kjøretøyet: lokal +x følger da ikke nesa. Vogner settes derfor ut med yaw 0 og flyttes på plass med `teleport` og `follow`.
 - Ruta må legges på nytt under **samme bane-id** og `follow` kalles med ny `at` i samme hendelse. En ny id stabler vognene oppå hverandre.
 - En rute skal aldri gå over samme spor to ganger, ellers finner kjernen feil plass til en nykoblet vogn (sløyfer).
 - `subgrids.follow` med `stop_at` bak kjøretøyet stopper ikke. Derfor `halt` når det er fritt mindre enn 0,05 blokker.

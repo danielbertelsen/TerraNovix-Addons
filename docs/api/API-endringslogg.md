@@ -2,7 +2,7 @@
 
 Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons, deldelen når vi bare legger til. Skriv hver API-endring her.
 
-Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
+Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
 ## 1.202 (2026-12-23, punkt 459 bergarter)
 - **`register_rock`** / `rocks` i `worldgen.json`: bergarter i lag (`shape = "layer"`) eller soner (`"zone"`) med vekt, høyde og `ores` (hvor mye det er av hver malm i bergarten) ([[docs/Bergarter|Bergarter]]). Lag, soner og `ores` gjelder `base:regions`; i andre verdenstyper blir bergarten klumper i steinen. Høyst 32 per addon.

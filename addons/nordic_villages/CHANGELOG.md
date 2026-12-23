@@ -1,5 +1,10 @@
 # Nordic Villages: endringer
 
+## 0.5.0 (krever API 1.198, core 0.86.0)
+- **Tunnelportal på landeveien** (punkt 534): der veien går i tunnel, står det en torvportal ved hver ende (grov stein med mose, granraft, torvtak og vindskier i eik, fakler). Egen utgave for 45 grader. Tunneltypen heter `turf_tunnel` (5 høy, stein mot væske, fakler hver 12. blokk). Bare base-blokker.
+- Portalen lages av `tools/portal.py` (kjør den etter endringer i designet).
+- Veien svinger ikke inn mot portalen ennå (punkt 535 i core), så portalen kan stå opptil 22,5 grader skjevt på veien.
+
 ## 0.4.1
 - Steinbru og viadukt har pilarer hver 10. blokk (før 16 og 14), etter PC-testen av bruene: for langt mellom føttene.
 

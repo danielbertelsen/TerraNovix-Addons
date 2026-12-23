@@ -4,6 +4,10 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.198 (2026-12-22, punkt 515 tunneler)
+- **`register_tunnel`** / `tunnels` i `worldgen.json`: tunneltyper som hovedveiene hogger ut der de bestiller en tunnel ([[docs/Tunneler|Tunneler]]). Valg: `roads`, `min_length`/`max_length`, `priority`. Utseende: `height` (3–8), `wall` (foring mot væske), `portal` (ring rundt åpningen), `lamp`, `lamp_every`, `portal_out`/`portal_in` (munningen: en boks ut av og inn i fjellet, standard cores enkle boks), `portal_structure`/`portal_structure_diagonal` (en ferdig bygd portal fra en struktur). Uten en type som passer hogges en tunnel 4 høy med veiens `base`. Væske slipper aldri inn; huler som krysses står åpne. Høyst 16 per addon.
+- Egenskapen `worldgen_tunnels`. Core 0.86.0. Boringene holder seg unna vann ved endene (litt færre tunneler enn før). Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/tunnel_map_test.cpp`.
+
 ## 1.197 (2026-12-22, ledninger som lyser med signal)
 - **`wire.lit`** (0 til 3) i `register_block` med `shape = "wire"`: ledningen tegnes med så mye `emissive` mens den fører signal. Egenskapen `wire_lit`.
 - Rettet: en flateledning som går inn i en tynnere ledning (eller en port) hadde åpen ende.
@@ -26,7 +30,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **`storage = { slots }`** på `register_block` (1–108 plasser): blokka er en kiste med så mange plasser, med kistevindu, lagring, flerspiller og `containers.*` ([[docs/Kister-og-gjenstander-pa-bakken|Kister og gjenstander på bakken]]). Kan ikke brukes sammen med `shape = "wire"`/`"fluid"` eller en annen `interact` enn `"chest"`. Core 0.82.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/storage_test.cpp`, `game/tools/test_storage_block.gd`.
 
 ## 1.193 (2026-12-22, punkt 523 skinner med kurveverktøyet)
-- **`curve_tool`** får `center` (frie ender midt i blokka), `radius = { min, max, default }` (rett strekk + sirkelbue + rett strekk, frie ender langs aksene, musehjulet endrer radiusen) og `split` (sporveksel: en ende midt på en kurve med samme profil deler den) ([[docs/Kurver|Kurver]]). `curve_placed`/`before_curve_place` får `radius`, `split_from` og `split_to`. Ny melding `curve_tool.too_tight`.
+- **`curve_tool`** får `center` (frie ender midt i blokka), `radius = { min, max, default }` (rette strekk og sirkelbuer i alle vinkler (punkt 533, core 0.86.1), musehjulet endrer radiusen) og `split` (sporveksel: en ende midt på en kurve med samme profil deler den) ([[docs/Kurver|Kurver]]). `curve_placed`/`before_curve_place` får `radius`, `split_from` og `split_to`. Ny melding `curve_tool.too_tight`.
 - **`curves.at_point(x, y, z)`**: kurvene med en ende i samme blokk, med retningen inn i kurven.
 - Spillet sender nå punktene spilleren siktet på (ikke de festede); serveren fester selv som før. Core 0.81.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/curve_rail_test.cpp`.
 

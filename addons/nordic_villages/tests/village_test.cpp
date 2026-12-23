@@ -4,6 +4,9 @@
 //
 //   tests/kjor_tester.sh <terranovix-checkout>
 #include "gen_test_util.h"
+#include "core/regionmap.h"
+#include "core/worldmap.h"
+#include "core/mod/world/worldgen_spec.h"
 
 #include <fstream>
 #include <set>
@@ -82,10 +85,50 @@ static void run(bool with_bb) {
 	CHECK(with_bb ? roofs > 20 : roofs == 0);
 }
 
+// The tunnel portal (turf roof) in a base:regions world: the tunnel type loads with both structures, and the chunks at a tunnel
+// mouth hold the portal while the road through it stays open.
+static void run_portal() {
+	std::printf("tunnel portal\n");
+	const std::string wg = slurp(ROOT + "/addons/nordic_villages/src/worldgen.json");
+	std::vector<std::string> base_ids;
+	for (const std::string &i : ids_of(wg, "base")) base_ids.push_back(i);
+	Setup s;
+	s.ts.world_type = REGION_WORLD_TYPE;
+	s.build({ villages() }, 1643506164u, base_ids);
+	CHECK_MSG(s.loaded("nordic_villages"), s.why("nordic_villages"));
+	for (const std::string &w : s.warnings) CHECK_MSG(w.find("tunnel") == std::string::npos, w);
+	CHECK(s.gen->settings().tunnels.size() == 1);
+	CHECK(s.gen->settings().tunnels[0].portal_tmpl >= 0 && s.gen->settings().tunnels[0].portal_tmpl_diagonal >= 0);
+	const WorldMap &W = s.gen->region_cache()->world(*s.gen);
+	const BlockId eave = s.id("base:spruce_planks");
+	int looked = 0, with_portal = 0, blocked = 0;
+	for (const RoadOrder &o : W.tunnels) {
+		if (o.type < 0 || o.supports.size() != 2) continue;
+		const int x0 = int(std::floor(std::min(o.x0, o.x1))) - 16, x1 = int(std::floor(std::max(o.x0, o.x1))) + 16;
+		const int z0 = int(std::floor(std::min(o.z0, o.z1))) - 16, z1 = int(std::floor(std::max(o.z0, o.z1))) + 16;
+		const int cx = floor_div(x0, CHUNK_SIZE), cz = floor_div(z0, CHUNK_SIZE);
+		const Region r = make_region(*s.gen, cx, cz, floor_div(x1, CHUNK_SIZE) - cx + 1, floor_div(z1, CHUNK_SIZE) - cz + 1, s.gen->settings().height_chunks, 0, true);
+		looked++;
+		with_portal += count_block(r, eave) > 100;
+		// the road stays open from mouth to mouth: two blocks of air above the gravel along the middle
+		const float dx = (o.x1 - o.x0) / o.length, dz = (o.z1 - o.z0) / o.length;
+		for (float u = 2.0f; u < o.length - 2.0f; u += 1.0f) {
+			const int x = int(std::floor(o.x0 + dx * u)), z = int(std::floor(o.z0 + dz * u));
+			const int y = s.gen->settings().sea_level + int(std::floor(o.y0 + (o.y1 - o.y0) * u / o.length));
+			blocked += region_get(r, x, y, z) != AIR && region_get(r, x, y + 1, z) != AIR;
+		}
+		if (looked >= 6) break;
+	}
+	std::printf("  tunnels %zu, looked at %d, with a portal %d, blocked road cells %d\n", W.tunnels.size(), looked, with_portal, blocked);
+	CHECK(looked > 0 && with_portal == looked);
+	CHECK(blocked == 0);
+}
+
 int main(int argc, char **argv) {
 	ROOT = argc > 1 ? argv[1] : ".";
 	run(true);
 	run(false);
+	run_portal();
 	if (failures) std::printf("%d FEIL\n", failures);
 	else std::printf("OK\n");
 	return failures ? 1 : 0;

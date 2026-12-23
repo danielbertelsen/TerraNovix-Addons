@@ -403,6 +403,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.180 | Spillerens egen modus: `mode` i `players.list()` og `entities.get` (`creative`/`survival`, også etter `gamemode`) |
 | 1.196 | Blokkdreining: `rotates` virker på `shape = "boxes"` (knapper, spaker), og `up_down = true` gir `_ru`/`_rd` (forsiden opp og ned) for terninger og boksblokker, også for nett- og signalnoder og maskiner (punkt 525 og 518, [[docs/Blokkmodeller\|Blokkmodeller]]) |
 | 1.197 | `wire.lit` (0–3): en flateledning lyser av seg selv (`emissive`) mens den fører signal ([[docs/Flateledninger\|Flateledninger]]) |
+| 1.198 | Tunneltyper for hovedveiene: `register_tunnel` / `tunnels` i worldgen.json (høyde, foring mot væske, portal, lamper; punkt 515, [[docs/Tunneler\|Tunneler]]) |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

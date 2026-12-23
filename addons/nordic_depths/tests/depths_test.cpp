@@ -1,6 +1,6 @@
 // Nordic Depths: every place of the addon, put together by the real engine (no Godot). For each main piece and some seeds: it is made,
 // the great chest is there once, nothing but the entrance opens into the rock, and every floor larger than a corner is reached on foot
-// (one block up or down per step, ladders climbed). A part that fails is named.
+// (one block up or down per step, ladders climbed), and no lantern or torch is in the air. A part that fails is named.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>
 //   depths_test <addon repo> <core> world <seed> <regions> [other addons ...]                    (real land, see world())
@@ -163,6 +163,7 @@ struct Place {
 					if (g.get(p[0], p[1] + (up < 0 ? -1 : 0), p[2]) == ladder && free(p[0], p[1] + up, p[2])) go({ p[0], p[1] + up, p[2] });
 			}
 		};
+		const BlockId lantern = s.id("nordic_depths:hanging_lantern"), torch = s.id("base:torch");
 		go({ L.x, L.y, L.z });
 		CHECK(stands(q[0]));
 		spread(0);
@@ -170,6 +171,11 @@ struct Place {
 			for (int z = g.b.z0; z <= g.b.z1; z++)
 				for (int x = g.b.x0; x <= g.b.x1; x++) {
 					const int pc = g.piece(x, y, z);
+					const BlockId light = g.get(x, y, z);
+					if (light != AIR && (light == lantern && g.get(x, y + 1, z) == AIR || light == torch && g.get(x, y - 1, z) == AIR)) {
+						const std::string who = pc < 0 ? "?" : tmpl(L.pieces[size_t(pc)].tmpl).id;
+						if (!told[kind(who) + " light"]++) CHECK_MSG(false, who + " has a lantern or a torch in the air in " + name);
+					}
 					if (free(x, y, z))
 						for (int d = 0; d < 6; d++) {
 							const int ex = x + (d == 0) - (d == 1), ey = y + (d == 2) - (d == 3), ez = z + (d == 4) - (d == 5);

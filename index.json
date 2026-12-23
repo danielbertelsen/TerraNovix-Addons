@@ -174,10 +174,10 @@
         "nordic_building_blocks"
       ],
       "permissions": [],
-      "size": 58298,
+      "size": 58310,
       "url": "releases/nordic_depths/nordic_depths-0.1.0.zip",
-      "sha256": "95a6b90f99a4decd163a36a2e93f45f70d2a9ded1d08efd82276d96990069d73",
-      "validated_api": "1.202",
+      "sha256": "edfa55634121676fa9a0034007dcf0748215f567fae248fe976e993d8a4be1fd",
+      "validated_api": "1.203",
       "versions": [
         "0.1.0"
       ]

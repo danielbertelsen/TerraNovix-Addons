@@ -138,14 +138,15 @@ int main(int argc, char **argv) {
 	}
 	std::printf("hulepynt\n");
 	{
-		long icicles = 0, roots = 0, drip = 0, moss = 0, bad = 0;
+		long icicles = 0, roots = 0, drip = 0, moss = 0, bad = 0, lights[4] = {};
 		for (uint32_t seed = 1; seed <= 3; seed++) {
 			VkWorld w = make(game, addon, seed);
 			const Setup &s = *w.s;
 			const BlockId icicle = s.id(N("icicle")), root = s.id(N("hanging_roots")), dripstone = s.id(N("dripstone")),
 						  cmoss = s.id(N("cave_moss")), water = s.id("base:water"), lava = s.id("base:lava");
-			const auto solid = [&](BlockId id) { return id != AIR && id != water && id != lava && id != icicle && id != root && id != dripstone; };
-			const std::set<BlockId> on_moss = { AIR, cmoss, root, dripstone, s.id("base:pebbles"), s.id("base:twig"), s.id("base:fern") };
+			const BlockId glow[4] = { s.id(N("glow_mushroom")), s.id(N("glow_lichen")), s.id(N("cave_crystal")), s.id(N("cave_crystal_hanging")) };
+			const auto solid = [&](BlockId id) { return id != AIR && id != water && id != lava && id != icicle && id != root && id != dripstone && !std::count(glow, glow + 4, id); };
+			const std::set<BlockId> on_moss = { AIR, glow[0], glow[1], glow[2], glow[3], cmoss, root, dripstone, s.id("base:pebbles"), s.id("base:twig"), s.id("base:fern") };
 			for (const auto &biomes : { std::vector<std::string>{ N("highlands") }, std::vector<std::string>{ N("pine_heath"), N("oak_grove"), N("bilberry_spruce_forest") } }) {
 				int x, z;
 				if (!find_spot(w.gen(), biomes, x, z)) continue;
@@ -162,7 +163,10 @@ int main(int argc, char **argv) {
 							else if (b == root) roots++, ok = up != AIR && up != water && up != lava && up != root;
 							else if (b == dripstone) drip++, ok = solid(up) || solid(down);
 							else if (b == cmoss) moss++, ok = on_moss.count(up) > 0;
-							else continue;
+							else if (const auto g = std::find(glow, glow + 4, b); g != glow + 4) { // lyssopp og gulvkrystall står, lav og takkrystall henger
+								const int i = int(g - glow);
+								lights[i]++, ok = solid(i == 0 || i == 2 ? down : up);
+							} else continue;
 							if (!ok && bad++ < 5) std::printf("  feil pynt %s ved (%d,%d,%d), over %s, under %s\n", s.registry.name_of(b).c_str(), wx, y, wz,
 										s.registry.name_of(up).c_str(), s.registry.name_of(down).c_str());
 						}
@@ -170,6 +174,8 @@ int main(int argc, char **argv) {
 		}
 		std::printf("  istapper %ld, røtter %ld, dryppstein %ld, hulemose %ld, feil %ld\n", icicles, roots, drip, moss, bad);
 		CHECK(icicles > 20 && drip > 20 && moss > 20 && roots > 0);
+		std::printf("  lyssopp %ld, lav %ld, krystaller %ld + %ld\n", lights[0], lights[1], lights[2], lights[3]);
+		CHECK(lights[0] > 0 && lights[1] > 0 && lights[2] > 0 && lights[3] > 0);
 		CHECK(bad == 0);
 	}
 

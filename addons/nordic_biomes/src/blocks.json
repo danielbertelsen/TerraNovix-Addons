@@ -1446,6 +1446,128 @@
         "all": "nordic_biomes:blue_ice"
       },
       "category": "natural"
+    },
+    {
+      "id": "nordic_biomes:glow_mushroom",
+      "category": "natural",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#7dffc8",
+      "light": 9,
+      "emissive": 3,
+      "textures": {
+        "all": "nordic_biomes:glow_mushroom"
+      }
+    },
+    {
+      "id": "nordic_biomes:glow_lichen",
+      "category": "natural",
+      "shape": "cross",
+      "transparent": "cutout",
+      "hardness": 0,
+      "color": "#b4f06a",
+      "light": 8,
+      "emissive": 2,
+      "textures": {
+        "all": "nordic_biomes:glow_lichen"
+      }
+    },
+    {
+      "id": "nordic_biomes:cave_crystal",
+      "category": "natural",
+      "shape": "boxes",
+      "color": "#8fd8ff",
+      "hardness": 1.2,
+      "tool": "pickaxe",
+      "sound": "glass",
+      "light": 10,
+      "emissive": 3,
+      "textures": {
+        "all": "nordic_biomes:cave_crystal"
+      },
+      "boxes": [
+        [
+          0.38,
+          0,
+          0.38,
+          0.56,
+          0.75,
+          0.56
+        ],
+        [
+          0.58,
+          0,
+          0.5,
+          0.7,
+          0.45,
+          0.62
+        ],
+        [
+          0.24,
+          0,
+          0.52,
+          0.36,
+          0.34,
+          0.64
+        ],
+        [
+          0.46,
+          0,
+          0.24,
+          0.58,
+          0.28,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "nordic_biomes:cave_crystal_hanging",
+      "category": "natural",
+      "shape": "boxes",
+      "color": "#8fd8ff",
+      "hardness": 1.2,
+      "tool": "pickaxe",
+      "sound": "glass",
+      "light": 10,
+      "emissive": 3,
+      "textures": {
+        "all": "nordic_biomes:cave_crystal"
+      },
+      "boxes": [
+        [
+          0.38,
+          0.25,
+          0.38,
+          0.56,
+          1,
+          0.56
+        ],
+        [
+          0.58,
+          0.55,
+          0.5,
+          0.7,
+          1,
+          0.62
+        ],
+        [
+          0.24,
+          0.66,
+          0.52,
+          0.36,
+          1,
+          0.64
+        ],
+        [
+          0.46,
+          0.72,
+          0.24,
+          0.58,
+          1,
+          0.36
+        ]
+      ]
     }
   ]
 }

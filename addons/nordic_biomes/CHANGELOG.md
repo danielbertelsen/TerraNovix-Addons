@@ -1,5 +1,10 @@
 # Nordic Biomes: endringer
 
+## 0.12.0
+- **Lys i hulene (punkt 538):** lyssopp og lysende lav i hulene under skog, eng og myr, og lyseblå krystaller (på gulv og i tak) i is-, fjell- og marmorhulene. De dypeste hallene har begge deler. `tools/lag_hulelys.py` lager dem; teksturene er plassholdere.
+- **Mosegulvene er sammenhengende** i stedet for tilfeldige ruter av mose og stein.
+- Gjelder bare nytt terreng. Ingen core-endring (API 1.199).
+
 ## 0.11.0
 - **Hulene følger kjernens nye huler (punkt 459, `shape: "look"`, API 1.199).** Addonen hogger ikke lenger egne huler; den kler hulene kjernen lager etter biom og høyde: is i høyfjellet, bergsaler med grus, leire og torv under myra, røtter og hulemose nær overflaten i skog og eng, marmor og dryppstein lenger ned under skogen, og hulemose i dypet. De seks valgene i «Opprett verden» er de samme.
 - Vannet i kildegrottene er borte (det kunne renne ut); kjernen lager innsjøhaller selv.

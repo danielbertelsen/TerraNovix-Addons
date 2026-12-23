@@ -3,6 +3,7 @@
 ## 0.13.0
 - **Bergartene ligger i lag og soner (punkt 459, `rocks`, API 1.202):** kalkstein og tuff er lag som synes som bånd i fjellsider og hulevegger, gneis og gabbro er store kupler som når helt ned i dypsteinen. Før var de små klumper. Hver bergart har mer av noen malmer og mindre av andre.
 - Gneis, gabbro, tuff og kalkstein teller som byggestein og kan brukes til steinverktøy (`#base:building_stone`, `#base:stone_tool_material`, `#base:rocks`).
+- Ny plassholdertekstur for kalkstein (basens stein, lys): den gamle var stripete og lignet treplanker.
 - I den gamle verdenstypen er de klumper i steinen som før.
 - Gjelder bare nytt terreng. Krever core 0.91.0 / API 1.202.
 

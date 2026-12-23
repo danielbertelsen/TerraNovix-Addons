@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-23T14:41:46Z",
+  "generated": "2026-12-23T15:05:48Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -61,9 +61,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1004707,
+      "size": 1007163,
       "url": "releases/nordic_biomes/nordic_biomes-0.13.0.zip",
-      "sha256": "34a6cb4f9ecc4f15cce3fed4ff6f475965a99ace5754eb2e26b0d81c0c2b14cf",
+      "sha256": "0b111aa30861aae22aeeb06993b7b44a32b32ebbbba2eb60212f83ae5e51a4af",
       "validated_api": "1.202",
       "versions": [
         "0.3.7",

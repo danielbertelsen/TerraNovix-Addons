@@ -47,15 +47,16 @@ end
 function C.train(id)
   local g = tnx.subgrids.get(id)
   if not g then return nil end
-  local t = { cars = { id }, has = { [id] = true }, drives = 0, points = {}, front = g.size.x / 2, rear = g.size.x / 2, last = { front = id, rear = id } }
+  local t = { cars = { id }, has = { [id] = true }, drives = 0, points = {}, front = g.size.x / 2, rear = g.size.x / 2, last = { front = { id = id, name = "front" }, rear = { id = id, name = "rear" } } }
   for _, way in ipairs({ "front", "rear" }) do
     local at = C.links(id)[way]
     while at and at.other and not t.has[at.other] do
       local n = at.other
+      local out = at.other_coupler == "front" and "rear" or "front" -- vogna kan stå snudd
       t.cars[#t.cars + 1], t.has[n] = n, true
       t[way] = t[way] + GAP + tnx.subgrids.get(n).size.x
-      t.last[way] = n
-      at = C.links(n)[way]
+      t.last[way] = { id = n, name = out }
+      at = C.links(n)[out]
     end
   end
   for _, c in ipairs(t.cars) do
@@ -145,11 +146,11 @@ end
 local function finish(id, set)
   local g = tnx.subgrids.get(id)
   local axle, mid = B.AXLE[set.length], g.size.z / 2
-  tnx.subgrids.set_collide(id, false) -- til core 543: boksen er ikke dreid, så vogna ville stoppet i svingene
-  tnx.subgrids.set_hit_vehicles(id, false)
   tnx.subgrids.add_coupler(id, "front", { x = g.size.x, y = 1, z = mid, kind = "car" })
   tnx.subgrids.add_coupler(id, "rear", { x = 0, y = 1, z = mid, kind = "car" })
+  tnx.subgrids.set_collide(id, false) -- vannrett i en bakke går boksen ned i bakken; `follow` legger den i helling
   tnx.subgrids.teleport(id, { x = set.x, y = set.y, z = set.z, yaw = set.yaw, pitch = 0, roll = 0 })
+  tnx.subgrids.set_collide(id, true)
   local half = set.length / 2
   local r = Route.build(id, tnx.subgrids.get(id), 1, { ahead = half, behind = half }, nil, 4)
   local function snap(what, d, ax)
@@ -158,8 +159,6 @@ local function finish(id, set)
   snap(id, 0, axle)
   for i, b in pairs(set.bogies) do
     local d = i == 1 and axle or -axle
-    tnx.subgrids.set_collide(b, false)
-    tnx.subgrids.set_hit_vehicles(b, false)
     tnx.subgrids.add_coupler(b, "top", { x = 1.5, y = 1, z = 1.5, kind = "bogie" })
     tnx.subgrids.add_coupler(id, "b" .. i, { x = half + d, y = 1, z = mid, kind = "bogie" })
     snap(b, d, 1)
@@ -255,7 +254,7 @@ local LENGTH_OF = {}
 for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
 
 tnx.on("item_used", function(e)
-  if not e.has_target then return end
+  if not e.has_target or tnx.subgrids.get(e.frame or 0) then return end -- et klikk om bord har vognas egne celler (API 1.204)
   if LENGTH_OF[e.item] then return place_car(e, LENGTH_OF[e.item]) end
   if e.item == M .. "drive_bogie" then return fit_drive(e) end
   if e.item == M .. "wrench" then

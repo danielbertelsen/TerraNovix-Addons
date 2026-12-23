@@ -21,7 +21,7 @@
 - Boksen til et subgrid låses når det settes ut. Rungene i hjørnene må derfor være med i malen.
 - Klikk på blokker på et kjøretøy når ikke addonen (core 548). Derfor taster for sete og kobling, og klikk på bakken ved boggien.
 
-**Kjente grenser (venter på core):** vognene går gjennom terreng og andre tog i svinger (543: dreid boks), effekter (544), kister om bord (545), blokker som snus når de settes på vogna (546), raskere kollisjon (547), klikk om bord (548), vogner som står hver sin vei kan ikke kobles (549).
+**Kjente grenser (venter på core):** effekter (544), kister om bord (545), blokker som snus når de settes på vogna (546), klikk om bord (548).
 
 **Ikke laget ennå:** vekt og drivstoff, signaler, stasjoner, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
 

@@ -23,7 +23,7 @@
   "nordic_trains.key.board": "Sett deg i førersetet",
   "nordic_trains.key.couple": "Koble vogn til eller fra",
   "nordic_trains.track.steep": "For bratt for tog. Sporet kan stige høyst 1 blokk per 10.",
-  "nordic_trains.track.narrow": "Noe står for nær sporet ved {x}, {y}, {z}. Toget går gjennom det.",
+  "nordic_trains.track.narrow": "Noe står for nær sporet ved {x}, {y}, {z}. Toget stopper der.",
   "nordic_trains.track.busy": "Det står en vogn på dette sporet.",
   "nordic_trains.car.no_track": "Høyreklikk rett ved et togspor.",
   "nordic_trains.car.short_track": "Sporet er for kort til vogna.",
@@ -35,7 +35,6 @@
   "nordic_trains.bogie.none": "Høyreklikk på bakken ved en løpeboggi.",
   "nordic_trains.couple.on": "Vognene er koblet sammen.",
   "nordic_trains.couple.off": "Vogna er koblet fra.",
-  "nordic_trains.couple.turned": "Vognene står hver sin vei og kan ikke kobles.",
   "nordic_trains.couple.none": "Ingen vogn er nær nok til å kobles.",
   "nordic_trains.switch.none": "Ingen sporveksel her.",
   "nordic_trains.switch.busy": "Det står en vogn i sporvekselen.",
@@ -47,6 +46,7 @@
   "nordic_trains.hud.brake": "Bremser, {speed} km/t",
   "nordic_trains.hud.end": "Sporet slutter her",
   "nordic_trains.hud.occupied": "Vogn i veien",
+  "nordic_trains.hud.blocked": "Noe står i veien",
   "nordic_trains.hud.no_track": "Toget står ikke på skinner",
   "nordic_trains.hud.no_drive": "Toget mangler drivboggi"
 } }

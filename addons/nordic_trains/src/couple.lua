@@ -6,18 +6,12 @@ local K = {}
 local RANGE = C.GAP + 1.2
 tnx.register_key({ id = "couple", key = "U", text = "nordic_trains.key.couple" })
 
--- Kobler enden `name` på vogna til en ledig ende rett ved. Gir "ok", "turned" (vognene står hver sin vei) eller nil.
+-- Kobler enden `name` på vogna til en ledig ende rett ved, også når vognene står hver sin vei. Gir true når det gikk.
 function K.join(id, name)
-  local want = name == "front" and "rear" or "front"
-  local turned
   for _, n in ipairs(tnx.subgrids.couplers_near(id, name, RANGE)) do
-    if n.coupler ~= want then
-      turned = true
-    elseif tnx.subgrids.couple(id, name, n.id, want, { joint = "chain", range = RANGE }).ok then
-      return "ok"
-    end
+    if tnx.subgrids.couple(id, name, n.id, n.coupler, { joint = "chain", range = RANGE }).ok then return true end
   end
-  return turned and "turned" or nil
+  return false
 end
 
 local function nearest_end(player)
@@ -44,8 +38,7 @@ tnx.on("key_pressed", function(e)
     tnx.subgrids.decouple(at.id, at.name)
     return C.say(e.player, "couple.off")
   end
-  local r = K.join(at.id, at.name)
-  C.say(e.player, r == "ok" and "couple.on" or r == "turned" and "couple.turned" or "couple.none")
+  C.say(e.player, K.join(at.id, at.name) and "couple.on" or "couple.none")
 end)
 
 -- Sporvekselnøkkel: bytter mellom rett fram og avgrening i den nærmeste vekselen.
@@ -59,7 +52,7 @@ local function junction(x, y, z)
 end
 
 tnx.on("item_used", function(e)
-  if e.item ~= "nordic_trains:switch_key" or not e.has_target then return end
+  if e.item ~= "nordic_trains:switch_key" or not e.has_target or tnx.subgrids.get(e.frame or 0) then return end
   local p = junction(e.x + 0.5, e.y + 1, e.z + 0.5)
   if not p then return C.say(e.player, "switch.none") end
   if C.near(p.x, p.y, p.z, 3) then return C.say(e.player, "switch.busy") end

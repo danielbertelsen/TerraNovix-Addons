@@ -85,14 +85,13 @@ local function run(id, t)
     halt(id)
     t.notch = 0
     show(t, 0, gap and "occupied" or "end")
-    local way = t.dir > 0 and "front" or "rear"
-    local joined = gap and K.join(train.last[way], way)
-    if joined and t.player then C.say(t.player, joined == "ok" and "couple.on" or "couple.turned") end
+    local last = train.last[t.dir > 0 and "front" or "rear"]
+    if gap and K.join(last.id, last.name) and t.player then C.say(t.player, "couple.on") end
     return
   end
   local rolling = t.notch == 0 and not t.brake and free > v * v / (2 * ROLL) + v
   local pull = math.max(0.2, math.min(2, train.drives / #train.cars))
-  tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0,
+  tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0, keep_facing = true,
     speed = math.max(0.01, math.min(math.abs(t.notch) * STEP, math.sqrt(2 * BRAKE * free))),
     accel = pull, decel = rolling and ROLL or BRAKE, axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
   show(t, v)
@@ -116,6 +115,14 @@ tnx.on("timer", function(e)
   if e.name ~= "trains" then return end
   run_all()
   if not next(trains) then tnx.timers.cancel("trains") end
+end)
+
+-- Noe står i veien for toget (terreng, bygg eller et kjøretøy).
+tnx.on("subgrid_path_blocked", function(e)
+  local t = trains[e.id]
+  if not t then return end
+  t.notch = 0
+  show(t, 0, "blocked")
 end)
 
 -- Et tog uten fører skal ikke kjøre videre når verden åpnes igjen (setene lagres ikke).

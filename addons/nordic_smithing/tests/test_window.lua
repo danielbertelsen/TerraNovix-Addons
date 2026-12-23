@@ -311,6 +311,20 @@ tnx.rules = { get = function() return "survival" end }
 fire("block_used", { player = 7, block = "nordic_smithing:fuel_hatch", x = 6, y = 2, z = 3, frame = 0, item = "base:coal" })
 check(took == 1, "survival: stabelen tas fra hånda")
 
+-- 0.11.0: one bucket of molten metal is 9 ingots, both ways
+local casting = require("casting")
+tank.clear(1, 2, 3)
+buckets["base:bucket_metal_iron"] = "metal:iron"
+tnx.items.filled = function(item, fluid) return item == "base:bucket" and "base:bucket_" .. fluid:gsub(":", "_") or nil end
+fire("block_used", { player = 7, block = "nordic_smithing:item_hatch", x = 5, y = 2, z = 3, frame = 0, item = "base:bucket_metal_iron" })
+check(tank.get(1, 2, 3).iron == 9, "en bøtte jern gir 9 barrer i tanken")
+local filled
+tnx.inventory.fill_held = function(p, f, available) if available < 1 then return 0 end filled = f; return 1 end
+casting.source = function() return { x = 1, y = 2, z = 3 } end
+check(casting.fill(7, 0, 0, 0) == "filled" and filled == "metal:iron" and tank.total(1, 2, 3) == 0, "en tom bøtte tar 9 barrer ut")
+tank.add(1, 2, 3, "iron", 8)
+check(casting.fill(7, 0, 0, 0) == "bucket_low" and tank.total(1, 2, 3) == 8, "8 barrer fyller ikke en bøtte")
+
 -- 0.10.0: the grindstone grinds a worn tool back with an ingot of its metal
 local grind = require("grindstone")
 check(grind.material("nordic_smithing:bronze_pickaxe") and grind.material("base:iron_sword") and not grind.material("nordic_smithing:bronze_helmet")

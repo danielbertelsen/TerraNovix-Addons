@@ -89,6 +89,8 @@
     "nordic_smithing.smelter.hatch_fuel_full": "Det er ikke plass til mer brensel.",
     "nordic_smithing.smelter.hatch_not_smeltable": "Det kan ikke smeltes, eller inngangen er full.",
     "nordic_smithing.smelter.hatch_need_bucket": "Hold en bøtte med lava eller annet flytende brensel.",
+    "nordic_smithing.smelter.hatch_tank_full": "Smelteverket har ikke plass til en bøtte til (9 barrer).",
+    "nordic_smithing.smelter.bucket_low": "Det trengs 9 barrer av ett metall for å fylle en bøtte.",
     "nordic_smithing.smelter.hatch_not_fuel_fluid": "Den væsken brenner ikke.",
     "nordic_smithing.smelter.hatch_fuel_tank_full": "Brenseltanken er full.",
     "item.nordic_smithing.bronze_ingot": "Bronsebarre",

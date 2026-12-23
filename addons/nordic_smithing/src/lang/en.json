@@ -89,6 +89,8 @@
     "nordic_smithing.smelter.hatch_fuel_full": "There is no room for more fuel.",
     "nordic_smithing.smelter.hatch_not_smeltable": "That cannot be smelted, or the input is full.",
     "nordic_smithing.smelter.hatch_need_bucket": "Hold a bucket of lava or another liquid fuel.",
+    "nordic_smithing.smelter.hatch_tank_full": "The smelter has no room for another bucket (9 ingots).",
+    "nordic_smithing.smelter.bucket_low": "You need 9 ingots of one metal to fill a bucket.",
     "nordic_smithing.smelter.hatch_not_fuel_fluid": "That liquid does not burn.",
     "nordic_smithing.smelter.hatch_fuel_tank_full": "The fuel tank is full.",
     "item.nordic_smithing.bronze_ingot": "Bronze ingot",

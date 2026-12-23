@@ -5,7 +5,8 @@
 -- inputs, and machine_done tells this module what came out (smelter.lua).
 --
 -- One unit = one ingot's worth of metal. The size of the box gives the capacity: PER_CELL units per cell inside.
-local T = { PER_CELL = 16 }
+-- One m3 of molten metal (a bucket, one source block in the world) is BUCKET units: the same as one block of ingots.
+local T = { PER_CELL = 16, BUCKET = 9 }
 
 local KEY = "tanks"
 local tanks -- "x,y,z" -> { [metal id] = units }, read from tnx.data the first time

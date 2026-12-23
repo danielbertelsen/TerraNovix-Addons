@@ -252,6 +252,23 @@ local function empty_out(x, y, z)
     return out
 end
 
+-- An empty bucket on the faucet takes tank.BUCKET units of one metal: the preferred one when there is enough of it, else
+-- the one there is most of. Gives what happened, for tests.
+function C.fill(player, x, y, z)
+    local c = C.source(x, y, z)
+    if not c then return "no_smelter" end
+    local have = tank.get(c.x, c.y, c.z)
+    local preferred = tank.preferred(c.x, c.y, c.z)
+    local metal = C.pick(have, preferred)
+    if (have[metal] or 0) < tank.BUCKET then metal = C.pick(have) end
+    if not metal or have[metal] < tank.BUCKET then return "bucket_low" end
+    local m3 = tnx.inventory.fill_held(player, "metal:" .. metal, have[metal] / tank.BUCKET)
+    if m3 <= 0 then return "bucket_low" end
+    tank.take(c.x, c.y, c.z, metal, math.floor(m3 * tank.BUCKET + 0.5))
+    smelter.gate(c.x, c.y, c.z)
+    return "filled"
+end
+
 -- The player uses a basin: put a mould in, take the ingot, or take the mould back. Gives what happened, for tests.
 function C.use(player, x, y, z, item)
     local k = key(x, y, z)
@@ -284,7 +301,13 @@ tnx.on("block_used", function(e)
         C.use(e.player, e.x, e.y, e.z, e.item)
     else
         local turn = C.faucet_turn(e.block)
-        if turn then C.pour(e.x, e.y, e.z, turn) end
+        if not turn then return end
+        -- an empty bucket is anything the game can fill with water
+        if e.item and e.item ~= "" and not tnx.items.fluid(e.item) and tnx.items.filled(e.item, "tnx:water") then
+            if C.fill(e.player, e.x, e.y, e.z) == "bucket_low" then tnx.players.message(e.player, "nordic_smithing.smelter.bucket_low") end
+        else
+            C.pour(e.x, e.y, e.z, turn)
+        end
     end
 end)
 

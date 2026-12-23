@@ -113,6 +113,7 @@
     },
     {
       "id": "nordic_smithing:faucet",
+      "interact": "mod",
       "shape": "model",
       "model": "faucet",
       "rotates": true,
@@ -149,6 +150,7 @@
     },
     {
       "id": "nordic_smithing:item_hatch",
+      "interact": "mod",
       "shape": "cube",
       "hardness": 2.5,
       "tool": "pickaxe",
@@ -179,6 +181,7 @@
     },
     {
       "id": "nordic_smithing:liquid_fuel_hatch",
+      "interact": "mod",
       "shape": "cube",
       "hardness": 2.5,
       "tool": "pickaxe",

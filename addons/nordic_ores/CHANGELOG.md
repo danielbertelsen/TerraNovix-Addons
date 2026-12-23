@@ -1,5 +1,10 @@
 # Nordic Ores: endringer
 
+## 0.8.0
+- **Malm etter bergart (punkt 459):** hva en forekomst inneholder, avhenger av berget den ligger i. Granitt og gneis har mer gull, tinn, wolfram, uran, litium og kvarts; basalt og gabbro mer jern, kobber, nikkel, kobolt, krom, platina, titan og diamant; skifer mer kull, grafitt, svovel, sølv, bly og sink; tuff mer svovel, kobber, gull og sølv; kalkstein mer kalk, bly, sink, salt og fosfat. Tallene står i `rich_in` i `main.lua`. Mengden malm er omtrent som før.
+- Malmen legges også i gneis, gabbro, tuff og kalkstein fra Nordic Biomes (med utseendet til granitt, basalt, dypstein og stein).
+- Maskinrammen kan lages av all byggestein (`#base:building_stone`). Gjelder bare nytt terreng. Ingen core-endring; Nordic Biomes er valgfri.
+
 ## 0.7.0 (krever API 1.181)
 - Maskinene bruker den felles strømressursen `tnx:power` (punkt 435) i stedet for en egen: en kabel fra Nordic Power kan nå mate knuseren. Forbrukeren tar imot 80–120 % av oppgitt spenning (`accepts`). Aksel (sveiv og kreativ motor) er som før.
 

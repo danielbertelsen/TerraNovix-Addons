@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.11.1
+- Smelteverksteinen og slipesteinen kan lages av all byggestein (`#base:building_stone`), siden berget nå har flere bergarter (punkt 459).
+
 ## 0.11.0 (krever API 1.168, core 0.30.2)
 - **En bøtte flytende metall er 9 barrer** (som en barreblokk). Hell en bøtte smeltet metall i varelukka eller luka for flytende brensel (+9 i tanken), eller høyreklikk kranen med en tom bøtte for å fylle den (−9 av valgt metall).
 - **Rettet:** en bøtte mot lukene eller kranen heller ikke lenger innholdet ut i verden ved siden av (`interact: "mod"`).

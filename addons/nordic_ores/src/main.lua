@@ -6,6 +6,24 @@ local hosts = {
     ["base:granite"] = "granite",
     ["base:slate"] = "slate",
     ["base:basalt"] = "basalt",
+    -- rocks of Nordic Biomes: the ore gets the look of the nearest base rock
+    ["nordic_biomes:gneiss"] = "granite",
+    ["nordic_biomes:gabbro"] = "basalt",
+    ["nordic_biomes:tuff"] = "deepstone",
+    ["nordic_biomes:limestone"] = "stone",
+}
+-- How much of each ore a rock holds, against plain stone (1 where nothing is said).
+local granite = { gold = 2, tin = 2.5, tungsten = 3, uranium = 3, lithium = 2.5, quartz = 2, fluorite = 2, silver = 1.5,
+    coal = 0.1, salt = 0, limestone = 0, phosphate = 0.2, potash = 0.2, graphite = 0.5 }
+local basalt = { iron = 1.8, copper = 1.8, nickel = 3, cobalt = 2.5, chromium = 3, platinum = 3, titanium = 2.5, diamond = 2.5, sulfur = 1.5,
+    coal = 0.1, salt = 0, limestone = 0, phosphate = 0.2, potash = 0.2, quartz = 0.4, tin = 0.3 }
+local rich_in = {
+    ["base:granite"] = granite, ["nordic_biomes:gneiss"] = granite,
+    ["base:basalt"] = basalt, ["nordic_biomes:gabbro"] = basalt,
+    ["base:slate"] = { coal = 2, graphite = 2.5, sulfur = 1.8, silver = 1.8, lead = 1.8, zinc = 1.6, chromium = 0.3, platinum = 0.3, diamond = 0.3 },
+    ["nordic_biomes:tuff"] = { sulfur = 3, copper = 1.8, gold = 1.8, silver = 1.8, fluorite = 1.5, coal = 0.2, salt = 0.3, limestone = 0.2 },
+    ["nordic_biomes:limestone"] = { limestone = 3, lead = 2.2, zinc = 2.2, salt = 2, phosphate = 2.5, potash = 2, coal = 1.5, fluorite = 1.8,
+        chromium = 0, platinum = 0, uranium = 0.3, diamond = 0, nickel = 0.2 },
 }
 
 require("debug_scanner")(ores, hosts)
@@ -51,44 +69,55 @@ local function surface_lookup(g)
     end
 end
 
-local function choose_ore(surface, y, random)
+local weights = { plain = {} } -- weights[rock][i]: the weight of ores[i] there, times 10 to stay whole
+for i, ore in ipairs(ores) do weights.plain[i] = ore.weight * 10 end
+for rock, rich in pairs(rich_in) do
+    weights[rock] = {}
+    for i, ore in ipairs(ores) do weights[rock][i] = math.floor(ore.weight * 10 * (rich[ore.id] or 1) + 0.5) end
+end
+
+local function choose_ore(surface, y, random, rock)
+    local weight = weights[rock] or weights.plain
     local depth = surface.height - y
     local is_ocean = ocean(surface)
     local total = 0
-    for _, ore in ipairs(ores) do
+    for i, ore in ipairs(ores) do
         if depth >= ore.shallow and depth <= ore.deep and (not ore.ocean or is_ocean) then
-            total = total + ore.weight
+            total = total + weight[i]
         end
     end
     if total == 0 then return nil end
     local roll = random % total
-    for _, ore in ipairs(ores) do
+    for i, ore in ipairs(ores) do
         if depth >= ore.shallow and depth <= ore.deep and (not ore.ocean or is_ocean) then
-            roll = roll - ore.weight
+            roll = roll - weight[i]
             if roll < 0 then return ore end
         end
     end
 end
 
-local function paint(g, surface_at, ore, x, y, z, rx, ry, rz, salt)
+-- ore_in(rock) gives the ore this deposit has in that rock (nil = none), so a deposit across two rocks may hold two ores and
+-- every chunk agrees without looking at blocks outside itself.
+local function paint(g, surface_at, ore_in, x, y, z, rx, ry, rz, salt)
     local min_y = math.max(g.y0, y - ry, 3)
     local max_y = math.min(g.y0 + g.size - 1, y + ry)
     if min_y > max_y then return end
-    local prefix = "nordic_ores:" .. ore.id .. "_ore_"
     for px = math.max(g.x0, x - rx), math.min(g.x0 + g.size - 1, x + rx) do
         local dx = ((px - x) / rx)^2
         for pz = math.max(g.z0, z - rz), math.min(g.z0 + g.size - 1, z + rz) do
             local radius = dx + ((pz - z) / rz)^2
-            if radius <= 1 and (not ore.ocean or ocean(surface_at(px, pz))) then
+            if radius <= 1 then
                 for py = min_y, max_y do
                     local distance = radius + ((py - y) / ry)^2
                     if distance <= 1 then
-                        local host = hosts[g.get(px, py, pz)]
-                        if host then
+                        local rock = g.get(px, py, pz)
+                        local host = hosts[rock]
+                        local ore = host and ore_in(rock)
+                        if ore and (not ore.ocean or ocean(surface_at(px, pz))) then
                             local roll = hash(g.seed, px, py, pz, salt) % 100
                             if distance <= 0.72 or roll < 80 then
                                 local quality = roll < 10 and "_rich" or ""
-                                g.set(px, py, pz, prefix .. host .. quality)
+                                g.set(px, py, pz, "nordic_ores:" .. ore.id .. "_ore_" .. host .. quality)
                             end
                         end
                     end
@@ -123,13 +152,14 @@ local function generate_deposits(g, surface_at, layer)
                         local chance = layer.chance + (mountain(g, surface) and layer.extra or 0)
                         local detail = hash(g.seed, ax, ay, az, salt + 79)
                         if (random >> 48) % 100 < chance then
-                            local ore = choose_ore(surface, y, detail & 0xffff)
-                            if ore then
-                                local rx = layer.x + ((detail >> 16) % layer.variation)
-                                local ry = layer.y + ((detail >> 29) % math.max(1, layer.variation // 2))
-                                local rz = layer.z + ((detail >> 42) % layer.variation)
-                                paint(g, surface_at, ore, x, y, z, rx, ry, rz, salt)
-                            end
+                            local rx = layer.x + ((detail >> 16) % layer.variation)
+                            local ry = layer.y + ((detail >> 29) % math.max(1, layer.variation // 2))
+                            local rz = layer.z + ((detail >> 42) % layer.variation)
+                            local found = {}
+                            paint(g, surface_at, function(rock)
+                                if found[rock] == nil then found[rock] = choose_ore(surface, y, detail & 0xffff, rock) or false end
+                                return found[rock]
+                            end, x, y, z, rx, ry, rz, salt)
                         end
                     end
                 end
@@ -169,7 +199,7 @@ tnx.on_generate({ stage = "ores", y_min = 3 }, function(g)
     local surface_at = surface_lookup(g)
     for_outcrops(g, surface_at, 4, function(ore, x, surface_y, z, _, biome)
         local depth = biome == "base:desert" and 13 or 6
-        paint(g, surface_at, ore, x, surface_y - depth, z, 4, 2, 3, 211)
+        paint(g, surface_at, function() return ore end, x, surface_y - depth, z, 4, 2, 3, 211)
     end)
     for _, layer in ipairs(deposits) do generate_deposits(g, surface_at, layer) end
 end)

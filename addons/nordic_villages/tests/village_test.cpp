@@ -110,12 +110,17 @@ static void run_portal() {
 		const Region r = make_region(*s.gen, cx, cz, floor_div(x1, CHUNK_SIZE) - cx + 1, floor_div(z1, CHUNK_SIZE) - cz + 1, s.gen->settings().height_chunks, 0, true);
 		looked++;
 		with_portal += count_block(r, eave) > 100;
-		// the road stays open from mouth to mouth: two blocks of air above the gravel along the middle
-		const float dx = (o.x1 - o.x0) / o.length, dz = (o.z1 - o.z0) / o.length;
-		for (float u = 2.0f; u < o.length - 2.0f; u += 1.0f) {
-			const int x = int(std::floor(o.x0 + dx * u)), z = int(std::floor(o.z0 + dz * u));
-			const int y = s.gen->settings().sea_level + int(std::floor(o.y0 + (o.y1 - o.y0) * u / o.length));
-			blocked += region_get(r, x, y, z) != AIR && region_get(r, x, y + 1, z) != AIR;
+		// the road stays open from mouth to mouth: two blocks of air above the gravel along the middle (it may bend in to the portals)
+		const std::vector<MapRoad::Pt> &pts = W.roads[size_t(o.road)].pts;
+		for (int k = o.a; k < o.b; k++) {
+			const MapRoad::Pt &a = pts[size_t(k)], &b = pts[size_t(k) + 1];
+			const float len = std::hypot(b.x - a.x, b.z - a.z);
+			for (float u = k == o.a ? 2.0f : 0.5f; u < len - (k + 1 == o.b ? 2.0f : 0.0f); u += 1.0f) {
+				const float t = u / len;
+				const int x = int(std::floor(a.x + (b.x - a.x) * t)), z = int(std::floor(a.z + (b.z - a.z) * t));
+				const int y = s.gen->settings().sea_level + int(std::floor(a.y + (b.y - a.y) * t));
+				blocked += region_get(r, x, y, z) != AIR && region_get(r, x, y + 1, z) != AIR;
+			}
 		}
 		if (looked >= 6) break;
 	}

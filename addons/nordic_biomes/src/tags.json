@@ -34,6 +34,24 @@
       "nordic_biomes:juniper_planks",
       "nordic_biomes:larch_planks"
     ],
+    "base:stone_tool_material": [
+      "nordic_biomes:gneiss",
+      "nordic_biomes:gabbro",
+      "nordic_biomes:tuff",
+      "nordic_biomes:limestone"
+    ],
+    "base:building_stone": [
+      "nordic_biomes:gneiss",
+      "nordic_biomes:gabbro",
+      "nordic_biomes:tuff",
+      "nordic_biomes:limestone"
+    ],
+    "base:rocks": [
+      "nordic_biomes:gneiss",
+      "nordic_biomes:gabbro",
+      "nordic_biomes:tuff",
+      "nordic_biomes:limestone"
+    ],
     "nordic_building_blocks:base_wall_rocks": [
       "nordic_biomes:gneiss",
       "nordic_biomes:gabbro",

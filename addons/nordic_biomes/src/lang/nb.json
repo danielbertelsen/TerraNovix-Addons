@@ -134,6 +134,10 @@
     "block.nordic_biomes.blue_ice": "Blåis",
     "setting.nordic_biomes_water_plants.label": "Vannplanter (nøkkerose, sjøgress)",
     "block.nordic_biomes.oak_leaves": "Eikeløv",
-    "block.nordic_biomes.spruce_needles": "Granbar"
+    "block.nordic_biomes.spruce_needles": "Granbar",
+    "block.nordic_biomes.glow_mushroom": "Lyssopp",
+    "block.nordic_biomes.glow_lichen": "Lysende lav",
+    "block.nordic_biomes.cave_crystal": "Hulekrystall",
+    "block.nordic_biomes.cave_crystal_hanging": "Hengende hulekrystall"
   }
 }

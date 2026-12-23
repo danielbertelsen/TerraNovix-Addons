@@ -1,0 +1,8 @@
+# Nordic Trains
+
+## 0.1.0
+- **Spor** 3 blokker bredt (pukk, sviller, to skinner) som 3D-kurve. Skinneleggeren har buer med radius 24–160 (standard 32), høyst 128 blokker per legging, sporveksler og 1 skinne per 2 blokker. Sporet kan stige høyst 1:10, og spilleren får beskjed når noe står for nær sporet for en 5 bred vogn.
+- **Understell** på 7, 11 og 15 blokker, 5 brede, med to løpeboggier, stigtrinn og runger. Spilleren bygger kasse, tak og innredning selv, opptil 4 blokker over dekket. **Drivboggi** settes inn i stedet for en løpeboggi.
+- **Førersete** og kjøring: J setter deg i setet, W og S stiller pådraget (5 trinn fram, 2 bakover), mellomrom bremser. Flere drivboggier per vogn gir raskere akselerasjon. Toppfart 72 km/t. Toget bremser selv for enden av sporet og for vogner foran.
+- **Kobling**: et tog som stopper mot en vogn, kobler seg på av seg selv. U kobler til eller fra. Hele toget følger samme rute over skjøter og sporveksler.
+- **Sporvekselnøkkel** velger rett fram eller avgrening; den virker ikke mens en vogn står i vekselen. **Jernbanenøkkel** tar opp spor og tomme vogner.

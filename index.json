@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-23T15:05:48Z",
+  "generated": "2026-12-23T15:18:03Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -405,6 +405,43 @@
         "0.10.0",
         "0.11.0",
         "0.11.1"
+      ]
+    },
+    {
+      "id": "nordic_trains",
+      "name": "Nordic Trains",
+      "version": "0.1.0",
+      "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
+      "api": "1.196",
+      "requires": [
+        "curves",
+        "curve_tool",
+        "curve_ride",
+        "subgrids",
+        "subgrid_paths",
+        "subgrid_couple",
+        "seats",
+        "addon_keys",
+        "timers",
+        "hud"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [],
+      "permissions": [
+        "world.edit",
+        "players.items",
+        "players.move",
+        "data.store",
+        "events.cancel"
+      ],
+      "size": 20739,
+      "url": "releases/nordic_trains/nordic_trains-0.1.0.zip",
+      "sha256": "87b09f0b1e979efa2046a623a3b6935c4e91042363e9ee775bb3814deee72758",
+      "validated_api": "1.202",
+      "versions": [
+        "0.1.0"
       ]
     },
     {

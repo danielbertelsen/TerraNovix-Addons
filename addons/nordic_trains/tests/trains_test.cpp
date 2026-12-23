@@ -1,0 +1,280 @@
+// Nordic Trains in the real mod engine (no Godot): track, wagons, driving over joints and a switch, coupling, pick-up.
+// Run: bash tests/kjor_tester.sh <terranovix-checkout>
+#include "subgrid_util.h"
+
+#include "core/mod/world/worldgen_resolve.h"
+
+static ModValue xyz(double x, double y, double z) {
+	ModValue v = ModValue::map();
+	v.set("x", ModValue::number(x)), v.set("y", ModValue::number(y)), v.set("z", ModValue::number(z));
+	return v;
+}
+
+struct Game {
+	JobPool pool{ 2 };
+	ModManager mm;
+	std::unique_ptr<BlockRegistry> registry;
+	std::unique_ptr<WorldSet> set;
+	std::unique_ptr<ServerModAccess> access;
+	std::vector<std::string> said, errors;
+	double worst_bogie = 0, worst_gap = 0, top = 0;
+
+	Game(const std::string &src) {
+		std::vector<std::string> base;
+		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
+		mm.set_base_blocks(base);
+		ModPackage pkg;
+		std::string err;
+		CHECK_MSG(pkg.add_directory(src, err), err);
+		for (ModFiles &m : pkg.mods) m.folder = "nordic_trains";
+		mm.load(pkg);
+		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
+		std::vector<std::string> own;
+		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
+		registry = std::make_unique<BlockRegistry>(registry_with(own));
+		set = std::make_unique<WorldSet>(*registry, pool);
+		ServerConfig cfg = flat_config(*registry, "");
+		std::vector<std::string> warnings;
+		resolve_mod_worldgen(mm.content(), *registry, nullptr, cfg.terrain, warnings);
+		set->add(0, cfg);
+		set->enable_subgrids(cfg);
+		set->set_fixed_dt(0.05);
+		const ClientId cid = set->add_client(0);
+		set->set_viewer(cid, 60, 12, 0, 6);
+		settle(*set, pool, cid, 20);
+		access = std::make_unique<ServerModAccess>(*set);
+		mm.start_world(4, access.get());
+		set->set_listener(&mm);
+		stand(20, 11, 3);
+		// The player as the game reports it: creative (nothing is paid), with the track layer in the hand.
+		ModValue state = ModValue::map(), all = ModValue::map(), me = ModValue::map(), held = ModValue::map();
+		held.set("item", ModValue::string("nordic_trains:track_layer")), held.set("count", ModValue::integer(1));
+		me.set("creative", ModValue::boolean(true)), me.set("held", held);
+		all.set("1", me), state.set("players", all);
+		mm.set_game_state(state);
+	}
+	void stand(double x, double y, double z) { mm.set_players({ { 1, x, y, z, 0 } }); }
+	void collect() {
+		for (const ModAction &a : mm.take_actions())
+			if (a.type == ModAction::Type::Message) said.push_back(a.key);
+		for (const std::string &t : take_texts(mm))
+			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
+	}
+	bool told(const std::string &key) {
+		collect();
+		const bool yes = has(said, key);
+		said.clear();
+		return yes;
+	}
+	void run(double seconds) {
+		for (int i = 0; i < int(seconds * 20); i++) {
+			mm.tick(0.05);
+			set->tick();
+			watch();
+		}
+		collect();
+	}
+	const SubgridInfo &g(int f) { return *set->subgrid(f); }
+	std::vector<int> cars() {
+		std::vector<int> out;
+		for (int f : set->subgrid_frames())
+			if (g(f).tag == "nordic_trains:car") out.push_back(f);
+		return out;
+	}
+	// The bogies stay under their mounts and coupled wagons keep their distance.
+	void watch() {
+		for (int f : cars()) {
+			top = std::max(top, std::hypot(g(f).vx, g(f).vz));
+			for (const SubgridCoupler &c : g(f).couplers) {
+				if (!c.other || !set->subgrid(c.other)) continue;
+				double a[3], b[3];
+				g(f).to_parent(c.x, c.y, c.z, a);
+				for (const SubgridCoupler &o : g(c.other).couplers)
+					if (o.name == c.other_name) g(c.other).to_parent(o.x, o.y, o.z, b);
+				const double d = std::hypot(a[0] - b[0], a[2] - b[2]);
+				if (c.kind == "bogie") worst_bogie = std::max(worst_bogie, d);
+				else worst_gap = std::max(worst_gap, std::fabs(d - 1));
+			}
+		}
+	}
+	bool lay(double x1, double z1, double x2, double z2, double y2 = 11.01) {
+		ModValue q = ModValue::map(), ans = ModValue::map();
+		q.set("item", ModValue::string("nordic_trains:track_layer"));
+		q.set("from", xyz(x1, 11.01, z1)), q.set("to", xyz(x2, y2, z2));
+		q.set("radius", ModValue::number(32));
+		ans.set("curve_place", q);
+		std::string err;
+		stand((x1 + x2) / 2, 11, (z1 + z2) / 2);
+		const bool ok = mm.ui_answer(1, ans, err);
+		run(0.1);
+		return ok;
+	}
+	void use(const std::string &item, int x, int z) {
+		ModValue e = xyz(x, 10, z);
+		e.set("player", ModValue::integer(1)), e.set("item", ModValue::string("nordic_trains:" + item)), e.set("has_target", ModValue::boolean(true));
+		mm.dispatch("item_used", e);
+		run(0.5);
+	}
+	void key(const std::string &k) {
+		ModValue e = ModValue::map();
+		e.set("player", ModValue::integer(1)), e.set("key", ModValue::string(k));
+		mm.dispatch("key_pressed", e);
+		run(0.1);
+	}
+	void press(int forward, bool jump = false, int times = 1) {
+		for (int i = 0; i < times * 2; i++) {
+			ModValue e = ModValue::map();
+			e.set("player", ModValue::integer(1)), e.set("forward", ModValue::integer(i % 2 ? 0 : forward)), e.set("jump", ModValue::boolean(i % 2 ? false : jump));
+			mm.dispatch("seat_input", e);
+		}
+	}
+	double speed(int f) { return std::hypot(g(f).vx, g(f).vz); }
+};
+
+// A closed oval: three long wagons run round it at full speed without stopping at the seams or catching their own tail.
+static void test_loop(const char *src) {
+	Game t(src);
+	CHECK(t.lay(0.5, 0.5, 60.5, 0.5));
+	CHECK(t.lay(60.5, 0.5, 50.5, 64.5));
+	CHECK(t.lay(50.5, 64.5, 0.5, 64.5));
+	CHECK(t.lay(0.5, 64.5, 0.5, 0.5));
+	CHECK_MSG(t.set->curve_ids().size() == 4, all(t.said));
+	t.stand(40, 11, 3);
+	t.use("frame_15", 45, 1);
+	t.use("frame_15", 29, 1);
+	t.use("frame_15", 13, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 3, all(t.said));
+	if (cars.size() != 3) return;
+	for (double x : { 37.5, 21.5 }) {
+		t.stand(x, 11, 3);
+		t.key("couple");
+		CHECK_MSG(t.told("nordic_trains.couple.on"), all(t.said));
+	}
+	for (int x : { 50, 40, 34, 24 }) t.use("drive_bogie", x, 2);
+	t.access->set_block({ 12, 2, 2, cars[0] }, "nordic_trains:driver_seat");
+	t.run(0.2);
+	t.stand(50, 13.3, 0.5);
+	t.key("board");
+	t.worst_bogie = t.worst_gap = t.top = 0;
+	t.press(1, false, 5);
+	t.run(20);
+	double slowest = 100, longest = 0, x = t.g(cars[2]).pose.x, z = t.g(cars[2]).pose.z;
+	const auto from = std::chrono::steady_clock::now();
+	for (int i = 0; i < 1200; i++) {
+		t.run(0.05);
+		slowest = std::min(slowest, t.speed(cars[0]));
+		longest = std::max(longest, std::hypot(t.g(cars[2]).pose.x - x, t.g(cars[2]).pose.z - z));
+		x = t.g(cars[2]).pose.x, z = t.g(cars[2]).pose.z;
+	}
+	const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - from).count() / 1200;
+	std::printf("oval: slowest %.1f, top %.1f, bogie %.3f, gap %.3f, longest step %.3f, %.2f ms per tick\n", slowest, t.top, t.worst_bogie, t.worst_gap, longest, ms);
+	CHECK(slowest > 18 && longest < 1.2 && t.worst_bogie < 0.5 && t.worst_gap < 0.6);
+	t.press(0, true);
+	t.run(12);
+	CHECK(t.speed(cars[0]) == 0);
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
+int main(int argc, char **argv) {
+	if (argc < 2) return 2;
+	test_loop(argv[1]);
+	Game t(argv[1]);
+	// Track: 0..100 along x, then a switch at x = 60 that turns off towards +z.
+	CHECK(t.lay(0.5, 0.5, 60.5, 0.5));
+	CHECK(t.lay(60.5, 0.5, 100.5, 0.5));
+	CHECK(!t.lay(0.5, 40.5, 20.5, 40.5, 16.01));
+	CHECK(t.told("nordic_trains.track.steep"));
+	CHECK(t.lay(40.5, 0.5, 75.5, 25.5));
+	CHECK_MSG(t.set->curve_ids().size() == 4, std::to_string(t.set->curve_ids().size()));
+
+	t.stand(20, 11, 3);
+	t.use("frame_11", 24, 1);
+	t.use("frame_7", 6, 1);
+	std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 2 && t.set->subgrid_frames().size() == 6, std::to_string(t.set->subgrid_frames().size()) + " " + all(t.said));
+	if (cars.size() != 2) return std::printf("%s", all(t.errors).c_str()), 1;
+	const int loco = cars[0], wagon = cars[1];
+	CHECK(t.g(loco).sx == 11 && t.g(loco).sy == 6 && t.g(loco).sz == 5 && t.g(wagon).sx == 7);
+	CHECK_MSG(near(t.g(loco).pose.x, 24.5, 0.01) && near(t.g(loco).pose.y, 11.3, 0.01) && near(t.g(loco).pose.z, 0.5, 0.01),
+			std::to_string(t.g(loco).pose.x) + " " + std::to_string(t.g(loco).pose.y) + " " + std::to_string(t.g(loco).pose.z));
+	t.use("frame_7", 24, 1);
+	CHECK(t.told("nordic_trains.car.occupied"));
+
+	// No seat, no drive bogie, then a locomotive.
+	t.key("board");
+	CHECK(t.told("nordic_trains.seat.none"));
+	WorldServer *w = t.set->get(loco);
+	CHECK(w != nullptr);
+	t.access->set_block({ 8, 2, 2, loco }, "nordic_trains:driver_seat");
+	t.run(0.2);
+	t.stand(27, 13.3, 0.5);
+	t.key("board");
+	CHECK_MSG(!t.told("nordic_trains.seat.none"), "seat");
+	t.press(1);
+	t.run(2);
+	CHECK_MSG(near(t.g(loco).pose.x, 24.5, 0.01), "no drive bogie: stands still");
+	t.use("drive_bogie", 27, 2);
+	t.use("drive_bogie", 21, 2);
+
+	// Backwards until it meets the wagon: they couple by themselves.
+	t.press(-1);
+	t.run(12);
+	CHECK_MSG(t.told("nordic_trains.couple.on"), std::to_string(t.g(loco).pose.x) + " " + std::to_string(t.g(wagon).pose.x));
+	CHECK_MSG(near(t.g(loco).pose.x - t.g(wagon).pose.x, 10, 0.15), std::to_string(t.g(loco).pose.x - t.g(wagon).pose.x));
+
+	// Forwards over the joint and past the switch (straight), to the end of the track.
+	t.worst_bogie = t.worst_gap = t.top = 0;
+	t.press(1, false, 5);
+	t.run(25);
+	std::printf("straight: loco x %.2f z %.2f, top %.1f, bogie %.3f, gap %.3f\n", t.g(loco).pose.x, t.g(loco).pose.z, t.top, t.worst_bogie, t.worst_gap);
+	CHECK(near(t.g(loco).pose.z, 0.5, 0.05) && t.g(loco).pose.x > 94 && t.g(loco).pose.x + 5.5 < 100.6 && t.speed(loco) == 0);
+	CHECK(t.top > 6 && t.worst_bogie < 0.3 && t.worst_gap < 0.3);
+	CHECK(near(t.g(loco).pose.x - t.g(wagon).pose.x, 10, 0.2));
+
+	// The switch is refused with a wagon on it, then set; back past it and into the branch.
+	t.press(-1);
+	t.press(-1);
+	t.run(40);
+	std::printf("back: loco x %.2f, wagon x %.2f\n", t.g(loco).pose.x, t.g(wagon).pose.x);
+	CHECK(t.g(wagon).pose.x < 6);
+	t.use("switch_key", 41, 1);
+	CHECK(t.told("nordic_trains.switch.branch"));
+	t.worst_bogie = t.worst_gap = t.top = 0;
+	t.press(1, false, 5);
+	double jump = 0, px = t.g(wagon).pose.x, pz = t.g(wagon).pose.z;
+	for (int i = 0; i < 500; i++) {
+		t.run(0.05);
+		jump = std::max(jump, std::hypot(t.g(wagon).pose.x - px, t.g(wagon).pose.z - pz));
+		px = t.g(wagon).pose.x, pz = t.g(wagon).pose.z;
+	}
+	std::printf("branch: loco x %.2f z %.2f yaw %.1f, top %.1f, bogie %.3f, gap %.3f, wagon's longest step %.3f\n", t.g(loco).pose.x, t.g(loco).pose.z, t.g(loco).pose.yaw, t.top, t.worst_bogie, t.worst_gap, jump);
+	CHECK(t.g(loco).pose.z > 15 && t.speed(loco) == 0);
+	CHECK(t.worst_bogie < 0.35 && t.worst_gap < 0.35 && jump < t.top * 0.05 + 0.1);
+
+	// The driver gets up on the way: the train brakes. Then uncouple and pick up the wagon.
+	t.press(-1);
+	t.press(-1);
+	t.run(4);
+	CHECK(t.speed(loco) > 1);
+	{
+		ModValue e = ModValue::map();
+		e.set("rider", ModValue::string("player:1"));
+		t.mm.dispatch("seat_left", e);
+	}
+	t.run(5);
+	CHECK(t.speed(loco) == 0);
+	double r[3];
+	t.g(wagon).to_parent(7.5, 0, 2.5, r);
+	t.stand(r[0], 11, r[2]);
+	t.key("couple");
+	CHECK(t.told("nordic_trains.couple.off"));
+	t.use("wrench", int(std::floor(t.g(wagon).pose.x)), int(std::floor(t.g(wagon).pose.z)));
+	t.run(1);
+	CHECK_MSG(t.cars().size() == 1 && t.set->subgrid_frames().size() == 3, std::to_string(t.set->subgrid_frames().size()) + all(t.said));
+	t.use("wrench", int(std::floor(t.g(loco).pose.x)), int(std::floor(t.g(loco).pose.z)));
+	CHECK(t.told("nordic_trains.car.not_empty"));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+	std::printf(failures ? "trains_test: %d feil\n" : "trains_test: alt OK\n", failures);
+	return failures ? 1 : 0;
+}

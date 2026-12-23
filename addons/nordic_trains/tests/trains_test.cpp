@@ -180,6 +180,50 @@ static void test_loop(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Uphill on a ramp of blocks, a wagon that faces the other way, and a wall beside the track.
+static void test_hits(const char *src) {
+	Game t(src);
+	for (int x = 0; x < 61; x++)
+		for (int z = -3; z <= 3; z++)
+			for (int y = 11; y < int(std::floor(11.001 + 5.0 * std::max(x - 0.5, 0.0) / 60)); y++) t.access->set_block({ x, y, z, 0 }, "base:stone");
+	t.run(0.2);
+	CHECK(t.lay(-39.5, 0.5, 0.5, 0.5));
+	CHECK(t.lay(0.5, 0.5, 60.5, 0.5, 16.01));
+	t.stand(-25, 11, 3);
+	t.use("frame_15", -27, 1);
+	t.look(1.5708); // towards -x: this wagon stands the other way round
+	t.stand(12, 11, 4);
+	t.use("frame_11", 9, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 2, all(t.said));
+	if (cars.size() != 2) return;
+	const int loco = cars[0], wagon = cars[1];
+	CHECK_MSG(near(std::fabs(t.g(wagon).pose.yaw), 180, 1), std::to_string(t.g(wagon).pose.yaw));
+	t.stand(-25, 11, 3);
+	t.use("drive_bogie", -22, 2);
+	t.use("drive_bogie", -32, 2);
+	t.access->set_block({ 12, 2, 2, loco }, "nordic_trains:driver_seat");
+	t.run(0.2);
+	t.stand(-22, 13.3, 0.5);
+	t.key("board");
+	t.press(1);
+	t.run(20);
+	CHECK_MSG(t.told("nordic_trains.couple.on"), std::to_string(t.g(loco).pose.x) + " " + std::to_string(t.g(wagon).pose.x));
+	t.worst_bogie = t.worst_gap = t.top = 0;
+	t.press(1, false, 3);
+	t.run(20);
+	std::printf("uphill: loco x %.2f y %.2f, wagon x %.2f yaw %.1f, top %.1f, bogie %.3f, gap %.3f\n", t.g(loco).pose.x, t.g(loco).pose.y, t.g(wagon).pose.x, t.g(wagon).pose.yaw, t.top, t.worst_bogie, t.worst_gap);
+	CHECK(t.g(wagon).pose.x > 50 && t.speed(loco) == 0 && near(std::fabs(t.g(wagon).pose.yaw), 180, 1));
+	CHECK(t.worst_bogie < 0.35 && t.worst_gap < 0.35);
+	// A wall that reaches 2 blocks from the middle of the track stops it on the way down; at 3 it does not.
+	for (int y = 11; y < 16; y++) t.access->set_block({ -10, y, 3, 0 }, "base:stone"), t.access->set_block({ -20, y, 2, 0 }, "base:stone");
+	t.press(-1, false, 2);
+	t.run(30);
+	std::printf("wall: loco x %.2f, rear end x %.2f\n", t.g(loco).pose.x, t.g(loco).pose.x - 7.5);
+	CHECK(t.speed(loco) == 0 && t.g(loco).pose.x - 7.5 > -19.1 && t.g(loco).pose.x - 7.5 < -18);
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 // Wagons on tracks in every direction: 11 long along the track with the nose where the player looks, and they drive that way.
 static void test_directions(const char *src) {
 	const double way[5][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 0.6, 0.8 } };
@@ -221,6 +265,7 @@ int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	test_directions(argv[1]);
 	test_loop(argv[1]);
+	test_hits(argv[1]);
 	Game t(argv[1]);
 	// Track: 0..100 along x, then a switch at x = 60 that turns off towards +z.
 	CHECK(t.lay(0.5, 0.5, 60.5, 0.5));

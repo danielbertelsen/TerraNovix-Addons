@@ -1,5 +1,10 @@
 # Nordic Trains
 
+## 0.2.0
+- Krever core 0.92.0 (API 1.203).
+- **Kollisjon:** vognene stopper mot terreng, bygg og andre kjøretøy, også i svinger og bakker (core 543). Vogner i samme tog treffer ikke hverandre. HUD-en sier fra når noe står i veien.
+- **Kobling av snudde vogner:** vogner som står hver sin vei, kan nå kobles og beholder retningen sin (core 549).
+
 ## 0.1.1
 - **Rettet:** vogner på spor som går nord-sør, ble satt ut på tvers av sporet med løse boggier og kunne ikke kjøre. Vogner på spor mot vest fikk nesa feil vei. Nå settes vogna alltid rett på sporet, også i svinger, med nesa dit spilleren ser.
 

@@ -230,7 +230,9 @@ static void test_hits(const char *src) {
 // Wagons on tracks in every direction: 11 long along the track with the nose where the player looks, and they drive that way.
 static void test_directions(const char *src) {
 	const double way[5][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 0.6, 0.8 } };
-	for (const auto &to : way) {
+	for (int n : { 7, 11, 15 }) for (const auto &to : way) {
+		const std::string what = std::to_string(n) + " long towards " + std::to_string(to[0]) + ", " + std::to_string(to[1]);
+		const int axle = n == 7 ? 2 : n == 11 ? 3 : 5;
 		Game t(src);
 		t.look(std::atan2(-to[0], -to[1])); // the track starts along an axis and then turns towards the point
 		CHECK_MSG(t.lay(20.5, 0.5, 20.5 + std::round(60 * to[0]), 0.5 + std::round(60 * to[1])), all(t.said));
@@ -240,28 +242,39 @@ static void test_directions(const char *src) {
 		const double w[2] = { w3[0], w3[2] };
 		const int cx = int(std::floor(q[0])), cz = int(std::floor(q[2]));
 		t.stand(cx, 11, cz);
-		t.use("frame_11", cx, cz);
+		t.use("frame_" + std::to_string(n), cx, cz);
 		const std::vector<int> cars = t.cars();
 		CHECK_MSG(cars.size() == 1, all(t.said));
 		if (cars.size() != 1) continue;
 		const SubgridInfo &c = t.g(cars[0]);
 		double nose[3], tail[3];
-		c.to_parent(11, 0, 2.5, nose), c.to_parent(0, 0, 2.5, tail);
-		const double ahead = ((nose[0] - tail[0]) * w[0] + (nose[2] - tail[2]) * w[1]) / 11;
-		CHECK_MSG(c.sx == 11 && c.sz == 5 && ahead > 0.9, std::to_string(c.sx) + "x" + std::to_string(c.sz) + " " + std::to_string(ahead));
+		c.to_parent(n, 0, 2.5, nose), c.to_parent(0, 0, 2.5, tail);
+		const double ahead = ((nose[0] - tail[0]) * w[0] + (nose[2] - tail[2]) * w[1]) / n;
+		CHECK_MSG(c.sx == n && c.sz == 5 && ahead > 0.9, std::to_string(c.sx) + "x" + std::to_string(c.sz) + " " + std::to_string(ahead));
 		CHECK(near(c.pose.y, 11.3, 0.01));
-		t.use("drive_bogie", int(std::floor(c.pose.x + 3 * w[0])), int(std::floor(c.pose.z + 3 * w[1])));
-		t.seat(cars[0], 8);
+		// The bogies stand under the wagon, not where they were set out.
+		for (const SubgridCoupler &k : c.couplers) {
+			if (k.kind != "bogie") continue;
+			CHECK_MSG(k.other, what + ": loose bogie");
+			if (!k.other) continue;
+			double at[3];
+			c.to_parent(k.x, k.y, k.z, at);
+			const double d = std::hypot(at[0] - t.g(k.other).pose.x, at[2] - t.g(k.other).pose.z);
+			CHECK(c.collide && t.g(k.other).collide);
+			CHECK_MSG(d < 0.35, what + ": bogie " + std::to_string(d) + " away");
+		}
+		t.use("drive_bogie", int(std::floor(c.pose.x + axle * w[0])), int(std::floor(c.pose.z + axle * w[1])));
+		t.seat(cars[0], n - 2);
 		const double x0 = c.pose.x, z0 = c.pose.z;
 		t.press(1);
 		t.run(5);
 		CHECK_MSG((c.pose.x - x0) * w[0] + (c.pose.z - z0) * w[1] > 8, std::to_string(c.pose.x - x0) + " " + std::to_string(c.pose.z - z0));
 		// A second cab that faces the rear: forwards is then towards the rear.
 		t.press(0, true);
-		t.leave(cars[0], 8);
+		t.leave(cars[0], n - 2);
 		t.run(5);
 		const double x1 = c.pose.x, z1 = c.pose.z;
-		t.seat(cars[0], 2, "_rw");
+		t.seat(cars[0], 1, "_rw");
 		t.press(1);
 		t.run(3);
 		CHECK_MSG((c.pose.x - x1) * w[0] + (c.pose.z - z1) * w[1] < -4, std::to_string(c.pose.x - x1) + " " + std::to_string(c.pose.z - z1));
@@ -364,6 +377,13 @@ int main(int argc, char **argv) {
 	CHECK_MSG(t.cars().size() == 1 && t.set->subgrid_frames().size() == 3, std::to_string(t.set->subgrid_frames().size()) + all(t.said));
 	t.use("wrench", int(std::floor(t.g(loco).pose.x)), int(std::floor(t.g(loco).pose.z)));
 	CHECK(t.told("nordic_trains.car.not_empty"));
+	// A bogie that lost its wagon can be picked up.
+	t.set->decouple(loco, "nordic_trains", "b2");
+	t.click(loco, 5, 2, 2, "stone", "wrench");
+	const size_t before = t.set->subgrid_frames().size();
+	t.click(bogies[1], 0, 0, 0, "bogie_wheel_l", "wrench");
+	t.run(1);
+	CHECK_MSG(before == 3 && t.set->subgrid_frames().size() == 2, std::to_string(before) + " " + std::to_string(t.set->subgrid_frames().size()));
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 	std::printf(failures ? "trains_test: %d feil\n" : "trains_test: alt OK\n", failures);
 	return failures ? 1 : 0;

@@ -106,6 +106,13 @@ func _start() -> void:
 	await _use(M + "frame_11", Vector3i(14, Y - 1, 1))
 	await _use(M + "frame_7", Vector3i(4, Y - 1, 1))
 	check("to vogner med to boggier hver er satt ut", world.get_subgrids().size() == 6)
+	# Det lengste understellet på et spor nord-sør: boggiene skal stå under vogna.
+	await _lay(Vector3(-29.5, Y + 0.01, -25.5), Vector3(-29.5, Y + 0.01, 25.5))
+	await _stand(Vector3(-24, Y + 0.1, 0))
+	await _use(M + "frame_15", Vector3i(-30, Y - 1, 0))
+	var there: Array = world.get_subgrids().filter(func(g: Dictionary) -> bool: return absf(g["position"].x + 29.5) < 0.3 and absf(g["position"].z) < 6.0)
+	check("15 lang vogn og boggier står på sporet nord-sør", there.size() == 3)
+	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "drive_bogie", Vector3i(17, Y - 1, 2))
 	await _shot("1_vogner", Vector3(24, Y + 6, 12), Vector3(11, Y + 1.5, 0))
 	await _shot("2_boggi", Vector3(18, Y + 1.2, 5.5), Vector3(16.5, Y + 0.8, 0))

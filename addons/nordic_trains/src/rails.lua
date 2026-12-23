@@ -44,22 +44,26 @@ tnx.on("before_curve_place", function(e)
   end
 end)
 
--- Vognene er 5 brede og kolliderer ikke med terrenget ennå (core 543), så vi sier fra om noe står for nær sporet.
-tnx.on("curve_placed", function(e)
-  if e.profile ~= R.PROFILE then return end
-  for d = 1, e.length - 1, 2 do
-    local p = tnx.curves.at(e.id, d)
-    for u = -3, 3 do
-      for h = 1, 5 do
+-- Den første blokka som står for nær sporet mellom `from` og `to` (langs kurven): innen `half` blokker til siden og fra
+-- blokk `low` til 5 over sporet. Gir { x, y, z } eller nil.
+function R.in_the_way(id, from, to, half, low)
+  for d = from, to, 1 do
+    local p = tnx.curves.at(id, d)
+    for u = -half, half do
+      for h = low, 5 do
         local x, y, z = math.floor(p.x - p.dz * u), math.floor(p.y + 0.01) + h, math.floor(p.z + p.dx * u)
         local b = tnx.world.get_block(x, y, z)
-        if b and b ~= "base:air" then
-          tnx.players.message(e.player, "nordic_trains.track.narrow", { x = x, y = y, z = z })
-          return
-        end
+        if b and b ~= "base:air" then return { x = x, y = y, z = z } end
       end
     end
   end
+end
+
+-- Vognene er 5 brede og kolliderer ikke med terrenget ennå (core 543), så vi sier fra om noe står for nær sporet.
+tnx.on("curve_placed", function(e)
+  if e.profile ~= R.PROFILE then return end
+  local hit = R.in_the_way(e.id, 1, e.length - 1, 3, 1)
+  if hit then tnx.players.message(e.player, "nordic_trains.track.narrow", hit) end
 end)
 
 return R

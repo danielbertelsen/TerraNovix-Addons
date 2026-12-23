@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.1.1
+- **Rettet:** vogner på spor som går nord-sør, ble satt ut på tvers av sporet med løse boggier og kunne ikke kjøre. Vogner på spor mot vest fikk nesa feil vei. Nå settes vogna alltid rett på sporet, også i svinger, med nesa dit spilleren ser.
+
 ## 0.1.0
 - **Spor** 3 blokker bredt (pukk, sviller, to skinner) som 3D-kurve. Skinneleggeren har buer med radius 24–160 (standard 32), høyst 128 blokker per legging, sporveksler og 1 skinne per 2 blokker. Sporet kan stige høyst 1:10, og spilleren får beskjed når noe står for nær sporet for en 5 bred vogn.
 - **Understell** på 7, 11 og 15 blokker, 5 brede, med to løpeboggier, stigtrinn og runger. Spilleren bygger kasse, tak og innredning selv, opptil 4 blokker over dekket. **Drivboggi** settes inn i stedet for en løpeboggi.

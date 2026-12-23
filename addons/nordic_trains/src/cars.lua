@@ -7,7 +7,7 @@ local CAR, BOGIE = M .. "car", M .. "bogie"
 local GAP = 1 -- blokker mellom to koblede vogner
 local C = { GAP = GAP }
 
-local setups = {}  -- vogn-id -> { length, bogies, waiting, x, y, z }
+local setups = {}  -- vogn-id -> { length, bogies, waiting, x, y, z, yaw }
 local part_of = {} -- subgrid-id -> vogn-id mens vogna settes ut
 
 local function say(player, key, args) tnx.players.message(player, "nordic_trains." .. key, args) end
@@ -120,27 +120,22 @@ local function place_car(e, length)
   end
   local sign = nose_sign(e, curve, a.x, a.y, a.z)
   local dx, dz = a.dx * sign, a.dz * sign
-  -- Utsetting går bare i kvarte omdreininger; etterpå setter banen vogna rett på skinnene.
-  local yaw, ux, uz
-  if math.abs(dx) >= math.abs(dz) then
-    ux, uz = dx >= 0 and 1 or -1, 0
-    yaw = ux > 0 and 0 or 180
-  else
-    ux, uz = 0, dz >= 0 and 1 or -1
-    yaw = uz > 0 and 270 or 90
+  if rails.in_the_way(curve.id, s - length / 2, s + length / 2, 2, 0) then return say(e.player, "car.blocked") end
+  -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor settes vogna alltid ut med nesa mot +x,
+  -- der det er luft (på sporet eller over det), og flyttes rett på skinnene i neste steg (finish).
+  local x, z, r = math.floor(a.x), math.floor(a.z), nil
+  local y = math.floor(a.y + rails.RIDE)
+  for _ = 1, 8 do
+    r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, 0, CAR)
+    if r.ok then break end
+    y = y + 6
   end
-  local x, y, z = math.floor(a.x), math.floor(a.y + rails.RIDE), math.floor(a.z)
-  local h = (length - 1) // 2
-  local wx, wz = ux ~= 0 and h or 2, uz ~= 0 and h or 2
-  local scan = tnx.world.scan(x - wx, y, z - wz, x + wx, y + 5, z + wz)
-  if scan.unloaded > 0 or next(scan.counts) then return say(e.player, "car.blocked") end
-  local r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, yaw, CAR)
-  if not r.ok then tnx.log("info", "error " .. r.reason) return say(e.player, "car.blocked") end
+  if not r.ok then return say(e.player, "car.blocked") end
   local axle = B.AXLE[length]
-  local set = { length = length, waiting = 3, bogies = {} }
+  local set = { length = length, waiting = 3, bogies = {}, x = a.x, y = a.y + rails.RIDE, z = a.z, yaw = math.deg(math.atan(-dz, dx)) }
   setups[r.id], part_of[r.id] = set, r.id
   for i, d in ipairs({ axle, -axle }) do
-    local b = tnx.subgrids.spawn(BOGIE, x + ux * d, y, z + uz * d, yaw, BOGIE)
+    local b = tnx.subgrids.spawn(BOGIE, x + d, y, z, 0, BOGIE)
     if b.ok then set.bogies[i], part_of[b.id] = b.id, r.id else set.waiting = set.waiting - 1 end
   end
   tnx.inventory.take(e.player, e.item, 1)
@@ -154,8 +149,9 @@ local function finish(id, set)
   tnx.subgrids.set_hit_vehicles(id, false)
   tnx.subgrids.add_coupler(id, "front", { x = g.size.x, y = 1, z = mid, kind = "car" })
   tnx.subgrids.add_coupler(id, "rear", { x = 0, y = 1, z = mid, kind = "car" })
+  tnx.subgrids.teleport(id, { x = set.x, y = set.y, z = set.z, yaw = set.yaw, pitch = 0, roll = 0 })
   local half = set.length / 2
-  local r = Route.build(id, g, 1, { ahead = half, behind = half }, nil, 4)
+  local r = Route.build(id, tnx.subgrids.get(id), 1, { ahead = half, behind = half }, nil, 4)
   local function snap(what, d, ax)
     if r then tnx.subgrids.follow(what, r.path, { at = r.at + d, stop_at = r.at + d, speed = 1, axles = { front = ax, rear = -ax } }) end
   end

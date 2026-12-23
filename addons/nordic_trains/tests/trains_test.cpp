@@ -46,10 +46,14 @@ struct Game {
 		mm.start_world(4, access.get());
 		set->set_listener(&mm);
 		stand(20, 11, 3);
+		look(0);
+	}
+	void look(double yaw) {
 		// The player as the game reports it: creative (nothing is paid), with the track layer in the hand.
 		ModValue state = ModValue::map(), all = ModValue::map(), me = ModValue::map(), held = ModValue::map();
 		held.set("item", ModValue::string("nordic_trains:track_layer")), held.set("count", ModValue::integer(1));
 		me.set("creative", ModValue::boolean(true)), me.set("held", held);
+		me.set("yaw", ModValue::number(yaw)), me.set("pitch", ModValue::number(0));
 		all.set("1", me), state.set("players", all);
 		mm.set_game_state(state);
 	}
@@ -176,8 +180,46 @@ static void test_loop(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Wagons on tracks in every direction: 11 long along the track with the nose where the player looks, and they drive that way.
+static void test_directions(const char *src) {
+	const double way[5][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 0.6, 0.8 } };
+	for (const auto &to : way) {
+		Game t(src);
+		t.look(std::atan2(-to[0], -to[1])); // the track starts along an axis and then turns towards the point
+		CHECK_MSG(t.lay(20.5, 0.5, 20.5 + std::round(60 * to[0]), 0.5 + std::round(60 * to[1])), all(t.said));
+		double q[3], w3[3];
+		const auto &geom = t.set->curve(t.set->curve_ids()[0])->geom;
+		geom.at(geom.length / 2, q, w3);
+		const double w[2] = { w3[0], w3[2] };
+		const int cx = int(std::floor(q[0])), cz = int(std::floor(q[2]));
+		t.stand(cx, 11, cz);
+		t.use("frame_11", cx, cz);
+		const std::vector<int> cars = t.cars();
+		CHECK_MSG(cars.size() == 1, all(t.said));
+		if (cars.size() != 1) continue;
+		const SubgridInfo &c = t.g(cars[0]);
+		double nose[3], tail[3];
+		c.to_parent(11, 0, 2.5, nose), c.to_parent(0, 0, 2.5, tail);
+		const double ahead = ((nose[0] - tail[0]) * w[0] + (nose[2] - tail[2]) * w[1]) / 11;
+		CHECK_MSG(c.sx == 11 && c.sz == 5 && ahead > 0.9, std::to_string(c.sx) + "x" + std::to_string(c.sz) + " " + std::to_string(ahead));
+		CHECK(near(c.pose.y, 11.3, 0.01));
+		t.use("drive_bogie", int(std::floor(c.pose.x + 3 * w[0])), int(std::floor(c.pose.z + 3 * w[1])));
+		t.access->set_block({ 8, 2, 2, cars[0] }, "nordic_trains:driver_seat");
+		t.run(0.2);
+		t.stand(c.pose.x, 13.3, c.pose.z);
+		t.key("board");
+		const double x0 = c.pose.x, z0 = c.pose.z;
+		t.press(1);
+		t.run(5);
+		CHECK_MSG((c.pose.x - x0) * w[0] + (c.pose.z - z0) * w[1] > 8, std::to_string(c.pose.x - x0) + " " + std::to_string(c.pose.z - z0));
+		CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
+		CHECK_MSG(t.errors.empty(), all(t.errors));
+	}
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
+	test_directions(argv[1]);
 	test_loop(argv[1]);
 	Game t(argv[1]);
 	// Track: 0..100 along x, then a switch at x = 60 that turns off towards +z.

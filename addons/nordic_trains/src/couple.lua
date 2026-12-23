@@ -1,10 +1,10 @@
--- Kobling: tasten kobler vognene nærmest spilleren til eller fra. Et tog som stopper mot en vogn, kobler seg på av seg selv.
+-- Kobling: høyreklikk på koblingsbjelken kobler vogna til eller fra. Et tog som stopper mot en vogn, kobler seg på av seg selv.
 local rails = require("rails")
+local B = require("blocks")
 local Route = require("route")
 local C = require("cars")
 local K = {}
 local RANGE = C.GAP + 1.2
-tnx.register_key({ id = "couple", key = "U", text = "nordic_trains.key.couple" })
 
 -- Kobler enden `name` på vogna til en ledig ende rett ved, også når vognene står hver sin vei. Gir true når det gikk.
 function K.join(id, name)
@@ -14,31 +14,17 @@ function K.join(id, name)
   return false
 end
 
-local function nearest_end(player)
-  local p = C.player(player)
-  if not p then return end
-  local best, bd
-  for id in pairs(C.all()) do
-    for name, c in pairs(C.links(id)) do
-      if name == "front" or name == "rear" then
-        local d = (c.world.x - p.x) ^ 2 + (c.world.y - p.y) ^ 2 + (c.world.z - p.z) ^ 2
-        if d < 36 and (not bd or d < bd) then best, bd = { id = id, name = name, other = c.other }, d end
-      end
-    end
-  end
-  return best
-end
-
-tnx.on("key_pressed", function(e)
-  if e.key ~= "couple" then return end
-  local at = nearest_end(e.player)
-  if not at then return C.say(e.player, "couple.none") end
-  if C.speed(at.id) > 0.05 then return C.say(e.player, "car.moving") end
-  if at.other then
-    tnx.subgrids.decouple(at.id, at.name)
+-- Høyreklikk med tom hånd på koblingsbjelken i en ende av vogna.
+tnx.on("block_used", function(e)
+  local g = e.block == B.COUPLER and e.item == "" and C.clicked(e)
+  local name = g and (e.x == 0 and "rear" or e.x == g.size.x - 1 and "front")
+  if not name then return end
+  if C.speed(e.frame) > 0.05 then return C.say(e.player, "car.moving") end
+  if C.links(e.frame)[name].other then
+    tnx.subgrids.decouple(e.frame, name)
     return C.say(e.player, "couple.off")
   end
-  C.say(e.player, K.join(at.id, at.name) and "couple.on" or "couple.none")
+  C.say(e.player, K.join(e.frame, name) and "couple.on" or "couple.none")
 end)
 
 -- Sporvekselnøkkel: bytter mellom rett fram og avgrening i den nærmeste vekselen.

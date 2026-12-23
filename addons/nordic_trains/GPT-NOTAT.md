@@ -1,6 +1,6 @@
 # Nordic Trains: notat til GPT og neste økt
 
-**Hva det er:** brede tog spilleren bygger selv. Bevegelsen (banefølging, koblinger, kurvemesh) er C++ i kjernen; Lua legger ruta og svarer på taster og klikk. Mens et tog kjører, regner Lua to ganger i sekundet, ellers ingenting.
+**Hva det er:** brede tog spilleren bygger selv. Bevegelsen (banefølging, koblinger, kurvemesh) er C++ i kjernen; Lua legger ruta og svarer på klikk. Mens et tog kjører, regner Lua to ganger i sekundet, ellers ingenting.
 
 | Fil | Gjør |
 |---|---|
@@ -8,7 +8,7 @@
 | `src/blocks.lua` | Blokkene i understell og boggi, strukturmalene, førersetet. Nesa på en vogn er +x. |
 | `src/route.lua` | Ruta til et tog: én bane (`paths.create`) satt sammen av sporene, med vekselvalg. |
 | `src/cars.lua` | Sette ut vogn og boggier, drivboggi, ta opp vogn og spor, oversikt over et helt tog. |
-| `src/couple.lua` | Koblingstast, automatisk kobling, sporvekselnøkkel. |
+| `src/couple.lua` | Klikk på koblingsbjelken, automatisk kobling, sporvekselnøkkel. |
 | `src/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 10 s etter at motoren er bygd): skjøt, veksel, kobling, rygging, opptak og full fart rundt en sløyfe. |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
@@ -19,9 +19,10 @@
 - En rute skal aldri gå over samme spor to ganger, ellers finner kjernen feil plass til en nykoblet vogn (sløyfer).
 - `subgrids.follow` med `stop_at` bak kjøretøyet stopper ikke. Derfor `halt` når det er fritt mindre enn 0,05 blokker.
 - Boksen til et subgrid låses når det settes ut. Rungene i hjørnene må derfor være med i malen.
-- Klikk på blokker på et kjøretøy når ikke addonen (core 548). Derfor taster for sete og kobling, og klikk på bakken ved boggien.
+- Klikk om bord (API 1.204) har `frame` = vogna og vognas egne celler. `C.clicked(e)` gir vogna; `item_used` i `cars.lua` regner om til verdenen. Klikkene kommer bare når `api` i mod.json er 1.204 eller nyere.
+- Koblingsbjelken svarer bare på tom hånd, så man kan bygge på den. Førersetet har `interact = "mod"` og bruker alle klikk (snik for å bygge mot det).
 
-**Kjente grenser (venter på core):** effekter (544), kister om bord (545), blokker som snus når de settes på vogna (546), klikk om bord (548).
+**Kjente grenser (venter på core):** røyk, lyd og hjul som snurrer (544).
 
 **Ikke laget ennå:** vekt og drivstoff, signaler, stasjoner, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
 

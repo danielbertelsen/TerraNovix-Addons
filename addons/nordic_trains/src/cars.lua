@@ -22,6 +22,12 @@ function C.all()
   return out
 end
 
+-- Vogna et klikk om bord gjelder, eller nil når klikket er et annet sted.
+function C.clicked(e)
+  local g = tnx.subgrids.get(e.frame or 0)
+  return g and g.mod == "nordic_trains" and g.tag == CAR and not setups[e.frame] and g or nil
+end
+
 -- Vogna som er nærmest punktet, målt fra kanten av kassen, høyst `range` blokker unna.
 function C.near(x, y, z, range)
   local best, bd
@@ -254,7 +260,13 @@ local LENGTH_OF = {}
 for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
 
 tnx.on("item_used", function(e)
-  if not e.has_target or tnx.subgrids.get(e.frame or 0) then return end -- et klikk om bord har vognas egne celler (API 1.204)
+  if not e.has_target then return end
+  local g = tnx.subgrids.get(e.frame or 0)
+  if g then -- et klikk om bord har kjøretøyets egne celler: regn om til blokka under vogna i verdenen
+    if g.mod ~= "nordic_trains" then return end
+    local p = tnx.subgrids.to_world(e.frame, e.x + 0.5, e.y, e.z + 0.5)
+    e.x, e.y, e.z = p.x - 0.5, p.y - 1, p.z - 0.5
+  end
   if LENGTH_OF[e.item] then return place_car(e, LENGTH_OF[e.item]) end
   if e.item == M .. "drive_bogie" then return fit_drive(e) end
   if e.item == M .. "wrench" then

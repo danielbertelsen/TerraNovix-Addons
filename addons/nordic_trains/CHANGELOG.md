@@ -1,5 +1,11 @@
 # Nordic Trains
 
+## 0.3.0
+- Krever core 0.93.0 (API 1.204). Tastene J og U er borte.
+- **Høyreklikk om bord:** klikk på førersetet for å kjøre, og på koblingsbjelken i enden av vogna med tom hånd for å koble til eller fra. Drivboggien og jernbanenøkkelen virker nå på boggien eller vogna du klikker på, ikke bare på bakken ved siden av.
+- **Førersetet snus:** det settes med pulten dit du ser, og W kjører den veien setet vender. Med et sete i hver ende har toget førerhus i begge. Et sete på tvers kjører mot nesa. Seter som alt står i en vogn, må settes på nytt.
+- Kister, dører og trapper på vogna virker og følger med toget (kjernen).
+
 ## 0.2.0
 - Krever core 0.92.0 (API 1.203).
 - **Kollisjon:** vognene stopper mot terreng, bygg og andre kjøretøy, også i svinger og bakker (core 543). Vogner i samme tog treffer ikke hverandre. HUD-en sier fra når noe står i veien.

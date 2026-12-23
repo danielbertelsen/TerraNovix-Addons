@@ -31,6 +31,7 @@ struct Game {
 		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
 		std::vector<std::string> own;
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
+		for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:driver_seat") + way);
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
 		set = std::make_unique<WorldSet>(*registry, pool);
 		ServerConfig cfg = flat_config(*registry, "");
@@ -119,12 +120,21 @@ struct Game {
 		mm.dispatch("item_used", e);
 		run(0.5);
 	}
-	void key(const std::string &k) {
-		ModValue e = ModValue::map();
-		e.set("player", ModValue::integer(1)), e.set("key", ModValue::string(k));
-		mm.dispatch("key_pressed", e);
-		run(0.1);
+	// A right click on a block aboard: the vehicle's own cells and `frame`.
+	void click(int frame, int x, int y, int z, const std::string &block, const std::string &item = "") {
+		ModValue e = xyz(x, y, z);
+		e.set("player", ModValue::integer(1)), e.set("frame", ModValue::integer(frame)), e.set("has_target", ModValue::boolean(true));
+		e.set("block", ModValue::string("nordic_trains:" + block)), e.set("item", ModValue::string(item.empty() ? "" : "nordic_trains:" + item));
+		mm.dispatch("block_used", e);
+		if (!item.empty()) mm.dispatch("item_used", e);
+		run(item.empty() ? 0.1 : 0.5);
 	}
+	void seat(int car, int x, const std::string &way = "_re") {
+		access->set_block({ x, 2, 2, car }, "nordic_trains:driver_seat" + way);
+		run(0.2);
+		click(car, x, 2, 2, "driver_seat" + way);
+	}
+	void leave(int car, int x) { access->set_block({ x, 2, 2, car }, "base:air"); } // the seat is broken: the driver gets up
 	void press(int forward, bool jump = false, int times = 1) {
 		for (int i = 0; i < times * 2; i++) {
 			ModValue e = ModValue::map();
@@ -150,16 +160,12 @@ static void test_loop(const char *src) {
 	const std::vector<int> cars = t.cars();
 	CHECK_MSG(cars.size() == 3, all(t.said));
 	if (cars.size() != 3) return;
-	for (double x : { 37.5, 21.5 }) {
-		t.stand(x, 11, 3);
-		t.key("couple");
+	for (int i : { 0, 1 }) {
+		t.click(cars[i], 0, 1, 2, "coupler");
 		CHECK_MSG(t.told("nordic_trains.couple.on"), all(t.said));
 	}
 	for (int x : { 50, 40, 34, 24 }) t.use("drive_bogie", x, 2);
-	t.access->set_block({ 12, 2, 2, cars[0] }, "nordic_trains:driver_seat");
-	t.run(0.2);
-	t.stand(50, 13.3, 0.5);
-	t.key("board");
+	t.seat(cars[0], 12);
 	t.worst_bogie = t.worst_gap = t.top = 0;
 	t.press(1, false, 5);
 	t.run(20);
@@ -202,10 +208,7 @@ static void test_hits(const char *src) {
 	t.stand(-25, 11, 3);
 	t.use("drive_bogie", -22, 2);
 	t.use("drive_bogie", -32, 2);
-	t.access->set_block({ 12, 2, 2, loco }, "nordic_trains:driver_seat");
-	t.run(0.2);
-	t.stand(-22, 13.3, 0.5);
-	t.key("board");
+	t.seat(loco, 12);
 	t.press(1);
 	t.run(20);
 	CHECK_MSG(t.told("nordic_trains.couple.on"), std::to_string(t.g(loco).pose.x) + " " + std::to_string(t.g(wagon).pose.x));
@@ -248,14 +251,20 @@ static void test_directions(const char *src) {
 		CHECK_MSG(c.sx == 11 && c.sz == 5 && ahead > 0.9, std::to_string(c.sx) + "x" + std::to_string(c.sz) + " " + std::to_string(ahead));
 		CHECK(near(c.pose.y, 11.3, 0.01));
 		t.use("drive_bogie", int(std::floor(c.pose.x + 3 * w[0])), int(std::floor(c.pose.z + 3 * w[1])));
-		t.access->set_block({ 8, 2, 2, cars[0] }, "nordic_trains:driver_seat");
-		t.run(0.2);
-		t.stand(c.pose.x, 13.3, c.pose.z);
-		t.key("board");
+		t.seat(cars[0], 8);
 		const double x0 = c.pose.x, z0 = c.pose.z;
 		t.press(1);
 		t.run(5);
 		CHECK_MSG((c.pose.x - x0) * w[0] + (c.pose.z - z0) * w[1] > 8, std::to_string(c.pose.x - x0) + " " + std::to_string(c.pose.z - z0));
+		// A second cab that faces the rear: forwards is then towards the rear.
+		t.press(0, true);
+		t.leave(cars[0], 8);
+		t.run(5);
+		const double x1 = c.pose.x, z1 = c.pose.z;
+		t.seat(cars[0], 2, "_rw");
+		t.press(1);
+		t.run(3);
+		CHECK_MSG((c.pose.x - x1) * w[0] + (c.pose.z - z1) * w[1] < -4, std::to_string(c.pose.x - x1) + " " + std::to_string(c.pose.z - z1));
 		CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
 		CHECK_MSG(t.errors.empty(), all(t.errors));
 	}
@@ -289,20 +298,20 @@ int main(int argc, char **argv) {
 	CHECK(t.told("nordic_trains.car.occupied"));
 
 	// No seat, no drive bogie, then a locomotive.
-	t.key("board");
-	CHECK(t.told("nordic_trains.seat.none"));
+	t.click(0, 27, 11, 0, "driver_seat_re"); // a seat on the ground does nothing
 	WorldServer *w = t.set->get(loco);
 	CHECK(w != nullptr);
-	t.access->set_block({ 8, 2, 2, loco }, "nordic_trains:driver_seat");
-	t.run(0.2);
-	t.stand(27, 13.3, 0.5);
-	t.key("board");
-	CHECK_MSG(!t.told("nordic_trains.seat.none"), "seat");
+	t.seat(loco, 8);
 	t.press(1);
 	t.run(2);
 	CHECK_MSG(near(t.g(loco).pose.x, 24.5, 0.01), "no drive bogie: stands still");
 	t.use("drive_bogie", 27, 2);
-	t.use("drive_bogie", 21, 2);
+	int bogies[2] = { 0, 0 };
+	for (const SubgridCoupler &c : t.g(loco).couplers)
+		if (c.kind == "bogie") bogies[c.name == "b2"] = c.other;
+	t.click(bogies[1], 0, 0, 0, "bogie_wheel_l", "drive_bogie"); // on the bogie itself
+	std::string motor;
+	CHECK_MSG(t.access->get_block({ 1, 0, 1, bogies[1] }, motor) && motor == "nordic_trains:bogie_motor", motor);
 
 	// Backwards until it meets the wagon: they couple by themselves.
 	t.press(-1);
@@ -344,19 +353,13 @@ int main(int argc, char **argv) {
 	t.press(-1);
 	t.run(4);
 	CHECK(t.speed(loco) > 1);
-	{
-		ModValue e = ModValue::map();
-		e.set("rider", ModValue::string("player:1"));
-		t.mm.dispatch("seat_left", e);
-	}
+	t.leave(loco, 8);
 	t.run(5);
 	CHECK(t.speed(loco) == 0);
-	double r[3];
-	t.g(wagon).to_parent(7.5, 0, 2.5, r);
-	t.stand(r[0], 11, r[2]);
-	t.key("couple");
+	t.click(wagon, 6, 1, 2, "coupler");
 	CHECK(t.told("nordic_trains.couple.off"));
-	t.use("wrench", int(std::floor(t.g(wagon).pose.x)), int(std::floor(t.g(wagon).pose.z)));
+	t.click(wagon, 3, 1, 1, "deck", "wrench");
+	t.access->set_block({ 5, 2, 2, loco }, "base:stone");
 	t.run(1);
 	CHECK_MSG(t.cars().size() == 1 && t.set->subgrid_frames().size() == 3, std::to_string(t.set->subgrid_frames().size()) + all(t.said));
 	t.use("wrench", int(std::floor(t.g(loco).pose.x)), int(std::floor(t.g(loco).pose.z)));

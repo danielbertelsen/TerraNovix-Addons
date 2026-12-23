@@ -1,4 +1,4 @@
--- Kjøring: spilleren setter seg i førersetet (tast) og stiller pådraget med W og S. Kjernen flytter toget; her regnes bare
+-- Kjøring: spilleren setter seg i førersetet (høyreklikk) og stiller pådraget med W og S. Kjernen flytter toget; her regnes bare
 -- fart, bremselengde og hvor det må stoppe, to ganger i sekundet mens et tog kjører.
 local Route = require("route")
 local B = require("blocks")
@@ -8,8 +8,7 @@ local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
 local BRAKE, ROLL = 2.5, 0.4           -- blokker/s² med brems, og når toget ruller uten pådrag
 local SEE = 40                         -- så langt foran bremselengden ligger ruta minst
-local trains = {}                      -- vogn med fører -> { player, notch, dir, brake, ... }
-tnx.register_key({ id = "board", key = "J", text = "nordic_trains.key.board" })
+local trains = {}                      -- vogn med fører -> { player, notch, face, dir, brake, ... }; face = -1: setet vender mot bakenden, og fram er da den veien
 
 local function halt(id)
   local g = tnx.subgrids.get(id)
@@ -57,7 +56,7 @@ local function run(id, t)
       if not t.player then trains[id] = nil end
       return
     end
-    t.dir = t.notch > 0 and 1 or -1
+    t.dir = t.notch > 0 and t.face or -t.face
   end
   if train.drives == 0 then
     t.notch = 0
@@ -132,34 +131,18 @@ tnx.on("world_started", function()
   end
 end)
 
-local function seat_near(p)
-  local best, bd
-  for id, g in pairs(C.all()) do
-    local l = tnx.subgrids.to_local(id, p.x, p.y, p.z)
-    if l.x > -4 and l.x < g.size.x + 4 and l.y > -4 and l.y < g.size.y + 4 and l.z > -4 and l.z < g.size.z + 4 then
-      local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { blocks = { B.SEAT } })
-      for _, c in ipairs(s.positions) do
-        local d = (c.x + 0.5 - l.x) ^ 2 + (c.y - l.y) ^ 2 + (c.z + 0.5 - l.z) ^ 2
-        if d < 16 and (not bd or d < bd) then best, bd = { id = id, x = c.x, y = c.y, z = c.z }, d end
-      end
-    end
-  end
-  return best
-end
-
-tnx.on("key_pressed", function(e)
-  if e.key ~= "board" then return end
-  local p = C.player(e.player)
-  local s = p and seat_near(p)
-  if not s then return C.say(e.player, "seat.none") end
-  if C.speed(s.id) > 0.05 then return C.say(e.player, "car.moving") end
-  for _, other in ipairs(C.train(s.id).cars) do
+tnx.on("block_used", function(e)
+  local way = B.SEAT_FACING[e.block]
+  if not way or not C.clicked(e) or tnx.seats.get("player:" .. e.player) then return end -- den som alt sitter, må reise seg først
+  if C.speed(e.frame) > 0.05 then return C.say(e.player, "car.moving") end
+  for _, other in ipairs(C.train(e.frame).cars) do
     if trains[other] then return C.say(e.player, "seat.taken") end
   end
-  local r = tnx.seats.sit("player:" .. e.player, { x = s.x, y = s.y, z = s.z, frame = s.id }, { offset = { 0.35, 0.4, 0.5 }, tag = "driver" })
+  local r = tnx.seats.sit("player:" .. e.player, { x = e.x, y = e.y, z = e.z, frame = e.frame },
+    { offset = { 0.5 - 0.15 * way[1], 0.4, 0.5 - 0.15 * way[2] }, tag = "driver" })
   if not r.ok then return C.say(e.player, "seat.taken") end
-  trains[s.id] = { player = e.player, notch = 0, dir = 1, brake = false }
-  show(trains[s.id], 0)
+  trains[e.frame] = { player = e.player, notch = 0, face = way[1] < 0 and -1 or 1, dir = 1, brake = false }
+  show(trains[e.frame], 0)
   start_clock()
 end)
 
@@ -173,7 +156,7 @@ tnx.on("seat_input", function(e)
         t.notch, t.brake = 0, true
       elseif way ~= 0 and way ~= t.way then
         t.notch, t.brake = math.max(BACK, math.min(TOP, t.notch + way)), false
-        if v > 0.05 and t.notch * t.dir < 0 then t.notch = 0 end -- må stå stille for å bytte retning
+        if v > 0.05 and t.notch * t.dir * t.face < 0 then t.notch = 0 end -- må stå stille for å bytte retning
       end
       t.way = way
       return run(id, t)

@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.204 (2026-12-23, punkt 545, 546 og 548: blokker om bord på kjøretøy)
+- **`block_used` og `item_used`** (og `item_use_start`/`item_use_end`) kommer også for blokker i et kjøretøy (subgrid). `x, y, z` er da kjøretøyets egne celler og `frame` er kjøretøyets id, som i `world.get_block({ x, y, z, frame })`. `before_item_use`, `before_container_open`, `before_door_toggle`, `before_harvest` og `before_station_open` har også `frame` når blokken ikke står i hovedverdenen. **Se på `frame`** før du bruker `x, y, z`: en lytter som ikke gjør det, tror klikket gjaldt hovedverdenen. Derfor får bare addons med `"api": "1.204"` eller nyere i `mod.json` disse fire hendelsene fra kjøretøy; eldre addons får dem fra verdenene som før.
+- **`containers.*`** virker om bord med `frame` = kjøretøyets id; grunnen `frame` finnes ikke lenger. Innholdet følger blokkene ved `subgrids.assemble` og `disassemble`, og er på plass når `subgrid_assembled` og `subgrid_disassembled` kommer.
+- Trapper, dører, luker, senger og blokker med `rotates` får retning i kjøretøyets egne retninger når spilleren bygger dem om bord ([[docs/Subgrids|Subgrids]]).
+- Egenskapen `vehicle_blocks`. Protokoll 43. Core 0.93.0. Test: `game/tools/test_vehicle_blocks.gd`.
+
 ## 1.203 (2026-12-23, punkt 543, 547 og 549 tog i svinger)
 - **Dreid boks på bane** (punkt 543): `subgrids.follow` (og ruter) og det som er koblet til et kjøretøy i bevegelse, prøves mot blokkene med boksen dreid med kjøretøyet, som `subgrids.drive` alt gjorde, og høyden følger hellingen. Før gjaldt den rette boksen rundt hjørnene, så lange vogner stoppet i svinger de hadde plass i. Ikke rotorer.
 - **`keep_facing = true`** i `subgrids.follow` (punkt 549): kjøretøyet og vognene det drar i kjetting beholder den veien nesen står langs banen. Uten valget snus de langs banen som før. Lagres med verdenen, og ruter tar det med når kjøretøyet alt står på rutens bane ([[docs/Kjoretoyfysikk|Kjøretøyfysikk]]).

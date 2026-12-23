@@ -1,5 +1,9 @@
 # Nordic Smithing: endringer
 
+## 0.11.0 (krever API 1.168, core 0.30.2)
+- **En bøtte flytende metall er 9 barrer** (som en barreblokk). Hell en bøtte smeltet metall i varelukka eller luka for flytende brensel (+9 i tanken), eller høyreklikk kranen med en tom bøtte for å fylle den (−9 av valgt metall).
+- **Rettet:** en bøtte mot lukene eller kranen heller ikke lenger innholdet ut i verden ved siden av (`interact: "mod"`).
+
 ## 0.10.0 (krever API 1.168, core 0.30.2)
 Steg 3: ambolt, esse, utstyr og slipebenk.
 - **Ambolt og esse** er moduler til arbeidsbenken (innenfor 4 blokker, som smie-eksempelet): ambolten gir `smithing`, essen gir `forge`. Ambolt = 4 jernbarrer, esse = 4 smelteverkstein + 2 jernbarrer, begge på arbeidsbenken.

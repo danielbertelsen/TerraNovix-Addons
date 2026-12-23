@@ -4,6 +4,7 @@
 -- The liquid fuel hatch also takes pipes and networks: the tank is a machine buffer (`#tnx:fuel`, core 339).
 local smelter = require("smelter")
 local liquid = require("liquid")
+local tank = require("tank")
 
 local P = "nordic_smithing:"
 local TEXT = "nordic_smithing.smelter."
@@ -54,6 +55,23 @@ local function pour(player, c, held)
     return nil
 end
 
+-- A bucket of molten metal ("metal:<id>") pours tank.BUCKET units into the smelter's tank. Gives false when the item is
+-- something else, else nil or why not.
+local function pour_metal(player, c, held)
+    local f = held and held.item and held.item ~= "" and tnx.items.fluid(held.item)
+    local metal = f and f.fluid:match("^metal:(.+)$")
+    local m = metal and smelter.metal(metal)
+    if not (m and m.ingot) then return false end
+    local info = tnx.multiblock.info(c.x, c.y, c.z)
+    local units = math.floor(f.amount * tank.BUCKET + 0.5)
+    if tank.total(c.x, c.y, c.z) + units > tank.capacity(info and info.volume) then return "tank_full" end
+    if not creative() and not tnx.inventory.empty_held(player, f.fluid) then return "need_bucket" end
+    tank.add(c.x, c.y, c.z, metal, units)
+    smelter.mix(c.x, c.y, c.z)
+    smelter.gate(c.x, c.y, c.z)
+    return nil
+end
+
 tnx.on("block_used", function(e)
     local kind = KIND[e.block]
     if not kind or (e.frame or 0) ~= 0 then return end
@@ -61,11 +79,15 @@ tnx.on("block_used", function(e)
     local why
     if not c then
         why = "hatch_unbuilt"
-    elseif kind == "liquid" then
-        why = pour(e.player, c, { item = e.item })
     else
-        local held = tnx.inventory.held(e.player)
-        why = put(e.player, c, kind, held)
+        if kind ~= "fuel" then why = pour_metal(e.player, c, { item = e.item }) else why = false end
+        if why == false then
+            if kind == "liquid" then
+                why = pour(e.player, c, { item = e.item })
+            else
+                why = put(e.player, c, kind, tnx.inventory.held(e.player))
+            end
+        end
     end
     if why then tnx.players.message(e.player, TEXT .. "hatch_" .. why) end
 end)

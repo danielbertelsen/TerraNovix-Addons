@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-23T15:18:03Z",
+  "generated": "2026-12-23T15:42:03Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -154,6 +154,32 @@
         "0.3.0",
         "0.4.0",
         "0.4.1"
+      ]
+    },
+    {
+      "id": "nordic_depths",
+      "name": "Nordic Depths",
+      "version": "0.1.0",
+      "description": "Places under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time from many rooms and looks. For worlds of the type base:regions.",
+      "api": "1.202",
+      "requires": [
+        "worldgen_places",
+        "loot_tables"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [
+        "nordic_biomes",
+        "nordic_building_blocks"
+      ],
+      "permissions": [],
+      "size": 58298,
+      "url": "releases/nordic_depths/nordic_depths-0.1.0.zip",
+      "sha256": "95a6b90f99a4decd163a36a2e93f45f70d2a9ded1d08efd82276d96990069d73",
+      "validated_api": "1.202",
+      "versions": [
+        "0.1.0"
       ]
     },
     {

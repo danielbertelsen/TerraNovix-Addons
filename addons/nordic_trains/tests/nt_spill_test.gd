@@ -52,7 +52,7 @@ func _hold(id: String) -> void:
 
 func _use(id: String, cell: Vector3i) -> void:
 	await _hold(id)
-	player.item_used.emit(id, 1, true, cell)
+	player.item_used.emit(id, 1, true, cell, 0)
 	await _wait(1.5)
 
 
@@ -63,9 +63,10 @@ func _lay(from: Vector3, to: Vector3) -> void:
 	await _wait(1.0)
 
 
-func _key(id: String) -> void:
-	load("res://scripts/mod_ui.gd").answer(1, { "key": M + id })
-	await _wait(0.6)
+func _aim(car: int, cell: Vector3i) -> void:
+	var t: Transform3D = player.query.vehicle_transform(car)
+	player.target = { "hit": true, "subgrid": car, "frame": car, "vehicle": car, "block": cell, "normal": Vector3i.UP, "distance": 2.0,
+		"point": t * (Vector3(cell) + Vector3(0.5, 1.0, 0.5)), "transform": t }
 
 
 func _shot(name: String, from: Vector3, at: Vector3) -> void:
@@ -105,6 +106,13 @@ func _start() -> void:
 	await _use(M + "frame_11", Vector3i(14, Y - 1, 1))
 	await _use(M + "frame_7", Vector3i(4, Y - 1, 1))
 	check("to vogner med to boggier hver er satt ut", world.get_subgrids().size() == 6)
+	# Det lengste understellet på et spor nord-sør: boggiene skal stå under vogna.
+	await _lay(Vector3(-29.5, Y + 0.01, -25.5), Vector3(-29.5, Y + 0.01, 25.5))
+	await _stand(Vector3(-24, Y + 0.1, 0))
+	await _use(M + "frame_15", Vector3i(-30, Y - 1, 0))
+	var there: Array = world.get_subgrids().filter(func(g: Dictionary) -> bool: return absf(g["position"].x + 29.5) < 0.3 and absf(g["position"].z) < 6.0)
+	check("15 lang vogn og boggier står på sporet nord-sør", there.size() == 3)
+	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "drive_bogie", Vector3i(17, Y - 1, 2))
 	await _shot("1_vogner", Vector3(24, Y + 6, 12), Vector3(11, Y + 1.5, 0))
 	await _shot("2_boggi", Vector3(18, Y + 1.2, 5.5), Vector3(16.5, Y + 0.8, 0))
@@ -115,9 +123,22 @@ func _start() -> void:
 	var q: Dictionary = player.query.raycast(Vector3(17.5, Y + 4, 0.5), Vector3.DOWN, 4.0, 0)
 	check("strålen treffer vogna: %s" % str(q.get("block")), q.has("subgrid"))
 	if q.has("subgrid"):
-		world.subgrid_set_block(int(q["subgrid"]), Vector3i(q["block"]) + Vector3i(0, 1, 0), world.find_block(M + "driver_seat"))
+		# Setet settes med blikket mot nesa og klikkes på, begge deler gjennom spillerens egen kode.
+		var car := int(q["subgrid"])
+		var seat := Vector3i(q["block"]) + Vector3i.UP
+		await _hold(M + "driver_seat")
+		player.yaw = -PI / 2.0
+		_aim(car, Vector3i(q["block"]))
+		player._place_block(player.held_def())
 		await _wait(1.0)
-		await _key("board")
+		check("setet vender mot nesa: %s" % world.block_name(maxi(world.subgrid_get_block(car, seat), 0)), world.subgrid_get_block(car, seat) == world.find_block(M + "driver_seat_re"))
+		_aim(car, seat)
+		var action: StringName = root.get_node("Controls").action("place")
+		Input.action_press(action)
+		player._use_held()
+		Input.action_release(action)
+		await _wait(0.6)
+		check("klikket satte ingen blokk mot setet", world.subgrid_get_block(car, seat + Vector3i.UP) == 0)
 		await _shot("4_sete", Vector3(21, Y + 5, 4), Vector3(17, Y + 3, 0.5))
 		var x0: float = player.body.pos.x
 		for i in 3:

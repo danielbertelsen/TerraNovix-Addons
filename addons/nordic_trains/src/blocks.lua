@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", SEAT = M .. "driver_seat", STAKE = M .. "stake" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -16,11 +16,13 @@ block("deck", "deck")
 block("coupler", "coupler")
 block("stake", "frame", { { 0.4, 0, 0.4, 0.6, 1, 0.6 } })
 block("step", "frame", { { 0, 0.05, 0.1, 1, 0.15, 0.9 }, { 0, 0.8, 0.1, 1, 0.9, 0.9 }, { 0, 0.05, 0.1, 0.1, 1, 0.9 }, { 0.9, 0.05, 0.1, 1, 1, 0.9 } })
--- Setet har pulten foran seg (mot nesa på vogna).
+-- Setet har pulten mot sør og settes med pulten dit spilleren ser. `interact`: klikket er addonens, så ingen blokk settes mot det.
 block("driver_seat", "driver_seat", {
-  { 0.05, 0, 0.2, 0.55, 0.4, 0.8 }, { 0, 0.4, 0.2, 0.1, 1, 0.8 },
-  { 0.8, 0, 0.05, 1, 0.75, 0.95 }, { 0.7, 0.7, 0.05, 1, 0.8, 0.95 },
-}, { category = M .. "trains" })
+  { 0.2, 0, 0.05, 0.8, 0.4, 0.55 }, { 0.2, 0.4, 0, 0.8, 1, 0.1 },
+  { 0.05, 0, 0.8, 0.95, 0.75, 1 }, { 0.05, 0.7, 0.7, 0.95, 0.8, 1 },
+}, { category = M .. "trains", rotates = true, place = "face_away", interact = "mod" })
+-- Dreiningen av setet -> hvor det vender i vogna (x, z).
+B.SEAT_FACING = { [B.SEAT] = { 0, 1 }, [B.SEAT .. "_rw"] = { -1, 0 }, [B.SEAT .. "_rn"] = { 0, -1 }, [B.SEAT .. "_re"] = { 1, 0 } }
 
 -- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten), akslene i første og siste rad.
 local function wheel(z1, z2, rod1, rod2, side1, side2)

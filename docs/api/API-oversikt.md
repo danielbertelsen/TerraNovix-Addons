@@ -45,7 +45,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
 | Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86, 1.118 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen` | F07, F49 |
-| Heis og tog (blokksteg) og kjøretøy med eget rutenett | [[docs/Subgrids\|Subgrids]] | 1.30, 1.32 | `moving_structures`, `subgrids` | F19 |
+| Heis og tog (blokksteg) og kjøretøy med eget rutenett | [[docs/Subgrids\|Subgrids]] | 1.30, 1.32, 1.204 | `moving_structures`, `subgrids`, `vehicle_blocks` | F19 |
 | Kjøretøyfysikk: helning og krenging, miljø (friksjon, tetthet, motstand, `physics.*`), kropp med krefter og oppdrift (`subgrids.body/push`), baner med boggier (`paths.*`, `subgrids.follow`), koblinger og ledd (`subgrids.couple`) | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.102 | `subgrid_tilt`, `physics_env`, `subgrid_body`, `subgrid_paths`, `subgrid_couple`, `path_keep_facing` | F20, F22-F25 |
 | Chunkloading og fjernsimulering | [[docs/Chunkloading\|Chunkloading]] | 1.3 | `chunk_holds` | F59 |
 | Tid borte for blokker, verdens klokke og takter, maskiner, nett, transport, signalnett og multiblokker i lange steg, budsjett per addon, tak og standarder for server | [[docs/Oppdateringsprofiler\|Oppdateringsprofiler]] | 1.60, 1.63, 1.66, 1.69, 1.70 | `update_profiles`, `update_intervals`, `update_machines`, `update_grid`, `update_budget`, `update_signals` | F59 |
@@ -410,6 +410,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.200 | Underjordiske steder av deler: `placement.where = "place"` i `register_structure`, `caves.places` i `terrain_profile`, `kind = "place"` i `structures.find`, `worldgen_places` (punkt 459, [[docs/Underjordiske-steder\|Underjordiske steder]]) |
 | 1.202 | Bergarter i lag og soner, og malm etter bergart: `register_rock` / `rocks` i worldgen.json, `rocks.*` i `terrain_profile`, `worldgen_rocks` (punkt 459, [[docs/Bergarter\|Bergarter]]) |
 | 1.203 | Tog i svinger: dreid boks for `subgrids.follow` og koblede vogner, `keep_facing`, `path_keep_facing` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
+| 1.204 | Blokker om bord på kjøretøy: `frame` i `block_used` og `item_used`, `containers.*` i kjøretøy, retning på blokker som bygges; `vehicle_blocks` (punkt 545, 546, 548, [[docs/Subgrids\|Subgrids]]) |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

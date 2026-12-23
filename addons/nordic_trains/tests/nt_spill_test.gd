@@ -1,0 +1,136 @@
+extends SceneTree
+## Nordic Trains i det ekte spillet (main.tscn, intern server, flat verden): spor, to vogner, spilleren står på dekket, setter seg
+## i førersetet og kjører. Kjør: bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+## Med en mappe tar den også bilder (krever skjerm eller xvfb).
+const M := "nordic_trains:"
+const Y := 8 # overflaten i den flate verdenen
+var failures := 0
+var out := ""
+var main
+var player
+var world
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func check(what: String, ok: bool) -> void:
+	print(("  ok   " if ok else "  FEIL ") + what)
+	if not ok:
+		failures += 1
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _wait(secs: float) -> void:
+	# minst et visst antall bilder også: med programvaretegning går det bare et par i sekundet
+	var last := Engine.get_process_frames() + int(secs * 12.0)
+	await _until(func() -> bool: return false, secs)
+	while Engine.get_process_frames() < last:
+		await process_frame
+
+
+func _stand(p: Vector3) -> void:
+	player.body.pos = p
+	player.body.vel = Vector3.ZERO
+	await _wait(0.6)
+
+
+func _hold(id: String) -> void:
+	player.inventory.set_stack(player.selected, null)
+	player.inventory.add(id, 1, 0, player.selected, player.selected + 1)
+	await _wait(0.5)
+
+
+func _use(id: String, cell: Vector3i) -> void:
+	await _hold(id)
+	player.item_used.emit(id, 1, true, cell)
+	await _wait(1.5)
+
+
+func _lay(from: Vector3, to: Vector3) -> void:
+	await _hold(M + "track_layer")
+	load("res://scripts/mod_ui.gd").answer(1, { "curve_place": { "item": M + "track_layer", "frame": 0, "radius": 32.0,
+		"from": { "x": from.x, "y": from.y, "z": from.z }, "to": { "x": to.x, "y": to.y, "z": to.z } } })
+	await _wait(1.0)
+
+
+func _key(id: String) -> void:
+	load("res://scripts/mod_ui.gd").answer(1, { "key": M + id })
+	await _wait(0.6)
+
+
+func _shot(name: String, from: Vector3, at: Vector3) -> void:
+	if out == "":
+		return
+	for n in main.find_children("*", "CanvasLayer", true, false):
+		n.visible = false
+	var cam := Camera3D.new()
+	root.add_child(cam)
+	cam.look_at_from_position(from, at)
+	cam.make_current()
+	for i in 6:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	cam.queue_free()
+	player.camera.make_current()
+
+
+func _start() -> void:
+	var args := OS.get_cmdline_user_args()
+	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
+	var worlds = root.get_node("Worlds")
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains"])
+	worlds.selected = id
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	check("spilleren er laget", await _until(func() -> bool: return main.player != null, 90.0))
+	player = main.player
+	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
+	await _stand(Vector3(20, Y + 0.1, 6))
+	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
+	await _lay(Vector3(-20, Y + 0.01, 0.5), Vector3(60, Y + 0.01, 0.5))
+	await _lay(Vector3(20, Y + 0.01, 0.5), Vector3(56, Y + 0.01, 18.5))
+	await _stand(Vector3(10, Y + 0.1, 6))
+	await _use(M + "frame_11", Vector3i(14, Y - 1, 1))
+	await _use(M + "frame_7", Vector3i(4, Y - 1, 1))
+	check("to vogner med to boggier hver er satt ut", world.get_subgrids().size() == 6)
+	await _use(M + "drive_bogie", Vector3i(17, Y - 1, 2))
+	await _shot("1_vogner", Vector3(24, Y + 6, 12), Vector3(11, Y + 1.5, 0))
+	await _shot("2_boggi", Vector3(18, Y + 1.2, 5.5), Vector3(16.5, Y + 0.8, 0))
+	await _shot("3_veksel", Vector3(18, Y + 9, 10), Vector3(32, Y, 3))
+	await _stand(Vector3(16.5, Y + 3.2, 0.5))
+	await _wait(1.0)
+	check("spilleren står på dekket (y %.2f)" % player.body.pos.y, absf(player.body.pos.y - (Y + 2.3)) < 0.05 and player.body.on_ground)
+	var q: Dictionary = player.query.raycast(Vector3(17.5, Y + 4, 0.5), Vector3.DOWN, 4.0, 0)
+	check("strålen treffer vogna: %s" % str(q.get("block")), q.has("subgrid"))
+	if q.has("subgrid"):
+		world.subgrid_set_block(int(q["subgrid"]), Vector3i(q["block"]) + Vector3i(0, 1, 0), world.find_block(M + "driver_seat"))
+		await _wait(1.0)
+		await _key("board")
+		await _shot("4_sete", Vector3(21, Y + 5, 4), Vector3(17, Y + 3, 0.5))
+		var x0: float = player.body.pos.x
+		for i in 3:
+			for f in [1.0, 0.0]:
+				load("res://scripts/mod_ui.gd").answer(1, { "seat": { "forward": f, "strafe": 0.0, "jump": false, "sneak": false, "sprint": false } })
+				await _wait(0.2)
+		await _wait(6.0)
+		print("  spilleren har flyttet seg %.1f blokker" % (player.body.pos.x - x0))
+		check("toget kjører med spilleren i setet", player.body.pos.x - x0 > 8.0)
+		await _shot("5_kjorer", player.body.pos + Vector3(8, 5, 11), player.body.pos)
+	main.queue_free()
+	await process_frame
+	worlds.selected = ""
+	worlds.delete(id)
+	print("nt_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
+	quit(1 if failures > 0 else 0)

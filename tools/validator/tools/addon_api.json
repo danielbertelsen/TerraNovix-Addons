@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 199
+  "minor": 200
  },
  "functions": {
   "register_animation": {
@@ -3659,7 +3659,8 @@
   "turned_boxes",
   "wire_lit",
   "worldgen_tunnels",
-  "cave_looks"
+  "cave_looks",
+  "worldgen_places"
  ],
  "permissions": [
   "world.edit",

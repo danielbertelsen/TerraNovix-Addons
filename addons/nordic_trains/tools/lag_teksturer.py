@@ -1,0 +1,50 @@
+"""Plassholderteksturer (16x16) for Nordic Trains. Ekte teksturer kommer fra GPT-runden (artifact «Missing textures»).
+Kjør: python3 tools/lag_teksturer.py"""
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+R = Path(__file__).resolve().parent.parent / "src/textures/nordic_trains"
+STAAL, MOERK, TRE, GUL, KLAR = (150, 154, 160, 255), (72, 76, 84, 255), (94, 70, 48, 255), (214, 160, 40, 255), (0, 0, 0, 0)
+
+
+def tex(mappe, navn, bunn, tegn=None, ramme=True):
+    im = Image.new("RGBA", (16, 16), bunn)
+    d = ImageDraw.Draw(im)
+    if ramme and bunn[3]:
+        d.rectangle([0, 0, 15, 15], outline=tuple(max(0, c - 30) for c in bunn[:3]) + (255,))
+    if tegn:
+        tegn(d)
+    (R / mappe).mkdir(parents=True, exist_ok=True)
+    im.save(R / mappe / f"{navn}.png")
+
+
+def prikker(d):
+    for i in range(48):
+        x, y, f = i * 7 % 16, i * 11 % 16, 95 + i * 13 % 50
+        d.point([x, y], fill=(f, f - 3, f - 9, 255))
+
+
+def vogn(boggier):
+    def tegn(d):
+        d.rectangle([0, 6, 15, 8], fill=TRE)
+        d.rectangle([0, 9, 15, 9], fill=MOERK)
+        for x in boggier:
+            d.ellipse([x, 10, x + 3, 13], fill=STAAL)
+    return tegn
+
+
+tex("blocks", "ballast", (119, 115, 108, 255), prikker, ramme=False)
+tex("blocks", "sleeper", TRE, lambda d: [d.line([0, y, 15, y], fill=(78, 58, 40, 255)) for y in (4, 9, 13)], ramme=False)
+tex("blocks", "deck", TRE, lambda d: [d.line([0, y, 15, y], fill=(70, 52, 36, 255)) for y in (4, 8, 12)])
+tex("blocks", "coupler", MOERK, lambda d: (d.rectangle([5, 5, 10, 10], fill=STAAL), d.rectangle([7, 7, 8, 8], fill=(30, 30, 34, 255))))
+tex("blocks", "frame", (92, 96, 104, 255))
+tex("blocks", "motor", GUL, lambda d: [d.line([x, 3, x, 12], fill=MOERK) for x in (4, 7, 10)])
+tex("blocks", "driver_seat", (60, 74, 92, 255), lambda d: d.rectangle([3, 3, 12, 6], fill=(170, 60, 50, 255)))
+tex("items", "track", KLAR, lambda d: ([d.rectangle([1, y, 14, y + 1], fill=TRE) for y in (2, 7, 12)], d.rectangle([3, 0, 4, 15], fill=STAAL), d.rectangle([11, 0, 12, 15], fill=STAAL)))
+tex("items", "track_layer", KLAR, lambda d: (d.rectangle([2, 6, 13, 9], fill=STAAL), d.rectangle([3, 10, 4, 14], fill=TRE), d.rectangle([11, 10, 12, 14], fill=TRE), d.rectangle([6, 2, 9, 5], fill=GUL)))
+tex("items", "switch_key", KLAR, lambda d: (d.rectangle([7, 4, 8, 14], fill=GUL), d.ellipse([4, 0, 11, 6], outline=GUL)))
+tex("items", "wrench", KLAR, lambda d: (d.line([4, 14, 10, 5], fill=STAAL, width=3), d.arc([7, 0, 14, 7], 20, 280, fill=STAAL, width=2)))
+tex("items", "frame_7", KLAR, vogn((3, 9)))
+tex("items", "frame_11", KLAR, vogn((1, 11)))
+tex("items", "frame_15", KLAR, vogn((0, 4, 8, 12)))
+tex("items", "drive_bogie", KLAR, lambda d: (d.rectangle([1, 5, 14, 9], fill=GUL), d.ellipse([1, 8, 6, 13], fill=STAAL), d.ellipse([9, 8, 14, 13], fill=STAAL)))

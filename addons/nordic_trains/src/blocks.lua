@@ -1,0 +1,60 @@
+-- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
+-- En vogn har nesa mot +x. Alt er skrevet for den retningen.
+local M = "nordic_trains:"
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", SEAT = M .. "driver_seat", STAKE = M .. "stake" }
+B.LENGTHS = { 7, 11, 15 }
+B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
+
+local function block(id, tex, boxes, extra)
+  local d = { id = M .. id, hardness = 1.5, sound = "metal", color = "#5c6068", textures = { all = M .. tex } }
+  if boxes then d.shape, d.boxes = "boxes", boxes end
+  for k, v in pairs(extra or {}) do d[k] = v end
+  tnx.register_block(d)
+end
+
+block("deck", "deck")
+block("coupler", "coupler")
+block("stake", "frame", { { 0.4, 0, 0.4, 0.6, 1, 0.6 } })
+block("step", "frame", { { 0, 0.05, 0.1, 1, 0.15, 0.9 }, { 0, 0.8, 0.1, 1, 0.9, 0.9 }, { 0, 0.05, 0.1, 0.1, 1, 0.9 }, { 0.9, 0.05, 0.1, 1, 1, 0.9 } })
+-- Setet har pulten foran seg (mot nesa på vogna).
+block("driver_seat", "driver_seat", {
+  { 0.05, 0, 0.2, 0.55, 0.4, 0.8 }, { 0, 0.4, 0.2, 0.1, 1, 0.8 },
+  { 0.8, 0, 0.05, 1, 0.75, 0.95 }, { 0.7, 0.7, 0.05, 1, 0.8, 0.95 },
+}, { category = M .. "trains" })
+
+-- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten), akslene i første og siste rad.
+local function wheel(z1, z2, rod1, rod2, side1, side2)
+  return { { 0.1, 0.2, z1, 0.9, 0.6, z2 }, { 0.2, 0.1, z1, 0.8, 0.7, z2 }, { 0.3, 0, z1, 0.7, 0.8, z2 },
+    { 0.44, 0.34, rod1, 0.56, 0.46, rod2 }, { 0, 0.35, side1, 1, 0.6, side2 } }
+end
+block("bogie_wheel_l", "frame", wheel(0.66, 0.84, 0.3, 1, 0.3, 0.45))
+block("bogie_wheel_r", "frame", wheel(0.16, 0.34, 0, 0.7, 0.55, 0.7))
+block("bogie_axle", "frame", { { 0.44, 0.34, 0, 0.56, 0.46, 1 } })
+block("bogie_side_l", "frame", { { 0, 0.35, 0.3, 1, 0.6, 0.45 }, { 0.35, 0.6, 0.3, 0.65, 0.75, 1 } })
+block("bogie_side_r", "frame", { { 0, 0.35, 0.55, 1, 0.6, 0.7 }, { 0.35, 0.6, 0, 0.65, 0.75, 0.7 } })
+block("bogie_bolster", "frame", { { 0.35, 0.5, 0, 0.65, 0.75, 1 }, { 0.3, 0.75, 0.3, 0.7, 1, 0.7 } })
+block("bogie_motor", "motor", { { 0, 0.15, 0.05, 1, 0.75, 0.95 }, { 0.3, 0.75, 0.3, 0.7, 1, 0.7 } })
+
+tnx.register_structure({ id = M .. "bogie", anchor = { 1, 0, 1 },
+  palette = { l = M .. "bogie_wheel_l", r = M .. "bogie_wheel_r", a = M .. "bogie_axle", s = M .. "bogie_side_l", t = M .. "bogie_side_r", b = B.IDLE },
+  layers = { { "lsl", "aba", "rtr" } } })
+
+-- Understell: stigtrinn på siden, dekk, og runger i hjørnene som gir lasteprofilen (5 bred, 4 høy over dekket). Kjernen
+-- låser boksen til kjøretøyet når det settes ut, så rungene må stå der fra starten; spilleren kan ta dem bort etterpå.
+for _, n in ipairs(B.LENGTHS) do
+  local half = (n - 1) // 2
+  local step = string.rep(".", half) .. "s" .. string.rep(".", half)
+  local none, deck = string.rep(".", n), string.rep("d", n)
+  local edge = string.rep("d", half) .. "." .. string.rep("d", half) -- åpning over trinnet, så man kommer opp
+  local ends, posts = "c" .. string.rep("d", n - 2) .. "c", "p" .. string.rep(".", n - 2) .. "p"
+  local layers = { { step, none, none, none, step }, { edge, deck, ends, deck, edge } }
+  for h = 3, 6 do layers[h] = { posts, none, none, none, posts } end
+  tnx.register_structure({ id = M .. "frame_" .. n, anchor = { half, 0, 2 },
+    palette = { s = M .. "step", d = M .. "deck", c = M .. "coupler", p = B.STAKE }, layers = layers })
+  tnx.register_item({ id = M .. "frame_" .. n, stack = 8, category = M .. "trains", color = "#5c6068", texture = M .. "frame_" .. n })
+end
+B.FRAME_BLOCKS = {}
+for _, n in ipairs({ "step", "deck", "coupler", "stake" }) do B.FRAME_BLOCKS[M .. n] = true end
+tnx.register_item({ id = M .. "drive_bogie", stack = 8, category = M .. "trains", color = "#c08a30", texture = M .. "drive_bogie" })
+
+return B

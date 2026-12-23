@@ -1,0 +1,273 @@
+-- Vognene: ett subgrid for vogna og ett for hver boggi. Boggiene er koblet til vogna på samme bane, så de dreier for seg selv.
+local rails = require("rails")
+local B = require("blocks")
+local Route = require("route")
+local M = "nordic_trains:"
+local CAR, BOGIE = M .. "car", M .. "bogie"
+local GAP = 1 -- blokker mellom to koblede vogner
+local C = { GAP = GAP }
+
+local setups = {}  -- vogn-id -> { length, bogies, waiting, x, y, z }
+local part_of = {} -- subgrid-id -> vogn-id mens vogna settes ut
+
+local function say(player, key, args) tnx.players.message(player, "nordic_trains." .. key, args) end
+C.say = say
+
+-- Alle vognene: { [id] = info fra subgrids.get }.
+function C.all()
+  local out = {}
+  for _, g in ipairs(tnx.subgrids.list()) do
+    if g.mod == "nordic_trains" and g.tag == CAR and not setups[g.id] then out[g.id] = g end
+  end
+  return out
+end
+
+-- Vogna som er nærmest punktet, målt fra kanten av kassen, høyst `range` blokker unna.
+function C.near(x, y, z, range)
+  local best, bd
+  for id, g in pairs(C.all()) do
+    local p = tnx.subgrids.to_local(id, x, y, z)
+    local dx = math.max(-p.x, p.x - g.size.x, 0)
+    local dy = math.max(-p.y, p.y - g.size.y, 0)
+    local dz = math.max(-p.z, p.z - g.size.z, 0)
+    local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if d <= range and (not bd or d < bd) then best, bd = id, d end
+  end
+  return best
+end
+
+-- Koblingene til en vogn etter navn: front, rear, b1, b2.
+function C.links(id)
+  local out = {}
+  for _, c in ipairs(tnx.subgrids.couplers(id) or {}) do out[c.name] = c end
+  return out
+end
+
+-- Hele toget sett fra én vogn: vognene, antall drivboggier og hvor langt toget rekker foran og bak midten av vogna.
+function C.train(id)
+  local g = tnx.subgrids.get(id)
+  if not g then return nil end
+  local t = { cars = { id }, has = { [id] = true }, drives = 0, points = {}, front = g.size.x / 2, rear = g.size.x / 2, last = { front = id, rear = id } }
+  for _, way in ipairs({ "front", "rear" }) do
+    local at = C.links(id)[way]
+    while at and at.other and not t.has[at.other] do
+      local n = at.other
+      t.cars[#t.cars + 1], t.has[n] = n, true
+      t[way] = t[way] + GAP + tnx.subgrids.get(n).size.x
+      t.last[way] = n
+      at = C.links(n)[way]
+    end
+  end
+  for _, c in ipairs(t.cars) do
+    for _, p in ipairs(Route.points(c, tnx.subgrids.get(c))) do t.points[#t.points + 1] = p end
+    for _, b in ipairs(C.bogies(c)) do
+      if C.driven(b) then t.drives = t.drives + 1 end
+    end
+  end
+  return t
+end
+
+function C.bogies(id)
+  local l, out = C.links(id), {}
+  for _, n in ipairs({ "b1", "b2" }) do
+    if l[n] and l[n].other then out[#out + 1] = l[n].other end
+  end
+  return out
+end
+
+function C.driven(bogie) return tnx.world.get_block({ x = 1, y = 0, z = 1, frame = bogie }) == B.DRIVEN end
+
+function C.speed(id)
+  local g = tnx.subgrids.get(id)
+  return g and math.sqrt(g.velocity.x ^ 2 + g.velocity.z ^ 2) or 0
+end
+
+local function player_of(id)
+  for _, p in ipairs(tnx.players.list()) do
+    if p.id == id then return p end
+  end
+end
+C.player = player_of
+
+-- Nesa på en ny vogn peker samme vei som den nærmeste vogna på sporet (bare da kan de kobles), ellers dit spilleren ser.
+local function nose_sign(e, curve, x, y, z)
+  local best, bd
+  for id, g in pairs(C.all()) do
+    local d = (g.x - x) ^ 2 + (g.z - z) ^ 2
+    if d < 60 * 60 and (not bd or d < bd) then
+      local at = Route.locate(id, g)
+      if at and at.id == curve.id then best, bd = at.sign, d end
+    end
+  end
+  if best then return best end
+  local p, a = player_of(e.player), tnx.curves.at(curve.id, curve.distance)
+  if p and p.look and p.look.x * a.dx + p.look.z * a.dz < 0 then return -1 end
+  return 1
+end
+
+local function place_car(e, length)
+  local px, py, pz = e.x + 0.5, e.y + 1, e.z + 0.5
+  local curve = rails.near(px, py, pz, 2.5)[1]
+  if not curve then return say(e.player, "car.no_track") end
+  local len = tnx.curves.get(curve.id).length
+  if len < length then return say(e.player, "car.short_track") end
+  local s = math.max(length / 2, math.min(len - length / 2, curve.distance))
+  local a = tnx.curves.at(curve.id, s)
+  for _, g in pairs(C.all()) do
+    if (g.x - a.x) ^ 2 + (g.z - a.z) ^ 2 < ((g.size.x + length) / 2 + 0.5) ^ 2 and math.abs(g.y - a.y) < 6 then
+      return say(e.player, "car.occupied")
+    end
+  end
+  local sign = nose_sign(e, curve, a.x, a.y, a.z)
+  local dx, dz = a.dx * sign, a.dz * sign
+  -- Utsetting går bare i kvarte omdreininger; etterpå setter banen vogna rett på skinnene.
+  local yaw, ux, uz
+  if math.abs(dx) >= math.abs(dz) then
+    ux, uz = dx >= 0 and 1 or -1, 0
+    yaw = ux > 0 and 0 or 180
+  else
+    ux, uz = 0, dz >= 0 and 1 or -1
+    yaw = uz > 0 and 270 or 90
+  end
+  local x, y, z = math.floor(a.x), math.floor(a.y + rails.RIDE), math.floor(a.z)
+  local h = (length - 1) // 2
+  local wx, wz = ux ~= 0 and h or 2, uz ~= 0 and h or 2
+  local scan = tnx.world.scan(x - wx, y, z - wz, x + wx, y + 5, z + wz)
+  if scan.unloaded > 0 or next(scan.counts) then return say(e.player, "car.blocked") end
+  local r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, yaw, CAR)
+  if not r.ok then tnx.log("info", "error " .. r.reason) return say(e.player, "car.blocked") end
+  local axle = B.AXLE[length]
+  local set = { length = length, waiting = 3, bogies = {} }
+  setups[r.id], part_of[r.id] = set, r.id
+  for i, d in ipairs({ axle, -axle }) do
+    local b = tnx.subgrids.spawn(BOGIE, x + ux * d, y, z + uz * d, yaw, BOGIE)
+    if b.ok then set.bogies[i], part_of[b.id] = b.id, r.id else set.waiting = set.waiting - 1 end
+  end
+  tnx.inventory.take(e.player, e.item, 1)
+end
+
+-- Vogna og boggiene er på plass: sett dem på skinnene og heng dem sammen.
+local function finish(id, set)
+  local g = tnx.subgrids.get(id)
+  local axle, mid = B.AXLE[set.length], g.size.z / 2
+  tnx.subgrids.set_collide(id, false) -- til core 543: boksen er ikke dreid, så vogna ville stoppet i svingene
+  tnx.subgrids.set_hit_vehicles(id, false)
+  tnx.subgrids.add_coupler(id, "front", { x = g.size.x, y = 1, z = mid, kind = "car" })
+  tnx.subgrids.add_coupler(id, "rear", { x = 0, y = 1, z = mid, kind = "car" })
+  local half = set.length / 2
+  local r = Route.build(id, g, 1, { ahead = half, behind = half }, nil, 4)
+  local function snap(what, d, ax)
+    if r then tnx.subgrids.follow(what, r.path, { at = r.at + d, stop_at = r.at + d, speed = 1, axles = { front = ax, rear = -ax } }) end
+  end
+  snap(id, 0, axle)
+  for i, b in pairs(set.bogies) do
+    local d = i == 1 and axle or -axle
+    tnx.subgrids.set_collide(b, false)
+    tnx.subgrids.set_hit_vehicles(b, false)
+    tnx.subgrids.add_coupler(b, "top", { x = 1.5, y = 1, z = 1.5, kind = "bogie" })
+    tnx.subgrids.add_coupler(id, "b" .. i, { x = half + d, y = 1, z = mid, kind = "bogie" })
+    snap(b, d, 1)
+  end
+  set.snapped = true
+  tnx.timers.after(0.2, "hang", { id = id })
+end
+
+tnx.on("subgrid_assembled", function(e)
+  local id = part_of[e.id]
+  local set = id and setups[id]
+  part_of[e.id] = nil
+  if not set then return end
+  set.waiting = set.waiting - 1
+  if set.waiting == 0 and tnx.subgrids.get(id) then finish(id, set) end
+end)
+
+tnx.on("timer", function(e)
+  if e.name ~= "hang" then return end
+  local id = e.data.id
+  local set = setups[id]
+  setups[id] = nil
+  for i, b in pairs(set and set.bogies or {}) do
+    tnx.subgrids.couple(id, "b" .. i, b, "top", { joint = "chain", range = 4 })
+  end
+end)
+
+-- Drivboggi: bytter ut den nærmeste løpeboggien.
+local function fit_drive(e)
+  local p = player_of(e.player)
+  local best, bd
+  for id in pairs(C.all()) do
+    for _, b in ipairs(C.bogies(id)) do
+      local g = tnx.subgrids.get(b)
+      local d = (g.x - e.x - 0.5) ^ 2 + (g.y - e.y - 1) ^ 2 + (g.z - e.z - 0.5) ^ 2
+      if d < 16 and not C.driven(b) and (not bd or d < bd) then best, bd = b, d end
+    end
+  end
+  if not (best and p) then return say(e.player, "bogie.none") end
+  tnx.world.set_block({ x = 1, y = 0, z = 1, frame = best }, B.DRIVEN)
+  tnx.inventory.take(e.player, e.item, 1)
+end
+
+-- Et subgrid har ingen egen «slett»: tomt for blokker og rett i lodd kan det settes tilbake i verden uten å etterlate noe.
+local function remove_grid(id)
+  local g = tnx.subgrids.get(id)
+  if not g then return end
+  for x = 0, g.size.x - 1 do
+    for y = 0, g.size.y - 1 do
+      for z = 0, g.size.z - 1 do
+        local at = { x = x, y = y, z = z, frame = id }
+        if tnx.world.get_block(at) ~= "base:air" then tnx.world.set_block(at, "base:air") end
+      end
+    end
+  end
+  tnx.subgrids.teleport(id, { x = g.x, y = g.y, z = g.z, yaw = 0, pitch = 0, roll = 0 })
+  tnx.subgrids.disassemble(id)
+end
+
+-- Skiftenøkkel på en vogn: ta den opp, når spilleren ikke har bygd noe på den.
+local function pick_up(player, id)
+  local g = tnx.subgrids.get(id)
+  if C.speed(id) > 0.05 then return say(player, "car.moving") end
+  local links = C.links(id)
+  if links.front.other or links.rear.other then return say(player, "car.coupled") end
+  local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = id })
+  for name in pairs(s.counts) do
+    if not B.FRAME_BLOCKS[name] then return say(player, "car.not_empty") end
+  end
+  local drives = 0
+  for _, b in ipairs(C.bogies(id)) do
+    if C.driven(b) then drives = drives + 1 end
+    remove_grid(b)
+  end
+  remove_grid(id)
+  tnx.paths.remove("nordic_trains:r" .. id)
+  tnx.inventory.give(player, M .. "frame_" .. g.size.x, 1)
+  if drives > 0 then tnx.inventory.give(player, M .. "drive_bogie", drives) end
+end
+
+local function lift_track(player, x, y, z)
+  local c = rails.near(x, y, z, 2.5)[1]
+  if not c then return end
+  for _, g in pairs(C.all()) do
+    local n = tnx.curves.nearest(c.id, g.x, g.y, g.z)
+    if n and n.off < g.size.x / 2 + 1 then return say(player, "track.busy") end
+  end
+  local len = tnx.curves.get(c.id).length
+  if tnx.curves.remove(c.id).ok then tnx.inventory.give(player, M .. "track", math.ceil(len * 0.5)) end
+end
+
+local LENGTH_OF = {}
+for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
+
+tnx.on("item_used", function(e)
+  if not e.has_target then return end
+  if LENGTH_OF[e.item] then return place_car(e, LENGTH_OF[e.item]) end
+  if e.item == M .. "drive_bogie" then return fit_drive(e) end
+  if e.item == M .. "wrench" then
+    local x, y, z = e.x + 0.5, e.y + 1, e.z + 0.5
+    local car = C.near(x, y, z, 1.5)
+    if car then return pick_up(e.player, car) end
+    lift_track(e.player, x, y, z)
+  end
+end)
+
+return C

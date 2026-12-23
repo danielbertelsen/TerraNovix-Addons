@@ -2,7 +2,13 @@
 
 Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons, deldelen når vi bare legger til. Skriv hver API-endring her.
 
-Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
+Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
+
+## 1.203 (2026-12-23, punkt 543, 547 og 549 tog i svinger)
+- **Dreid boks på bane** (punkt 543): `subgrids.follow` (og ruter) og det som er koblet til et kjøretøy i bevegelse, prøves mot blokkene med boksen dreid med kjøretøyet, som `subgrids.drive` alt gjorde, og høyden følger hellingen. Før gjaldt den rette boksen rundt hjørnene, så lange vogner stoppet i svinger de hadde plass i. Ikke rotorer.
+- **`keep_facing = true`** i `subgrids.follow` (punkt 549): kjøretøyet og vognene det drar i kjetting beholder den veien nesen står langs banen. Uten valget snus de langs banen som før. Lagres med verdenen, og ruter tar det med når kjøretøyet alt står på rutens bane ([[docs/Kjoretoyfysikk|Kjøretøyfysikk]]).
+- Kollisjon mellom kjøretøy ser bare nærmere på par der boksene møtes (punkt 547).
+- Egenskapen `path_keep_facing`. Core 0.92.0. Ingen brudd, ingen ny protokoll. Test: `native/bench/subgrid_couple_test.cpp`.
 
 ## 1.202 (2026-12-23, punkt 459 bergarter)
 - **`register_rock`** / `rocks` i `worldgen.json`: bergarter i lag (`shape = "layer"`) eller soner (`"zone"`) med vekt, høyde og `ores` (hvor mye det er av hver malm i bergarten) ([[docs/Bergarter|Bergarter]]). Lag, soner og `ores` gjelder `base:regions`; i andre verdenstyper blir bergarten klumper i steinen. Høyst 32 per addon.

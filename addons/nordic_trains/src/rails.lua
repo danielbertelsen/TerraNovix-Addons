@@ -59,7 +59,7 @@ function R.in_the_way(id, from, to, half, low)
   end
 end
 
--- Vognene er 5 brede og kolliderer ikke med terrenget ennå (core 543), så vi sier fra om noe står for nær sporet.
+-- Vognene er 5 brede, så vi sier fra når noe står så nær sporet at toget stopper der.
 tnx.on("curve_placed", function(e)
   if e.profile ~= R.PROFILE then return end
   local hit = R.in_the_way(e.id, 1, e.length - 1, 3, 1)

@@ -23,7 +23,7 @@
   "nordic_trains.key.board": "Sit in the driver's seat",
   "nordic_trains.key.couple": "Couple or uncouple a wagon",
   "nordic_trains.track.steep": "Too steep for trains. The track can climb at most 1 block in 10.",
-  "nordic_trains.track.narrow": "Something is too close to the track at {x}, {y}, {z}. The train goes through it.",
+  "nordic_trains.track.narrow": "Something is too close to the track at {x}, {y}, {z}. The train stops there.",
   "nordic_trains.track.busy": "There is a wagon on this track.",
   "nordic_trains.car.no_track": "Right-click right beside a railway track.",
   "nordic_trains.car.short_track": "The track is too short for the wagon.",
@@ -35,7 +35,6 @@
   "nordic_trains.bogie.none": "Right-click the ground beside a plain bogie.",
   "nordic_trains.couple.on": "The wagons are coupled.",
   "nordic_trains.couple.off": "The wagon is uncoupled.",
-  "nordic_trains.couple.turned": "The wagons face opposite ways and cannot be coupled.",
   "nordic_trains.couple.none": "No wagon is close enough to couple.",
   "nordic_trains.switch.none": "No switch here.",
   "nordic_trains.switch.busy": "There is a wagon on the switch.",
@@ -47,6 +46,7 @@
   "nordic_trains.hud.brake": "Braking, {speed} km/h",
   "nordic_trains.hud.end": "The track ends here",
   "nordic_trains.hud.occupied": "Wagon in the way",
+  "nordic_trains.hud.blocked": "Something is in the way",
   "nordic_trains.hud.no_track": "The train is not on a track",
   "nordic_trains.hud.no_drive": "The train has no drive bogie"
 } }

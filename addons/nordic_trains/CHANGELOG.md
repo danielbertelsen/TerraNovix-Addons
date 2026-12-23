@@ -1,5 +1,13 @@
 # Nordic Trains
 
+## 0.4.0
+- Krever core 0.95.0 (API 1.206).
+- **Hjulene snurrer** etter farten, og den veien toget går. Høyst 24 boggier samtidig; de andre viser hjulene uten snurring.
+- **Lyd:** dieselmotor fra drivboggien og hjul på skinner. Tonen stiger med farten.
+- **Eksosrør** (ny blokk): bygg det på vogna. Det ryker svakt på tomgang og mer med pådraget.
+- **Rettet:** toget koblet seg bare på en vogn når det fikk pådrag helt inntil den. Nå kobler det seg også når det ruller eller bremser det siste stykket.
+- En ny vogn får alltid nesa dit du ser. Før fulgte den nesa på nærmeste vogn, som ikke trengs lenger.
+
 ## 0.3.0
 - Krever core 0.93.0 (API 1.204). Tastene J og U er borte.
 - **Høyreklikk om bord:** klikk på førersetet for å kjøre, og på koblingsbjelken i enden av vogna med tom hånd for å koble til eller fra. Drivboggien og jernbanenøkkelen virker nå på boggien eller vogna du klikker på, ikke bare på bakken ved siden av.

@@ -17,6 +17,7 @@ struct Game {
 	std::unique_ptr<WorldSet> set;
 	std::unique_ptr<ServerModAccess> access;
 	std::vector<std::string> said, errors;
+	std::map<std::string, ModValue> fx; // what the players see now, by the addon's own id
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
 	Game(const std::string &src) {
@@ -59,9 +60,12 @@ struct Game {
 		mm.set_game_state(state);
 	}
 	void stand(double x, double y, double z) { mm.set_players({ { 1, x, y, z, 0 } }); }
+	static std::string own_id(const ModAction &a) { return a.args.get_string("id").substr(std::string("nordic_trains:").size()); }
 	void collect() {
 		for (const ModAction &a : mm.take_actions())
 			if (a.type == ModAction::Type::Message) said.push_back(a.key);
+			else if (a.key == "fx_set") fx[own_id(a)] = *a.args.find("def");
+			else if (a.key == "fx_remove") fx.erase(own_id(a));
 		for (const std::string &t : take_texts(mm))
 			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
 	}
@@ -142,6 +146,15 @@ struct Game {
 			mm.dispatch("seat_input", e);
 		}
 	}
+	double rpm(int bogie) {
+		const auto it = fx.find("w" + std::to_string(bogie));
+		return it == fx.end() ? NAN : it->second.find("model")->items()[0].find("spin")->get_number("rpm");
+	}
+	int sounds(const std::string &id) {
+		int n = 0;
+		for (const auto &kv : fx) n += kv.second.get_string("sound", "") == "nordic_trains:" + id;
+		return n;
+	}
 	double speed(int f) { return std::hypot(g(f).vx, g(f).vz); }
 };
 
@@ -165,7 +178,12 @@ static void test_loop(const char *src) {
 		CHECK_MSG(t.told("nordic_trains.couple.on"), all(t.said));
 	}
 	for (int x : { 50, 40, 34, 24 }) t.use("drive_bogie", x, 2);
+	t.access->set_block({ 3, 6, 2, cars[0] }, "nordic_trains:exhaust"); // on the roof
 	t.seat(cars[0], 12);
+	t.run(1);
+	const std::string pipe = "s" + std::to_string(cars[0]) + "_1";
+	CHECK_MSG(t.fx.count(pipe) && t.fx[pipe].get_string("effect", "") == "smoke_thin", "idle: " + std::to_string(t.fx.size()));
+	CHECK(t.sounds("engine") == 1 && t.sounds("rolling") == 0);
 	t.worst_bogie = t.worst_gap = t.top = 0;
 	t.press(1, false, 5);
 	t.run(20);
@@ -180,9 +198,21 @@ static void test_loop(const char *src) {
 	const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - from).count() / 1200;
 	std::printf("oval: slowest %.1f, top %.1f, bogie %.3f, gap %.3f, longest step %.3f, %.2f ms per tick\n", slowest, t.top, t.worst_bogie, t.worst_gap, longest, ms);
 	CHECK(slowest > 18 && longest < 1.2 && t.worst_bogie < 0.5 && t.worst_gap < 0.6);
+	int bogies = 0;
+	for (const auto &kv : t.fx) {
+		if (kv.first[0] != 'w') continue;
+		bogies++;
+		CHECK_MSG(near(t.rpm(std::stoi(kv.first.substr(1))), -480, 1), kv.first + " " + std::to_string(t.rpm(std::stoi(kv.first.substr(1)))));
+	}
+	CHECK_MSG(bogies == 6 && t.fx[pipe].get_string("effect", "") == "smoke", std::to_string(bogies));
+	CHECK_MSG(t.sounds("engine") == 1 && t.sounds("rolling") == 2, std::to_string(t.sounds("rolling")));
 	t.press(0, true);
 	t.run(12);
 	CHECK(t.speed(cars[0]) == 0);
+	t.leave(cars[0], 12);
+	t.run(2);
+	CHECK_MSG(t.fx.size() == 6 && t.sounds("engine") + t.sounds("rolling") == 0, std::to_string(t.fx.size())); // the wheels stay, and stand still
+	for (const auto &kv : t.fx) CHECK(t.rpm(std::stoi(kv.first.substr(1))) == 0);
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
@@ -225,6 +255,32 @@ static void test_hits(const char *src) {
 	std::printf("wall: loco x %.2f, rear end x %.2f\n", t.g(loco).pose.x, t.g(loco).pose.x - 7.5);
 	CHECK(t.speed(loco) == 0 && t.g(loco).pose.x - 7.5 > -19.1 && t.g(loco).pose.x - 7.5 < -18);
 	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
+// Every pair of lengths, with the standing wagon either way round, couples by itself when the train meets it from either side.
+static void test_meet(const char *src) {
+	for (int n : { 7, 11, 15 }) for (int m : { 7, 11, 15 }) for (int turned : { 0, 1 }) for (int way : { 1, -1 }) for (int roll : { 0, 1 }) {
+		const std::string what = std::to_string(n) + " meets " + (turned ? "turned " : "") + std::to_string(m) + (way > 0 ? " forwards" : " backwards") + (roll ? ", rolling" : "");
+		Game t(src);
+		t.look(-1.5708);
+		CHECK(t.lay(-49.5, 0.5, 50.5, 0.5));
+		t.stand(0, 11, 3);
+		t.use("frame_" + std::to_string(n), 0, 1);
+		if (turned) t.look(1.5708);
+		t.use("frame_" + std::to_string(m), way * 25, 1);
+		const std::vector<int> cars = t.cars();
+		CHECK_MSG(cars.size() == 2, what);
+		if (cars.size() != 2) continue;
+		const bool faces_back = std::fabs(t.g(cars[1]).pose.yaw) > 90;
+		CHECK_MSG(faces_back == bool(turned), what + ": yaw " + std::to_string(t.g(cars[1]).pose.yaw));
+		t.use("drive_bogie", n == 7 ? 2 : n == 11 ? 3 : 5, 1);
+		t.seat(cars[0], n - 2);
+		t.press(way);
+		for (int i = 0; roll && i < 300 && std::fabs(t.g(cars[0]).pose.x - t.g(cars[1]).pose.x) - (n + m) / 2.0 > 3; i++) t.run(0.05);
+		if (roll) t.press(-way); // no power any more: it rolls the last 3 blocks
+		t.run(25);
+		CHECK_MSG(t.told("nordic_trains.couple.on"), what + ": " + std::to_string(t.g(cars[0]).pose.x) + " " + std::to_string(t.g(cars[1]).pose.x));
+	}
 }
 
 // Wagons on tracks in every direction: 11 long along the track with the nose where the player looks, and they drive that way.
@@ -286,6 +342,7 @@ static void test_directions(const char *src) {
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	test_directions(argv[1]);
+	test_meet(argv[1]);
 	test_loop(argv[1]);
 	test_hits(argv[1]);
 	Game t(argv[1]);
@@ -383,6 +440,7 @@ int main(int argc, char **argv) {
 	const size_t before = t.set->subgrid_frames().size();
 	t.click(bogies[1], 0, 0, 0, "bogie_wheel_l", "wrench");
 	t.run(1);
+	CHECK_MSG(!t.fx.count("w" + std::to_string(bogies[1])), "effect of a bogie that is gone");
 	CHECK_MSG(before == 3 && t.set->subgrid_frames().size() == 2, std::to_string(before) + " " + std::to_string(t.set->subgrid_frames().size()));
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 	std::printf(failures ? "trains_test: %d feil\n" : "trains_test: alt OK\n", failures);

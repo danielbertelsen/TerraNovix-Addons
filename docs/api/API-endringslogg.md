@@ -4,6 +4,11 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.206 (2026-12-23, punkt 544: effekter på kjøretøy)
+- **`fx.set` og `fx.play`** med et kjøretøys id som `frame` (`fx.set(id, { x, y, z, frame = togId }, def)`) vises for alle i verdenen kjøretøyet er i, og følger det mens det kjører, dreier og heller. Stedet, `offset`, modeller og skjermer regnes i kjøretøyets egne retninger. Partiklene slippes i verdenen, så røyken blir hengende igjen bak toget. Før ble slike effekter ikke vist. Det samme gjelder effekter på maskiner om bord og `sound.play` med et sted på kjøretøyet ([[docs/Effekter-fra-addons|Effekter fra addons]]).
+- En effekt som er satt på et kjøretøy, blir borte når kjøretøyet er borte, men addonen må fjerne den med `fx.remove`.
+- Egenskapen `vehicle_fx`. Core 0.95.0. Ingen ny protokoll. Test: `game/tools/test_addon_fx.gd`.
+
 ## 1.204 (2026-12-23, punkt 545, 546 og 548: blokker om bord på kjøretøy)
 - **`block_used` og `item_used`** (og `item_use_start`/`item_use_end`) kommer også for blokker i et kjøretøy (subgrid). `x, y, z` er da kjøretøyets egne celler og `frame` er kjøretøyets id, som i `world.get_block({ x, y, z, frame })`. `before_item_use`, `before_container_open`, `before_door_toggle`, `before_harvest` og `before_station_open` har også `frame` når blokken ikke står i hovedverdenen. **Se på `frame`** før du bruker `x, y, z`: en lytter som ikke gjør det, tror klikket gjaldt hovedverdenen. Derfor får bare addons med `"api": "1.204"` eller nyere i `mod.json` disse fire hendelsene fra kjøretøy; eldre addons får dem fra verdenene som før.
 - **`containers.*`** virker om bord med `frame` = kjøretøyets id; grunnen `frame` finnes ikke lenger. Innholdet følger blokkene ved `subgrids.assemble` og `disassemble`, og er på plass når `subgrid_assembled` og `subgrid_disassembled` kommer.

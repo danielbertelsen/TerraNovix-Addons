@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -24,9 +24,12 @@ block("driver_seat", "driver_seat", {
 -- Dreiningen av setet -> hvor det vender i vogna (x, z).
 B.SEAT_FACING = { [B.SEAT] = { 0, 1 }, [B.SEAT .. "_rw"] = { -1, 0 }, [B.SEAT .. "_rn"] = { 0, -1 }, [B.SEAT .. "_re"] = { 1, 0 } }
 
--- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten), akslene i første og siste rad.
+-- Eksosrør: ryker når toget har fører og drivboggi (effects.lua).
+block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.22, 0.78, 1, 0.78 } }, { category = M .. "trains" })
+
+-- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten; `wheelset.glb` dekker dem når de snurrer), akslene i første og siste rad.
 local function wheel(z1, z2, rod1, rod2, side1, side2)
-  return { { 0.1, 0.2, z1, 0.9, 0.6, z2 }, { 0.2, 0.1, z1, 0.8, 0.7, z2 }, { 0.3, 0, z1, 0.7, 0.8, z2 },
+  return { { 0.14, 0.24, z1, 0.86, 0.56, z2 }, { 0.22, 0.12, z1, 0.78, 0.68, z2 }, { 0.34, 0.04, z1, 0.66, 0.76, z2 },
     { 0.44, 0.34, rod1, 0.56, 0.46, rod2 }, { 0, 0.35, side1, 1, 0.6, side2 } }
 end
 block("bogie_wheel_l", "frame", wheel(0.66, 0.84, 0.3, 1, 0.3, 0.45))

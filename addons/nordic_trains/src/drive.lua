@@ -4,6 +4,7 @@ local Route = require("route")
 local B = require("blocks")
 local C = require("cars")
 local K = require("couple")
+local E = require("effects")
 local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
 local BRAKE, ROLL = 2.5, 0.4           -- blokker/s² med brems, og når toget ruller uten pådrag
@@ -41,17 +42,26 @@ local function show(t, v, note)
     args = { notch = t.notch, top = TOP, speed = kmh } })
 end
 
+-- Toget har stoppet: det kobler seg på vogna som står rett foran det.
+local function meet(t, train)
+  local last = train.last[t.dir > 0 and "front" or "rear"]
+  t.moved = nil
+  if K.join(last.id, last.name) and t.player then C.say(t.player, "couple.on") end
+end
+
 -- Setter farten etter pådraget, og stoppunktet etter det som står i veien.
 local function run(id, t)
   local g = tnx.subgrids.get(id)
   local train = g and C.train(id)
   if not train then trains[id] = nil return end
+  t.cars, t.drives = train.cars, train.drives
   local f = g.follow
   local v = f and f.speed or 0
   if v < 0.05 then
     if t.notch == 0 then
       halt(id)
       t.brake = false
+      if t.moved then meet(t, train) end -- også når det rullet eller bremset det siste stykket
       show(t, 0)
       if not t.player then trains[id] = nil end
       return
@@ -84,8 +94,7 @@ local function run(id, t)
     halt(id)
     t.notch = 0
     show(t, 0, gap and "occupied" or "end")
-    local last = train.last[t.dir > 0 and "front" or "rear"]
-    if gap and K.join(last.id, last.name) and t.player then C.say(t.player, "couple.on") end
+    if gap then meet(t, train) end
     return
   end
   local rolling = t.notch == 0 and not t.brake and free > v * v / (2 * ROLL) + v
@@ -93,11 +102,13 @@ local function run(id, t)
   tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0, keep_facing = true,
     speed = math.max(0.01, math.min(math.abs(t.notch) * STEP, math.sqrt(2 * BRAKE * free))),
     accel = pull, decel = rolling and ROLL or BRAKE, axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
+  t.moved = true
   show(t, v)
 end
 
 local function run_all()
   for id, t in pairs(trains) do run(id, t) end
+  E.show(trains)
 end
 
 function K.changed()

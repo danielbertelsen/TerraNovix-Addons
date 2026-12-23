@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.12.1
+- Vannliljene sto i en mørk kloss av vann over vannflata. De var merket `firm`, som kjernen også leser som «plante under vann».
+
 ## 0.12.0
 - **Lys i hulene (punkt 538):** lyssopp og lysende lav i hulene under skog, eng og myr, og lyseblå krystaller (på gulv og i tak) i is-, fjell- og marmorhulene. De dypeste hallene har begge deler. `tools/lag_hulelys.py` lager dem; teksturene er plassholdere.
 - **Mosegulvene er sammenhengende** i stedet for tilfeldige ruter av mose og stein.

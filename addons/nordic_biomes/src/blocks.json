@@ -1299,7 +1299,6 @@
       "transparent": "cutout",
       "hardness": 0,
       "color": "#f0b4d0",
-      "firm": true,
       "needs_below": [
         "base:water"
       ],

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "locale": "en",
+  "strings": {
+    "itemcat.nordic_depths.depths": "Under the ground",
+    "block.nordic_depths.bones": "Bones",
+    "block.nordic_depths.skull": "Skull",
+    "block.nordic_depths.bone_block": "Great bone",
+    "block.nordic_depths.urn": "Burial urn",
+    "block.nordic_depths.tomb": "Stone coffin",
+    "block.nordic_depths.rune_stone": "Rune stone",
+    "block.nordic_depths.fire_bowl": "Fire bowl",
+    "block.nordic_depths.fire_pit": "Fire pit",
+    "block.nordic_depths.embers": "Embers",
+    "block.nordic_depths.hanging_lantern": "Mine lantern",
+    "block.nordic_depths.prop": "Mine prop",
+    "block.nordic_depths.beam": "Mine beam",
+    "block.nordic_depths.old_rails": "Old rails",
+    "block.nordic_depths.old_cart": "Old mine cart",
+    "block.nordic_depths.rubble": "Rubble",
+    "block.nordic_depths.gold_heap": "Heap of gold",
+    "block.nordic_depths.cobweb": "Cobweb",
+    "block.nordic_depths.fur_bed": "Fur bed",
+    "block.nordic_depths.hanging_meat": "Hanging meat",
+    "block.nordic_depths.bars": "Old bars",
+    "block.nordic_depths.cauldron": "Cauldron"
+  }
+}

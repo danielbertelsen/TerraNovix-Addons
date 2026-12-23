@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "locale": "nb",
+  "strings": {
+    "itemcat.nordic_depths.depths": "Under bakken",
+    "block.nordic_depths.bones": "Knokler",
+    "block.nordic_depths.skull": "Hodeskalle",
+    "block.nordic_depths.bone_block": "Stor knokkel",
+    "block.nordic_depths.urn": "Gravurne",
+    "block.nordic_depths.tomb": "Steinkiste",
+    "block.nordic_depths.rune_stone": "Runestein",
+    "block.nordic_depths.fire_bowl": "Ildfat",
+    "block.nordic_depths.fire_pit": "Bål",
+    "block.nordic_depths.embers": "Glør",
+    "block.nordic_depths.hanging_lantern": "Gruvelykt",
+    "block.nordic_depths.prop": "Gruvestokk",
+    "block.nordic_depths.beam": "Gruvebjelke",
+    "block.nordic_depths.old_rails": "Gamle skinner",
+    "block.nordic_depths.old_cart": "Gammel gruvevogn",
+    "block.nordic_depths.rubble": "Steinrøys",
+    "block.nordic_depths.gold_heap": "Gullhaug",
+    "block.nordic_depths.cobweb": "Spindelvev",
+    "block.nordic_depths.fur_bed": "Skinnfell",
+    "block.nordic_depths.hanging_meat": "Hengende kjøtt",
+    "block.nordic_depths.bars": "Gammelt gitter",
+    "block.nordic_depths.cauldron": "Gryte"
+  }
+}

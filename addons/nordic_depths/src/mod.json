@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "nordic_depths",
+  "name": "Nordic Depths",
+  "version": "0.1.0",
+  "description": "Places under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time from many rooms and looks. For worlds of the type base:regions.",
+  "api": "1.202",
+  "main": "main.lua",
+  "permissions": [],
+  "depends": [ "base" ],
+  "optional_depends": [ "nordic_biomes", "nordic_building_blocks" ],
+  "requires": [ "worldgen_places", "loot_tables" ]
+}

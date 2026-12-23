@@ -96,20 +96,10 @@ local function player_of(id)
 end
 C.player = player_of
 
--- Nesa på en ny vogn peker samme vei som den nærmeste vogna på sporet (bare da kan de kobles), ellers dit spilleren ser.
-local function nose_sign(e, curve, x, y, z)
-  local best, bd
-  for id, g in pairs(C.all()) do
-    local d = (g.x - x) ^ 2 + (g.z - z) ^ 2
-    if d < 60 * 60 and (not bd or d < bd) then
-      local at = Route.locate(id, g)
-      if at and at.id == curve.id then best, bd = at.sign, d end
-    end
-  end
-  if best then return best end
+-- Nesa på en ny vogn peker dit spilleren ser.
+local function nose_sign(e, curve)
   local p, a = player_of(e.player), tnx.curves.at(curve.id, curve.distance)
-  if p and p.look and p.look.x * a.dx + p.look.z * a.dz < 0 then return -1 end
-  return 1
+  return p and p.look and p.look.x * a.dx + p.look.z * a.dz < 0 and -1 or 1
 end
 
 local function place_car(e, length)
@@ -125,7 +115,7 @@ local function place_car(e, length)
       return say(e.player, "car.occupied")
     end
   end
-  local sign = nose_sign(e, curve, a.x, a.y, a.z)
+  local sign = nose_sign(e, curve)
   local dx, dz = a.dx * sign, a.dz * sign
   if rails.in_the_way(curve.id, s - length / 2, s + length / 2, 2, 0) then return say(e.player, "car.blocked") end
   -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor settes vogna alltid ut med nesa mot +x,
@@ -210,6 +200,8 @@ local function fit_drive(e)
   tnx.inventory.take(e.player, e.item, 1)
 end
 
+function C.gone() end -- settes av effects.lua
+
 -- Et subgrid har ingen egen «slett»: tomt for blokker og rett i lodd kan det settes tilbake i verden uten å etterlate noe.
 local function remove_grid(id)
   local g = tnx.subgrids.get(id)
@@ -222,6 +214,7 @@ local function remove_grid(id)
       end
     end
   end
+  C.gone(id)
   tnx.subgrids.teleport(id, { x = g.x, y = g.y, z = g.z, yaw = 0, pitch = 0, roll = 0 })
   tnx.subgrids.disassemble(id)
 end

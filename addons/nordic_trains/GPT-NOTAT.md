@@ -9,6 +9,7 @@
 | `src/route.lua` | Ruta til et tog: én bane (`paths.create`) satt sammen av sporene, med vekselvalg. |
 | `src/cars.lua` | Sette ut vogn og boggier, drivboggi, ta opp vogn og spor, oversikt over et helt tog. |
 | `src/couple.lua` | Klikk på koblingsbjelken, automatisk kobling, sporvekselnøkkel. |
+| `src/effects.lua` | Hjul, lyd og eksos: `fx.set` på boggiene og eksosrørene, regnet ut på nytt to ganger i sekundet for togene i drift. |
 | `src/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 10 s etter at motoren er bygd): skjøt, veksel, kobling, rygging, opptak og full fart rundt en sløyfe. |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
@@ -21,9 +22,9 @@
 - Boksen til et subgrid låses når det settes ut. Rungene i hjørnene må derfor være med i malen.
 - Klikk om bord (API 1.204) har `frame` = vogna og vognas egne celler. `C.clicked(e)` gir vogna; `item_used` i `cars.lua` regner om til verdenen. Klikkene kommer bare når `api` i mod.json er 1.204 eller nyere.
 - Koblingsbjelken svarer bare på tom hånd, så man kan bygge på den. Førersetet har `interact = "mod"` og bruker alle klikk (snik for å bygge mot det).
+- En addon har høyst 32 `fx.set`: 24 går til boggier og 8 til eksosrør. Boggier i ro gir fra seg plassen først.
+- `tools/lag_effekter.py <terranovix>` lager hjulmodellen og lydene med kode. `wheelset.glb` må dekke blokkhjulene i `blocks.lua`.
 
-**Kjente grenser (venter på core):** røyk, lyd og hjul som snurrer (544).
+**Ikke laget ennå:** vekt og drivstoff, signaler, stasjoner, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
 
-**Ikke laget ennå:** vekt og drivstoff, signaler, stasjoner, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
-
-**Teksturer:** plassholdere, 16x16, `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».
+**Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

@@ -132,6 +132,8 @@ func _start() -> void:
 		player._place_block(player.held_def())
 		await _wait(1.0)
 		check("setet vender mot nesa: %s" % world.block_name(maxi(world.subgrid_get_block(car, seat), 0)), world.subgrid_get_block(car, seat) == world.find_block(M + "driver_seat_re"))
+		world.subgrid_set_block(car, Vector3i(2, 2, 2), world.find_block(M + "exhaust"))
+		await _wait(0.5)
 		_aim(car, seat)
 		var action: StringName = root.get_node("Controls").action("place")
 		Input.action_press(action)
@@ -145,7 +147,12 @@ func _start() -> void:
 			for f in [1.0, 0.0]:
 				load("res://scripts/mod_ui.gd").answer(1, { "seat": { "forward": f, "strafe": 0.0, "jump": false, "sneak": false, "sprint": false } })
 				await _wait(0.2)
-		await _wait(6.0)
+		await _wait(4.0)
+		var fx = main.addon_fx
+		var ids: Array = fx.active_ids()
+		check("hjulene og eksosen vises", ids.any(func(i: String) -> bool: return ":w" in i and fx.parts(i).size() == 2) and ids.any(func(i: String) -> bool: return ":s" in i))
+		await _shot("6_hjul", player.body.pos + Vector3(3, -0.6, 6), player.body.pos + Vector3(0, -1.5, 0))
+		await _wait(2.0)
 		print("  spilleren har flyttet seg %.1f blokker" % (player.body.pos.x - x0))
 		check("toget kjører med spilleren i setet", player.body.pos.x - x0 > 8.0)
 		await _shot("5_kjorer", player.body.pos + Vector3(8, 5, 11), player.body.pos)

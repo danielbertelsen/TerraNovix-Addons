@@ -48,3 +48,17 @@ tex("items", "frame_7", KLAR, vogn((3, 9)))
 tex("items", "frame_11", KLAR, vogn((1, 11)))
 tex("items", "frame_15", KLAR, vogn((0, 4, 8, 12)))
 tex("items", "drive_bogie", KLAR, lambda d: (d.rectangle([1, 5, 14, 9], fill=GUL), d.ellipse([1, 8, 6, 13], fill=STAAL), d.ellipse([9, 8, 14, 13], fill=STAAL)))
+tex("blocks", "exhaust", (58, 56, 58, 255), lambda d: [d.line([0, y, 15, y], fill=(84, 80, 80, 255)) for y in (3, 12)])
+
+
+def hjul(d):
+    d.ellipse([0, 0, 31, 31], fill=STAAL)
+    d.ellipse([4, 4, 27, 27], fill=MOERK)
+    for x, y in ((16, 4), (26, 22), (5, 22)):
+        d.line([15.5, 15.5, x, y], fill=STAAL, width=4)
+    d.ellipse([11, 11, 20, 20], fill=(190, 150, 60, 255))
+
+
+bilde = Image.new("RGBA", (32, 32), STAAL)
+hjul(ImageDraw.Draw(bilde))
+bilde.save(R / "blocks/wheel.png")

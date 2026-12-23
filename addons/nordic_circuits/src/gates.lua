@@ -40,7 +40,8 @@ local function register(kind, name, logic, extra)
     end
     tnx.register_block({ id = id .. suf, shape = "boxes", boxes = boxes, box_looks = looks, hardness = 0.3, sound = "stone",
       category = M .. "circuits", textures = { all = M .. kind }, placeable = name == kind and suf == "",
-      inventory = name ~= kind and "none" or nil, drops = { { item = M .. kind } } })
+      inventory = name ~= kind and "none" or nil, drops = { { item = M .. kind } },
+      interact = kind == "delay" and "mod" or nil }) -- høyreklikk stiller tiden, setter ikke en blokk
     local def = logic(U.FACES[suf])
     def.block, def.role, def.channel, def.max, def.output = id .. suf, "gate", "*", 15, U.FACES[suf].front
     tnx.register_signal_node(def)

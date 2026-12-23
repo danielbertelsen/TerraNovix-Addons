@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44 og 1.49 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.199 (2026-12-23, punkt 459 huler)
+- **`shape = "look"`** i `register_cave` / `caves`: hogger ingenting, men kler hulene generatoren lager selv, med `floor`, `ceiling`, `wall` og `decor` etter biom og høyde ([[docs/Huler-fra-addons|Huler fra addons]]). Den første som passer, vinner.
+- Verdener av typen `base:regions` har nye, planlagte huler ([[docs/Huler|Huler]]) i stedet for støyhulene. Nye tall i `terrain_profile`: `caves.large`, `caves.small`, `caves.entrances`, `caves.size`, `caves.links` og `caves.loops`. `caves.tunnel`, `caves.hall_threshold` og `caves.lava_threshold` gjelder nå bare de andre verdenstypene.
+- Strukturer med `"where": "cave"` settes midt i en hall i cella si i `base:regions`.
+- Egenskapen `cave_looks`. Core 0.87.0. Ingen brudd, ingen ny protokoll, regionkartets innhold uendret. Test: `native/bench/caveplan_test.cpp`.
+
 ## 1.198 (2026-12-22, punkt 515 tunneler)
 - **`register_tunnel`** / `tunnels` i `worldgen.json`: tunneltyper som hovedveiene hogger ut der de bestiller en tunnel ([[docs/Tunneler|Tunneler]]). Valg: `roads`, `min_length`/`max_length`, `priority`. Utseende: `height` (3–8), `wall` (foring mot væske), `portal` (ring rundt åpningen), `lamp`, `lamp_every`, `portal_out`/`portal_in` (munningen: en boks ut av og inn i fjellet, standard cores enkle boks), `portal_structure`/`portal_structure_diagonal` (en ferdig bygd portal fra en struktur). Uten en type som passer hogges en tunnel 4 høy med veiens `base`. Væske slipper aldri inn; huler som krysses står åpne. Høyst 16 per addon.
 - Egenskapen `worldgen_tunnels`. Core 0.86.0. Boringene holder seg unna vann ved endene (litt færre tunneler enn før). Ingen brudd, ingen ny protokoll, regionkartet uendret. Test: `native/bench/tunnel_map_test.cpp`.

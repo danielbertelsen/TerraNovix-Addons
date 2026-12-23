@@ -7,7 +7,9 @@
       "river": { "width_min": 5, "width_max": 24, "depth_min": 1, "depth_max": 5, "bank_min": 5, "bank_max": 24, "rim": 1, "wall": 0 },
       "rapids": { "width_min": 2, "width_max": 24, "depth_min": 1, "depth_max": 3, "bank_min": 4, "bank_max": 12, "rim": 1, "wall": 1 },
       "lake": { "width_min": 12, "width_max": 42, "depth_min": 2, "depth_max": 6, "bank_min": 4, "bank_max": 12, "rim": 1, "wall": 0 }
-    }
+    },
+    "_kommentar_caves": "Punkt 459: hulene i den nye generatoren (docs/Huler.md). large, small og entrances = store haller (høyst 4), små rom (høyst 40) og innganger (høyst 8) per region på 512 x 512 blokker i snitt; size = størrelsen på de store hallene (0.6-1.6); links = sjansen per side for en gang inn i naboregionen (over ca. 0.45 henger nesten hele landet sammen); loops = sjansen for en ekstra gang mellom to nære rom.",
+    "caves": { "large": 3, "small": 20, "entrances": 3, "size": 1, "links": 0.35, "loops": 0.35 }
   },
   "biome_roles": {
     "plains": { "id": "base:plains", "tags": ["temperate", "grassland", "open"] },

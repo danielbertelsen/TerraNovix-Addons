@@ -1,5 +1,11 @@
 # Nordic Biomes: endringer
 
+## 0.11.0
+- **Hulene følger kjernens nye huler (punkt 459, `shape: "look"`, API 1.199).** Addonen hogger ikke lenger egne huler; den kler hulene kjernen lager etter biom og høyde: is i høyfjellet, bergsaler med grus, leire og torv under myra, røtter og hulemose nær overflaten i skog og eng, marmor og dryppstein lenger ned under skogen, og hulemose i dypet. De seks valgene i «Opprett verden» er de samme.
+- Vannet i kildegrottene er borte (det kunne renne ut); kjernen lager innsjøhaller selv.
+- Trollskatten og bjørnehiet settes midt i en hall i den nye generatoren.
+- Krever core 0.87.0 / API 1.199.
+
 ## 0.10.0
 - **Tre nye stempler (punkt 511):** «Myr» (03, med tre uregelmessige tjern), «V-dal med bekk» (04) og «Juv med foss og kulp» (05, sjeldnere). Bare landform og knutepunkter.
 - `tools/lag_stempler_dal2.py` lager `myr.bin`, `vdal.bin`, `juv.bin` og innslagene i `worldgen.json`.

@@ -182,4 +182,6 @@ local function machine_block(id, o)
 end
 require("sources")(blocks, machine_block)
 require("drive")(blocks, machine_block)
+require("hydro")(blocks, machine_block)
+require("generators")(blocks, machine_block)
 require("recipes")

@@ -1,5 +1,15 @@
 # Nordic Power: endringer
 
+## 0.5.0
+Vannkraftverk og to større generatorer. Alt på 600 o/min, uten girkasse.
+- **Vanninntak** (multiblokk 3×3×2): rista settes mot et vann eller en elv. Vannføringen følger hvor mye vann som står foran den (minst 60 blokker, full ved 300: 0,64 m³/s). Vannet brukes ikke opp.
+- **Trykkrør** fra koblingen under inntaket til koblingen bak på turbinen, høyst 400 blokker. Røret kan ikke gå høyere enn inntaket.
+- **Vannturbin** (multiblokk, 42 blokker): vannføring × fallhøyde × 9,81 × 80 %, høyst 250 kW på akselen. Turbiner på samme inntak deler vannet, og flere inntak på samme rør legges sammen.
+- **Generator 1 kV, 20 kW** (multiblokk 3×2×2) med klemme rett til en kabel.
+- **Generator 22 kV, 250 kW** (multiblokk 5×3×3) med klemme på taket rett til en luftlinje.
+- Oppskrifter på alt. Modeller og teksturer er plassholdere.
+- Tester: `tests/power_test.cpp` (kraft, deling av vann, for lite vann, brutt rør, rør over en rygg, generatorene) og et kraftverk i `tests/np_spill_test.gd`. Ikke PC-testet.
+
 ## 0.4.0 (krever Nordic Machines)
 Vann og vind gir kraft, og alt i addonen kan lages og settes ut i overlevelse. Vannhjul og vindmølle gir bare **mekanisk** kraft på akselen; dynamoen gjør den til strøm.
 - **Vannhjul** (multiblokk, 60 o/min): lite 3×3 med 100 N·m og stort 5×5 med 300 N·m. Rennende vann rundt hjulet bestemmer momentet, stille vann gir ingenting. Vannet brukes ikke opp.

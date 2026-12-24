@@ -1,11 +1,11 @@
--- Årene, motorlyden, røyken og kjølvannet. Høyst to `fx.set` per båt, bare for båter noen styrer.
+-- Årene, motorlyden, røyken og kjølvannet. Høyst to `fx.set` per båt, bare for båter noen styrer. Lanternene står i lights.lua.
 local M = "nordic_boats:"
 local E = {}
-local BOATS = 16 -- en addon har 32 effekter
+local BOATS = 10 -- en addon har 32 effekter, og lights.lua bruker 12
 local shown = {} -- båt -> true
 local count = 0
 
-function E.show(id, t, v)
+function E.show(id, t, v, g)
   if not shown[id] then
     if count >= BOATS then return end
     shown[id], count = true, count + 1
@@ -24,7 +24,7 @@ function E.show(id, t, v)
     tnx.fx.set("a" .. id, engine, def)
   end
   if part > 0.1 then
-    tnx.fx.set("b" .. id, { x = 0, y = 1, z = 2, frame = id }, { range = 80, effect = "foam", rate = 2 + 6 * part, amount = 4 + math.floor(10 * part), offset = { x = -1, y = -0.1 } })
+    tnx.fx.set("b" .. id, { x = 0, y = 1, z = g.size.z // 2, frame = id }, { range = 80, effect = "foam", rate = 2 + 6 * part, amount = 4 + math.floor(10 * part), offset = { x = -1, y = -0.1 } })
   else
     tnx.fx.remove("b" .. id)
   end

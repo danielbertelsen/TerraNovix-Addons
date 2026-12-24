@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T16:55:10Z",
+  "generated": "2026-12-24T17:10:23Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -87,8 +87,8 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.1.0",
-      "description": "Boats that really float: a rowboat with oars, and a motorboat with a ready-made hull you build on. They lie deeper with load, take in water through holes, and can sink.",
+      "version": "0.2.0",
+      "description": "Boats that really float: a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.212",
       "requires": [
         "subgrids",
@@ -106,23 +106,29 @@
         "dry_rooms",
         "vehicle_shapes",
         "hull_flooding",
-        "world_scan"
+        "world_scan",
+        "subgrid_couple",
+        "hanging_load",
+        "curves",
+        "addon_data"
       ],
       "depends": [
         "base"
       ],
       "optional_depends": [],
       "permissions": [
+        "data.store",
         "world.edit",
         "players.items",
         "players.move"
       ],
-      "size": 28930,
-      "url": "releases/nordic_boats/nordic_boats-0.1.0.zip",
-      "sha256": "7e5c4760348bacfc2201eed08ee7ccf898f165390d5a681427ace8a6efba9478",
+      "size": 37449,
+      "url": "releases/nordic_boats/nordic_boats-0.2.0.zip",
+      "sha256": "5e72c41c41dc448d3d18fb76cec74761d3f8407ff86c1a6eba77f4ea7f00eb61",
       "validated_api": "1.213",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
       ]
     },
     {

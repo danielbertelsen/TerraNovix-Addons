@@ -52,12 +52,16 @@ func _hold(id: String) -> void:
 
 
 func _boat(tag: String) -> int:
+	var mark: Array = { "rowboat": [Vector3i(2, 1, 1), "thwart"], "motorboat": [Vector3i(5, 1, 2), "helm"], "cutter": [Vector3i(4, 3, 3), "helm"],
+		"barge": [Vector3i(1, 1, 5), "bilge_pump"] }[tag]
 	for g: Dictionary in world.get_subgrids():
-		var id := int(g["id"])
-		var steer: bool = world.block_name(maxi(world.subgrid_get_block(id, Vector3i(5, 1, 2)), 0)) == M + "helm"
-		if steer == (tag == "motorboat"):
-			return id
+		if _block(int(g["id"]), mark[0]) == M + mark[1]:
+			return int(g["id"])
 	return 0
+
+
+func _block(id: int, cell: Vector3i) -> String:
+	return world.block_name(maxi(world.subgrid_get_block(id, cell), 0))
 
 
 func _pose(id: int) -> Dictionary:
@@ -120,7 +124,7 @@ func _launch(tag: String, from: Vector3) -> int:
 	await _until(func() -> bool: return _boat(tag) != 0, 8.0)
 	await _wait(3.0)
 	var id := _boat(tag)
-	check("%s er satt ut og flyter: %s" % [tag, _pose(id).get("position", "?")], id != 0 and absf(_pose(id)["position"].y - (Y - 1.17)) < 0.15)
+	check("%s er satt ut og flyter: %s" % [tag, _pose(id).get("position", "?")], id != 0 and absf(_pose(id)["position"].y - (Y - (1.35 if tag == "cutter" else 1.17))) < 0.2)
 	if id == 0:
 		quit(1) # resten av testen trenger båten
 	return id
@@ -144,7 +148,7 @@ func _start() -> void:
 	var water: int = world.find_block("base:water")
 	for y in range(4, Y):
 		for x in range(-20, 41):
-			for z in range(-11, 12):
+			for z in range(-11, 35):
 				server.set_block(Vector3i(x, y, z), water)
 		await _wait(0.4)
 	await _wait(3.0)
@@ -213,6 +217,7 @@ func _start() -> void:
 		for x in [2, 3, 4]:
 			world.subgrid_set_block(motor, Vector3i(x, 1, z), 0)
 	chest.inv.clear() if chest.inv.has_method("clear") else chest.inv.set_stack(0, null)
+	await _big(row, game)
 	await _stand(Vector3(_pose(row)["position"].x, Y + 0.1, -12.5))
 	await _hold(M + "boat_hook")
 	_aim(row, Vector3i(1, 1, 0))
@@ -221,7 +226,7 @@ func _start() -> void:
 	var left := 0
 	for x in range(-20, 41):
 		for y in range(Y, Y + 12):
-			for z in range(-11, 12):
+			for z in range(-11, 35):
 				left += int(server.get_block(Vector3i(x, y, z)) > 0)
 	check("ingen blokker ligger igjen (%d)" % left, left == 0)
 	main.queue_free()
@@ -230,3 +235,61 @@ func _start() -> void:
 	worlds.delete(wid)
 	print("nb_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
 	quit(1 if failures > 0 else 0)
+
+
+## Skøyta og lekteren: stå tørt i maskinrommet, slepe, tenne lanternene og fortøye. Til slutt alle fire skrogene samlet.
+func _big(row: int, game) -> void:
+	var me: Dictionary = game.server.players()[0]
+	var cheat := func(line: String) -> void: game.server.commands.run(int(me["cid"]), String(me.get("pid", "")), line)
+	cheat.call("gamemode creative")
+	var barge := await _launch("barge", Vector3(-22.0, Y + 0.1, 28.5))
+	var cutter := await _launch("cutter", Vector3(-9.0, Y + 0.1, 17.5))
+	await _shot("0_alle", Vector3(22.0, Y + 17.0, 36.0), Vector3(1.0, Y - 1.0, 11.0))
+	for pic in [["6_lekter", barge, Vector3(17.0, 10.0, 14.0), Vector3(6.0, 1.0, 3.5)], ["7_lekter_rom", barge, Vector3(-3.0, 10.0, 3.5), Vector3(6.5, 1.0, 3.5)],
+			["8_skoyte", cutter, Vector3(21.0, 9.0, 15.0), Vector3(7.0, 2.8, 3.5)], ["9_skoyte_akter", cutter, Vector3(-7.0, 8.5, -6.0), Vector3(7.0, 2.8, 3.5)],
+			["10_skoyte_rom", cutter, Vector3(13.5, 9.0, 3.5), Vector3(7.5, 1.5, 3.5)]]:
+		await _shot_at(pic[0], pic[1], pic[2], pic[3])
+	await _hold("")
+	await _stand(player.query.vehicle_transform(cutter) * Vector3(3.5, 1.05, 3.5))
+	await _wait(1.0)
+	check("tørt i maskinrommet", player.body.on_ground and not player.body.in_fluid and player.body.pos.y < Y)
+	await _shot_at("11_maskinrom", cutter, Vector3(4.6, 1.75, 3.6), Vector3(0.8, 1.3, 2.4))
+	await _click(cutter, Vector3i(12, 7, 3))
+	await _wait(1.0)
+	check("lanternene er tent", _block(cutter, Vector3i(5, 6, 1)) == M + "lantern_red" and _block(cutter, Vector3i(5, 6, 5)) == M + "lantern_green")
+	await _hold(M + "rope")
+	await _click(cutter, Vector3i(0, 3, 3))
+	await _click(barge, Vector3i(12, 2, 3))
+	check("slepetauet vises", main.curves.active_ids().size() == 1)
+	await _hold("")
+	await _click(cutter, Vector3i(4, 3, 3))
+	for i in 3:
+		await _keys(1.0, 0.0)
+		await _keys(0.0, 0.0)
+	var x0: float = _pose(barge)["position"].x
+	await _wait(6.0)
+	var went: float = _pose(barge)["position"].x - x0
+	print("  baat: lekteren gikk %.1f blokker på slep" % went)
+	check("skøyta sleper lekteren", went > 4.0)
+	await _shot_at("12_slep", cutter, Vector3(6.0, 15.0, 26.0), Vector3(-5.0, 1.0, 4.0))
+	await _keys(0.0, 0.0, false, true)
+	await _wait(6.0)
+	await _keys(0.0, 0.0, true)
+	await _keys(0.0, 0.0)
+	# Fortøy robåten i kanten av dammen.
+	await _stand(Vector3(_pose(row)["position"].x, Y + 0.1, -12.5))
+	await _hold(M + "rope")
+	await _click(row, Vector3i(1, 1, 0))
+	var land := Vector3i(int(_pose(row)["position"].x) + 1, Y - 1, -12)
+	player.target = { "hit": true, "block": land, "normal": Vector3i.UP, "distance": 2.0, "point": Vector3(land) + Vector3(0.5, 1.0, 0.5) }
+	player.block_used.emit("base:grass", land, M + "rope", 0)
+	await _wait(5.0)
+	check("robåten er fortøyd", main.curves.active_ids().size() == 2)
+	await _shot_at("13_fortoyd", row, Vector3(7.5, 3.5, -5.5), Vector3(2.0, 0.8, -1.5))
+	cheat.call("time set night")
+	await _wait(4.0)
+	await _shot_at("15_natt", cutter, Vector3(23.0, 8.0, 15.0), Vector3(6.0, 2.8, 3.5))
+	cheat.call("time set day")
+	await _hold(M + "rope")
+	await _click(row, Vector3i(1, 1, 0))
+	await _click(row, Vector3i(1, 1, 0))

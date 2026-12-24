@@ -1,0 +1,5 @@
+{
+  "categories": [
+    { "id": "nordic_boats:boats", "icon": "nordic_boats:rowboat", "order": 42 }
+  ]
+}

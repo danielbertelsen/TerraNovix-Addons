@@ -1,0 +1,135 @@
+-- Ro og styre. Kreftene settes som fartsendring ti ganger i sekundet: `subgrids.push` varer bare ett serversteg, og hvor langt et
+-- steg er, følger bildefrekvensen.
+local B = require("blocks")
+local S = require("boats")
+local E = require("effects")
+local F = require("fuel")
+local D = {}
+local DT = 0.1
+local NOTCHES, BACK = 4, -2
+local THRUST = 175000                  -- newton per motor på fullt pådrag
+local TOP = 11                         -- blokker/s: over dette skyver ikke propellen
+local BRAKE = 1.8                      -- blokker/s² når mellomrom slår full bakk
+local ROW, ROW_BACK = 1.15, -0.7       -- blokker/s² med årene
+local ROW_TURN, TURN, RUDDER_AT = 45, 38, 4 -- grader/s; roret har full virkning fra 4 blokker/s
+local HOLD = 0.25                      -- så fort dreiningen følger roret per steg
+local KNOTS = 1.94
+local driven = {}                      -- båt -> { player, tag, notch, way, engines, boxes, told }
+D.driven = driven
+
+local function engines(id, t)
+  local s = S.scan(tnx.subgrids.get(id), { blocks = { B.ENGINE, B.FUEL } })
+  t.engines, t.boxes = {}, {}
+  for _, p in ipairs(s.positions or {}) do
+    local list = p.block == B.ENGINE and t.engines or t.boxes
+    list[#list + 1] = { x = p.x, y = p.y, z = p.z, frame = id }
+  end
+end
+
+local function show(id, t, g, kind, v)
+  local k = S.load(id)
+  local knots = math.floor(math.abs(v) * KNOTS + 0.5)
+  local free = math.max(0, (k and k.free or S.freeboard(id, kind)))
+  local p = S.player(t.player)
+  local minutes = t.motor and p and p.mode ~= "creative" and F.minutes(t.boxes, #t.engines) or nil
+  local state = t.note or (free < kind.warn and "low") or (g.water > 0.05 and "water") or (minutes and "fuel") or "load"
+  local args = { tons = string.format("%.1f", ((k and k.base or 0) + g.water * 1000) / 1000), free = string.format("%.1f", free), water = string.format("%.1f", g.water), minutes = minutes or 0 }
+  local sum = table.concat({ knots, t.notch, state, args.tons, args.free, args.water, args.minutes }, "/")
+  if sum == t.told then return end
+  t.told = sum
+  tnx.hud.set(t.player, "speed", { type = "bar", anchor = "bottom_right", order = 1, value = math.abs(v), max = t.motor and TOP or 4,
+    text = "nordic_boats.hud." .. (t.motor and "motor" or "row"), args = { notch = t.notch, top = NOTCHES, speed = knots } })
+  tnx.hud.set(t.player, "state", { anchor = "bottom_right", text = "nordic_boats.hud." .. state, args = args, color = (state == "low" or state == "water") and "#ff8a5c" or nil })
+end
+
+local function step(id, t)
+  local g, kind = S.get(id)
+  if not g then driven[id] = nil return end
+  local k = S.load(id)
+  local keys = tnx.seats.input("player:" .. t.player) or {}
+  local forward, side = keys.forward or 0, keys.strafe or 0
+  local v = S.speed(g)
+  local wet = (tnx.physics.submerged(id) or {}).fraction or 0
+  local afloat = wet > 0.02 and S.freeboard(id, kind) > 0 -- på land og under vann hjelper verken årer eller propell
+  local mass = k.base + g.water * 1000 * 3
+  local push, turn, want = 0, 0, 0
+  if t.motor then
+    local way = forward > 0 and 1 or forward < 0 and -1 or 0
+    if keys.jump then
+      t.notch, t.brake, t.note = 0, true, nil
+    elseif way ~= 0 and way ~= t.way then
+      t.notch, t.brake, t.note = math.max(BACK, math.min(NOTCHES, t.notch + way)), false, nil
+    end
+    t.way = way
+    if t.notch ~= 0 then
+      local p = S.player(t.player)
+      if #t.engines == 0 then t.note = "no_engine"
+      elseif not (p and p.mode == "creative") and not F.burn(id, t.boxes, #t.engines * math.abs(t.notch) / NOTCHES * DT) then t.note = "no_fuel" end
+      if t.note then t.notch = 0 end
+    end
+    push = #t.engines * THRUST * t.notch / NOTCHES / mass * math.max(0, 1 - (v / TOP) ^ 4)
+    if t.brake and #t.engines > 0 then push = -math.max(-BRAKE, math.min(BRAKE, v)) end
+    want = -side * TURN * math.max(-1, math.min(1, v / RUDDER_AT))
+  else
+    t.notch = forward > 0 and 1 or forward < 0 and -1 or 0
+    push = (forward > 0 and ROW or forward < 0 and ROW_BACK or 0) * math.min(1, k.base / mass)
+    want = -side * ROW_TURN
+    t.rowing = forward ~= 0 or side ~= 0
+  end
+  if not afloat then push, want = 0, 0 elseif side ~= 0 then turn = (want - g.velocity.yaw) * HOLD end
+  if push ~= 0 or turn ~= 0 then
+    local yaw, w = math.rad(g.yaw), g.velocity
+    tnx.subgrids.set_velocity(id, { x = w.x + math.cos(yaw) * push * DT, y = w.y, z = w.z - math.sin(yaw) * push * DT, yaw = w.yaw + turn, pitch = w.pitch, roll = w.roll })
+  end
+  t.ticks = t.ticks + 1
+  if t.ticks % 5 == 1 then
+    if t.motor and t.ticks % 20 == 1 then engines(id, t) end
+    show(id, t, g, kind, v)
+    E.show(id, t, v)
+  end
+end
+
+tnx.on("tick", function()
+  for id, t in pairs(driven) do step(id, t) end
+end)
+
+-- Klikk på et sete. Toftene i robåten: den midterste ror, akterenden er for en passasjer.
+function S.sit(e, g)
+  local base = e.block:gsub("_r[wne]$", "")
+  local motor = base == B.HELM
+  local seat = { x = e.x, y = e.y, z = e.z, frame = g.id }
+  if base == B.THWART_SIDE then
+    for _, dz in ipairs({ -1, 1 }) do
+      if tnx.world.get_block({ x = e.x, y = e.y, z = e.z + dz, frame = g.id }) == B.THWART then seat.z = e.z + dz base = B.THWART end
+    end
+  end
+  if not motor and base ~= B.THWART and base ~= B.STERN then return false end
+  if tnx.seats.get("player:" .. e.player) then return true end
+  local driver = base ~= B.STERN
+  if driver and driven[g.id] then S.say(e.player, "seat.taken") return true end
+  local r = tnx.seats.sit("player:" .. e.player, seat, { offset = motor and { 0.3, 0.02, 0.5 } or { 0.5, 0.05, 0.5 }, tag = driver and "driver" or "passenger" })
+  if not r.ok then S.say(e.player, "seat.taken") return true end
+  if driver then
+    local t = { player = e.player, motor = motor, notch = 0, ticks = 0, boxes = {}, engines = {}, seat = seat }
+    if motor then engines(g.id, t) end
+    driven[g.id] = t
+  end
+  return true
+end
+
+tnx.on("seat_left", function(e)
+  for id, t in pairs(driven) do
+    if e.rider == "player:" .. t.player then
+      driven[id] = nil
+      E.stop(id)
+      tnx.hud.remove(t.player, "speed")
+      tnx.hud.remove(t.player, "state")
+      -- Den som reiser seg, havner oppå setet; sett hen ned på dørken i stedet.
+      local g, kind = S.get(id)
+      local p = g and S.player(t.player)
+      if p and e.reason == "sneak" then S.board(t.player, g, kind) end
+    end
+  end
+end)
+
+return D

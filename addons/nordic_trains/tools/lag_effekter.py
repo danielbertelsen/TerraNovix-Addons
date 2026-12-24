@@ -62,3 +62,6 @@ lagre("engine", tenning + .35 * np.sin(2 * np.pi * 48 * t) + .2 * np.sin(2 * np.
 # Hjul på skinner: rulling og ett dobbelt dunk over skjøten i hvert sekund.
 dunk = sum(slag(s + d, 85, 30) + .4 * slag(s + d, 410, 60) for s in range(SEK) for d in (.1, .28))
 lagre("rolling", .8 * stoy(60, 500) + .12 * stoy(1500, 4000) + .7 * dunk)
+# Fløyta: tre toner i en trompetakkord med mykt anslag og litt luft, uten løkke (starter og slutter i stillhet).
+tone = sum(np.sin(2 * np.pi * hz * k * t) / k ** 1.4 for hz in (311, 370, 466) for k in range(1, 7))
+lagre("whistle", (tone / 6 + .15 * stoy(800, 5000)) * np.clip(t / .06, 0, 1) * np.clip((1.5 - t) / .35, 0, 1))

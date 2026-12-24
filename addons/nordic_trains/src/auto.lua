@@ -17,6 +17,7 @@ local open = {}        -- spiller -> vogna computeren i vinduet står på
 function A.start() end     -- drive.lua: setter toget i drift
 function A.stop() end      -- drive.lua: bremser og slipper toget
 function A.busy() end      -- drive.lua: har toget alt en fører?
+function A.whistle() end   -- drive.lua
 function A.switched() end  -- drive.lua: rutene må legges på nytt
 
 local function save(id) tnx.data.set("auto:" .. id, plans[id]) end
@@ -99,6 +100,7 @@ function A.steer(id, t, train, g, v)
     t.wait = t.wait - TICK
     plan.note = "station"
     if t.wait > 0 then return 0 end
+    A.whistle(id, t) -- avgang
     t.wait, t.trip, way = nil, nil, nil
     plan.at = plan.at % #plan.stops + 1
     save(id)

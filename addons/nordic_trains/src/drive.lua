@@ -257,6 +257,21 @@ tnx.on("seat_input", function(e)
   end
 end)
 
+-- Fløyta sitter i fronten den veien toget kjører.
+function A.whistle(id, t)
+  local g = tnx.subgrids.get(id)
+  if not g then return end
+  tnx.fx.play({ x = t.dir > 0 and g.size.x - 1 or 0, y = 3, z = 2, frame = id }, { sound = "nordic_trains:whistle", volume = 1.5, range = 96 })
+end
+
+tnx.register_key({ id = "whistle", key = "J", text = "nordic_trains.key.whistle" })
+tnx.on("key_pressed", function(e)
+  if e.key ~= "whistle" then return end
+  for id, t in pairs(trains) do
+    if t.player == e.player then A.whistle(id, t) end
+  end
+end)
+
 tnx.on("seat_left", function(e)
   for id, t in pairs(trains) do
     if t.player and "player:" .. t.player == e.rider then

@@ -37,7 +37,8 @@
 - Testene kjører i kreativ (`look(yaw, false)` er survival). Kistene om bord bor på den interne serveren (`main._host.game.containers_net`).
 - Et tog uten fører langt fra spillere må holde chunkene selv (`tnx.chunks.hold`), ellers sier `follow` `not_loaded` og toget står. Budsjettet er 64 chunker for hele addonen.
 - `Route.plan` snur ikke underveis. Veksler med mer enn to veier videre støttes ikke av computeren.
+- Veggene er samme grå tekstur med `tint` per farge (`B.PAINT` i `blocks.lua`): en ny farge er én linje i tabellen, navn i `lang` og ingen ny tekstur.
 
-**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
+**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, strøm (kjøreledning), vogner på dimensjoner utenom hovedverdenen.
 
 **Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

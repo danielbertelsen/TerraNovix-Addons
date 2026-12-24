@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-24T15:39:52Z",
+  "generated": "2026-12-24T16:55:10Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.8.1",
+      "version": "0.8.2",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, and a saddle and reins to ride a tamed reindeer.",
       "api": "1.186",
       "requires": [],
@@ -19,9 +19,9 @@
         "players.move",
         "mobs.control"
       ],
-      "size": 353677,
-      "url": "releases/nordic_animals/nordic_animals-0.8.1.zip",
-      "sha256": "cb09e0386b5a07c2da6b880bee6aea961b9270376e88934f2fda05f8f016e79c",
+      "size": 355674,
+      "url": "releases/nordic_animals/nordic_animals-0.8.2.zip",
+      "sha256": "8c29084bcfeafd1fa624a4458e8afb35fb1c911809230f3c1e11e687414c9314",
       "validated_api": "1.213",
       "versions": [
         "0.2.7",
@@ -33,7 +33,8 @@
         "0.6.0",
         "0.7.0",
         "0.8.0",
-        "0.8.1"
+        "0.8.1",
+        "0.8.2"
       ]
     },
     {
@@ -228,7 +229,7 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
       "requires": [
@@ -242,20 +243,21 @@
         "world.edit",
         "players.items"
       ],
-      "size": 68389,
-      "url": "releases/nordic_farming/nordic_farming-0.1.2.zip",
-      "sha256": "5bce890bc390ac8c957461606d9c8c1a76d5b2dfcd686a5edd90133f9c93c062",
+      "size": 68323,
+      "url": "releases/nordic_farming/nordic_farming-0.1.3.zip",
+      "sha256": "6c829aef6ad79ee4269b541710d3d386e450412d0184cce0527e9c57b0997555",
       "validated_api": "1.213",
       "versions": [
         "0.1.0",
         "0.1.1",
-        "0.1.2"
+        "0.1.2",
+        "0.1.3"
       ]
     },
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.179",
       "requires": [],
@@ -267,15 +269,16 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 20859,
-      "url": "releases/nordic_logistics/nordic_logistics-0.6.0.zip",
-      "sha256": "a11d08d85707b7dfd0e127fcbbd5ad2ae04698a9605be995c9deba733bc4a8f1",
+      "size": 23171,
+      "url": "releases/nordic_logistics/nordic_logistics-0.6.1.zip",
+      "sha256": "ca9f687306f1ef54b284dd2433743e4adc57a32ed2cea8c0d0eca0530a349f79",
       "validated_api": "1.213",
       "versions": [
         "0.3.0",
         "0.4.0",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {

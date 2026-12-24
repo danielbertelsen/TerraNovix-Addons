@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.8.1
+- **Rettet:** flerspiller virket ikke. Spillere ble avvist med «Blokklista er ikke lik serverens» fordi signalblokkene, lasterampene og vognveggene kunne bli registrert i ulik rekkefølge hos server og spiller.
+
 ## 0.8.0
 - **Togfløyte:** trykk J mens du sitter i førersetet (kan byttes i Innstillinger → Kontroller). Den høres 96 blokker unna. Tog uten fører blåser når de drar fra en stasjon.
 - **Tynne vegger, hjørner, vinduer og dører** i rødt, grønt og kremgult, og et tynt tak. Veggen står i ytterkanten av blokka, på den siden du ser mot, så du får nesten hele bredden på 5 blokker inne i vogna. Hjørnet får plater foran deg og til høyre.

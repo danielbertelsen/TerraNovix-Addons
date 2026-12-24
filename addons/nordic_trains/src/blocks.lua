@@ -38,7 +38,9 @@ block("train_computer", "train_computer", nil, { category = M .. "trains", rotat
 -- Hjørnet har plater foran og til høyre. Fargen er en `tint` over den samme grå teksturen.
 local THIN = 0.12
 B.PAINT = { "red", "green", "cream" }
-for name, color in pairs({ red = "#a8382c", green = "#2f5d46", cream = "#e6d9b4" }) do
+local COLORS = { red = "#a8382c", green = "#2f5d46", cream = "#e6d9b4" }
+for _, name in ipairs(B.PAINT) do
+  local color = COLORS[name]
   local wall = { transparent = "none", textures = { all = M .. "wagon_wall" }, tint = color }
   local plate = { category = M .. "trains", rotates = true, place = "face_away", color = color, tint = color }
   block("wagon_wall_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 } }, plate)

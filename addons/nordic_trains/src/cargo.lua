@@ -13,7 +13,8 @@ local function block(id, extra)
 end
 local RAMPS = {} -- blokk -> { hatch, load, fluid }
 
-for id, load in pairs({ loading_ramp = true, unloading_ramp = false }) do
+for _, id in ipairs({ "loading_ramp", "unloading_ramp" }) do
+  local load = id == "loading_ramp"
   block(id, { storage = { slots = 54 } })
   RAMPS[M .. id] = { hatch = M .. "cargo_hatch", load = load }
 end

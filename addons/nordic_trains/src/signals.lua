@@ -10,7 +10,9 @@ local NEAR = 6         -- så langt fra sporet et signal kan stå
 local LONGEST = 2000   -- blokker en strekning kan være
 local STOP = 1         -- toget stopper så langt foran signalet
 
-for id, tex in pairs({ [GREEN] = "signal_green", [RED] = "signal_red" }) do
+-- Fast rekkefølge (ipairs): server og klient må registrere blokkene likt, ellers får ingen koblet seg til.
+for _, s in ipairs({ { GREEN, "signal_green" }, { RED, "signal_red" } }) do
+  local id, tex = s[1], s[2]
   tnx.register_block({ id = id, hardness = 1.5, density = 250, sound = "metal", color = "#3a3e44", rotates = true, light = 5, emissive = 3, -- mørke flater forblir mørke, så bare lampa lyser
    
     category = id == GREEN and M .. "trains" or nil, inventory = id == RED and "none" or nil, drops = { { item = GREEN } },

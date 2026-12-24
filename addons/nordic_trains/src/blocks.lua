@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -30,6 +30,25 @@ block("fuel_box", "fuel_box", nil, { category = M .. "trains", storage = { slots
 
 -- Eksosrør: ryker når toget har fører og drivboggi (effects.lua).
 block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.22, 0.78, 1, 0.78 } }, { category = M .. "trains" })
+
+block("station", "station", { { 0.44, 0, 0.44, 0.56, 0.4, 0.56 }, { 0, 0.4, 0.42, 1, 1, 0.58 } }, { category = M .. "trains", rotates = true, interact = "mod" })
+block("train_computer", "train_computer", nil, { category = M .. "trains", rotates = true, interact = "mod", textures = { all = M .. "frame", front = M .. "train_computer" } })
+
+-- Tynne vegger: plata står i ytterkanten av blokka, på den siden spilleren ser mot, så rommet inni mister ikke en hel blokk.
+-- Hjørnet har plater foran og til høyre. Fargen er en `tint` over den samme grå teksturen.
+local THIN = 0.12
+B.PAINT = { "red", "green", "cream" }
+for name, color in pairs({ red = "#a8382c", green = "#2f5d46", cream = "#e6d9b4" }) do
+  local wall = { transparent = "none", textures = { all = M .. "wagon_wall" }, tint = color }
+  local plate = { category = M .. "trains", rotates = true, place = "face_away", color = color, tint = color }
+  block("wagon_wall_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 } }, plate)
+  block("wagon_corner_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 }, { 0, 0, 0, THIN, 1, 1 - THIN } }, plate)
+  block("wagon_window_" .. name, "wagon_glass", { { 0, 0, 1 - THIN, 1, 0.1, 1 }, { 0, 0.9, 1 - THIN, 1, 1, 1 }, { 0, 0.1, 0.92, 1, 0.9, 0.96 } }, {
+    category = M .. "trains", rotates = true, place = "face_away", color = color, transparent = "blend", tint = "#cfe8f060", sound = "glass", box_looks = { wall, wall, {} } })
+  block("wagon_door_" .. name, "wagon_wall", nil, { category = M .. "trains", color = color, tint = color, door = { thickness = THIN, height = 2 },
+    textures_upper = { all = M .. "wagon_door" } })
+end
+block("wagon_roof", "frame", { { 0, 0, 0, 1, THIN, 1 } }, { category = M .. "trains" })
 
 -- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten; `wheelset.glb` dekker dem når de snurrer), akslene i første og siste rad.
 local function wheel(z1, z2, rod1, rod2, side1, side2)

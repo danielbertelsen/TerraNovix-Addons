@@ -115,6 +115,70 @@ func _cargo() -> void:
 		a.count("base:coal") == 40 and b.count("base:coal") == 0 and a.count("base:stick") == 0 and c.count("base:stick") == 5)
 
 
+## Kjørecomputeren: spilleren går av, velger to stasjoner i vinduet, og toget kjører mellom dem uten fører.
+func _auto(car: int) -> void:
+	var ui = load("res://scripts/mod_ui.gd")
+	ui.answer(1, { "seat": { "forward": 0.0, "strafe": 0.0, "jump": false, "sneak": true, "sprint": false } })
+	await _wait(8.0)
+	await _place(M + "station", Vector3i(24, Y, -4))
+	await _place(M + "station", Vector3i(56, Y, -4))
+	var cell := Vector3i(4, 2, 2)
+	world.subgrid_set_block(car, cell, world.find_block(M + "train_computer"))
+	await _wait(0.5)
+	_aim(car, cell)
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(0.6)
+	for n in main.find_children("*", "", true, false): # verkstedets egne vinduer ligger over
+		if n.get_script() == load("res://ui/structure_window.gd"):
+			n.close()
+	player.ui_open = false
+	await _wait(0.5)
+	var win = main.find_children("*", "", true, false).filter(func(n) -> bool: return n.get_script() == load("res://ui/addon_window.gd"))[0]
+	check("kjørecomputeren åpner vinduet sitt", win.is_open())
+	for x: int in [24, 56]:
+		ui.answer(1, { "window": M + "auto", "button": "add", "values": { "station": "st:%d:%d:-4" % [x, Y], "wait": 5 } })
+		await _wait(0.2)
+	if out != "":
+		for i in 6:
+			await process_frame
+		root.get_texture().get_image().save_png(out.path_join("8_computer.png"))
+	ui.answer(1, { "window": M + "auto", "button": "go", "values": { "wait": 5 } })
+	ui.answer(1, { "window": M + "auto", "button": "close", "values": {}, "closed": true })
+	var at := func() -> float: return world.get_subgrids().filter(func(g: Dictionary) -> bool: return g["id"] == car)[0]["position"].x
+	check("toget kjører til skiltet i vest", await _until(func() -> bool: return absf(at.call() - 29.5) < 0.7, 40.0))
+	check("så til skiltet i øst", await _until(func() -> bool: return absf(at.call() - 50.5) < 0.7, 40.0))
+	check("og tilbake", await _until(func() -> bool: return absf(at.call() - 29.5) < 0.7, 40.0))
+
+
+## Tynne vegger satt av spilleren om bord: plata står på den siden hen ser mot, og døra kan åpnes i kjøretøyet.
+func _walls(car: int) -> void:
+	var on := func(id: String, below: Vector3i, yaw: float) -> String:
+		await _hold(M + id)
+		player.yaw = yaw
+		_aim(car, below)
+		player._place_block(player.held_def())
+		await _wait(0.6)
+		return world.block_name(maxi(world.subgrid_get_block(car, below + Vector3i.UP), 0))
+	var names := []
+	for y in [1, 2]:
+		names.append(await on.call("wagon_%s_red" % ("wall" if y == 1 else "window"), Vector3i(1, y, 4), PI))
+		names.append(await on.call("wagon_%s_red" % ("wall" if y == 1 else "window"), Vector3i(2, y, 0), 0.0))
+	check("veggene står i hver sin ytterkant: %s" % [names], names[0] != names[1] and names.all(func(n: String) -> bool: return n.begins_with(M + "wagon_")))
+	var shut: String = await on.call("wagon_door_red", Vector3i(2, 1, 4), PI)
+	var cell := Vector3i(2, 2, 4)
+	_aim(car, cell)
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(0.6)
+	var now: String = world.block_name(maxi(world.subgrid_get_block(car, cell), 0))
+	check("vogndøra åpnes om bord: %s -> %s" % [shut, now], shut.begins_with(M + "wagon_door_red") and now.begins_with(M + "wagon_door_red") and now != shut)
+
+
 ## Spilleren graver bort det som står i cella, og setter blokka oppå den under.
 func _place(id: String, cell: Vector3i) -> void:
 	main._host.game.containers_net.world.set_block(cell, 0)
@@ -158,6 +222,9 @@ func _start() -> void:
 				left += int(world.get_block(Vector3i(x, y, z)) > 0)
 	check("vogna er tatt opp uten å etterlate noe (%d kjøretøy, %d blokker)" % [world.get_subgrids().size(), left], world.get_subgrids().size() == 6 and left == 0)
 	await _cargo()
+	await _use(M + "frame_7", Vector3i(-14, Y - 1, 1))
+	var last: Array = world.get_subgrids().filter(func(g: Dictionary) -> bool: return absf(g["position"].x + 13.5) < 1.0)
+	await _walls(int(last[0]["id"]) if not last.is_empty() else 0)
 	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "drive_bogie", Vector3i(17, Y - 1, 2))
 	await _shot("1_vogner", Vector3(24, Y + 6, 12), Vector3(11, Y + 1.5, 0))
@@ -224,6 +291,8 @@ func _start() -> void:
 		name_now = world.block_name(maxi(world.get_block(near), 0))
 		check("signalet er rødt når toget har passert: %s" % name_now, name_now == M + "signal_red_rw")
 		await _shot("5_kjorer", player.body.pos + Vector3(8, 5, 11), player.body.pos)
+		chest.inv.add("base:coal", 5)
+		await _auto(car)
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""

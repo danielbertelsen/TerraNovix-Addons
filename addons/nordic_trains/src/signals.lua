@@ -61,7 +61,8 @@ local function parts(s)
     end
   end
   local out, used, gone = {}, {}, 0
-  local cur = { id = s.track.id, s = s.track.s, sign = s.track.sign }
+  local at = track(s)
+  local cur = { id = at.id, s = at.s, sign = at.sign }
   while cur and gone < LONGEST and not used[cur.id .. cur.sign] do
     if #out > 0 then used[cur.id .. cur.sign] = true end -- i en sløyfe slutter strekningen ved signalet selv
     local stop = cur.sign > 0 and tnx.curves.get(cur.id).length or 0
@@ -130,8 +131,8 @@ function S.release(id, train)
 end
 
 -- Hvor langt toget kan kjøre før det første røde signalet på ruta, eller nil. `need`: så langt fram må det være sikkert at
--- veien er fri; de grønne signalene innen det holdes av for toget, og blir røde for andre.
-function S.limit(id, train, path, dir, front, need)
+-- veien er fri (`ready`: still vekslene bak signalet først; false = vent); de grønne signalene innen det holdes av for toget, og blir røde for andre.
+function S.limit(id, train, path, dir, front, need, ready)
   local ahead = {}
   local here = tnx.paths.at(path, front)
   for k, s in pairs(signals) do
@@ -149,9 +150,33 @@ function S.limit(id, train, path, dir, front, need)
   claims[id] = claims[id] or {}
   for _, a in ipairs(ahead) do
     if a.d > need then return nil end
-    if not free(a.s, train.has, id) then return a.d - STOP end
+    if ready and not ready(track(a.s)) or not free(a.s, train.has, id) then return a.d - STOP end
     claims[id][a.k] = true
   end
+end
+
+-- Har et annet tog holdt av en strekning gjennom vekselen `p`?
+function S.held(p, train)
+  local here = rails.near(p.x, p.y, p.z, 0.5)
+  for other, list in pairs(claims) do
+    for k in pairs(other ~= train and list or {}) do
+      for _, part in ipairs(signals[k] and track(signals[k]) and parts(signals[k]) or {}) do
+        for _, c in ipairs(here) do
+          if part.id == c.id and c.distance >= part.from - 1 and c.distance <= part.to + 1 then return true end
+        end
+      end
+    end
+  end
+  return false
+end
+
+-- Står det et signal langs sporet i retning `sign`, etter `from` (nil: hele sporet)?
+function S.between(curve, sign, from)
+  for _, o in pairs(signals) do
+    local t = track(o)
+    if t and t.id == curve and t.sign == sign and (not from or (t.s - from) * sign > 0.5) then return true end
+  end
+  return false
 end
 
 -- Tenner lampene etter det som er på strekningene nå.

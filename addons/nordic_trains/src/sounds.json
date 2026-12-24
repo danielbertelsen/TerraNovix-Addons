@@ -1,4 +1,5 @@
 { "sounds": {
   "nordic_trains:engine": { "file": "engine.ogg", "volume": 0.7, "loop": true },
-  "nordic_trains:rolling": { "file": "rolling.ogg", "volume": 0.6, "loop": true }
+  "nordic_trains:rolling": { "file": "rolling.ogg", "volume": 0.6, "loop": true },
+  "nordic_trains:whistle": { "file": "whistle.ogg", "volume": 1.0 }
 } }

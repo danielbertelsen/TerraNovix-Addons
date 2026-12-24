@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_trains",
   "name": "Nordic Trains",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
   "api": "1.206",
   "category": "technology",
@@ -10,6 +10,6 @@
   "main": "main.lua",
   "depends": [ "base" ],
   "optional_depends": [ "nordic_logistics" ],
-  "requires": [ "curves", "curve_tool", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx" ],
-  "permissions": [ "world.edit", "players.items", "players.move", "data.store", "events.cancel" ]
+  "requires": [ "curves", "curve_tool", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx", "chunk_holds", "ui_windows", "addon_keys" ],
+  "permissions": [ "world.edit", "players.items", "players.move", "data.store", "events.cancel", "chunks.hold" ]
 }

@@ -1,5 +1,18 @@
 # Nordic Power: endringer
 
+## 0.4.0 (krever Nordic Machines)
+Vann og vind gir kraft, og alt i addonen kan lages og settes ut i overlevelse. Vannhjul og vindmølle gir bare **mekanisk** kraft på akselen; dynamoen gjør den til strøm.
+- **Vannhjul** (multiblokk, 60 o/min): lite 3×3 med 100 N·m og stort 5×5 med 300 N·m. Rennende vann rundt hjulet bestemmer momentet, stille vann gir ingenting. Vannet brukes ikke opp.
+- **Vindmølle** (multiblokk, 85 blokker, 60 o/min, opptil 400 N·m): vind, høyde og fri plass foran vingene bestemmer momentet.
+- **Dynamo**: 60 o/min inn, 230 V og opptil 3 kW ut, 92 %.
+- **Girkasse** (multiblokk 3×3×2): 60 ↔ 600 o/min, 250 kW, 97 %.
+- **Batteribank** (multiblokk 3×2×2): 5 kWh, 3 kW inn og ut.
+- Høyreklikk på navet, foten, girkassa eller banken åpner et vindu som viser plassen, bygger den og viser hva maskinen gir.
+- **Akselen** tåler 4000 N·m (før 100). Teststykkene heter nå «Aksling».
+- **Oppskrifter** på arbeidsbenken for alt utenom de fire kreative enhetene, med deler fra Nordic Machines. Kabler, trafoer, klemmer og master kan settes ut i overlevelse. En mastefot setter hele masta, og du får den tilbake når en del rives.
+- Modellene og teksturene på de nye maskinene er plassholdere (`tools/lag_maskiner.py`).
+- Tester: `tests/power_test.cpp` (kilder, girkasse, batteri, oppskrifter, lik blokkliste ved hver oppstart) og `tests/kjor_godot_test.sh` (bygging fra vinduet i det ekte spillet, bilder med en mappe som andre argument). Ikke PC-testet.
+
 ## 0.3.3 (punkt 454)
 Rettet krasj fra 0.3.2: med en stigende kabel feilet `fx.set` (tabell som peker på seg selv) i hver timer, og ingen kabler skiftet form etterpå.
 

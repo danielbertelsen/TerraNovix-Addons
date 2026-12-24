@@ -2,13 +2,14 @@
   "format": 1,
   "id": "nordic_power",
   "name": "Nordic Power",
-  "version": "0.3.3",
-  "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
+  "version": "0.4.0",
+  "description": "Water wheels, windmills, gearboxes, dynamos, cables, pylons and transformer stations.",
   "api": "1.182",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
-    "base"
+    "base",
+    "nordic_machines"
   ],
   "requires": [
     "resource_grid",
@@ -44,10 +45,13 @@
     "grid_variant_swap",
     "curve_groups",
     "machines",
-    "machine_screen"
+    "machine_screen",
+    "machine_states",
+    "environment"
   ],
   "permissions": [
     "world.edit",
-    "events.cancel"
+    "events.cancel",
+    "players.items"
   ]
 }

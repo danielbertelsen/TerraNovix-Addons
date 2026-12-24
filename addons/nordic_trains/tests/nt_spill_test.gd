@@ -194,7 +194,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains", "nordic_power", "gen"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains", "nordic_machines", "nordic_power", "gen"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)

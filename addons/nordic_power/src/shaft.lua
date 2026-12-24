@@ -27,7 +27,7 @@ local function shaft_mask(entry, blocks)
     local id = tnx.world.get_block(neighbor_of(entry.pos, dir))
     local config = blocks[id]
     local flag = 1 << (i - 1)
-    if (config and (config.shaft or config.mechanical)) or (not id and (old_mask & flag) ~= 0) then
+    if (config and (config.shaft or config.mechanical or (config.shaft_ports and config.shaft_ports[((i - 1) ~ 1) + 1]))) or (not id and (old_mask & flag) ~= 0) then
       mask = mask | flag
     end
   end

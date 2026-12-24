@@ -120,6 +120,7 @@ return function(block, register_head, register_head_part, line_specs)
     local shape = collision_cells(kv, top)
     for _, wide in ipairs({ false, true }) do
       local revision = wide and "_wide" or ""
+      local kit = prefix .. "mast_foot_" .. kv .. revision  -- one item is the whole mast, and any part gives it back
       local ids = {}
       for y = 0, top do
         local name = y == 0 and "mast_foot_" .. kv or (y == top and "mast_head_" .. kv or "mast_body_" .. kv .. "_" .. y)
@@ -128,9 +129,9 @@ return function(block, register_head, register_head_part, line_specs)
         local hit
         if wide then hit = shape[y] and shape[y][0] or {} end
         if y == top then
-          register_head(spec, id, wide, orientations, hit)
+          register_head(spec, id, wide, orientations, hit, kit)
         else
-          block(id, spec.color, name .. revision, { rotates = true, hidden = y > 0 or not wide, hit = hit })
+          block(id, spec.color, name .. revision, { rotates = true, hidden = y > 0 or not wide, hit = hit, drops = kit })
         end
       end
       if wide then
@@ -142,7 +143,7 @@ return function(block, register_head, register_head_part, line_specs)
               local id = prefix .. ("mast_box_%d_%d_%d"):format(kv, y, x + tier.reach)
               block(id, spec.color, "mast_collision", {
                 rotates = true, hidden = true, hit = hit, transparent = "blend", texture = "mast_collision",
-                name_key = "block.nordic_power.mast_head_" .. kv,
+                name_key = "block.nordic_power.mast_head_" .. kv, drops = kit,
               })
               if y >= top then register_head_part(spec, id, x, y - top) end
               ids[y][x] = id
@@ -193,15 +194,11 @@ return function(block, register_head, register_head_part, line_specs)
     end
   end
 
-  local function creative(e)
-    return tnx.rules.get("mode", e.frame or 0) == "creative"
-  end
-
   tnx.on("block_changed", function(e)
     local old_part = parts[e.old]
     if old_part and e.old ~= e.new and not e.variant then take_down(old_part, e) end
     local foot = feet[e.new]
-    if foot and e.player > 0 and creative(e) then place(foot, e, e.player) end
+    if foot and e.player > 0 then place(foot, e, e.player) end
   end)
 
   tnx.on("block_used", function(e)
@@ -210,16 +207,12 @@ return function(block, register_head, register_head_part, line_specs)
     local foot = part.foot
     local base = base_of(part, e)
     if tnx.world.get_block(base) ~= foot.id then return end
-    if creative(e) then
-      place(foot, base, e.player)
-    else
-      tnx.build.preview(e.player, "nordic_mast", cells_of(foot, base), { seconds = 45 })
-    end
+    place(foot, base, e.player)
   end)
 
   tnx.on("before_block_change", function(e)
     local foot = feet[e.new]
-    if foot and e.player > 0 and creative(e) and not clear_for(foot, e, e.player, cells_of(foot, e)) then
+    if foot and e.player > 0 and not clear_for(foot, e, e.player, cells_of(foot, e)) then
       tnx.players.message(e.player, "nordic_power.mast.blocked")
       return false
     end

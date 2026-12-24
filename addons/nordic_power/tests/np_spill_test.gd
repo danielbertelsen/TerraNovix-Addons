@@ -1,0 +1,198 @@
+extends SceneTree
+## Nordic Power i det ekte spillet (main.tscn, intern server, flat verden): vannhjul, vindmølle, girkasse og batteribank bygges fra vinduet
+## sitt, og dynamoen gir strøm. Kjør: bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+const P := "nordic_power:"
+const Y := 8 # overflaten i den flate verdenen
+var failures := 0
+var out := ""
+var main
+var player
+var world
+var server
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func check(what: String, ok: bool) -> void:
+	print(("  ok   " if ok else "  FEIL ") + what)
+	failures += int(not ok)
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _wait(secs: float) -> void:
+	var last := Engine.get_process_frames() + int(secs * 12.0)
+	await _until(func() -> bool: return false, secs)
+	while Engine.get_process_frames() < last:
+		await process_frame
+
+
+func _stand(p: Vector3) -> void:
+	player.body.pos = p
+	player.body.vel = Vector3.ZERO
+	await _wait(0.6)
+
+
+func _put(id: String, cell: Vector3i) -> void:
+	server.set_block(cell, world.find_block(id))
+
+
+func _state(cell: Vector3i, type: String) -> Dictionary:
+	var s = world.get_block_state(cell)
+	return s.get(type, {}) if s is Dictionary else {}
+
+
+## Høyreklikker på kontrolleren og trykker på en knapp i vinduet.
+func _press(cell: Vector3i, button: String) -> void:
+	player.ui_open = false
+	player.target = { "hit": true, "block": cell, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(cell) + Vector3(0.5, 0.5, 1.0) }
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(0.6)
+	if button != "":
+		load("res://scripts/mod_ui.gd").answer(1, { "window": P + "station", "button": button, "values": {}, "closed": true })
+		await _wait(1.0)
+	_close()
+
+
+func _close() -> void:
+	for n in main.find_children("*", "", true, false):
+		if n.get_script() == load("res://ui/structure_window.gd"): # verkstedets eget vindu
+			n.close()
+		elif n.get_script() == load("res://ui/addon_window.gd"):
+			n.close_all()
+	player.ui_open = false
+
+
+func _shot(name: String, from: Vector3, at: Vector3) -> void:
+	if out == "":
+		return
+	var hidden := []
+	for n in main.find_children("*", "CanvasLayer", true, false):
+		if n.visible:
+			n.visible = false
+			hidden.append(n)
+	var cam := Camera3D.new()
+	root.add_child(cam)
+	cam.look_at_from_position(from, at)
+	cam.make_current()
+	for i in 6:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	for n in hidden:
+		n.visible = true
+	cam.queue_free()
+	player.camera.make_current()
+
+
+func _formed(cell: Vector3i) -> bool:
+	return await _until(func() -> bool: return bool(_state(cell, "tnx:multiblock").get("formed", false)), 5.0)
+
+
+func _start() -> void:
+	var args := OS.get_cmdline_user_args()
+	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
+	var worlds = root.get_node("Worlds")
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_power"])
+	worlds.selected = id
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	check("spilleren er laget", await _until(func() -> bool: return main.player != null, 40.0))
+	if main.player == null:
+		quit(1)
+		return
+	player = main.player
+	server = main._host.game.containers_net.world
+	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
+
+	# En elv i en renne, og et lite hjul på tvers av den. Spilleren står sør for navet, så hjulet står i øst-vest.
+	for x in range(-6, 22):
+		for z in range(-1, 2):
+			_put("base:water_current_e_14", Vector3i(x, Y - 1, z))
+			_put("base:stone", Vector3i(x, Y - 2, z))
+	var hub := Vector3i(0, Y, 0)
+	_put(P + "water_wheel_hub", hub)
+	await _stand(Vector3(0.5, Y + 0.1, 4.5))
+	await _press(hub, "")
+	await _press(hub, "build1")
+	check("det lille vannhjulet er bygget fra vinduet", await _formed(hub))
+	check("elva driver hjulet", await _until(func() -> bool: return _state(hub, "tnx:grid_node").get("enabled", false) and _state(hub, "tnx:machine").get("state") == "idle", 8.0))
+	_put(P + "test_shaft", Vector3i(0, Y, 1))
+	_put(P + "dynamo_rw", Vector3i(0, Y, 2))
+	_put(P + "test_cable", Vector3i(0, Y, 3))
+	_put(P + "electric_consumer", Vector3i(0, Y, 4))
+	await _stand(Vector3(3.5, Y + 0.1, 5.5))
+	check("dynamoen gir strøm til forbrukeren",
+		await _until(func() -> bool: return float(_state(Vector3i(0, Y, 4), "tnx:grid_node").get("flow", 0.0)) > 100.0, 8.0))
+	await _shot("1_vannhjul", Vector3(4.5, Y + 2.2, 6), Vector3(0.3, Y + 0.4, 0.5))
+
+	var big := Vector3i(14, Y + 1, 0)
+	_put(P + "water_wheel_hub", big)
+	await _stand(Vector3(14.5, Y + 0.1, 4.0))
+	await _press(big, "build2")
+	check("det store vannhjulet er bygget", await _formed(big))
+	await _shot("2_stort_hjul", Vector3(18.5, Y + 3, 6.5), Vector3(14, Y + 1.2, 0.5))
+
+	var mill := Vector3i(-20, Y, 0)
+	_put(P + "windmill_base", mill)
+	await _stand(Vector3(-19.5, Y + 0.1, -3.5))
+	await _press(mill, "build1")
+	check("vindmølla er bygget (85 blokker)", await _formed(mill))
+	check("vinden driver den", await _until(func() -> bool: return _state(mill, "tnx:grid_node").get("enabled", false) and _state(mill, "tnx:machine").get("state") == "idle", 8.0))
+	await _shot("3_vindmolle", Vector3(-11, Y + 4, 15), Vector3(-19.5, Y + 5.5, 1))
+	await _shot("4_vindmolle_bak", Vector3(-14, Y + 2.5, -9), Vector3(-19.5, Y + 4, 0))
+	var formed = main.find_children("*", "", true, false).filter(func(n) -> bool: return n.get_script() == load("res://scripts/formed_models.gd"))
+	check("modellene vises og snurrer", not formed.is_empty() and formed[0].shown_count() >= 3
+		and formed[0]._shown.values().all(func(s) -> bool: return s["part"].get("player") == null or s["part"]["player"].is_playing() or s["clip"] == ""))
+
+	var gear := Vector3i(0, Y, 16)
+	_put(P + "gearbox", gear)
+	await _stand(Vector3(0.5, Y + 0.1, 19.5))
+	await _press(gear, "build1")
+	check("girkassa er bygget", await _formed(gear))
+	var bank := Vector3i(8, Y, 16)
+	_put(P + "battery_bank", bank)
+	await _stand(Vector3(8.5, Y + 0.1, 19.5))
+	await _press(bank, "build1")
+	check("batteribanken er bygget", await _formed(bank))
+	_put(P + "test_shaft", Vector3i(-2, Y, 15))
+	_put(P + "test_shaft", Vector3i(2, Y, 15))
+	_put(P + "test_cable", Vector3i(8, Y, 17))
+	await _wait(1.5)
+	await _shot("5_girkasse_batteri", Vector3(4.5, Y + 3.5, 22), Vector3(4.2, Y + 0.6, 15.5))
+	var i := 0
+	for b: String in ["water_wheel_hub", "water_wheel_paddle", "water_wheel_spoke", "windmill_base", "windmill_wall", "windmill_cap", "windmill_sail", "windmill_hub",
+			"dynamo", "gearbox", "gear_socket_slow", "gear_socket_fast", "battery_cell", "battery_bank"]:
+		_put(P + b, Vector3i(-8 + i * 2 % 14, Y + int(i / 7) * 2, 30))
+		i += 1
+	await _stand(Vector3(-1.5, Y + 0.1, 36))
+	await _wait(1.0)
+	await _shot("6_blokker", Vector3(-1.5, Y + 2.5, 38), Vector3(-1.5, Y + 1.2, 30))
+	if out != "":
+		await _stand(Vector3(3.5, Y + 0.1, 5.5))
+		player.target = { "hit": true, "block": hub, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(hub) + Vector3(0.5, 0.5, 1.0) }
+		var action: StringName = root.get_node("Controls").action("place")
+		Input.action_press(action)
+		player._use_held()
+		Input.action_release(action)
+		await _wait(1.0)
+		root.get_texture().get_image().save_png(out.path_join("7_vindu.png"))
+	main.queue_free()
+	await process_frame
+	worlds.selected = ""
+	worlds.delete(id)
+	print("np_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
+	quit(1 if failures > 0 else 0)

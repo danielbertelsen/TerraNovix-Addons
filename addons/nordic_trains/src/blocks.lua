@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -30,6 +30,9 @@ block("fuel_box", "fuel_box", nil, { category = M .. "trains", storage = { slots
 
 -- Eksosrør: ryker når toget har fører og drivboggi (effects.lua).
 block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.22, 0.78, 1, 0.78 } }, { category = M .. "trains" })
+
+block("station", "station", { { 0.44, 0, 0.44, 0.56, 0.4, 0.56 }, { 0, 0.4, 0.42, 1, 1, 0.58 } }, { category = M .. "trains", rotates = true, interact = "mod" })
+block("train_computer", "train_computer", nil, { category = M .. "trains", rotates = true, interact = "mod", textures = { all = M .. "frame", front = M .. "train_computer" } })
 
 -- Boggi: 3 x 3 blokker, hjulene står på skinnene (0,75 fra midten; `wheelset.glb` dekker dem når de snurrer), akslene i første og siste rad.
 local function wheel(z1, z2, rod1, rod2, side1, side2)

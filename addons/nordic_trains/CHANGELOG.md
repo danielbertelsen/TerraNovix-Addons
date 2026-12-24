@@ -1,5 +1,15 @@
 # Nordic Trains
 
+## 0.7.0
+- **Stasjonsskilt** (ny blokk): sett det ved sporet og gi stasjonen et navn. Høyreklikk for å endre navnet. Tog uten fører stopper med fronten ved skiltet.
+- **Kjørecomputer** (ny blokk): bygg den på en vogn og høyreklikk. Velg stasjonene i rekkefølge, hvor lenge toget skal stå på hver (5 til 120 sekunder), og start. Toget kjører ruta om og om igjen uten fører. Stopp det i det samme vinduet; så lenge det kjører selv, kan ingen ta førersetet.
+- Toget finner korteste vei selv og stiller sporvekslene det trenger, men aldri en veksel det står en vogn i, eller en på en strekning et annet tog har fått grønt for. Det følger lyssignalene og stopper for vogner i sporet, akkurat som når du kjører.
+- Toget snur bare på stasjoner. Må det snu underveis for å komme fram, legger du til en stasjon der det skal snu. Finner det ikke veien, venter det et halvt minutt og prøver neste stasjon.
+- Sammen med lasterampene fra 0.6.0 blir dette en godsrute: sett rampa der luka står når toget holder på stasjonen.
+- Det trenger brensel når det ble startet i survival. Startet i kreativ går det uten.
+- Toget holder landet rundt seg lastet, så det kjører også når du er langt unna. Det er plass til omtrent to tog uten fører langt borte fra spillere samtidig (verdensregelen for addoner, 64 chunker).
+- **Rettet:** oppskriftene med planker (skinner, understell, førersete, brenselkasse) kunne ikke lages, fordi de brukte en blokk som ikke finnes (feil siden 0.1.0). Nå virker alle slags planker.
+
 ## 0.6.0
 - **Lyssignal** (ny blokk): sett det ved sporet mens du ser den veien toget skal kjøre. Det gjelder tog som kjører den veien, og hører til det nærmeste sporet, høyst 6 blokker unna. Det vokter strekningen fram til neste signal samme vei, eller til sporet slutter, slik vekslene står.
 - Det er rødt når det står en vogn på strekningen, eller når et annet tog har fått lov til å kjøre inn på den. To tog slipper derfor ikke inn mot hverandre på enkeltspor når det står et signal i hver ende.

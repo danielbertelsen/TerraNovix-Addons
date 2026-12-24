@@ -4,6 +4,9 @@
 
 #include "core/mod/world/worldgen_resolve.h"
 
+#include <filesystem>
+#include <unistd.h>
+
 static ModValue xyz(double x, double y, double z) {
 	ModValue v = ModValue::map();
 	v.set("x", ModValue::number(x)), v.set("y", ModValue::number(y)), v.set("z", ModValue::number(z));
@@ -13,6 +16,8 @@ static ModValue xyz(double x, double y, double z) {
 struct Game {
 	JobPool pool{ 2 };
 	ModManager mm;
+	ModPackage pkg;
+	std::string saved; // the addon data of this world
 	std::unique_ptr<BlockRegistry> registry;
 	std::unique_ptr<WorldSet> set;
 	std::unique_ptr<ServerModAccess> access;
@@ -20,6 +25,7 @@ struct Game {
 	std::map<std::string, ModValue> fx; // what the players see now, by the addon's own id
 	std::map<std::string, ModValue> hud;
 	std::map<std::string, int> box; // what lies in the fuel box, wherever it stands
+	ClientId viewer = 0;
 	int who = 1; // the player who sits down and drives
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
@@ -27,7 +33,6 @@ struct Game {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
-		ModPackage pkg;
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
 		pkg.mods[0].folder = "nordic_trains";
@@ -51,7 +56,7 @@ struct Game {
 		std::vector<std::string> own;
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
 		for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:driver_seat") + way);
-		for (const char *id : { "signal", "signal_red" }) for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:") + id + way);
+		for (const char *id : { "signal", "signal_red", "station", "train_computer" }) for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:") + id + way);
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
 		for (const ModValue &b : mm.content().blocks) // the weight the game gives the block (the rest of the definition is not needed here)
 			registry->edit(registry->find(b.get_string("id"))).density = float(b.get_number("density", -1));
@@ -62,7 +67,7 @@ struct Game {
 		set->add(0, cfg);
 		set->enable_subgrids(cfg);
 		set->set_fixed_dt(0.05);
-		const ClientId cid = set->add_client(0);
+		const ClientId cid = viewer = set->add_client(0);
 		set->set_viewer(cid, 60, 12, 0, 6);
 		settle(*set, pool, cid, 20);
 		access = std::make_unique<ServerModAccess>(*set);
@@ -76,6 +81,9 @@ struct Game {
 			have -= n;
 			return a.set("moved", ModValue::integer(n)), a;
 		});
+		saved = (std::filesystem::temp_directory_path() / ("trains_test_" + std::to_string(getpid()) + ".json")).string();
+		std::filesystem::remove(saved);
+		mm.open_addon_data(saved);
 		mm.start_world(4, access.get());
 		set->set_listener(&mm);
 		stand(20, 11, 3);
@@ -170,6 +178,23 @@ struct Game {
 		access->set_block({ x, 2, 2, car }, "nordic_trains:driver_seat" + way);
 		run(0.2);
 		click(car, x, 2, 2, "driver_seat" + way);
+	}
+	~Game() { mm.stop_world(), std::filesystem::remove(saved); }
+	// The world is closed and opened again: the Lua side starts from nothing but the saved data.
+	void reopen() {
+		mm.stop_world();
+		mm.load(pkg);
+		mm.open_addon_data(saved);
+		mm.start_world(4, access.get());
+	}
+	void answer(const std::string &window, const std::string &button, const std::string &station = "", double wait = 5, const std::string &row = "") {
+		ModValue a = ModValue::map(), v = ModValue::map();
+		if (window == "auto") v.set("wait", ModValue::number(wait));
+		if (!station.empty()) v.set(window == "auto" ? "station" : "name", ModValue::string(station));
+		a.set("window", ModValue::string("nordic_trains:" + window)), a.set("button", ModValue::string(button)), a.set("values", v);
+		if (!row.empty()) a.set("row", ModValue::string(row));
+		std::string err;
+		CHECK_MSG(mm.ui_answer(1, a, err), err);
 	}
 	void leave(int car, int x) { access->set_block({ x, 2, 2, car }, "base:air"); } // the seat is broken: the driver gets up
 	void press(int forward, bool jump = false, int times = 1) {
@@ -558,8 +583,60 @@ static void test_fluid(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// A train without a driver runs between two stations: one straight on, one behind a switch, which it sets by itself.
+static void test_auto(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-99.5, 0.5, -19.5, 0.5));
+	CHECK(t.lay(-19.5, 0.5, 40.5, 0.5));
+	CHECK(t.lay(40.5, 0.5, 120.5, 0.5));
+	CHECK(t.lay(0.5, 0.5, 60.5, 25.5));
+	for (int x : { -80, 100 }) t.access->set_block({ x, 11, -4, 0 }, "nordic_trains:station");
+	double end[3], dir[3];
+	const auto &siding = t.set->curve(t.set->curve_ids().back())->geom;
+	siding.at(siding.length - 12, end, dir);
+	const int sx = int(std::floor(end[0] - 4 * dir[2])), sz = int(std::floor(end[2] + 4 * dir[0]));
+	t.access->set_block({ sx, 11, sz, 0 }, "nordic_trains:station");
+	t.run(0.2);
+	t.stand(-40, 11, 3);
+	t.use("frame_11", -40, 1);
+	const int car = t.cars()[0];
+	t.use("drive_bogie", -37, 2);
+	t.access->set_block({ 5, 2, 2, car }, "nordic_trains:train_computer");
+	t.run(0.2);
+	t.click(car, 5, 2, 2, "train_computer");
+	const std::string west = "st:-80:11:-4", east = "st:100:11:-4", side = "st:" + std::to_string(sx) + ":11:" + std::to_string(sz);
+	for (const std::string &s : { west, side, west, east }) t.answer("auto", "add", s);
+	t.answer("auto", "go");
+	std::string seen;
+	bool stood = false;
+	for (int i = 0; i < 20 * 400; i++) {
+		if (i == 20 * 80) t.access->set_block({ -20, 11, 4, 0 }, "nordic_trains:signal_rw"); // the switch is now inside a signal's stretch
+		if (i == 20 * 120) t.reopen(); // under way
+		if (i == 20 * 90) t.set->set_viewer(t.viewer, 3000, 12, 0, 4); // the player walks away: the train keeps its own land loaded
+		t.run(0.05);
+		const SubgridInfo c = t.g(car);
+		const bool still = t.speed(car) == 0;
+		if (still && !stood && i > 40) {
+			const std::string at = c.pose.x < -70 ? "W" : c.pose.z > 8 ? "S" : c.pose.x > 80 ? "E" : "?";
+			std::printf("auto: %4.0f s stands at x %.2f z %.2f %s\n", i / 20.0, c.pose.x, c.pose.z, at.c_str());
+			seen += at;
+		}
+		stood = still;
+	}
+	// (the double S is the reopened world: the train stands for a moment and drives on)
+	CHECK_MSG(seen.rfind("WSWEWSSWEWSWE", 0) == 0, seen);
+	CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+	// Stopped from the window; a driver can take over.
+	t.click(car, 5, 2, 2, "train_computer");
+	t.answer("auto", "go");
+	t.run(15);
+	CHECK(t.speed(car) == 0);
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
+	test_auto(argv[1]);
 	test_fluid(argv[1]);
 	test_signals(argv[1]);
 	test_load(argv[1]);

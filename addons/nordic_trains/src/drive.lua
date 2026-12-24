@@ -7,6 +7,7 @@ local K = require("couple")
 local E = require("effects")
 local P = require("power")
 local S = require("signals")
+local A = require("auto")
 local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
 local ROLL = 0.4                       -- blokker/s² når toget ruller uten pådrag
@@ -35,6 +36,7 @@ local function clear_ahead(id, t, train, at)
 end
 
 local function show(t, v, note)
+  if t.auto and note then t.auto.note = note end
   if not t.player then return end
   local kmh = math.floor(v * 3.6 + 0.5)
   t.note = note or t.notch == 0 and t.note or nil -- grunnen til at toget står, blir til føreren gir pådrag igjen
@@ -57,7 +59,7 @@ end
 -- Ett steg med pådrag: brenner brensel og gir farten toget klarer. 0 når det står fast, med grunnen.
 local function engine(t, v, grade)
   local p = t.player and C.player(t.player)
-  if not (p and p.mode == "creative") and not P.burn(t.load, t.drives, math.abs(t.notch), TICK) then
+  if not (t.auto and t.auto.free or p and p.mode == "creative") and not P.burn(t.load, t.drives, math.abs(t.notch), TICK) then
     t.notch = 0
     return 0, "no_fuel"
   end
@@ -83,13 +85,18 @@ local function run(id, t)
   t.cars, t.drives = train.cars, train.drives
   local f = g.follow
   local v = f and f.speed or 0
+  if t.auto then
+    t.ticks = t.ticks + 1
+    t.load = t.load or P.weigh(train)
+    t.notch = A.steer(id, t, train, g, v)
+  end
   if v < 0.05 then
     if t.notch == 0 then
       halt(id)
       t.brake = false
-      if t.moved then meet(t, train) end -- også når det rullet eller bremset det siste stykket
+      if t.moved and not t.auto then meet(t, train) end -- også når det rullet eller bremset det siste stykket
       show(t, 0)
-      if not t.player then
+      if not t.player and not t.auto then
         trains[id] = nil
         S.release(id)
       end
@@ -121,14 +128,16 @@ local function run(id, t)
   local free = (t.dir > 0 and r.length - at or at) - t.ahead - 0.3
   local gap = clear_ahead(id, t, train, at)
   if gap then free = math.min(free, gap - C.GAP) end
-  local red = S.limit(id, train, r.path, t.dir, at + t.dir * t.ahead, brake_way + 2 * v + 8)
+  local red = S.limit(id, train, r.path, t.dir, at + t.dir * t.ahead, brake_way + 2 * v + 8,
+    t.trip and function(track) return A.ready(id, t.trip, track) end)
   local signal = red and red < free
   if signal then free = red end
+  if t.goal then free = math.min(free, t.goal) end
   if free < 0.05 then
     halt(id)
     t.notch = 0
-    show(t, 0, signal and "red" or gap and "occupied" or "end")
-    if gap and not signal then meet(t, train) end
+    show(t, 0, signal and "red" or gap and "occupied" or t.auto and t.auto.note or "end")
+    if gap and not signal and not t.auto then meet(t, train) end
     return
   end
   local up = tnx.paths.at(r.path, at + t.dir * t.ahead).y - tnx.paths.at(r.path, at - t.dir * t.behind).y
@@ -158,9 +167,14 @@ local function run_all()
   E.show(trains)
 end
 
+function A.switched()
+  for _, t in pairs(trains) do t.stale = true end
+end
+
 function K.changed()
   S.changed()
-  for _, t in pairs(trains) do t.stale = true end
+  A.switched()
+  for _, t in pairs(trains) do t.trip = nil end
   run_all()
 end
 tnx.on("curve_placed", K.changed)
@@ -183,20 +197,36 @@ tnx.on("subgrid_path_blocked", function(e)
   show(t, 0, "blocked")
 end)
 
--- Et tog uten fører skal ikke kjøre videre når verden åpnes igjen (setene lagres ikke).
+-- Når verden åpnes igjen: seter lagres ikke, så bare tog med kjørecomputer kjører videre.
 tnx.on("world_started", function()
   for id, g in pairs(C.all()) do
     if g.follow then halt(id) end
   end
+  A.resume()
 end)
+
+function A.busy(id)
+  for _, other in ipairs(C.train(id).cars) do
+    if trains[other] then return true end
+  end
+  return false
+end
+
+function A.start(id, plan)
+  trains[id] = { auto = plan, notch = 0, face = 1, dir = 1, brake = false, ticks = 0 }
+  start_clock()
+end
+
+function A.stop(id)
+  local t = trains[id]
+  if t then t.auto, t.trip, t.goal, t.notch, t.brake = nil, nil, nil, 0, true end
+end
 
 tnx.on("block_used", function(e)
   local way = B.SEAT_FACING[e.block]
   if not way or not C.clicked(e) or tnx.seats.get("player:" .. e.player) then return end -- den som alt sitter, må reise seg først
   if C.speed(e.frame) > 0.05 then return C.say(e.player, "car.moving") end
-  for _, other in ipairs(C.train(e.frame).cars) do
-    if trains[other] then return C.say(e.player, "seat.taken") end
-  end
+  if A.busy(e.frame) then return C.say(e.player, "seat.taken") end
   local r = tnx.seats.sit("player:" .. e.player, { x = e.x, y = e.y, z = e.z, frame = e.frame },
     { offset = { 0.5 - 0.15 * way[1], 0.4, 0.5 - 0.15 * way[2] }, tag = "driver" })
   if not r.ok then return C.say(e.player, "seat.taken") end

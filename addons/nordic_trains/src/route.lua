@@ -80,6 +80,42 @@ end
 -- Sporet som kommer etter enden av `curve` slik vekselen står nå, eller nil: { id, sign, s }.
 function Route.next(curve, sign) return pick(Route.branches(curve, sign)) end
 
+-- Korteste vei fra (curve, s) i retning `sign` til punktet `goal_s` på sporet `goal`, minst `least` blokker unna. Gir en liste
+-- { id, sign, s = der toget kommer inn, want = stillingen til vekselen foran, p = vekselen } med `length` og `goal`, eller nil.
+function Route.plan(curve, s, sign, goal, goal_s, least)
+  local len = tnx.curves.get(curve).length
+  local queue, seen = { { id = curve, sign = sign, s = s, cost = 0, stop = sign > 0 and len or 0 } }, {}
+  while #queue > 0 do
+    local bi = 1
+    for i, n in ipairs(queue) do
+      if n.cost < queue[bi].cost then bi = i end
+    end
+    local n = table.remove(queue, bi)
+    if n.done then
+      local out = { length = n.cost, goal = goal_s }
+      n = n.done
+      while n do table.insert(out, 1, n) n = n.prev end
+      return out
+    end
+    local k = n.id .. n.sign
+    if not seen[k] then
+      seen[k] = n.prev ~= nil -- det første sporet kan nås igjen rundt en sløyfe
+      local d = (goal_s - n.s) * n.sign
+      if n.id == goal and d >= 0 and n.cost + d >= least then
+        queue[#queue + 1] = { cost = n.cost + d, done = n }
+      else
+        local cost = n.cost + math.abs(n.stop - n.s)
+        local list, p = Route.branches(n.id, n.sign)
+        for i = 1, math.min(2, #list) do
+          local b = list[i]
+          queue[#queue + 1] = { id = b.id, sign = b.sign, s = b.s, cost = cost, prev = n, p = p,
+            stop = b.sign > 0 and tnx.curves.get(b.id).length or 0, want = #list > 1 and (i == 2 and "branch" or "straight") or nil }
+        end
+      end
+    end
+  end
+end
+
 -- Går `want` blokker langs sporene fra (curve, s). `occupied`: så langt toget selv rekker. `used`: spor som alt er med.
 local function walk(start, sign, want, occupied, members, used)
   local out, gone = {}, 0

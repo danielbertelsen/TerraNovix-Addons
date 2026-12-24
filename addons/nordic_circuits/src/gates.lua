@@ -47,7 +47,7 @@ local function register(kind, name, logic, extra)
     tnx.register_signal_node(def)
   end
 end
-for kind, logic in pairs(LOGIC) do register(kind, kind, logic) end
+for kind, logic in U.sorted(LOGIC) do register(kind, kind, logic) end
 
 -- Forsinker: utgangen følger baksiden 1–5 steg senere (0,2 til 1 s). Hver tid er sin egen blokk (delay, delay_2 .. delay_5),
 -- så pinnen på plata viser tiden: nærmest baksiden er 0,2 s, nærmest utgangen 1 s.

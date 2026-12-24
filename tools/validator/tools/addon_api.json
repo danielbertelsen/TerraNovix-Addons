@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 211
+  "minor": 213
  },
  "functions": {
   "register_animation": {
@@ -2860,6 +2860,11 @@
    "run": true,
    "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground } | false)"
   },
+  "subgrids.pump": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.pump(id, m3 [, x, y, z])"
+  },
   "subgrids.push": {
    "register": false,
    "run": true,
@@ -3171,6 +3176,7 @@
   "settings_changed",
   "dimension_created",
   "dimension_removed",
+  "subgrid_flooding",
   "subgrid_teleported",
   "player_changed_world",
   "before_world_change",
@@ -3672,7 +3678,8 @@
   "vehicle_blocks",
   "vehicle_fx",
   "dry_rooms",
-  "vehicle_shapes"
+  "vehicle_shapes",
+  "hull_flooding"
  ],
  "permissions": [
   "world.edit",

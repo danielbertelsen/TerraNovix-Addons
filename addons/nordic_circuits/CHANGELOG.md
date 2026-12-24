@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.4.2
+- **Rettet:** flerspiller virket ikke. Spillere ble avvist med «Blokklista er ikke lik serverens», fordi isolerte ledninger, lamper, porter, trykkplater og snubletråd ble registrert i ulik rekkefølge hos server og spiller.
+
 ## 0.4.1
 - Høyreklikk på spak, knapp og forsinker med en blokk i hånda setter ikke lenger blokken oppå (snik + høyreklikk bygger som før).
 

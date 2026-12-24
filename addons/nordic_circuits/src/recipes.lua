@@ -1,5 +1,6 @@
 -- Oppskrifter på arbeidsbenken. Lampene farges med fargestoffene fra Nordic Farming hvis den er på.
-local M = require("util").M
+local U = require("util")
+local M = U.M
 
 local function r(id, ingredients, count)
   local ing = {}
@@ -28,14 +29,14 @@ r("insulated_white", { { WIRE, 4 }, { "base:wool", 1 } }, 4)
 r("bundled", { { "#" .. M .. "insulated", 6 }, { "base:wool", 1 } })
 
 local insulated = {}
-for c in pairs(WIRE_COLORS) do insulated[#insulated + 1] = M .. "insulated_" .. c end
+for c in U.sorted(WIRE_COLORS) do insulated[#insulated + 1] = M .. "insulated_" .. c end
 tnx.add_to_tag(M .. "insulated", insulated)
 
 local lamps = {}
-for c in pairs(LAMP_COLORS) do lamps[#lamps + 1] = M .. "lamp_" .. c end
+for c in U.sorted(LAMP_COLORS) do lamps[#lamps + 1] = M .. "lamp_" .. c end
 tnx.add_to_tag(M .. "lamps", lamps)
 if tnx.mods.is_loaded("nordic_farming") then
-  for c in pairs(LAMP_COLORS) do
+  for c in U.sorted(LAMP_COLORS) do
     tnx.register_recipe({ id = M .. "dye_lamp_" .. c, type = "process", station = "base:workbench",
       ingredients = { { item = "#" .. M .. "lamps", count = 1 }, { item = "nordic_farming:dye_" .. c, count = 1 } },
       result = { item = M .. "lamp_" .. c, count = 1 } })

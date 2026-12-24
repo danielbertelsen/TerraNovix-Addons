@@ -3,7 +3,8 @@
 -- og kjernen regner nivået fra senderne på nytt hvert steg, så en ring av ledning kan ikke holde et signal oppe selv.
 -- Den lyser (wire.lit, API 1.197) mens den fører signal.
 -- Kanal "*": den kobles til isolerte ledninger i alle farger, porter, lamper og innganger.
-local M = require("util").M
+local U = require("util")
+local M = U.M
 
 tnx.register_block({ id = M .. "wire", shape = "wire", color = "#b3261e", hardness = 0, sound = "stone",
   category = M .. "circuits", textures = { all = M .. "wire" }, wire = { width = 0.1875, height = 0.0625, lit = 3 } })
@@ -18,14 +19,13 @@ local COLORS = {
   blue = "#3a5ae0", purple = "#8a42c8", magenta = "#d24ac4", pink = "#f29ac0",
 }
 local channels = {}
-for c, hex in pairs(COLORS) do
+for c, hex in U.sorted(COLORS) do
   local id = M .. "insulated_" .. c
   tnx.register_block({ id = id, shape = "wire", color = hex, tint = hex, hardness = 0, sound = "stone",
     category = M .. "circuits", textures = { all = M .. "insulated" }, wire = { width = 0.25, height = 0.125 } })
   tnx.register_signal_node({ block = id, role = "repeater", channel = M .. c, max = 15 })
   channels[#channels + 1] = M .. c
 end
-table.sort(channels)
 tnx.register_block({ id = M .. "bundled", shape = "wire", color = "#3c3c46", hardness = 0, sound = "stone",
   category = M .. "circuits", textures = { all = M .. "bundled" }, wire = { width = 0.375, height = 0.1875 } })
 tnx.register_signal_node({ block = M .. "bundled", role = "repeater", bundle = channels, max = 15 })

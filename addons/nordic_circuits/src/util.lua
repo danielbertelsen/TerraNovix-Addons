@@ -31,6 +31,18 @@ function U.facing(id, bases)
   return FACES[suf], base, suf
 end
 
+-- som pairs(), men alltid i samme rekkefølge. Alt som registreres i en løkke må bruke denne: server og klient må få blokkene
+-- i lik rekkefølge, ellers blir spilleren avvist («Blokklista er ikke lik serverens»).
+function U.sorted(t)
+  local keys, i = {}, 0
+  for k in pairs(t) do keys[#keys + 1] = k end
+  table.sort(keys)
+  return function()
+    i = i + 1
+    return keys[i], t[keys[i]]
+  end
+end
+
 function U.block(x, y, z)
   return tnx.world.get_block(x, y, z) or "base:air"
 end

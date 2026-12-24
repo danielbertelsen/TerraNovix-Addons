@@ -30,12 +30,17 @@ tnx.on("before_item_use", function(event)
     end
     local pos = { x = event.x, y = event.y, z = event.z, frame = event.frame }
     local current = tnx.world.get_block(pos)
-    local variants = upgrades[current]
+    if current == nil then
+        return
+    end
+    -- Turned windows end in _rw, _rn or _re: look up the plain id and keep the turn.
+    local turn = current:match("_r[wne]$") or ""
+    local variants = upgrades[current:sub(1, #current - #turn)]
     if variants == nil then
         return
     end
 
-    local nextWindow = variants[event.item]
+    local nextWindow = variants[event.item] and variants[event.item] .. turn
     local key = cellKey(pos)
     if nextWindow == nil or pendingPlayers[event.player] or pendingCells[key] then
         return false

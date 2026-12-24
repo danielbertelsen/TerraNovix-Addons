@@ -415,6 +415,8 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.206 | `fx.set` og `fx.play` på et kjøretøy vises for alle og følger det; `vehicle_fx` (punkt 544, [[docs/Effekter-fra-addons\|Effekter fra addons]]) |
 | 1.207 | Landskapet i «Ny generator» i `terrain_profile`: `biomes.size`, `land.size`, `land.hills`, `mountains.amount`, `rivers.amount`, `rivers.falls`, `lakes.amount`, `coast.fjords`, `coast.sea`; `worldgen_landscape` (punkt 510, [[docs/Terrengprofil\|Terrengprofil]]) |
 | 1.208 | Lamper og pilarer på hovedveier (`"network": true`), punkt 462, [[docs/Veier\|Veier]] |
+| 1.210 | Tørre rom i kjøretøy (`subgrids.get(id).dry`), punkt 552, [[docs/Subgrids\|Subgrids]] |
+| 1.211 | Ekte kollisjonsbokser på kjøretøy (`vehicle_shapes`), punkt 552, [[docs/Subgrids\|Subgrids]] |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

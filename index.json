@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T08:32:29Z",
+  "generated": "2026-12-24T10:58:59Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -486,8 +486,8 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.5.0",
-      "description": "Village squares, homes, workshops and a bakery with a kitchen garden. Gravel paths link buildings to the square, and in base:regions worlds gravel main roads link the villages, with timber and stone bridges, culverts over creeks and viaducts over deep valleys. Road tunnels get a turf-roofed portal. With Nordic Building Blocks installed, villages also get timber houses with tiled roofs.",
+      "version": "0.6.0",
+      "description": "Village squares, homes, workshops and a bakery with a kitchen garden along a gravel street. In normal worlds gravel main roads link the villages, with timber and stone bridges, culverts over creeks and viaducts over deep valleys. Road tunnels get a turf-roofed portal. With Nordic Building Blocks installed, villages also get timber houses with tiled roofs.",
       "api": "1.198",
       "requires": [],
       "depends": [
@@ -497,9 +497,9 @@
         "nordic_building_blocks"
       ],
       "permissions": [],
-      "size": 7418,
-      "url": "releases/nordic_villages/nordic_villages-0.5.0.zip",
-      "sha256": "e360bc1a35930d6b45f7bb320219773df79627b2032cd50ab638f7bae4f6ac0b",
+      "size": 10072,
+      "url": "releases/nordic_villages/nordic_villages-0.6.0.zip",
+      "sha256": "08048e215b374d4765a1822e9dafc6298bb533d5fb58b48ca657e14a997625eb",
       "validated_api": "1.207",
       "versions": [
         "0.1.7",
@@ -507,7 +507,8 @@
         "0.3.0",
         "0.4.0",
         "0.4.1",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     }
   ]

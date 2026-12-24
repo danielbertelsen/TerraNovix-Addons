@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "nordic_boats",
+  "name": "Nordic Boats",
+  "version": "0.1.0",
+  "description": "Boats that really float: a rowboat with oars, and a motorboat with a ready-made hull you build on. They lie deeper with load, take in water through holes, and can sink.",
+  "api": "1.212",
+  "category": "technology",
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [ "base" ],
+  "requires": [ "subgrids", "subgrid_body", "physics_env", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx", "raycast", "dry_rooms", "vehicle_shapes", "hull_flooding", "world_scan" ],
+  "permissions": [ "world.edit", "players.items", "players.move" ]
+}

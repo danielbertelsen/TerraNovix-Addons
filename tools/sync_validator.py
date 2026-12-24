@@ -24,6 +24,8 @@ def main():
     if not (kilde / "tools" / "validate_addon.py").exists():
         print("Fant ikke tools/validate_addon.py i", kilde)
         return 2
+    # addon_api.json, API-liste og API-endringslogg er ikke i git i spillrepoet: lag dem først
+    subprocess.run([sys.executable, str(kilde / "tools" / "api_docs.py")], check=True)
     if UT.exists():
         shutil.rmtree(UT)
     (UT / "tools").mkdir(parents=True)

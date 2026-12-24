@@ -1,6 +1,6 @@
 # API-liste: alle funksjoner, hendelser og tillatelser
 
-**Generert** av `python tools/api_docs.py` fra `tools/addon_api.json` (som `python tools/api_extract.py` lager fra C++-kilden). Ikke rediger for hånd. Hva hvert kall gjør, står i temadokumentet; se [[docs/API-oversikt|API-oversikt]].
+**Generert** av `python tools/api_docs.py` fra C++-kilden. Ikke rediger for hånd. Hva hvert kall gjør, står i temadokumentet; se [[docs/API-oversikt|API-oversikt]].
 
 **API 1.213**: 624 funksjoner, 227 hendelser, 324 egenskaper, 12 tillatelser. Alle funksjonene kalles som `tnx.<navn>` i Lua.
 

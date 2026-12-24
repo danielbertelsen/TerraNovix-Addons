@@ -27,6 +27,7 @@
     "item.nordic_animals.tallow": "Tallow",
     "item.nordic_animals.saddle": "Saddle",
     "item.nordic_animals.reins": "Reins",
+    "item.nordic_animals.ptarmigan_egg": "Ptarmigan egg",
     "itemcat.nordic_animals.parts": "Animal parts",
     "mod.nordic_animals.saddled": "The reindeer is saddled. Use the reins to ride it (sneak to get off).",
     "mod.nordic_animals.not_owner": "Only the owner can saddle or ride this animal.",

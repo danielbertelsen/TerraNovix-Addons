@@ -11,7 +11,7 @@ Sjekker mod.json (id, api mot gjeldende API-versjon, requires, depends, optional
 at alle JSON-filer er gyldige og har riktige rotfelt, at id-ene starter med modens id, at oppskrifter og
 teksturer peker på noe som finnes, at språknøklene dekker det spilleren ser, og Lua-koden: kjente funksjoner
 (`tnx.*`), kjente hendelser, sandkassen, register_* bare ved lasting, run-funksjoner bare i hendelser og tillatelser.
-Kjenner API-et fra tools/addon_api.json (laget av tools/api_extract.py ut fra C++-kilden).
+Kjenner API-et fra C++-kilden (tools/api_extract.py), eller fra addon_api.json i kopien i addon-repoet.
 Avslutter med 0 hvis det ikke er feil, 1 ved feil, 2 ved bruksfeil.
 """
 import argparse
@@ -37,7 +37,11 @@ import validate_grav  # noqa: E402
 import validate_miljo  # noqa: E402
 import validate_skjerm  # noqa: E402
 
-API = json.loads((HER / "addon_api.json").read_text(encoding="utf-8"))
+try:  # i spillrepoet: rett fra C++-kilden
+    import api_extract
+    API = api_extract.hent()
+except ImportError:  # kopien i addon-repoet har bare JSON-filen
+    API = json.loads((HER / "addon_api.json").read_text(encoding="utf-8"))
 SPILL = (API["api"]["major"], API["api"]["minor"])
 DEP_KRAV = re.compile(r"^([A-Za-z0-9_]*)\s*((?:[,\s]*(?:>=|<=|==|>|<|=|\^|~|@)\s*[0-9][A-Za-z0-9.+-]{0,31})*)[,\s]*$")
 ID_ADDON = re.compile(r"^[a-z][a-z0-9_]{1,31}$")

@@ -3491,7 +3491,26 @@
         "crowd": 7,
         "tame": {
           "chance": 0.5
-        }
+        },
+        "comfort": [
+          -5,
+          22
+        ],
+        "comfort_span": 16,
+        "comfort_min": 0.25,
+        "products": [
+          {
+            "id": "milk",
+            "tool": "base:bucket",
+            "give": "base:milk_bucket",
+            "count": [
+              1,
+              1
+            ],
+            "take_tool": true,
+            "seconds": 600
+          }
+        ]
       },
       "parts": [
         {
@@ -5752,7 +5771,10 @@
       "behaviors": [
         {
           "do": "flee",
-          "when": "hurt",
+          "when": [
+            "health_below"
+          ],
+          "health_below": 0.3,
           "seconds": 5
         },
         {
@@ -7929,7 +7951,26 @@
         "crowd": 12,
         "tame": {
           "chance": 0.5
-        }
+        },
+        "comfort": [
+          -20,
+          14
+        ],
+        "comfort_span": 16,
+        "comfort_min": 0.25,
+        "products": [
+          {
+            "id": "milk",
+            "tool": "base:bucket",
+            "give": "base:milk_bucket",
+            "count": [
+              1,
+              1
+            ],
+            "take_tool": true,
+            "seconds": 900
+          }
+        ]
       },
       "parts": [
         {
@@ -14717,6 +14758,24 @@
           "max": 2
         }
       ],
+      "life": {
+        "grow_seconds": 1200,
+        "baby_scale": 0.4,
+        "crowd": 6,
+        "comfort": [
+          -10,
+          16
+        ],
+        "comfort_span": 12,
+        "comfort_min": 0.1,
+        "lay": {
+          "item": "nordic_animals:ptarmigan_egg",
+          "seconds": [
+            600,
+            1200
+          ]
+        }
+      },
       "parts": [
         {
           "size": [

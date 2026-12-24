@@ -1,5 +1,15 @@
 # Nordic Farming: endringer
 
+## 0.2.0 (krever API 1.168)
+Bier, honning og bivoks, og egne vinduer til stasjonene.
+- **Bikube** (arbeidsbenk: 6 planker og 2 lintråd). Sett inn en **bisverm** fra vinduet, så lager biene **vokskaker** av blomstene innenfor 5 blokker: 12 blomster gir full fart (en vokskake på 4 minutter), færre går saktere, regn halverer farten, og om vinteren sover de. Kuba rommer 16. Den jobber videre mens du er borte, og rør og bånd kan tømme den.
+- **Bisvermer** finnes av og til (3 %) når du slår ned blomster, blomstrende vekster eller løv (ikke bartrær), ikke om vinteren. Blomstene i Nordic Biomes teller når den er lastet. Andre addoner legger til sine i `nordic_farming:bee_flowers`.
+- **Honning og bivoks:** en vokskake i kjøkkenkjelen gir én av hver. Honning blir **honningkake** (deig for hånd, stekes i ovnen), bivoks og lintråd blir to **bivokslys** som lyser. Merkelappen `nordic_farming:beeswax` er klar for andre addoner.
+- **Egne vinduer** til håndkverna, kjøkkenkjelen, røykeovnen og bikuba: oppskriftsliste med bilder, en tegning som beveger seg mens den jobber, hva oppskriften trenger, plasser for råvarer og ferdige ting, og sekken under.
+- **Stasjonene er maskiner nå:** legg i råvarer, så jobber de videre når vinduet er lukket. Velg en oppskrift i lista, eller la den velge selv. Alt inni faller ut når blokka rives. Kjelen damper, røykeovnen ryker.
+- Teksturene på det nye er plassholdere.
+- Tester: `tests/farming_test.cpp` og `tests/kjor_godot_test.sh` (vinduene i det ekte spillet, bilder med en mappe som andre argument). Ikke PC-testet.
+
 ## 0.1.3
 Ingen endring i innholdet. 0.1.2 ble pakket med Windows-linjeskift, så pakken stemte ikke med kilden. Denne er bygget på nytt.
 

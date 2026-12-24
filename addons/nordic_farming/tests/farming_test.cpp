@@ -41,6 +41,15 @@ static ModFiles driver() {
 				tnx.log("info", "bx " .. e.args[1] .. " " .. tostring(tnx.world.block_exists(e.args[1])))
 			elseif e.name == "tag" then
 				tnx.log("info", "tag " .. tostring(tnx.world.has_tag(e.args[1], e.args[2])))
+			elseif e.name == "put" then
+				tnx.log("info", "put " .. math.floor(tnx.machines.insert(tonumber(e.args[1]), 20, 60, e.args[2], tonumber(e.args[3]))))
+			elseif e.name == "swarm" then
+				tnx.machines.set_slot(tonumber(e.args[1]), 20, 60, "swarm", "nordic_farming:bee_swarm", 1)
+			elseif e.name == "m" then -- state, speed and what lies in the buffers
+				local i, t = tnx.machines.info(tonumber(e.args[1]), 20, 60), {}
+				for id, b in pairs(i.buffers) do if b.amount > 0 then t[#t + 1] = id:gsub("^.*:", "") .. "=" .. math.floor(b.amount) end end
+				table.sort(t)
+				tnx.log("info", "m " .. i.state .. " " .. string.format("%.2f", i.speed) .. " " .. table.concat(t, ","))
 			end
 		end)
 	)" });
@@ -101,7 +110,7 @@ int main(int argc, char **argv) {
 	for (const char *c : { "potato", "carrot", "turnip", "onion", "cabbage", "pea", "barley", "rye", "oats", "flax", "woad", "madder", "weld" }) {
 		for (int n = 1; n <= 3; n++) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + c + "_" + std::to_string(n)), c);
 	}
-	for (const char *b : { "quern", "kitchen", "smokehouse" }) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + b), b);
+	for (const char *b : { "quern", "kitchen", "smokehouse", "beehive", "beeswax_candle" }) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + b), b);
 	CHECK(e.cmd("tag", { "nordic_farming:dye_red", "#nordic_farming:dyes" }, "tag ").find("true") != std::string::npos);
 	CHECK(e.cmd("tag", { "nordic_farming:salmon", "#nordic_farming:raw_fish" }, "tag ").find("true") != std::string::npos);
 
@@ -200,6 +209,116 @@ int main(int argc, char **argv) {
 	for (int i = 0; i < 300; i++)
 		dispatch(e, "block_changed", { { "x", I(30 + i % 7) }, { "y", I(20) }, { "z", I(30) }, { "old", S("base:tall_grass") }, { "new", S("base:air") }, { "player", I(1) } });
 	seconds(e, 0.5);
+	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
+
+	std::printf("stasjonene er maskiner: kvern, kjel (honning og bivoks) og røykeovn\n");
+	auto machine = [&](int x) { return e.cmd("m", { std::to_string(x) }, "m "); };
+	auto put = [&](int x, const char *id, int n) { return e.cmd("put", { std::to_string(x), id, std::to_string(n) }, "put "); };
+	e.w.place(e.mm, 60, 20, 60, "nordic_farming:quern");
+	e.w.place(e.mm, 64, 20, 60, "nordic_farming:kitchen");
+	e.w.place(e.mm, 68, 20, 60, "nordic_farming:smokehouse");
+	e.w.place(e.mm, 72, 20, 60, "nordic_farming:beehive");
+	seconds(e, 1);
+	CHECK(put(60, "nordic_farming:rye", 2) == "put 2");
+	CHECK(put(64, "nordic_farming:honeycomb", 1) == "put 1");
+	CHECK(put(68, "nordic_farming:cod", 1) == "put 1");
+	CHECK_MSG(put(68, "base:oak_planks", 1) == "put 1", "ved er en merkelapp");
+	seconds(e, 23);
+	CHECK_MSG(machine(60) == "m idle 1.00 rye_flour=2", machine(60));
+	CHECK_MSG(machine(64) == "m idle 1.00 beeswax=1,honey=1", machine(64));
+	CHECK_MSG(machine(68) == "m idle 1.00 smoked_cod=1", machine(68));
+
+	std::printf("bikube: blomster gir fart, vinteren stopper den\n");
+	auto season = [&](const char *name) {
+		ModValue cal = ModValue::map(), sky = ModValue::map();
+		cal.set("season", ModValue::string(name));
+		sky.set("precipitation", ModValue::string(""));
+		sky.set("calendar", cal);
+		e.mm.set_weather_state(sky);
+	};
+	auto hive_update = [&]() {
+		dispatch(e, "block_update", { { "x", I(72) }, { "y", I(20) }, { "z", I(60) }, { "frame", I(0) }, { "block", S("nordic_farming:beehive") }, { "dt", ModValue::number(10) }, { "reason", S("interval") } });
+		seconds(e, 1);
+	};
+	season("summer");
+	e.cmd("swarm", { "72" }, "");
+	hive_update();
+	CHECK_MSG(machine(72).rfind("m off", 0) == 0, "ingen blomster: " + machine(72));
+	for (int i = 0; i < 6; i++) e.w.place(e.mm, 70 + i, 20, 62, "nordic_farming:flax_3");
+	hive_update();
+	CHECK_MSG(machine(72).rfind("m working 0.50", 0) == 0, "seks blomster er halv fart: " + machine(72));
+	season("winter");
+	hive_update();
+	CHECK_MSG(machine(72).rfind("m off", 0) == 0, "vinter: " + machine(72));
+	season("summer");
+	for (int i = 0; i < 6; i++) e.w.place(e.mm, 70 + i, 20, 63, "nordic_farming:flax_3");
+	hive_update();
+	seconds(e, 245);
+	CHECK_MSG(machine(72) == "m working 1.00 honeycomb=1", machine(72));
+
+	std::printf("vinduene: hvert felt godtas av motoren, og oppskrift og sverm kan velges\n");
+	seen.clear();
+	{
+		ModValue bag = ModValue::list(), counts = ModValue::map(), one = ModValue::map(), pl = ModValue::map(), st = ModValue::map();
+		for (int i = 0; i < 36; i++) bag.push(ModValue::map());
+		counts.set("nordic_farming:bee_swarm", I(1));
+		one.set("counts", counts);
+		one.set("slots", bag);
+		one.set("size", I(36));
+		pl.set("1", one);
+		st.set("players", pl);
+		e.mm.set_game_state(st);
+	}
+	auto open = [&](int x, const char *block) { // the JSON of the window that opened
+		e.mm.set_players({ { 1, x + 1.5, 20.0, 62.5, 0 } });
+		e.mm.take_actions();
+		dispatch(e, "block_used", { { "player", I(1) }, { "block", S(block) }, { "x", I(x) }, { "y", I(20) }, { "z", I(60) }, { "frame", I(0) }, { "item", S("") } });
+		std::string out;
+		for (const ModAction &a : e.mm.take_actions()) if (a.key == "ui_open") out = to_json(a.args);
+		for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(l.level < 2, l.text);
+		return out;
+	};
+	auto press = [&](const char *window, const char *button, const char *row) {
+		ModValue a = ModValue::map();
+		a.set("window", S(std::string("nordic_farming:") + window));
+		a.set("button", S(button));
+		if (*row) a.set("row", S(row));
+		std::string err;
+		CHECK_MSG(e.mm.ui_answer(1, a, err), err);
+	};
+	for (const auto &b : std::vector<std::pair<int, const char *>>{ { 60, "nordic_farming:quern" }, { 64, "nordic_farming:kitchen" }, { 68, "nordic_farming:smokehouse" } })
+		CHECK_MSG(open(b.first, b.second).find("\"recipes\"") != std::string::npos, b.second);
+	CHECK(open(64, "nordic_farming:kitchen").find("need_1") == std::string::npos);
+	press("station", "recipes", "cook_pea_soup");
+	CHECK_MSG(open(64, "nordic_farming:kitchen").find("need_3") != std::string::npos, "ertesuppe trenger tre ting");
+	put(64, "nordic_farming:honeycomb", 1);
+	seconds(e, 10);
+	CHECK_MSG(machine(64) == "m idle 1.00 beeswax=1,honey=1,honeycomb=1", "bare den valgte oppskriften: " + machine(64));
+	press("station", "recipes", "auto");
+	seconds(e, 10);
+	CHECK_MSG(machine(64) == "m idle 1.00 beeswax=2,honey=2", machine(64));
+	CHECK(open(72, "nordic_farming:beehive").find("nordic_farming.hive.working") != std::string::npos);
+	press("hive", "swarm", "");
+	CHECK_MSG(gave().empty(), gave());
+	for (ModAction &a : e.mm.take_actions()) seen.push_back(a);
+	CHECK_MSG(gave() == "nordic_farming:bee_swarm", "svermen kommer tilbake: " + gave());
+	CHECK(open(72, "nordic_farming:beehive").find("nordic_farming.hive.empty") != std::string::npos);
+	press("hive", "swarm", "");
+	seconds(e, 1);
+	CHECK_MSG(machine(72).rfind("m working", 0) == 0, "svermen er inne igjen: " + machine(72));
+
+	std::printf("bisvermer finnes i løv, ikke om vinteren\n");
+	auto swarms = [&]() {
+		e.mm.take_actions();
+		for (int i = 0; i < 400; i++)
+			dispatch(e, "block_changed", { { "x", I(30) }, { "y", I(20) }, { "z", I(30) }, { "old", S("base:birch_leaves") }, { "new", S("base:air") }, { "player", I(1) } });
+		int n = 0;
+		for (const ModAction &a : e.mm.take_actions()) n += to_json(a.args).find("bee_swarm") != std::string::npos;
+		return n;
+	};
+	CHECK(swarms() > 0);
+	season("winter");
+	CHECK(swarms() == 0);
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");

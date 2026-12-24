@@ -61,6 +61,39 @@
       "nordic_farming:dye_gray",
       "nordic_farming:dye_light_gray",
       "nordic_farming:dye_white"
+    ],
+    "nordic_farming:bee_flowers": [
+      "nordic_farming:pea_2",
+      "nordic_farming:pea_3",
+      "nordic_farming:flax_2",
+      "nordic_farming:flax_3",
+      "nordic_farming:woad_2",
+      "nordic_farming:woad_3",
+      "nordic_farming:madder_2",
+      "nordic_farming:madder_3",
+      "nordic_farming:weld_2",
+      "nordic_farming:weld_3",
+      "nordic_farming:potato_2",
+      "nordic_farming:potato_3",
+      "nordic_farming:cabbage_2",
+      "nordic_farming:cabbage_3",
+      "base:berry_bush_bloom"
+    ],
+    "nordic_farming:beeswax": [
+      "nordic_farming:beeswax"
+    ],
+    "nordic_farming:smoking_wood": [
+      "#base:logs",
+      "#base:planks",
+      "base:stick",
+      "base:oak_log",
+      "base:oak_planks",
+      "base:spruce_log",
+      "base:spruce_planks",
+      "base:birch_log",
+      "base:birch_planks",
+      "base:pine_log",
+      "base:pine_planks"
     ]
   }
 }

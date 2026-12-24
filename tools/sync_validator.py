@@ -3,7 +3,7 @@
 
 Bruk:  python tools/sync_validator.py <sti til spillrepo-checkout>
 
-Kopierer tools/validate_*.py, lua_sjekk.py, addon_api.json, basens JSON (game/mods/base/*.json)
+Kopierer tools/validate_*.py, lua_sjekk.py, addon_api.json, basens JSON (game/mods/base/*.json), skjemaet for skjermoppsett
 og navnene på basens teksturer (tomme filer, bare navnene brukes). Kopierer også API-docs (API-liste, API-oversikt, API-endringslogg) til docs/api/. Kjør etter hver API-endring i
 spillet og commit resultatet. Skriver tools/validator/SPILL_COMMIT med commit-id-en det ble hentet fra.
 """
@@ -35,6 +35,9 @@ def main():
     base.mkdir(parents=True)
     for p in (kilde / "game" / "mods" / "base").glob("*.json"):
         shutil.copy2(p, base / p.name)
+    skjema = Path("game") / "data" / "screens" / "schema.json"  # reglene for screens/ i en addon
+    (UT / skjema).parent.mkdir(parents=True)
+    shutil.copy2(kilde / skjema, UT / skjema)
     tex = UT / "game" / "assets" / "textures" / "base"
     tex.mkdir(parents=True)
     for p in (kilde / "game" / "assets" / "textures" / "base").glob("**/*.png"):

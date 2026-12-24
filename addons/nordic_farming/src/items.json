@@ -599,6 +599,50 @@
       "texture": "nordic_farming:dye_white",
       "stack": 64,
       "color": "#f0f0f0"
+    },
+    {
+      "id": "nordic_farming:bee_swarm",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:bee_swarm",
+      "stack": 16,
+      "color": "#d8a020"
+    },
+    {
+      "id": "nordic_farming:honeycomb",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:honeycomb",
+      "stack": 64,
+      "color": "#e0a030"
+    },
+    {
+      "id": "nordic_farming:honey",
+      "category": "food",
+      "texture": "nordic_farming:honey",
+      "stack": 64,
+      "food": 3,
+      "color": "#e8a020"
+    },
+    {
+      "id": "nordic_farming:beeswax",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:beeswax",
+      "stack": 64,
+      "color": "#e8d070"
+    },
+    {
+      "id": "nordic_farming:honey_cake_dough",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:honey_cake_dough",
+      "stack": 64,
+      "color": "#c89a58"
+    },
+    {
+      "id": "nordic_farming:honey_cake",
+      "category": "food",
+      "texture": "nordic_farming:honey_cake",
+      "stack": 64,
+      "food": 8,
+      "color": "#a8642a"
     }
   ],
   "tool_types": {

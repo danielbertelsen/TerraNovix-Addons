@@ -12,6 +12,7 @@ MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_trains"
 cp -r "$HERE/../../nordic_power/src" "$MODS/nordic_power" # 22 kV-klemma til mateskapet
+cp -r "$HERE/../../nordic_machines/src" "$MODS/nordic_machines" # Nordic Power trenger den
 mkdir -p "$MODS/gen"
 echo '{ "format": 1, "id": "gen", "name": "gen", "version": "1.0.0", "api": "1.206", "runtime": "lua", "main": "main.lua" }' >"$MODS/gen/mod.json"
 cat >"$MODS/gen/main.lua" <<'LUA'

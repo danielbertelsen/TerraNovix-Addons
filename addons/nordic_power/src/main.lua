@@ -14,7 +14,7 @@ local cable_node = prefix .. "cable_node"
 tnx.register_grid_node_type({ id = cable_node, resource = "tnx:power", role = "conductor",
   max_current = 20, max_voltage = 1000, resistance = 0.005, segment_limit = true })
 local shaft_node = prefix .. "shaft_node"
-tnx.register_grid_node_type({ id = shaft_node, resource = "tnx:shaft", role = "conductor", max_torque = 100 })
+tnx.register_grid_node_type({ id = shaft_node, resource = "tnx:shaft", role = "conductor", max_torque = 4000 })
 
 local function register(id, family, color, visible, config, node_type, node)
   config.name = "block.nordic_power." .. family
@@ -25,6 +25,7 @@ local function register(id, family, color, visible, config, node_type, node)
     model = config.model or family, model_far = config.model or family, rotates = false,
     textures = { all = config.texture or "nordic_power:workshop_metals" },
     inventory = visible and "creative" or "none", category = visible and category or nil,
+    hardness = 1, drops = not config.fields and { { item = prefix .. family } } or nil,
   })
   if node_type then
     config.node_type = node_type
@@ -120,8 +121,8 @@ end
 
 tnx.on("before_block_change", function(e)
   local config = blocks[e.new]
-  if e.player <= 0 or not config or config.manual_build then return end
-  if tnx.rules.get("mode") ~= "creative" then return false end
+  if e.player <= 0 or not config then return end
+  if config.fields and tnx.rules.get("mode") ~= "creative" then return false end
   return cable.mount_for_placement(e)
 end)
 
@@ -171,3 +172,14 @@ install_shaft_animation(blocks)
 
 local install_infrastructure = require("infrastructure")
 install_infrastructure(blocks)
+
+-- Blocks for the machines the player builds: cubes with their own texture, or a small model on the shared texture sheet.
+local function machine_block(id, o)
+  tnx.register_block({ id = id, name_key = "block." .. id:gsub(":", "."), color = "#8a7a62", hardness = 1.5,
+    shape = o.model and "model" or "cube", model = o.model, model_far = o.model,
+    textures = { all = prefix .. (o.texture or "machinery") }, rotates = o.rotates or false, place = o.rotates and "face_player" or nil,
+    interact = o.interact, inventory = o.visible and "creative" or "none", category = category })
+end
+require("sources")(blocks, machine_block)
+require("drive")(blocks, machine_block)
+require("recipes")

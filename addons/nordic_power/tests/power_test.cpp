@@ -28,6 +28,13 @@ static ModFiles driver() {
 			elseif e.name == "x_conv" then
 				local c = tnx.grid.converter(x, y, z)
 				tnx.log("info", "conv " .. tostring(c and c.ratio))
+			elseif e.name == "x_plan" then
+				local p = tnx.multiblock.plan(a[4], x, y, z, { orientation = tonumber(a[5] or 0) })
+				for _, c in ipairs(p.cells) do tnx.log("info", "cell " .. c.x .. " " .. c.y .. " " .. c.z .. " " .. c.block) end
+			elseif e.name == "x_info" then
+				local g, m = tnx.grid.info(x, y, z) or {}, tnx.machines.info(x, y, z) or {}
+				local v = g.values or {}
+				tnx.log("info", ("info %s %s %.1f %.1f %s"):format(tostring(g.enabled), tostring(m.state), v.max_torque or 0, g.rpm or g.voltage or 0, tostring(g.level)))
 			end
 		end)
 	)" });
@@ -44,8 +51,10 @@ static void load(Env &e) {
 	e.mm.set_base_blocks(ids);
 	ModPackage pkg;
 	std::string err;
-	CHECK_MSG(pkg.add_directory(ROOT + "/addons/nordic_power/src", err), err);
-	for (auto &m : pkg.mods) m.folder = "nordic_power";
+	for (const char *id : { "nordic_machines", "nordic_power" }) {
+		CHECK_MSG(pkg.add_directory(ROOT + "/addons/" + id + "/src", err), err);
+		pkg.mods.back().folder = id;
+	}
 	pkg.mods.push_back(driver());
 	e.mm.load(pkg);
 	std::string load_err;
@@ -133,6 +142,151 @@ static void test_grid() {
 	for (const std::string &l : e.log) CHECK_MSG(l.find("error") == std::string::npos && l.find("Error") == std::string::npos, l);
 }
 
+static void no_errors(Env &e) {
+	for (const std::string &l : e.log) CHECK_MSG(l.find("rror") == std::string::npos, l);
+}
+
+// Places every block of a multiblock around its controller, as a player following the build plan would.
+static int build(Env &e, const std::string &id, int x, int y, int z, int orientation = 0) {
+	e.log.clear();
+	no_errors(e);
+	e.cmd("x_plan", { std::to_string(x), std::to_string(y), std::to_string(z), id, std::to_string(orientation) }, "cell ");
+	int n = 0;
+	std::vector<std::string> cells = e.log;
+	for (const std::string &l : cells) {
+		int cx, cy, cz;
+		char block[96];
+		if (std::sscanf(l.c_str(), "cell %d %d %d %95s", &cx, &cy, &cz, block) == 4) e.w.place(e.mm, cx, cy, cz, block), n++;
+	}
+	return n;
+}
+static std::string info(Env &e, int x, int y, int z) {
+	no_errors(e); // cmd starts a new log
+	return e.cmd("x_info", { std::to_string(x), std::to_string(y), std::to_string(z) }, "info ");
+}
+
+static void wind(Env &e, double strength) {
+	ModValue w = ModValue::map(), per = ModValue::map(), s = ModValue::map();
+	w.set("x", ModValue::number(0)), w.set("z", ModValue::number(1)), w.set("strength", ModValue::number(strength));
+	per.set("0", ModValue::number(strength));
+	w.set("strengths", per);
+	s.set("env_wind", w);
+	e.mm.set_weather_state(s);
+}
+
+// The machine state picks the clip: idle turns counterclockwise, off clockwise, still stands.
+// Water decides the torque: a river past the wheel, a fall on either side, still water; and the dynamo makes 230 V of it.
+static void test_water_wheel() {
+	std::printf("vannhjul: elv og foss gir kraft, stille vann gir ingenting, dynamoen gir 230 V\n");
+	for (int orientation = 0; orientation < 2; orientation++) {
+		Env e;
+		load(e);
+		const int n = build(e, "nordic_power:water_wheel_small", 0, 20, 0, orientation);
+		CHECK_MSG(n == 9, std::to_string(n));
+		e.run(60);
+		CHECK_MSG(info(e, 0, 20, 0).find("info false still") == 0, "uten vann: " + info(e, 0, 20, 0));
+		// a canal one block wide on each side of the paddles, flowing along the wheel
+		for (int i = -3; i <= 3; i++)
+			for (int side = -1; side <= 1; side += 2) {
+				const BlockPos p = orientation ? BlockPos{ side, 19, i } : BlockPos{ i, 19, side };
+				e.w.place(e.mm, p.x, p.y, p.z, "base:water");
+			}
+		e.run(60);
+		CHECK_MSG(info(e, 0, 20, 0).find("info false") == 0, "stille vann: " + info(e, 0, 20, 0));
+		for (int i = -3; i <= 3; i++)
+			for (int side = -1; side <= 1; side += 2) {
+				const BlockPos p = orientation ? BlockPos{ side, 19, i } : BlockPos{ i, 19, side };
+				e.w.place(e.mm, p.x, p.y, p.z, orientation ? "base:water_current_s_12" : "base:water_current_e_12");
+			}
+		e.run(60);
+		CHECK_MSG(info(e, 0, 20, 0).find("info true idle 100.0 60.0") == 0, "elv: " + info(e, 0, 20, 0));
+		// shaft, dynamo, consumer (rated 24 V, takes up to 260 V) in a line away from the hub
+		const char *turned = orientation ? "nordic_power:dynamo_rn" : "nordic_power:dynamo_rw"; // shaft side towards the hub
+		auto at = [&](int d) { return orientation ? BlockPos{ -d, 20, 0 } : BlockPos{ 0, 20, d }; };
+		e.w.place(e.mm, at(1).x, 20, at(1).z, "nordic_power:test_shaft");
+		e.w.place(e.mm, at(2).x, 20, at(2).z, turned);
+		e.w.place(e.mm, at(3).x, 20, at(3).z, "nordic_power:test_cable");
+		e.w.place(e.mm, at(4).x, 20, at(4).z, "nordic_power:electric_consumer");
+		e.cmd("x_set", { std::to_string(at(4).x), "20", std::to_string(at(4).z), "current", "2" }, "set ");
+		player_at(e, at(2).x + 2, 20, at(2).z + 2);
+		e.run(60);
+		const double w = e.w.flow(at(4).x, 20, at(4).z);
+		CHECK_MSG(near(w, 460, 5), "230 V x 2 A: " + std::to_string(w));
+		// the river turns: the wheel turns the other way
+		for (int i = -3; i <= 3; i++)
+			for (int side = -1; side <= 1; side += 2) {
+				const BlockPos p = orientation ? BlockPos{ side, 19, i } : BlockPos{ i, 19, side };
+				e.w.place(e.mm, p.x, p.y, p.z, orientation ? "base:water_current_n_12" : "base:water_current_w_12");
+			}
+		e.run(60);
+		CHECK_MSG(info(e, 0, 20, 0).find("info true off 100.0") == 0, "snudd elv: " + info(e, 0, 20, 0));
+		// a missing paddle stops everything
+		e.w.place(e.mm, 0, 21, 0, "base:air");
+		e.run(60);
+		CHECK_MSG(info(e, 0, 20, 0).find("info false still") == 0, "ødelagt hjul: " + info(e, 0, 20, 0));
+		CHECK(near(e.w.flow(at(4).x, 20, at(4).z), 0, 0.01));
+		no_errors(e);
+	}
+	Env e;
+	load(e);
+	CHECK(build(e, "nordic_power:water_wheel_large", 0, 20, 0) == 21);
+	for (int y = 16; y <= 24; y++) e.w.place(e.mm, 3, y, 0, "base:water_fall");
+	e.run(60);
+	CHECK_MSG(info(e, 0, 20, 0).find("info true off 300.0") == 0, "foss på stort hjul: " + info(e, 0, 20, 0));
+}
+
+static void test_windmill() {
+	std::printf("vindmølle: vind, høyde og fri plass bestemmer kraften\n");
+	Env e;
+	load(e);
+	wind(e, 0.5);
+	const int n = build(e, "nordic_power:windmill", 0, 128, 0, 2);
+	CHECK_MSG(n == 85, std::to_string(n));
+	e.run(60);
+	// hub 6 blocks up: 0.5 x 1.06 = 0.53, in steps of 5 % -> 55 % of 400 N·m
+	CHECK_MSG(info(e, 0, 128, 0).find("info true idle 220.0 60.0") == 0, info(e, 0, 128, 0));
+	wind(e, 1);
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info true idle 400.0") == 0, "storm: " + info(e, 0, 128, 0));
+	// a wall in front of the rotor (it faces south when turned twice)
+	for (int x = -4; x <= 4; x++)
+		for (int y = 128; y <= 140; y++) e.w.place(e.mm, x, y, 6, "base:stone");
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info true idle 260.0") == 0 || info(e, 0, 128, 0).find("info true idle 280.0") == 0, "vegg foran: " + info(e, 0, 128, 0));
+	wind(e, 0);
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info false still") == 0, "vindstille: " + info(e, 0, 128, 0));
+}
+
+static void test_gearbox_battery() {
+	std::printf("girkasse 60 -> 600, og batteribanken lader og gir tilbake\n");
+	Env e;
+	load(e);
+	CHECK(build(e, "nordic_power:gearbox", 0, 20, 0) == 18);
+	// pattern: the slow end is west of the controller and one step north, the fast end east
+	e.w.place(e.mm, -2, 20, -1, "nordic_power:mechanical_generator");
+	e.cmd("x_set", { "-2", "20", "-1", "rpm", "60" }, "set ");
+	e.cmd("x_set", { "-2", "20", "-1", "max_torque", "10" }, "set ");
+	e.w.place(e.mm, 2, 20, -1, "nordic_power:test_shaft");
+	e.run(30);
+	CHECK_MSG(info(e, 2, 20, -1).find(" 600.0 ") != std::string::npos, "rask side: " + info(e, 2, 20, -1));
+
+	CHECK(build(e, "nordic_power:battery_bank", 20, 20, 0) == 12);
+	e.w.place(e.mm, 20, 20, 1, "nordic_power:test_cable");
+	e.w.place(e.mm, 20, 20, 2, "nordic_power:electric_generator");
+	e.cmd("x_set", { "20", "20", "2", "voltage", "230" }, "set ");
+	e.run(100);
+	const std::string full = info(e, 20, 20, 0);
+	const double level = std::stod(full.substr(full.rfind(' ') + 1));
+	CHECK_MSG(near(level, 57500, 1200), "1150 W i 50 s: " + full);
+	e.w.place(e.mm, 20, 20, 2, "nordic_power:electric_consumer");
+	e.run(20);
+	CHECK_MSG(near(e.w.flow(20, 20, 2), 1150, 20), "batteriet gir 230 V x 5 A: " + std::to_string(e.w.flow(20, 20, 2)));
+	e.w.place(e.mm, 21, 21, 0, "base:air");
+	e.run(20);
+	CHECK_MSG(near(e.w.flow(20, 20, 2), 0, 0.01), "ødelagt bank gir ingenting: " + std::to_string(e.w.flow(20, 20, 2)));
+}
+
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
 // player who walks away must get the shafts at the new place.
 static void test_unannounced() {
@@ -153,6 +307,51 @@ static void test_unannounced() {
 	run(e, 50); // 25 s: every cell is looked at again after 20 s
 	const std::string n = block_at(e, 106, 10, 0);
 	CHECK_MSG(n == "nordic_power:test_shaft_3", "ukjent i 25 s: " + n);
+}
+
+// Server and client register on their own: the same order every time, or nobody can join a game with the addon.
+static void test_order() {
+	const auto ids = [] {
+		Env e;
+		load(e);
+		std::string out;
+		for (const ModValue &b : e.mm.content().blocks) out += b.get_string("id") + " ";
+		return out;
+	};
+	const std::string first = ids();
+	CHECK(first.find("nordic_power:windmill_base") != std::string::npos);
+	for (int i = 0; i < 6; i++) CHECK(ids() == first);
+}
+
+// Everything a player can place (but the four creative devices) has a recipe, and every ingredient exists.
+static void test_recipes() {
+	std::printf("oppskrifter: alt som kan settes ut kan lages\n");
+	Env e;
+	load(e);
+	std::set<std::string> made, known, placeable;
+	for (const ModValue &b : e.mm.content().blocks) {
+		known.insert(b.get_string("id"));
+		if (b.get_string("inventory", "creative") == "creative") placeable.insert(b.get_string("id"));
+	}
+	for (const ModData &d : e.mm.content().data) {
+		if (d.kind == "item") known.insert(d.value.get_string("id"));
+		if (const ModValue *res = d.kind == "recipe" ? d.value.find("result") : nullptr) made.insert(res->get_string("item"));
+	}
+	int recipes = 0;
+	for (const ModData &d : e.mm.content().data) {
+		if (d.kind != "recipe" || d.value.get_string("id").rfind("nordic_power:", 0) != 0) continue;
+		recipes++;
+		for (const ModValue &i : d.value.find("ingredients")->items()) {
+			const std::string id = i.get_string("item");
+			CHECK_MSG(id[0] == '#' || id.rfind("base:", 0) == 0 || known.count(id), id);
+		}
+	}
+	CHECK(recipes > 20);
+	for (const std::string &id : placeable) {
+		if (id.rfind("nordic_power:", 0) != 0) continue;
+		if (id.find("electric_") != std::string::npos || id.find("mechanical_") != std::string::npos) continue;
+		CHECK_MSG(made.count(id), "ingen oppskrift: " + id);
+	}
 }
 
 // 340 shafts around the player, nothing to change: the cost of a refresh.
@@ -187,6 +386,11 @@ int main(int argc, char **argv) {
 	test_variants();
 	test_unannounced();
 	test_grid();
+	test_water_wheel();
+	test_windmill();
+	test_gearbox_battery();
+	test_order();
+	test_recipes();
 	if (failures) {
 		std::printf("%d FEIL\n", failures);
 		return 1;

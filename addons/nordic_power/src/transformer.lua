@@ -80,7 +80,8 @@ return function(block)
     local title = "block.nordic_power." .. (options.name or id)
     block(official_id, "#385861", options.cabinet and "transformer_cabinet" or nil,
       { hidden = not options.visible, hit = options.cabinet and { cabinet_box } or nil,
-        rotates = options.visible, place = "face_player", name_key = title })
+        rotates = options.visible, place = "face_player", name_key = title,
+        drops = options.rotation and options.rotation > 0 and prefix .. options.name or nil })
     local low, high = terminal(spec.low), terminal(spec.high)
     local key = { C = official_id, F = prefix .. "transformer_frame", R = prefix .. "transformer_core", L = low, H = high }
     if options.rotation then

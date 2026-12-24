@@ -1,0 +1,52 @@
+-- Everything a player can place is made at the workbench, mostly from Nordic Machines parts (naming them here orders them there).
+local P, M = "nordic_power:", "nordic_machines:"
+local function r(id, ingredients, count, time)
+  local list = {}
+  for _, i in ipairs(ingredients) do list[#list + 1] = { item = i[1], count = i[2] } end
+  tnx.register_recipe({ id = P .. id, type = "process", station = "base:workbench", time = time or 3, ingredients = list,
+    result = { item = P .. id, count = count or 1 } })
+end
+local planks = "#base:planks"
+
+-- Shaft and cable
+r("test_shaft", { { M .. "rod_iron", 2 }, { M .. "bearing", 1 } }, 8)
+r("test_cable", { { M .. "cable_insulated", 2 } }, 8)
+
+-- Water wheels and windmill
+r("water_wheel_hub", { { planks, 4 }, { M .. "rod_iron", 2 }, { M .. "bearing", 2 } })
+r("water_wheel_paddle", { { planks, 3 }, { M .. "bolts", 2 } }, 4)
+r("water_wheel_spoke", { { planks, 1 }, { "base:stick", 2 } }, 4)
+r("windmill_base", { { planks, 4 }, { M .. "gear_iron", 2 }, { M .. "rod_iron", 4 }, { M .. "bearing", 2 } })
+r("windmill_wall", { { planks, 2 }, { "base:clay", 1 } }, 4)
+r("windmill_cap", { { planks, 3 } }, 4)
+r("windmill_sail", { { "base:wool", 1 }, { "base:stick", 4 } }, 2)
+r("windmill_hub", { { planks, 2 }, { M .. "gear_iron", 1 }, { M .. "bolts", 4 } })
+
+-- Gearbox, dynamo and battery
+r("gearbox", { { M .. "machine_casing_t1", 1 }, { M .. "gear_steel", 2 } })
+r("gear_socket_slow", { { M .. "machine_casing_t1", 1 }, { M .. "bearing", 1 }, { M .. "gear_steel", 1 } })
+r("gear_socket_fast", { { M .. "machine_casing_t1", 1 }, { M .. "bearing", 1 }, { M .. "gear_iron", 1 } })
+r("dynamo", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 }, { M .. "magnet", 2 }, { M .. "bearing", 1 } })
+r("battery_cell", { { M .. "plate_iron", 1 }, { M .. "plate_copper", 2 }, { "base:glass", 1 } })
+r("battery_bank", { { P .. "battery_cell", 1 }, { M .. "circuit_board_t1", 1 }, { M .. "cable_insulated", 2 } })
+
+-- Transformers
+r("transformer_230_1", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 } })
+r("transformer_frame", { { M .. "machine_casing_t1", 1 }, { M .. "plate_iron", 1 } }, 2)
+r("transformer_core", { { M .. "coil_copper", 2 }, { M .. "plate_steel", 1 } }, 2)
+for i, kv in ipairs({ "1_22", "22_132", "132_420" }) do
+  r("transformer_" .. kv .. "_station_control", { { M .. "machine_casing_t1", i }, { M .. "circuit_board_t1", i }, { M .. "pressure_gauge", i } })
+end
+for i, volts in ipairs({ 1000, 22000, 132000, 420000 }) do
+  r("line_terminal_" .. volts, { { "base:clay", i }, { M .. "plate_copper", 1 }, { M .. "bolts", 2 } })
+  r("bushing_" .. volts, { { "base:clay", i }, { M .. "plate_copper", 2 }, { M .. "bolts", 2 } })
+end
+
+-- Pylons (one foot is the whole mast) and overhead lines
+r("mast_foot_22_wide", { { "#base:logs", 4 }, { M .. "plate_iron", 2 }, { "base:clay", 3 }, { M .. "bolts", 4 } })
+r("mast_foot_132_wide", { { M .. "rod_steel", 12 }, { "base:clay", 6 }, { M .. "bolts", 8 } })
+r("mast_foot_420_wide", { { M .. "rod_steel", 24 }, { "base:clay", 9 }, { M .. "bolts", 16 } })
+for i, kv in ipairs({ 22, 132, 420 }) do
+  r("air_line_" .. kv, { { M .. "wire_copper", 8 * i }, { M .. "rod_steel", i } })
+end
+r("pylon_section", { { M .. "rod_iron", 4 }, { M .. "bolts", 1 } }, 2)

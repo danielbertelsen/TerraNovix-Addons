@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T11:19:56Z",
+  "generated": "2026-12-24T12:00:19Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -330,8 +330,8 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.3.3",
-      "description": "Electrical and mechanical power, buildable pylons and transformer stations.",
+      "version": "0.4.0",
+      "description": "Water wheels, windmills, gearboxes, dynamos, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
         "resource_grid",
@@ -367,19 +367,23 @@
         "grid_variant_swap",
         "curve_groups",
         "machines",
-        "machine_screen"
+        "machine_screen",
+        "machine_states",
+        "environment"
       ],
       "depends": [
-        "base"
+        "base",
+        "nordic_machines"
       ],
       "optional_depends": [],
       "permissions": [
         "world.edit",
-        "events.cancel"
+        "events.cancel",
+        "players.items"
       ],
-      "size": 1448548,
-      "url": "releases/nordic_power/nordic_power-0.3.3.zip",
-      "sha256": "93bdb0f553f1cc7ba002810425021d4be4bb45fc3565cb21fb6161b2c60d19a1",
+      "size": 1542027,
+      "url": "releases/nordic_power/nordic_power-0.4.0.zip",
+      "sha256": "bf6de25f3b3faa62d59a575d10b78199bc7eb5297db7f986d723c34ec0c0e220",
       "validated_api": "1.208",
       "versions": [
         "0.2.4",
@@ -388,7 +392,8 @@
         "0.3.0",
         "0.3.1",
         "0.3.2",
-        "0.3.3"
+        "0.3.3",
+        "0.4.0"
       ]
     },
     {

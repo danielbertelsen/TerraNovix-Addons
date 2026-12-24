@@ -22,7 +22,7 @@ local function block(id, color, model, options)
     rotates = options.rotates or false, place = options.rotates and (options.place or "face_away") or nil,
     inventory = options.hidden and "none" or "creative", category = not options.hidden and category or nil,
     hit = options.hit, collision = options.collision or options.hit, textures = model and { all = prefix .. (options.texture or "workshop_metals") } or nil,
-    transparent = options.transparent,
+    transparent = options.transparent, drops = options.drops and { { item = options.drops } } or nil,
   })
 end
 
@@ -72,7 +72,7 @@ return function(blocks)
     local name = "bushing_" .. voltage
     for i, suffix in ipairs(installed_turns) do
       local id = prefix .. name .. suffix
-      block(id, color, name .. suffix, { rotates = i == 1, hidden = i ~= 1,
+      block(id, color, name .. suffix, { rotates = i == 1, hidden = i ~= 1, drops = i ~= 1 and prefix .. name or nil,
         name_key = "block.nordic_power." .. name })
       tnx.bind_grid_node({ block = id, node_type = terminal_type(voltage) })
       bushing_placements[prefix .. name .. turns[i]] = id
@@ -147,8 +147,8 @@ return function(blocks)
   end
 
   local install_masts = require("mast")
-  install_masts(block, function(spec, id, wide, orientations, hit)
-    block(id, spec.color, id:sub(#prefix + 1), { rotates = true, hidden = true, hit = hit })
+  install_masts(block, function(spec, id, wide, orientations, hit, drops)
+    block(id, spec.color, id:sub(#prefix + 1), { rotates = true, hidden = true, hit = hit, drops = drops })
     tnx.bind_grid_node({ block = id, node_type = terminal_type(spec.voltage), rotates = true })
     register_endpoint(spec, id, wide)
     for _, suffix in ipairs(orientations) do line_endpoints[id .. suffix] = spec.voltage end

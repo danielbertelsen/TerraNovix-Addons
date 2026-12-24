@@ -54,8 +54,10 @@ struct Game {
 			pkg.mods.push_back(drv);
 		}
 		if (power) {
-			CHECK_MSG(pkg.add_directory(src + "/../../nordic_power/src", err), err);
-			pkg.mods.back().folder = "nordic_power";
+			for (const char *id : { "nordic_machines", "nordic_power" }) {
+				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
+				pkg.mods.back().folder = id;
+			}
 			ModFiles gen; // 300 kW at 22 kV
 			gen.folder = "gen";
 			gen.files.push_back({ "mod.json", R"({"id":"gen","api":"1.206","main":"main.lua","permissions":["world.edit"]})" });

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T07:55:47Z",
+  "generated": "2026-12-24T08:10:16Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -436,7 +436,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -467,9 +467,9 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 48677,
-      "url": "releases/nordic_trains/nordic_trains-0.5.0.zip",
-      "sha256": "d9d32635d70badd7590e3e939d603900aa2991a29035d2b2aab540366f898169",
+      "size": 53238,
+      "url": "releases/nordic_trains/nordic_trains-0.6.0.zip",
+      "sha256": "c3a066d41dba286858f35483d3d1226a1add56266b6b5fdea9a55843651044f9",
       "validated_api": "1.207",
       "versions": [
         "0.1.0",
@@ -477,7 +477,8 @@
         "0.2.0",
         "0.3.0",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {

@@ -1,5 +1,11 @@
 # Nordic Trains
 
+## 0.6.0
+- **Lyssignal** (ny blokk): sett det ved sporet mens du ser den veien toget skal kjøre. Det gjelder tog som kjører den veien, og hører til det nærmeste sporet, høyst 6 blokker unna. Det vokter strekningen fram til neste signal samme vei, eller til sporet slutter, slik vekslene står.
+- Det er rødt når det står en vogn på strekningen, eller når et annet tog har fått lov til å kjøre inn på den. To tog slipper derfor ikke inn mot hverandre på enkeltspor når det står et signal i hver ende.
+- Toget bremser av seg selv og stopper én blokk foran rødt. HUD-en sier «Rødt signal». Gi pådrag igjen når det blir grønt.
+- **Rettet:** når du tok opp en vogn med jernbanenøkkelen, ble understellet stående igjen på sporet som vanlige blokker (feil siden 0.1.0). Slike blokker må graves bort.
+
 ## 0.5.0
 - **Vekt:** alt du bygger på vognene veier. Et tungt tog starter saktere og trenger lenger vei for å stoppe. Et tomt understell på 15 blokker veier ca. 30 tonn, og en vanlig blokk 1,5 tonn. Det som ligger i kister, veier ikke.
 - **Trekkraft:** hver drivboggi drar likt, og over 29 km/t er det motoren som setter grensen. I bakker mister et tungt tog fart, og er det for tungt, stopper det og HUD-en sier fra. Én drivboggi klarer ca. 200 tonn i den bratteste bakken (1:10) og ca. 390 tonn i 1:20.

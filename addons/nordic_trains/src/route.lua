@@ -77,6 +77,9 @@ local function pick(list, p, members)
   return tnx.data.get(rails.switch_name(p.x, p.y, p.z)) == "branch" and list[2] or list[1]
 end
 
+-- Sporet som kommer etter enden av `curve` slik vekselen står nå, eller nil: { id, sign, s }.
+function Route.next(curve, sign) return pick(Route.branches(curve, sign)) end
+
 -- Går `want` blokker langs sporene fra (curve, s). `occupied`: så langt toget selv rekker. `used`: spor som alt er med.
 local function walk(start, sign, want, occupied, members, used)
   local out, gone = {}, 0

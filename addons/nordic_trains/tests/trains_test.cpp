@@ -20,6 +20,7 @@ struct Game {
 	std::map<std::string, ModValue> fx; // what the players see now, by the addon's own id
 	std::map<std::string, ModValue> hud;
 	std::map<std::string, int> box; // what lies in the fuel box, wherever it stands
+	int who = 1; // the player who sits down and drives
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
 	Game(const std::string &src) {
@@ -35,6 +36,7 @@ struct Game {
 		std::vector<std::string> own;
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
 		for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:driver_seat") + way);
+		for (const char *id : { "signal", "signal_red" }) for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:") + id + way);
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
 		for (const ModValue &b : mm.content().blocks) // the weight the game gives the block (the rest of the definition is not needed here)
 			registry->edit(registry->find(b.get_string("id"))).density = float(b.get_number("density", -1));
@@ -71,10 +73,10 @@ struct Game {
 		me.set("mode", ModValue::string(creative ? "creative" : "survival"));
 		me.set("creative", ModValue::boolean(creative)), me.set("held", held);
 		me.set("yaw", ModValue::number(yaw)), me.set("pitch", ModValue::number(0));
-		all.set("1", me), state.set("players", all);
+		all.set("1", me), all.set("2", me), state.set("players", all);
 		mm.set_game_state(state);
 	}
-	void stand(double x, double y, double z) { mm.set_players({ { 1, x, y, z, 0 } }); }
+	void stand(double x, double y, double z) { mm.set_players({ { 1, x, y, z, 0 }, { 2, x, y, z, 0 } }); }
 	static std::string own_id(const ModAction &a) { return a.args.get_string("id").substr(std::string("nordic_trains:").size()); }
 	void collect() {
 		for (const ModAction &a : mm.take_actions())
@@ -143,7 +145,7 @@ struct Game {
 	// A right click on a block aboard: the vehicle's own cells and `frame`.
 	void click(int frame, int x, int y, int z, const std::string &block, const std::string &item = "") {
 		ModValue e = xyz(x, y, z);
-		e.set("player", ModValue::integer(1)), e.set("frame", ModValue::integer(frame)), e.set("has_target", ModValue::boolean(true));
+		e.set("player", ModValue::integer(who)), e.set("frame", ModValue::integer(frame)), e.set("has_target", ModValue::boolean(true));
 		e.set("block", ModValue::string("nordic_trains:" + block)), e.set("item", ModValue::string(item.empty() ? "" : "nordic_trains:" + item));
 		mm.dispatch("block_used", e);
 		if (!item.empty()) mm.dispatch("item_used", e);
@@ -158,7 +160,7 @@ struct Game {
 	void press(int forward, bool jump = false, int times = 1) {
 		for (int i = 0; i < times * 2; i++) {
 			ModValue e = ModValue::map();
-			e.set("player", ModValue::integer(1)), e.set("forward", ModValue::integer(i % 2 ? 0 : forward)), e.set("jump", ModValue::boolean(i % 2 ? false : jump));
+			e.set("player", ModValue::integer(who)), e.set("forward", ModValue::integer(i % 2 ? 0 : forward)), e.set("jump", ModValue::boolean(i % 2 ? false : jump));
 			mm.dispatch("seat_input", e);
 		}
 	}
@@ -438,8 +440,78 @@ static void test_load(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Signals: red in front of a wagon, green when it is gone, and two trains that meet on a single track never share the stretch.
+static void test_signals(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-119.5, 0.5, 0.5, 0.5));
+	CHECK(t.lay(0.5, 0.5, 120.5, 0.5));
+	const auto signal = [&](int x, bool east) { t.access->set_block({ x, 11, east ? 4 : -4, 0 }, std::string("nordic_trains:signal") + (east ? "_rw" : "_re")); };
+	const auto lamp = [&](int x, bool east) {
+		std::string b;
+		t.access->get_block({ x, 11, east ? 4 : -4, 0 }, b);
+		return b.find("signal_red") != std::string::npos ? "red" : b.find("signal") != std::string::npos ? "green" : "none";
+	};
+	signal(-40, true), signal(40, true);
+	t.run(0.5);
+	t.stand(80, 11, 3);
+	t.use("frame_7", 80, 1);
+	CHECK_MSG(lamp(-40, true) == std::string("green") && lamp(40, true) == std::string("red"), lamp(-40, true) + std::string(" ") + lamp(40, true));
+	t.stand(-100, 11, 3);
+	t.use("frame_11", -100, 1);
+	const int a = t.cars()[1];
+	t.use("drive_bogie", -97, 2);
+	t.seat(a, 8);
+	t.press(1, false, 5);
+	t.run(30);
+	std::printf("signals: front stands at x %.2f\n", t.g(a).pose.x + 5.5);
+	CHECK(t.speed(a) == 0 && near(t.g(a).pose.x + 5.5, 39.5, 0.4));
+	CHECK(t.hud["speed"].get_string("text") == "nordic_trains.hud.red" && lamp(-40, true) == std::string("red"));
+	t.stand(80, 11, 3);
+	t.use("wrench", 80, 0);
+	t.run(1);
+	for (int x = 70; x < 95; x++) for (int y = 11; y < 18; y++) for (int z = -3; z < 4; z++) {
+		std::string left;
+		t.access->get_block({ x, y, z, 0 }, left);
+		CHECK_MSG(left == "base:air", "the wagon left " + left);
+	}
+	CHECK_MSG(t.cars().size() == 1 && lamp(40, true) == std::string("green"), lamp(40, true));
+	t.press(1);
+	t.run(4);
+	CHECK(t.g(a).pose.x + 5.5 > 42 && lamp(40, true) == std::string("red"));
+	t.press(0, true);
+	t.run(4);
+	t.press(-1, false, 2);
+	t.run(50);
+	CHECK(lamp(40, true) == std::string("green") && t.g(a).pose.x < -100);
+	// Two trains against each other, each with a green signal in front.
+	signal(100, false), signal(-60, false);
+	t.stand(114, 11, 3);
+	t.look(1.5708);
+	t.use("frame_7", 116, 1);
+	const int b = t.cars()[1];
+	t.use("drive_bogie", 114, 2);
+	CHECK_MSG(lamp(-40, true) == std::string("green") && lamp(100, false) == std::string("green"), lamp(-40, true) + std::string(" ") + lamp(100, false));
+	t.press(1, false, 5);
+	t.who = 2;
+	t.seat(b, 5);
+	t.press(1, false, 5);
+	bool both = false;
+	for (int i = 0; i < 1200; i++) {
+		t.run(0.05);
+		both = both || (t.g(a).pose.x + 5.5 > -40 && t.g(b).pose.x - 3.5 < 100);
+	}
+	std::printf("signals: a at x %.2f, b at x %.2f, %s, %s\n", t.g(a).pose.x, t.g(b).pose.x, t.hud["speed"].get_string("text").c_str(), all(t.said).c_str());
+	CHECK(!both && (t.g(a).pose.x + 5.5 > -39 || t.g(b).pose.x - 3.5 < 99));
+	// The signal is dug up.
+	t.access->set_block({ 40, 11, 4, 0 }, "base:air");
+	t.run(0.5);
+	CHECK(lamp(40, true) == std::string("none"));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
+	test_signals(argv[1]);
 	test_load(argv[1]);
 	test_directions(argv[1]);
 	test_meet(argv[1]);

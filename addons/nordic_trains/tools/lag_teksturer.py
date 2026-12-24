@@ -49,6 +49,8 @@ tex("items", "frame_11", KLAR, vogn((1, 11)))
 tex("items", "frame_15", KLAR, vogn((0, 4, 8, 12)))
 tex("items", "drive_bogie", KLAR, lambda d: (d.rectangle([1, 5, 14, 9], fill=GUL), d.ellipse([1, 8, 6, 13], fill=STAAL), d.ellipse([9, 8, 14, 13], fill=STAAL)))
 tex("blocks", "fuel_box", MOERK, lambda d: (d.rectangle([2, 2, 13, 6], fill=(26, 26, 30, 255)), d.line([2, 9, 13, 9], fill=GUL)))
+for navn, farge, y in (("signal_green", (60, 235, 110, 255), 7), ("signal_red", (255, 60, 45, 255), 2)):
+    tex("blocks", navn, (34, 36, 40, 255), lambda d: (d.ellipse([6, 2, 9, 5], fill=(60, 26, 26, 255)), d.ellipse([6, 7, 9, 10], fill=(24, 56, 34, 255)), d.ellipse([5, y - 1, 10, y + 4], fill=farge)))
 tex("blocks", "exhaust", (58, 56, 58, 255), lambda d: [d.line([0, y, 15, y], fill=(84, 80, 80, 255)) for y in (3, 12)])
 
 

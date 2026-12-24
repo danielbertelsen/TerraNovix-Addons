@@ -203,6 +203,7 @@ end
 function C.gone() end -- settes av effects.lua
 
 -- Et subgrid har ingen egen «slett»: tomt for blokker og rett i lodd kan det settes tilbake i verden uten å etterlate noe.
+-- Blokkene er borte først i neste steg, så resten gjøres av timeren «scrap»; settes det tilbake med en gang, blir vogna stående som blokker.
 local function remove_grid(id)
   local g = tnx.subgrids.get(id)
   if not g then return end
@@ -215,9 +216,19 @@ local function remove_grid(id)
     end
   end
   C.gone(id)
+  setups[id] = {} -- ikke lenger en vogn
+  tnx.timers.after(0.2, "scrap", { id = id })
+end
+
+tnx.on("timer", function(e)
+  if e.name ~= "scrap" then return end
+  local id = e.data.id
+  local g = tnx.subgrids.get(id)
+  setups[id] = nil
+  if not g then return end
   tnx.subgrids.teleport(id, { x = g.x, y = g.y, z = g.z, yaw = 0, pitch = 0, roll = 0 })
   tnx.subgrids.disassemble(id)
-end
+end)
 
 -- Skiftenøkkel på en vogn: ta den opp, når spilleren ikke har bygd noe på den.
 local function pick_up(player, id)

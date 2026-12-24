@@ -80,6 +80,9 @@ tex("blocks", "station", (36, 62, 120, 255), lambda d: (d.rectangle([1, 1, 14, 8
 tex("blocks", "train_computer", MOERK, lambda d: (d.rectangle([2, 2, 13, 9], fill=(20, 60, 40, 255)), d.line([4, 7, 7, 4], fill=(90, 230, 130, 255)), d.line([7, 4, 11, 4], fill=(90, 230, 130, 255)), [d.rectangle([x, 12, x + 1, 13], fill=GUL) for x in (3, 7, 11)]))
 
 
+LYN = [(9, 2), (5, 8), (8, 8), (6, 13), (11, 6), (8, 6)]
+tex("blocks", "feeder_cabinet", (150, 156, 150, 255), lambda d: (d.line([8, 1, 8, 14], fill=(110, 116, 110, 255)), d.polygon(LYN, fill=GUL)))
+tex("blocks", "electric_motor", (52, 78, 104, 255), lambda d: ([d.line([x, 2, x, 13], fill=(34, 52, 72, 255)) for x in (3, 6, 9, 12)], d.rectangle([4, 6, 11, 9], fill=(196, 122, 66, 255))))
 GRAA = (225, 225, 225, 255)
 tex("blocks", "wagon_wall", GRAA, lambda d: [d.line([x, 0, x, 15], fill=(196, 196, 196, 255)) for x in (3, 7, 11, 15)], ramme=False)
 tex("blocks", "wagon_glass", (255, 255, 255, 255), lambda d: [d.line([2, y, 2 + y - 4, 4], fill=(225, 240, 250, 255)) for y in (8, 12)], ramme=False)

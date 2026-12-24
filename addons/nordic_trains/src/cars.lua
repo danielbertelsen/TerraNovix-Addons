@@ -251,6 +251,8 @@ local function pick_up(player, id)
   if drives > 0 then tnx.inventory.give(player, M .. "drive_bogie", drives) end
 end
 
+function C.track_gone() end -- drive.lua: ruter, signaler og strømsoner må regnes på nytt
+
 local function lift_track(player, x, y, z)
   local c = rails.near(x, y, z, 2.5)[1]
   if not c then return end
@@ -259,7 +261,9 @@ local function lift_track(player, x, y, z)
     if n and n.off < g.size.x / 2 + 1 then return say(player, "track.busy") end
   end
   local len = tnx.curves.get(c.id).length
-  if tnx.curves.remove(c.id).ok then tnx.inventory.give(player, M .. "track", math.ceil(len * 0.5)) end
+  if not tnx.curves.remove(c.id).ok then return end
+  tnx.inventory.give(player, M .. "track", math.ceil(len * 0.5))
+  C.track_gone()
 end
 
 local LENGTH_OF = {}

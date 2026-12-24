@@ -11,6 +11,7 @@ NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_trains"
+cp -r "$HERE/../../nordic_power/src" "$MODS/nordic_power" # strømmen til mateskapet
 RUN=("$GODOT" --headless)
 EXTRA=()
 if [ -n "${2:-}" ]; then

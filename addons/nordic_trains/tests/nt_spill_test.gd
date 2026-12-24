@@ -150,7 +150,10 @@ func _auto(car: int) -> void:
 	var at := func() -> float: return world.get_subgrids().filter(func(g: Dictionary) -> bool: return g["id"] == car)[0]["position"].x
 	check("toget kjører til skiltet i vest", await _until(func() -> bool: return absf(at.call() - 29.5) < 0.7, 40.0))
 	check("så til skiltet i øst", await _until(func() -> bool: return absf(at.call() - 50.5) < 0.7, 40.0))
-	check("og tilbake", await _until(func() -> bool: return absf(at.call() - 29.5) < 0.7, 40.0))
+	# Kullet byttes med strøm: elmotor om bord og et ladet mateskap ved sporet.
+	world.subgrid_set_block(car, Vector3i(3, 2, 2), 0)
+	world.subgrid_set_block(car, Vector3i(5, 2, 2), world.find_block(M + "electric_motor"))
+	check("og tilbake på strøm fra skinnene", await _until(func() -> bool: return absf(at.call() - 29.5) < 0.7, 40.0))
 
 
 ## Tynne vegger satt av spilleren om bord: plata står på den siden hen ser mot, og døra kan åpnes i kjøretøyet.
@@ -191,7 +194,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains", "nordic_power"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -204,6 +207,10 @@ func _start() -> void:
 	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
 	await _lay(Vector3(-20, Y + 0.01, 0.5), Vector3(60, Y + 0.01, 0.5))
 	await _lay(Vector3(20, Y + 0.01, 0.5), Vector3(56, Y + 0.01, 18.5))
+	# Mateskapet lades av fire generatorer fra Nordic Power mens resten av testen går.
+	await _place(M + "feeder_cabinet", Vector3i(40, Y, -5))
+	for d: Vector3i in [Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.UP]:
+		await _place("nordic_power:electric_generator", Vector3i(40, Y, -5) + d)
 	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "frame_11", Vector3i(14, Y - 1, 1))
 	await _use(M + "frame_7", Vector3i(4, Y - 1, 1))

@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer", CABINET = M .. "feeder_cabinet", ELECTRIC = M .. "electric_motor" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -33,6 +33,10 @@ block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.2
 
 block("station", "station", { { 0.44, 0, 0.44, 0.56, 0.4, 0.56 }, { 0, 0.4, 0.42, 1, 1, 0.58 } }, { category = M .. "trains", rotates = true, interact = "mod" })
 block("train_computer", "train_computer", nil, { category = M .. "trains", rotates = true, interact = "mod", textures = { all = M .. "frame", front = M .. "train_computer" } })
+
+-- Strøm (electric.lua): mateskapet står ved sporet, elmotoren om bord.
+block("feeder_cabinet", "feeder_cabinet", nil, { category = M .. "trains" })
+block("electric_motor", "electric_motor", nil, { category = M .. "trains" })
 
 -- Tynne vegger: plata står i ytterkanten av blokka, på den siden spilleren ser mot, så rommet inni mister ikke en hel blokk.
 -- Hjørnet har plater foran og til høyre. Fargen er en `tint` over den samme grå teksturen.

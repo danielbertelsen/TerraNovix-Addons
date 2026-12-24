@@ -1,5 +1,14 @@
 # Nordic Trains
 
+## 0.9.0
+- **Strøm i skinnene:** sett et **mateskap** (ny blokk) ved sporet, høyst 6 blokker unna, og koble det til strømnettet med kabler, for eksempel fra Nordic Power. Skapet lades med inntil 5 kW, uansett spenning, og gir strøm til alt spor som henger sammen med det, 250 blokker hver vei. Det gjelder også gjennom sporveksler, uansett hvordan de står. Sett opp flere skap på lange strekninger.
+- **Elmotor** (ny blokk): bygg én hvor som helst på toget, så går drivboggiene på strøm i stedet for brensel. Strømbruken følger vekt, akselerasjon og bakker. HUD-en viser hvor fullt skapet er. Elektriske tog har ingen eksos eller motorlyd.
+- Uten strøm ruller toget til det stopper, og HUD-en sier fra. Har toget også brenselkasse, tar den over.
+- Skapet rommer 1 MJ. Å få et tog på 45 tonn opp i toppfart tar ca. 0,2 MJ, og i jevn fart bruker det ca. 0,4 kW. Togstrøm er skalert ned 50 ganger, så noen få generatorer holder.
+- Skinnene du har, virker som før, og du får ikke støt. I kreativ går toget uten strøm.
+- Er du langt unna, bruker tog uten fører det skapet har lagret. Det lades først igjen når området rundt skapet og generatorene er lastet.
+- **Rettet:** når du tok opp et spor, ble ruter og signaler regnet med det gamle sporet til noe annet ble endret.
+
 ## 0.8.0
 - **Togfløyte:** trykk J mens du sitter i førersetet (kan byttes i Innstillinger → Kontroller). Den høres 96 blokker unna. Tog uten fører blåser når de drar fra en stasjon.
 - **Tynne vegger, hjørner, vinduer og dører** i rødt, grønt og kremgult, og et tynt tak. Veggen står i ytterkanten av blokka, på den siden du ser mot, så du får nesten hele bredden på 5 blokker inne i vogna. Hjørnet får plater foran deg og til høyre.

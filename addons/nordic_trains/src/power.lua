@@ -7,12 +7,13 @@ local BOGIE = 5                 -- tonn per boggi
 local BRAKES = 250              -- bremsekraft per vogn
 local BRAKE_MIN, BRAKE_MAX, PULL_MAX = 0.8, 2.5, 2
 local GRAVITY, DRAG = 9.81, 0.02
+local IDLE = 5                  -- kW en elmotor bruker så lenge den har pådrag
 local BURN = 0.5                -- sekunder ovnsbrensel per sekund, per trinn og drivboggi: en kull går 320 blokker med to drivboggier i toppfart
 local FUEL = { { "base:coal", 80 }, { "#base:logs", 15 }, { "#base:planks", 15 }, { "base:stick", 5 } } -- som i ovnen
 -- shortcut: det som er igjen av biten som brenner, huskes ikke når verden lukkes (høyst én kull). Lagre det i tnx.data hvis noen merker det.
 local fire = {}                 -- vogn med kasse -> sekunder igjen
 
--- Leses når toget starter eller kobles om: { cars, mass, brake, boxes }.
+-- Leses når toget starter eller kobles om: { cars, mass, brake, boxes, electric }.
 function P.weigh(train)
   local l = { cars = #train.cars, mass = 0, boxes = {} }
   for _, id in ipairs(train.cars) do
@@ -20,8 +21,11 @@ function P.weigh(train)
     local r = tnx.subgrids.body(id, { gravity = false }) -- bare for å få massen: slås av igjen med en gang
     tnx.subgrids.body(id, false)
     l.mass = l.mass + (r.mass or 0) / 1000 + BOGIE * #C.bogies(id)
-    local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { blocks = { B.FUEL } })
-    for _, p in ipairs(s.positions or {}) do l.boxes[#l.boxes + 1] = { x = p.x, y = p.y, z = p.z, frame = id } end
+    local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { blocks = { B.FUEL, B.ELECTRIC } })
+    for _, p in ipairs(s.positions or {}) do
+      local at = { x = p.x, y = p.y, z = p.z, frame = id }
+      if tnx.world.get_block(at) == B.ELECTRIC then l.electric = true else l.boxes[#l.boxes + 1] = at end
+    end
   end
   l.brake = math.max(BRAKE_MIN, math.min(BRAKE_MAX, BRAKES * l.cars / l.mass))
   return l
@@ -33,6 +37,12 @@ function P.pull(w, drives, v, grade)
   local a = (math.min(drives * GRIP, drives * POWER / math.max(v, 0.1)) - against) / w.mass
   local most = against <= 0 and math.huge or against >= drives * GRIP and 0 or drives * POWER / against
   return most, math.max(0.05, math.min(PULL_MAX, math.abs(a)))
+end
+
+-- Arbeidet (kJ) motorene gjør på `seconds` sekunder: vekta opp i fart, opp bakken og mot friksjonen.
+function P.work(w, drives, v, gain, grade, seconds)
+  local force = w.mass * (math.max(0, gain) / seconds + GRAVITY * grade + DRAG)
+  return math.max(IDLE, math.min(drives * POWER, force * v)) * seconds
 end
 
 -- Sekunder ovnsbrensel i kassene.

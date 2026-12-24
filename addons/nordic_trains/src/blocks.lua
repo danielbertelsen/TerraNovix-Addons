@@ -1,12 +1,13 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
+-- `density` 250 kg per blokk: et tomt understell på 15 blokker veier ca. 30 tonn med boggier. Det spilleren bygger, veier 1500 per blokk.
 local function block(id, tex, boxes, extra)
-  local d = { id = M .. id, hardness = 1.5, sound = "metal", color = "#5c6068", textures = { all = M .. tex } }
+  local d = { id = M .. id, hardness = 1.5, density = 250, sound = "metal", color = "#5c6068", textures = { all = M .. tex } }
   if boxes then d.shape, d.boxes = "boxes", boxes end
   for k, v in pairs(extra or {}) do d[k] = v end
   tnx.register_block(d)
@@ -23,6 +24,9 @@ block("driver_seat", "driver_seat", {
 }, { category = M .. "trains", rotates = true, place = "face_away", interact = "mod" })
 -- Dreiningen av setet -> hvor det vender i vogna (x, z).
 B.SEAT_FACING = { [B.SEAT] = { 0, 1 }, [B.SEAT .. "_rw"] = { -1, 0 }, [B.SEAT .. "_rn"] = { 0, -1 }, [B.SEAT .. "_re"] = { 1, 0 } }
+
+-- Brenselkasse: en kiste med 9 plasser. Motoren tar kull, stokker, planker og kvist fra den (power.lua).
+block("fuel_box", "fuel_box", nil, { category = M .. "trains", storage = { slots = 9 } })
 
 -- Eksosrør: ryker når toget har fører og drivboggi (effects.lua).
 block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.22, 0.78, 1, 0.78 } }, { category = M .. "trains" })

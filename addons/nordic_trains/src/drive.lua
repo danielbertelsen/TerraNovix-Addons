@@ -5,9 +5,10 @@ local B = require("blocks")
 local C = require("cars")
 local K = require("couple")
 local E = require("effects")
+local P = require("power")
 local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
-local BRAKE, ROLL = 2.5, 0.4           -- blokker/s² med brems, og når toget ruller uten pådrag
+local ROLL = 0.4                       -- blokker/s² når toget ruller uten pådrag
 local SEE = 40                         -- så langt foran bremselengden ligger ruta minst
 local trains = {}                      -- vogn med fører -> { player, notch, face, dir, brake, ... }; face = -1: setet vender mot bakenden, og fram er da den veien
 
@@ -35,18 +36,41 @@ end
 local function show(t, v, note)
   if not t.player then return end
   local kmh = math.floor(v * 3.6 + 0.5)
-  local key = "nordic_trains.hud." .. (note or (t.brake and "brake" or "drive"))
+  t.note = note or t.notch == 0 and t.note or nil -- grunnen til at toget står, blir til føreren gir pådrag igjen
+  local key = "nordic_trains.hud." .. (t.note or (t.brake and "brake" or "drive"))
   if t.shown == key .. kmh .. "/" .. t.notch then return end
   t.shown = key .. kmh .. "/" .. t.notch
   tnx.hud.set(t.player, "speed", { type = "bar", anchor = "bottom_right", value = v, max = STEP * TOP, text = key,
     args = { notch = t.notch, top = TOP, speed = kmh } })
 end
 
+-- Vekta, og brenselet når føreren må bruke det (i kreativ går toget uten).
+local function show_load(t)
+  local p = t.player and C.player(t.player)
+  if not p then return end
+  local free = p.mode == "creative"
+  tnx.hud.set(t.player, "load", { anchor = "bottom_right", text = "nordic_trains.hud." .. (free and "weight" or "load"),
+    args = { tons = math.floor(t.load.mass + 0.5), minutes = free and 0 or P.minutes(t.load, t.drives, TOP) } })
+end
+
+-- Ett steg med pådrag: brenner brensel og gir farten toget klarer. 0 når det står fast, med grunnen.
+local function engine(t, v, grade)
+  local p = t.player and C.player(t.player)
+  if not (p and p.mode == "creative") and not P.burn(t.load, t.drives, math.abs(t.notch), TICK) then
+    t.notch = 0
+    return 0, "no_fuel"
+  end
+  local most, accel = P.pull(t.load, t.drives, v, grade)
+  return most, most == 0 and "too_heavy" or nil, accel
+end
+
 -- Toget har stoppet: det kobler seg på vogna som står rett foran det.
 local function meet(t, train)
   local last = train.last[t.dir > 0 and "front" or "rear"]
   t.moved = nil
-  if K.join(last.id, last.name) and t.player then C.say(t.player, "couple.on") end
+  if not K.join(last.id, last.name) then return end
+  t.note = nil
+  if t.player then C.say(t.player, "couple.on") end
 end
 
 -- Setter farten etter pådraget, og stoppunktet etter det som står i veien.
@@ -68,17 +92,19 @@ local function run(id, t)
     end
     t.dir = t.notch > 0 and t.face or -t.face
   end
+  if not t.load or t.load.cars ~= #train.cars or v < 0.05 then t.load = P.weigh(train) end
   if train.drives == 0 then
     t.notch = 0
     halt(id)
     return show(t, 0, "no_drive")
   end
-  t.ahead = t.dir > 0 and train.front or train.rear
-  local brake_way = v * v / (2 * BRAKE)
+  t.ahead, t.behind = train.front, train.rear
+  if t.dir < 0 then t.ahead, t.behind = t.behind, t.ahead end
+  local brake_way = v * v / (2 * t.load.brake)
   local r = t.route
   local at = f and r and f.path == r.path and f.at
   if not at or t.stale or r.dir ~= t.dir or (not r.dead and (t.dir > 0 and r.length - at or at) - t.ahead < brake_way + SEE) then
-    r = Route.build(id, g, t.dir, { ahead = t.ahead, behind = t.dir > 0 and train.rear or train.front }, train.points, brake_way + SEE + 60)
+    r = Route.build(id, g, t.dir, { ahead = t.ahead, behind = t.behind }, train.points, brake_way + SEE + 60)
     t.route, t.stale = r, nil
     if not r then
       t.notch = 0
@@ -97,13 +123,24 @@ local function run(id, t)
     if gap then meet(t, train) end
     return
   end
-  local rolling = t.notch == 0 and not t.brake and free > v * v / (2 * ROLL) + v
-  local pull = math.max(0.2, math.min(2, train.drives / #train.cars))
+  local up = tnx.paths.at(r.path, at + t.dir * t.ahead).y - tnx.paths.at(r.path, at - t.dir * t.behind).y
+  local most, why, accel = 0, nil, nil
+  if t.notch ~= 0 then most, why, accel = engine(t, v, up / (t.ahead + t.behind)) end
+  if t.ticks % 10 == 0 or t.told ~= why then show_load(t) end
+  t.ticks, t.told = t.ticks + 1, why
+  if why and v < 0.05 then
+    t.notch = 0
+    halt(id)
+    return show(t, 0, why)
+  end
+  local want = math.min(math.abs(t.notch) * STEP, most)
+  local limit = math.sqrt(2 * t.load.brake * free)
+  local decel = t.load.brake
+  if not t.brake and v <= limit and free > v * v / (2 * ROLL) + v then decel = t.notch == 0 and ROLL or most < v and accel or decel end
   tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0, keep_facing = true,
-    speed = math.max(0.01, math.min(math.abs(t.notch) * STEP, math.sqrt(2 * BRAKE * free))),
-    accel = pull, decel = rolling and ROLL or BRAKE, axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
+    speed = math.max(0.01, math.min(want, limit)), accel = accel, decel = decel, axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
   t.moved = true
-  show(t, v)
+  show(t, v, why)
 end
 
 local function run_all()
@@ -152,8 +189,11 @@ tnx.on("block_used", function(e)
   local r = tnx.seats.sit("player:" .. e.player, { x = e.x, y = e.y, z = e.z, frame = e.frame },
     { offset = { 0.5 - 0.15 * way[1], 0.4, 0.5 - 0.15 * way[2] }, tag = "driver" })
   if not r.ok then return C.say(e.player, "seat.taken") end
-  trains[e.frame] = { player = e.player, notch = 0, face = way[1] < 0 and -1 or 1, dir = 1, brake = false }
-  show(trains[e.frame], 0)
+  trains[e.frame] = { player = e.player, notch = 0, face = way[1] < 0 and -1 or 1, dir = 1, brake = false, ticks = 0 }
+  local t, train = trains[e.frame], C.train(e.frame)
+  t.load, t.drives = P.weigh(train), train.drives
+  show(t, 0)
+  show_load(t)
   start_clock()
 end)
 
@@ -179,6 +219,7 @@ tnx.on("seat_left", function(e)
   for id, t in pairs(trains) do
     if t.player and "player:" .. t.player == e.rider then
       tnx.hud.remove(t.player, "speed")
+      tnx.hud.remove(t.player, "load")
       t.player, t.notch, t.brake = nil, 0, true
       return run(id, t)
     end

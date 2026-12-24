@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 206
+  "minor": 207
  },
  "functions": {
   "register_animation": {
@@ -3667,6 +3667,7 @@
   "cave_looks",
   "worldgen_places",
   "worldgen_rocks",
+  "worldgen_landscape",
   "path_keep_facing",
   "vehicle_blocks",
   "vehicle_fx"

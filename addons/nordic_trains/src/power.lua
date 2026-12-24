@@ -1,0 +1,70 @@
+-- Vekt, trekkraft og brensel. Masse i tonn, kraft i kN, så kraft / masse er blokker/s².
+local B = require("blocks")
+local C = require("cars")
+local P = {}
+local GRIP, POWER = 200, 1600   -- per drivboggi: det hjulene får tak til, og motoren (kN x blokker/s). Over 8 blokker/s er det motoren som setter grensen
+local BOGIE = 5                 -- tonn per boggi
+local BRAKES = 250              -- bremsekraft per vogn
+local BRAKE_MIN, BRAKE_MAX, PULL_MAX = 0.8, 2.5, 2
+local GRAVITY, DRAG = 9.81, 0.02
+local BURN = 0.5                -- sekunder ovnsbrensel per sekund, per trinn og drivboggi: en kull går 320 blokker med to drivboggier i toppfart
+local FUEL = { { "base:coal", 80 }, { "#base:logs", 15 }, { "#base:planks", 15 }, { "base:stick", 5 } } -- som i ovnen
+-- shortcut: det som er igjen av biten som brenner, huskes ikke når verden lukkes (høyst én kull). Lagre det i tnx.data hvis noen merker det.
+local fire = {}                 -- vogn med kasse -> sekunder igjen
+
+-- Leses når toget starter eller kobles om: { cars, mass, brake, boxes }.
+function P.weigh(train)
+  local l = { cars = #train.cars, mass = 0, boxes = {} }
+  for _, id in ipairs(train.cars) do
+    local g = tnx.subgrids.get(id)
+    local r = tnx.subgrids.body(id, { gravity = false }) -- bare for å få massen: slås av igjen med en gang
+    tnx.subgrids.body(id, false)
+    l.mass = l.mass + (r.mass or 0) / 1000 + BOGIE * #C.bogies(id)
+    local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { blocks = { B.FUEL } })
+    for _, p in ipairs(s.positions or {}) do l.boxes[#l.boxes + 1] = { x = p.x, y = p.y, z = p.z, frame = id } end
+  end
+  l.brake = math.max(BRAKE_MIN, math.min(BRAKE_MAX, BRAKES * l.cars / l.mass))
+  return l
+end
+
+-- Høyeste fart toget klarer i denne bakken (0: for tungt), og hvor fort farten øker eller synker.
+function P.pull(w, drives, v, grade)
+  local against = w.mass * (GRAVITY * grade + DRAG)
+  local a = (math.min(drives * GRIP, drives * POWER / math.max(v, 0.1)) - against) / w.mass
+  local most = against <= 0 and math.huge or against >= drives * GRIP and 0 or drives * POWER / against
+  return most, math.max(0.05, math.min(PULL_MAX, math.abs(a)))
+end
+
+-- Sekunder ovnsbrensel i kassene.
+function P.fuel(w)
+  local sum = 0
+  for _, box in ipairs(w.boxes) do
+    sum = sum + (fire[box.frame] or 0)
+    for _, f in ipairs(FUEL) do sum = sum + f[2] * (tnx.containers.count(box, f[1]).count or 0) end
+  end
+  return sum
+end
+
+-- Hvor mange minutter brenselet varer på fullt pådrag.
+function P.minutes(w, drives, top) return math.floor(P.fuel(w) / (BURN * top * math.max(1, drives)) / 60) end
+
+-- Brenner for `seconds` sekunder. False når alle kassene er tomme.
+function P.burn(w, drives, notch, seconds)
+  local need = BURN * drives * notch * seconds
+  for _, box in ipairs(w.boxes) do
+    local left = fire[box.frame] or 0
+    for _, f in ipairs(FUEL) do
+      while left < need do
+        local r = tnx.containers.extract(box, f[1], 1)
+        if not r.ok or (r.moved or 0) < 1 then break end
+        left = left + f[2]
+      end
+    end
+    fire[box.frame] = math.max(0, left - need)
+    if left >= need then return true end
+    need = need - left
+  end
+  return false
+end
+
+return P

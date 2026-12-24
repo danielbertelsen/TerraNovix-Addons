@@ -9,6 +9,7 @@
   "item.nordic_trains.frame_15": "Understell, 15 langt",
   "item.nordic_trains.drive_bogie": "Drivboggi",
   "block.nordic_trains.driver_seat": "Førersete",
+  "block.nordic_trains.fuel_box": "Brenselkasse",
   "block.nordic_trains.exhaust": "Eksosrør",
   "block.nordic_trains.deck": "Vogndekke",
   "block.nordic_trains.coupler": "Koblingsbjelke",
@@ -46,5 +47,9 @@
   "nordic_trains.hud.occupied": "Vogn i veien",
   "nordic_trains.hud.blocked": "Noe står i veien",
   "nordic_trains.hud.no_track": "Toget står ikke på skinner",
-  "nordic_trains.hud.no_drive": "Toget mangler drivboggi"
+  "nordic_trains.hud.no_drive": "Toget mangler drivboggi",
+  "nordic_trains.hud.no_fuel": "Tomt for brensel",
+  "nordic_trains.hud.too_heavy": "For tungt. Toget trenger flere drivboggier.",
+  "nordic_trains.hud.weight": "{tons} tonn",
+  "nordic_trains.hud.load": "{tons} tonn, brensel til {minutes} min"
 } }

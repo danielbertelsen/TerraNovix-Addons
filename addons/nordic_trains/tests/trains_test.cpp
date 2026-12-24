@@ -18,6 +18,8 @@ struct Game {
 	std::unique_ptr<ServerModAccess> access;
 	std::vector<std::string> said, errors;
 	std::map<std::string, ModValue> fx; // what the players see now, by the addon's own id
+	std::map<std::string, ModValue> hud;
+	std::map<std::string, int> box; // what lies in the fuel box, wherever it stands
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
 	Game(const std::string &src) {
@@ -34,6 +36,8 @@ struct Game {
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
 		for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_trains:driver_seat") + way);
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
+		for (const ModValue &b : mm.content().blocks) // the weight the game gives the block (the rest of the definition is not needed here)
+			registry->edit(registry->find(b.get_string("id"))).density = float(b.get_number("density", -1));
 		set = std::make_unique<WorldSet>(*registry, pool);
 		ServerConfig cfg = flat_config(*registry, "");
 		std::vector<std::string> warnings;
@@ -45,16 +49,27 @@ struct Game {
 		set->set_viewer(cid, 60, 12, 0, 6);
 		settle(*set, pool, cid, 20);
 		access = std::make_unique<ServerModAccess>(*set);
+		mm.set_game_query([this](const ModValue &q) {
+			ModValue a = ModValue::map();
+			const std::string op = q.get_string("op"), item = q.get_string("item");
+			int &have = box[item];
+			a.set("ok", ModValue::boolean(true));
+			if (op == "containers_count") return a.set("count", ModValue::integer(have)), a;
+			const int n = std::min(have, int(q.get_number("count")));
+			have -= n;
+			return a.set("moved", ModValue::integer(n)), a;
+		});
 		mm.start_world(4, access.get());
 		set->set_listener(&mm);
 		stand(20, 11, 3);
 		look(0);
 	}
-	void look(double yaw) {
-		// The player as the game reports it: creative (nothing is paid), with the track layer in the hand.
+	void look(double yaw, bool creative = true) {
+		// The player as the game reports it: creative (nothing is paid, no fuel), with the track layer in the hand.
 		ModValue state = ModValue::map(), all = ModValue::map(), me = ModValue::map(), held = ModValue::map();
 		held.set("item", ModValue::string("nordic_trains:track_layer")), held.set("count", ModValue::integer(1));
-		me.set("creative", ModValue::boolean(true)), me.set("held", held);
+		me.set("mode", ModValue::string(creative ? "creative" : "survival"));
+		me.set("creative", ModValue::boolean(creative)), me.set("held", held);
 		me.set("yaw", ModValue::number(yaw)), me.set("pitch", ModValue::number(0));
 		all.set("1", me), state.set("players", all);
 		mm.set_game_state(state);
@@ -65,6 +80,7 @@ struct Game {
 		for (const ModAction &a : mm.take_actions())
 			if (a.type == ModAction::Type::Message) said.push_back(a.key);
 			else if (a.key == "fx_set") fx[own_id(a)] = *a.args.find("def");
+			else if (a.key == "hud_set") hud[own_id(a)] = a.args;
 			else if (a.key == "fx_remove") fx.erase(own_id(a));
 		for (const std::string &t : take_texts(mm))
 			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
@@ -339,8 +355,92 @@ static void test_directions(const char *src) {
 	}
 }
 
+// Weight, tractive effort and fuel: a loaded wagon starts and brakes slower, one drive bogie can't lift it up 1:12, two can,
+// and in survival the train runs on what lies in the fuel box.
+static void test_load(const char *src) {
+	Game t(src);
+	for (int x = 0; x < 61; x++)
+		for (int z = -3; z <= 3; z++)
+			for (int y = 11; y < int(std::floor(11.001 + 5.0 * std::max(x - 0.5, 0.0) / 60)); y++) t.access->set_block({ x, y, z, 0 }, "base:stone");
+	t.run(0.2);
+	CHECK(t.lay(-119.5, 0.5, -60.5, 0.5));
+	CHECK(t.lay(-60.5, 0.5, 0.5, 0.5));
+	CHECK(t.lay(0.5, 0.5, 60.5, 0.5, 16.01));
+	t.stand(-70, 11, 3);
+	t.use("frame_15", -70, 1);
+	t.use("frame_15", -86, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 2, all(t.said));
+	if (cars.size() != 2) return;
+	const int loco = cars[0], wagon = cars[1];
+	t.click(loco, 0, 1, 2, "coupler");
+	CHECK(t.told("nordic_trains.couple.on"));
+	t.use("drive_bogie", -65, 2);
+	const auto tons = [&] {
+		const ModValue *a = t.hud["load"].find("args");
+		return a ? a->get_number("tons") : 0;
+	};
+	const auto note = [&] { return t.hud["speed"].get_string("text"); };
+	const auto start = [&] { // the speed after 6 seconds of full power, and the way it takes to stop
+		const double from = t.g(loco).pose.x;
+		t.press(1, false, 5);
+		t.run(6);
+		const double v = t.speed(loco), x = t.g(loco).pose.x;
+		t.press(0, true);
+		t.run(25);
+		CHECK(t.speed(loco) == 0);
+		std::printf("load: %.0f t, %.1f blocks/s after 6 s, stops in %.1f, x %.1f to %.1f\n", tons(), v, t.g(loco).pose.x - x, from, t.g(loco).pose.x);
+		return std::pair<double, double>(v, (t.g(loco).pose.x - x) / (v * v));
+	};
+	t.seat(loco, 12);
+	const double empty = tons();
+	CHECK_MSG(empty > 40 && empty < 80, std::to_string(empty) + all(t.errors) + all(t.said));
+	const auto light = start();
+	t.press(-1, false, 2);
+	t.run(25);
+	for (int x = 1; x < 14; x++) for (int y = 2; y < 6; y++) for (int z = 0; z < 4; z++) t.access->set_block({ x, y, z, wagon }, "base:stone");
+	t.run(0.5);
+	const auto heavy = start();
+	CHECK_MSG(near(tons(), empty + 312, 2), std::to_string(tons()));
+	CHECK(heavy.first < 0.6 * light.first && heavy.second > 1.3 * light.second);
+	// Up the slope: too heavy for one drive bogie, and the driver is told until the next key.
+	t.press(1, false, 2);
+	t.run(60);
+	std::printf("load: one drive bogie stands at x %.1f, %s\n", t.g(loco).pose.x, note().c_str());
+	const double stuck = t.g(loco).pose.x; // it ran at the hill, so it comes some way up; from there it can't start again
+	t.press(1, false, 5);
+	t.run(5);
+	CHECK_MSG(t.speed(loco) == 0 && stuck < 52 && t.g(loco).pose.x - stuck < 0.1 && note() == "nordic_trains.hud.too_heavy", note());
+	for (const SubgridCoupler &c : std::vector<SubgridCoupler>(t.g(loco).couplers))
+		if (c.name == "b2") t.click(c.other, 0, 0, 0, "bogie_wheel_l", "drive_bogie");
+	t.press(1, false, 2);
+	t.run(60);
+	std::printf("load: two stand at x %.1f, %s\n", t.g(loco).pose.x, note().c_str());
+	CHECK(t.g(loco).pose.x > 52);
+	// Survival: nothing in the box, then two pieces of coal.
+	t.look(0, false);
+	t.press(-1);
+	t.run(2);
+	CHECK_MSG(t.speed(loco) == 0 && note() == "nordic_trains.hud.no_fuel", note());
+	t.access->set_block({ 2, 2, 2, loco }, "nordic_trains:fuel_box");
+	t.box["base:coal"] = 2;
+	t.run(0.2);
+	const double x0 = t.g(loco).pose.x;
+	t.press(-1);
+	t.run(5);
+	CHECK_MSG(t.box["base:coal"] == 1 && t.g(loco).pose.x < x0 - 5, std::to_string(t.box["base:coal"]));
+	CHECK(t.hud["load"].get_string("text") == "nordic_trains.hud.load");
+	for (int i = 0; i < 8; i++) {
+		t.press(i % 2 ? -1 : 1, false, 5);
+		t.run(40);
+	}
+	CHECK_MSG(t.box["base:coal"] == 0 && note() == "nordic_trains.hud.no_fuel", std::to_string(t.box["base:coal"]) + " " + note() + " " + std::to_string(t.g(loco).pose.x));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
+	test_load(argv[1]);
 	test_directions(argv[1]);
 	test_meet(argv[1]);
 	test_loop(argv[1]);

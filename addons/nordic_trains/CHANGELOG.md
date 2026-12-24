@@ -1,5 +1,12 @@
 # Nordic Trains
 
+## 0.5.0
+- **Vekt:** alt du bygger på vognene veier. Et tungt tog starter saktere og trenger lenger vei for å stoppe. Et tomt understell på 15 blokker veier ca. 30 tonn, og en vanlig blokk 1,5 tonn. Det som ligger i kister, veier ikke.
+- **Trekkraft:** hver drivboggi drar likt, og over 29 km/t er det motoren som setter grensen. I bakker mister et tungt tog fart, og er det for tungt, stopper det og HUD-en sier fra. Én drivboggi klarer ca. 200 tonn i den bratteste bakken (1:10) og ca. 390 tonn i 1:20.
+- **Brenselkasse** (ny blokk, 9 plasser): bygg den på en av vognene og legg i kull, stokker, planker eller kvist. En kull går ca. 320 blokker i toppfart med to drivboggier. Tomt for brensel: toget ruller til det står. I kreativ kjører toget uten brensel.
+- HUD-en viser vekta, og hvor mange minutter brenselet varer på fullt pådrag.
+- **Rettet:** beskjeden om hvorfor toget står (sporet slutter, noe i veien) forsvant etter et halvt sekund. Nå står den til du gir pådrag igjen.
+
 ## 0.4.0
 - Krever core 0.95.0 (API 1.206).
 - **Hjulene snurrer** etter farten, og den veien toget går. Høyst 24 boggier samtidig; de andre viser hjulene uten snurring.

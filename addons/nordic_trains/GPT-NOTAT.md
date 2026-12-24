@@ -10,6 +10,7 @@
 | `src/cars.lua` | Sette ut vogn og boggier, drivboggi, ta opp vogn og spor, oversikt over et helt tog. |
 | `src/couple.lua` | Klikk på koblingsbjelken, automatisk kobling, sporvekselnøkkel. |
 | `src/effects.lua` | Hjul, lyd og eksos: `fx.set` på boggiene og eksosrørene, regnet ut på nytt to ganger i sekundet for togene i drift. |
+| `src/power.lua` | Vekt, trekkraft i bakker, bremser og brensel. Alle tallene som skal balanseres, står øverst. |
 | `src/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 10 s etter at motoren er bygd): skjøt, veksel, kobling, rygging, opptak og full fart rundt en sløyfe. |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
@@ -25,6 +26,9 @@
 - En addon har høyst 32 `fx.set`: 24 går til boggier og 8 til eksosrør. Boggier i ro gir fra seg plassen først.
 - `tools/lag_effekter.py <terranovix>` lager hjulmodellen og lydene med kode. `wheelset.glb` må dekke blokkhjulene i `blocks.lua`.
 
-**Ikke laget ennå:** vekt og drivstoff, signaler, stasjoner, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
+- Vekta er `subgrids.body(id, { gravity = false })` som gir massen og slås av igjen med en gang. En tom tabell avvises. Egne blokker har `density` 250, ellers er bare dekket på 15 blokker over 110 tonn. Vekta leses når toget starter eller kobles om, ikke mens det kjører.
+- Testene kjører i kreativ (`look(yaw, false)` er survival). Kistene om bord bor på den interne serveren (`main._host.game.containers_net`).
+
+**Ikke laget ennå:** vekt på innholdet i kister, signaler, stasjoner, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
 
 **Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

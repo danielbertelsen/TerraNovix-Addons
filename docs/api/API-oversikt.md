@@ -42,6 +42,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Huler fra addons | [[docs/Huler-fra-addons\|Huler fra addons]] | 1.45, 1.108, 1.199 | `worldgen_caves`, `cave_lakes`, `cave_decor`, `cave_structures`, `cave_looks` | F08 |
 | Underjordiske steder | [[docs/Underjordiske-steder\|Underjordiske steder]] | 1.200 | `worldgen_places` | F08 |
 | Bergarter | [[docs/Bergarter\|Bergarter]] | 1.202 | `worldgen_rocks` | F08 |
+| Landskapet i «Ny generator» (elver, fjell, landmasse …) i `terrain_profile` | [[docs/Terrengprofil\|Terrengprofil]] | 1.207 | `worldgen_landscape` | F08 |
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
 | Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86, 1.118 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen` | F07, F49 |
@@ -412,6 +413,7 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.203 | Tog i svinger: dreid boks for `subgrids.follow` og koblede vogner, `keep_facing`, `path_keep_facing` ([[docs/Kjoretoyfysikk\|Kjøretøyfysikk]]) |
 | 1.204 | Blokker om bord på kjøretøy: `frame` i `block_used` og `item_used`, `containers.*` i kjøretøy, retning på blokker som bygges; `vehicle_blocks` (punkt 545, 546, 548, [[docs/Subgrids\|Subgrids]]) |
 | 1.206 | `fx.set` og `fx.play` på et kjøretøy vises for alle og følger det; `vehicle_fx` (punkt 544, [[docs/Effekter-fra-addons\|Effekter fra addons]]) |
+| 1.207 | Landskapet i «Ny generator» i `terrain_profile`: `biomes.size`, `land.size`, `land.hills`, `mountains.amount`, `rivers.amount`, `rivers.falls`, `lakes.amount`, `coast.fjords`, `coast.sea`; `worldgen_landscape` (punkt 510, [[docs/Terrengprofil\|Terrengprofil]]) |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

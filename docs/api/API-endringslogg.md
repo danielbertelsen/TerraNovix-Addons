@@ -4,6 +4,9 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.208 (2026-12-24, punkt 462: lamper og pilarer på hovedveier)
+- `lamp`, `lamp_post`, `lamp_every`, `lamp_height`, `lamp_side`, `pier` og `pier_every` på en vei virker nå også når veien har `"network": true` ([[docs/Veier|Veier]]). Pilarer står bare under dekke over tørre senkninger, aldri i vann. Core 0.104.0. Ingen brudd. Test: `native/bench/road_map_test.cpp`.
+
 ## 1.207 (2026-12-23, punkt 510: landskapet i «Ny generator»)
 - Nye tall i `terrain_profile`, bare for `base:regions`: `biomes.size`, `land.size`, `land.hills`, `mountains.amount`, `rivers.amount`, `rivers.falls`, `lakes.amount`, `coast.fjords` og `coast.sea` ([[docs/Terrengprofil|Terrengprofil]]). Alle er 1 som standard, og da er verdenen den samme som før.
 - Spilleren velger det samme i fanen **Landskap** i «Opprett verden» ([[docs/Opprett verden|Opprett verden]]). Valget ganges med tallet addonene har satt.

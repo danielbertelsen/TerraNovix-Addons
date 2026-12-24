@@ -15,6 +15,7 @@
 | `src/cargo.lua` | Lasteramper, luker, og væskeutgavene med Nordic Logistics (valgfri). Går én gang i sekundet når det finnes ramper. |
 | `src/stations.lua` | Stasjonsskiltene: navn, vindu og punktet på sporet. |
 | `src/auto.lua` | Kjørecomputeren: vindu, valg av vei, sporveksler og pådrag for tog uten fører. Farten styres fortsatt av `drive.lua`. |
+| `src/electric.lua` | Matestasjonene (multiblokk med 22 kV-klemme på toppen): hvilket spor de når, og energien togene tar fra dem. |
 | `src/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 10 s etter at motoren er bygd): skjøt, veksel, kobling, rygging, opptak og full fart rundt en sløyfe. |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
@@ -38,7 +39,10 @@
 - Et tog uten fører langt fra spillere må holde chunkene selv (`tnx.chunks.hold`), ellers sier `follow` `not_loaded` og toget står. Budsjettet er 64 chunker for hele addonen.
 - `Route.plan` snur ikke underveis. Veksler med mer enn to veier videre støttes ikke av computeren.
 - Veggene er samme grå tekstur med `tint` per farge (`B.PAINT` i `blocks.lua`): en ny farge er én linje i tabellen, navn i `lang` og ingen ny tekstur.
+- Registrer aldri blokker i en `pairs()`-løkke: rekkefølgen må være lik hos server og klient, ellers får ingen koblet seg til. `test_order` sjekker det.
+- Mateskapet er kontrolleren i en multiblokk og et lager i `tnx:power` med port bare opp, og virker bare når stasjonen er formet. Hele delen finnes bare når Nordic Power er lastet. Toget tar energi ved å skrive `level` i `tnx:grid_node`. Nivået huskes i `tnx.data`, for `grid.info` er `nil` i ulastet land.
+- `tests/kjor_tester.sh` kjører testen i fire deler samtidig. Godot-testen bruker også `nordic_power`.
 
-**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, strøm (kjøreledning), vogner på dimensjoner utenom hovedverdenen.
+**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
 
 **Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

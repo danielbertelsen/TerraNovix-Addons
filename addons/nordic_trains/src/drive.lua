@@ -8,6 +8,7 @@ local E = require("effects")
 local P = require("power")
 local S = require("signals")
 local A = require("auto")
+local L = require("electric")
 local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
 local ROLL = 0.4                       -- blokker/s² når toget ruller uten pådrag
@@ -52,16 +53,30 @@ local function show_load(t)
   local p = t.player and C.player(t.player)
   if not p then return end
   local free = p.mode == "creative"
-  tnx.hud.set(t.player, "load", { anchor = "bottom_right", text = "nordic_trains.hud." .. (free and "weight" or "load"),
-    args = { tons = math.floor(t.load.mass + 0.5), minutes = free and 0 or P.minutes(t.load, t.drives, TOP) } })
+  local loc = t.load.electric and not free and Route.locate(t.id, tnx.subgrids.get(t.id))
+  local percent = loc and L.percent(loc) or 0
+  tnx.hud.set(t.player, "load", { anchor = "bottom_right", text = "nordic_trains.hud." .. (free and "weight" or t.load.electric and "electric" or "load"),
+    args = { tons = math.floor(t.load.mass + 0.5), minutes = free and 0 or P.minutes(t.load, t.drives, TOP), percent = percent } })
 end
 
--- Ett steg med pådrag: brenner brensel og gir farten toget klarer. 0 når det står fast, med grunnen.
-local function engine(t, v, grade)
+-- Strøm fra skinnene om toget har elmotor, ellers brensel fra kassene.
+local function feed(id, g, t, v, grade)
   local p = t.player and C.player(t.player)
-  if not (t.auto and t.auto.free or p and p.mode == "creative") and not P.burn(t.load, t.drives, math.abs(t.notch), TICK) then
+  t.live = t.load.electric
+  if t.auto and t.auto.free or p and p.mode == "creative" then return true end
+  local loc = t.live and Route.locate(id, g)
+  if loc and L.draw(loc, P.work(t.load, t.drives, v, v - (t.v or v), grade, TICK)) then return true end
+  t.live = nil
+  return P.burn(t.load, t.drives, math.abs(t.notch), TICK)
+end
+
+-- Ett steg med pådrag: bruker strøm eller brensel og gir farten toget klarer. 0 når det står fast, med grunnen.
+local function engine(id, g, t, v, grade)
+  local fed = feed(id, g, t, v, grade)
+  t.v = v
+  if not fed then
     t.notch = 0
-    return 0, "no_fuel"
+    return 0, t.load.electric and "no_power" or "no_fuel"
   end
   local most, accel = P.pull(t.load, t.drives, v, grade)
   return most, most == 0 and "too_heavy" or nil, accel
@@ -142,7 +157,7 @@ local function run(id, t)
   end
   local up = tnx.paths.at(r.path, at + t.dir * t.ahead).y - tnx.paths.at(r.path, at - t.dir * t.behind).y
   local most, why, accel = 0, nil, nil
-  if t.notch ~= 0 then most, why, accel = engine(t, v, up / (t.ahead + t.behind)) end
+  if t.notch ~= 0 then most, why, accel = engine(id, g, t, v, up / (t.ahead + t.behind)) end
   if t.ticks % 10 == 0 or t.told ~= why then show_load(t) end
   t.ticks, t.told = t.ticks + 1, why
   if why and v < 0.05 then
@@ -172,12 +187,14 @@ function A.switched()
 end
 
 function K.changed()
+  L.changed()
   S.changed()
   A.switched()
   for _, t in pairs(trains) do t.trip = nil end
   run_all()
 end
 tnx.on("curve_placed", K.changed)
+C.track_gone = K.changed
 
 local function start_clock()
   tnx.timers.cancel("trains")
@@ -213,7 +230,7 @@ function A.busy(id)
 end
 
 function A.start(id, plan)
-  trains[id] = { auto = plan, notch = 0, face = 1, dir = 1, brake = false, ticks = 0 }
+  trains[id] = { id = id, auto = plan, notch = 0, face = 1, dir = 1, brake = false, ticks = 0 }
   start_clock()
 end
 
@@ -230,7 +247,7 @@ tnx.on("block_used", function(e)
   local r = tnx.seats.sit("player:" .. e.player, { x = e.x, y = e.y, z = e.z, frame = e.frame },
     { offset = { 0.5 - 0.15 * way[1], 0.4, 0.5 - 0.15 * way[2] }, tag = "driver" })
   if not r.ok then return C.say(e.player, "seat.taken") end
-  trains[e.frame] = { player = e.player, notch = 0, face = way[1] < 0 and -1 or 1, dir = 1, brake = false, ticks = 0 }
+  trains[e.frame] = { id = e.frame, player = e.player, notch = 0, face = way[1] < 0 and -1 or 1, dir = 1, brake = false, ticks = 0 }
   local t, train = trains[e.frame], C.train(e.frame)
   t.load, t.drives = P.weigh(train), train.drives
   show(t, 0)

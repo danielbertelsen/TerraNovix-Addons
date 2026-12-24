@@ -1,7 +1,7 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_trains:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer", CABINET = M .. "feeder_cabinet", HOUSING = M .. "feeder_housing", ELECTRIC = M .. "electric_motor" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -34,11 +34,21 @@ block("exhaust", "exhaust", { { 0.3, 0, 0.3, 0.7, 0.85, 0.7 }, { 0.22, 0.85, 0.2
 block("station", "station", { { 0.44, 0, 0.44, 0.56, 0.4, 0.56 }, { 0, 0.4, 0.42, 1, 1, 0.58 } }, { category = M .. "trains", rotates = true, interact = "mod" })
 block("train_computer", "train_computer", nil, { category = M .. "trains", rotates = true, interact = "mod", textures = { all = M .. "frame", front = M .. "train_computer" } })
 
+-- Strøm (electric.lua): matestasjonen står ved sporet, elmotoren om bord. Klemma på taket er fra Nordic Power.
+B.POWERED = tnx.mods.is_loaded("nordic_power")
+if B.POWERED then
+  block("feeder_cabinet", "feeder_cabinet", nil, { category = M .. "trains", interact = "mod" })
+  block("feeder_housing", "feeder_housing", nil, { category = M .. "trains" })
+  block("electric_motor", "electric_motor", nil, { category = M .. "trains" })
+end
+
 -- Tynne vegger: plata står i ytterkanten av blokka, på den siden spilleren ser mot, så rommet inni mister ikke en hel blokk.
 -- Hjørnet har plater foran og til høyre. Fargen er en `tint` over den samme grå teksturen.
 local THIN = 0.12
 B.PAINT = { "red", "green", "cream" }
-for name, color in pairs({ red = "#a8382c", green = "#2f5d46", cream = "#e6d9b4" }) do
+local COLORS = { red = "#a8382c", green = "#2f5d46", cream = "#e6d9b4" }
+for _, name in ipairs(B.PAINT) do
+  local color = COLORS[name]
   local wall = { transparent = "none", textures = { all = M .. "wagon_wall" }, tint = color }
   local plate = { category = M .. "trains", rotates = true, place = "face_away", color = color, tint = color }
   block("wagon_wall_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 } }, plate)

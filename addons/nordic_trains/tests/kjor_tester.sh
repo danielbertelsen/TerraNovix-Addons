@@ -9,4 +9,8 @@ LIB=${UT:-/tmp/tnt_kjerne}
 [ -f "$LIB/libkjerne.a" ] || UT="$LIB" BEHOLD=1 bash "$CORE/tools/kjernetester.sh" curve_rail_test
 cd "$CORE/native"
 g++ -std=c++17 -O1 -DTNX_BENCH -Isrc -Ilua -Ibench "$HERE/trains_test.cpp" "$LIB/libkjerne.a" -lpthread -o "$LIB/trains_test"
-"$LIB/trains_test" "$HERE/../src"
+OUT=$(mktemp -d)
+for part in 1 2 3 4; do ("$LIB/trains_test" "$HERE/../src" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
+wait
+cat "$OUT"/[1-4]
+! ls "$OUT"/*.feil >/dev/null 2>&1

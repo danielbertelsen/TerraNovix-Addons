@@ -33,4 +33,9 @@ for _, c in ipairs(require("blocks").PAINT) do
   r("wagon_door_" .. c, { { "base:iron_ingot", 2 }, { "base:glass", 1 } })
 end
 r("wagon_roof", { { "base:iron_ingot", 1 } }, 8)
+if require("blocks").POWERED then
+  r("feeder_cabinet", { { "base:iron_ingot", 6 }, { "base:copper_ingot", 8 } })
+  r("feeder_housing", { { "base:iron_ingot", 2 } }, 2)
+  r("electric_motor", { { "base:iron_ingot", 6 }, { "base:copper_ingot", 10 }, { "base:gold_ingot", 1 } })
+end
 r("driver_seat", { { "base:iron_ingot", 3 }, { "#base:planks", 3 }, { "base:copper_ingot", 1 } })

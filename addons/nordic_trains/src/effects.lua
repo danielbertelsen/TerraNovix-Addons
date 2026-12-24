@@ -69,7 +69,7 @@ function E.show(trains)
   now = now + 1
   local sound, smoke, smokes = {}, {}, 0
   for _, t in pairs(trains) do
-    local engine = t.drives and t.drives > 0
+    local engine = t.drives and t.drives > 0 and not t.live -- på strøm høres og ryker det ikke
     for _, car in ipairs(t.cars or {}) do
       for i, b in ipairs(C.bogies(car)) do
         if wheels[b] or room() then
@@ -79,7 +79,7 @@ function E.show(trains)
         end
       end
     end
-    if t.drives and t.drives > 0 then
+    if t.drives and t.drives > 0 and not t.live then
       if not t.pipes or now % 10 == 0 or t.pipes_of ~= #t.cars then t.pipes, t.pipes_of = exhausts(t.cars), #t.cars end
       for _, p in ipairs(t.pipes) do
         if smokes < SMOKES then

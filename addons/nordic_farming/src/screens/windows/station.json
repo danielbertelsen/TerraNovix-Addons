@@ -1,0 +1,44 @@
+{
+  "format": 2,
+  "root": { "type": "vbox", "gap": 10, "children": [
+    { "type": "hbox", "gap": 10, "children": [
+      { "type": "part", "part": "title", "expand": "h" },
+      { "type": "part", "part": "close" }
+    ] },
+    { "type": "rule", "color": "accent:0.35", "thickness": 2 },
+    { "type": "hbox", "gap": 20, "children": [
+      { "type": "vbox", "gap": 6, "size": [270, 0], "children": [
+        { "type": "widget", "widget": "lab_recipes" },
+        { "type": "widget", "widget": "recipes" }
+      ] },
+      { "type": "vbox", "gap": 8, "expand": "h", "children": [
+        { "type": "widget", "widget": "art" },
+        { "type": "widget", "widget": "state" },
+        { "type": "hbox", "gap": 6, "children": [
+          { "type": "widget", "widget": "lab_needs" },
+          { "type": "widget", "widget": "need_1" },
+          { "type": "widget", "widget": "need_2" },
+          { "type": "widget", "widget": "need_3" },
+          { "type": "widget", "widget": "need_4" },
+          { "type": "widget", "widget": "need_5" },
+          { "type": "widget", "widget": "note", "wrap": true, "expand": "h", "align_v": "center" }
+        ] },
+        { "type": "hbox", "gap": 14, "children": [
+          { "type": "vbox", "gap": 4, "children": [
+            { "type": "widget", "widget": "lab_in" },
+            { "type": "widget", "widget": "input" }
+          ] },
+          { "type": "label", "text": "→", "font_size": 34, "color": "accent_light", "align_v": "center" },
+          { "type": "vbox", "gap": 4, "children": [
+            { "type": "widget", "widget": "lab_out" },
+            { "type": "widget", "widget": "output" }
+          ] }
+        ] }
+      ] }
+    ] },
+    { "type": "rule", "color": "accent:0.35", "thickness": 2 },
+    { "type": "widget", "widget": "lab_bag" },
+    { "type": "widget", "widget": "bag", "align_h": "center" },
+    { "type": "part", "part": "rest" }
+  ] }
+}

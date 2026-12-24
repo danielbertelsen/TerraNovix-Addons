@@ -1,0 +1,26 @@
+{
+  "format": 2,
+  "root": { "type": "vbox", "gap": 10, "children": [
+    { "type": "hbox", "gap": 10, "children": [
+      { "type": "part", "part": "title", "expand": "h" },
+      { "type": "part", "part": "close" }
+    ] },
+    { "type": "rule", "color": "accent:0.35", "thickness": 2 },
+    { "type": "hbox", "gap": 22, "children": [
+      { "type": "widget", "widget": "art" },
+      { "type": "vbox", "gap": 10, "expand": "h", "children": [
+        { "type": "widget", "widget": "state", "wrap": true },
+        { "type": "widget", "widget": "flowers" },
+        { "type": "widget", "widget": "hint", "wrap": true },
+        { "type": "widget", "widget": "swarm", "align_h": "start" },
+        { "type": "spacer", "expand": "v" },
+        { "type": "widget", "widget": "lab_out" },
+        { "type": "widget", "widget": "output" }
+      ] }
+    ] },
+    { "type": "rule", "color": "accent:0.35", "thickness": 2 },
+    { "type": "widget", "widget": "lab_bag" },
+    { "type": "widget", "widget": "bag", "align_h": "center" },
+    { "type": "part", "part": "rest" }
+  ] }
+}

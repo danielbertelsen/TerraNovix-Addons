@@ -92,8 +92,8 @@ for fid, en, nb, _ in FISH:
     tags["nordic_farming:raw_fish"].append(M + fid)
     tags["nordic_farming:cooked_fish"] += [M + "cooked_" + fid, M + "smoked_" + fid]
     recipes.append({"id": M + "cook_" + fid, "type": "smelting", "input": M + fid, "time": 8, "result": {"item": M + "cooked_" + fid}})
-    recipes.append({"id": M + "smoke_" + fid, "type": "process", "station": M + "smokehouse", "needs": ["smoking"], "time": 20,
-                    "ingredients": [M + fid, "#base:fuel_wood"], "result": {"item": M + "smoked_" + fid}})
+    recipes.append({"id": M + "smoke_" + fid, "type": "process", "station": M + "smokehouse", "time": 20,
+                    "ingredients": [M + fid, "#nordic_farming:smoking_wood"], "result": {"item": M + "smoked_" + fid}})
 
 # ---- mat og mel
 def item(id_, en, nb, **kw):
@@ -105,10 +105,10 @@ def item(id_, en, nb, **kw):
 for g, en, nb in (("barley", "Barley", "bygg"), ("rye", "Rye", "rug"), ("oats", "Oat", "havre")):
     flour = "oat_flour" if g == "oats" else g + "_flour"
     item(flour, f"{en} flour", f"{nb.capitalize()}mel", color="#e4d8b8")
-    recipes.append({"id": M + "mill_" + flour, "type": "process", "station": M + "quern", "needs": ["milling"], "time": 3,
+    recipes.append({"id": M + "mill_" + flour, "type": "process", "station": M + "quern", "time": 3,
                     "ingredients": [M + g], "result": {"item": M + flour, "count": 1}})
 item("wheat_flour", "Wheat flour", "Hvetemel", color="#f0e8d0")
-recipes.append({"id": M + "mill_wheat_flour", "type": "process", "station": M + "quern", "needs": ["milling"], "time": 3,
+recipes.append({"id": M + "mill_wheat_flour", "type": "process", "station": M + "quern", "time": 3,
                 "ingredients": ["base:wheat"], "result": {"item": M + "wheat_flour"}})
 for d_, en, nb, fl, food in (("rye", "Rye bread", "Rugbrød", "rye_flour", 7), ("barley", "Barley bread", "Byggbrød", "barley_flour", 5),
                              ("wheat", "Wheat bread", "Hvetebrød", "wheat_flour", 6)):
@@ -132,11 +132,11 @@ for sid, en, nb, food, ing in (
     ("pea_soup", "Pea soup", "Ertesuppe", 7, [(M + "pea", 2), (M + "onion", 1)]),
 ):
     item(sid, en, nb, category="food", food=food, stack=16, color="#c8a060", leftover=M + "bowl")
-    recipes.append({"id": M + "cook_" + sid, "type": "process", "station": M + "kitchen", "needs": ["cooking"], "time": 6,
+    recipes.append({"id": M + "cook_" + sid, "type": "process", "station": M + "kitchen", "time": 6,
                     "ingredients": [{"item": i, "count": c} for i, c in ing] + [M + "bowl"], "result": {"item": M + sid}})
 item("smoked_meat", "Smoked meat", "Røkt kjøtt", category="food", food=10, color="#8a4a2a")
-recipes.append({"id": M + "smoke_meat", "type": "process", "station": M + "smokehouse", "needs": ["smoking"], "time": 20,
-                "ingredients": ["base:raw_meat", "#base:fuel_wood"], "result": {"item": M + "smoked_meat"}})
+recipes.append({"id": M + "smoke_meat", "type": "process", "station": M + "smokehouse", "time": 20,
+                "ingredients": ["base:raw_meat", "#nordic_farming:smoking_wood"], "result": {"item": M + "smoked_meat"}})
 
 # ---- lin og fiskestang, hakke
 item("linen_thread", "Linen thread", "Lintråd", color="#d8d0b0")
@@ -168,22 +168,55 @@ MIX = {"orange": ("red", "yellow"), "green": ("yellow", "blue"), "lime": ("green
 for c, (a, b) in MIX.items():
     recipes.append({"id": M + "mix_dye_" + c, "type": "process", "ingredients": [D(a), D(b)], "result": {"item": D(c), "count": 2}})
 
-# ---- stasjoner (blokker)
-STAT = [("quern", "Quern", "Håndkvern", "milling", "#8a8a84", "base:stone"),
-        ("kitchen", "Kitchen hearth", "Kjøkkenkjel", "cooking", "#3a3a3e", "base:iron_ingot"),
-        ("smokehouse", "Smokehouse", "Røykeovn", "smoking", "#6a4a32", "base:oak_planks")]
-stations = []
-for sid, en, nb, prov, col, tex in STAT:
+# ---- bier: bikube, voks, honning. Selve kuba er en maskin (src/bees.lua).
+FLOWERS = [M + c + "_" + str(n) for c in ("pea", "flax", "woad", "madder", "weld", "potato", "cabbage") for n in (2, 3)]
+tags["nordic_farming:bee_flowers"] = FLOWERS + ["base:berry_bush_bloom"]  # Nordic Biomes sine blomster legges til i bees.lua
+item("bee_swarm", "Bee swarm", "Bisverm", stack=16, color="#d8a020")
+item("honeycomb", "Honeycomb", "Vokskake", color="#e0a030")
+item("honey", "Honey", "Honning", category="food", food=3, color="#e8a020")
+item("beeswax", "Beeswax", "Bivoks", color="#e8d070")
+tags["nordic_farming:beeswax"] = [M + "beeswax"]
+item("honey_cake_dough", "Honey cake dough", "Honningkakedeig", color="#c89a58")
+item("honey_cake", "Honey cake", "Honningkake", category="food", food=8, color="#a8642a")
+blocks.append({"id": M + "beehive", "shape": "boxes", "shape_full": "base:oak_planks", "hardness": 1.5, "tool": "axe", "category": M + "farming",
+               "sound": "wood", "color": "#c89a50", "flammable": 20, "burn": 5,
+               "boxes": [[0.1, 0, 0.1, 0.22, 0.15, 0.22], [0.78, 0, 0.1, 0.9, 0.15, 0.22], [0.1, 0, 0.78, 0.22, 0.15, 0.9], [0.78, 0, 0.78, 0.9, 0.15, 0.9],
+                         [0.08, 0.15, 0.08, 0.92, 0.85, 0.92], [0.02, 0.85, 0.02, 0.98, 0.97, 0.98]],
+               "textures": {"side": M + "beehive_side", "top": M + "beehive_top", "bottom": M + "beehive_top"}})
+tr("block.nordic_farming.beehive", "Beehive", "Bikube")
+blocks.append({"id": M + "beeswax_candle", "shape": "boxes", "shape_full": "base:oak_planks", "hardness": 0.0, "category": M + "farming", "sound": "wood",
+               "color": "#e8d070", "light": 12, "emissive": 1, "boxes": [[0.4, 0, 0.4, 0.6, 0.45, 0.6], [0.47, 0.45, 0.47, 0.53, 0.55, 0.53]],
+               "textures": {"all": M + "beeswax_candle"}})
+tr("block.nordic_farming.beeswax_candle", "Beeswax candle", "Bivokslys")
+recipes += [
+    {"id": M + "beehive", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}, {"item": M + "linen_thread", "count": 2}], "result": {"item": M + "beehive"}},
+    {"id": M + "strain_honey", "type": "process", "station": M + "kitchen", "time": 8, "ingredients": [M + "honeycomb"], "result": {"item": M + "honey"}, "extra": {M + "beeswax": 1}},
+    {"id": M + "honey_cake_dough", "type": "process", "ingredients": [{"item": M + "rye_flour", "count": 2}, M + "honey"], "result": {"item": M + "honey_cake_dough"}},
+    {"id": M + "bake_honey_cake", "type": "smelting", "input": M + "honey_cake_dough", "time": 8, "result": {"item": M + "honey_cake"}},
+    {"id": M + "beeswax_candle", "type": "process", "ingredients": [M + "beeswax", M + "linen_thread"], "result": {"item": M + "beeswax_candle", "count": 2}},
+]
+
+# En maskinbuffer ser ikke medlemmene basen selv har i merkelappene sine, bare det addoner la til (core), så basens tre står her.
+tags["nordic_farming:smoking_wood"] = ["#base:logs", "#base:planks", "base:stick"] + [
+    f"base:{t}_{k}" for t in ("oak", "spruce", "birch", "pine") for k in ("log", "planks")]
+
+# ---- stasjoner (blokker): maskiner med eget vindu (src/machines.lua). Oppskriftene deres havner i data.lua, ikke i recipes.json.
+STAT = [("quern", "Quern", "Håndkvern", "#8a8a84", "base:stone"),
+        ("kitchen", "Kitchen hearth", "Kjøkkenkjel", "#3a3a3e", "base:iron_ingot"),
+        ("smokehouse", "Smokehouse", "Røykeovn", "#6a4a32", "base:oak_planks")]
+for sid, en, nb, col, tex in STAT:
     blocks.append({"id": M + sid, "shape": "cube", "hardness": 2.0, "tool": "pickaxe" if sid != "smokehouse" else "axe", "category": M + "farming",
                    "sound": "stone" if sid != "smokehouse" else "wood", "color": col, "textures": {"all": f"{M}{sid}"}})
     tr(f"block.nordic_farming.{sid}", en, nb)
-    tr(f"station.nordic_farming.{sid}", en, nb)
-    stations.append({"id": M + sid, "block": M + sid, "tier": 1, "provides": [prov], "radius": 4, "max_modules": 4})
 recipes += [
     {"id": M + "quern", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:building_stone", "count": 4}, "base:stick"], "result": {"item": M + "quern"}},
     {"id": M + "kitchen", "type": "process", "station": "base:workbench", "ingredients": ["base:furnace", {"item": "base:iron_ingot", "count": 2}], "result": {"item": M + "kitchen"}},
     {"id": M + "smokehouse", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}, "base:furnace"], "result": {"item": M + "smokehouse"}},
 ]
+
+STATION_IDS = {M + s[0] for s in STAT}
+machine_recipes = [r for r in recipes if r.get("station") in STATION_IDS]
+recipes = [r for r in recipes if r.get("station") not in STATION_IDS]
 
 # ---- skrivning
 (SRC / "blocks.json").write_text(json.dumps({"blocks": blocks}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -192,7 +225,6 @@ recipes += [
     "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM ", " S ", " S "]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "recipes.json").write_text(json.dumps({"recipes": recipes}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "tags.json").write_text(json.dumps({"tags": tags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-(SRC / "stations.json").write_text(json.dumps({"format": 1, "stations": stations}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "categories.json").write_text(json.dumps({"categories": [{"id": M + "farming", "icon": M + "potato", "order": 77}]}, indent=2) + "\n", encoding="utf-8")
 EN.update(json.loads((SRC.parent / "tools" / "lang_extra_en.json").read_text(encoding="utf-8")))
 NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(encoding="utf-8")))
@@ -207,6 +239,13 @@ for f in FISH:
 lua += "  },\n  wild = {\n"
 for w in tags["nordic_farming:wild_seeds"]:
     lua += '    "%s",\n' % w
+lua += "  },\n  recipes = {\n"
+for r in machine_recipes:
+    ing = [(i, 1) if isinstance(i, str) else (i["item"], i["count"]) for i in r["ingredients"]]
+    out = {r["result"]["item"]: r["result"].get("count", 1), **r.get("extra", {})}
+    lua += '    { id = "%s", station = "%s", item = "%s", time = %d, inputs = { %s }, outputs = { %s } },\n' % (
+        r["id"].split(":")[1], r["station"].split(":")[1], r["result"]["item"], r["time"],
+        ", ".join('{ "%s", %d }' % i for i in ing), ", ".join('["%s"] = %d' % o for o in out.items()))
 lua += "  },\n}\n"
 (SRC / "data.lua").write_text(lua, encoding="utf-8")
 
@@ -261,10 +300,37 @@ for it_ in items:
     if any(n == f[0] or n.endswith("_" + f[0]) for f in FISH):
         blob(n, it_["color"], "fish"); continue
     blob(n, it_.get("color", "#c8a060"), "round")
-for sid, en, nb, prov, col, tex in STAT:
+for sid, en, nb, col, tex in STAT:
+    if (SRC / "textures" / "nordic_farming" / "blocks" / (sid + ".png")).exists(): continue
     im = Image.new("RGBA", (16, 16), hexrgb(col) + (255,)); px = im.load()
     for y in range(16):
         for x in range(16):
             px[x, y] = shade(hexrgb(col), 0.8 + 0.3 * rng.random()) + (255,)
     save("blocks", sid, im)
+
+
+def paint(sub, name, rows, colors):
+    """16x16 av tekstrader; hvert tegn er en farge i `colors`, mellomrom er gjennomsiktig."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); px = im.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != " ":
+                px[x, y] = shade(hexrgb(colors[ch]), 0.92 + 0.16 * rng.random()) + (255,)
+    save(sub, name, im)
+
+
+WOOD = {"p": "#c89a50", "d": "#8a6230", "l": "#dcb468", "k": "#1c120a", "y": "#f0b828"}
+paint("blocks", "beehive_side", ["d" * 16] + ["l" * 16, "p" * 16, "p" * 16, "p" * 16, "d" * 16] + ["l" * 16, "p" * 16, "p" * 16, "p" * 16, "d" * 16]
+      + ["l" * 16, "pppppkkkkkkppppp", "pppppkkykkkppppp", "p" * 16, "d" * 16], WOOD)
+paint("blocks", "beehive_top", ["d" * 16] + (["d" + "l" * 14 + "d"] + ["d" + "p" * 14 + "d"] * 3 + ["d" * 16]) * 3, WOOD)
+paint("blocks", "beeswax_candle", ["y" * 16] * 7 + ["w" * 16] * 9, {"y": "#ffe9a0", "w": "#e8d070"})
+BEE = {"y": "#f0b828", "k": "#2a1a10", "w": "#dfe8f0"}
+paint("", "bee", [""] * 5 + ["     ww ww", "      www", "    kykykyk", "   kykykykyk", "    kykykyk"], BEE)
+paint("items", "bee_swarm", ["", "     ww", "    kyky   ww", "     ky   ykyk", "  ww        ky", " kyky  ww", "  ky  kykyk", "      ykyky", "   ww  kyk  ww", "  kyky     kyky", "   ky   ww  ky", "       kyky", "        ky"], BEE)
+COMB = {"o": "#f0b030", "d": "#a86a18", "h": "#ffd870"}
+paint("items", "honeycomb", ["", "", "   ddd  ddd", "  dhoo ddhood", "  dooo ddoood", "  dooo ddoood", " ddddddddddddd", " hood dhood dho", " oood doood doo", " oood doood doo", "  ddddddddddd", "  dhoo ddhood", "  dooo ddoood", "   ddd  ddd"], COMB)
+JAR = {"b": "#8a5a30", "l": "#a8784a", "h": "#f0a820", "s": "#ffd870"}
+paint("items", "honey", ["", "", "    hhhhhhhh", "   hsshhhhhhh", "   llllllllll", "    bhbbbhbb", "   bbhbbbhbbb", "   bbbbbbhbbb", "   bblbbbbbbb", "   bblbbbbbbb", "   bblbbbbbbb", "   bbbbbbbbbb", "    bbbbbbbb", "     bbbbbb"], JAR)
+paint("items", "beeswax", ["", "", "", "", "    hhhhhhhh", "   hhhhhhhhww", "  hhhhhhhhwww", "  wwwwwwwwwww", "  wwwwwwwwwww", "  wwwwwwwwwd", "  dddddddddd"], {"h": "#f4e494", "w": "#e8d070", "d": "#b89a40"})
+paint("items", "honey_cake", ["", "", "", "     cccccc", "   cchhcchhcc", "  chhcccccchhc", "  cccccccccccc", "  dccccccccccd", "  dddddddddddd", "   dddddddddd"], {"c": "#b8743a", "h": "#f0b030", "d": "#8a4e22"})
 print("ok", len(blocks), "blokker", len(items), "gjenstander", len(recipes), "oppskrifter")

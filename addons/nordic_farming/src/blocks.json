@@ -972,6 +972,105 @@
       ]
     },
     {
+      "id": "nordic_farming:beehive",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "hardness": 1.5,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#c89a50",
+      "flammable": 20,
+      "burn": 5,
+      "boxes": [
+        [
+          0.1,
+          0,
+          0.1,
+          0.22,
+          0.15,
+          0.22
+        ],
+        [
+          0.78,
+          0,
+          0.1,
+          0.9,
+          0.15,
+          0.22
+        ],
+        [
+          0.1,
+          0,
+          0.78,
+          0.22,
+          0.15,
+          0.9
+        ],
+        [
+          0.78,
+          0,
+          0.78,
+          0.9,
+          0.15,
+          0.9
+        ],
+        [
+          0.08,
+          0.15,
+          0.08,
+          0.92,
+          0.85,
+          0.92
+        ],
+        [
+          0.02,
+          0.85,
+          0.02,
+          0.98,
+          0.97,
+          0.98
+        ]
+      ],
+      "textures": {
+        "side": "nordic_farming:beehive_side",
+        "top": "nordic_farming:beehive_top",
+        "bottom": "nordic_farming:beehive_top"
+      }
+    },
+    {
+      "id": "nordic_farming:beeswax_candle",
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "hardness": 0.0,
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#e8d070",
+      "light": 12,
+      "emissive": 1,
+      "boxes": [
+        [
+          0.4,
+          0,
+          0.4,
+          0.6,
+          0.45,
+          0.6
+        ],
+        [
+          0.47,
+          0.45,
+          0.47,
+          0.53,
+          0.55,
+          0.53
+        ]
+      ],
+      "textures": {
+        "all": "nordic_farming:beeswax_candle"
+      }
+    },
+    {
       "id": "nordic_farming:quern",
       "shape": "cube",
       "hardness": 2.0,

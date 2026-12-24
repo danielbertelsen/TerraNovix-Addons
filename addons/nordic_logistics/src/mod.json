@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_logistics",
   "name": "Nordic Logistics",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
   "category": "machines",
   "api": "1.179",

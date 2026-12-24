@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.8.2
+Ferdige teksturer for de sju dyredelene: ben, pels, tøyler, sal, sene, snor og talg. Ingen annen endring.
+
 ## 0.8.1 (punkt 429)
 Ridningen styres nå av motoren (krever core med API 1.186). Ingen endring i base.
 - **Reinen går så lenge du holder inne tasten:** før stoppet den etter ca. ett sekund og svingte ikke med musa. Nå bruker `seats.sit` valget `drive`, så motoren styrer dyret hvert tikk: fram dit du ser, til siden, løp med sprint, snik går av.

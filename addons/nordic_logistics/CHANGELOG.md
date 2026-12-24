@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.6.1
+Ferdige teksturer for væskerør, gassrør og tank. Ingen annen endring.
+
 ## 0.6.0 (krever API 1.179, core 0.57.0)
 Det som går gjennom synes nå (core-punkt 392–396).
 - **Bånd viser de ekte gjenstandene** (`cargo = "item"`): ikonet eller kuben til det som går gjennom, med tetthet etter hvor mye som går, i stedet for fargede kasser.

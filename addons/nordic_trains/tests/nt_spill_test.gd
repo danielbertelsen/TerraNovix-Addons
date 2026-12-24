@@ -133,6 +133,16 @@ func _start() -> void:
 		await _wait(1.0)
 		check("setet vender mot nesa: %s" % world.block_name(maxi(world.subgrid_get_block(car, seat), 0)), world.subgrid_get_block(car, seat) == world.find_block(M + "driver_seat_re"))
 		world.subgrid_set_block(car, Vector3i(2, 2, 2), world.find_block(M + "exhaust"))
+		# I survival går toget på kull fra kassa om bord.
+		var box := Vector3i(3, 2, 2)
+		world.subgrid_set_block(car, box, world.find_block(M + "fuel_box"))
+		await _wait(0.5)
+		var game = main._host.game # kistene og spillmodusen bor på den interne serveren
+		var chest = game.containers_net.containers.get_or_create(box, "chest", car)
+		check("brenselkassa har 9 plasser", chest.inv.size() == 9)
+		chest.inv.add("base:coal", 2)
+		var me: Dictionary = game.server.players()[0]
+		print("  gamemode: ", game.server.commands.run(int(me["cid"]), String(me.get("pid", "")), "gamemode survival"))
 		await _wait(0.5)
 		_aim(car, seat)
 		var action: StringName = root.get_node("Controls").action("place")
@@ -155,6 +165,7 @@ func _start() -> void:
 		await _wait(2.0)
 		print("  spilleren har flyttet seg %.1f blokker" % (player.body.pos.x - x0))
 		check("toget kjører med spilleren i setet", player.body.pos.x - x0 > 8.0)
+		check("motoren har brent kull fra kassa", chest.inv.count("base:coal") == 1)
 		await _shot("5_kjorer", player.body.pos + Vector3(8, 5, 11), player.body.pos)
 	main.queue_free()
 	await process_frame

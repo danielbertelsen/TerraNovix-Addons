@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.207 (2026-12-23, punkt 510: landskapet i «Ny generator»)
+- Nye tall i `terrain_profile`, bare for `base:regions`: `biomes.size`, `land.size`, `land.hills`, `mountains.amount`, `rivers.amount`, `rivers.falls`, `lakes.amount`, `coast.fjords` og `coast.sea` ([[docs/Terrengprofil|Terrengprofil]]). Alle er 1 som standard, og da er verdenen den samme som før.
+- Spilleren velger det samme i fanen **Landskap** i «Opprett verden» ([[docs/Opprett verden|Opprett verden]]). Valget ganges med tallet addonene har satt.
+- Når `mountains.amount` er under 1, blir stempler som er over 150 blokker høye (`hi`), sjeldnere, og ved 0 kommer de ikke.
+- Egenskapen `worldgen_landscape`. Core 0.97.0. Ingen brudd, ingen ny protokoll, regionkartets format uendret. Test: `native/bench/landscape_test.cpp`.
+
 ## 1.206 (2026-12-23, punkt 544: effekter på kjøretøy)
 - **`fx.set` og `fx.play`** med et kjøretøys id som `frame` (`fx.set(id, { x, y, z, frame = togId }, def)`) vises for alle i verdenen kjøretøyet er i, og følger det mens det kjører, dreier og heller. Stedet, `offset`, modeller og skjermer regnes i kjøretøyets egne retninger. Partiklene slippes i verdenen, så røyken blir hengende igjen bak toget. Før ble slike effekter ikke vist. Det samme gjelder effekter på maskiner om bord og `sound.play` med et sted på kjøretøyet ([[docs/Effekter-fra-addons|Effekter fra addons]]).
 - En effekt som er satt på et kjøretøy, blir borte når kjøretøyet er borte, men addonen må fjerne den med `fx.remove`.

@@ -21,6 +21,8 @@ Hvilken enkeltfil som kommer fra hvilket opptak (geit, ulv, småfugl m.fl.) er i
 ## Teksturer og modeller
 Laget av Daniel Bertelsen for prosjektet, med bildegenerator (ChatGPT) og egne skript i `addons/*/tools/`. Ingen tredjeparts tekstur eller modell er kopiert.
 
+Beboerne i Nordic Villages er basens egen spillerfigur (`player.glb` i spillrepoet) med nye farger, laget av `addons/nordic_villages/tools/skins.py`.
+
 ## Ideer (ingen kode, grafikk eller tall kopiert)
 | Navn | Lenke | Lisens | Hva vi lånte |
 |---|---|---|---|

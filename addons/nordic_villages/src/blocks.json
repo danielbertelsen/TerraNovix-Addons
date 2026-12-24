@@ -174,7 +174,11 @@
       "id": "nordic_villages:roof_tile",
       "color": "#994A33",
       "hardness": 1,
-      "tool": "pickaxe"
+      "tool": "pickaxe",
+      "shapes": [
+        "slab",
+        "stair"
+      ]
     },
     {
       "id": "nordic_villages:red_awning_cloth",
@@ -187,6 +191,557 @@
       "color": "#DCBF8A",
       "hardness": 1,
       "drops": "base:wool"
+    },
+    {
+      "id": "nordic_villages:red_boards",
+      "color": "#A03C2C",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "tint": "#a8432f",
+      "textures": {
+        "all": "base:planks_birch"
+      }
+    },
+    {
+      "id": "nordic_villages:ochre_boards",
+      "color": "#C9983C",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "tint": "#d2a044",
+      "textures": {
+        "all": "base:planks_birch"
+      }
+    },
+    {
+      "id": "nordic_villages:tarred_planks",
+      "color": "#3D2C22",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "tint": "#7a5c48",
+      "textures": {
+        "all": "base:planks_birch"
+      }
+    },
+    {
+      "id": "nordic_villages:turf",
+      "color": "#6F9A3F",
+      "hardness": 0.6,
+      "tool": "shovel",
+      "sound": "grass",
+      "shapes": [
+        "slab",
+        "stair"
+      ],
+      "textures": {
+        "all": "base:grass_top"
+      }
+    },
+    {
+      "id": "nordic_villages:window",
+      "color": "#9FD0FF",
+      "hardness": 0.5,
+      "sound": "glass",
+      "shape": "boxes",
+      "rotates": true,
+      "transparent": "blend",
+      "tint": "#bfe0ff70",
+      "textures": {
+        "all": "base:glass"
+      },
+      "boxes": [
+        [
+          0.06,
+          0.06,
+          0.47,
+          0.94,
+          0.94,
+          0.53
+        ],
+        [
+          0,
+          0,
+          0.4,
+          0.08,
+          1,
+          0.6
+        ],
+        [
+          0.92,
+          0,
+          0.4,
+          1,
+          1,
+          0.6
+        ],
+        [
+          0.08,
+          0,
+          0.4,
+          0.92,
+          0.08,
+          0.6
+        ],
+        [
+          0.08,
+          0.92,
+          0.4,
+          0.92,
+          1,
+          0.6
+        ],
+        [
+          0.46,
+          0.08,
+          0.45,
+          0.54,
+          0.92,
+          0.55
+        ],
+        [
+          0.08,
+          0.46,
+          0.45,
+          0.92,
+          0.54,
+          0.55
+        ]
+      ],
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_birch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nordic_villages:table",
+      "color": "#B07A3E",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "boxes": [
+        [
+          0,
+          0.8,
+          0,
+          1,
+          0.94,
+          1
+        ],
+        [
+          0.08,
+          0,
+          0.08,
+          0.2,
+          0.8,
+          0.2
+        ],
+        [
+          0.8,
+          0,
+          0.08,
+          0.92,
+          0.8,
+          0.2
+        ],
+        [
+          0.08,
+          0,
+          0.8,
+          0.2,
+          0.8,
+          0.92
+        ],
+        [
+          0.8,
+          0,
+          0.8,
+          0.92,
+          0.8,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "nordic_villages:shelf",
+      "color": "#A87038",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "textures": {
+        "all": "base:planks_dark"
+      },
+      "boxes": [
+        [
+          0.04,
+          0,
+          0.1,
+          0.12,
+          1,
+          0.9
+        ],
+        [
+          0.88,
+          0,
+          0.1,
+          0.96,
+          1,
+          0.9
+        ],
+        [
+          0.12,
+          0.05,
+          0.12,
+          0.88,
+          0.13,
+          0.88
+        ],
+        [
+          0.12,
+          0.5,
+          0.12,
+          0.88,
+          0.58,
+          0.88
+        ],
+        [
+          0.12,
+          0.92,
+          0.12,
+          0.88,
+          1,
+          0.88
+        ],
+        [
+          0.2,
+          0.13,
+          0.3,
+          0.42,
+          0.4,
+          0.6
+        ],
+        [
+          0.55,
+          0.13,
+          0.35,
+          0.8,
+          0.32,
+          0.7
+        ],
+        [
+          0.25,
+          0.58,
+          0.3,
+          0.7,
+          0.78,
+          0.65
+        ]
+      ],
+      "box_looks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "textures": {
+            "all": "base:clay"
+          }
+        },
+        {
+          "textures": {
+            "all": "base:planks_pale"
+          }
+        },
+        {
+          "textures": {
+            "all": "base:sandstone_side"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nordic_villages:rug",
+      "color": "#A83A3A",
+      "hardness": 0.3,
+      "sound": "grass",
+      "flammable": 30,
+      "shape": "boxes",
+      "textures": {
+        "all": "base:clay"
+      },
+      "tint": "#a83a3a",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "nordic_villages:hanging_lantern",
+      "color": "#E8AC57",
+      "hardness": 1,
+      "light": 13,
+      "emissive": 1,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0.47,
+          0.72,
+          0.47,
+          0.53,
+          1,
+          0.53
+        ],
+        [
+          0.3,
+          0.62,
+          0.3,
+          0.7,
+          0.72,
+          0.7
+        ],
+        [
+          0.36,
+          0.22,
+          0.36,
+          0.64,
+          0.62,
+          0.64
+        ],
+        [
+          0.3,
+          0.12,
+          0.3,
+          0.7,
+          0.22,
+          0.7
+        ]
+      ]
+    },
+    {
+      "id": "nordic_villages:fence",
+      "color": "#A06A38",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "connects": {
+        "to": [
+          "self",
+          "solid"
+        ],
+        "post": [
+          0.4,
+          0,
+          0.4,
+          0.6,
+          1,
+          0.6
+        ],
+        "arm": [
+          [
+            0.45,
+            0.35,
+            0,
+            0.55,
+            0.48,
+            0.5
+          ],
+          [
+            0.45,
+            0.72,
+            0,
+            0.55,
+            0.85,
+            0.5
+          ]
+        ]
+      },
+      "textures": {
+        "all": "base:planks_dark"
+      }
+    },
+    {
+      "id": "nordic_villages:grain_sack",
+      "color": "#CDB98A",
+      "hardness": 0.5,
+      "sound": "grass",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:sandstone",
+      "textures": {
+        "all": "base:sandstone_side"
+      },
+      "boxes": [
+        [
+          0.12,
+          0,
+          0.12,
+          0.88,
+          0.6,
+          0.88
+        ],
+        [
+          0.2,
+          0.6,
+          0.2,
+          0.8,
+          0.74,
+          0.8
+        ],
+        [
+          0.4,
+          0.74,
+          0.4,
+          0.6,
+          0.88,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "nordic_villages:loom",
+      "color": "#CAA870",
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood",
+      "flammable": 20,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "rotates": true,
+      "textures": {
+        "all": "base:planks_warm"
+      },
+      "boxes": [
+        [
+          0.04,
+          0,
+          0.4,
+          0.14,
+          1,
+          0.6
+        ],
+        [
+          0.86,
+          0,
+          0.4,
+          0.96,
+          1,
+          0.6
+        ],
+        [
+          0.14,
+          0.88,
+          0.42,
+          0.86,
+          0.96,
+          0.58
+        ],
+        [
+          0.14,
+          0.1,
+          0.42,
+          0.86,
+          0.18,
+          0.58
+        ],
+        [
+          0.18,
+          0.18,
+          0.48,
+          0.82,
+          0.88,
+          0.52
+        ],
+        [
+          0.04,
+          0,
+          0.15,
+          0.14,
+          0.08,
+          0.85
+        ],
+        [
+          0.86,
+          0,
+          0.15,
+          0.96,
+          0.08,
+          0.85
+        ]
+      ],
+      "box_looks": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "textures": {
+            "all": "base:sandstone_side"
+          }
+        },
+        null,
+        null
+      ]
     }
   ]
 }

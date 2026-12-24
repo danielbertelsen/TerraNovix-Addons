@@ -1,5 +1,18 @@
 # Nordic Villages: endringer
 
+## 0.7.0 (krever API 1.198, core 0.86.0)
+- **Stor huspakke** (punkt 582): 12 nye hus i tillegg til de 9 gamle: høvdinghall, stavkirke, landhandel, bondegård med åker, langhus, vindmølle, rød stue, torvhytte, veverstue, stabbur, badstue og en forlatt hytte med gjemt kiste.
+- **Alle hus er møblert**: senger, ovn eller ildsted, bord, hyller, tepper, lykter og arbeidsplass etter yrket. De gamle husene har også fått trappetak og sprossevinduer.
+- **Loot** i kistene, 15 tabeller etter hvem som bor der (`loot.lua`).
+- **Blokker fra andre addons** brukes når de er lastet (Building Blocks, Farming, Smithing, Depths, Logistics, Machines, Biomes), ellers egne eller basens. Med Nordic Biomes brukes bjørk og furu derfra.
+- **Beboere** med 13 yrker (`villagers.lua`): høvding, prest, kjøpmann, bonde, landsbyboer, møller, jeger, vever, vertshusholder, smed, snekker, baker og vakt. Navn, egne klær, dagsrytme (jobb, torget midt på dagen og om kvelden, i senga om natta; vakta går om natta). Dør en, flytter en ny inn etter tre dager.
+- **Handel** (`trade.lua`): høyreklikk åpner et vindu med kjøp og salg. Kobberbarrer er betalingen.
+- **Større landsbyer**: rundt 15 bygg i `base:regions`. Høvdinghall, landhandel, vertshus, gård, smie og rød stue står først; resten er tilfeldig.
+- 12 nye blokker: røde og okergule bord, tjæret kledning, torvtak, sprossevindu, langbord, vegghylle, teppe, hengende lykt, skigard, kornsekk og vevstol. Takstein har fått trapp og halvblokk.
+- Husene tegnes av `tools/houses.py` (skriver `houses.lua`), klær og figur av `tools/skins.py`.
+- Grenser: beboerne går gjennom dørene fra Building Blocks i stedet for å åpne dem. Spillet tåler 64 NPC-er, så de finnes bare når en spiller er nær.
+- Test: `tests/kjor_tester.sh` (ekte generator) og `tests/kjor_godot_test.sh` (ekte spill). Ikke PC-testet.
+
 ## 0.6.0 (krever API 1.198, core 0.86.0)
 - **Landsbyene har fått en gate** (punkt 462, `main.lua`, site-kroken fra API 1.190): torget i midten, en tre blokker bred grusgate gjennom landsbyen, hus på begge sider med døra mot gata og en sti til hver dør. Gata går langs åsen der landet er jevnest, og husene ligger på høyde med den.
 - Hovedveiene møter landsbyen i enden av gata i stedet for midt på torget.

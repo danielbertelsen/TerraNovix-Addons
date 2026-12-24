@@ -2,6 +2,7 @@
 // med den ekte generatoren og mod-motoren fra spillrepoet. Bygges med bygg.sh (bench-hjelperne fra native/bench).
 #pragma once
 #include "gen_test_util.h"
+#include "core/regionmap.h"
 
 #include <sstream>
 
@@ -16,6 +17,7 @@ struct VkWorld {
 	uint32_t seed = 4242;
 	std::map<std::string, GenOption> opts;    // "<mod>#<valg>" -> verdi
 	bool hooks = true;                        // false: main.lua byttes ut med en tom fil (ingen kroker)
+	std::string world_type = REGION_WORLD_TYPE; // «Vanlig verden»
 	bool seasons = false;                     // årstider på (rules.seasons): generatoren lager ingen tundra (generator 10)
 	std::unique_ptr<Setup> s;
 	std::string log;                          // OK/FEIL per addon og advarsler fra generatoren
@@ -56,6 +58,7 @@ struct VkWorld {
 		s->base_biomes = vk_read_file(game + "/game/mods/base/biomes.json");
 		s->opts = opts;
 		s->ts.seasons = seasons;
+		s->ts.world_type = world_type;
 		s->build(pkg.mods, seed, extra);
 		std::ostringstream o;
 		bool ok = true;

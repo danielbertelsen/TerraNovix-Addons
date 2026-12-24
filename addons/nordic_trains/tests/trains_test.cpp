@@ -866,6 +866,47 @@ static void test_order(const char *src) {
 	for (int i = 0; i < 8; i++) CHECK(ids() == first); // Lua seeds pairs() anew for every load
 }
 
+// Three trains with two exhaust pipes per wagon fill all 32 effects. Changing which train runs must not go over the limit: a
+// refused fx.set is a Lua error, and after 25 of them the whole addon is switched off (no more wagons can be set out).
+static void test_effect_limit(const char *src) {
+	Game t(src);
+	std::vector<int> heads;
+	for (int n = 0; n < 3; n++) {
+		const int z = n * 20;
+		CHECK(t.lay(0.5, z + 0.5, 60.5, z + 0.5));
+		t.stand(20, 11, z + 3);
+		const size_t before = t.cars().size();
+		for (int x : { 46, 33, 20, 7 }) t.use("frame_11", x, z + 1);
+		const std::vector<int> cars = t.cars();
+		CHECK_MSG(cars.size() == before + 4, all(t.said));
+		if (cars.size() != before + 4) return;
+		for (size_t i = before; i + 1 < cars.size(); i++) t.click(cars[i], 0, 1, 2, "coupler");
+		for (size_t i = before; i < cars.size(); i++)
+			for (int x : { 3, 6 }) t.access->set_block({ x, 6, 2, cars[i] }, "nordic_trains:exhaust");
+		t.use("drive_bogie", 46, z + 2);
+		heads.push_back(cars[before]);
+	}
+	size_t most = 0;
+	for (int round = 0; round < 3; round++) { // one train at a time: the wheels of all 12 wagons end up with effects
+		t.seat(heads[round], 8);
+		t.run(1.5);
+		t.leave(heads[round], 8);
+		t.run(1);
+	}
+	// Two drivers: the second train may come first in the addon's list, so the pipes that smoke change while all 32 are used.
+	for (auto [first, second] : { std::pair{ 2, 0 }, { 0, 1 }, { 1, 2 }, { 0, 2 } }) {
+		t.who = 1, t.seat(heads[first], 8);
+		t.run(1.5);
+		t.who = 2, t.seat(heads[second], 8);
+		t.run(3);
+		most = std::max(most, t.fx.size());
+		t.leave(heads[first], 8), t.leave(heads[second], 8);
+		t.run(1);
+	}
+	CHECK_MSG(most == 32, std::to_string(most));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	// Part 1 to 4 can run at the same time (kjor_tester.sh); without a number everything runs.
@@ -874,6 +915,6 @@ int main(int argc, char **argv) {
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src);
-	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src);
+	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	return failures ? 1 : 0;
 }

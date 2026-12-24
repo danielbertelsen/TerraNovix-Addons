@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.9.1
+- **Rettet:** med eksosrør på mange tog kunne addonen slå seg av etter kort tid. Da sluttet togene å virke, og nye vogner kunne ikke settes ut. Årsaken var at røyken gikk over grensen på 32 effekter når den flyttet fra ett tog til et annet.
+
 ## 0.9.0
 - **Strøm i skinnene (krever Nordic Power):** bygg en **matestasjon** ved sporet, høyst 6 blokker unna. Den er 3 bred, 2 dyp og 2 høy: 11 **stasjonsvegger** og ett **mateskap** midt i øverste lag på framsiden. Oppå mateskapet setter du en 22 kV linjeklemme eller gjennomføring fra Nordic Power, og fester kraftlinja der. Høyreklikk mateskapet for å se byggetegningen og hva som mangler, eller hvor full stasjonen er.
 - Stasjonen gir strøm til alt spor som henger sammen, 250 blokker hver vei. Det gjelder også gjennom sporveksler, uansett hvordan de står. Bygg flere stasjoner på lange strekninger.

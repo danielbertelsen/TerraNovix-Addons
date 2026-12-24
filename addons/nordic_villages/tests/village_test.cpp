@@ -36,7 +36,7 @@ static ModFiles villages() {
 	ModFiles m;
 	m.folder = "nordic_villages";
 	const std::string dir = ROOT + "/addons/nordic_villages/src/";
-	for (const char *f : { "mod.json", "blocks.json", "worldgen.json" }) m.files.push_back({ f, slurp(dir + f) });
+	for (const char *f : { "mod.json", "blocks.json", "worldgen.json", "main.lua" }) m.files.push_back({ f, slurp(dir + f) });
 	return m;
 }
 
@@ -85,6 +85,45 @@ static void run(bool with_bb) {
 	CHECK(with_bb ? roofs > 20 : roofs == 0);
 }
 
+// The village plan (site hook in main.lua): most flats get a street of houses, every house stands with its front to its street or
+// the square (a street ends one block from its entrance), no two houses touch, and the main roads have two knots to meet.
+static void run_plan(bool with_bb) {
+	std::printf("village plan %s Nordic Building Blocks\n", with_bb ? "with" : "without");
+	const std::string wg = slurp(ROOT + "/addons/nordic_villages/src/worldgen.json");
+	std::vector<std::string> base_ids;
+	for (const std::string &i : ids_of(wg, "base")) base_ids.push_back(i);
+	std::vector<ModFiles> mods = { villages() };
+	if (with_bb) mods.push_back(building_blocks(ids_of(wg, "nordic_building_blocks")));
+	Setup s;
+	s.ts.world_type = REGION_WORLD_TYPE;
+	s.build(mods, 1643506164u, base_ids);
+	CHECK_MSG(s.loaded("nordic_villages"), s.why("nordic_villages"));
+	const WorldMap &W = *s.gen->region_cache()->world(*s.gen);
+	size_t houses = 0, small = 0, timber = 0, no_door = 0, touch = 0;
+	for (const PlacedSite &p : W.sites) {
+		CHECK(p.hooked && !p.houses.empty() && p.knots.size() == 2);
+		houses += p.houses.size(), small += p.houses.size() < 5;
+		for (size_t i = 1; i < p.houses.size(); i++) { // 0: the square
+			const PlacedSite::House &h = p.houses[i];
+			const StructureTemplate &t = s.gen->settings().templates[size_t(h.tmpl)];
+			const bool north = t.id == "nordic_villages:timber_house"; // its front is the first row
+			timber += north;
+			const int dz = north ? -t.az - 1 : t.sz - t.az; // the block in front of the front
+			const int ex = h.x + (h.rot == 1 ? -dz : h.rot == 3 ? dz : 0), ez = h.z + (h.rot == 0 ? dz : h.rot == 2 ? -dz : 0);
+			bool door = false;
+			for (const PlacedSite::Road &r : p.roads) door |= int(r.x1) == ex && int(r.z1) == ez;
+			no_door += !door;
+			for (size_t k = 0; k < i; k++) {
+				const PlacedSite::Rect &a = p.rects[i], &b = p.rects[k];
+				touch += a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
+			}
+		}
+	}
+	std::printf("  flats %zu, houses %zu (timber %zu), flats with under 5: %zu, without a street to the door %zu, touching %zu\n", W.sites.size(), houses, timber, small, no_door, touch);
+	CHECK(W.sites.size() > 10 && houses > W.sites.size() * 6 && small * 5 <= W.sites.size());
+	CHECK(no_door == 0 && touch == 0 && (timber > 0) == with_bb);
+}
+
 // The tunnel portal (turf roof) in a base:regions world: the tunnel type loads with both structures, and the chunks at a tunnel
 // mouth hold the portal while the road through it stays open.
 static void run_portal() {
@@ -99,7 +138,7 @@ static void run_portal() {
 	for (const std::string &w : s.warnings) CHECK_MSG(w.find("tunnel") == std::string::npos, w);
 	CHECK(s.gen->settings().tunnels.size() == 1);
 	CHECK(s.gen->settings().tunnels[0].portal_tmpl >= 0 && s.gen->settings().tunnels[0].portal_tmpl_diagonal >= 0);
-	const WorldMap &W = s.gen->region_cache()->world(*s.gen);
+	const WorldMap &W = *s.gen->region_cache()->world(*s.gen);
 	const BlockId eave = s.id("base:spruce_planks");
 	int looked = 0, with_portal = 0, blocked = 0;
 	for (const RoadOrder &o : W.tunnels) {
@@ -133,6 +172,8 @@ int main(int argc, char **argv) {
 	ROOT = argc > 1 ? argv[1] : ".";
 	run(true);
 	run(false);
+	run_plan(true);
+	run_plan(false);
 	run_portal();
 	if (failures) std::printf("%d FEIL\n", failures);
 	else std::printf("OK\n");

@@ -189,6 +189,7 @@
         "max_slope": 5,
         "site": {
           "size": "M",
+          "plot": 20,
           "max_cut": 10,
           "max_fill": 8,
           "above_water": 3,

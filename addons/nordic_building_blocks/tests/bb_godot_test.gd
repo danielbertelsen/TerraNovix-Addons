@@ -86,6 +86,15 @@ func _run() -> void:
 	var sc := blocks.get_info(ids.call("scaffolding"))
 	_check(sc != null and sc.climb, "stillaset kan klatres")
 	_check(ids.call("iron_bars_cn") != 0, "jernrist kobler")
+	# karmvinduene kan snus: øst/vest står på tvers av nord/sør
+	for n in ["framed_window", "framed_window_muntins", "framed_window_sill", "framed_window_complete"]:
+		for turn in ["", "_rw", "_rn", "_re"]:
+			var fw := blocks.get_info(ids.call(n + turn))
+			_check(fw != null, "finnes: " + n + turn)
+			if fw != null:
+				var b: Array = fw.boxes[0]
+				var size: Vector3 = Vector3(b[3] - b[0], b[4] - b[1], b[5] - b[2])
+				_check((size.x < 0.1) == (turn in ["_rw", "_re"]) and (size.z < 0.1) == (turn in ["", "_rn"]), "retning: " + n + turn + " " + str(size))
 	# oppskrifter og merkelapper
 	var items = ItemRegistry.load_base()
 	items.add_blocks(blocks)

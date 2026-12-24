@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 208
+  "minor": 211
  },
  "functions": {
   "register_animation": {
@@ -3670,7 +3670,9 @@
   "worldgen_landscape",
   "path_keep_facing",
   "vehicle_blocks",
-  "vehicle_fx"
+  "vehicle_fx",
+  "dry_rooms",
+  "vehicle_shapes"
  ],
  "permissions": [
   "world.edit",

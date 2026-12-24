@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.1
+- Karmvinduene (vanlig, med sprosser, med vannbrett og med begge) får retning etter hvor du står når du setter dem (`rotates`). Retningen beholdes når du legger på sprosser (kvist) eller vannbrett (halvblokk). Krever API 1.196.
+
 ## 0.4.0 (punkt 405)
 Møbler og yrkesblokker. Alt er vanlig addon-data og Lua, ingenting i core eller base er endret.
 - **Møbler:** bord, benk og hylle i hvert treslag (`#base:planks`, boksformer), bokhylle, høyballe (9 hvete, kan lages tilbake til hvete), lesepult (pynt) og stearinlys (lys 10).

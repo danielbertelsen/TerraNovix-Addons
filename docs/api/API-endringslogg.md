@@ -4,6 +4,17 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.211 (2026-12-24, punkt 552: ekte kollisjonsbokser på kjøretøy)
+- Et kjøretøy kolliderer nå med **de solide blokkene om bord**, slått sammen til få bokser, ikke med én boks rundt alt ([[docs/Subgrids|Subgrids]], «Kollisjonsbokser»). Gjelder alle kjøretøy (også tog) mot verdenen, mot andre kjøretøy og ved påkjørsel. `subgrid_stopped`, `subgrid_collided` og `vehicle_hit` sendes som før, men ikke lenger for luft inne i boksen.
+- Den som er om bord, kolliderer med formen på halvblokker, trapper, tynne vegger og modeller, ikke med hele cella.
+- **Merk:** en addon som regnet med at den tomme plassen i boksen var stengt (en lasteprofil), må sette blokker der eller sjekke plassen selv.
+- Egenskapen `vehicle_shapes`. Core 0.107.0. Ingen nye funksjoner, ingen ny protokoll. Test: `native/bench/vehicle_shape_test.cpp`.
+
+## 1.210 (2026-12-24, punkt 552: tørre rom i kjøretøy)
+- Verdenens vann går ikke lenger gjennom skroget på en båt: i de **tørre rommene** i et kjøretøy tegnes ikke vannflata, og spillere, dyr, gjenstander og kameraet er ikke i vann. Gjelder alle kjøretøy uten at addonen gjør noe ([[docs/Subgrids|Subgrids]], «Tørre rom»).
+- **`subgrids.get(id).dry`**: hvor mange m3 tørre rom kjøretøyet har, 0 når det er hull i bunnen. Ikke med i `subgrids.list`.
+- Egenskapen `dry_rooms`. Core 0.106.0. Ingen brudd, ingen ny protokoll. Tester: `native/bench/hull_test.cpp`, `game/tools/test_dry_rooms.gd`.
+
 ## 1.208 (2026-12-24, punkt 462: lamper og pilarer på hovedveier)
 - `lamp`, `lamp_post`, `lamp_every`, `lamp_height`, `lamp_side`, `pier` og `pier_every` på en vei virker nå også når veien har `"network": true` ([[docs/Veier|Veier]]). Pilarer står bare under dekke over tørre senkninger, aldri i vann. Core 0.104.0. Ingen brudd. Test: `native/bench/road_map_test.cpp`.
 

@@ -61,6 +61,37 @@ int main(int argc, char **argv) {
 	CHECK_MSG(at(4, 20, 0) == "base:stone", "øks mot stein gjør ingenting");
 	use("base:iron_axe", 0, 20, 0); // allerede avbarket: ingen ny endring
 	CHECK(at(0, 20, 0) == "nordic_building_blocks:stripped_log_oak");
+	std::printf("karmvindu: kvist og halvblokk beholder retningen\n");
+	mm.set_players({ ModPlayer{ 1, 0, 20, 0 } });
+	ModValue counts = ModValue::map(), me = ModValue::map(), players = ModValue::map(), state = ModValue::map();
+	counts.set("base:stick", I(9)); counts.set("base:spruce_planks_slab", I(9));
+	me.set("counts", counts); players.set("1", me); state.set("players", players);
+	mm.set_game_state(state);
+	auto upgrade = [&](const std::string &item, int x) {
+		ModValue a = ModValue::map();
+		a.set("player", I(1)); a.set("item", S(item)); a.set("count", I(9)); a.set("has_target", ModValue::boolean(true));
+		a.set("x", I(x)); a.set("y", I(20)); a.set("z", I(3)); a.set("frame", I(0));
+		std::string reason;
+		mm.before_event("before_item_use", a, reason);
+		for (int i = 0; i < 40; i++) mm.tick(TICK_STEP); // the addon waits 0.6 s between two upgrades
+		take_log(mm);
+	};
+	const std::string win = "nordic_building_blocks:framed_window";
+	int wx = 0;
+	for (const std::string turn : { "", "_rw", "_rn", "_re" }) {
+		w.place(mm, wx, 20, 3, win + turn);
+		upgrade("base:stick", wx);
+		CHECK_MSG(at(wx, 20, 3) == win + "_muntins" + turn, at(wx, 20, 3));
+		upgrade("base:spruce_planks_slab", wx);
+		CHECK_MSG(at(wx, 20, 3) == win + "_complete" + turn, at(wx, 20, 3));
+		wx += 2;
+		w.place(mm, wx, 20, 3, win + turn);
+		upgrade("base:spruce_planks_slab", wx);
+		CHECK_MSG(at(wx, 20, 3) == win + "_sill" + turn, at(wx, 20, 3));
+		upgrade("base:stick", wx);
+		CHECK_MSG(at(wx, 20, 3) == win + "_complete" + turn, at(wx, 20, 3));
+		wx += 2;
+	}
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");
 	return failures == 0 ? 0 : 1;
 }

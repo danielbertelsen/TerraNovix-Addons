@@ -194,7 +194,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains", "nordic_power"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_trains", "nordic_power", "gen"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -207,10 +207,15 @@ func _start() -> void:
 	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
 	await _lay(Vector3(-20, Y + 0.01, 0.5), Vector3(60, Y + 0.01, 0.5))
 	await _lay(Vector3(20, Y + 0.01, 0.5), Vector3(56, Y + 0.01, 18.5))
-	# Mateskapet lades av fire generatorer fra Nordic Power mens resten av testen går.
-	await _place(M + "feeder_cabinet", Vector3i(40, Y, -5))
-	for d: Vector3i in [Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.UP]:
-		await _place("nordic_power:electric_generator", Vector3i(40, Y, -5) + d)
+	# Mateskapet lades gjennom en 22 kV-klemme fra Nordic Power mens resten av testen går.
+	for x in [39, 40, 41]:
+		for y in [Y, Y + 1]:
+			for z in [-6, -5]:
+				if Vector3i(x, y, z) != Vector3i(40, Y + 1, -5):
+					main._host.game.containers_net.world.set_block(Vector3i(x, y, z), world.find_block(M + "feeder_housing"))
+	await _place(M + "feeder_cabinet", Vector3i(40, Y + 1, -5))
+	await _place("nordic_power:line_terminal_22000", Vector3i(40, Y + 2, -5))
+	await _place("gen:source", Vector3i(41, Y + 2, -5))
 	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "frame_11", Vector3i(14, Y - 1, 1))
 	await _use(M + "frame_7", Vector3i(4, Y - 1, 1))

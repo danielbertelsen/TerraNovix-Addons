@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T10:52:04Z",
+  "generated": "2026-12-24T11:17:44Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -459,13 +459,16 @@
         "ui_windows",
         "addon_keys",
         "grid_storage",
+        "multiblocks",
+        "build_aid",
         "components"
       ],
       "depends": [
         "base"
       ],
       "optional_depends": [
-        "nordic_logistics"
+        "nordic_logistics",
+        "nordic_power"
       ],
       "permissions": [
         "world.edit",
@@ -475,9 +478,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 79342,
+      "size": 80406,
       "url": "releases/nordic_trains/nordic_trains-0.9.0.zip",
-      "sha256": "e02b7d1c0774deaba2a5a5209983f8122d0b86218d67e713656cb5996aa2cc1b",
+      "sha256": "e8852cc5de2ec59c0809d0f8545ed8aa26b65c1a190445471fc70de3ddb82952",
       "validated_api": "1.208",
       "versions": [
         "0.1.0",

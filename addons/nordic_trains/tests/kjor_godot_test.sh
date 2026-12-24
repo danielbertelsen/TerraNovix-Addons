@@ -11,7 +11,13 @@ NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_trains"
-cp -r "$HERE/../../nordic_power/src" "$MODS/nordic_power" # strømmen til mateskapet
+cp -r "$HERE/../../nordic_power/src" "$MODS/nordic_power" # 22 kV-klemma til mateskapet
+mkdir -p "$MODS/gen"
+echo '{ "format": 1, "id": "gen", "name": "gen", "version": "1.0.0", "api": "1.206", "runtime": "lua", "main": "main.lua" }' >"$MODS/gen/mod.json"
+cat >"$MODS/gen/main.lua" <<'LUA'
+tnx.register_block({ id = "gen:source", color = "#ffffff" })
+tnx.register_grid_node({ block = "gen:source", resource = "tnx:power", role = "source", voltage = 22000, rate = 300000 })
+LUA
 RUN=("$GODOT" --headless)
 EXTRA=()
 if [ -n "${2:-}" ]; then

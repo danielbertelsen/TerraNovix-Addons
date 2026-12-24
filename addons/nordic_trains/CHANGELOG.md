@@ -1,12 +1,14 @@
 # Nordic Trains
 
 ## 0.9.0
-- **Strøm i skinnene:** sett et **mateskap** (ny blokk) ved sporet, høyst 6 blokker unna, og koble det til strømnettet med kabler, for eksempel fra Nordic Power. Skapet lades med inntil 5 kW, uansett spenning, og gir strøm til alt spor som henger sammen med det, 250 blokker hver vei. Det gjelder også gjennom sporveksler, uansett hvordan de står. Sett opp flere skap på lange strekninger.
-- **Elmotor** (ny blokk): bygg én hvor som helst på toget, så går drivboggiene på strøm i stedet for brensel. Strømbruken følger vekt, akselerasjon og bakker. HUD-en viser hvor fullt skapet er. Elektriske tog har ingen eksos eller motorlyd.
+- **Strøm i skinnene (krever Nordic Power):** bygg en **matestasjon** ved sporet, høyst 6 blokker unna. Den er 3 bred, 2 dyp og 2 høy: 11 **stasjonsvegger** og ett **mateskap** midt i øverste lag på framsiden. Oppå mateskapet setter du en 22 kV linjeklemme eller gjennomføring fra Nordic Power, og fester kraftlinja der. Høyreklikk mateskapet for å se byggetegningen og hva som mangler, eller hvor full stasjonen er.
+- Stasjonen gir strøm til alt spor som henger sammen, 250 blokker hver vei. Det gjelder også gjennom sporveksler, uansett hvordan de står. Bygg flere stasjoner på lange strekninger.
+- **Elmotor** (ny blokk): bygg én hvor som helst på toget, så går drivboggiene på strøm i stedet for brensel. Strømbruken følger vekt, akselerasjon og bakker. HUD-en viser hvor full stasjonen er. Elektriske tog har ingen eksos eller motorlyd.
 - Uten strøm ruller toget til det stopper, og HUD-en sier fra. Har toget også brenselkasse, tar den over.
-- Skapet rommer 1 MJ. Å få et tog på 45 tonn opp i toppfart tar ca. 0,2 MJ, og i jevn fart bruker det ca. 0,4 kW. Togstrøm er skalert ned 50 ganger, så noen få generatorer holder.
+- Stasjonen rommer 50 MJ og lades med inntil 440 kW. Å få et tog på 45 tonn opp i toppfart tar ca. 9 MJ, og i jevn fart på flatmark bruker det ca. 18 kW.
 - Skinnene du har, virker som før, og du får ikke støt. I kreativ går toget uten strøm.
-- Er du langt unna, bruker tog uten fører det skapet har lagret. Det lades først igjen når området rundt skapet og generatorene er lastet.
+- Er du langt unna, bruker tog uten fører det stasjonen har lagret. Den lades først igjen når området rundt stasjonen og generatorene er lastet.
+- **Rettet:** flerspiller virket ofte ikke (feil siden 0.6.0). Spillere ble avvist med «Blokklista er ikke lik serverens», fordi noen blokker ble registrert i ulik rekkefølge hos server og spiller.
 - **Rettet:** når du tok opp et spor, ble ruter og signaler regnet med det gamle sporet til noe annet ble endret.
 
 ## 0.8.0

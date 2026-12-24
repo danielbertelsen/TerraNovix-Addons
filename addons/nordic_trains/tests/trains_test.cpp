@@ -5,6 +5,7 @@
 #include "core/mod/world/worldgen_resolve.h"
 
 #include <filesystem>
+#include <thread>
 #include <unistd.h>
 
 static ModValue xyz(double x, double y, double z) {
@@ -53,11 +54,13 @@ struct Game {
 			pkg.mods.push_back(drv);
 		}
 		if (power) {
-			ModFiles gen; // a 3 kW generator
+			CHECK_MSG(pkg.add_directory(src + "/../../nordic_power/src", err), err);
+			pkg.mods.back().folder = "nordic_power";
+			ModFiles gen; // 300 kW at 22 kV
 			gen.folder = "gen";
 			gen.files.push_back({ "mod.json", R"({"id":"gen","api":"1.206","main":"main.lua","permissions":["world.edit"]})" });
 			gen.files.push_back({ "main.lua", R"(tnx.register_block({ id = "gen:source", color = "#ffffff" })
-				tnx.register_grid_node({ block = "gen:source", resource = "tnx:power", role = "source", voltage = 230, rate = 3000 })
+				tnx.register_grid_node({ block = "gen:source", resource = "tnx:power", role = "source", voltage = 22000, rate = 300000 })
 				tnx.on("command", function(e)
 					tnx.players.message(1, tostring(math.floor(tnx.grid.info(e.x, e.y, e.z).level)))
 				end))" });
@@ -610,15 +613,20 @@ static void test_electric(const char *src) {
 	CHECK(t.lay(-119.5, 0.5, 0.5, 0.5));
 	CHECK(t.lay(0.5, 0.5, 100.5, 0.5));
 	CHECK(t.lay(100.5, 0.5, 200.5, 0.5));
+	const BlockPos cab{ -100, 12, 5, 0 };
 	const auto level = [&] {
 		t.collect(), t.said.clear();
 		ModValue at = ModValue::map();
-		at.set("x", ModValue::integer(-100)), at.set("y", ModValue::integer(11)), at.set("z", ModValue::integer(4));
+		at.set("x", ModValue::integer(cab.x)), at.set("y", ModValue::integer(cab.y)), at.set("z", ModValue::integer(cab.z));
 		at.set("name", ModValue::string("level")), t.mm.dispatch("command", at);
 		t.collect();
 		return t.said.empty() ? -1.0 : std::stod(t.said.back());
 	};
-	t.access->set_block({ -100, 11, 4, 0 }, "nordic_trains:feeder_cabinet");
+	t.access->set_block(cab, "nordic_trains:feeder_cabinet");
+	t.access->set_block({ -100, 13, 5, 0 }, "nordic_power:line_terminal_22000");
+	t.access->set_block({ -101, 13, 5, 0 }, "gen:source");
+	for (int x = -101; x <= -99; x++) for (int y = 11; y <= 12; y++) for (int z = 4; z <= 5; z++)
+		if ((x != -100 || y != 12 || z != 5) && (x != -99 || y != 11 || z != 4)) t.access->set_block({ x, y, z, 0 }, "nordic_trains:feeder_housing");
 	t.stand(-80, 11, 3);
 	t.use("frame_11", -80, 1);
 	const int car = t.cars()[0];
@@ -631,16 +639,22 @@ static void test_electric(const char *src) {
 	t.press(1, false, 5);
 	t.run(3);
 	CHECK_MSG(t.speed(car) == 0 && note() == "nordic_trains.hud.no_power", note());
-	t.access->set_block({ -101, 11, 4, 0 }, "gen:source");
+	t.stand(-100, 11, 8);
+	t.click(0, cab.x, cab.y, cab.z, "feeder_cabinet");
+	CHECK_MSG(t.told("nordic_trains.feeder.missing"), all(t.said));
+	t.access->set_block({ -99, 11, 4, 0 }, "nordic_trains:feeder_housing"); // the last wall
+	t.access->set_block(cab, "base:air"), t.run(0.5), t.access->set_block(cab, "nordic_trains:feeder_cabinet"); // empty again
 	t.run(60);
 	const double full = level();
-	CHECK_MSG(full > 150000 && full < 190000, std::to_string(full));
-	t.access->set_block({ -101, 11, 4, 0 }, "base:air");
+	CHECK_MSG(full > 15e6 && full < 19e6, std::to_string(full));
+	t.click(0, cab.x, cab.y, cab.z, "feeder_cabinet");
+	CHECK_MSG(t.told("nordic_trains.feeder.level"), all(t.said));
+	t.access->set_block({ -101, 13, 5, 0 }, "base:air");
 	t.press(1, false, 5);
 	t.run(8);
 	const double left = level(), v = t.speed(car);
 	std::printf("electric: %.0f J after 60 s, %.0f J left at %.1f blocks/s, x %.1f\n", full, left, v, t.g(car).pose.x);
-	CHECK_MSG(v > 15 && left < full - 50000 && left > 0, all(t.errors));
+	CHECK_MSG(v > 15 && left < full - 2e6 && left > 0, all(t.errors));
 	CHECK(t.hud["load"].get_string("text") == "nordic_trains.hud.electric");
 	// The rails carry 250 blocks, over the joints.
 	double far = 0;
@@ -652,7 +666,7 @@ static void test_electric(const char *src) {
 	CHECK_MSG(near(far, 150, 12) && level() > 0, std::to_string(far));
 	t.run(30);
 	// Empty: it rolls to a stand. With coal aboard it goes on.
-	t.access->set_block({ -100, 11, 4, 0 }, "base:air");
+	t.access->set_block(cab, "base:air");
 	t.run(1);
 	t.press(0, true);
 	t.run(20);
@@ -697,6 +711,7 @@ static void test_auto(const char *src) {
 	bool stood = false;
 	for (int i = 0; i < 20 * 400; i++) {
 		if (i == 20 * 80) t.access->set_block({ -20, 11, 4, 0 }, "nordic_trains:signal_rw"); // the switch is now inside a signal's stretch
+		std::this_thread::sleep_for(std::chrono::milliseconds(2)); // the test runs far faster than the game: give the land ahead time to come
 		if (i == 20 * 120) t.reopen(); // under way
 		if (i == 20 * 90) t.set->set_viewer(t.viewer, 3000, 12, 0, 4); // the player walks away: the train keeps its own land loaded
 		t.run(0.05);
@@ -824,6 +839,31 @@ static void test_drive(const char *src) {
 	std::printf(failures ? "trains_test: %d feil\n" : "trains_test: alt OK\n", failures);
 }
 
+// Server and client register on their own: the same order every time, or nobody can join ("Blokklista er ikke lik serverens").
+static void test_order(const char *src) {
+	const auto ids = [&] {
+		ModPackage pkg;
+		std::string err, out;
+		CHECK_MSG(pkg.add_directory(src, err), err);
+		pkg.mods[0].folder = "nordic_trains";
+		for (const char *id : { "nordic_machines", "nordic_logistics", "nordic_power" }) {
+			CHECK_MSG(pkg.add_directory(std::string(src) + "/../../" + id + "/src", err), err);
+			pkg.mods.back().folder = id;
+		}
+		std::vector<std::string> base;
+		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
+		ModManager mm;
+		mm.set_base_blocks(base);
+		mm.load(pkg);
+		for (const ModValue &b : mm.content().blocks)
+			if (b.get_string("id").rfind("nordic_trains:", 0) == 0) out += b.get_string("id") + " ";
+		return out;
+	};
+	const std::string first = ids();
+	CHECK(first.find("nordic_trains:feeder_cabinet") != std::string::npos);
+	for (int i = 0; i < 8; i++) CHECK(ids() == first); // Lua seeds pairs() anew for every load
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	// Part 1 to 4 can run at the same time (kjor_tester.sh); without a number everything runs.
@@ -832,6 +872,6 @@ int main(int argc, char **argv) {
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src);
-	if (!part || part == 4) test_loop(src), test_hits(src), test_drive(src);
+	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src);
 	return failures ? 1 : 0;
 }

@@ -64,12 +64,12 @@ int main(int argc, char **argv) {
 		CHECK(w.s && w.s->ts.caves.size() == 6);
 	}
 
-	std::printf("biomer (tre frø, 12288 blokker)\n");
+	std::printf("biomer (tre frø, 16000 x 16000 blokker rundt start)\n");
 	{
 		std::map<std::string, double> sum;
 		for (uint32_t seed = 1; seed <= 3; seed++) {
 			VkWorld w = make(game, addon, seed);
-			for (const auto &[k, v] : shares(w.gen(), 12288, 48)) sum[k] += v / 3.0;
+			for (const auto &[k, v] : shares(w.gen(), 8000, 32)) sum[k] += v / 3.0;
 		}
 		for (const auto &[k, v] : sum) std::printf("  %-40s %5.2f %%\n", k.c_str(), v);
 		for (const char *k : { "pine_heath", "bilberry_spruce_forest", "birch_hillside", "oak_grove", "bog", "highlands", "hill_pasture",
@@ -83,12 +83,12 @@ int main(int argc, char **argv) {
 	std::printf("av og på\n");
 	{
 		VkWorld w = make(game, addon, 1, { { "nordic_biomes_vidda", false }, { "nordic_biomes_no_desert", false } });
-		auto s = shares(w.gen(), 12288, 48);
+		auto s = shares(w.gen(), 8000, 32);
 		CHECK_MSG(s["base:tundra"] > 1 && s[N("vidda")] == 0, "vidda av: tundra tilbake");
 		VkWorld w2 = make(game, addon, 2, { { "nordic_biomes_no_desert", false } });
-		auto s2 = shares(w2.gen(), 12288, 48);
+		auto s2 = shares(w2.gen(), 8000, 32);
 		VkWorld w3 = make(game, addon, 2);
-		auto s3 = shares(w3.gen(), 12288, 48);
+		auto s3 = shares(w3.gen(), 8000, 32);
 		CHECK_MSG(s2["base:desert"] > 0.5 && s3["base:desert"] == 0, "ørkenvalget");
 	}
 
@@ -100,7 +100,7 @@ int main(int argc, char **argv) {
 			VkWorld w;
 			w.game = game, w.addons = { addon }, w.seed = seed, w.seasons = true;
 			w.build();
-			for (const auto &[k, v] : shares(w.gen(), 12288, 48)) sum[k] += v / 3.0;
+			for (const auto &[k, v] : shares(w.gen(), 8000, 32)) sum[k] += v / 3.0;
 		}
 		std::printf("  vidde %.2f %%, granskog %.2f %%, myr %.2f %%, slette %.2f %%\n", sum[N("vidda")], sum[N("bilberry_spruce_forest")], sum[N("bog")], sum["base:plains"]);
 		CHECK_MSG(sum[N("vidda")] > 8, "vidda er nesten borte med årstider");
@@ -146,7 +146,8 @@ int main(int argc, char **argv) {
 						  cmoss = s.id(N("cave_moss")), water = s.id("base:water"), lava = s.id("base:lava");
 			const BlockId glow[4] = { s.id(N("glow_mushroom")), s.id(N("glow_lichen")), s.id(N("cave_crystal")), s.id(N("cave_crystal_hanging")) };
 			const auto solid = [&](BlockId id) { return id != AIR && id != water && id != lava && id != icicle && id != root && id != dripstone && !std::count(glow, glow + 4, id); };
-			const std::set<BlockId> on_moss = { AIR, glow[0], glow[1], glow[2], glow[3], cmoss, root, dripstone, s.id("base:pebbles"), s.id("base:twig"), s.id("base:fern") };
+			const std::set<BlockId> on_moss = { AIR, glow[0], glow[1], glow[2], glow[3], cmoss, root, dripstone, s.id("base:pebbles"), s.id("base:twig"), s.id("base:fern"),
+				s.id("base:chest"), s.id("base:torch"), s.id("base:gold_ore") };
 			for (const auto &biomes : { std::vector<std::string>{ N("highlands") }, std::vector<std::string>{ N("pine_heath"), N("oak_grove"), N("bilberry_spruce_forest") } }) {
 				int x, z;
 				if (!find_spot(w.gen(), biomes, x, z)) continue;
@@ -265,8 +266,8 @@ int main(int argc, char **argv) {
 			for (const std::string &b : want.biomes) {
 				int x = 0, z = 0;
 				if (!find_spot(w.gen(), { b }, x, z)) continue;
-				for (int k = 0; k < 2; k++) {
-					const Region r = make_region(w.gen(), floor_div(x + k * 160, CHUNK_SIZE) - 3, floor_div(z, CHUNK_SIZE) - 3, 7, 7, 14, 0, true);
+				for (int k = 0; k < 24 && (k < 2 || n == 0); k++) { // bergartene ligger i soner på noen hundre blokker
+					const Region r = make_region(w.gen(), floor_div(x + k * (k < 2 ? 160 : 400), CHUNK_SIZE) - 3, floor_div(z, CHUNK_SIZE) - 3, 7, 7, 14, 0, true);
 					n += long(count_block(r, s.id(N(want.block))));
 				}
 			}

@@ -55,8 +55,10 @@ function S.weigh(id)
   local r = tnx.subgrids.body(id, { drag = KEEL, angular_drag = 2 })
   if not r.ok then return end
   local k = known[id] or {}
-  known[id], k.base, k.water, k.under = k, r.mass, 0, nil
+  local g, kind = S.get(id)
+  known[id], k.base, k.water, k.under = k, r.mass + (kind and kind.ballast or 0), -1, nil
   S.soak(id)
+  if g then S.weighed(id, g) end
   return k
 end
 
@@ -74,6 +76,9 @@ local function sink(g, k)
   tnx.subgrids.body(g.id, { drag = KEEL, angular_drag = 2, mass = math.max(k.base, n * SUNK) + g.water * 1000 })
 end
 
+function S.weighed() end -- lights.lua
+function S.moored() end -- ropes.lua: sant når båten ligger fortøyd
+function S.roped() end -- ropes.lua: sant når det sitter tau i båten
 function S.load(id) return known[id] or S.weigh(id) end
 
 local function is_water(x, y, z)
@@ -89,7 +94,7 @@ local function fits(x, y, z, yaw, kind)
     for j = 0, w do
       local a, b = (i - l / 2) * 0.98, (j - w / 2) * 0.98
       local px, pz = x + a * c + b * s, z - a * s + b * c
-      if not is_water(px, y - 0.5, pz) then return "place.shallow" end
+      if not (is_water(px, y - 0.5, pz) and is_water(px, y - math.ceil(kind.draft) + 0.4, pz)) then return "place.shallow" end
       for h = 0, #kind.layers - 2 do
         local over = tnx.physics.sample(px, y + h + 0.5, pz)
         if not over or over.medium == "solid" then return "place.blocked" end
@@ -196,14 +201,16 @@ local function pick_up(player, g, kind)
   for _, p in ipairs(tnx.players.list()) do
     if S.aboard(g, p) then return say(player, "pick.people") end
   end
-  local s = S.scan(g, { positions = true, max = 1024 })
+  if S.roped(g.id) then return say(player, "pick.roped") end
+  local have = {}
+  for id, n in pairs(S.scan(g).counts) do have[B.plain(id)] = (have[B.plain(id)] or 0) + n end
   for id, n in pairs(kind.count) do
-    if s.counts[id] ~= n then return say(player, "pick.changed") end
+    if have[id] ~= n then return say(player, "pick.changed") end
   end
-  for id in pairs(s.counts) do
+  for id in pairs(have) do
     if not kind.count[id] then return say(player, "pick.changed") end
   end
-  for _, at in ipairs(s.positions) do
+  for _, at in ipairs(S.scan(g, { blocks = { B.FUEL } }).positions or {}) do
     if at.block == B.FUEL then
       local box = tnx.containers.list({ x = at.x, y = at.y, z = at.z, frame = g.id })
       if box.ok and next(box.items or {}) then return say(player, "pick.cargo") end
@@ -214,8 +221,12 @@ local function pick_up(player, g, kind)
 end
 
 function S.sit() end -- drive.lua: true når klikket var på et sete
+function S.rope() end -- ropes.lua
+function S.lamp() end -- lights.lua: true når klikket var på en lanterne
 tnx.on("block_used", function(e)
   local g, kind = S.get(e.frame)
+  if e.item == M .. "rope" then return S.rope(e, g) end
+  if S.lamp(e, g) then return end
   if not g then return end
   if e.block == B.PUMP then return bail(e.player, g) end
   if S.sit(e, g, kind) or e.item ~= "" then return end
@@ -240,7 +251,8 @@ local function watch()
     if k then
       S.soak(g.id)
       k.free = S.freeboard(g.id, kind)
-      if k.free < -0.2 and not k.under then sink(g, k) end
+      S.moored(g.id, g)
+      if k.free < (kind.awash or -0.2) and not k.under then sink(g, k) end
       local low = k.free < kind.warn
       if low and not k.low then S.tell(g, "warn.low") end
       k.low = low or k.low and k.free < kind.warn + 0.1

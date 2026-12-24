@@ -8,10 +8,9 @@ local D = {}
 local DT = 0.1
 local NOTCHES, BACK = 4, -2
 local THRUST = 175000                  -- newton per motor på fullt pådrag
-local TOP = 11                         -- blokker/s: over dette skyver ikke propellen
 local BRAKE = 1.8                      -- blokker/s² når mellomrom slår full bakk
 local ROW, ROW_BACK = 1.15, -0.7       -- blokker/s² med årene
-local ROW_TURN, TURN, RUDDER_AT = 45, 38, 4 -- grader/s; roret har full virkning fra 4 blokker/s
+local ROW_TURN, RUDDER_AT = 45, 4 -- grader/s; roret har full virkning fra 4 blokker/s
 local HOLD = 0.25                      -- så fort dreiningen følger roret per steg
 local KNOTS = 1.94
 local driven = {}                      -- båt -> { player, tag, notch, way, engines, boxes, told }
@@ -37,7 +36,7 @@ local function show(id, t, g, kind, v)
   local sum = table.concat({ knots, t.notch, state, args.tons, args.free, args.water, args.minutes }, "/")
   if sum == t.told then return end
   t.told = sum
-  tnx.hud.set(t.player, "speed", { type = "bar", anchor = "bottom_right", order = 1, value = math.abs(v), max = t.motor and TOP or 4,
+  tnx.hud.set(t.player, "speed", { type = "bar", anchor = "bottom_right", order = 1, value = math.abs(v), max = t.motor and kind.top or 4,
     text = "nordic_boats.hud." .. (t.motor and "motor" or "row"), args = { notch = t.notch, top = NOTCHES, speed = knots } })
   tnx.hud.set(t.player, "state", { anchor = "bottom_right", text = "nordic_boats.hud." .. state, args = args, color = (state == "low" or state == "water") and "#ff8a5c" or nil })
 end
@@ -67,9 +66,9 @@ local function step(id, t)
       elseif not (p and p.mode == "creative") and not F.burn(id, t.boxes, #t.engines * math.abs(t.notch) / NOTCHES * DT) then t.note = "no_fuel" end
       if t.note then t.notch = 0 end
     end
-    push = #t.engines * THRUST * t.notch / NOTCHES / mass * math.max(0, 1 - (v / TOP) ^ 4)
+    push = #t.engines * THRUST * t.notch / NOTCHES / mass * math.max(0, 1 - (v / kind.top) ^ 4)
     if t.brake and #t.engines > 0 then push = -math.max(-BRAKE, math.min(BRAKE, v)) end
-    want = -side * TURN * math.max(-1, math.min(1, v / RUDDER_AT))
+    want = -side * kind.turn * math.max(-1, math.min(1, v / RUDDER_AT))
   else
     t.notch = forward > 0 and 1 or forward < 0 and -1 or 0
     push = (forward > 0 and ROW or forward < 0 and ROW_BACK or 0) * math.min(1, k.base / mass)
@@ -85,7 +84,7 @@ local function step(id, t)
   if t.ticks % 5 == 1 then
     if t.motor and t.ticks % 20 == 1 then engines(id, t) end
     show(id, t, g, kind, v)
-    E.show(id, t, v)
+    E.show(id, t, v, g)
   end
 end
 
@@ -107,6 +106,7 @@ function S.sit(e, g)
   if tnx.seats.get("player:" .. e.player) then return true end
   local driver = base ~= B.STERN
   if driver and driven[g.id] then S.say(e.player, "seat.taken") return true end
+  if driver and S.moored(g.id) then S.say(e.player, "seat.moored") return true end
   local r = tnx.seats.sit("player:" .. e.player, seat, { offset = motor and { 0.3, 0.02, 0.5 } or { 0.5, 0.05, 0.5 }, tag = driver and "driver" or "passenger" })
   if not r.ok then S.say(e.player, "seat.taken") return true end
   if driver then

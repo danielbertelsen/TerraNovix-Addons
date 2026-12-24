@@ -3,4 +3,6 @@
 require("blocks")
 require("boats")
 require("drive")
+require("ropes")
+require("lights")
 require("recipes")

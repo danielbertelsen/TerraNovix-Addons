@@ -1,5 +1,12 @@
 # Nordic Villages: endringer
 
+## 0.6.0 (krever API 1.198, core 0.86.0)
+- **Landsbyene har fått en gate** (punkt 462, `main.lua`, site-kroken fra API 1.190): torget i midten, en tre blokker bred grusgate gjennom landsbyen, hus på begge sider med døra mot gata og en sti til hver dør. Gata går langs åsen der landet er jevnest, og husene ligger på høyde med den.
+- Hovedveiene møter landsbyen i enden av gata i stedet for midt på torget.
+- Bare tomtene og gata jevnes ut; resten av landet rundt er natur som før.
+- Gjelder `base:regions` (Vanlig verden). Andre verdenstyper bruker oppsettet i `worldgen.json` som før.
+- Test: `tests/village_test.cpp` (hvert hus har gate til døra, ingen hus overlapper, to knutepunkt per landsby). Ikke spilltestet.
+
 ## 0.5.0 (krever API 1.198, core 0.86.0)
 - **Tunnelportal på landeveien** (punkt 534): der veien går i tunnel, står det en torvportal ved hver ende (grov stein med mose, granraft, torvtak og vindskier i eik, fakler). Egen utgave for 45 grader. Tunneltypen heter `turf_tunnel` (5 høy, stein mot væske, fakler hver 12. blokk). Bare base-blokker.
 - Portalen lages av `tools/portal.py` (kjør den etter endringer i designet).

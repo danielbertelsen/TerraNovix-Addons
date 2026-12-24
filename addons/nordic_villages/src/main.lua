@@ -4,18 +4,35 @@
 -- land. Other world types use the `children` of the square in worldgen.json.
 local P = "nordic_villages:"
 
--- Blocks from the anchor to the front (the entrance), the back and the widest side; `north`: the front is the first row.
-local HOUSES = {
-  { id = "inn", count = { 1, 1 }, front = 6, back = 6, side = 6 },
-  { id = "bakery", count = { 1, 1 }, front = 5, back = 16, side = 5 },
-  { id = "oak_cottage", count = { 1, 2 }, front = 4, back = 5, side = 4 },
-  { id = "stone_cottage", count = { 1, 2 }, front = 4, back = 4, side = 3 },
-  { id = "timber_house", count = { 1, 2 }, front = 0, back = 7, side = 3, north = true }, -- only with Nordic Building Blocks
-  { id = "smithy", count = { 0, 1 }, front = 4, back = 5, side = 5 },
-  { id = "carpentry_workshop", count = { 0, 1 }, front = 5, back = 6, side = 4 },
-  { id = "watchtower", count = { 0, 1 }, front = 7, back = 7, side = 5 },
-  { id = "barn", count = { 1, 1 }, front = 6, back = 7, side = 6 },
+local loaded = require("loaded")
+require("loot")
+
+-- The houses (houses.lua is written by tools/houses.py). A palette entry names a block of another addon first when it is loaded.
+local HOUSES = {}
+local function first_loaded(blocks)
+  for id in blocks:gmatch("[^|]+") do
+    if id == "." then return "air" end
+    if loaded(id) then return loaded(id) end
+  end
+end
+for _, h in ipairs(require("houses")) do
+  if h.needs and not tnx.mods.is_loaded(h.needs) then goto next end
+  local palette = {}
+  for k, blocks in pairs(h.palette) do palette[k] = first_loaded(blocks) end
+  tnx.register_structure({ id = P .. h.id, anchor = h.anchor, layers = h.layers, palette = palette, contents = h.contents, markers = h.markers, turn_blocks = true,
+    foundation = { block = "base:stone", depth = 6 } })
+  HOUSES[h.id] = h
+  ::next::
+end
+
+-- What a village has, the most important first: { house, at least, at most }. The first `FIXED` keep their place, the rest is shuffled.
+local PLAN = {
+  { "chieftain_hall", 1, 1 }, { "general_store", 1, 1 }, { "inn", 1, 1 }, { "farmhouse", 1, 1 }, { "smithy", 1, 1 }, { "red_cottage", 1, 1 },
+  { "stave_church", 0, 1 }, { "bakery", 0, 1 }, { "windmill", 0, 1 }, { "longhouse", 0, 1 }, { "weaver_house", 0, 1 }, { "turf_cabin", 0, 1 },
+  { "storehouse", 0, 1 }, { "bathhouse", 0, 1 }, { "old_cabin", 0, 1 }, { "barn", 0, 1 }, { "carpentry_workshop", 0, 1 }, { "watchtower", 0, 1 },
+  { "farmhouse", 0, 1 }, { "red_cottage", 0, 1 }, { "oak_cottage", 0, 1 }, { "stone_cottage", 0, 1 }, { "timber_house", 0, 1 }, -- only with Nordic Building Blocks
 }
+local FIXED = 6
 local SQUARE = 8            -- half the well square
 local CUT, FILL = 7, 5      -- most land taken away and filled up under a house
 local STEP, CLIMB = 6, 3    -- the street: blocks between its points, most rise between two
@@ -58,8 +75,6 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
   -- u: along the street. v: from the street towards a side.
   local function at(u, v) return c.x + ux * u - uz * v, c.z + uz * u + ux * v end
 
-  local missing = {} -- houses whose structure is not loaded (the timber house needs Nordic Building Blocks)
-
   -- One house with its front `dist` blocks from the line at u, on side v (1 or -1), at height y. False if the land is too uneven.
   local function build(h, u, side, dist, y)
     local v = side * (dist + h.front)
@@ -73,9 +88,7 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
     local x, z = at(u, v)
     local rot = facing(uz * side, -ux * side)
     if h.north then rot = (rot + 2) % 4 end
-    local ok, why = s.house(P .. h.id, x, z, rot, y)
-    if not ok and why:find("unknown structure", 1, true) then missing[h.id] = true end
-    return ok
+    return (s.house(P .. h.id, x, z, rot, y))
   end
 
   -- The two halves of the street, as far as the land allows.
@@ -91,23 +104,23 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
 
   -- What is built, in turn: beside the square first, then outwards on the side that has come the shortest way.
   local list = {}
-  for _, h in ipairs(HOUSES) do
-    for _ = 1, s.random(h.count[1], h.count[2]) do list[#list + 1] = h end
+  for _, h in ipairs(PLAN) do
+    for _ = 1, HOUSES[h[1]] and s.random(h[2], h[3]) or 0 do list[#list + 1] = HOUSES[h[1]] end
   end
-  for i = #list, 3, -1 do -- the inn stays first
-    local k = s.random(2, i)
+  for i = #list, FIXED + 2, -1 do
+    local k = s.random(FIXED + 1, i)
     list[i], list[k] = list[k], list[i]
   end
   local across = { 1, -1 }
   for _, h in ipairs(list) do
     local done = false
-    while not done and not missing[h.id] and #across > 0 do
+    while not done and #across > 0 do
       local side = across[1]
       done = build(h, 0, side, SQUARE + 4, c.y)
-      if not missing[h.id] then table.remove(across, 1) end
+      table.remove(across, 1)
       if done then s.road({ { at(0, side * (SQUARE + 1)) }, { at(0, side * (SQUARE + 3)) } }) end
     end
-    while not done and not missing[h.id] do
+    while not done do
       local way, side
       for _, w in ipairs(ways) do
         for _, sd in ipairs({ 1, -1 }) do
@@ -123,7 +136,7 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
         way.next[side] = u + h.side + s.random(3, 6)
         way.stop = math.max(way.stop, u)
         s.road({ { at(way.dir * u, side) }, { at(way.dir * u, side * (gap - 1)) } })
-      elseif not missing[h.id] then
+      else
         way.next[side] = way.next[side] + 4
       end
     end
@@ -142,3 +155,5 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
     s.knot(at(way.dir * (SQUARE + 1 + last * STEP), 0))
   end
 end)
+
+require("villagers")

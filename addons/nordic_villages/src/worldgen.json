@@ -188,7 +188,10 @@
         "chance": 90,
         "max_slope": 5,
         "site": {
-          "size": "M",
+          "size": [
+            48,
+            72
+          ],
           "plot": 20,
           "max_cut": 10,
           "max_fill": 8,
@@ -200,36 +203,25 @@
         ],
         "children": [
           {
-            "structure": "nordic_villages:oak_cottage",
+            "structure": "nordic_villages:chieftain_hall",
             "count": [
               1,
-              2
+              1
             ],
             "radius": [
-              20,
-              37
+              28,
+              38
             ]
           },
           {
-            "structure": "nordic_villages:stone_cottage",
+            "structure": "nordic_villages:general_store",
             "count": [
               1,
-              2
-            ],
-            "radius": [
-              21,
-              40
-            ]
-          },
-          {
-            "structure": "nordic_villages:timber_house",
-            "count": [
-              1,
-              2
+              1
             ],
             "radius": [
               22,
-              38
+              32
             ]
           },
           {
@@ -239,19 +231,151 @@
               1
             ],
             "radius": [
-              21,
-              31
+              22,
+              32
+            ]
+          },
+          {
+            "structure": "nordic_villages:farmhouse",
+            "count": [
+              1,
+              1
+            ],
+            "radius": [
+              30,
+              42
             ]
           },
           {
             "structure": "nordic_villages:smithy",
+            "count": [
+              1,
+              1
+            ],
+            "radius": [
+              22,
+              36
+            ]
+          },
+          {
+            "structure": "nordic_villages:red_cottage",
+            "count": [
+              1,
+              2
+            ],
+            "radius": [
+              20,
+              38
+            ]
+          },
+          {
+            "structure": "nordic_villages:stave_church",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              28,
+              42
+            ]
+          },
+          {
+            "structure": "nordic_villages:bakery",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              28,
+              40
+            ]
+          },
+          {
+            "structure": "nordic_villages:windmill",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              28,
+              44
+            ]
+          },
+          {
+            "structure": "nordic_villages:longhouse",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              26,
+              40
+            ]
+          },
+          {
+            "structure": "nordic_villages:weaver_house",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              22,
+              38
+            ]
+          },
+          {
+            "structure": "nordic_villages:turf_cabin",
             "count": [
               0,
               1
             ],
             "radius": [
               24,
-              39
+              42
+            ]
+          },
+          {
+            "structure": "nordic_villages:storehouse",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              22,
+              36
+            ]
+          },
+          {
+            "structure": "nordic_villages:bathhouse",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              22,
+              40
+            ]
+          },
+          {
+            "structure": "nordic_villages:old_cabin",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              32,
+              46
+            ]
+          },
+          {
+            "structure": "nordic_villages:barn",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              30,
+              44
             ]
           },
           {
@@ -261,30 +385,8 @@
               1
             ],
             "radius": [
-              23,
-              39
-            ]
-          },
-          {
-            "structure": "nordic_villages:bakery",
-            "count": [
-              1,
-              1
-            ],
-            "radius": [
-              26,
-              40
-            ]
-          },
-          {
-            "structure": "nordic_villages:barn",
-            "count": [
-              1,
-              1
-            ],
-            "radius": [
-              33,
-              46
+              24,
+              38
             ]
           },
           {
@@ -295,7 +397,40 @@
             ],
             "radius": [
               28,
-              40
+              42
+            ]
+          },
+          {
+            "structure": "nordic_villages:oak_cottage",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              20,
+              38
+            ]
+          },
+          {
+            "structure": "nordic_villages:stone_cottage",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              20,
+              38
+            ]
+          },
+          {
+            "structure": "nordic_villages:timber_house",
+            "count": [
+              0,
+              1
+            ],
+            "radius": [
+              22,
+              38
             ]
           }
         ],
@@ -315,1836 +450,13 @@
           "surface": "base:grass",
           "water": false
         },
-        "max_pieces": 10,
-        "max_attempts": 60
+        "max_pieces": 15,
+        "max_attempts": 110
       },
       "entrance": [
         8,
         1,
         17
-      ]
-    },
-    {
-      "id": "nordic_villages:oak_cottage",
-      "anchor": [
-        4,
-        1,
-        5
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "4": "nordic_villages:stool",
-        "5": "nordic_villages:planter",
-        "G": "base:gravel",
-        "O": "base:oak_planks",
-        "P": "base:spruce_planks",
-        "L": "base:oak_log",
-        "N": "base:oak_planks_slab",
-        "F": "base:fern",
-        "E": "base:bed"
-      },
-      "layers": [
-        [
-          "         ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          " OOOOOOO ",
-          "   GGG   "
-        ],
-        [
-          "         ",
-          " LOOOOOL ",
-          " OEN..3O ",
-          " O.....O ",
-          " O.....O ",
-          " O....4O ",
-          " O.....O ",
-          " LOO.OOL ",
-          " .2...5. ",
-          "   ...   "
-        ],
-        [
-          "         ",
-          " L.OOO.L ",
-          " O.....O ",
-          " ....... ",
-          " O.....O ",
-          " O.....O ",
-          " O.....O ",
-          " L.O.O.L ",
-          " .1...F. ",
-          "   ...   "
-        ],
-        [
-          "         ",
-          " LOOOOOL ",
-          " O.....O ",
-          " L.....L ",
-          " O.....O ",
-          " O.....O ",
-          " O.....O ",
-          " LOOOOOL ",
-          " ....... ",
-          "   ...   "
-        ],
-        [
-          "PP     PP",
-          "PPOOOOOPP",
-          "PP.....PP",
-          "PP.....PP",
-          "PP.....PP",
-          "PP.....PP",
-          "PP.....PP",
-          "PPOOOOOPP",
-          "PP     PP",
-          "         "
-        ],
-        [
-          " PP   PP ",
-          " PPOOOPP ",
-          " PP...PP ",
-          " PP...PP ",
-          " PP...PP ",
-          " PP...PP ",
-          " PP...PP ",
-          " PPOOOPP ",
-          " PP   PP ",
-          "         "
-        ],
-        [
-          "  PP PP  ",
-          "  PPOPP  ",
-          "  PP.PP  ",
-          "  PP.PP  ",
-          "  PP.PP  ",
-          "  PP.PP  ",
-          "  PP.PP  ",
-          "  PPOPP  ",
-          "  PP PP  ",
-          "         "
-        ],
-        [
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "   PPP   ",
-          "         "
-        ],
-        [
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "    P    ",
-          "         "
-        ],
-        [
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         "
-        ]
-      ],
-      "entrance": [
-        4,
-        1,
-        10
-      ]
-    },
-    {
-      "id": "nordic_villages:stone_cottage",
-      "anchor": [
-        3,
-        1,
-        4
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "4": "nordic_villages:stool",
-        "5": "nordic_villages:planter",
-        "S": "base:stone",
-        "D": "base:deepstone",
-        "G": "base:gravel",
-        "X": "base:spruce_log",
-        "F": "base:fern",
-        "E": "base:bed",
-        "I": "base:sandstone"
-      },
-      "layers": [
-        [
-          "       ",
-          " SSSSS ",
-          " SSSSS ",
-          " SSSSS ",
-          " SSSSS ",
-          " SSSSS ",
-          " SSSSS ",
-          " SSSSS ",
-          "  GGG  "
-        ],
-        [
-          "       ",
-          " XIIIX ",
-          " IE.3I ",
-          " I...I ",
-          " I..4I ",
-          " I...I ",
-          " XI.IX ",
-          " 2...5 ",
-          "  ...  "
-        ],
-        [
-          "       ",
-          " X.I.X ",
-          " I...I ",
-          " ..... ",
-          " I...I ",
-          " I...I ",
-          " X...X ",
-          " 1...F ",
-          "  ...  "
-        ],
-        [
-          "       ",
-          " XIIIX ",
-          " I...I ",
-          " X...X ",
-          " I...I ",
-          " I...I ",
-          " XIIIX ",
-          " ..... ",
-          "  ...  "
-        ],
-        [
-          "DD   DD",
-          "DDIIIDD",
-          "DD...DD",
-          "DD...DD",
-          "DD...DD",
-          "DD...DD",
-          "DDIIIDD",
-          "DD   DD",
-          "       "
-        ],
-        [
-          " DD DD ",
-          " DDIDD ",
-          " DD.DD ",
-          " DD.DD ",
-          " DD.DD ",
-          " DD.DD ",
-          " DDIDD ",
-          " DD DD ",
-          "       "
-        ],
-        [
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "  DDD  ",
-          "       "
-        ],
-        [
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "   D   ",
-          "       "
-        ],
-        [
-          "       ",
-          "       ",
-          "       ",
-          "       ",
-          "       ",
-          "       ",
-          "       ",
-          "       ",
-          "       "
-        ]
-      ],
-      "entrance": [
-        3,
-        1,
-        9
-      ]
-    },
-    {
-      "id": "nordic_villages:timber_house",
-      "palette": {
-        "A": "base:grass",
-        "B": "base:stone",
-        "C": "base:oak_planks",
-        "D": "base:oak_log",
-        "E": "nordic_building_blocks:door_oak_lnro",
-        "F": "base:bed_fs",
-        "G": "base:chest",
-        "H": "base:bed_hs",
-        "I": "nordic_building_blocks:door_oak_unro",
-        "J": "nordic_building_blocks:pane_cns",
-        "K": "nordic_building_blocks:framed_window_complete",
-        "L": "nordic_building_blocks:tile_roof_re_or",
-        "M": "nordic_building_blocks:tile_roof",
-        "N": "nordic_building_blocks:tile_roof_rw_ol",
-        "O": "nordic_building_blocks:tile_roof_re",
-        "P": "nordic_building_blocks:tile_roof_rw",
-        "Q": "nordic_building_blocks:tile_roof_re_ol",
-        "R": "nordic_building_blocks:tile_roof_rn",
-        "S": "nordic_building_blocks:tile_roof_rw_or",
-        "T": "nordic_building_blocks:tile_roof_rn_ol",
-        "U": "nordic_building_blocks:tile_ridge_re"
-      },
-      "layers": [
-        [
-          "AAABAAA",
-          "ACCCCCA",
-          "ACCCCCA",
-          "ACCCCCA",
-          "ACCCCCA",
-          "ACCCCCA",
-          "ACCCCCA",
-          "AAAAAAA"
-        ],
-        [
-          ".......",
-          ".DDEDD.",
-          ".D...D.",
-          ".D...D.",
-          ".D..FD.",
-          ".DG.HD.",
-          ".DDDDD.",
-          "......."
-        ],
-        [
-          ".......",
-          ".DDIDD.",
-          ".D...D.",
-          ".J...J.",
-          ".J...J.",
-          ".D...D.",
-          ".DDKDD.",
-          "......."
-        ],
-        [
-          ".......",
-          ".DDDDD.",
-          ".D...D.",
-          ".D...D.",
-          ".D...D.",
-          ".D...D.",
-          ".DDDDD.",
-          "......."
-        ],
-        [
-          ".......",
-          ".LMMMN.",
-          ".OBBBP.",
-          ".OBBBP.",
-          ".OBBBP.",
-          ".OBBBP.",
-          ".QRRRS.",
-          "......."
-        ],
-        [
-          ".......",
-          ".......",
-          "..LMN..",
-          "..OBP..",
-          "..OBP..",
-          "..QRT..",
-          ".......",
-          "......."
-        ],
-        [
-          ".......",
-          ".......",
-          ".......",
-          "...U...",
-          "...U...",
-          ".......",
-          ".......",
-          "......."
-        ]
-      ],
-      "anchor": [
-        3,
-        1,
-        0
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "turn_blocks": true,
-      "requires": [
-        "nordic_building_blocks"
-      ],
-      "contents": [
-        {
-          "at": [
-            2,
-            1,
-            5
-          ],
-          "items": [
-            {
-              "item": "nordic_building_blocks:door_oak",
-              "count": 64,
-              "slot": 0
-            },
-            {
-              "item": "base:sand",
-              "count": 64,
-              "slot": 12
-            },
-            {
-              "item": "base:spruce_planks_slab",
-              "count": 63,
-              "slot": 16
-            }
-          ]
-        }
-      ],
-      "markers": [
-        {
-          "type": "entrance",
-          "at": [
-            3,
-            1,
-            0
-          ],
-          "dir": "n"
-        },
-        {
-          "type": "path",
-          "at": [
-            3,
-            1,
-            0
-          ],
-          "dir": "n"
-        }
-      ]
-    },
-    {
-      "id": "nordic_villages:inn",
-      "anchor": [
-        6,
-        1,
-        6
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "4": "nordic_villages:stool",
-        "5": "nordic_villages:planter",
-        "6": "nordic_villages:roof_tile",
-        "G": "base:gravel",
-        "O": "base:oak_planks",
-        "P": "base:spruce_planks",
-        "X": "base:spruce_log",
-        "N": "base:oak_planks_slab",
-        "F": "base:fern",
-        "E": "base:bed",
-        "U": "base:furnace"
-      },
-      "layers": [
-        [
-          "             ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          " PPPPPPPPPPP ",
-          "     GGG     "
-        ],
-        [
-          "             ",
-          " XOOOOOOOOOX ",
-          " OEE.....EEO ",
-          " O.........O ",
-          " O.........O ",
-          " O..4...4..O ",
-          " O..O...O..O ",
-          " O........UO ",
-          " O.........O ",
-          " O.........O ",
-          " XOOOO.OOOOX ",
-          " ...2...2.5. ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " X.OOOOOOO.X ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " ........... ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " X.OOO.OOO.X ",
-          " ...1...1.F. ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " XOOOOOOOOOX ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " XOOOOOOOOOX ",
-          " ........... ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " XOOOOOOOOOX ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " X.........X ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " O.........O ",
-          " XOOOOOOOOOX ",
-          "     NNN     ",
-          "     NNN     "
-        ],
-        [
-          "66         66",
-          "66OOOOOOOOO66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66.........66",
-          "66OOOOOOOOO66",
-          "66         66",
-          "             "
-        ],
-        [
-          " 66       66 ",
-          " 66OOOOOOO66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66.......66 ",
-          " 66OOOOOOO66 ",
-          " 66       66 ",
-          "             "
-        ],
-        [
-          "  66     66  ",
-          "  66OOOOO66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66.....66  ",
-          "  66OOOOO66  ",
-          "  66     66  ",
-          "             "
-        ],
-        [
-          "   66   66   ",
-          "   66OOO66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66...66   ",
-          "   66OOO66   ",
-          "   66   66   ",
-          "             "
-        ],
-        [
-          "    66 66    ",
-          "    66O66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66.66    ",
-          "    66O66    ",
-          "    66 66    ",
-          "             "
-        ],
-        [
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "     666     ",
-          "             "
-        ],
-        [
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "      6      ",
-          "             "
-        ],
-        [
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             "
-        ]
-      ],
-      "entrance": [
-        6,
-        1,
-        13
-      ]
-    },
-    {
-      "id": "nordic_villages:smithy",
-      "anchor": [
-        5,
-        1,
-        5
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "S": "base:stone",
-        "D": "base:deepstone",
-        "G": "base:gravel",
-        "R": "base:basalt",
-        "V": "base:stone_slab",
-        "T": "base:torch",
-        "K": "base:crafting_table",
-        "U": "base:furnace"
-      },
-      "layers": [
-        [
-          "           ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          "    GGG    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " SUU.....S ",
-          " SU.....KS ",
-          " S.......S ",
-          " S.......S ",
-          " S......3S ",
-          " DSS...SSD ",
-          " ..2....3. ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          " D.SSSSS.D ",
-          " SD......S ",
-          " .T....... ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " D.S...S.D ",
-          " ..1...... ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " SD......S ",
-          " D.......D ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " DSSSSSSSD ",
-          " ......... ",
-          "    ...    "
-        ],
-        [
-          "RR       RR",
-          "RRSSSSSSSRR",
-          "RRD......RR",
-          "RR.......RR",
-          "RR.......RR",
-          "RR.......RR",
-          "RR.......RR",
-          "RRSSSSSSSRR",
-          "RR       RR",
-          "           "
-        ],
-        [
-          " RR     RR ",
-          " RRSSSSSRR ",
-          " RD.....RR ",
-          " RR.....RR ",
-          " RR.....RR ",
-          " RR.....RR ",
-          " RR.....RR ",
-          " RRSSSSSRR ",
-          " RR     RR ",
-          "           "
-        ],
-        [
-          "  RR   RR  ",
-          "  RRSSSRR  ",
-          "  DR...RR  ",
-          "  RR...RR  ",
-          "  RR...RR  ",
-          "  RR...RR  ",
-          "  RR...RR  ",
-          "  RRSSSRR  ",
-          "  RR   RR  ",
-          "           "
-        ],
-        [
-          "   RR RR   ",
-          "   RRSRR   ",
-          "  DRR.RR   ",
-          "   RR.RR   ",
-          "   RR.RR   ",
-          "   RR.RR   ",
-          "   RR.RR   ",
-          "   RRSRR   ",
-          "   RR RR   ",
-          "           "
-        ],
-        [
-          "    RRR    ",
-          "    RRR    ",
-          "  D RRR    ",
-          "    RRR    ",
-          "    RRR    ",
-          "    RRR    ",
-          "    RRR    ",
-          "    RRR    ",
-          "    RRR    ",
-          "           "
-        ],
-        [
-          "     R     ",
-          "     R     ",
-          "  V  R     ",
-          "     R     ",
-          "     R     ",
-          "     R     ",
-          "     R     ",
-          "     R     ",
-          "     R     ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ]
-      ],
-      "entrance": [
-        5,
-        1,
-        10
-      ]
-    },
-    {
-      "id": "nordic_villages:carpentry_workshop",
-      "anchor": [
-        4,
-        1,
-        6
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "4": "nordic_villages:stool",
-        "G": "base:gravel",
-        "O": "base:oak_planks",
-        "P": "base:spruce_planks",
-        "L": "base:oak_log",
-        "K": "base:crafting_table"
-      },
-      "layers": [
-        [
-          "         ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          " PPPPPPP ",
-          "   GGG   "
-        ],
-        [
-          "         ",
-          " LPPPPPL ",
-          " PKK...P ",
-          " P....3P ",
-          " P.....P ",
-          " P.....P ",
-          " P.....P ",
-          " PL....P ",
-          " P.....P ",
-          " LPP.PPL ",
-          " .2...34 ",
-          "   ...   "
-        ],
-        [
-          "         ",
-          " L.PPP.L ",
-          " P.....P ",
-          " P.....P ",
-          " ....... ",
-          " P.....P ",
-          " P.....P ",
-          " PL....P ",
-          " P.....P ",
-          " L.P.P.L ",
-          " .1..... ",
-          "   ...   "
-        ],
-        [
-          "         ",
-          " LPPPPPL ",
-          " P.....P ",
-          " P.....P ",
-          " L.....L ",
-          " P.....P ",
-          " P.....P ",
-          " P.....P ",
-          " P.....P ",
-          " LPPPPPL ",
-          " ....... ",
-          "   ...   "
-        ],
-        [
-          "OO     OO",
-          "OOPPPPPOO",
-          "OO.....OO",
-          "OO.....OO",
-          "OO.....OO",
-          "OO.....OO",
-          "OO.....OO",
-          "OO.....OO",
-          "OO.....OO",
-          "OOPPPPPOO",
-          "OO     OO",
-          "         "
-        ],
-        [
-          " OO   OO ",
-          " OOPPPOO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OO...OO ",
-          " OOPPPOO ",
-          " OO   OO ",
-          "         "
-        ],
-        [
-          "  OO OO  ",
-          "  OOPOO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OO.OO  ",
-          "  OOPOO  ",
-          "  OO OO  ",
-          "         "
-        ],
-        [
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "   OOO   ",
-          "         "
-        ],
-        [
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "    O    ",
-          "         "
-        ],
-        [
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         ",
-          "         "
-        ]
-      ],
-      "entrance": [
-        4,
-        1,
-        12
-      ]
-    },
-    {
-      "id": "nordic_villages:bakery",
-      "anchor": [
-        5,
-        1,
-        16
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "4": "nordic_villages:stool",
-        "5": "nordic_villages:planter",
-        "6": "nordic_villages:roof_tile",
-        "S": "base:stone",
-        "G": "base:gravel",
-        "M": "base:farmland",
-        "Q": "base:wheat_3",
-        "C": "base:berry_bush_ripe",
-        "A": "base:dirt",
-        "D": "base:deepstone",
-        "O": "base:oak_planks",
-        "V": "base:stone_slab",
-        "F": "base:fern",
-        "K": "base:crafting_table",
-        "U": "base:furnace",
-        "I": "base:sandstone"
-      },
-      "layers": [
-        [
-          "           ",
-          " GGGGGGGGG ",
-          " GMGMGMGMG ",
-          " GMGMGMGMG ",
-          " GMGMGMGMG ",
-          " GMGMGMGMG ",
-          " GMGMGMGMG ",
-          " GGGGSGGGG ",
-          " GAGASAGAG ",
-          " GGGGSGGGG ",
-          "     GGGGGG",
-          "          G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "  OOOOOOO G",
-          "    GGGGGGG"
-        ],
-        [
-          "           ",
-          " ......... ",
-          " .Q.Q.Q.Q. ",
-          " .Q.Q.Q.Q. ",
-          " .Q.Q.Q.Q. ",
-          " .Q.Q.Q.Q. ",
-          " .Q.Q.Q.Q. ",
-          " ......... ",
-          " .C.C.C.C. ",
-          " 23.....42 ",
-          "     ......",
-          "          .",
-          "  OIIIIIO .",
-          "  IUK..3I .",
-          "  IU...3I .",
-          "  I.....I .",
-          "  I.....I .",
-          "  I.....I .",
-          "  I....4I .",
-          "  OII.IIO .",
-          "  .2...5. .",
-          "    ......."
-        ],
-        [
-          "           ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " 1.......1 ",
-          "     ......",
-          "          .",
-          "  O.III.O .",
-          "  ID....I .",
-          "  I.....I .",
-          "  ....... .",
-          "  I.....I .",
-          "  I.....I .",
-          "  I.....I .",
-          "  O.I.I.O .",
-          "  .1...F. .",
-          "    ......."
-        ],
-        [
-          "           ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          "     .     ",
-          "           ",
-          "  OIIIIIO  ",
-          "  ID....I  ",
-          "  I.....I  ",
-          "  O.....O  ",
-          "  I.....I  ",
-          "  I.....I  ",
-          "  I.....I  ",
-          "  OIIIIIO  ",
-          "  .......  ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          " 66     66 ",
-          " 66IIIII66 ",
-          " 66D....66 ",
-          " 66.....66 ",
-          " 66.....66 ",
-          " 66.....66 ",
-          " 66.....66 ",
-          " 66.....66 ",
-          " 66IIIII66 ",
-          " 66     66 ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "  66   66  ",
-          "  66III66  ",
-          "  6D...66  ",
-          "  66...66  ",
-          "  66...66  ",
-          "  66...66  ",
-          "  66...66  ",
-          "  66...66  ",
-          "  66III66  ",
-          "  66   66  ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "   66 66   ",
-          "   66I66   ",
-          "   D6.66   ",
-          "   66.66   ",
-          "   66.66   ",
-          "   66.66   ",
-          "   66.66   ",
-          "   66.66   ",
-          "   66I66   ",
-          "   66 66   ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "    666    ",
-          "    666    ",
-          "   D666    ",
-          "    666    ",
-          "    666    ",
-          "    666    ",
-          "    666    ",
-          "    666    ",
-          "    666    ",
-          "    666    ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "     6     ",
-          "     6     ",
-          "   D 6     ",
-          "     6     ",
-          "     6     ",
-          "     6     ",
-          "     6     ",
-          "     6     ",
-          "     6     ",
-          "     6     ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "   V       ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ]
-      ],
-      "entrance": [
-        5,
-        1,
-        22
-      ]
-    },
-    {
-      "id": "nordic_villages:barn",
-      "anchor": [
-        6,
-        1,
-        7
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "3": "nordic_villages:barrel",
-        "D": "base:deepstone",
-        "G": "base:gravel",
-        "P": "base:spruce_planks",
-        "L": "base:oak_log",
-        "X": "base:spruce_log"
-      },
-      "layers": [
-        [
-          "             ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          " GGGGGGGGGGG ",
-          "     GGG     "
-        ],
-        [
-          "             ",
-          " LPPPPPPPPPL ",
-          " P33.....33P ",
-          " P.........P ",
-          " PX.......XP ",
-          " P.........P ",
-          " P.........P ",
-          " PX.......XP ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " LPPP...PPPL ",
-          " ...2....33. ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " L.PPPPPPP.L ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " ........... ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " L.PP...PP.L ",
-          " ...1....... ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " LPPPPPPPPPL ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " LPPPPPPPPPL ",
-          " ........... ",
-          "     ...     "
-        ],
-        [
-          "             ",
-          " LPPPPPPPPPL ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " L.........L ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " P.........P ",
-          " LPPPPPPPPPL ",
-          "             ",
-          "             "
-        ],
-        [
-          "DD         DD",
-          "DDPPPPPPPPPDD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DD.........DD",
-          "DDPPPPPPPPPDD",
-          "DD         DD",
-          "             "
-        ],
-        [
-          " DD       DD ",
-          " DDPPPPPPPDD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DD.......DD ",
-          " DDPPPPPPPDD ",
-          " DD       DD ",
-          "             "
-        ],
-        [
-          "  DD     DD  ",
-          "  DDPPPPPDD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DD.....DD  ",
-          "  DDPPPPPDD  ",
-          "  DD     DD  ",
-          "             "
-        ],
-        [
-          "   DD   DD   ",
-          "   DDPPPDD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DD...DD   ",
-          "   DDPPPDD   ",
-          "   DD   DD   ",
-          "             "
-        ],
-        [
-          "    DD DD    ",
-          "    DDPDD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DD.DD    ",
-          "    DDPDD    ",
-          "    DD DD    ",
-          "             "
-        ],
-        [
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "     DDD     ",
-          "             "
-        ],
-        [
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "      D      ",
-          "             "
-        ],
-        [
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             ",
-          "             "
-        ]
-      ],
-      "entrance": [
-        6,
-        1,
-        14
-      ]
-    },
-    {
-      "id": "nordic_villages:watchtower",
-      "anchor": [
-        5,
-        1,
-        7
-      ],
-      "foundation": {
-        "block": "base:stone",
-        "depth": 6
-      },
-      "palette": {
-        "1": "nordic_villages:lantern",
-        "2": "nordic_villages:post",
-        "S": "base:stone",
-        "D": "base:deepstone",
-        "G": "base:gravel",
-        "O": "base:oak_planks",
-        "P": "base:spruce_planks",
-        "N": "base:oak_planks_slab"
-      },
-      "layers": [
-        [
-          "           ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          " SSSSSSSSS ",
-          "  SSSSSSS  ",
-          "    GGG    ",
-          "    GGG    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " S.......S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....N.S ",
-          " DSSS.SSSD ",
-          "   2...2   ",
-          "    ...    ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " S.......S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....N.S ",
-          " S.......S ",
-          " S.......S ",
-          " DSSS.SSSD ",
-          "   1...1   ",
-          "    ...    ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " S.......S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....O.S ",
-          " S.....N.S ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " DSSSSSSSD ",
-          "    ...    ",
-          "    ...    ",
-          "    ...    "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " SOOOOOOOS ",
-          " SOOOOOOOS ",
-          " SOOOOONOS ",
-          " SOOOOO.OS ",
-          " SOOOOO.OS ",
-          " SOOOOO.OS ",
-          " SOOOOO.OS ",
-          " SOOOOO.OS ",
-          " SOOOOO.OS ",
-          " DSSSSSSSD ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          " DSSSSSSSD ",
-          " S.......S ",
-          " S1......S ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " S......1S ",
-          " S.......S ",
-          " DSSSSSSSD ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          " DSS...SSD ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " DSS...SSD ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          " DSS...SSD ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " ......... ",
-          " ......... ",
-          " ......... ",
-          " S.......S ",
-          " S.......S ",
-          " S.......S ",
-          " DSS...SSD ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          " D       D ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          " D       D ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "PPPPPPPPPPP",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "P         P",
-          "PPPPPPPPPPP",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          " PPPPPPPPP ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " P       P ",
-          " PPPPPPPPP ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "  PPPPPPP  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  P     P  ",
-          "  PPPPPPP  ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "   PPPPP   ",
-          "   P   P   ",
-          "   P   P   ",
-          "   P   P   ",
-          "   P   P   ",
-          "   P   P   ",
-          "   PPPPP   ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "    PPP    ",
-          "    P P    ",
-          "    P P    ",
-          "    P P    ",
-          "    PPP    ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "     P     ",
-          "     P     ",
-          "     P     ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ],
-        [
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           ",
-          "           "
-        ]
-      ],
-      "entrance": [
-        5,
-        1,
-        15
       ]
     },
     {

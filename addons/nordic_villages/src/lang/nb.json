@@ -12,7 +12,94 @@
         "planter": "Plantekasse",
         "roof_tile": "Rød takstein",
         "red_awning_cloth": "Rød markiseduk",
-        "cream_awning_cloth": "Lys markiseduk"
+        "cream_awning_cloth": "Lys markiseduk",
+        "red_boards": "Røde bord",
+        "ochre_boards": "Okergule bord",
+        "tarred_planks": "Tjæret bordkledning",
+        "turf": "Torvtak",
+        "window": "Sprossevindu",
+        "table": "Langbord",
+        "shelf": "Vegghylle",
+        "rug": "Vevd teppe",
+        "hanging_lantern": "Hengende lykt",
+        "fence": "Skigard",
+        "grain_sack": "Kornsekk",
+        "loom": "Vevstol"
+      }
+    },
+    "mob": {
+      "nordic_villages": {
+        "chief_m": "Høvding",
+        "chief_f": "Høvding",
+        "priest_m": "Prest",
+        "priest_f": "Prest",
+        "trader_m": "Kjøpmann",
+        "trader_f": "Kjøpmann",
+        "farmer_m": "Bonde",
+        "farmer_f": "Bonde",
+        "villager_m": "Landsbyboer",
+        "villager_f": "Landsbyboer",
+        "miller_m": "Møller",
+        "miller_f": "Møller",
+        "hunter_m": "Jeger",
+        "hunter_f": "Jeger",
+        "weaver_m": "Vever",
+        "weaver_f": "Vever",
+        "innkeeper_m": "Vertshusholder",
+        "innkeeper_f": "Vertshusholder",
+        "smith_m": "Smed",
+        "smith_f": "Smed",
+        "carpenter_m": "Snekker",
+        "carpenter_f": "Snekker",
+        "baker_m": "Baker",
+        "baker_f": "Baker",
+        "guard_m": "Vakt",
+        "guard_f": "Vakt"
+      }
+    },
+    "mod": {
+      "nordic_villages": {
+        "talk": {
+          "chief": "Velkommen til bygda. Hallen står åpen for den som kommer i fred.",
+          "priest": "Fred være med deg, reisende. Trenger du lys på veien?",
+          "trader": "Se deg rundt! Har jeg det ikke, finnes det ikke.",
+          "farmer": "God dag! Jorda har vært snill mot oss i år.",
+          "miller": "Kom med korn, så går du herfra med mel.",
+          "hunter": "Hysj, du skremmer viltet. Skal du ha skinn?",
+          "weaver": "Kjenn på denne ulla. Mykere finner du ikke.",
+          "innkeeper": "Kom inn i varmen! Her er mat til sultne folk.",
+          "smith": "Essa er varm. Hva skal det være?",
+          "carpenter": "Rett ved og skarp sag, mer trengs ikke.",
+          "baker": "Rett fra ovnen! Forsiktig, det er varmt.",
+          "sleeping": "{name} sover tungt.",
+          "villager_0": "{name}: Fint vær til å gå en tur rundt torget.",
+          "villager_1": "{name}: Brønnen vår har aldri gått tørr.",
+          "villager_2": "{name}: Følg grusveien, så kommer du til neste landsby.",
+          "guard_0": "{name}: Alt er rolig. Slik liker jeg det.",
+          "guard_1": "{name}: Fra tårnet ser jeg veien i begge retninger.",
+          "guard_2": "{name}: Hold deg til lyset når det blir mørkt."
+        },
+        "trade": {
+          "sells": "Kjøp",
+          "buys": "Selg",
+          "price": "Koster {n} kobberbarrer",
+          "pays": "Du får {n} kobberbarrer",
+          "too_little": "Du har ikke nok til den handelen.",
+          "failed": "Handelen gikk ikke.",
+          "title": {
+            "chief": "{name}, høvding",
+            "priest": "{name}, prest",
+            "trader": "{name}, kjøpmann",
+            "farmer": "{name}, bonde",
+            "miller": "{name}, møller",
+            "hunter": "{name}, jeger",
+            "weaver": "{name}, vever",
+            "innkeeper": "{name}, vertshusholder",
+            "smith": "{name}, smed",
+            "carpenter": "{name}, snekker",
+            "baker": "{name}, baker"
+          }
+        }
       }
     }
   }

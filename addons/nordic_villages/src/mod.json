@@ -2,15 +2,28 @@
   "format": 1,
   "id": "nordic_villages",
   "name": "Nordic Villages",
-  "version": "0.6.0",
-  "description": "Village squares, homes, workshops and a bakery with a kitchen garden along a gravel street. In normal worlds gravel main roads link the villages, with timber and stone bridges, culverts over creeks and viaducts over deep valleys. Road tunnels get a turf-roofed portal. With Nordic Building Blocks installed, villages also get timber houses with tiled roofs.",
+  "version": "0.7.0",
+  "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade. In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
   "api": "1.198",
   "main": "main.lua",
-  "permissions": [],
+  "permissions": [
+    "mobs.control",
+    "entities.edit",
+    "players.items",
+    "data.store"
+  ],
   "depends": [
     "base"
   ],
   "optional_depends": [
-    "nordic_building_blocks"
+    "nordic_animals",
+    "nordic_biomes",
+    "nordic_building_blocks",
+    "nordic_depths",
+    "nordic_farming",
+    "nordic_logistics",
+    "nordic_machines",
+    "nordic_ores",
+    "nordic_smithing"
   ]
 }

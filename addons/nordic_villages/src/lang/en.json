@@ -12,7 +12,94 @@
         "planter": "Planter",
         "roof_tile": "Red roof tile",
         "red_awning_cloth": "Red awning cloth",
-        "cream_awning_cloth": "Cream awning cloth"
+        "cream_awning_cloth": "Cream awning cloth",
+        "red_boards": "Red boards",
+        "ochre_boards": "Ochre boards",
+        "tarred_planks": "Tarred planks",
+        "turf": "Turf roof",
+        "window": "Mullioned window",
+        "table": "Trestle table",
+        "shelf": "Wall shelf",
+        "rug": "Woven rug",
+        "hanging_lantern": "Hanging lantern",
+        "fence": "Rail fence",
+        "grain_sack": "Grain sack",
+        "loom": "Loom"
+      }
+    },
+    "mob": {
+      "nordic_villages": {
+        "chief_m": "Chieftain",
+        "chief_f": "Chieftain",
+        "priest_m": "Priest",
+        "priest_f": "Priest",
+        "trader_m": "Trader",
+        "trader_f": "Trader",
+        "farmer_m": "Farmer",
+        "farmer_f": "Farmer",
+        "villager_m": "Villager",
+        "villager_f": "Villager",
+        "miller_m": "Miller",
+        "miller_f": "Miller",
+        "hunter_m": "Hunter",
+        "hunter_f": "Hunter",
+        "weaver_m": "Weaver",
+        "weaver_f": "Weaver",
+        "innkeeper_m": "Innkeeper",
+        "innkeeper_f": "Innkeeper",
+        "smith_m": "Smith",
+        "smith_f": "Smith",
+        "carpenter_m": "Carpenter",
+        "carpenter_f": "Carpenter",
+        "baker_m": "Baker",
+        "baker_f": "Baker",
+        "guard_m": "Guard",
+        "guard_f": "Guard"
+      }
+    },
+    "mod": {
+      "nordic_villages": {
+        "talk": {
+          "chief": "Welcome to our village. The hall is open to anyone who comes in peace.",
+          "priest": "Peace be with you, traveller. Do you need a light for the road?",
+          "trader": "Have a look around! If I do not have it, it does not exist.",
+          "farmer": "Good day! The soil has been kind to us this year.",
+          "miller": "Bring me grain and you will leave with flour.",
+          "hunter": "Hush, you will scare the game. Are you after hides?",
+          "weaver": "Feel this wool. You will not find any softer.",
+          "innkeeper": "Come in from the cold! There is food here for the hungry.",
+          "smith": "The forge is hot. What will it be?",
+          "carpenter": "Straight timber and a sharp saw, that is all you need.",
+          "baker": "Fresh from the oven! Careful, it is hot.",
+          "sleeping": "{name} is fast asleep.",
+          "villager_0": "{name}: Fine weather for a walk round the square.",
+          "villager_1": "{name}: Our well has never run dry.",
+          "villager_2": "{name}: Follow the gravel road and you will reach the next village.",
+          "guard_0": "{name}: All is quiet. That is how I like it.",
+          "guard_1": "{name}: From the tower I can see the road both ways.",
+          "guard_2": "{name}: Stay near the light when it gets dark."
+        },
+        "trade": {
+          "sells": "Buy",
+          "buys": "Sell",
+          "price": "Costs {n} copper ingots",
+          "pays": "You get {n} copper ingots",
+          "too_little": "You do not have enough for that trade.",
+          "failed": "The trade did not go through.",
+          "title": {
+            "chief": "{name}, chieftain",
+            "priest": "{name}, priest",
+            "trader": "{name}, trader",
+            "farmer": "{name}, farmer",
+            "miller": "{name}, miller",
+            "hunter": "{name}, hunter",
+            "weaver": "{name}, weaver",
+            "innkeeper": "{name}, innkeeper",
+            "smith": "{name}, smith",
+            "carpenter": "{name}, carpenter",
+            "baker": "{name}, baker"
+          }
+        }
       }
     }
   }

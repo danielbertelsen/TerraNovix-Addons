@@ -22,4 +22,8 @@ obj/%.o: \$(SRC)/%.c
 MK
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
 g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/village_test.cpp" "$LIB/libtnx.a" -o "$LIB/village_test" -lpthread
-"$LIB/village_test" "$REPO"
+# The five parts at the same time
+FAIL=0
+for i in 0 1 2 3 4; do "$LIB/village_test" "$REPO" "$i" > "$LIB/village_$i.log" 2>&1 & PIDS[i]=$!; done
+for i in 0 1 2 3 4; do wait "${PIDS[i]}" || FAIL=1; cat "$LIB/village_$i.log"; done
+exit $FAIL

@@ -30,6 +30,19 @@ r("dynamo", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 }, { M ..
 r("battery_cell", { { M .. "plate_iron", 1 }, { M .. "plate_copper", 2 }, { "base:glass", 1 } })
 r("battery_bank", { { P .. "battery_cell", 1 }, { M .. "circuit_board_t1", 1 }, { M .. "cable_insulated", 2 } })
 
+-- Hydro power and the bigger generators
+r("penstock", { { M .. "pipe_segment", 2 }, { M .. "bolts", 2 } }, 4)
+r("penstock_port", { { M .. "pipe_segment", 2 }, { M .. "valve", 1 }, { M .. "bolts", 4 } })
+r("intake_wall", { { "base:stone", 2 }, { M .. "rod_iron", 1 } }, 4)
+r("intake_grate", { { M .. "rod_iron", 4 } }, 2)
+r("water_intake", { { P .. "intake_wall", 1 }, { M .. "pressure_gauge", 1 }, { M .. "valve", 1 } })
+r("turbine_casing", { { M .. "plate_steel", 1 }, { M .. "bolts", 2 } }, 2)
+r("turbine_shaft", { { M .. "machine_casing_t1", 1 }, { M .. "rod_steel", 2 }, { M .. "bearing", 2 } })
+r("water_turbine", { { P .. "turbine_casing", 1 }, { M .. "pump_impeller", 2 }, { M .. "pressure_gauge", 2 }, { M .. "circuit_board_t1", 1 } })
+for i, volts in ipairs({ 1000, 22000 }) do
+  r("generator_" .. volts, { { M .. "machine_casing_t1", 1 }, { M .. "magnet", 4 * i }, { M .. "circuit_board_t1", i }, { M .. "pressure_gauge", 1 } })
+end
+
 -- Transformers
 r("transformer_230_1", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 } })
 r("transformer_frame", { { M .. "machine_casing_t1", 1 }, { M .. "plate_iron", 1 } }, 2)

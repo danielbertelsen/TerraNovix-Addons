@@ -287,6 +287,122 @@ static void test_gearbox_battery() {
 	CHECK_MSG(near(e.w.flow(20, 20, 2), 0, 0.01), "ødelagt bank gir ingenting: " + std::to_string(e.w.flow(20, 20, 2)));
 }
 
+static double number_after(const std::string &s, int field) { // "info <enabled> <state> <torque> <rpm or volts> <level>"
+	size_t at = 0;
+	for (int i = 0; i < field; i++) at = s.find(' ', at) + 1;
+	return std::strtod(s.c_str() + at, nullptr);
+}
+
+static void test_hydro() {
+	std::printf("vannkraftverk: inntak, trykkrør, turbin og generator på 22 kV\n");
+	Env e;
+	load(e);
+	// a lake north of the intake (17 x 3 x 12 blocks), 40 blocks above the turbine
+	CHECK(build(e, "nordic_power:water_intake", 0, 61, 0) == 18);
+	const auto lake = [&](const char *id) {
+		for (int x = -8; x <= 8; x++)
+			for (int y = 59; y <= 61; y++)
+				for (int z = -13; z <= -2; z++) e.w.place(e.mm, x, y, z, id);
+	};
+	lake("base:water");
+	// the port hangs at (0, 60, 0): out to the south, straight down, and into the back of the turbine
+	for (int y = 20; y <= 60; y++) e.w.place(e.mm, 0, y, 1, "nordic_power:penstock");
+	const int n = build(e, "nordic_power:water_turbine", 0, 20, 5);
+	CHECK_MSG(n == 42, std::to_string(n));
+	e.run(60);
+	// 0.64 m3/s x 40 m x 9.81 x 0.8 = 201 kW at 600 rpm
+	std::string s = info(e, 2, 20, 4);
+	CHECK_MSG(near(number_after(s, 3), 3197, 2) && s.find("info true") == 0, "turbin: " + s);
+	CHECK_MSG(info(e, 0, 20, 5).find(" idle ") != std::string::npos, "snurrer: " + info(e, 0, 20, 5));
+
+	// the big generator stands right against the turbine's shaft; its terminal is on the roof
+	CHECK(build(e, "nordic_power:generator_22000", 5, 20, 5) == 33);
+	e.run(20);
+	s = info(e, 6, 22, 4);
+	CHECK_MSG(near(number_after(s, 4), 22000, 250), "22 kV: " + s);
+
+	// two turbines on one pipe share the water
+	e.w.place(e.mm, 0, 40, 2, "nordic_power:penstock");
+	for (int y = 30; y <= 40; y++) e.w.place(e.mm, 0, y, 3, "nordic_power:penstock");
+	for (int z = 3; z <= 21; z++) e.w.place(e.mm, 0, 30, z, "nordic_power:penstock");
+	CHECK(build(e, "nordic_power:water_turbine", 0, 30, 25) == 42);
+	e.run(60);
+	s = info(e, 2, 20, 4);
+	CHECK_MSG(near(number_after(s, 3), 1598, 2), "delt vann: " + s);
+	e.w.place(e.mm, 0, 40, 2, "base:air");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 30, 24).find("info false") == 0, "uten rør: " + info(e, 2, 30, 24));
+
+	// too small a lake, a pipe that climbs above the intake, and a broken pipe give nothing
+	lake("base:air");
+	for (int x = -1; x <= 1; x++) for (int y = 60; y <= 61; y++) e.w.place(e.mm, x, y, -2, "base:water");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info false") == 0, "dam på seks blokker: " + info(e, 2, 20, 4));
+	CHECK_MSG(info(e, 0, 20, 5).find(" still ") != std::string::npos, "står: " + info(e, 0, 20, 5));
+	lake("base:water_current_n_14");
+	e.run(60);
+	CHECK_MSG(near(number_after(info(e, 2, 20, 4), 3), 3197, 2), "stor elv: " + info(e, 2, 20, 4));
+	e.w.place(e.mm, 0, 50, 1, "base:air");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info false") == 0, "brutt rør: " + info(e, 2, 20, 4));
+	e.w.place(e.mm, 0, 50, 1, "nordic_power:penstock");
+	e.w.place(e.mm, 0, 60, 1, "base:air");
+	for (int y = 59; y <= 62; y++) e.w.place(e.mm, 0, y, 2, "nordic_power:penstock");
+	e.w.place(e.mm, 0, 59, 0, "nordic_power:penstock");
+	e.w.place(e.mm, 0, 59, 1, "nordic_power:penstock");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info true") == 0, "rør ut under inntaket: " + info(e, 2, 20, 4));
+	e.w.place(e.mm, 1, 62, 0, "base:air");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info false") == 0, "ødelagt inntak: " + info(e, 2, 20, 4));
+	e.w.place(e.mm, 1, 62, 0, "nordic_power:intake_wall");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info true") == 0, "reparert inntak: " + info(e, 2, 20, 4));
+	// a missing piece of the casing stops the turbine
+	e.w.place(e.mm, 0, 22, 4, "base:air");
+	e.run(60);
+	CHECK_MSG(info(e, 2, 20, 4).find("info false") == 0, "ødelagt turbin: " + info(e, 2, 20, 4));
+	no_errors(e);
+
+	// up over a ridge higher than the lake: no water
+	Env r;
+	load(r);
+	CHECK(build(r, "nordic_power:water_intake", 0, 61, 0) == 18);
+	for (int x = -8; x <= 8; x++)
+		for (int y = 59; y <= 61; y++)
+			for (int z = -13; z <= -2; z++) r.w.place(r.mm, x, y, z, "base:water");
+	for (int y = 60; y <= 64; y++) r.w.place(r.mm, 0, y, 1, "nordic_power:penstock");
+	r.w.place(r.mm, 0, 64, 2, "nordic_power:penstock");
+	for (int y = 20; y <= 64; y++) r.w.place(r.mm, 0, y, 3, "nordic_power:penstock");
+	CHECK(build(r, "nordic_power:water_turbine", 0, 20, 7) == 42);
+	r.run(60);
+	CHECK_MSG(info(r, 2, 20, 6).find("info false") == 0, "over en rygg: " + info(r, 2, 20, 6));
+	no_errors(r);
+}
+
+static void test_generator() {
+	std::printf("generator på 1 kV rett på en kabel, og gjennom trafoen til 230 V\n");
+	Env e;
+	load(e);
+	CHECK(build(e, "nordic_power:generator_1000", 0, 20, 0) == 12);
+	e.w.place(e.mm, -2, 20, -1, "nordic_power:mechanical_generator");
+	e.cmd("x_set", { "-2", "20", "-1", "rpm", "600" }, "set ");
+	e.w.place(e.mm, 2, 20, -1, "nordic_power:test_cable");
+	e.run(30);
+	const std::string s = info(e, 2, 20, -1);
+	CHECK_MSG(near(number_after(s, 4), 1000, 20), "1 kV: " + s);
+	// round the corner to the small transformer (1 kV on its east side) and a 230 V consumer
+	e.cmd("x_set", { "-2", "20", "-1", "max_torque", "10" }, "set ");
+	for (int x = 3; x <= 6; x++) e.w.place(e.mm, x, 20, -1, "nordic_power:test_cable");
+	for (int z = 0; z <= 1; z++) e.w.place(e.mm, 6, 20, z, "nordic_power:test_cable");
+	e.w.place(e.mm, 5, 20, 1, "nordic_power:transformer_230_1");
+	e.w.place(e.mm, 4, 20, 1, "nordic_power:electric_consumer");
+	e.cmd("x_set", { "4", "20", "1", "current", "2" }, "set ");
+	e.run(30);
+	CHECK_MSG(near(e.w.flow(4, 20, 1), 460, 6), "gjennom trafoen: " + std::to_string(e.w.flow(4, 20, 1)));
+	no_errors(e);
+}
+
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
 // player who walks away must get the shafts at the new place.
 static void test_unannounced() {
@@ -389,6 +505,8 @@ int main(int argc, char **argv) {
 	test_water_wheel();
 	test_windmill();
 	test_gearbox_battery();
+	test_hydro();
+	test_generator();
 	test_order();
 	test_recipes();
 	if (failures) {

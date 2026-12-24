@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plassholdermodeller og -teksturer for vannhjul, vindmølle, girkasse, dynamo og batteribank. Ingen biblioteker nødvendig.
+"""Plassholdermodeller og -teksturer for vannhjul, vindmølle, girkasse, generatorer, batteribank og vannkraftverk. Ingen biblioteker nødvendig.
 
 Kjør fra addon-mappa: `python3 tools/lag_maskiner.py`. Skriver src/models/*.glb og src/textures/*.png. Mål: 1 enhet = 1 blokk, origo midt
 på undersiden av kontrollercella, y opp, og formede modeller står slik mønsteret er skrevet (x mot øst, z mot sør). Akslinger ligger på
@@ -14,10 +14,10 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 AX = .43
-TILES = ["wood", "darkwood", "endwood", "canvas", "iron", "steel", "casing", "copper", "red", "black", "glass", "brass", "yellow", "stone", "darkiron", "light"]
+TILES = ["wood", "darkwood", "endwood", "canvas", "iron", "steel", "casing", "copper", "blue", "black", "glass", "brass", "yellow", "stone", "darkiron", "light"]
 COLORS = {"wood": "#9a7146", "darkwood": "#5e4329", "endwood": "#b58a5a", "canvas": "#d9cfb8", "iron": "#74787d", "steel": "#9aa3ab", "casing": "#4d6660",
           "copper": "#b8713f", "red": "#8c3529", "black": "#26282b", "glass": "#8fb7bd", "brass": "#c19a45", "yellow": "#d8a82f", "stone": "#8a8780",
-          "darkiron": "#43474c", "light": "#c9cbc8"}
+          "darkiron": "#43474c", "light": "#c9cbc8", "blue": "#3f5f78"}
 
 
 def rgb(h):
@@ -120,6 +120,38 @@ def textures():
     disc(p, 10, 22, 4, COLORS["red"])
     disc(p, 22, 22, 4, COLORS["yellow"])
     png(out / "battery_bank.png", p)
+    p = tile("stone")
+    for y in (10, 21):
+        paint(p, 0, y, 32, y + 1, "#6f6c66")
+    png(out / "intake_wall.png", p)
+    disc(p, 16, 13, 9, COLORS["iron"])
+    disc(p, 16, 13, 6.5, COLORS["light"])
+    paint(p, 15, 8, 17, 14, COLORS["red"])
+    paint(p, 7, 25, 25, 29, COLORS["glass"])
+    png(out / "water_intake.png", p)
+    p = tile("blue")
+    for x in (5, 27):
+        for y in (5, 27):
+            disc(p, x, y, 1.6, COLORS["steel"])
+    paint(p, 0, 0, 32, 1, "#324b5f")
+    paint(p, 0, 0, 1, 32, "#324b5f")
+    png(out / "turbine_casing.png", p)
+    for x in (10, 22):
+        disc(p, x, 12, 6, COLORS["light"])
+        paint(p, x - 1, 8, x + 1, 13, COLORS["red"])
+    paint(p, 6, 22, 26, 28, COLORS["black"])
+    paint(p, 8, 23, 14, 27, "#6fce7a")
+    png(out / "turbine_control.png", p)
+    p = tile("casing")
+    paint(p, 4, 4, 28, 14, COLORS["black"])
+    for i, c in enumerate(("red", "yellow", "steel")):
+        paint(p, 6 + i * 7, 6, 12 + i * 7, 12, COLORS["light"])
+        disc(p, 8 + i * 8, 22, 3, COLORS[c])
+    png(out / "generator_control.png", p)
+    p = tile("iron")
+    for x in (0, 16):
+        paint(p, x, 0, x + 2, 32, COLORS["darkiron"])
+    png(out / "penstock.png", p)
 
 
 class Part:
@@ -169,7 +201,7 @@ class Part:
                 self.quad(f if flip == (axis == "z") else f[::-1], cap or t, (r, r))
 
 
-def save(name, parts, spinning=None, seconds=4):
+def save(name, parts, spinning=None, seconds=4, axis=2):
     bin_, views, accs, meshes, nodes = bytearray(), [], [], [], [{"name": name, "children": list(range(1, len(parts) + 1))}]
 
     def add(rows, fmt, comp, typ, target=None):
@@ -192,7 +224,7 @@ def save(name, parts, spinning=None, seconds=4):
     if spinning is not None:
         times = [(seconds * k / 4,) for k in range(5)]
         for clip, sign in (("ccw", 1), ("cw", -1)):
-            quats = [(0, 0, math.sin(sign * k * math.pi / 4), math.cos(sign * k * math.pi / 4)) for k in range(5)]
+            quats = [tuple(math.sin(sign * k * math.pi / 4) if i == axis else 0 for i in range(3)) + (math.cos(sign * k * math.pi / 4),) for k in range(5)]
             anims.append({"name": clip, "samplers": [{"input": add(times, "f", 5126, "SCALAR"), "output": add(quats, "f", 5126, "VEC4"), "interpolation": "LINEAR"}],
                           "channels": [{"sampler": 0, "target": {"node": spinning + 1, "path": "rotation"}}]})
     gltf = {"asset": {"version": "2.0", "generator": "Nordic Power lag_maskiner.py"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": nodes, "meshes": meshes,
@@ -288,7 +320,97 @@ def battery_bank():
     save("battery_bank", [b])
 
 
+def water_turbine():
+    t = Part()
+    t.box(-2.46, 0, -3.46, 2.46, .16, .46, "stone")
+    t.drum("x", -1.25, 1.0, 1.4, -1.5, 1.38, "blue", 20)                   # sneglehuset
+    for x in (-1.32, -.2, .95):
+        t.drum("x", x, x + .12, 1.4, -1.5, 1.44, "iron", 20)
+    t.drum("x", -1.6, -1.25, 1.4, -1.5, .6, "darkiron", 14)
+    for i in range(8):
+        a = math.pi * i / 4
+        y, z = 1.4 + math.cos(a), -1.5 + math.sin(a)
+        t.box(1.05, y - .06, z - .06, 1.13, y + .06, z + .06, "steel")
+    t.drum("z", -3.5, -1.6, .5, 0, .36, "iron", 14, "darkiron")            # trykkrøret inn
+    for z in (-3.5, -2.95):
+        t.drum("z", z, z + .12, .5, 0, .45, "darkiron", 14)
+    t.box(1.0, .16, -1.4, 1.5, .86, -.6, "casing")                         # lagerbukken til akselen
+    t.box(-.5, .16, -.1, .5, .98, .47, "blue")
+    t.box(-.38, .45, .47, .38, .85, .48, "black")
+    for x in (-.32, .06):
+        t.box(x, .52, .475, x + .26, .78, .49, "light")
+    for x in (-2.2, 1.7):
+        t.box(x, .16, -.3, x + .4, 1.0, .3, "casing")
+        t.box(x + .1, 1.0, -.1, x + .3, 1.1, .1, "brass")
+    w = Part((0, AX, -1))
+    w.drum("x", 1.4, 2.5, 0, 0, .075, "steel", 8)
+    for x in (1.62, 2.28):
+        w.drum("x", x, x + .1, 0, 0, .25, "iron", 12, "darkiron")
+        for i in range(4):
+            y, z = .17 * math.cos(math.pi * i / 2), .17 * math.sin(math.pi * i / 2)
+            w.box(x - .04, y - .03, z - .03, x + .14, y + .03, z + .03, "brass")
+    save("water_turbine", [t, w], 1, 1, 0)
+
+
+def generators():
+    g = Part()
+    g.box(-1.46, 0, -1.46, .46, .12, .46, "darkiron")
+    g.box(.46, 0, -.5, 1.46, .12, .46, "darkiron")
+    g.drum("x", -1.1, .42, 1.0, -.55, .82, "casing", 16, "darkiron")
+    for x in (-1.14, -.35, .36):
+        g.drum("x", x, x + .08, 1.0, -.55, .87, "iron", 16)
+    for x in (-.95, -.05):
+        g.box(x, .1, -1.2, x + .25, .5, .1, "darkiron")
+    g.box(-1.3, .12, -1.35, -1.1, .9, -.65, "casing")
+    g.drum("x", -1.5, -1.1, AX, -1, .075, "steel", 8)
+    g.drum("x", -1.36, -1.28, AX, -1, .24, "iron", 12, "darkiron")
+    g.box(-.42, .12, .1, .42, .92, .48, "casing")
+    g.box(-.3, .5, .48, .3, .8, .49, "black")
+    for i in range(3):
+        g.box(-.26 + i * .19, .54, .485, -.12 + i * .19, .76, .5, "light")
+    g.box(.5, .12, -.45, 1.4, 1.5, .4, "casing")
+    g.box(.6, 1.5, -.35, 1.3, 1.62, .3, "darkiron")
+    g.box(.86, .7, -.9, .98, .82, -.45, "copper")
+    save("generator_1000", [g])
+    g = Part()
+    g.box(-2.46, 0, -2.46, 2.46, .16, .46, "stone")
+    g.drum("x", -1.5, 1.3, 1.2, -1, 1.05, "casing", 20, "darkiron")
+    for x in (-1.56, -.62, .3, 1.24):
+        g.drum("x", x, x + .12, 1.2, -1, 1.12, "iron", 20)
+    g.drum("x", 1.3, 2.0, 1.2, -1, .6, "copper", 16, "darkiron")
+    g.drum("x", 2.0, 2.2, 1.2, -1, .3, "darkiron", 12)
+    g.box(-2.1, .16, -1.5, -1.5, 1.5, -.5, "casing")
+    g.drum("x", -2.5, -2.1, AX, -1, .075, "steel", 8)
+    g.drum("x", -2.3, -2.18, AX, -1, .3, "iron", 12, "darkiron")
+    for x in (-1.3, .9):
+        g.box(x, .16, -1.95, x + .35, .7, -.05, "darkiron")
+    g.box(-1.1, 2.05, -1.35, .5, 2.4, -.65, "darkiron")
+    for i in range(5):
+        g.box(-1.0 + i * .3, 2.4, -1.25, -.88 + i * .3, 2.5, -.75, "iron")
+    g.box(.5, 1.9, -1.4, 1.5, 2.0, -.6, "darkiron")
+    g.box(-.48, .16, 0, .48, 1.3, .48, "casing")
+    g.box(-.36, .7, .48, .36, 1.1, .49, "black")
+    for i in range(3):
+        g.box(-.32 + i * .23, .75, .485, -.15 + i * .23, 1.05, .5, "light")
+    g.box(-.3, .4, .48, .3, .55, .5, "yellow")
+    save("generator_22000", [g])
+
+
 def blocks():
+    r = Part()
+    for x in (-.5, .4):
+        r.box(x, 0, -.3, x + .1, 1, .3, "darkiron")
+    for y in (0, .9):
+        r.box(-.4, y, -.3, .4, y + .1, .3, "darkiron")
+    for i in range(5):
+        r.box(-.34 + i * .155, .1, -.2, -.28 + i * .155, .9, .1, "iron")
+    save("intake_grate", [r])
+    k = Part()
+    k.box(-.44, 0, -.44, .44, 1, .44, "casing")
+    for axis in "xz":
+        k.drum(axis, -.48, .48, .5, 0, .42, "darkiron", 14)
+        k.drum(axis, -.5, .5, .5, 0, .3, "iron", 14, "black")
+    save("penstock_port", [k])
     h = Part()
     for axis in "xz":
         h.drum(axis, -.5, .5, AX, 0, .07, "steel", 8)
@@ -339,4 +461,6 @@ water_wheel("water_wheel_large", 2, 20, 8, 7)
 windmill_rotor()
 gearbox()
 battery_bank()
+water_turbine()
+generators()
 blocks()

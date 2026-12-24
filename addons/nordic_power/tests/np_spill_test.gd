@@ -100,6 +100,58 @@ func _formed(cell: Vector3i) -> bool:
 	return await _until(func() -> bool: return bool(_state(cell, "tnx:multiblock").get("formed", false)), 5.0)
 
 
+# Et vann på en 24 blokker høy kant, trykkrør ned til turbinen, den store generatoren rett på akselen og den lille på en aksling.
+func _hydro(at: Vector3i) -> void:
+	var top := 24
+	for x in range(-10, 11):
+		for z in range(-16, 2):
+			var lake: bool = x >= -8 and x <= 8 and z >= -13 and z <= -2
+			for y in range(0, top + 1):
+				if z == 1 or z == -16 or absi(x) == 10 or (y >= top - 3 and not (lake and y > top - 3)):
+					if not (absi(x) <= 1 and z >= -1 and z <= 0 and y >= top - 2) and not (x == 0 and z == 1 and y >= top - 2):
+						_put("base:grass" if y == top else "base:stone", at + Vector3i(x, y, z))
+				elif lake and y > top - 3 and y < top:
+					_put("base:water", at + Vector3i(x, y, z))
+	var intake := at + Vector3i(0, top - 1, 0)
+	_put(P + "water_intake", intake)
+	await _stand(Vector3(intake) + Vector3(0.5, 2.1, 1.9))
+	await _press(intake, "build1")
+	check("vanninntaket er bygget", await _formed(intake))
+	for y in range(0, top - 1):
+		_put(P + "penstock", at + Vector3i(0, y, 2))
+	_put(P + "penstock", at + Vector3i(0, top - 2, 1))
+	for z in range(3, 6):
+		_put(P + "penstock", at + Vector3i(0, 0, z))
+	var turbine := at + Vector3i(0, 0, 9)
+	_put(P + "water_turbine", turbine)
+	await _stand(Vector3(turbine) + Vector3(0.5, 0.1, 3.5))
+	await _press(turbine, "build1")
+	check("vannturbinen er bygget (42 blokker)", await _formed(turbine))
+	check("vannet driver turbinen", await _until(func() -> bool: return _state(turbine + Vector3i(2, 0, -1), "tnx:grid_node").get("enabled", false) and _state(turbine, "tnx:machine").get("state") == "idle", 12.0))
+	for x in range(3, 5):
+		_put(P + "test_shaft", turbine + Vector3i(x, 0, -1))
+	var big := turbine + Vector3i(7, 0, 0)
+	_put(P + "generator_22000", big)
+	await _stand(Vector3(big) + Vector3(0.5, 0.1, 3.5))
+	await _press(big, "build1")
+	check("den store generatoren er bygget", await _formed(big))
+	var small := turbine + Vector3i(-1, 0, 8)
+	_put(P + "generator_1000", small)
+	await _stand(Vector3(small) + Vector3(0.5, 0.1, 3.5))
+	await _press(small, "build1")
+	check("den mellomstore generatoren er bygget", await _formed(small))
+	_put(P + "test_shaft", small + Vector3i(-2, 0, -1))
+	_put(P + "test_cable", small + Vector3i(2, 0, -1))
+	await _stand(Vector3(turbine) + Vector3(3.5, 0.1, 4.5))
+	await _wait(2.0)
+	var v := Vector3(at)
+	await _shot("8_vannkraftverk", v + Vector3(20, 15, 34), v + Vector3(2, 9, 4))
+	await _shot("9_turbin_generator", v + Vector3(9, 5, 19), v + Vector3(3, 1, 8))
+	await _shot("10_generator_1kv", Vector3(small) + Vector3(3.5, 2.6, 4), Vector3(small) + Vector3(0.4, 0.7, 0))
+	await _shot("11_inntak", v + Vector3(8, top + 7, 8), v + Vector3(0, top - 1, -3))
+	await _shot("12_turbin_bak", v + Vector3(-7, 4, 2.6), v + Vector3(0, 1, 7))
+
+
 func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
@@ -181,6 +233,7 @@ func _start() -> void:
 	await _stand(Vector3(-1.5, Y + 0.1, 36))
 	await _wait(1.0)
 	await _shot("6_blokker", Vector3(-1.5, Y + 2.5, 38), Vector3(-1.5, Y + 1.2, 30))
+	await _hydro(Vector3i(60, Y, 0))
 	if out != "":
 		await _stand(Vector3(3.5, Y + 0.1, 5.5))
 		player.target = { "hit": true, "block": hub, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(hub) + Vector3(0.5, 0.5, 1.0) }

@@ -85,6 +85,44 @@ func _shot(name: String, from: Vector3, at: Vector3) -> void:
 	player.camera.make_current()
 
 
+## Lasterampe og losserampe mot luka på en vogn som står stille; førerens egen kiste røres ikke.
+func _cargo() -> void:
+	await _use(M + "frame_7", Vector3i(-30, Y - 1, 0))
+	var car := 0
+	for id: int in world.get_subgrids().map(func(g: Dictionary) -> int: return g["id"]):
+		if absf((player.query.vehicle_transform(id) as Transform3D).origin.x + 29.5) < 4.0 and world.subgrid_get_block(id, Vector3i(3, 1, 2)) == world.find_block(M + "deck"):
+			car = id
+	var hatch := Vector3i(3, 2, 0)
+	var own := Vector3i(4, 2, 2)
+	world.subgrid_set_block(car, hatch, world.find_block(M + "cargo_hatch"))
+	world.subgrid_set_block(car, own, world.find_block("base:chest"))
+	var t: Transform3D = player.query.vehicle_transform(car)
+	var ramp := Vector3i((t * (Vector3(hatch) + Vector3(0.5, 0.2, -0.5))).floor())
+	await _place(M + "loading_ramp", ramp)
+	var boxes = main._host.game.containers_net.containers
+	var a = boxes.get_or_create(ramp, "chest", 0).inv
+	var b = boxes.get_or_create(hatch, "chest", car).inv
+	var c = boxes.get_or_create(own, "chest", car).inv
+	a.add("base:coal", 40)
+	c.add("base:stick", 5)
+	await _wait(5.0)
+	check("rampa har lastet luka (%d på rampa, %d i luka), ikke førerens kiste" % [a.count("base:coal"), b.count("base:coal")],
+		a.count("base:coal") == 0 and b.count("base:coal") == 40 and c.count("base:coal") == 0)
+	await _place(M + "unloading_ramp", ramp)
+	await _wait(5.0)
+	a = boxes.get_or_create(ramp, "chest", 0).inv
+	check("losserampa har tømt luka (%d på rampa), og førerens kiste er i fred" % a.count("base:coal"),
+		a.count("base:coal") == 40 and b.count("base:coal") == 0 and a.count("base:stick") == 0 and c.count("base:stick") == 5)
+
+
+## Spilleren graver bort det som står i cella, og setter blokka oppå den under.
+func _place(id: String, cell: Vector3i) -> void:
+	main._host.game.containers_net.world.set_block(cell, 0)
+	await _wait(0.5)
+	main._host.game.containers_net.world.set_block(cell, world.find_block(id))
+	await _wait(0.5)
+
+
 func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
@@ -112,6 +150,14 @@ func _start() -> void:
 	await _use(M + "frame_15", Vector3i(-30, Y - 1, 0))
 	var there: Array = world.get_subgrids().filter(func(g: Dictionary) -> bool: return absf(g["position"].x + 29.5) < 0.3 and absf(g["position"].z) < 6.0)
 	check("15 lang vogn og boggier står på sporet nord-sør", there.size() == 3)
+	await _use(M + "wrench", Vector3i(-30, Y - 1, 0))
+	var left := 0
+	for x in range(-33, -26):
+		for y in range(Y, Y + 8):
+			for z in range(-9, 10):
+				left += int(world.get_block(Vector3i(x, y, z)) > 0)
+	check("vogna er tatt opp uten å etterlate noe (%d kjøretøy, %d blokker)" % [world.get_subgrids().size(), left], world.get_subgrids().size() == 6 and left == 0)
+	await _cargo()
 	await _stand(Vector3(10, Y + 0.1, 6))
 	await _use(M + "drive_bogie", Vector3i(17, Y - 1, 2))
 	await _shot("1_vogner", Vector3(24, Y + 6, 12), Vector3(11, Y + 1.5, 0))
@@ -152,6 +198,15 @@ func _start() -> void:
 		await _wait(0.6)
 		check("klikket satte ingen blokk mot setet", world.subgrid_get_block(car, seat + Vector3i.UP) == 0)
 		await _shot("4_sete", Vector3(21, Y + 5, 4), Vector3(17, Y + 3, 0.5))
+		# Et signal bak toget og ett foran, satt av spilleren: grønt når ingen står på strekningen.
+		var near := Vector3i(28, Y, -4) # på siden vekk fra avgreningen: signalet hører til det nærmeste sporet
+		await _hold(M + "signal")
+		player.target = { "hit": true, "block": near + Vector3i.DOWN, "normal": Vector3i.UP, "distance": 3.0, "point": Vector3(near) + Vector3(0.5, 0, 0.5) }
+		player._place_block(player.held_def())
+		await _wait(1.0)
+		var name_now: String = world.block_name(maxi(world.get_block(near), 0))
+		check("signalet er satt og grønt, med forsiden mot spilleren: %s" % name_now, name_now == M + "signal_rw")
+		await _shot("7_signal", Vector3(25, Y + 1.5, -1.5), Vector3(28.5, Y + 0.5, -3.5))
 		var x0: float = player.body.pos.x
 		for i in 3:
 			for f in [1.0, 0.0]:
@@ -166,6 +221,8 @@ func _start() -> void:
 		print("  spilleren har flyttet seg %.1f blokker" % (player.body.pos.x - x0))
 		check("toget kjører med spilleren i setet", player.body.pos.x - x0 > 8.0)
 		check("motoren har brent kull fra kassa", chest.inv.count("base:coal") == 1)
+		name_now = world.block_name(maxi(world.get_block(near), 0))
+		check("signalet er rødt når toget har passert: %s" % name_now, name_now == M + "signal_red_rw")
 		await _shot("5_kjorer", player.body.pos + Vector3(8, 5, 11), player.body.pos)
 	main.queue_free()
 	await process_frame

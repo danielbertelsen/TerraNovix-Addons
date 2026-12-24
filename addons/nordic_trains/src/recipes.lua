@@ -15,4 +15,13 @@ r("frame_15", { { "base:iron_ingot", 20 }, { "base:planks", 16 } })
 r("drive_bogie", { { "base:iron_ingot", 8 }, { "base:copper_ingot", 6 } })
 r("exhaust", { { "base:iron_ingot", 3 } })
 r("fuel_box", { { "base:iron_ingot", 4 }, { "base:planks", 4 } })
+r("signal", { { "base:iron_ingot", 2 }, { "base:copper_ingot", 1 }, { "base:glass", 1 } }, 2)
+r("cargo_hatch", { { "base:iron_ingot", 4 }, { "base:chest", 2 } })
+r("loading_ramp", { { "base:iron_ingot", 4 }, { "base:chest", 2 }, { "base:copper_ingot", 1 } })
+r("unloading_ramp", { { "base:iron_ingot", 4 }, { "base:chest", 2 }, { "base:gold_ingot", 1 } })
+if tnx.mods.is_loaded("nordic_logistics") then
+  r("fluid_hatch", { { "base:iron_ingot", 6 }, { "base:glass", 2 } })
+  r("fluid_loader", { { "base:iron_ingot", 6 }, { "base:glass", 2 }, { "base:copper_ingot", 1 } })
+  r("fluid_unloader", { { "base:iron_ingot", 6 }, { "base:glass", 2 }, { "base:gold_ingot", 1 } })
+end
 r("driver_seat", { { "base:iron_ingot", 3 }, { "base:planks", 3 }, { "base:copper_ingot", 1 } })

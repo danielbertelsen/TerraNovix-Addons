@@ -49,7 +49,31 @@ tex("items", "frame_11", KLAR, vogn((1, 11)))
 tex("items", "frame_15", KLAR, vogn((0, 4, 8, 12)))
 tex("items", "drive_bogie", KLAR, lambda d: (d.rectangle([1, 5, 14, 9], fill=GUL), d.ellipse([1, 8, 6, 13], fill=STAAL), d.ellipse([9, 8, 14, 13], fill=STAAL)))
 tex("blocks", "fuel_box", MOERK, lambda d: (d.rectangle([2, 2, 13, 6], fill=(26, 26, 30, 255)), d.line([2, 9, 13, 9], fill=GUL)))
+tex("blocks", "signal_back", (34, 36, 40, 255), ramme=False)
+for navn, farge, y in (("signal_green", (60, 235, 110, 255), 7), ("signal_red", (255, 60, 45, 255), 2)):
+    tex("blocks", navn, (34, 36, 40, 255), lambda d: (d.ellipse([6, 2, 9, 5], fill=(60, 26, 26, 255)), d.ellipse([6, 7, 9, 10], fill=(24, 56, 34, 255)), d.ellipse([5, y - 1, 10, y + 4], fill=farge)))
 tex("blocks", "exhaust", (58, 56, 58, 255), lambda d: [d.line([0, y, 15, y], fill=(84, 80, 80, 255)) for y in (3, 12)])
+
+
+def rampe(farge, pil):
+    """Stålkasse med fargebånd (gult: varer, blått: væske) og pil opp (til toget), ned (fra toget) eller en luke."""
+    def tegn(d):
+        d.rectangle([1, 1, 14, 2], fill=farge)
+        d.rectangle([1, 13, 14, 14], fill=farge)
+        if pil:
+            spiss, bak = (4, 8) if pil > 0 else (11, 7)
+            d.polygon([(8, spiss), (4, bak), (11, bak)], fill=farge)
+            d.rectangle([7, min(bak, 11 if pil > 0 else 4), 8, max(bak, 11 if pil > 0 else 4)], fill=farge)
+        else:
+            d.rectangle([4, 4, 11, 11], outline=farge)
+            d.rectangle([7, 7, 8, 8], fill=farge)
+    return tegn
+
+
+BLAA = (70, 150, 220, 255)
+for navn, farge, pil in (("loading_ramp", GUL, 1), ("unloading_ramp", GUL, -1), ("cargo_hatch", GUL, 0),
+                         ("fluid_loader", BLAA, 1), ("fluid_unloader", BLAA, -1), ("fluid_hatch", BLAA, 0)):
+    tex("blocks", navn, MOERK, rampe(farge, pil))
 
 
 def hjul(d):

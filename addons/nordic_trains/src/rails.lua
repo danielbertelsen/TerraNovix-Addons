@@ -23,11 +23,28 @@ tnx.register_item({ id = M .. "track_layer", stack = 1, category = C, color = RA
 tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
 tnx.register_item({ id = M .. "wrench", stack = 1, category = C, color = "#b08a50", texture = M .. "wrench" })
 
+-- Boksen rundt hvert spor, så `near` slipper å måle mot alle. Et spor som deles, beholder id-en og blir bare kortere: boksen dekker det ennå.
+local boxes = {}
+local function box(id)
+  local b = boxes[id]
+  if not b then
+    b = { x1 = math.huge, x2 = -math.huge, z1 = math.huge, z2 = -math.huge }
+    local len = tnx.curves.get(id).length
+    for i = 0, math.ceil(len / 4) do
+      local p = tnx.curves.at(id, math.min(len, i * 4))
+      b.x1, b.x2, b.z1, b.z2 = math.min(b.x1, p.x - 2), math.max(b.x2, p.x + 2), math.min(b.z1, p.z - 2), math.max(b.z2, p.z + 2)
+    end
+    boxes[id] = b
+  end
+  return b
+end
+
 -- Alle sporene som ligger innen `range` blokker fra punktet: { id, off, distance }, nærmeste først.
 function R.near(x, y, z, range)
   local out = {}
   for _, id in ipairs(tnx.curves.list("nordic_trains")) do
-    local n = tnx.curves.nearest(id, x, y, z)
+    local b = box(id)
+    local n = x > b.x1 - range and x < b.x2 + range and z > b.z1 - range and z < b.z2 + range and tnx.curves.nearest(id, x, y, z)
     if n and n.off <= range then out[#out + 1] = { id = id, off = n.off, distance = n.distance } end
   end
   table.sort(out, function(a, b) return a.off < b.off end)

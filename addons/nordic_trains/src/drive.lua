@@ -6,6 +6,7 @@ local C = require("cars")
 local K = require("couple")
 local E = require("effects")
 local P = require("power")
+local S = require("signals")
 local TICK = 0.5
 local STEP, TOP, BACK = 4, 5, -2       -- 4 blokker/s per trinn: 72 km/t på trinn 5, rygging på høyst 29 km/t
 local ROLL = 0.4                       -- blokker/s² når toget ruller uten pådrag
@@ -77,6 +78,7 @@ end
 local function run(id, t)
   local g = tnx.subgrids.get(id)
   local train = g and C.train(id)
+  S.release(id, train)
   if not train then trains[id] = nil return end
   t.cars, t.drives = train.cars, train.drives
   local f = g.follow
@@ -87,7 +89,10 @@ local function run(id, t)
       t.brake = false
       if t.moved then meet(t, train) end -- også når det rullet eller bremset det siste stykket
       show(t, 0)
-      if not t.player then trains[id] = nil end
+      if not t.player then
+        trains[id] = nil
+        S.release(id)
+      end
       return
     end
     t.dir = t.notch > 0 and t.face or -t.face
@@ -116,11 +121,14 @@ local function run(id, t)
   local free = (t.dir > 0 and r.length - at or at) - t.ahead - 0.3
   local gap = clear_ahead(id, t, train, at)
   if gap then free = math.min(free, gap - C.GAP) end
+  local red = S.limit(id, train, r.path, t.dir, at + t.dir * t.ahead, brake_way + 2 * v + 8)
+  local signal = red and red < free
+  if signal then free = red end
   if free < 0.05 then
     halt(id)
     t.notch = 0
-    show(t, 0, gap and "occupied" or "end")
-    if gap then meet(t, train) end
+    show(t, 0, signal and "red" or gap and "occupied" or "end")
+    if gap and not signal then meet(t, train) end
     return
   end
   local up = tnx.paths.at(r.path, at + t.dir * t.ahead).y - tnx.paths.at(r.path, at - t.dir * t.behind).y
@@ -144,11 +152,14 @@ local function run(id, t)
 end
 
 local function run_all()
+  S.look()
   for id, t in pairs(trains) do run(id, t) end
+  S.show()
   E.show(trains)
 end
 
 function K.changed()
+  S.changed()
   for _, t in pairs(trains) do t.stale = true end
   run_all()
 end
@@ -210,6 +221,7 @@ tnx.on("seat_input", function(e)
         if v > 0.05 and t.notch * t.dir * t.face < 0 then t.notch = 0 end -- må stå stille for å bytte retning
       end
       t.way = way
+      S.look()
       return run(id, t)
     end
   end
@@ -221,6 +233,7 @@ tnx.on("seat_left", function(e)
       tnx.hud.remove(t.player, "speed")
       tnx.hud.remove(t.player, "load")
       t.player, t.notch, t.brake = nil, 0, true
+      S.look()
       return run(id, t)
     end
   end

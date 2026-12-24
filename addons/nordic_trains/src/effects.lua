@@ -67,7 +67,7 @@ end
 -- Viser alle togene i drift. `trains` er tabellen i drive.lua; `cars` og `drives` settes av `run` der.
 function E.show(trains)
   now = now + 1
-  local sound, smoke, smokes = {}, {}, 0
+  local sound, smoke, pipes = {}, {}, {}
   for _, t in pairs(trains) do
     local engine = t.drives and t.drives > 0 and not t.live -- på strøm høres og ryker det ikke
     for _, car in ipairs(t.cars or {}) do
@@ -82,10 +82,10 @@ function E.show(trains)
     if t.drives and t.drives > 0 and not t.live then
       if not t.pipes or now % 10 == 0 or t.pipes_of ~= #t.cars then t.pipes, t.pipes_of = exhausts(t.cars), #t.cars end
       for _, p in ipairs(t.pipes) do
-        if smokes < SMOKES then
-          smokes, smoke[p.id] = smokes + 1, true
+        if #pipes < SMOKES then
           local pull = math.abs(t.notch)
-          tnx.fx.set(p.id, p.at, { effect = pull > 0 and "smoke" or "smoke_thin", rate = 1 + pull * 1.5, offset = { y = 0.5 }, range = 96 })
+          pipes[#pipes + 1], smoke[p.id] = p, true
+          p.def = { effect = pull > 0 and "smoke" or "smoke_thin", rate = 1 + pull * 1.5, offset = { y = 0.5 }, range = 96 }
         end
       end
     end
@@ -94,6 +94,8 @@ function E.show(trains)
     if not smoke[id] then tnx.fx.remove(id) end
   end
   smoking = smoke
+  -- Satt ut etter at de gamle er fjernet: en ny effekt over grensen er en feil, og etter 25 feil slås hele addonen av.
+  for _, p in ipairs(pipes) do tnx.fx.set(p.id, p.at, p.def) end
   for b in pairs(wheels) do set_wheels(b, sound[b]) end
 end
 

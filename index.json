@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "generated": "2026-12-24T18:10:05Z",
+  "generated": "2026-12-24T20:33:10Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.8.2",
-      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, and a saddle and reins to ride a tamed reindeer.",
+      "version": "0.9.0",
+      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
       "depends": [],
@@ -17,11 +17,12 @@
         "data.store",
         "players.items",
         "players.move",
-        "mobs.control"
+        "mobs.control",
+        "events.cancel"
       ],
-      "size": 355674,
-      "url": "releases/nordic_animals/nordic_animals-0.8.2.zip",
-      "sha256": "8c29084bcfeafd1fa624a4458e8afb35fb1c911809230f3c1e11e687414c9314",
+      "size": 357770,
+      "url": "releases/nordic_animals/nordic_animals-0.9.0.zip",
+      "sha256": "6151a2af6931e3bf7ae68425763fa6d897263d1457bb9bc02d943750dd82e9cd",
       "validated_api": "1.213",
       "versions": [
         "0.2.7",
@@ -34,7 +35,8 @@
         "0.7.0",
         "0.8.0",
         "0.8.1",
-        "0.8.2"
+        "0.8.2",
+        "0.9.0"
       ]
     },
     {

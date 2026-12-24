@@ -33,6 +33,13 @@ check("valper og revunger jakter ikke", mobs["wolf"]["life"]["off_young"] == ["h
 check("geit, rein, hund og katt kan temmes", all(mobs[n]["life"].get("tame") for n in ("goat", "reindeer", "dog", "cat")))
 check("alle landdyr med unger har life og herd", all("life" in mobs[n] and beh(n, "herd") for n in
       ("fox", "hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear")))
+items = {i["id"]: i for i in json.loads((root / "items.json").read_text(encoding="utf-8"))["items"]}
+for n in ("goat", "reindeer"):
+    p = mobs[n]["life"]["products"][0]
+    check(f"{n}: melkes med bøtte", (p["tool"], p["give"], p["take_tool"]) == ("base:bucket", "base:milk_bucket", True))
+egg = items[mobs["ptarmigan"]["life"]["lay"]["item"]]
+check("rypa legger egg som klekkes til ryper", egg["hatch"]["mob"] == "nordic_animals:ptarmigan")
+check("hunden flykter bare når den er hardt skadet, så den kan forsvare eieren", beh("dog", "flee")["when"] == ["health_below"])
 check("ingen atferd fra Lua er igjen", not any(b["do"].startswith("nordic_animals:") for m in mobs.values() for b in m["behaviors"]))
 print("Alle sjekker OK" if not fails else f"{fails} feil")
 sys.exit(1 if fails else 0)

@@ -1,6 +1,6 @@
 # Endringslogg for mod-API-et
 
-Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons, deldelen når vi bare legger til. Skriv hver API-endring her.
+Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons, deldelen når vi bare legger til. Loggen lages av `python tools/api_docs.py`: nye endringer skrives i `endringer/` ([[endringer/LES_MEG|slik]]), ikke her.
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
@@ -359,7 +359,7 @@ Se [[docs/Energi-og-nett|Energi og nett]], «Mekanisk kraft». Bryter med addons
 ## 1.150 (2026-12-15, punkt 269 steg 1: kurver som modell)
 - **`register_curve_profile`:** tverrsnittet addonen gir: former (`points`, `rect`, `circle`; lukket eller åpen, glatt eller kantet, lokk) og deler som gjentas langs kurven (`box` hver `every` blokk), med utseende (`color`, `alpha`, `texture`, `metallic`, `roughness`, `texture_length`, `two_sided`). `keep_up` holder tverrsnittet loddrett (skinner), ellers dreier det minst mulig (rør, kabler).
 - **`curves.create/remove/get/list/at/nearest/profiles`:** en kurve gjennom punkter (glattes som en bane, `smooth`, `loop`) eller et spenn `from`, `to` med `sag` (kjedelinje). `path = true` legger en bane med samme id, så et tog kan følge skinnene. Lagres med verden (`curves.json`) og sendes til alle spillere (`curve_set`, `curve_remove` i S_MOD_UI); klienten lager meshen selv i C++ (`CurveMesher`), delt i biter på 32 blokker.
-- Egenskapen `curves`. Ingen brudd, ingen ny protokoll. Ingen kollisjon ennå (steg 2). Docs: [[docs/Kurver|Kurver]], plan [[docs/Kurver-plan|Kurver: plan]]. Tester: `native/bench/curve_test.cpp`, `game/tools/test_curves.gd`. Demo: `/api_test_curves` (`curves.lua`). Ikke sett på PC.
+- Egenskapen `curves`. Ingen brudd, ingen ny protokoll. Ingen kollisjon ennå (steg 2). Docs: [[docs/Kurver|Kurver]]. Tester: `native/bench/curve_test.cpp`, `game/tools/test_curves.gd`. Demo: `/api_test_curves` (`curves.lua`). Ikke sett på PC.
 
 ## 1.149 (2026-12-15, punkt 264: last tilbake på maskinen og treghet med det som henger på rotoren)
 - **Treghet:** `inertia` i `subgrids.joint` teller også det som er festet til rotoren med `rigid` eller sitter på en rotor videre ut.

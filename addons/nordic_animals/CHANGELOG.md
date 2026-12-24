@@ -1,5 +1,14 @@
 # Nordic Animals: endringer
 
+## 0.9.0 (punkt 577)
+Melk, egg og en hund som forsvarer deg. Ingenting i core eller base er endret.
+- **Melk:** voksne geiter og villrein melkes med en tom bøtte (`life.products`), som kua i basen. Geita har ny melk etter 10 minutter, reinen etter 15. Det går saktere når det er varmere eller kaldere enn dyret liker.
+- **Egg:** fjellrypa legger rypeegg med 10 til 20 minutters mellomrom (`life.lay`). Egget kan spises (2 mat). Blir det liggende på bakken, klekkes det med 25 % sjanse til en rypeunge som vokser opp.
+- **Hund** (`dog.lua`): en temmet, voksen hund angriper dyret som skader eieren eller hunden, og dyret eieren slår. Den angriper aldri dyr som har en eier, NPC-er eller spillere. En hund som har fått beskjed om å bli, blir der den er. Valper er ikke med.
+- Alle hunder flykter nå bare når de har under 30 % helse igjen, ikke ved første slag. Ellers ville hunden løpt fra kampen, fordi flukt går foran angrep i motoren.
+- Ny tillatelse: `events.cancel`. Den trengs for å få vite at spilleren blir skadet (`before_player_damage`). Addonen stopper eller endrer aldri skaden.
+- Plassholdertekstur: rypeegget (16x16, tegnet i kode).
+
 ## 0.8.2
 Ferdige teksturer for de sju dyredelene: ben, pels, tøyler, sal, sene, snor og talg. Ingen annen endring.
 

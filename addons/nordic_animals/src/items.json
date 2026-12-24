@@ -48,6 +48,25 @@
       "texture": "nordic_animals:reins",
       "stack": 64,
       "color": "#6e4a2a"
+    },
+    {
+      "id": "nordic_animals:ptarmigan_egg",
+      "category": "nordic_animals:parts",
+      "texture": "nordic_animals:ptarmigan_egg",
+      "stack": 16,
+      "color": "#d8c4a0",
+      "food": 2,
+      "hatch": {
+        "mob": "nordic_animals:ptarmigan",
+        "seconds": 300,
+        "chance": 0.25,
+        "comfort": [
+          -5,
+          22
+        ],
+        "comfort_span": 12,
+        "comfort_min": 0.0
+      }
     }
   ]
 }

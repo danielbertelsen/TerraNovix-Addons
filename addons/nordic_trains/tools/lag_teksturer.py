@@ -80,6 +80,12 @@ tex("blocks", "station", (36, 62, 120, 255), lambda d: (d.rectangle([1, 1, 14, 8
 tex("blocks", "train_computer", MOERK, lambda d: (d.rectangle([2, 2, 13, 9], fill=(20, 60, 40, 255)), d.line([4, 7, 7, 4], fill=(90, 230, 130, 255)), d.line([7, 4, 11, 4], fill=(90, 230, 130, 255)), [d.rectangle([x, 12, x + 1, 13], fill=GUL) for x in (3, 7, 11)]))
 
 
+GRAA = (225, 225, 225, 255)
+tex("blocks", "wagon_wall", GRAA, lambda d: [d.line([x, 0, x, 15], fill=(196, 196, 196, 255)) for x in (3, 7, 11, 15)], ramme=False)
+tex("blocks", "wagon_glass", (255, 255, 255, 255), lambda d: [d.line([2, y, 2 + y - 4, 4], fill=(225, 240, 250, 255)) for y in (8, 12)], ramme=False)
+tex("blocks", "wagon_door", GRAA, lambda d: (d.rectangle([3, 2, 12, 10], fill=(70, 90, 100, 255), outline=(170, 170, 170, 255)), d.rectangle([12, 13, 13, 15], fill=(120, 120, 120, 255))))
+
+
 def hjul(d):
     d.ellipse([0, 0, 31, 31], fill=STAAL)
     d.ellipse([4, 4, 27, 27], fill=MOERK)

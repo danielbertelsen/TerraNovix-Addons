@@ -26,4 +26,11 @@ if tnx.mods.is_loaded("nordic_logistics") then
 end
 r("station", { { "base:iron_ingot", 1 }, { "#base:planks", 2 } })
 r("train_computer", { { "base:iron_ingot", 4 }, { "base:copper_ingot", 4 }, { "base:glass", 1 }, { "base:gold_ingot", 1 } })
+for _, c in ipairs(require("blocks").PAINT) do
+  r("wagon_wall_" .. c, { { "base:iron_ingot", 1 }, { "#base:planks", 1 } }, 8)
+  r("wagon_corner_" .. c, { { "base:iron_ingot", 1 }, { "#base:planks", 1 } }, 4)
+  r("wagon_window_" .. c, { { "base:iron_ingot", 1 }, { "base:glass", 2 } }, 8)
+  r("wagon_door_" .. c, { { "base:iron_ingot", 2 }, { "base:glass", 1 } })
+end
+r("wagon_roof", { { "base:iron_ingot", 1 } }, 8)
 r("driver_seat", { { "base:iron_ingot", 3 }, { "#base:planks", 3 }, { "base:copper_ingot", 1 } })

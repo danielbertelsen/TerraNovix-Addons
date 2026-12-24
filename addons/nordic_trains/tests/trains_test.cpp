@@ -26,6 +26,7 @@ struct Game {
 	std::map<std::string, ModValue> hud;
 	std::map<std::string, int> box; // what lies in the fuel box, wherever it stands
 	ClientId viewer = 0;
+	int plays = 0; // sounds played once: the whistle
 	int who = 1; // the player who sits down and drives
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
@@ -106,6 +107,7 @@ struct Game {
 			if (a.type == ModAction::Type::Message) said.push_back(a.key);
 			else if (a.key == "fx_set") fx[own_id(a)] = *a.args.find("def");
 			else if (a.key == "hud_set") hud[own_id(a)] = a.args;
+			else if (a.key == "fx_play") plays++;
 			else if (a.key == "fx_remove") fx.erase(own_id(a));
 		for (const std::string &t : take_texts(mm))
 			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
@@ -532,6 +534,14 @@ static void test_signals(const char *src) {
 	t.use("drive_bogie", 114, 2);
 	CHECK_MSG(lamp(-40, true) == std::string("green") && lamp(100, false) == std::string("green"), lamp(-40, true) + std::string(" ") + lamp(100, false));
 	t.press(1, false, 5);
+	t.collect();
+	const int before = t.plays;
+	ModValue key = ModValue::map();
+	key.set("key", ModValue::string("nordic_trains:whistle"));
+	std::string wrong;
+	CHECK_MSG(t.mm.ui_answer(1, key, wrong), wrong);
+	t.run(0.1);
+	CHECK(t.plays == before + 1);
 	t.who = 2;
 	t.seat(b, 5);
 	t.press(1, false, 5);
@@ -627,6 +637,7 @@ static void test_auto(const char *src) {
 	CHECK_MSG(seen.rfind("WSWEWSSWEWSWE", 0) == 0, seen);
 	CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
 	CHECK_MSG(t.errors.empty(), all(t.errors));
+	CHECK_MSG(t.plays >= 12, std::to_string(t.plays)); // it whistles when it leaves
 	// Stopped from the window; a driver can take over.
 	t.click(car, 5, 2, 2, "train_computer");
 	t.answer("auto", "go");

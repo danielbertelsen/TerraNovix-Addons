@@ -1,5 +1,10 @@
 # Nordic Trains
 
+## 0.8.0
+- **Togfløyte:** trykk J mens du sitter i førersetet (kan byttes i Innstillinger → Kontroller). Den høres 96 blokker unna. Tog uten fører blåser når de drar fra en stasjon.
+- **Tynne vegger, hjørner, vinduer og dører** i rødt, grønt og kremgult, og et tynt tak. Veggen står i ytterkanten av blokka, på den siden du ser mot, så du får nesten hele bredden på 5 blokker inne i vogna. Hjørnet får plater foran deg og til høyre.
+- Dørene er to blokker høye og åpnes med høyreklikk, også mens toget kjører. Sett døra mens du står utenfor, så flukter den med veggen. Åpningen over stigtrinnet på siden av understellet passer til en dør.
+
 ## 0.7.0
 - **Stasjonsskilt** (ny blokk): sett det ved sporet og gi stasjonen et navn. Høyreklikk for å endre navnet. Tog uten fører stopper med fronten ved skiltet.
 - **Kjørecomputer** (ny blokk): bygg den på en vogn og høyreklikk. Velg stasjonene i rekkefølge, hvor lenge toget skal stå på hver (5 til 120 sekunder), og start. Toget kjører ruta om og om igjen uten fører. Stopp det i det samme vinduet; så lenge det kjører selv, kan ingen ta førersetet.

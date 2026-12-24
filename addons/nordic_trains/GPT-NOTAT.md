@@ -13,6 +13,8 @@
 | `src/power.lua` | Vekt, trekkraft i bakker, bremser og brensel. Alle tallene som skal balanseres, står øverst. |
 | `src/signals.lua` | Lyssignaler: strekninger, hvilke vogner som står der, og hvilke tog som har holdt av en strekning. |
 | `src/cargo.lua` | Lasteramper, luker, og væskeutgavene med Nordic Logistics (valgfri). Går én gang i sekundet når det finnes ramper. |
+| `src/stations.lua` | Stasjonsskiltene: navn, vindu og punktet på sporet. |
+| `src/auto.lua` | Kjørecomputeren: vindu, valg av vei, sporveksler og pådrag for tog uten fører. Farten styres fortsatt av `drive.lua`. |
 | `src/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 10 s etter at motoren er bygd): skjøt, veksel, kobling, rygging, opptak og full fart rundt en sløyfe. |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
@@ -33,7 +35,9 @@
 - Væskeluka er et lite lager i `tnx:fluid`-nettet om bord. Prioriteten byttes ved rampa: -50 under lasting (tankene trekker fra luka), 50 under lossing. Nye tanker i Logistics virker uten endring her så lenge de er lager i `tnx:fluid`.
 - Vekta er `subgrids.body(id, { gravity = false })` som gir massen og slås av igjen med en gang. En tom tabell avvises. Egne blokker har `density` 250, ellers er bare dekket på 15 blokker over 110 tonn. Vekta leses når toget starter eller kobles om, ikke mens det kjører.
 - Testene kjører i kreativ (`look(yaw, false)` er survival). Kistene om bord bor på den interne serveren (`main._host.game.containers_net`).
+- Et tog uten fører langt fra spillere må holde chunkene selv (`tnx.chunks.hold`), ellers sier `follow` `not_loaded` og toget står. Budsjettet er 64 chunker for hele addonen.
+- `Route.plan` snur ikke underveis. Veksler med mer enn to veier videre støttes ikke av computeren.
 
-**Ikke laget ennå:** vekt på innholdet i kister, stasjoner, rutetabell og tog uten fører, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
+**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, togfløyte, vogner på dimensjoner utenom hovedverdenen.
 
 **Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

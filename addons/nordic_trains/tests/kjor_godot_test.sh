@@ -19,5 +19,5 @@ if [ -n "${2:-}" ]; then
   EXTRA=(--bilder "$(cd "$2" && pwd)")
 fi
 timeout "${TID:-300}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nt_spill_test.gd" -- --innstillingsfil user://nt.cfg "${EXTRA[@]}" 2>&1 |
-  tee "$XDG_DATA_HOME/logg.txt" | grep -E "  ok |  FEIL|  spilleren|ALT OK|FEIL$|\[mod nordic|SCRIPT ERROR" || true
-! grep -qE "FEIL|SCRIPT ERROR" "$XDG_DATA_HOME/logg.txt" && grep -q "ALT OK" "$XDG_DATA_HOME/logg.txt"
+  tee "$XDG_DATA_HOME/logg.txt" | grep -E "  ok |  FEIL|  spilleren|ALT OK|FEIL$|\[mod nordic|SCRIPT ERROR|som ikke finnes" || true
+! grep -qE "FEIL|SCRIPT ERROR|som ikke finnes" "$XDG_DATA_HOME/logg.txt" && grep -q "ALT OK" "$XDG_DATA_HOME/logg.txt"

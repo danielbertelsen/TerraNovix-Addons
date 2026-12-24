@@ -34,7 +34,7 @@ local PLATES = {
   wood_plate = { tex = "base:oak_planks", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true, item = true } },
   tripwire = { tex = M .. "tripwire", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true } },
 }
-for id, p in pairs(PLATES) do
+for id, p in U.sorted(PLATES) do
   local boxes = id == "tripwire" and { { 0, 0.09, 0.47, 1, 0.12, 0.53 }, { 0.47, 0.09, 0, 0.53, 0.12, 1 } }
     or { { 0.0625, 0, 0.0625, 0.9375, 0.0625, 0.9375 } }
   tnx.register_block({ id = M .. id, shape = "boxes", boxes = boxes, hardness = 0.5, contact = true, category = C,

@@ -417,6 +417,8 @@ Hoveddelen øker når noe bryter gamle addons (ikke skjedd), deldelen når noe l
 | 1.208 | Lamper og pilarer på hovedveier (`"network": true`), punkt 462, [[docs/Veier\|Veier]] |
 | 1.210 | Tørre rom i kjøretøy (`subgrids.get(id).dry`), punkt 552, [[docs/Subgrids\|Subgrids]] |
 | 1.211 | Ekte kollisjonsbokser på kjøretøy (`vehicle_shapes`), punkt 552, [[docs/Subgrids\|Subgrids]] |
+| 1.212 | Stigende vann og synking (`subgrids.pump`, `subgrid_flooding`, `subgrids.get(id).water`), punkt 552, [[docs/Subgrids\|Subgrids]] |
+| 1.213 | Brudd: `base:normal` og tallene i `terrain_profile` som bare den gamle generatoren brukte, er fjernet; alt som ikke er flatt, er `base:regions` (punkt 462, [[docs/Ny-generator\|Ny generator]]) |
 | 1.192 | Brutyper for hovedveiene: `register_bridge` / `bridges` i worldgen.json (bro, stikkrenne, viadukt med pilarer og buer; valg etter vann, lengde, høyde og prioritet; punkt 514, [[docs/Bruer\|Bruer]]) |
 | 1.194 | Blokkfeltet `storage = { slots }`: eget lager i en addonblokk (kistevindu, lagring og `containers.*`; punkt 519) |
 | 1.195 | Logikkporter i C++ (`role = "gate"`: and, or, not, xor, nand, nor, latch, delay; `signal.set_delay`), kanal `"*"` og buntkabel (`bundle`) i signalnettet (punkt 517 og 520, [[docs/Signal-og-data\|Signaler]]) |

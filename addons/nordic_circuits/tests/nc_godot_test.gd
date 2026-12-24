@@ -58,6 +58,16 @@ func _main() -> void:
 	host = ClassDB.instantiate("ModHost")
 	var info: Dictionary = host.load_mods(PackedStringArray([OS.get_cmdline_user_args()[0]]), PackedStringArray(), PackedStringArray(ids.keys()))
 	check("lastes uten feil: %s" % str(info), info.get("errors", []).size() == 0 and int(info.get("failed", 1)) == 0 and int(info.get("loaded", 0)) == 1)
+	# server og klient laster hver for seg: samme rekkefølge hver gang, ellers slipper ingen inn i flerspiller
+	var order: Array = host.get_blocks().map(func(b): return b["id"])
+	var same := order.size() > 40
+	for i in 8:
+		var other = ClassDB.instantiate("ModHost")
+		other.load_mods(PackedStringArray([OS.get_cmdline_user_args()[0]]), PackedStringArray(), PackedStringArray(ids.keys()))
+		same = same and other.get_blocks().map(func(b): return b["id"]) == order
+		if not other is RefCounted:
+			other.free()
+	check("blokkene registreres i samme rekkefølge ved ni lastinger", same)
 	load("res://scripts/mod_blocks.gd").register(host, bi, world)
 	world.set_mod_host(host)
 	world.host = true

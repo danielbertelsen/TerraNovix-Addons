@@ -2,7 +2,21 @@
 
 Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons, deldelen når vi bare legger til. Skriv hver API-endring her.
 
-Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49 og 1.201 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
+Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
+
+## 1.213 (2026-12-24, punkt 462: den gamle generatoren er fjernet)
+- **Brudd:** verdenstypen `base:normal` finnes ikke lenger. Alle verdener som ikke er flate, også verdenstyper og dimensjoner fra addons, lages av generatoren `base:regions` ([[docs/Ny-generator|Ny generator]]) med planlagte huler, bergarter i lag, hovedveier, landsbyflater og stempler.
+- **Brudd:** tallene i `terrain_profile` som bare den gamle brukte er borte: `shapes.desert.dunes`, `mountains.to`, `rivers.half_width`, `rivers.creek_half_width`, `caves.tunnel`, `caves.hall_threshold` og `caves.lava_threshold`. En addon som setter dem, lastes ikke. Bruk `rivers.amount`, `caves.large`, `caves.small`, `caves.size` og `mountains.amount` ([[docs/Terrengprofil|Terrengprofil]]).
+- Rettet: hovedveier går helt inn til gata i landsbyene fra site-kroken, og rundt hustomtene i stedet for gjennom dem.
+- Rettet: `replace_biomes` etterlot enkelte kolonner av det gamle biomet der tre biomer møtes. Core 0.109.0, generatorversjon 14, kartversjon 12. Test: `gen_test`, `gen_biome_test`.
+
+## 1.212 (2026-12-24, punkt 552: stigende vann og synking)
+- Et hull i skroget, eller en ripe under vann, slipper nå vannet **gradvis** inn i rommet, til det står like høyt inne som ute. Vannet tegnes, veier og gir slagside, og båten synker når den blir for tung ([[docs/Subgrids|Subgrids]], «Stigende vann og synking»). Før var rommet vått med en gang.
+- **`subgrids.pump(id, m3 [, x, y, z])`** tar vann ut (negativt) eller fyller i, i ett rom eller alle. Gir `{ ok, moved }`.
+- **`subgrids.get(id)`** har `water` og `rooms`, og `dry` er nå det som fortsatt er tørt.
+- Hendelsen **`subgrid_flooding`** når vann begynner å renne inn.
+- **Merk:** oppdriften (`subgrids.body`) og `physics.submerged` regnes av blokkene og de tette rommene, ikke av hele boksen. Et kjøretøy med mye luft i boksen (mast, åpent dekk) ligger dypere enn før.
+- Egenskapen `hull_flooding`. Core 0.108.0, protokoll 46. Test: `native/bench/flood_test.cpp`.
 
 ## 1.211 (2026-12-24, punkt 552: ekte kollisjonsbokser på kjøretøy)
 - Et kjøretøy kolliderer nå med **de solide blokkene om bord**, slått sammen til få bokser, ikke med én boks rundt alt ([[docs/Subgrids|Subgrids]], «Kollisjonsbokser»). Gjelder alle kjøretøy (også tog) mot verdenen, mot andre kjøretøy og ved påkjørsel. `subgrid_stopped`, `subgrid_collided` og `vehicle_hit` sendes som før, men ikke lenger for luft inne i boksen.

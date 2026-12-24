@@ -14,7 +14,7 @@ local function dim(hex)
 end
 
 local OFF, ON = {}, {}
-for c, hex in pairs(COLORS) do
+for c, hex in U.sorted(COLORS) do
   local off, on = M .. "lamp_" .. c, M .. "lamp_" .. c .. "_on"
   tnx.register_block({ id = off, hardness = 0.5, sound = "glass", category = M .. "lamps", tint = dim(hex), textures = { all = M .. "lamp" } })
   tnx.register_block({ id = on, hardness = 0.5, sound = "glass", category = M .. "lamps", tint = hex, light = 15, emissive = 3,

@@ -4,6 +4,8 @@
 - **Lyssignal** (ny blokk): sett det ved sporet mens du ser den veien toget skal kjøre. Det gjelder tog som kjører den veien, og hører til det nærmeste sporet, høyst 6 blokker unna. Det vokter strekningen fram til neste signal samme vei, eller til sporet slutter, slik vekslene står.
 - Det er rødt når det står en vogn på strekningen, eller når et annet tog har fått lov til å kjøre inn på den. To tog slipper derfor ikke inn mot hverandre på enkeltspor når det står et signal i hver ende.
 - Toget bremser av seg selv og stopper én blokk foran rødt. HUD-en sier «Rødt signal». Gi pådrag igjen når det blir grønt.
+- **Lasterampe** og **losserampe** (nye blokker, 54 plasser hver) ved sporet, og **lasteluke** (54 plasser) som du bygger på vogna. Når toget står stille med luka inntil en rampe (høyst 1,8 blokker fra midte til midte), flyttes 16 gjenstander i sekundet av seg selv: lasterampa fyller luka, losserampa tømmer den. Bare luka røres. Alle andre kister om bord er førerens egne.
+- **Væske, når Nordic Logistics er på:** to væskeramper (fyller eller tømmer toget) og en **væskeluke**. De tar 16 m³ hver og flytter 2 m³ i sekundet. Rør og tanker fra Logistics kobles rett på, både ved sporet og om bord, så en tankvogn er en luke med tanker bak.
 - **Rettet:** når du tok opp en vogn med jernbanenøkkelen, ble understellet stående igjen på sporet som vanlige blokker (feil siden 0.1.0). Slike blokker må graves bort.
 
 ## 0.5.0

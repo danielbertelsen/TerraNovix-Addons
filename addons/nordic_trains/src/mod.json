@@ -9,6 +9,7 @@
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
+  "optional_depends": [ "nordic_logistics" ],
   "requires": [ "curves", "curve_tool", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx" ],
   "permissions": [ "world.edit", "players.items", "players.move", "data.store", "events.cancel" ]
 }

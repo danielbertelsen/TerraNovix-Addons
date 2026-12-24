@@ -23,14 +23,29 @@ struct Game {
 	int who = 1; // the player who sits down and drives
 	double worst_bogie = 0, worst_gap = 0, top = 0;
 
-	Game(const std::string &src) {
+	Game(const std::string &src, bool logistics = false) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
 		ModPackage pkg;
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
-		for (ModFiles &m : pkg.mods) m.folder = "nordic_trains";
+		pkg.mods[0].folder = "nordic_trains";
+		if (logistics) {
+			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
+				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
+				pkg.mods.back().folder = id;
+			}
+			ModFiles drv; // looks into the tanks, and fills one
+			drv.folder = "drv";
+			drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit"]})" });
+			drv.files.push_back({ "main.lua", R"(tnx.on("command", function(e)
+				if e.add then tnx.transport.insert(e.at, "tnx:water", e.add) end
+				local c = tnx.transport.contents(e.at)
+				tnx.players.message(1, string.format("%.2f", c and c.items["tnx:water"] or 0))
+			end))" });
+			pkg.mods.push_back(drv);
+		}
 		mm.load(pkg);
 		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
 		std::vector<std::string> own;
@@ -509,8 +524,43 @@ static void test_signals(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// With Nordic Logistics: water goes from the ramp through the hatch into the tank behind it, and back out at an unloading ramp.
+static void test_fluid(const char *src) {
+	Game t(src, true);
+	CHECK(t.lay(-49.5, 0.5, 50.5, 0.5));
+	t.stand(0, 11, 3);
+	t.use("frame_7", 0, 1);
+	const int car = t.cars()[0]; // x -3..4, z -2..3, the floor of the cargo at y 12.3
+	const auto tank = [&](BlockPos p, double add) {
+		ModValue e = ModValue::map(), at = xyz(p.x, p.y, p.z);
+		at.set("frame", ModValue::integer(p.frame)), e.set("at", at);
+		if (add > 0) e.set("add", ModValue::number(add));
+		t.collect(), t.said.clear();
+		e.set("name", ModValue::string("tank")), t.mm.dispatch("command", e);
+		t.collect();
+		return t.said.empty() ? -1 : std::atof(t.said.back().c_str());
+	};
+	const BlockPos hatch{ 3, 2, 4, car }, inside{ 3, 2, 3, car }, ramp{ 0, 13, 3, 0 };
+	t.access->set_block(hatch, "nordic_trains:fluid_hatch");
+	t.access->set_block(inside, "nordic_logistics:tank");
+	t.access->set_block(ramp, "nordic_trains:fluid_loader");
+	t.run(2);
+	CHECK(near(tank(ramp, 10), 10, 0.01));
+	t.run(15);
+	std::printf("fluid: ramp %.2f, hatch %.2f, tank %.2f\n", tank(ramp, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(inside, 0) > 9 && near(tank(ramp, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	t.access->set_block(ramp, "base:air");
+	t.run(0.5);
+	t.access->set_block(ramp, "nordic_trains:fluid_unloader");
+	t.run(15);
+	std::printf("fluid: ramp %.2f, hatch %.2f, tank %.2f\n", tank(ramp, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(ramp, 0) > 9 && near(tank(ramp, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
+	test_fluid(argv[1]);
 	test_signals(argv[1]);
 	test_load(argv[1]);
 	test_directions(argv[1]);

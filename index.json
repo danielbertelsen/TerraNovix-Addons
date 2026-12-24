@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-24T08:10:16Z",
+  "generated": "2026-12-24T08:32:29Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -459,7 +459,9 @@
       "depends": [
         "base"
       ],
-      "optional_depends": [],
+      "optional_depends": [
+        "nordic_logistics"
+      ],
       "permissions": [
         "world.edit",
         "players.items",
@@ -467,9 +469,9 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 53238,
+      "size": 57811,
       "url": "releases/nordic_trains/nordic_trains-0.6.0.zip",
-      "sha256": "c3a066d41dba286858f35483d3d1226a1add56266b6b5fdea9a55843651044f9",
+      "sha256": "aa76efa3c96d0079e5e5b4a0fdf3d575031d196d7de15f27d1bb66185f4772e8",
       "validated_api": "1.207",
       "versions": [
         "0.1.0",

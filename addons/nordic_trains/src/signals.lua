@@ -11,10 +11,11 @@ local LONGEST = 2000   -- blokker en strekning kan være
 local STOP = 1         -- toget stopper så langt foran signalet
 
 for id, tex in pairs({ [GREEN] = "signal_green", [RED] = "signal_red" }) do
-  tnx.register_block({ id = id, hardness = 1.5, density = 250, sound = "metal", color = "#3a3e44", rotates = true, light = 5,
+  tnx.register_block({ id = id, hardness = 1.5, density = 250, sound = "metal", color = "#3a3e44", rotates = true, light = 5, emissive = 3, -- mørke flater forblir mørke, så bare lampa lyser
+   
     category = id == GREEN and M .. "trains" or nil, inventory = id == RED and "none" or nil, drops = { { item = GREEN } },
     shape = "boxes", boxes = { { 0.42, 0, 0.42, 0.58, 0.3, 0.58 }, { 0.25, 0.3, 0.35, 0.75, 1, 0.65 } },
-    textures = { all = M .. "frame", front = M .. tex } })
+    textures = { all = M .. "signal_back", front = M .. tex } })
 end
 -- Dreiningen av blokka -> veien togene den gjelder for, kjører (x, z): mot forsiden.
 local WAY = { [""] = { 0, -1 }, _rw = { 1, 0 }, _rn = { 0, 1 }, _re = { -1, 0 } }

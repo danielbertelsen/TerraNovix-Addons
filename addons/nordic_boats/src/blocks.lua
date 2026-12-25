@@ -1,6 +1,4 @@
 -- Blokkene skrogene er laget av, og malene. En båt har baugen mot +x, så rad 1 er venstre side sett forover.
--- Kjernen skjærer bort vannet i hele cellene til rommene og veggene rundt dem, ikke lenger ut: det som ligger under vannlinja
--- og ikke grenser til et rom, må derfor fylle cellen sin (kister inntil et tynt skrog ville vist vann bak plata).
 local M = "nordic_boats:"
 local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", PUMP = M .. "bilge_pump",
   LAMPS = { M .. "lantern", M .. "lantern_red", M .. "lantern_green" } }

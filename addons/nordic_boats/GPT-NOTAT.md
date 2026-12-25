@@ -15,8 +15,8 @@
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet (ca. 1,5 min). Med bildemappe også bilder. |
 
 **Må huskes**
-- `subgrids.push` varer ett serversteg, og steget følger bildefrekvensen, mens `tick` kommer ti ganger i sekundet. Kraften ble da nesten borte ved høy FPS. Derfor regner `drive.lua` ny fart og bruker `subgrids.set_velocity` med alle seks tallene (det som mangler, blir 0). Testen kjører robåten med både 0,05 s og 0,005 s per steg.
-- Kjernen skjærer bort vannet bare i rommene og i veggcellene som grenser til dem. Det som ligger under vannlinja og kan få en kiste inntil seg, må fylle hele cellen sin, ellers vises vann mellom plata og kista. Derfor er skroget på motorbåten massivt og toftene kasser.
+- Årer, motor og ror bruker `subgrids.push` (krever `steady_push`): kraften gjelder i én tick uansett bildefrekvens, så den gis på nytt hver tick. Testen kjører robåten med både 0,05 s og 0,005 s per steg. `ropes.lua` bruker fortsatt `subgrids.set_velocity`, for der skal farten settes og ikke dyttes.
+- Kjernen skjærer bort vannet i rommene og i veggene, også bak en kiste som står inntil et tynt skrog. Skrogblokker trenger derfor ikke å fylle hele cellen.
 - Trevirke er lettere enn vann, så kjernen lar et vannfylt skrog flyte. `SOAK` og `SUNK` i `boats.lua` legger på vekt slik at motorbåten synker.
 - Skrogets tetthet må gi en dybde over 1,0 (dørken), ellers lekker ikke et hull i bunnen.
 - Boksen til en subgrid låses ved utsettingen. Masta gir motorbåten høyden; det som bygges over den, veier ikke og flyter ikke.
@@ -30,6 +30,6 @@
 - Tunge blokker høyt oppe gir slagside: styrehuset har `THIN` tetthet, og vanlig glass (2500 kg) ga 5 graders krenging.
 - Maskinrommet er bekmørkt uten lampe; malen har en tent lanterne der.
 
-**Ikke laget ennå:** seil, helt egne skrog bygd av spilleren (venter på core-punkt 557), vekt av det som ligger i kister, strøm i elver.
+**Ikke laget ennå:** seil, helt egne skrog bygd av spilleren, vekt av det som ligger i kister, strøm i elver.
 
 **Teksturer:** plassholdere, 16x16, `textures/nordic_boats/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures». `tools/lag_effekter.py <terranovix>` lager årene (`oars.glb` med animasjonen `row`) og motorlyden med kode.

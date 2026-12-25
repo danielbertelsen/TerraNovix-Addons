@@ -173,6 +173,22 @@ func _start() -> void:
 	await _keys(0.0, 0.0, true)
 	await _keys(0.0, 0.0)
 
+	# Kister i begge de åpne cellene: båten har ikke noe rom igjen, men vannet skal fortsatt ende ved skroget (core-punkt 595).
+	for x in [1, 3]:
+		world.subgrid_set_block(row, Vector3i(x, 1, 1), world.find_block("base:chest"))
+	await _wait(3.0)
+	var to_world: Transform3D = player.query.vehicle_transform(row)
+	var wet := []
+	for x in [1, 3]:
+		for z in [0, 2]:
+			if not world.dry_at(to_world * Vector3(x + 0.5, 1.1, z + 0.5), 0, false):
+				wet.append(Vector3i(x, 1, z))
+	check("tørt mellom kistene og skroget: %s" % [wet], wet.is_empty())
+	await _shot_at("2b_kister", row, Vector3(2.5, 4.6, 4.2), Vector3(2.5, 0.9, 1.3))
+	await _shot_at("2c_kister", row, Vector3(1.0, 3.2, -1.4), Vector3(1.6, 0.9, 1.0))
+	for x in [1, 3]:
+		world.subgrid_set_block(row, Vector3i(x, 1, 1), 0)
+
 	var motor := await _launch("motorboat", Vector3(-22.0, Y + 0.1, 4.5))
 	await _hold("")
 	await _click(motor, Vector3i(0, 1, 2))

@@ -63,7 +63,7 @@ BASE_DATA = ROOT / "game" / "mods" / "base"
 EGENSKAP = [("npcs.", "npcs"), ("chunks.", "chunk_holds"), ("data.", "addon_data"), ("multiblock.", "multiblocks"), ("register_multiblock", "multiblocks"),
             ("signal.", "signals"), ("register_signal_node", "signals"), ("machines.drain", "safe_dismantle"), ("before_machine_remove", "safe_dismantle"), ("machines.", "machines"), ("register_machine", "machines"), ("production.", "production_planning"),
             ("transport.order", "transport_orders"), ("transport.cancel_order", "transport_orders"), ("transport.pause_order", "transport_orders"),
-            ("plc.", "plc"), ("register_plc", "plc"), ("transport.", "grid_transport"), ("register_resource", "resource_grid"), ("register_grid_node", "resource_grid"), ("grid.", "resource_grid"),
+            ("plc.", "plc"), ("register_plc", "plc"), ("register_io", "io_catalog"), ("io.", "io_catalog"), ("register_bus_node", "bus"), ("bus.", "bus"), ("transport.", "grid_transport"), ("register_resource", "resource_grid"), ("register_grid_node", "resource_grid"), ("grid.", "resource_grid"),
             ("register_damage_type", "damage_effects"), ("register_status_effect", "damage_effects"), ("damage.", "damage_effects"), ("effects.", "damage_effects"),
             ("inventory.get_held_state", "item_state"), ("inventory.set_held_state", "item_state"), ("items.state_data", "item_state"),
             ("register_extension_point", "extensions"), ("extend", "extensions"), ("extensions.", "extensions"), ("mods.version", "optional_depends"),

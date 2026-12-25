@@ -1,5 +1,10 @@
 # Nordic Circuits: endringer
 
+## 0.5.0 (krever API 1.217: databuss, I/O-funksjoner og signal per side)
+- **PLS:** CPU som kjører Lua fem ganger i sekundet. Høyreklikk åpner editoren med linjenummer, feil med linje, og en liste over alt på bussen med verdiene nå. Et klikk i lista legger funksjonen i programmet. En tekst som ikke er lastet ned, ligger som kladd i CPU-en.
+- **Strømforsyning:** 230 V inn bak, 24 V ut på høyre side. CPU-en står rett til høyre for den. Uten strøm stopper programmet. Er ikke Nordic Power på, går CPU-en uten.
+- **Buss:** busskabel med armer, busskobling (hel blokk, til vegger), I/O-port (står ved en maskin eller i veggen på en multiblokk) og I/O-modul (eget nivå på hver side, og på hver farge i en buntkabel). Porter og moduler får et navn når de settes; høyreklikk for å endre det.
+
 ## 0.4.2
 - **Rettet:** flerspiller virket ikke. Spillere ble avvist med «Blokklista er ikke lik serverens», fordi isolerte ledninger, lamper, porter, trykkplater og snubletråd ble registrert i ulik rekkefølge hos server og spiller.
 

@@ -1,5 +1,10 @@
 # Nordic Boats
 
+## 0.2.1
+Krever core med `steady_push` (API 1.223).
+- Årer, motor og ror dytter nå med ekte krefter i kjernen (`subgrids.push`). Farten er den samme ved alle bildefrekvenser.
+- Vann vises ikke lenger mellom et tynt skrog og en kiste som står inntil det, så du kan bygge med tynne skrogblokker.
+
 ## 0.2.0
 Større ferdige skrog, lanterner og tau. Krever fortsatt core 0.108.0 (API 1.212).
 - **Skøyte** (15 x 7): styrehus, maskinrom under dekk med to motorer, to brenselkasser og lensepumpe, og et åpent lasterom med stige. Et skott deler skroget, så hun flyter med hull i ett rom og synker med hull i begge.

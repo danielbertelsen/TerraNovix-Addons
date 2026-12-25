@@ -606,6 +606,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.mobs.steer(uid, x, z [, run [, seconds]])` (mobs.control)
 - `tnx.mobs.stand(uid [, seconds])` (mobs.control)
 - `tnx.mobs.kill(uid)` (mobs.control), og for ett dyr (API 1.105, «Dyr fra addons» i [[docs/Mobs|Mobs]]):
+- `tnx.mobs.set_label(target, label)` (mobs.control), navn og status over hodet, punkt 607 ([[docs/Utseende-og-bygging|Utseende og bygging]])
 - `tnx.mobs.set_scale(uid, scale)`
 - `tnx.mobs.set_data(uid, key, value)`
 - `tnx.mobs.remove(uid)`
@@ -623,15 +624,16 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **NPC-er** ([[docs/NPC-API|NPC API]]):
 
-- `tnx.npcs.create(id, type, x, y, z [, name [, owner]])` (mobs.control)
+- `tnx.npcs.create(id, type, x, y, z [, name [, owner [, yaw]]])` (mobs.control)
 - `tnx.npcs.remove(id)` (mobs.control)
 - `tnx.npcs.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
+- `tnx.npcs.set_yaw(id, yaw)` (mobs.control), punkt 583
 - `tnx.npcs.cancel(id)` (mobs.control)
 - `tnx.npcs.give(id, item, count)` (mobs.control)
 - `tnx.npcs.take(id, item, count)` (mobs.control)
 - `tnx.npcs.place(id, x, y, z, block [, facing])` (world.edit)
-- `tnx.npcs.build(id, structure, x, y, z [, rotation])` (world.edit)
-- `tnx.npcs.order(id, player, structure, x, y, z [, rotation])` (mobs.control)
+- `tnx.npcs.build(id, structure, x, y, z [, rotation [, options]])` (world.edit)
+- `tnx.npcs.order(id, player, structure, x, y, z [, rotation [, options]])` (mobs.control)
 - `tnx.npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])` (mobs.control)
 - `tnx.npcs.unprotect_area(area)` (mobs.control)
 - `tnx.npcs.list()`
@@ -652,10 +654,11 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 **Egne entitetsslag** ([[docs/Entitetsslag|Entitetsslag]]):
 
 - `tnx.register_entity_kind(definition)`
-- `tnx.ents.spawn(id, kind, x, y, z [, name [, owner]])` (mobs.control)
+- `tnx.ents.spawn(id, kind, x, y, z [, name [, owner [, yaw]]])` (mobs.control)
 - `tnx.ents.remove(id)` (mobs.control)
 - `tnx.ents.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
 - `tnx.ents.follow(id, path [, options])` (mobs.control)
+- `tnx.ents.set_yaw(id, yaw)` (mobs.control), punkt 583
 - `tnx.ents.cancel(id)` (mobs.control)
 - `tnx.ents.give(id, item, count)` (mobs.control)
 - `tnx.ents.take(id, item, count)` (mobs.control)

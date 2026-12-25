@@ -1,5 +1,4 @@
--- Ro og styre. Kreftene settes som fartsendring ti ganger i sekundet: `subgrids.push` varer bare ett serversteg, og hvor langt et
--- steg er, følger bildefrekvensen.
+-- Ro og styre. `subgrids.push` virker i én tick uansett bildefrekvens (`steady_push`), så kreftene gis på nytt hver tick.
 local B = require("blocks")
 local S = require("boats")
 local E = require("effects")
@@ -77,8 +76,9 @@ local function step(id, t)
   end
   if not afloat then push, want = 0, 0 elseif side ~= 0 then turn = (want - g.velocity.yaw) * HOLD end
   if push ~= 0 or turn ~= 0 then
-    local yaw, w = math.rad(g.yaw), g.velocity
-    tnx.subgrids.set_velocity(id, { x = w.x + math.cos(yaw) * push * DT, y = w.y, z = w.z - math.sin(yaw) * push * DT, yaw = w.yaw + turn, pitch = w.pitch, roll = w.roll })
+    -- Vannrett også når båten krenger, og dreiemoment etter kjernens treghet for en kasse.
+    local yaw, inertia = math.rad(g.yaw), mass * (g.size.x ^ 2 + g.size.z ^ 2) / 12
+    tnx.subgrids.push(id, { fx = math.cos(yaw) * push * mass, fz = -math.sin(yaw) * push * mass, yaw = math.rad(turn) / DT * inertia })
   end
   t.ticks = t.ticks + 1
   if t.ticks % 5 == 1 then

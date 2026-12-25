@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T21:43:46Z",
+  "generated": "2026-12-25T23:13:04Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -129,9 +129,9 @@
         "players.items",
         "players.move"
       ],
-      "size": 41089,
+      "size": 41485,
       "url": "releases/nordic_boats/nordic_boats-0.3.0.zip",
-      "sha256": "9575f9af5192447de61db936fc36a875330f0497fac12b0152ee1ef24c016056",
+      "sha256": "8fa297caea917ffe078cb8c69b76349a137071def89c18652506d260d6b54ab9",
       "validated_api": "1.232",
       "versions": [
         "0.1.0",

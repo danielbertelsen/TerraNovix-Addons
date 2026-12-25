@@ -7,7 +7,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 ## 1.232 (2026-12-25, Kjøretøy av det som henger sammen (punkt 634))
 - **`subgrids.assemble_connected(x, y, z, { stop, tag, check })`** gjør blokkene som henger sammen med én blokk til et kjøretøy, så spilleren kan bygge en båt fritt. Den stopper ved luft, væske og blokkene i `stop`.
 - `check = true` ser bare etter: størrelse, vekt, tørre rom, hvor høyt vannet renner inn, og hvor dypt båten blir liggende (eller at den synker).
-- Vannet lukker seg der båten lå, også i rommene.
+- Vannet lukker seg der båten lå, også i rommene, og ei elv får elveblokkene sine tilbake.
 - Treblokker (`sound: "wood"`) uten egen `density` veier nå 600 kg per m3, ikke 1500, så en båt av planker flyter.
 - Test: `native/bench/subgrid_connect_test.cpp`.
 - Egenskaper: `connected_hull`.

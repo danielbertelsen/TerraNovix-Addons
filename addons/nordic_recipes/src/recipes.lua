@@ -2,7 +2,7 @@
 -- Spillet tegner hver oppskrift selv (elementet «recipe»); sources.lua finner dem. R over en gjenstand viser det som lager den,
 -- U det den brukes i. Et klikk på en plass går videre til den gjenstanden, Shift-klikk legger oppskriften i rutenettet.
 local sources = require("sources")
-local PER_PAGE = 4 -- panelet blar når de ikke får plass i høyden
+local PER_PAGE = 3 -- får plass i høyden på en vanlig skjerm; panelet blar på en mindre
 local MAX_FAVORITES = 40
 local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", page, list = { oppføring, ... } }
 

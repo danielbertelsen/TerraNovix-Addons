@@ -7,7 +7,7 @@
 - Oppskrifter med avslåtte gjenstander vises ikke.
 - «Brukes i» finner maskinoppskrifter som tar gjenstanden gjennom en merkelapp.
 - Andre addons kan legge til egne oppskrifter (`nordic_recipes:recipes`) og maskinens eget oppsett (`nordic_recipes:machine_views`), se GPT-NOTAT.md.
-- Fire oppskrifter per side, og blaingen står på én linje.
+- Tre oppskrifter per side, og blaingen står på én linje.
 - Trenger core med punkt 630 og 631.
 
 ## 0.2.0

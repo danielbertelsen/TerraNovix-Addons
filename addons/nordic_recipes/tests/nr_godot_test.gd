@@ -53,6 +53,9 @@ func _main() -> void:
 	var cat: Dictionary = load("res://scripts/game_catalog.gd").build(items, bi, null)
 	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
 	cat["mobs"] = [{ "id": "base:cow", "mod": "base", "type": "passive", "tags": [], "disabled": false, "drops": [{ "item": "base:leather", "chance": 1.0, "min": 1, "max": 2 }] }]
+	for it in cat["items"]:
+		if it["id"] == "base:birch_planks":
+			it["disabled"] = true # en avslått gjenstand skal aldri vises, heller ikke som valg i en merkelapp
 	host.set_catalog(cat) # listene over alt som finnes, som i spillet, pluss en malm og et dyr som slipper noe
 	world.set_mod_host(host)
 	world.host = true
@@ -77,6 +80,7 @@ func _main() -> void:
 	check("kista vises slik benken viser den: %s" % str(shown.map(func(w): return [w["layout"], w["inputs"].size(), w.get("station", "")])),
 		shown.size() >= 1 and shown[0]["layout"] == "grid" and shown[0]["inputs"].size() == 9 and shown[0]["inputs"][4]["item"] == "" and shown[0]["outputs"][0]["item"] == "base:chest" and shown[0].get("station", "") == "base:crafting_table")
 	check("en merkelapp har gjenstandene den står for", shown.size() >= 1 and shown[0]["inputs"][0]["item"] == "#base:planks" and shown[0]["inputs"][0]["items"].size() >= 2)
+	check("en avslått gjenstand er ikke blant valgene i merkelappen", shown.size() >= 1 and not "base:birch_planks" in shown[0]["inputs"][0]["items"] and "base:oak_planks" in shown[0]["inputs"][0]["items"])
 	check("et klikk på plankene går videre til plankene", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "r1", "item": "base:oak_planks", "values": {} }) and _recipes().any(func(w): return w["outputs"][0]["item"] == "base:oak_planks"))
 	check("U viser det sand brukes i (glass i ovnen)", host.ui_answer(1, { "key": "nordic_recipes:uses", "item": "base:sand" }) and _recipes().any(func(w): return w["layout"] == "furnace" and w["outputs"][0]["item"] == "base:glass"))
 	check("uten spiller i kreativ viser et klikk i lista oppskriftene", host.ui_answer(1, { "window": "nordic_recipes:items", "button": "items", "item": "base:chest", "right": false, "shift": false, "values": {} }) and _recipes().size() >= 1)

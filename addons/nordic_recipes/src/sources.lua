@@ -12,6 +12,7 @@ tnx.register_extension_point({ id = "nordic_recipes:machine_views",
   fields = { slots = "table", arrow = "table" } })
 
 local machine_block, disabled, views, eggs -- lest første gang de trengs
+local members = {} -- #merkelapp -> gjenstandene som er med og ikke er slått av (ett oppslag i spillet tar over 100 ms)
 
 local function load_lists()
   if disabled then return end
@@ -24,11 +25,38 @@ local function load_lists()
   for _, v in ipairs(tnx.extensions.list("nordic_recipes:machine_views")) do views[v.id] = v.data end
 end
 
--- Er noe i oppskriften slått av? Da vises den ikke.
+-- Gjenstandene en #merkelapp står for, uten de avslåtte, høyst 32. Huskes: lista endres ikke mens verdenen kjører.
+local function members_of(tag)
+  if not members[tag] then
+    local list = {}
+    for _, it in ipairs(tnx.items.list({ tag = tag })) do
+      if #list < 32 and not it.disabled then list[#list + 1] = it.id end
+    end
+    members[tag] = list
+  end
+  return members[tag]
+end
+
+-- Tar avslåtte gjenstander ut av valgene på en plass (`items`). Gir false når plassen selv er slått av eller står uten valg.
+local function clean(s)
+  if not s.item then return true end -- en tom rute
+  if disabled[s.item] then return false end
+  if type(s.items) == "table" then
+    local keep = {}
+    for _, id in ipairs(s.items) do
+      if not disabled[id] and #keep < 32 then keep[#keep + 1] = id end
+    end
+    s.items = keep
+    if #keep == 0 and s.item:sub(1, 1) == "#" then return false end
+  end
+  return true
+end
+
+-- Er noe i oppskriften slått av? Da vises den ikke. Rydder også valgene i merkelappene.
 local function off(w)
   for _, list in ipairs({ w.inputs, w.outputs }) do
     for _, s in ipairs(list) do
-      if s.item and disabled[s.item] then return true end
+      if not clean(s) then return true end
     end
   end
   return false
@@ -69,10 +97,7 @@ local function slots(amounts, chance, at)
     if chance then
       if chance[id] then s.chance = chance[id] end
     elseif id:sub(1, 1) == "#" then
-      s.items = {}
-      for _, it in ipairs(tnx.items.list({ tag = id })) do
-        if #s.items < 32 and not it.disabled then s.items[#s.items + 1] = it.id end
-      end
+      s.items = members_of(id)
     end
     if at then
       if not at[id] then return nil end -- oppsettet kjenner ikke bufferen: bruk standardoppsettet

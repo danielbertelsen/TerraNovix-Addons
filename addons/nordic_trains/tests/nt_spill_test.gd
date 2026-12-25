@@ -139,7 +139,7 @@ func _auto(car: int) -> void:
 	var win = main.find_children("*", "", true, false).filter(func(n) -> bool: return n.get_script() == load("res://ui/addon_window.gd"))[0]
 	check("kjørecomputeren åpner vinduet sitt", win.is_open())
 	for x: int in [24, 56]:
-		ui.answer(1, { "window": M + "auto", "button": "add", "values": { "station": "st:%d:%d:-4" % [x, Y], "wait": 5 } })
+		ui.answer(1, { "window": M + "auto", "button": "add", "row": "st:%d:%d:-4" % [x, Y], "values": { "wait": 5 } })
 		await _wait(0.2)
 	if out != "":
 		for i in 6:

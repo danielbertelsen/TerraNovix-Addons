@@ -158,15 +158,15 @@ local function window(player, id)
     rows[i] = { id = "r" .. i, text = T.all[k] and T.all[k].name or "nordic_trains.auto.gone", color = plan.on and i == plan.at and "#ffd060" or nil }
   end
   for i, k in ipairs(T.sorted()) do
-    if i <= 32 then options[i] = { id = k, text = T.all[k].name } end
+    if i <= 200 then options[i] = { id = k, text = T.all[k].name } end -- 200: en liste tar ikke flere rader
   end
   local w = {
     { type = "label", text = plan.on and plan.note and "nordic_trains.hud." .. plan.note or "nordic_trains.auto." .. (plan.on and "on" or "off") },
     { type = "list", id = "stops", rows = rows, height = 180, press = true },
   }
   if #options > 0 then
-    w[#w + 1] = { type = "choice", id = "station", text = "nordic_trains.auto.station", options = options }
-    w[#w + 1] = { type = "button", id = "add", text = "nordic_trains.auto.add", enabled = #plan.stops < MAX_STOPS }
+    w[#w + 1] = { type = "label", text = "nordic_trains.auto.add" }
+    w[#w + 1] = { type = "list", id = "add", rows = options, height = 160, search = true, press = true }
   else
     w[#w + 1] = { type = "label", text = "nordic_trains.auto.none" }
   end
@@ -195,8 +195,8 @@ tnx.on("ui_action", function(e)
   local plan = id and plans[id]
   if not plan or not tnx.subgrids.get(id) then return end
   plan.wait = math.max(5, math.min(120, tonumber(e.values.wait) or plan.wait))
-  if e.button == "add" and T.all[e.values.station] and #plan.stops < MAX_STOPS then
-    plan.stops[#plan.stops + 1] = e.values.station
+  if e.button == "add" and T.all[e.row or ""] and #plan.stops < MAX_STOPS then
+    plan.stops[#plan.stops + 1] = e.row
   elseif e.button == "stops" then
     local i = tonumber((e.row or ""):sub(2))
     if i and plan.stops[i] then table.remove(plan.stops, i) end

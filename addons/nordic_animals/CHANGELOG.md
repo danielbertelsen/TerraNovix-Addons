@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.9.1
+- **Rettet:** en hund som jaget et dyr mer enn 32 blokker bort fra deg, ble stående der. Nå kommer den tilbake til deg etter jakta.
+
 ## 0.9.0 (punkt 577)
 Melk, egg og en hund som forsvarer deg. Ingenting i core eller base er endret.
 - **Melk:** voksne geiter og villrein melkes med en tom bøtte (`life.products`), som kua i basen. Geita har ny melk etter 10 minutter, reinen etter 15. Det går saktere når det er varmere eller kaldere enn dyret liker.

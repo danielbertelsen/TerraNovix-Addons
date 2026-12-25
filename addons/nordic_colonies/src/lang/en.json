@@ -20,30 +20,55 @@
           "townhall": "Town hall",
           "warehouse": "Warehouse"
         },
+        "climate_off": "The weather does not affect the citizens in this world.",
+        "climate_on": "The weather affects the citizens in this world: they can freeze, overheat and get wet.",
         "died": "{name} has died.",
         "founded": "The colony is founded. Its land is {size} blocks wide, and only you build here. Set down beds, and people move in.",
         "has_colony": "You already have a colony. Take away its town hall first.",
         "hint_beds": "Every bed is taken. Set down more beds on the land of the colony to get more citizens.",
         "hint_wait": "There are free beds. New citizens come one at a time.",
+        "hungry": "{name} is hungry and finds no food. Put food in a chest on the land of the colony.",
         "moved_in": "{name} has moved in. The colony has {count} citizens.",
+        "need": {
+          "cold": "Cold",
+          "heat": "Heat",
+          "hunger": "Hunger",
+          "rest": "Sleep",
+          "wet": "Wetness"
+        },
         "removed": "The town hall is gone, and the colony is closed.",
         "rename": "Give the colony this name",
         "renamed": "The colony is now called {name}.",
         "row_asleep": "Asleep",
         "row_awake": "Awake",
         "row_citizen": "{name}",
+        "row_cold": "Freezing",
+        "row_heat": "Too hot",
+        "row_hunger": "Hungry",
         "row_later": "Built by the builder in a later version",
+        "row_rest": "Tired",
+        "row_wet": "Soaked",
+        "starved": "{name} found no food and has left the colony.",
         "summary": "Citizens: {people}. Beds: {beds}. Limit: {max}.",
         "tab_buildings": "Buildings",
         "tab_colony": "The colony",
         "tab_people": "Citizens",
+        "talk_cold": "{name}: I am freezing! I am going inside.",
         "talk_day": "{name}: Good day! It is good to live here.",
+        "talk_heat": "{name}: It is far too hot today. I will stay in the shade.",
+        "talk_hunger": "{name}: I am hungry. Is there food in a chest here?",
         "talk_night": "{name}: It is late. I am off to bed.",
+        "talk_rest": "{name}: I am so tired. I need to rest.",
+        "talk_wet": "{name}: I am soaked. I am going inside until I dry.",
         "title": "Town hall {name}",
         "too_close": "Too close to another colony."
       }
     },
     "setting": {
+      "climate": {
+        "description": "The citizens of the colonies can freeze, overheat and get wet, and then go home. They always need food and sleep.",
+        "label": "Climate affects the citizens"
+      },
       "max_citizens": {
         "description": "More citizens ask more of the computer.",
         "label": "Most citizens in a colony"

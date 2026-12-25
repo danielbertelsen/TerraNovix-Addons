@@ -3,11 +3,15 @@
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
+local needs = require("needs")
 local Z = {}
 
 local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
 local ROOM = 60               -- NPCs in the world before we stop making figures (the game holds 64, and the villages want some)
 local WAIT = 30               -- ticks of two seconds between two who move in
+local TICK = 2                -- seconds between two looks at everyone
+local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)
+local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Ragnar", "Sigurd", "Steinar", "Torstein", "Trygve" },
   f = { "Alma", "Astrid", "Aud", "Dagny", "Embla", "Frida", "Gerd", "Gudrun", "Hedda", "Hilde", "Ingrid", "Kari", "Liv", "Ragnhild", "Randi", "Sigrid", "Solveig", "Tora", "Turid", "Unni" },
@@ -19,14 +23,35 @@ tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
-local live = {}  -- npc id -> { colony, n, state }
+local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
 
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
-local function bed_of(c, i)
-  local x, y, z = (c.beds[i] or ""):match("^(-?%d+),(-?%d+),(-?%d+)$")
-  return x and { x = x + 0.5, y = y + 0, z = z + 0.5 }
+local function bed_of(c, i) return colony.place(c.beds[i]) end
+
+-- The first chest on the land with something to eat: { at, x, y, z, item, food }, or nil.
+local function larder(c)
+  local food = needs.food()
+  for _, key in ipairs(c.chests) do
+    local at = colony.place(key)
+    local x, y, z = math.floor(at.x), at.y, math.floor(at.z)
+    local got = tnx.containers.list(x, y, z)
+    for item in pairs(got and got.items or {}) do
+      if food[item] then return { at = at, x = x, y = y, z = z, item = item, food = food[item] } end
+    end
+  end
+end
+
+local function leave(c, n, text, name)
+  for i, who in ipairs(c.people) do
+    if who.n == n then
+      table.remove(c.people, i)
+      tnx.players.message(c.owner, M .. text, { name = name or who.name })
+      break
+    end
+  end
+  colony.save(c)
 end
 
 function Z.asleep(hour) return hour < 6 or hour >= 21 end
@@ -45,6 +70,14 @@ local function move_in(c)
 end
 
 local function drop(id)
+  local l = live[id]
+  local c = l and colony.all()[l.colony]
+  for _, who in ipairs(c and c.people or {}) do -- the needs wait in the colony until the figure is made again
+    if who.n == l.n and l.ready then
+      needs.keep("npc:" .. id, who)
+      colony.save(c)
+    end
+  end
   tnx.npcs.remove(id)
   live[id] = nil
 end
@@ -59,6 +92,7 @@ local function tick()
   local count = #tnx.npcs.list()
   for _, c in pairs(colony.all()) do
     move_in(c)
+    local food, gone = nil, {} -- nil: not looked yet, false: nothing to eat
     local away = math.huge
     for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
     for i, who in ipairs(c.people) do
@@ -76,12 +110,40 @@ local function tick()
           if not l.ready then
             l.ready = true
             tnx.goals.assign(ref, P .. "life")
+            needs.give(ref, who)
           end
-          local state = night and bed_of(c, i) and "home" or "out"
-          if l.state ~= state then -- to bed at night, about the town hall by day
-            l.state = state
-            if state == "home" then
-              tnx.memory.remember(ref, GO, bed_of(c, i))
+          local bed = bed_of(c, i)
+          local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
+          needs.step(ref, n, TICK, in_bed and (night or needs.low(ref, needs.REST)))
+          needs.keep(ref, who)
+          local state = "out"
+          if needs.low(ref, needs.HUNGER) then -- food first, then a roof, then the day
+            if food == nil then food = larder(c) or false end
+            if food then
+              state, l.hungry = "eat", (l.state == "eat" and l.hungry or 0) + 1
+              -- shortcut: eats from where they stand after a minute, because figures cannot open doors yet (core PR 647)
+              if (n.x - food.at.x) ^ 2 + (n.y - food.at.y) ^ 2 + (n.z - food.at.z) ^ 2 < 6.25 or l.hungry > EAT_ANYWAY then
+                l.hungry = 0
+                local got = tnx.containers.extract(food.x, food.y, food.z, food.item, 1, { as = "player:" .. c.owner }) -- the land is guarded: they take as the owner
+                if got and got.ok and got.moved == 1 then tnx.needs.add(ref, needs.HUNGER, food.food) end
+                food = nil -- the next one looks again: that may have been the last piece
+                state, l.hungry = "out", 0
+              end
+              who.starved = nil
+            else
+              who.starved = (who.starved or 0) + 1
+              if who.starved == 1 then tnx.players.message(c.owner, M .. "hungry", { name = who.name }) end
+              if who.starved > STARVE then gone[#gone + 1] = { id = id, n = who.n } end
+            end
+          end
+          if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then state = "home" end
+          local chest = state == "eat" and food.x .. "," .. food.z or nil
+          if l.state ~= state or l.chest ~= chest then
+            l.state, l.chest = state, chest
+            if state == "eat" then
+              tnx.memory.remember(ref, GO, food.at)
+            elseif state == "home" then
+              tnx.memory.remember(ref, GO, bed)
             else
               tnx.memory.forget(ref, GO)
               tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
@@ -89,6 +151,11 @@ local function tick()
           end
         end
       end
+    end
+    for _, g in ipairs(gone) do -- after the round, so that nobody is skipped
+      leave(c, g.n, "starved")
+      live[g.id] = nil
+      tnx.npcs.remove(g.id)
     end
   end
 end
@@ -99,7 +166,7 @@ function Z.start()
   for _, n in ipairs(tnx.npcs.list()) do
     if n.id:sub(1, #P) == P then tnx.npcs.remove(n.id) end
   end
-  tnx.timers.every(2, P .. "tick")
+  tnx.timers.every(TICK, P .. "tick")
 end
 
 tnx.on("timer", function(e) if e.name == P .. "tick" then tick() end end)
@@ -114,20 +181,20 @@ tnx.on("npc_died", function(e)
   local l = live[e.id]
   local c = l and colony.all()[l.colony]
   if not c then return end
-  for i, who in ipairs(c.people) do
-    if who.n == l.n then
-      table.remove(c.people, i)
-      tnx.players.message(c.owner, M .. "died", { name = who.name })
-      break
-    end
-  end
-  colony.save(c)
-  drop(e.id)
+  live[e.id] = nil
+  leave(c, l.n, "died")
+  tnx.npcs.remove(e.id)
 end)
 
 tnx.on("npc_used", function(e)
   local l = live[e.id]
-  if l then tnx.players.message(e.player, M .. (l.state == "home" and "talk_night" or "talk_day"), { name = e.name }) end
+  if not l then return end
+  local c = colony.all()[l.colony]
+  local worst
+  for _, who in ipairs(c and c.people or {}) do
+    if who.n == l.n then worst = needs.worst(who) end
+  end
+  tnx.players.message(e.player, M .. (worst and "talk_" .. worst or l.state == "home" and "talk_night" or "talk_day"), { name = e.name })
 end)
 
 return Z

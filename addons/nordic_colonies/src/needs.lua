@@ -1,0 +1,64 @@
+-- What the citizens need: food and rest always; warmth, cool and dry clothes when the world option `climate` is on.
+-- The game keeps the numbers (tnx.needs, 0 to 100, 100 is well); here is what moves them and what a citizen does about it.
+local P = "nordic_colonies:"
+local N = {}
+N.HUNGER, N.REST, N.COLD, N.HEAT, N.WET = P .. "hunger", P .. "rest", P .. "cold", P .. "heat", P .. "wet"
+N.ALL = { N.HUNGER, N.REST, N.COLD, N.HEAT, N.WET }
+local LOW = 30
+local FREEZING, MILD, HOT, COOL = 5, 10, 28, 24 -- degrees: colder than the first chills, warmer than the second warms again; the same for heat
+
+tnx.register_need({ id = N.HUNGER, decay = 0.06, low = LOW, name_key = "mod.nordic_colonies.need.hunger" }) -- hungry after about twenty minutes
+tnx.register_need({ id = N.REST, decay = 0.04, low = LOW, name_key = "mod.nordic_colonies.need.rest" })
+for _, id in ipairs({ N.COLD, N.HEAT, N.WET }) do -- moved by the weather (below), not by time
+  tnx.register_need({ id = id, decay = 0, low = LOW, name_key = "mod.nordic_colonies.need." .. id:sub(#P + 1) })
+end
+
+-- What they eat and how much it fills: these, and what other addons put in the register nordic_colonies:food.
+local FOOD = { ["base:bread"] = 45, ["base:cooked_meat"] = 60, ["base:apple"] = 25, ["base:berries"] = 20, ["base:milk_bucket"] = 25, ["base:raw_meat"] = 15 }
+function N.food()
+  local out = {}
+  for item, f in pairs(FOOD) do out[item] = f end
+  for _, e in ipairs(tnx.extensions.list("nordic_colonies:food")) do out[e.data.item] = e.data.food end
+  return out
+end
+
+function N.climate() return tnx.settings.get("climate") ~= false end
+
+-- The needs of a figure that is made (again): what they were when it was taken away.
+function N.give(ref, who)
+  for _, id in ipairs(N.ALL) do tnx.needs.set(ref, id, who.needs and who.needs[id] or 100) end
+end
+
+function N.keep(ref, who) who.needs = tnx.needs.list(ref) end
+
+function N.low(ref, id) return (tnx.needs.get(ref, id) or 100) <= LOW end
+
+-- The worst need of someone kept in the colony (for the list of the town hall), or nil when all is well.
+function N.worst(who)
+  local worst, at = nil, LOW
+  for _, id in ipairs(N.ALL) do
+    local v = who.needs and who.needs[id]
+    if v and v <= at and (N.climate() or id == N.HUNGER or id == N.REST) then worst, at = id, v end
+  end
+  return worst and worst:sub(#P + 1)
+end
+
+-- One tick (`dt` seconds) of weather and sleep for a figure at x, y, z. `in_bed`: at the bed at night.
+function N.step(ref, n, dt, in_bed)
+  if in_bed then tnx.needs.add(ref, N.REST, 0.5 * dt) end
+  if not N.climate() then return end
+  local k = tnx.climate.at(math.floor(n.x), math.floor(n.y), math.floor(n.z))
+  if not k then return end
+  local t = k.temperature
+  local soaked = (tnx.needs.get(ref, N.WET) or 100) < 50
+  tnx.needs.add(ref, N.WET, (k.wet and not k.sheltered) and -2 * dt or (t > 15 and 2 or 1) * dt)
+  tnx.needs.add(ref, N.COLD, t < FREEZING and -(FREEZING - t) * 0.08 * (soaked and 2 or 1) * dt or t >= MILD and 1.5 * dt or 0)
+  tnx.needs.add(ref, N.HEAT, t > HOT and -(t - HOT) * 0.1 * dt or t <= COOL and 1.5 * dt or 0)
+end
+
+-- Cold, wet or too warm: they want to be under their own roof.
+function N.wants_home(ref)
+  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.WET) or N.low(ref, N.HEAT))
+end
+
+return N

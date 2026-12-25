@@ -20,30 +20,55 @@
           "townhall": "Rådhus",
           "warehouse": "Lagerhus"
         },
+        "climate_off": "Været påvirker ikke innbyggerne i denne verdenen.",
+        "climate_on": "Været påvirker innbyggerne i denne verdenen: de kan fryse, bli for varme og bli våte.",
         "died": "{name} er død.",
         "founded": "Kolonien er grunnlagt. Landet er {size} blokker bredt, og bare du bygger her. Sett ut senger, så flytter folk inn.",
         "has_colony": "Du har alt en koloni. Ta bort rådhuset der først.",
         "hint_beds": "Alle sengene er opptatt. Sett ut flere senger på koloniens land for å få flere innbyggere.",
         "hint_wait": "Det er ledige senger. Nye innbyggere kommer en om gangen.",
+        "hungry": "{name} er sulten og finner ingen mat. Legg mat i ei kiste på koloniens land.",
         "moved_in": "{name} har flyttet inn. Kolonien har {count} innbyggere.",
+        "need": {
+          "cold": "Kulde",
+          "heat": "Varme",
+          "hunger": "Sult",
+          "rest": "Søvn",
+          "wet": "Væte"
+        },
         "removed": "Rådhuset er borte, og kolonien er lagt ned.",
         "rename": "Gi kolonien dette navnet",
         "renamed": "Kolonien heter nå {name}.",
         "row_asleep": "Sover",
         "row_awake": "Våken",
         "row_citizen": "{name}",
+        "row_cold": "Fryser",
+        "row_heat": "For varm",
+        "row_hunger": "Sulten",
         "row_later": "Bygges av byggmesteren i en senere versjon",
+        "row_rest": "Trøtt",
+        "row_wet": "Gjennomvåt",
+        "starved": "{name} fant ikke mat og har forlatt kolonien.",
         "summary": "Innbyggere: {people}. Senger: {beds}. Grense: {max}.",
         "tab_buildings": "Bygg",
         "tab_colony": "Kolonien",
         "tab_people": "Innbyggere",
+        "talk_cold": "{name}: Jeg fryser! Jeg går inn.",
         "talk_day": "{name}: God dag! Det er godt å bo her.",
+        "talk_heat": "{name}: Det er altfor varmt i dag. Jeg går i skyggen.",
+        "talk_hunger": "{name}: Jeg er sulten. Finnes det mat i ei kiste her?",
         "talk_night": "{name}: Det er sent. Jeg skal i seng.",
+        "talk_rest": "{name}: Jeg er så trøtt. Jeg må hvile litt.",
+        "talk_wet": "{name}: Jeg er gjennomvåt. Jeg går inn til det tørker.",
         "title": "Rådhus {name}",
         "too_close": "For nær en annen koloni."
       }
     },
     "setting": {
+      "climate": {
+        "description": "Innbyggerne i koloniene kan fryse, bli for varme og bli våte, og går da hjem. Sult og søvn har de uansett.",
+        "label": "Klima påvirker innbyggerne"
+      },
       "max_citizens": {
         "description": "Flere innbyggere krever mer av maskinen.",
         "label": "Høyeste antall innbyggere per koloni"

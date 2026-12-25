@@ -1,6 +1,6 @@
 extends SceneTree
 ## Nordic Colonies in the real game (a flat world, the server inside the game): a town hall founds a colony, a second one is refused,
-## beds bring people, they go to bed at night, the window opens, and the colony goes when the town hall does.
+## beds bring people, they eat from a chest, go home when cold and to bed at night, the window opens, and the colony goes when the town hall does.
 ## Run: TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>
 const P := "nordic_colonies:"
 var failures := 0
@@ -40,7 +40,7 @@ func _window():
 
 func _start() -> void:
 	var ww = load("res://scripts/workshop_world.gd")
-	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies"])
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"])
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -73,10 +73,30 @@ func _start() -> void:
 	check("vinduet til rådhuset åpnes", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
 	_window().close_all()
 	main.player.ui_open = false
-	main._host.set_hour(22.5)
+	# needs: hungry citizens eat from a chest on the land, cold ones go home in the middle of the day
+	var chest := o + Vector3i(-3, 0, 0)
+	world.set_block(chest, world.find_block("base:chest"))
+	await _until(func() -> bool: return false, 1.0)
+	var q = main._host.game.game_query
+	var put := { "op": "containers_insert", "x": chest.x, "y": chest.y, "z": chest.z, "item": "base:bread", "count": 3 }
+	check("brød i kista", q.handle(put).get("ok", false))
+	var bread := func() -> int: return int(q.handle({ "op": "containers_count", "x": chest.x, "y": chest.y, "z": chest.z, "item": "base:bread" }).get("count", -1))
+	world.set_block(o + Vector3i(0, 0, 6), world.find_block("base:glass")) # the hook: everyone is hungry
+	check("sultne innbyggere spiser ett brød hver", await _until(func() -> bool: return bread.call() == 1, 120.0))
+	await _until(func() -> bool: return false, 8.0)
+	check("mette innbyggere spiser ikke mer", bread.call() == 1)
 	var beds := [Vector3(o) + Vector3(3.5, 0, 0.5), Vector3(o) + Vector3(5.5, 0, 0.5)]
-	check("om natta går de til sengene", await _until(func() -> bool:
-		return _people().all(func(n) -> bool: return beds.any(func(b: Vector3) -> bool: return n["mob"].body.pos.distance_to(b) < 3.0)), 90.0))
+	var home := func() -> bool:
+		return _people().all(func(n) -> bool: return beds.any(func(b: Vector3) -> bool: return n["mob"].body.pos.distance_to(b) < 3.0))
+	main.player.block_used.emit(P + "townhall", o, "", 0) # the window again: now with the needs in the list
+	world.set_block(o + Vector3i(0, 0, 7), world.find_block("base:sand")) # the hook: everyone is cold while it lies there
+	check("kalde innbyggere går hjem midt på dagen", await _until(home, 90.0))
+	_window().close_all()
+	main.player.ui_open = false
+	world.set_block(o + Vector3i(0, 0, 7), 0)
+	check("varme igjen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
+	main._host.set_hour(22.5)
+	check("om natta går de til sengene", await _until(home, 90.0))
 	world.set_block(o, 0)
 	check("uten rådhus er innbyggerne borte", await _until(func() -> bool: return _people().is_empty(), 10.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)

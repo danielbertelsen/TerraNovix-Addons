@@ -1,10 +1,10 @@
--- The colonies: where the town hall stands, the land around it (an area that only the owner builds in) and the beds on that land.
+-- The colonies: where the town hall stands, the land around it (an area that only the owner builds in) and the beds and chests on that land.
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local C = { TOWNHALL = P .. "townhall" }
 local RADIUS, DOWN, UP = 32, 16, 48 -- the land: blocks from the town hall to each side, below and above
 
-local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, people = { { n, name, sex } }, serial }
+local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
 
 function C.save(c) tnx.data.set("colony:" .. c.id, c) end
 
@@ -13,7 +13,7 @@ function C.load()
   for _, k in ipairs(tnx.data.keys()) do
     local c = k:sub(1, 7) == "colony:" and tnx.data.get(k)
     if c then
-      c.beds, c.people = c.beds or {}, c.people or {}
+      c.beds, c.chests, c.people = c.beds or {}, c.chests or {}, c.people or {}
       all[c.id] = c
     end
   end
@@ -33,6 +33,12 @@ function C.at(x, y, z)
   end
 end
 
+-- "x,y,z" of a bed or a chest as a place (the middle of the cell).
+function C.place(key)
+  local x, y, z = (key or ""):match("^(-?%d+),(-?%d+),(-?%d+)$")
+  return x and { x = x + 0.5, y = y + 0, z = z + 0.5 }
+end
+
 function C.of(player)
   for _, c in pairs(all) do
     if c.owner == player then return c end
@@ -50,7 +56,7 @@ end
 local function found(e)
   local id = (tnx.data.get("next") or 0) + 1
   tnx.data.set("next", id)
-  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, people = {}, serial = 0 }
+  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, serial = 0 }
   c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" },
     from = { x = e.x - RADIUS, y = e.y - DOWN, z = e.z - RADIUS }, to = { x = e.x + RADIUS, y = e.y + UP, z = e.z + RADIUS } })
   all[id] = c
@@ -69,6 +75,7 @@ local function remove(c)
   tnx.players.message(c.owner, M .. "removed")
 end
 
+local function chest(block) return type(block) == "string" and block:sub(1, 10) == "base:chest" end
 local function bed_foot(block) return block == "base:bed" or (type(block) == "string" and block:sub(1, 10) == "base:bed_f") end
 
 tnx.on("before_block_change", function(e)
@@ -87,14 +94,16 @@ tnx.on("block_changed", function(e)
   if not c then return end
   if e.old == C.TOWNHALL and e.x == c.x and e.y == c.y and e.z == c.z then return remove(c) end
   local key = e.x .. "," .. e.y .. "," .. e.z
-  if bed_foot(e.new) and not bed_foot(e.old) then
-    c.beds[#c.beds + 1] = key
-    C.save(c)
-  elseif bed_foot(e.old) and not bed_foot(e.new) then
-    for i, b in ipairs(c.beds) do
-      if b == key then table.remove(c.beds, i) break end
+  for list, is in pairs({ beds = bed_foot, chests = chest }) do -- the beds and the chests on the land are kept in the colony
+    if is(e.new) and not is(e.old) then
+      c[list][#c[list] + 1] = key
+      C.save(c)
+    elseif is(e.old) and not is(e.new) then
+      for i, b in ipairs(c[list]) do
+        if b == key then table.remove(c[list], i) break end
+      end
+      C.save(c)
     end
-    C.save(c)
   end
 end)
 

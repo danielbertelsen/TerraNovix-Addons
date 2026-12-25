@@ -16,6 +16,7 @@ NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"
 for id in nordic_villages nordic_building_blocks nordic_colonies; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
+cp -r "$HERE/nc_hook" "$MODS/nc_hook" # bare for kolonitesten: gjør innbyggerne sultne eller kalde
 RUN=("$GODOT" --headless)
 EXTRA=()
 if [ -n "${2:-}" ]; then

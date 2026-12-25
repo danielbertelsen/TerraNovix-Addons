@@ -1,6 +1,7 @@
 -- The window of the town hall: the colony, who lives there, and the buildings (ordered from here when the builder comes).
 local M = "mod.nordic_colonies."
 local colony = require("colony")
+local needs = require("needs")
 local S = {}
 local BUILDINGS = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "mine" }
 local open = {} -- player -> colony id
@@ -11,7 +12,8 @@ function S.open(player, c, citizens)
   local asleep = citizens.asleep(now.hour + (now.minute or 0) / 60)
   local people, buildings = {}, {}
   for i, who in ipairs(c.people) do
-    people[i] = { id = tostring(who.n), text = M .. "row_citizen", args = { name = who.name }, note = M .. (asleep and "row_asleep" or "row_awake"), enabled = false }
+    local worst = needs.worst(who)
+    people[i] = { id = tostring(who.n), text = M .. "row_citizen", args = { name = who.name }, note = M .. (worst and "row_" .. worst or asleep and "row_asleep" or "row_awake"), enabled = false }
   end
   for i, b in ipairs(BUILDINGS) do
     buildings[i] = { id = b, text = M .. "building." .. b, note = M .. "row_later", enabled = false }
@@ -21,6 +23,7 @@ function S.open(player, c, citizens)
     { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" } } },
     { type = "label", tab = "colony", text = M .. "summary", args = { people = #c.people, beds = #c.beds, max = tnx.settings.get("max_citizens") or 50 } },
     { type = "label", tab = "colony", text = M .. (#c.beds > #c.people and "hint_wait" or "hint_beds") },
+    { type = "label", tab = "colony", text = M .. (needs.climate() and "climate_on" or "climate_off") },
     { type = "text", id = "name", tab = "colony", value = c.name, max_length = 40 },
     { type = "button", id = "rename", tab = "colony", text = M .. "rename", enabled = mine },
     { type = "list", id = "people", tab = "people", rows = people, height = 320, search = true },

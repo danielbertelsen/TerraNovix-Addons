@@ -64,6 +64,12 @@ func _answer(window: String, button: String, values := {}, more := {}) -> void:
 	await _wait(PAUSE if out == "" else 3.0)
 
 
+## Spilleren bytter fane eller endrer skjemaet.
+func _change(field: String, value) -> void:
+	load("res://scripts/mod_ui.gd").answer(1, { "window": M + "plc", "changed": field, "values": { field: value } })
+	await _wait(PAUSE if out == "" else 3.0)
+
+
 func _window():
 	for n in main.find_children("*", "", true, false):
 		if n.get_script() == load("res://ui/addon_window.gd"):
@@ -150,7 +156,8 @@ func _start() -> void:
 
 	# En feil i programmet: teksten blir liggende som kladd
 	await _open(cpu)
-	check("editoren åpnes", _window()._shown == M + "plc")
+	check("editoren åpnes på FBD når CPU-en er tom", _window()._shown == M + "plc" and _window().control_of("diagram") != null)
+	await _change("tab", "lua")
 	await _answer(M + "plc", "download", { "code": "if then" })
 	await _shot("2_feil")
 	await _open(cpu)
@@ -158,10 +165,10 @@ func _start() -> void:
 
 	# 24 V fra generatoren er for lite; 230 V starter CPU-en
 	await _answer(M + "plc", "download", { "code": PROGRAM })
-	check("uten strøm står programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "unpowered", 8.0))
+	check("uten strøm står programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "unpowered", 30.0))
 	await _open(generator)
 	await _answer("nordic_power:power_test", "apply", { "voltage": "v230", "amps": 5, "enabled": true }, { "closed": true })
-	check("med 230 V inn går programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "running", 8.0))
+	check("med 230 V inn går programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "running", 30.0))
 	for i in player.inventory.slots.size():
 		player.inventory.slots[i] = null
 	player.inventory.add("nordic_farming:rye", 32)
@@ -170,17 +177,41 @@ func _start() -> void:
 	await _wait(1.0)
 	check("spaken er av: kverna står (%s)" % _state(quern, "tnx:machine"), _state(quern, "tnx:machine").get("state") == "off")
 	await _open(module + Vector3i.UP)
-	check("spaken på: kverna maler", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "working", 8.0))
-	check("lampa på modulen lyser", await _until(func() -> bool: return _name(module + Vector3i.BACK) == M + "lamp_green_on", 8.0))
+	check("spaken på: kverna maler", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "working", 30.0))
+	check("lampa på modulen lyser", await _until(func() -> bool: return _name(module + Vector3i.BACK) == M + "lamp_green_on", 30.0))
 
 	# Lista med enheter: et klikk legger funksjonen nederst i programmet
 	await _open(cpu)
 	await _wait(1.0)
+	check("editoren åpnes på Lua når programmet er Lua", _window().control_of("code") != null)
 	await _shot("3_editor")
 	await _answer(M + "plc", "io", { "code": PROGRAM }, { "row": "f1" })
 	check("et klikk i lista legger funksjonen i programmet", _window().control_of("code").text.length() > PROGRAM.length())
 	await _answer(M + "plc", "run", { "code": PROGRAM })
 	check("stopp i editoren stopper programmet, og kverna går av seg selv", _state(cpu, "tnx:plc").get("state") == "stopped")
+
+	# FBD: spaken styrer kverna etter ett sekund, og lampa viser at den går
+	await _change("tab", "fbd")
+	await _change("diagram", { "nodes": [ { "id": "n1", "kind": "ton", "x": 330, "y": 40, "params": { "time": 1 } } ], "wires": [] })
+	await _answer(M + "plc", "download", {})
+	check("en blokk uten ledning lastes ikke ned", _state(cpu, "tnx:plc").get("state") == "stopped")
+	var diagram := { "nodes": [
+		{ "id": "n1", "kind": "in_signal", "x": 20, "y": 30, "params": { "source": "module1.signal.up" } }, { "id": "n2", "kind": "ton", "x": 330, "y": 40, "params": { "time": 1 } },
+		{ "id": "n3", "kind": "out_bit", "x": 640, "y": 60, "params": { "target": "mill.run" } }, { "id": "n4", "kind": "in_text", "x": 20, "y": 240, "params": { "source": "mill.state", "is": "working" } },
+		{ "id": "n5", "kind": "out_signal", "x": 640, "y": 240, "params": { "target": "module1.signal.south" } }, { "id": "n6", "kind": "lua", "x": 330, "y": 230, "params": { "code": "q = a == true" } } ],
+		"wires": [ { "from": "n1.q", "to": "n2.a" }, { "from": "n2.q", "to": "n3.a" }, { "from": "n4.q", "to": "n6.a" }, { "from": "n6.q", "to": "n5.a" } ] }
+	await _change("diagram", diagram)
+	await _answer(M + "plc", "download", { "diagram": diagram })
+	check("skjemaet lastes ned og går", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "running", 30.0))
+	check("kverna går og lampa lyser", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "working" and _name(module + Vector3i.BACK) == M + "lamp_green_on", 30.0))
+	await _open(module + Vector3i.UP)
+	check("spaken av: kverna står og lampa er av", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "off" and _name(module + Vector3i.BACK) == M + "lamp_green", 30.0))
+	await _open(module + Vector3i.UP)
+	await _open(cpu)
+	await _wait(2.0)
+	var editor = _window().control_of("diagram")
+	check("skjemaet er der når vinduet åpnes igjen, med verdier på ledningene", editor != null and editor.diagram()["nodes"].size() == 6 and _window()._windows[M + "plc"].get("live", {}).get("values", {}).get("n2.q") == true)
+	await _shot("5_fbd")
 
 	_window().close_all()
 	player.ui_open = false

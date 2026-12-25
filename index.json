@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T13:59:19Z",
+  "generated": "2026-12-25T14:28:00Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -168,8 +168,8 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.5.0",
-      "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) with a Lua editor, a power supply, a data bus, I/O ports that read and run machines and multiblocks, and I/O modules for wires.",
+      "version": "0.6.0",
+      "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, and I/O modules for wires.",
       "api": "1.217",
       "requires": [
         "face_wires",
@@ -192,6 +192,7 @@
         "signal_faces",
         "ui_lists",
         "ui_text_lines",
+        "ui_nodes",
         "grid_converters",
         "addon_data",
         "areas"
@@ -208,9 +209,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 27695,
-      "url": "releases/nordic_circuits/nordic_circuits-0.5.0.zip",
-      "sha256": "81cb1e086fd5b1c0e605e547b3737b62f23eaa9d545e6986119d33553b07adf2",
+      "size": 37264,
+      "url": "releases/nordic_circuits/nordic_circuits-0.6.0.zip",
+      "sha256": "6faf757e814b665309606903e41997809fe788b27e63c4db19e499ec23ce6bd5",
       "validated_api": "1.217",
       "versions": [
         "0.1.0",
@@ -219,7 +220,8 @@
         "0.4.0",
         "0.4.1",
         "0.4.2",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {

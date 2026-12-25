@@ -26,10 +26,10 @@ local function named(prefix, ids)
   return l
 end
 
--- Funksjonene på bussen som valglister: { bit_in, num_in, text_in, sig, content, bundle, bit_out, num_out }.
+-- Funksjonene på bussen som valglister: { bit_in, num_in, text_in, sig, content, bundle, press, bit_out, num_out, text_out }.
 local function sources(devices)
   local s = {}
-  for _, k in ipairs({ "bit_in", "num_in", "text_in", "sig", "content", "bundle", "bit_out", "num_out" }) do s[k] = { { id = K.NONE, text = T .. "none" } } end
+  for _, k in ipairs({ "bit_in", "num_in", "text_in", "sig", "content", "bundle", "press", "bit_out", "num_out", "text_out" }) do s[k] = { { id = K.NONE, text = T .. "none" } } end
   local function add(list, id) if #s[list] < 256 then s[list][#s[list] + 1] = { id = id, text = id } end end
   for _, d in ipairs(devices or {}) do
     if d.name ~= "" and not d.duplicate then
@@ -38,9 +38,10 @@ local function sources(devices)
         if f.name == "signal" then for _, face in ipairs(FACES) do add("sig", id .. "." .. face) end
         elseif f.name == "bundle" then add("bundle", d.name)
         elseif f.name == "contents" then add("content", d.name)
+        elseif f.name:match("^press%d$") then add("press", id)
         elseif f.type == "boolean" then add("bit_in", id); if f.write then add("bit_out", id) end
         elseif f.type == "number" or f.type == "integer" then add("num_in", id); if f.write then add("num_out", id) end
-        elseif f.type ~= "table" then add("text_in", id) end
+        elseif f.type ~= "table" then add("text_in", id); if f.write then add("text_out", id) end end
       end
     end
   end
@@ -63,6 +64,7 @@ function K.kinds(devices)
   kind("in_num", nil, nums("n"), { choice("source", s.num_in) })
   kind("in_text", nil, bits("q"), { choice("source", s.text_in), { id = "is", text = T .. "param.is", type = "text", value = "working" } })
   kind("in_content", nil, nums("n"), { choice("source", s.content), { id = "item", text = T .. "param.item", type = "text", value = "base:coal" } })
+  kind("in_button", nil, bits("q"), { choice("source", s.press) })
   kind("const_bit", nil, bits("q"), { { id = "on", text = T .. "param.on", type = "toggle" } })
   kind("const_num", nil, nums("n"), { number("value", 0) })
   group, color = "logic", "#3a5f8a"
@@ -89,6 +91,8 @@ function K.kinds(devices)
   kind("out_bundle", { { id = "a", text = T .. "port.a" } }, nil, { choice("target", s.bundle), choice("face", named("face", FACES)), choice("color", named("color", K.COLORS)) })
   kind("out_bit", bits("a"), nil, { choice("target", s.bit_out) })
   kind("out_num", nums("x"), nil, { choice("target", s.num_out) })
+  kind("out_text", { { id = "a", text = T .. "port.a" } }, nil, { choice("target", s.text_out),
+    { id = "label", text = T .. "param.label", type = "text", value = "" }, { id = "unit", text = T .. "param.unit", type = "text", value = "", max_length = 12 } })
   return list
 end
 

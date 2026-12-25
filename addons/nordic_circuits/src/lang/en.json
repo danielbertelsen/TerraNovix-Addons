@@ -295,6 +295,25 @@
     "mod.nordic_circuits.fbd.color.blue": "blue",
     "mod.nordic_circuits.fbd.color.purple": "purple",
     "mod.nordic_circuits.fbd.color.magenta": "magenta",
-    "mod.nordic_circuits.fbd.color.pink": "pink"
+    "mod.nordic_circuits.fbd.color.pink": "pink",
+    "block.nordic_circuits.screen": "PLC screen",
+    "block.nordic_circuits.bus_radio": "Bus radio",
+    "mod.nordic_circuits.plc.channel": "Channel",
+    "mod.nordic_circuits.plc.channel_help": "Radios on the same channel within 64 blocks share one bus. Give each PLC its own channel.",
+    "mod.nordic_circuits.plc.channel_bad": "Use only lower case a to z, digits, _, : and -",
+    "mod.nordic_circuits.plc.channel_saved": "The channel is saved.",
+    "mod.nordic_circuits.plc.heard": "Hears {n} other radios",
+    "mod.nordic_circuits.plc.screen.line": "A line of text",
+    "mod.nordic_circuits.plc.screen.bar": "Bar, 0 to 1. Below 0: hidden",
+    "mod.nordic_circuits.plc.screen.graph": "Graph of the last minute",
+    "mod.nordic_circuits.plc.screen.button": "The text on the button. Empty: no button",
+    "mod.nordic_circuits.plc.screen.on": "Toggles with each press, and is lit when on",
+    "mod.nordic_circuits.plc.screen.press": "Number of presses",
+    "mod.nordic_circuits.fbd.kind.in_button": "Screen button",
+    "mod.nordic_circuits.fbd.tip.in_button": "On for one scan when the button is pressed. For on and off, read the on value instead",
+    "mod.nordic_circuits.fbd.kind.out_text": "Show text",
+    "mod.nordic_circuits.fbd.tip.out_text": "Writes a line or a button on a screen. Without a wire only the text is shown",
+    "mod.nordic_circuits.fbd.param.label": "Text",
+    "mod.nordic_circuits.fbd.param.unit": "Unit"
   }
 }

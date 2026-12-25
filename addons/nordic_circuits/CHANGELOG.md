@@ -1,5 +1,11 @@
 # Nordic Circuits: endringer
 
+## 0.7.0 (krever punkt 593 og 594: skjermer med tegning og trykk, trådløs buss)
+- **Skjerm:** en enhet på bussen med seks linjer tekst, to stolper, en graf over det siste minuttet og fire knapper. Programmet styrer den som alt annet: `out.io.screen1.line1 = "Trykk 4 bar"`. Det som ikke er satt, tar ingen plass.
+- **Knappene** trykkes med høyreklikk i verdenen. `on1` bytter mellom av og på for hvert trykk, og `press1` teller trykkene.
+- **Bussradio:** fører bussen videre uten kabel, innen 64 blokker. Høyreklikk stiller kanalen. Radioer på samme kanal er på samme buss, så gi hver PLS sin egen.
+- **To nye blokker i FBD:** «Vis tekst» (tekst, verdi og enhet på en linje eller knapp) og «Knapp på skjerm» (på i én kjøring per trykk).
+
 ## 0.6.0 (krever punkt 592: nodeeditor i vinduer)
 - **FBD i editoren:** fanen FBD er et skjema med blokker og ledninger. Høyreklikk setter ut en blokk, dra fra en utgang til en inngang kobler dem, og «Last ned» legger programmet i CPU-en. En tom CPU åpnes på FBD.
 - **25 blokker:** inn og ut til alt på bussen (valgt fra en liste), OG, ELLER, IKKE, RS-lås, kant, timer på (TON), timer av (TOF), teller, sammenligning, regning, skalering, PID og en Lua-blokk.

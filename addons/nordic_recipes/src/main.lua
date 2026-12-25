@@ -3,9 +3,19 @@
 -- spilleren kommer inn, skjule og vise det med en tast, og gi gjenstanden i kreativ modus.
 local hidden = {} -- spiller -> true: spilleren har skjult lista (gjelder til spilleren kommer inn igjen)
 
+local stacks -- id -> største stabel, lest fra spillet første gang noen klikker
+
 local function show(player)
   tnx.ui.open(player, "items", { title = "nordic_recipes.title", side = "right", dock = true,
-    widgets = { { type = "catalog", id = "items", rows = 0 } } })
+    widgets = { { type = "catalog", id = "items", rows = 0, cell = tnx.settings.get("cell", player) or 32 } } })
+end
+
+local function stack_of(item)
+  if not stacks then
+    stacks = {}
+    for _, it in ipairs(tnx.items.list()) do stacks[it.id] = it.stack end
+  end
+  return stacks[item] or 64
 end
 
 local function creative(player)
@@ -15,7 +25,7 @@ local function creative(player)
   return false
 end
 
-tnx.register_key({ id = "toggle", key = "O", text = "nordic_recipes.key.toggle" })
+tnx.register_key({ id = "toggle", key = "I", text = "nordic_recipes.key.toggle" })
 
 tnx.on("player_joined", function(e)
   hidden[e.id] = nil
@@ -37,8 +47,16 @@ tnx.on("key_pressed", function(e)
   end
 end)
 
--- Klikk i lista: i kreativ gir venstre en stabel og høyre én. I overlevelse skjer ingenting ennå (oppskrifter kommer i 0.2).
+-- Klikk i lista: i kreativ gir venstre én full stabel (etter gjenstandens egen grense) og høyre én. I overlevelse skjer ingenting ennå (oppskrifter kommer i 0.2).
 tnx.on("ui_action", function(e)
   if e.window ~= "items" or e.button ~= "items" or not creative(e.player) then return end
-  tnx.inventory.give(e.player, e.item, e.right and 1 or 64)
+  tnx.inventory.give(e.player, e.item, e.right and 1 or stack_of(e.item))
+end)
+
+-- Spilleren endret rutestørrelsen: lista bygges på nytt for dem som ser den.
+tnx.on("settings_changed", function(e)
+  if e.scope ~= "settings" then return end
+  for _, p in ipairs(tnx.players.list()) do
+    if not hidden[p.id] then show(p.id) end
+  end
 end)

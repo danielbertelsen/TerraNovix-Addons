@@ -4,7 +4,7 @@
 
 | Fil | Gjør |
 |---|---|
-| `src/main.lua` | Åpner sidepanelet når spilleren kommer inn, tasten O skjuler og viser det, klikk i kreativ gir gjenstanden. |
+| `src/main.lua` | Åpner sidepanelet når spilleren kommer inn, tasten I skjuler og viser det, klikk i kreativ gir gjenstanden. |
 
 **Plan:** 0.2 viser oppskrifter (core-punkt 628 og 629: felles oppskriftsregister og oppskriften vist som i maskinen), 0.3 favoritter til venstre og Shift-klikk som legger inn ingrediensene (punkt 630). Planen og skissen: https://claude.ai/artifact/MMPkZxQ2CmwZrDYKQHH5gB.
 

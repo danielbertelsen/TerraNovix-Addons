@@ -1,4 +1,7 @@
 { "format": 1, "locale": "nb", "strings": {
   "nordic_recipes.key.toggle": "Vis eller skjul gjenstandslista",
-  "nordic_recipes.title": "Gjenstander"
+  "nordic_recipes.title": "Gjenstander",
+  "setting.cell.description": "Mindre ruter gir plass til flere gjenstander på hver side.",
+  "setting.cell.format": "{value} piksler",
+  "setting.cell.label": "Størrelse på rutene i gjenstandslista"
 } }

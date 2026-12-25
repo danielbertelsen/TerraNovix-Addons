@@ -10,5 +10,8 @@
   "main": "main.lua",
   "depends": [ "base" ],
   "requires": [ "ui_catalog", "ui_dock", "addon_keys" ],
-  "permissions": [ "players.items" ]
+  "permissions": [ "players.items" ],
+  "settings": [
+    { "id": "cell", "type": "slider", "min": 24, "max": 64, "step": 4, "int": true, "default": 32 }
+  ]
 }

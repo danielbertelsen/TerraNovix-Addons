@@ -45,7 +45,7 @@ func _main() -> void:
 	if opened.size() == 1:
 		var def: Dictionary = opened[0]
 		var w: Dictionary = def["widgets"][0]
-		check("det er et sidepanel til høyre med en katalog som fyller høyden", def.get("dock") == true and def.get("side") == "right" and w["type"] == "catalog" and int(w["rows"]) == 0)
+		check("det er et sidepanel til høyre med en katalog som fyller høyden", def.get("dock") == true and def.get("side") == "right" and w["type"] == "catalog" and int(w["rows"]) == 0 and int(w["cell"]) == 32)
 	check("tasten skjuler panelet", host.ui_answer(1, { "key": "nordic_recipes:toggle" }) and _took("ui_close").size() == 1)
 	check("og viser det igjen", host.ui_answer(1, { "key": "nordic_recipes:toggle" }) and _took("ui_open").size() == 1)
 	check("et klikk i lista godtas", host.ui_answer(1, { "window": "nordic_recipes:items", "button": "items", "item": "base:stone", "right": false, "shift": false, "values": {} }))

@@ -1,5 +1,11 @@
 # Nordic Circuits: endringer
 
+## 0.6.0 (krever punkt 592: nodeeditor i vinduer)
+- **FBD i editoren:** fanen FBD er et skjema med blokker og ledninger. Høyreklikk setter ut en blokk, dra fra en utgang til en inngang kobler dem, og «Last ned» legger programmet i CPU-en. En tom CPU åpnes på FBD.
+- **25 blokker:** inn og ut til alt på bussen (valgt fra en liste), OG, ELLER, IKKE, RS-lås, kant, timer på (TON), timer av (TOF), teller, sammenligning, regning, skalering, PID og en Lua-blokk.
+- **Verdiene nå** vises på utgangene mens programmet går, og en feil står på blokka den gjelder. Skjemaet lagres mens du bygger.
+- Fanen Lua viser programmet skjemaet ble til. Et skjema kan bli til Lua, men Lua kan ikke bli til et skjema igjen.
+
 ## 0.5.0 (krever API 1.217: databuss, I/O-funksjoner og signal per side)
 - **PLS:** CPU som kjører Lua fem ganger i sekundet. Høyreklikk åpner editoren med linjenummer, feil med linje, og en liste over alt på bussen med verdiene nå. Et klikk i lista legger funksjonen i programmet. En tekst som ikke er lastet ned, ligger som kladd i CPU-en.
 - **Strømforsyning:** 230 V inn bak, 24 V ut på høyre side. CPU-en står rett til høyre for den. Uten strøm stopper programmet. Er ikke Nordic Power på, går CPU-en uten.

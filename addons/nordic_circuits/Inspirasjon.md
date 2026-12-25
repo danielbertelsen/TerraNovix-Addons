@@ -6,3 +6,5 @@
 | Minecraft (vanilla) | https://www.minecraft.net | proprietær | Bare ideen om spak, knapper, trykkplater, snubletråd, stempel som skyver opptil 12 blokker, og dispenser. Ingen kode, tekstur eller tall er kopiert. |
 | ComputerCraft / CC: Tweaked | https://tweaked.cc | ComputerCraft Public License / MPL-2.0 | Bare ideen om en blokk som spilleren programmerer i Lua i spillet. Ingen kode er kopiert. |
 | SIMATIC S7 / TIA Portal (Siemens) | https://www.siemens.com/simatic | proprietær | Bare ideen om CPU, strømforsyning og I/O-moduler på rekke, buss til desentral I/O, «last ned» og liste over variabler med verdier. Ingen grafikk eller tekst er kopiert. |
+| Node-RED | https://nodered.org | Apache-2.0 | Bare ideen om å programmere ved å sette ut blokker og dra ledninger, med verdiene vist på blokkene (Daniels ønske). Ingen kode er kopiert. |
+| IEC 61131-3 (FBD) | https://plcopen.org/iec-61131-3 | standard | Navnene på blokkene (TON, TOF, RS) og hvordan de virker. |

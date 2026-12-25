@@ -7,6 +7,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 ## 1.217 (2026-12-25, Trådløs buss for PLS (punkt 594))
 - **Bussen over radio:** en bussblokk (`register_bus_node`) som også er en trådløs node (`register_wireless_node`, `transceiver`) fører bussen videre til de andre på samme kanal, når begge er innenfor rekkevidden til hverandre. `wireless.set_channel` bytter kanal.
 - **Rettet:** en busskabel med `connects` leder bussen i alle variantene sine, og en dreid PLS (`rotates`) kjører programmet sitt og beholder det etter omstart.
+- **Rettet:** et vindu som får nytt innhold mens spilleren skriver, beholder markøren, angre og fokus i tekstfeltene og listene.
 - Test: `native/bench/plc_io_test.cpp`.
 - Egenskaper: `wireless_bus`.
 

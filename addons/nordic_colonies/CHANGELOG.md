@@ -3,7 +3,7 @@
 ## 0.2.0
 - Innbyggerne har behov: sult og søvn alltid, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (standard på).
 - Sultne innbyggere går til ei kiste på koloniens land og spiser (brød, kjøtt, epler, bær, melk, og mat andre addons har lagt i registeret `nordic_colonies:food`). Finner de ingenting på ti minutter, forlater de kolonien.
-- De som fryser, er gjennomvåte eller for varme, går hjem. Trøtte innbyggere hviler i senga.
+- De som fryser eller er for varme, går hjem. De som er gjennomvåte, fryser dobbelt så fort. Trøtte innbyggere hviler i senga.
 - Rådhuset og et høyreklikk på innbyggeren viser hva som plager dem.
 
 ## 0.1.0

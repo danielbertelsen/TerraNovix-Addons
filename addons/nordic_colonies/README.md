@@ -12,7 +12,7 @@ Din egen bosetting: sett ut et **rådhus**, og folk flytter inn etter hvert som 
 Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598), yrker, lager og behov (punkt 602). Senger som sto der før rådhuset, telles ikke.
 
 ## Versjon 0.2.0: behov
-Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, de andre plagene sender dem hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
+Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, og de som fryser eller er for varme, går hjem. Regn alene sender ingen hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
 
 ## For andre addons
 En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.

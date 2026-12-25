@@ -8,7 +8,7 @@ local buildings = require("buildings")
 local Z = {}
 
 local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
-local ROOM = 60               -- NPCs in the world before we stop making figures (the game holds 64, and the villages want some)
+local ROOM = 230              -- NPCs in the world before we stop making figures (the game holds 256, and the villages want some)
 local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone
 local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)

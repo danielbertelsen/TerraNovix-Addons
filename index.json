@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T10:28:50Z",
+  "generated": "2026-12-25T12:22:15Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -208,6 +208,33 @@
         "0.4.0",
         "0.4.1",
         "0.4.2"
+      ]
+    },
+    {
+      "id": "nordic_colonies",
+      "name": "Nordic Colonies",
+      "version": "0.1.0",
+      "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. The town hall shows who lives there and guards the land of the colony. Other addons can offer workplaces, buildings, food and clothing to the colony.",
+      "api": "1.213",
+      "requires": [],
+      "depends": [
+        "base",
+        "nordic_villages",
+        "nordic_building_blocks"
+      ],
+      "optional_depends": [],
+      "permissions": [
+        "events.cancel",
+        "mobs.control",
+        "entities.edit",
+        "data.store"
+      ],
+      "size": 13687,
+      "url": "releases/nordic_colonies/nordic_colonies-0.1.0.zip",
+      "sha256": "0796da00ab4abcaebdd26ea3b9d200549aaa06c0fea2617f0e7adffc32698f88",
+      "validated_api": "1.213",
+      "versions": [
+        "0.1.0"
       ]
     },
     {

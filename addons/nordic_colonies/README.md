@@ -1,8 +1,33 @@
-# Nordic Colonies: byggene (punkt 605)
+# Nordic Colonies
+
+Din egen bosetting: sett ut et **rådhus**, og folk flytter inn etter hvert som du setter ut senger. Krever Nordic Villages (figurene) og Nordic Building Blocks.
+
+## Versjon 0.1.0 (første del av punkt 601)
+- **Rådhuset** lages på arbeidsbenken (8 planker og 4 stein). Der du setter det, blir det en koloni: landet er 65 × 65 blokker rundt rådhuset, og bare du bygger, graver og åpner kister der. Én koloni per spiller, og ikke oppå en annen.
+- **Innflytting:** hver seng du setter på koloniens land etter at rådhuset står, gir plass til én innbygger. De kommer en om gangen, omtrent ett minutt mellom hver, opp til grensen i innstillingen «Høyeste antall innbyggere per koloni» (50 som standard).
+- **Dagen:** innbyggerne rusler rundt rådhuset om dagen og går til senga si om kvelden (kl. 21 til 6). Figurene finnes bare mens en spiller er i nærheten.
+- **Vinduet** (høyreklikk rådhuset): kolonien med navn, innbyggerne i en liste med søk, og byggene som kommer.
+- Tar du bort rådhuset, legges kolonien ned.
+
+Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598), yrker, lager og behov (punkt 602). Senger som sto der før rådhuset, telles ikke.
+
+## For andre addons
+En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
+
+| Register | Felt |
+|---|---|
+| `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
+| `nordic_colonies:building` | `levels` (strukturene, laveste nivå først), `name_key` |
+| `nordic_colonies:food` | `item`, `food` (0 til 100) |
+| `nordic_colonies:clothing` | `item`, `warmth` (grader) |
+
+Registrene finnes fra 0.1.0. Kolonien bruker dem fra versjonen der arbeid (602) og behov kommer.
+
+# Byggene (punkt 605)
 
 Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme format som strukturverktøyet og Byggeverkstedet eksporterer. **Filene er kilden.** Ingen skript skriver over dem, så det du finpusser i verkstedet blir stående.
 
-Selve addonen (`src/`) kommer i punkt 601. Den lager `worldgen.json` av denne mappa med `tools/pack.py`.
+`src/worldgen.json` lages av denne mappa med `python tools/pack.py src/worldgen.json`. Kjør den etter at en fil er endret (testen sier fra hvis den er glemt).
 
 | Bygg | Filer | Hva det er |
 |---|---|---|
@@ -45,4 +70,5 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 ## Skript og test
 - `tools/draw_buildings.py` tegnet førsteutkastene. Det skriver bare filer som ikke finnes. Vil du ha et utkast tegnet på nytt, slett fila først.
 - `tools/pack.py <ut>` samler mappa til én `worldgen.json` og sjekker formatet. Den leser bare.
+- `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

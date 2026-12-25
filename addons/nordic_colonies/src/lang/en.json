@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "locale": "en",
+  "name": "English",
+  "strings": {
+    "block": {
+      "nordic_colonies": {
+        "townhall": "Town hall"
+      }
+    },
+    "mod": {
+      "nordic_colonies": {
+        "area": "Colony",
+        "building": {
+          "builder": "Builder's hut",
+          "farm": "Farm",
+          "forester": "Forester's hut",
+          "mine": "Mine",
+          "residence": "Residence",
+          "townhall": "Town hall",
+          "warehouse": "Warehouse"
+        },
+        "died": "{name} has died.",
+        "founded": "The colony is founded. Its land is {size} blocks wide, and only you build here. Set down beds, and people move in.",
+        "has_colony": "You already have a colony. Take away its town hall first.",
+        "hint_beds": "Every bed is taken. Set down more beds on the land of the colony to get more citizens.",
+        "hint_wait": "There are free beds. New citizens come one at a time.",
+        "moved_in": "{name} has moved in. The colony has {count} citizens.",
+        "removed": "The town hall is gone, and the colony is closed.",
+        "rename": "Give the colony this name",
+        "renamed": "The colony is now called {name}.",
+        "row_asleep": "Asleep",
+        "row_awake": "Awake",
+        "row_citizen": "{name}",
+        "row_later": "Built by the builder in a later version",
+        "summary": "Citizens: {people}. Beds: {beds}. Limit: {max}.",
+        "tab_buildings": "Buildings",
+        "tab_colony": "The colony",
+        "tab_people": "Citizens",
+        "talk_day": "{name}: Good day! It is good to live here.",
+        "talk_night": "{name}: It is late. I am off to bed.",
+        "title": "Town hall {name}",
+        "too_close": "Too close to another colony."
+      }
+    },
+    "setting": {
+      "max_citizens": {
+        "description": "More citizens ask more of the computer.",
+        "label": "Most citizens in a colony"
+      }
+    }
+  }
+}

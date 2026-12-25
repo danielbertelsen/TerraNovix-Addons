@@ -1,0 +1,83 @@
+extends SceneTree
+## Nordic Colonies in the real game (a flat world, the server inside the game): a town hall founds a colony, a second one is refused,
+## beds bring people, they go to bed at night, the window opens, and the colony goes when the town hall does.
+## Run: TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>
+const P := "nordic_colonies:"
+var failures := 0
+var main
+var world
+var npcs
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func check(what: String, ok: bool) -> void:
+	print(("  ok   " if ok else "  FEIL ") + what)
+	failures += int(not ok)
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _people() -> Array:
+	return npcs.npcs.values().filter(func(n) -> bool: return String(n["id"]).begins_with(P) and n["mob"] != null)
+
+
+func _window():
+	for n in main.find_children("*", "", true, false):
+		if n.get_script() == load("res://ui/addon_window.gd"):
+			return n
+	return null
+
+
+func _start() -> void:
+	var ww = load("res://scripts/workshop_world.gd")
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies"])
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	check("spilleren er laget", await _until(func() -> bool: return main.player != null, 200.0))
+	check("verden er klar", await _until(func() -> bool: return main.player.body.on_ground and not world.is_busy(), 180.0))
+	root.disable_3d = true
+	npcs = main._host.game.entities.npcs
+	main._host.set_hour(10.0)
+	var hall: int = world.find_block(P + "townhall")
+	check("rådhusblokka finnes", hall > 0)
+	var o := Vector3i(main.player.body.pos.floor()) + Vector3i(4, 0, 4) # on the floor, near the player: figures are only made near one
+	world.set_block(o, hall)
+	await _until(func() -> bool: return false, 2.0)
+	check("rådhuset står", world.get_block(o) == hall)
+	var far := o + Vector3i(20, 0, 0)
+	world.set_block(far, hall)
+	check("et rådhus til på samme land nektes", await _until(func() -> bool: return world.get_block(far) != hall, 5.0))
+	for i in 2: # two beds: the foot, and the head to the north
+		world.set_block(o + Vector3i(3 + 2 * i, 0, 0), world.find_block("base:bed"))
+		world.set_block(o + Vector3i(3 + 2 * i, 0, -1), world.find_block("base:bed_hn"))
+	check("den første flytter inn", await _until(func() -> bool: return _people().size() >= 1, 30.0))
+	check("den andre flytter inn etter en stund", await _until(func() -> bool: return _people().size() >= 2, 90.0))
+	await _until(func() -> bool: return false, 70.0)
+	check("ikke flere enn sengene", _people().size() == 2)
+	print("  innbyggere: ", _people().map(func(n) -> String: return n["name"] + " " + String(n["type"])))
+	main.structure_window.close() # the workshop opens it, and an addon window waits while another menu is open
+	main.player.ui_open = false
+	main.player.block_used.emit(P + "townhall", o, "", 0)
+	check("vinduet til rådhuset åpnes", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
+	_window().close_all()
+	main.player.ui_open = false
+	main._host.set_hour(22.5)
+	var beds := [Vector3(o) + Vector3(3.5, 0, 0.5), Vector3(o) + Vector3(5.5, 0, 0.5)]
+	check("om natta går de til sengene", await _until(func() -> bool:
+		return _people().all(func(n) -> bool: return beds.any(func(b: Vector3) -> bool: return n["mob"].body.pos.distance_to(b) < 3.0)), 90.0))
+	world.set_block(o, 0)
+	check("uten rådhus er innbyggerne borte", await _until(func() -> bool: return _people().is_empty(), 10.0))
+	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
+	quit(1 if failures > 0 else 0)

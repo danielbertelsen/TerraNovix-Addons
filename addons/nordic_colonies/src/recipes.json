@@ -1,0 +1,7 @@
+{
+  "recipes": [
+    { "id": "nordic_colonies:townhall", "type": "process", "station": "base:workbench",
+      "ingredients": [ { "item": "#base:planks", "count": 8 }, { "item": "base:stone", "count": 4 } ],
+      "result": { "item": "nordic_colonies:townhall" } }
+  ]
+}

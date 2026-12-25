@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.13.1
+- Planker, heller og trapper har mønster i rutenettet (punkt 643 i core): planker er en stokk, heller tre på rad og trapper en trapp av seks. Samme ingredienser og antall som før. Oppskriftslista i inventaret blir fjernet i core.
+
 ## 0.13.0
 - **Bergartene ligger i lag og soner (punkt 459, `rocks`, API 1.202):** kalkstein og tuff er lag som synes som bånd i fjellsider og hulevegger, gneis og gabbro er store kupler som når helt ned i dypsteinen. Før var de små klumper. Hver bergart har mer av noen malmer og mindre av andre.
 - Gneis, gabbro, tuff og kalkstein teller som byggestein og kan brukes til steinverktøy (`#base:building_stone`, `#base:stone_tool_material`, `#base:rocks`).

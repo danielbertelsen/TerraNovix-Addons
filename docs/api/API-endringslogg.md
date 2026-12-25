@@ -4,6 +4,22 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.232 (2026-12-25, Kjøretøy av det som henger sammen (punkt 634))
+- **`subgrids.assemble_connected(x, y, z, { stop, tag, check })`** gjør blokkene som henger sammen med én blokk til et kjøretøy, så spilleren kan bygge en båt fritt. Den stopper ved luft, væske og blokkene i `stop`.
+- `check = true` ser bare etter: størrelse, vekt, tørre rom, hvor høyt vannet renner inn, og hvor dypt båten blir liggende (eller at den synker).
+- Vannet lukker seg der båten lå, også i rommene, og ei elv får elveblokkene sine tilbake.
+- Treblokker (`sound: "wood"`) uten egen `density` veier nå 600 kg per m3, ikke 1500, så en båt av planker flyter.
+- Test: `native/bench/subgrid_connect_test.cpp`.
+- Egenskaper: `connected_hull`.
+
+## 1.231 (2026-12-25, Elvestrøm tar med seg båter (punkt 633))
+- En kropp (`subgrids.body`) som ligger i rennende væske, driver med den: motstanden regnes mot farten vannet har, ikke mot stille vann. En elv tar båten med ca. 1 blokk i sekundet.
+- **`subgrids.body(id, { current = false })`** slår det av, for en fortøyd båt. Lagres med kjøretøyet.
+- Bare strømmen i overflata teller. De svake strømmene under en stille sjø flytter ikke båter.
+- Nye sjekker i `test_vehicle_blocks.gd` viser at halvblokker og tynne vegger om bord har sin egen form når man går (punkt 632, løst i punkt 552).
+- Test: `native/bench/subgrid_body_test.cpp`.
+- Egenskaper: `water_current`.
+
 ## 1.230 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
 - **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
 - Plassene har gjenstanden under musa, så taster med `context = "item"` (punkt 627) virker på dem.

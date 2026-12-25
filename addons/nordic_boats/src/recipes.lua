@@ -19,7 +19,8 @@ r("engine", { { "base:iron_ingot", 10 }, { "base:copper_ingot", 6 } })
 r("fuel_box", { { "base:iron_ingot", 4 }, { "#base:planks", 4 } })
 r("helm", { { "base:iron_ingot", 2 }, { "#base:planks", 4 }, { "base:copper_ingot", 1 } })
 r("bilge_pump", { { "base:iron_ingot", 3 }, { "base:copper_ingot", 1 } })
--- Til reparasjoner og påbygg.
+r("slip", { { "#base:planks", 2 }, { "base:stick", 2 } }, 8)
+-- Til reparasjoner, påbygg og egne skrog.
 r("hull", { { "#base:planks", 4 }, { "base:iron_ingot", 1 } }, 4)
 r("hull_corner", { { M .. "hull", 1 } })
 r("rail", { { "base:stick", 4 }, { "base:iron_ingot", 1 } }, 6)

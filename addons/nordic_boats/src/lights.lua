@@ -15,8 +15,9 @@ end
 
 function S.weighed(id, g)
   local at
+  local _, kind = S.get(id)
   for _, p in ipairs(S.scan(g, { blocks = { B.LAMPS[1] } }).positions) do
-    if p.y >= B.KINDS[g.tag].rim - 1 and (not at or p.y > at.y) then at = p end -- den øverste, og ikke en nede i skroget
+    if p.y >= kind.rim - 1 and (not at or p.y > at.y) then at = p end -- den øverste, og ikke en nede i skroget
   end
   if not at then return dark(id) end
   if not lit[id] then

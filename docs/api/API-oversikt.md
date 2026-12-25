@@ -317,6 +317,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 **Heis og tog (blokksteg) og kjøretøy med eget rutenett** ([[docs/Subgrids|Subgrids]]):
 
 - `tnx.subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])` (world.edit)
+- `tnx.subgrids.assemble_connected(x, y, z [, { stop, tag, check }])` (world.edit)
 - `tnx.subgrids.disassemble(id)` (world.edit)
 - `tnx.subgrids.move_to(id, { x, y, z, yaw, pitch, roll, speed, turn_speed, accel, decel })` (world.edit)
 - `tnx.subgrids.move_by(id, { forward, left, up, turn, pitch, roll, speed, turn_speed, accel, decel })` (world.edit)

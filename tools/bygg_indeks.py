@@ -229,6 +229,7 @@ def cmd_endret(args):
         print(r.stderr, file=sys.stderr)
         return 2
     ider = sorted({p.split("/")[1] for p in r.stdout.split() if p.startswith("addons/") and p.count("/") >= 2})
+    ider = [i for i in ider if (ADDONS / i / "src").is_dir() or not (ADDONS / i).is_dir()]  # uten src/: ikke en addon ennå (en slettet addon skal fortsatt meldes)
     print(" ".join(ider))
     return 0
 

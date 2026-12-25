@@ -8,6 +8,7 @@
 | `src/boats.lua` | Sette ut, gå om bord, veie, lense, varsle, synke og ta opp. |
 | `src/drive.lua` | Årer, pådrag, ror, brems og HUD. Tallene som skal balanseres, står øverst. |
 | `src/own.lua` | Skrog spilleren bygger selv: måle, sjøsette (`subgrids.assemble_connected`) og gjøre om til blokker igjen. Tallene per båt ligger i `S.own[id]` (samme felter som `B.KINDS`, pluss `own` og `heading`) og lagres i `tnx.data` under `own`. |
+| `src/cargo.lua` | Lasting ved kai: kaiblokker, luker, og timeren `cargo` hvert sekund. Kaiblokkene lagres i `tnx.data` under `dock:<frame>:<x>:<y>:<z>`; er det ingen, går ikke timeren. |
 | `src/fuel.lua` | Brenselet i kassene. |
 | `src/effects.lua` | Årene, motorlyd, røyk og skum: høyst to `fx.set` per båt, 10 båter samtidig. |
 | `src/lights.lua` | Lanternene: `_off`-blokker, og ett `fx.set`-lys per båt (høyst 12; med effects.lua blir det 32, grensen for en addon). |
@@ -34,6 +35,9 @@
 - Et eget skrog beholder retningen det ble bygd i, så baugen er ikke alltid lokal +x. Bruk `S.bow(g)` (grader fra verdenen, i radianer) og `kind.heading`, aldri `g.yaw` alene. Slå opp båttypen med `S.get(id)`, ikke `B.KINDS[g.tag]`.
 - `helm` har fire dreininger: grunnstillingen peker mot sør (+z), og malene bruker `helm_re`. Sammenlign med `B.turned(id)`.
 - Hva som er grunn og ikke skrog, avgjøres av `stop()` i `own.lua`: kategorien `natural` (ikke det som hugges med øks), alt som graves med spade, og beddingen.
+- Lasting: avstanden måles i båtens egne retninger (`subgrids.to_local`) til midten av luka, så båten kan ligge skjevt. Bare `base:chest` og lasteluker regnes som last.
+- Væskeluka bytter prioritet i nettet (`tnx:grid_node`): under lasting trekker tankene om bord fra den, under lossing gir de til den.
+- HUD-en viser én melding om gangen. Send derfor aldri to på rad til samme spiller.
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
 
 **Ikke laget ennå:** seil, årer på egne skrog, vekt av det som ligger i kister.

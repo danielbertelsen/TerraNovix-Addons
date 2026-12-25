@@ -1,5 +1,13 @@
 # Nordic Boats
 
+## 0.4.0
+Lasting og lossing ved kai. Krever ingen ny core.
+- **Lasteblokk** og **losseblokk** på kaia, og en **lasteluke** om bord. Når båten ligger stille med luka innen 4,5 blokker fra kaiblokka, flyttes varene av seg selv, 16 i sekundet. Fortøy gjerne båten.
+- Kaiblokkene er vanlige kister med 54 plasser. Ut- og innmaterne i Nordic Logistics fyller og tømmer dem, og du kan gjøre det for hånd.
+- **Last er luka og kistene som står inntil den**, og kistene inntil dem igjen (høyst 64). Andre kister om bord røres ikke.
+- **Væske** (med Nordic Logistics): tilsvarende kaiblokker og en væskeluke med plass til 16 m³. Tanker om bord henger på luka med rør. 2 m³ i sekundet.
+- **Rettet:** ved sjøsetting av egne skrog kom varselet om at kaia ble med, på feil sted. Nå kommer det når det som blir sjøsatt, henger fast i land, også når kaia er av planker.
+
 ## 0.3.0
 Krever core med `water_current` og `connected_hull`.
 - **Bygg din egen båt:** bygg et skrog av hvilke blokker du vil, i vannet eller rett over det, på den nye blokka **bedding** (bedding, jord og stein blir aldri med i båten). Sett et ratt om bord; baugen er dit rattet peker. Høyreklikk rattet: du får vite hvor stort og tungt skroget er, hvor dypt det blir liggende, og om det synker. Klikk en gang til for å sjøsette. Beddingen ryddes og du får den igjen.

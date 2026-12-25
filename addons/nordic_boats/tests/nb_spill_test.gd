@@ -38,6 +38,17 @@ func _wait(secs: float) -> void:
 		await process_frame
 
 
+## Beskjeden på skjermen.
+func _said() -> String:
+	return main.player_hud._notice_text
+
+
+## Er beskjeden på skjermen denne teksten, med `part` (målet) i?
+func _like(key: String, part: String) -> bool:
+	var text := TranslationServer.translate("nordic_boats." + key).split("{")
+	return _said().begins_with(text[0]) and _said().contains(part) and _said().ends_with(text[-1].get_slice("}", 1))
+
+
 func _stand(p: Vector3) -> void:
 	player.body.pos = p
 	player.body.vel = Vector3.ZERO
@@ -232,6 +243,7 @@ func _start() -> void:
 	for z in [1, 2, 3]:
 		for x in [2, 3, 4]:
 			world.subgrid_set_block(motor, Vector3i(x, 1, z), 0)
+	await _cargo(motor, game)
 	chest.inv.clear() if chest.inv.has_method("clear") else chest.inv.set_stack(0, null)
 	await _big(row, game)
 	await _own(game)
@@ -338,6 +350,20 @@ func _own(game) -> void:
 	await _wait(1.0)
 	check("første klikk måler bare", world.get_subgrids().size() == before)
 	await _shot("16_eget_paa_bedding", Vector3(at) + Vector3(-6.0, 7.0, 13.0), Vector3(at) + Vector3(2.5, 0.5, 4.5))
+	check("ingen advarsel om kaia i åpent vann: %s" % [_said()], _like("own.ready", "9 x 5"))
+	for x in range(5, 8): # en kai av planker fra skroget til land
+		put.call(Vector3i(x, 1, 4), "base:oak_planks")
+	put.call(Vector3i(7, 0, 4), "base:sand")
+	await _wait(1.0)
+	use.call()
+	await _wait(1.0)
+	check("advarsel når kaia henger fast", _like("own.quay", "9 x 8"))
+	for x in range(5, 8):
+		put.call(Vector3i(x, 1, 4), "base:air")
+	put.call(Vector3i(7, 0, 4), "base:water")
+	await _wait(1.0)
+	use.call() # målet er det samme som før, men kaia er borte: mål på nytt
+	await _wait(0.6)
 	use.call()
 	check("eget skrog er sjøsatt", await _until(func() -> bool: return world.get_subgrids().size() == before + 1, 5.0))
 	await _wait(3.0)
@@ -378,4 +404,49 @@ func _own(game) -> void:
 					planks += 1
 					server.set_block(Vector3i(x, y, z), 0)
 	check("alle blokkene er der (%d)" % planks, planks == 45 + 48 + 3)
+	await _wait(1.0)
+
+
+## Kai: lasteblokka fyller luka og kista inntil den, losseblokka tømmer dem. En kiste for seg selv røres ikke, og ikke noe flyttes i fart.
+func _cargo(boat: int, game) -> void:
+	var hatch := Vector3i(3, 1, 1)
+	var beside := Vector3i(4, 1, 1)
+	var private_box := Vector3i(3, 1, 3)
+	world.subgrid_set_block(boat, hatch, world.find_block(M + "cargo_hatch"))
+	world.subgrid_set_block(boat, beside, world.find_block("base:chest"))
+	world.subgrid_set_block(boat, private_box, world.find_block("base:chest"))
+	await _wait(3.0)
+	var t: Transform3D = player.query.vehicle_transform(boat)
+	var quay := Vector3i((t * (Vector3(hatch) + Vector3(0.5, 0.7, -2.5))).floor())
+	var boxes = game.containers_net.containers
+	server.set_block(quay, world.find_block(M + "dock_loader"))
+	await _wait(1.0)
+	var a = boxes.get_or_create(quay, "chest", 0).inv
+	var b = boxes.get_or_create(hatch, "chest", boat).inv
+	var c = boxes.get_or_create(beside, "chest", boat).inv
+	var d = boxes.get_or_create(private_box, "chest", boat).inv
+	check("kaiblokka har 54 plasser", a.size() == 54 and b.size() == 54)
+	for i in b.size():
+		b.set_stack(i, null)
+	b.add("base:stick", 53 * 64)
+	a.add("base:coal", 80)
+	d.add("base:stick", 5)
+	await _wait(8.0)
+	check("kaia har lastet båten (%d på kaia, %d i luka, %d i kista inntil)" % [a.count("base:coal"), b.count("base:coal"), c.count("base:coal")],
+		a.count("base:coal") == 0 and b.count("base:coal") == 64 and c.count("base:coal") == 16 and d.count("base:coal") == 0)
+	b.take("base:stick", 53 * 64)
+	server.set_block(quay, 0)
+	await _wait(0.5)
+	server.set_block(quay, world.find_block(M + "dock_unloader"))
+	await _wait(8.0)
+	a = boxes.get_or_create(quay, "chest", 0).inv
+	check("kaia har losset båten (%d på kaia)" % a.count("base:coal"), a.count("base:coal") == 80 and b.count("base:coal") == 0 and c.count("base:coal") == 0)
+	check("den andre kista om bord er i fred", d.count("base:stick") == 5)
+	await _shot_at("20_kai", boat, Vector3(9.0, 6.0, -8.0), Vector3(3.5, 1.4, 0.0))
+	for inv in [a, b, c, d]:
+		for i in inv.size():
+			inv.set_stack(i, null)
+	server.set_block(quay, 0)
+	for cell in [hatch, beside, private_box]:
+		world.subgrid_set_block(boat, cell, 0)
 	await _wait(1.0)

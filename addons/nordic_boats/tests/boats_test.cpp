@@ -30,13 +30,28 @@ struct Game {
 	int aboard = 0; // the player rides along with this boat
 
 	std::string dir; // where the world is saved, empty: nowhere
-	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "") : step(dt), dir(dir) {
+	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
 		pkg.mods[0].folder = "nordic_boats";
+		if (logistics) {
+			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
+				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
+				pkg.mods.back().folder = id;
+			}
+			ModFiles drv; // looks into the tanks, and fills one
+			drv.folder = "drv";
+			drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit"]})" });
+			drv.files.push_back({ "main.lua", R"(tnx.on("command", function(e)
+				if e.add then tnx.transport.insert(e.at, "tnx:water", e.add) end
+				local c = tnx.transport.contents(e.at)
+				tnx.players.message(1, string.format("%.2f", c and c.items["tnx:water"] or 0))
+			end))" });
+			pkg.mods.push_back(drv);
+		}
 		mm.load(pkg);
 		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
 		std::vector<std::string> own;
@@ -604,7 +619,7 @@ static void own_river(const std::string &src) {
 	w.access->set_block({ 0, 7, 0, 0 }, NB + "slip"), w.access->set_block({ 3, 9, 0, 0 }, NB + "slip");
 	w.run(0.5), w.said.clear();
 	w.click(0, 0, 9, 1);
-	CHECK(!has(w.said, "own.quay") && w.told("own.ready"));
+	CHECK(w.told("own.ready"));
 	w.click(0, 0, 9, 1), w.run(3);
 	const int f = w.boat();
 	CHECK(f);
@@ -635,6 +650,37 @@ static void own_river(const std::string &src) {
 	w.done("egne skrog i elv");
 }
 
+// With Nordic Logistics: water from the quay through the hatch into the tank aboard, out again at an unloader, and nothing under way.
+static void dock_fluid(const std::string &src) {
+	Game w(src, 0.05, "", true);
+	const int f = w.launch("motorboat", -60, -1.5708);
+	if (!f) return;
+	const auto tank = [&](BlockPos p, double add) {
+		ModValue e = ModValue::map(), at = xyz(p.x, p.y, p.z);
+		at.set("frame", ModValue::integer(p.frame)), e.set("at", at);
+		if (add > 0) e.set("add", ModValue::number(add));
+		w.collect(), w.said.clear();
+		e.set("name", ModValue::string("tank")), w.mm.dispatch("command", e);
+		w.collect();
+		return w.said.empty() ? -1 : std::atof(w.said.back().c_str());
+	};
+	const BlockPos hatch{ 2, 1, 1, f }, inside{ 2, 1, 2, f };
+	w.access->set_block(hatch, NB + "fluid_hatch"), w.access->set_block(inside, "nordic_logistics:tank"), w.run(3);
+	const BlockPos quay{ int(std::floor(w.g(f).pose.x - w.g(f).px + 2)), 10, int(std::floor(w.g(f).pose.z - 4)), 0 };
+	w.access->set_block(quay, NB + "dock_fluid_loader"), w.run(2);
+	CHECK(near(tank(quay, 10), 10, 0.01));
+	w.aboard = f, w.said.clear(), w.run(1.5);
+	CHECK(w.told("dock.loading"));
+	w.run(15);
+	std::printf("væske: kai %.2f, luke %.2f, tank %.2f\n", tank(quay, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(inside, 0) > 9 && near(tank(quay, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	w.access->set_block(quay, "base:air"), w.run(0.5), w.access->set_block(quay, NB + "dock_fluid_unloader");
+	w.run(15);
+	std::printf("væske: kai %.2f, luke %.2f, tank %.2f\n", tank(quay, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(quay, 0) > 9);
+	w.done("væske ved kai");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -646,6 +692,7 @@ int main(int argc, char **argv) {
 	if (part == 5 || !part) moor(src), tow(src, false), tow(src, true);
 	if (part == 6 || !part) reload(src);
 	if (part == 7 || !part) own(src), own_river(src);
+	if (part == 8 || !part) dock_fluid(src);
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

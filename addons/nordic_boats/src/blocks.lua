@@ -9,6 +9,7 @@ local function block(id, tex, boxes, extra)
   for k, v in pairs(extra or {}) do d[k] = v end
   tnx.register_block(d)
 end
+B.block = block
 
 -- En kvart kile i fire trinn: full mot +x og +z. `top` er høyden.
 local function wedge(top)

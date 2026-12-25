@@ -7,6 +7,7 @@
 #include <filesystem>
 
 static const std::string NB = "nordic_boats:";
+static const std::string RIVER = "base:water_current_s_8"; // runs south, +z
 static ModValue xyz(double x, double y, double z) {
 	ModValue v = ModValue::map();
 	v.set("x", ModValue::number(x)), v.set("y", ModValue::number(y)), v.set("z", ModValue::number(z));
@@ -58,6 +59,9 @@ struct Game {
 			const BlockId id = registry->find(flows[i]) > 0 ? registry->find(flows[i]) : registry->add(t);
 			registry->edit(id).shape = BlockShape::Fluid, registry->edit(id).fluid_level = uint8_t(i < 2 ? FLUID_LEVELS : i - 1), registry->edit(id).fluid_fall = i == 1;
 		}
+		BlockType river;
+		river.id = RIVER, river.shape = BlockShape::Fluid, river.fluid_level = 8, river.fluid_current = 2;
+		registry->add(river);
 		std::vector<BlockId> turns(registry->size()); // what a block becomes a quarter to the left
 		for (size_t i = 0; i < turns.size(); i++) turns[i] = BlockId(i);
 		for (const ModValue &b : mm.content().blocks)
@@ -583,6 +587,54 @@ static void own(const std::string &src) {
 	w.done("egne skrog som ikke går");
 }
 
+// Launched in a river: the river closes behind it and takes it along. Then a big ship is set down as blocks.
+static void own_river(const std::string &src) {
+	Game w(src);
+	for (int x = -70; x <= 70; x++)
+		for (int z = -40; z <= 40; z++) w.access->set_block({ x, 9, z, 0 }, RIVER);
+	const auto build = [&](int y, int wide, int long_) {
+		for (int x = -wide; x <= wide; x++)
+			for (int z = -long_; z <= long_; z++) {
+				w.access->set_block({ x, y, z, 0 }, NB + "hull");
+				if (std::abs(x) == wide || std::abs(z) == long_) w.access->set_block({ x, y + 1, z, 0 }, NB + "hull"), w.access->set_block({ x, y + 2, z, 0 }, NB + "hull");
+			}
+		w.access->set_block({ 0, y + 1, 1, 0 }, NB + "helm");
+	};
+	build(8, 2, 4);
+	w.access->set_block({ 0, 7, 0, 0 }, NB + "slip"), w.access->set_block({ 3, 9, 0, 0 }, NB + "slip");
+	w.run(0.5), w.said.clear();
+	w.click(0, 0, 9, 1);
+	CHECK(!has(w.said, "own.quay") && w.told("own.ready"));
+	w.click(0, 0, 9, 1), w.run(3);
+	const int f = w.boat();
+	CHECK(f);
+	if (!f) return;
+	int wrong = 0;
+	std::string b;
+	for (int x = -8; x <= 8; x++)
+		for (int z = -8; z <= 8; z++) w.access->get_block({ x, 9, z, 0 }, b), wrong += b != RIVER;
+	CHECK_MSG(!wrong, std::to_string(wrong));
+	w.access->get_block({ 0, 7, 0, 0 }, b);
+	CHECK_MSG(b == "base:water", b);
+	const double z0 = w.g(f).pose.z;
+	w.run(15);
+	std::printf("eget skrog i elv: %.2f dypt, drev %.1f blokker på 15 s\n", w.draft(f), w.g(f).pose.z - z0);
+	CHECK(w.g(f).pose.z - z0 > 5 && !has(w.said, "warn.low"));
+	w.other = f;
+	w.set->teleport_subgrid(f, "", { 0, -60, w.g(f).pose.y, 0, 0 });
+	build(9, 10, 30), w.run(0.5), w.said.clear();
+	w.click(0, 0, 10, 1);
+	CHECK(w.told("own.ready"));
+	w.click(0, 0, 10, 1), w.run(4);
+	const int big = w.boat();
+	CHECK(big);
+	w.said.clear(), w.stand(40, 12, 0);
+	w.use(NB + "boat_hook", big, 10, 1, 31), w.run(2);
+	std::printf("21 x 61: %s\n", all(w.said).c_str());
+	CHECK(w.told("own.landed") && !w.boat());
+	w.done("egne skrog i elv");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -593,7 +645,7 @@ int main(int argc, char **argv) {
 	if (part == 4 || !part) hulls(src);
 	if (part == 5 || !part) moor(src), tow(src, false), tow(src, true);
 	if (part == 6 || !part) reload(src);
-	if (part == 7 || !part) own(src);
+	if (part == 7 || !part) own(src), own_river(src);
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

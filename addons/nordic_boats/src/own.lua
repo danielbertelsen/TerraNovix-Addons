@@ -25,7 +25,7 @@ local function save()
   tnx.data.set("own", list)
 end
 
--- Høyden til vannflata ved skroget, eller nil når det ikke er vann langs minst to av sidene.
+-- Høyden til vannflata ved skroget og hvor mange av sidene som har vann.
 local function sea(r)
   local cx, cz, wet, top = r.x + r.size.x / 2, r.z + r.size.z / 2, 0, nil
   for _, p in ipairs({ { r.x - 0.5, cz }, { r.x + r.size.x + 0.5, cz }, { cx, r.z - 0.5 }, { cx, r.z + r.size.z + 0.5 } }) do
@@ -33,7 +33,19 @@ local function sea(r)
       if S.is_water(p[1], y + 0.5, p[2]) then wet, top = wet + 1, math.max(top or y, y) break end
     end
   end
-  return wet >= 2 and top or nil
+  return top, wet
+end
+
+-- Vannet som skal stå der en bedding sto: det nærmeste i samme høyde som er kilde eller elv, ikke rennende rester.
+local function water_at(at)
+  for out = 1, 32 do
+    for _, d in ipairs({ { out, 0 }, { -out, 0 }, { 0, out }, { 0, -out } }) do
+      local id = tnx.world.get_block({ x = at.x + d[1], y = at.y, z = at.z + d[2], frame = at.frame })
+      local p = id and tnx.physics.block(id)
+      if p and p.medium == "fluid" and not id:find("_flow_") and not id:find("_fall$") then return id end
+    end
+  end
+  return "base:water"
 end
 
 -- Beddingen rundt skroget ryddes når båten går, og spilleren får den igjen.
@@ -41,7 +53,8 @@ local function clear_slip(player, r, frame, top)
   local from, to = { x = r.x - 1, y = r.y - 1, z = r.z - 1, frame = frame }, { x = r.x + r.size.x, y = r.y + r.size.y, z = r.z + r.size.z, frame = frame }
   local cells = tnx.world.scan(from, to, { blocks = { B.SLIP } }).positions or {}
   for _, at in ipairs(cells) do
-    tnx.world.set_block({ x = at.x, y = at.y, z = at.z, frame = frame }, at.y <= top and "base:water" or "base:air")
+    at.frame = frame
+    tnx.world.set_block({ x = at.x, y = at.y, z = at.z, frame = frame }, at.y <= top and water_at(at) or "base:air")
   end
   local p = S.player(player)
   if #cells > 0 and p and p.mode ~= "creative" then tnx.inventory.give(player, B.SLIP, #cells) end
@@ -52,14 +65,16 @@ function S.helm(e)
   local at, frame = { x = e.x, y = e.y, z = e.z, frame = e.frame }, e.frame or 0
   local r = tnx.subgrids.assemble_connected(at, { stop = stop(), check = true })
   if not r.ok then return S.say(e.player, r.reason == "too_big" and "own.too_big" or "own.failed") end
-  local args = { blocks = r.blocks, tons = string.format("%.1f", r.mass / 1000), draft = string.format("%.1f", r.draft or 0), free = string.format("%.1f", r.rim - (r.draft or 0)) }
+  local args = { blocks = r.blocks, long = math.max(r.size.x, r.size.z), wide = math.min(r.size.x, r.size.z), tons = string.format("%.1f", r.mass / 1000), draft = string.format("%.1f", r.draft or 0), free = string.format("%.1f", r.rim - (r.draft or 0)) }
   if not r.draft then return S.say(e.player, "own.sinks", args) end
-  local top = sea(r)
-  if not top then return S.say(e.player, "own.dry") end
+  local top, wet = sea(r)
+  if wet < 2 then return S.say(e.player, "own.dry") end
   local sum = table.concat({ e.x, e.y, e.z, frame, r.blocks, r.mass, r.rim }, "/")
   if asked[e.player] ~= sum then
     asked[e.player] = sum
-    return S.say(e.player, "own.ready", args)
+    S.say(e.player, "own.ready", args)
+    if wet < 4 then S.say(e.player, "own.quay") end -- noe ligger inntil: kanskje kaia ble med
+    return
   end
   asked[e.player] = nil
   local go = tnx.subgrids.assemble_connected(at, { stop = stop(), tag = "own" })

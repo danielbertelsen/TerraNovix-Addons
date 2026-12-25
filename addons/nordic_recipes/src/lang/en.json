@@ -1,0 +1,7 @@
+{ "format": 1, "locale": "en", "strings": {
+  "nordic_recipes.key.toggle": "Show or hide the item list",
+  "nordic_recipes.title": "Items",
+  "setting.cell.description": "Smaller cells fit more items on each page.",
+  "setting.cell.format": "{value} pixels",
+  "setting.cell.label": "Cell size in the item list"
+} }

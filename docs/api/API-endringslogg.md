@@ -4,6 +4,23 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.228 (2026-12-25, Taster over gjenstander (punkt 627))
+- **`context = "item"`** i `tnx.register_key`: tasten virker når en meny er åpen og musa er over en gjenstand (inventaret, kister, katalogen, plasser i addon-vinduer), og `key_pressed` får `item`. Serveren sjekker at gjenstanden finnes.
+- Tredje del av oppskriftsvinduet (punkt 623). Docs: [[docs/Taster-fra-addons|Taster fra addons]]. Tester: `native/bench/ui_window_test.cpp`, `game/tools/test_addon_window.gd`.
+- Egenskaper: `key_item_context`.
+
+## 1.227 (2026-12-25, Sidepaneler ved inventaret og alle menyer (punkt 626))
+- **`dock = true`** i `ui.open` (med `side = "left"` eller `"right"`): vinduet er et sidepanel som vises ved siden av inventaret, kister, ovnen, benken og alle addon-vinduer, og fyller plassen ut til skjermkanten i hele høyden. Det holder ikke på kontrollene, lukkes ikke med Esc og blir stående når spilleren dør.
+- En katalog med `rows = 0` fyller høyden, og valgene og sideteksten i katalogen krymper i et smalt panel.
+- Andre del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `game/tools/test_addon_dock.gd`, `native/bench/ui_catalog_test.cpp`.
+- Egenskaper: `ui_dock`.
+
+## 1.226 (2026-12-25, Katalog-element i vinduer (punkt 625))
+- **`{ type = "catalog", id = ... }`** i `ui.open`: alle gjenstandene i spillet i et rutenett med søk (navn, id, `@addon`, `#merkelapp`) og valg av addon og kategori. Spillet fyller det selv, så addonen sender bare `columns`, `rows` (0 = det som får plass), `cell`, `search` og `filters`. Et klikk gir `ui_action` med `item`, `right` og `shift`.
+- Søket ligger i C++ (`ItemSearch`) og rutenettet tegner bare siden som vises. Nye ikoner lages høyst 3 ms per bilde.
+- Første del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_catalog_test.cpp`, `game/tools/test_addon_catalog.gd`.
+- Egenskaper: `ui_catalog`.
+
 ## 1.225 (2026-12-25, Basens merkelapper i blokkfiltre og språknøkler som argument (punkt 615 og 614))
 - **Rettet:** `#base:logs` og andre merkelapper fra basen i `world.scan` (`blocks`), `world.raycast` (`ignore`, `only`), `projectiles.spawn` og `subgrids.drive_to` (`roads`) traff ingenting. De slås nå opp på samme måte som `world.has_tag`.
 - **`args` kan være språknøkler** i `players.message`, HUD-elementer, vinduer (også listerader, faner og tegneflaten), skjermer på blokker og `mobs.set_label`: verdien vises på spillerens språk. En tekst som ikke er en nøkkel, vises som den er.

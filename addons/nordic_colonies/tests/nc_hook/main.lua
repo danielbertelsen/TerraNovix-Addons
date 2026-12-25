@@ -22,10 +22,15 @@ tnx.on("npc_needs_material", function(e)
     for _, c in ipairs(chests) do
       if lack > 0 then lack = tnx.containers.insert(c[1], c[2], c[3], item, lack, as).left or 0 end
     end
+    print("nc_hook: needs " .. tostring(e.item) .. " missing " .. item .. "=" .. n .. (lack > 0 and " NO ROOM for " .. lack or ""))
   end
 end)
 tnx.on("job_posted", function(e) print("nc_hook: job " .. tostring(e.job) .. " " .. tostring(e.board) .. " " .. tostring(e.kind)) end)
-tnx.on("job_claimed", function(e) print("nc_hook: claimed " .. tostring(e.job) .. " " .. tostring(e.worker)) end)
+tnx.on("job_claimed", function(e)
+  print("nc_hook: claimed " .. tostring(e.job) .. " " .. tostring(e.worker))
+  -- three levels in one go is more than a day's work: the tests are about the building, so the worker starts each job rested and fed
+  for _, need in ipairs({ "rest", "hunger" }) do tnx.needs.set(e.worker, "nordic_colonies:" .. need, 100) end
+end)
 tnx.on("job_released", function(e)
   local s = ""
   for k, v in pairs(tnx.needs.list(e.worker) or {}) do s = s .. " " .. k:sub(17) .. "=" .. math.floor(v) end

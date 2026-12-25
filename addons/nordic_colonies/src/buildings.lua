@@ -93,7 +93,13 @@ tnx.on("job_done", function(e)
   if e.kind ~= B.KIND then return end
   local c, b = of_job(e.job)
   if not c then return end
-  b.level, b.job, b.want, b.missing = b.want, nil, nil, nil
+  -- blocks the builder gave up (somebody stood there, or it could not reach them yet): the same order once or twice more,
+  -- and what stands is passed by
+  if (b.skipped or 0) > 0 and (b.again or 0) < 2 then
+    b.again, b.skipped, b.job = (b.again or 0) + 1, nil, nil
+    return post(c, b, B.kind(b.kind))
+  end
+  b.level, b.job, b.want, b.missing, b.skipped, b.again = b.want, nil, nil, nil, nil, nil
   colony.save(c)
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)
@@ -104,6 +110,12 @@ tnx.on("job_cancelled", function(e)
   b.job, b.want, b.missing = nil, nil, nil
   if b.level == 0 then table.remove(c.buildings, i) end
   colony.save(c)
+end)
+
+tnx.on("npc_step_failed", function(e)
+  local job = tnx.jobs.of("npc:" .. e.id)
+  local _, b = of_job(job and job.id)
+  if b then b.skipped = (b.skipped or 0) + 1 end
 end)
 
 -- The builder lacks something that no chest of the colony has: the town hall shows what, and the owner is told once.

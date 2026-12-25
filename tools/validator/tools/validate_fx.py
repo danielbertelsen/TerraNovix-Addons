@@ -19,7 +19,7 @@ from validate_skjema import _linje, _tabell, _toppfelt
 
 EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips", "foam", "smoke", "smoke_thin"}
 FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
-SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align", "image"}  # image: API 1.183
+SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align", "image", "shapes", "pixels", "press"}  # image: API 1.183, shapes: punkt 593
 DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}
 DEL_TALL = {"speed": (0, 8), "scale": (0.1, 4), "turn": (0, 3)}
 BEVEGELSE = {"spin": ("rpm", -600, 600), "slide": ("distance", -2, 2), "swing": ("degrees", 0, 180)}
@@ -194,8 +194,8 @@ def _def(felt, art, fil, lin, f, lyder, eid=None):
             for k in sk:
                 if not k.startswith("_") and k not in SKJERM_FELT:
                     f.feil(fil, lin, "F01", f"fx: screen.{k} er ukjent (bruk {', '.join(sorted(SKJERM_FELT))})")
-            if "text" not in sk:
-                f.feil(fil, lin, "F01", "fx: screen trenger \"text\"")
+            if "text" not in sk and "shapes" not in sk:
+                f.feil(fil, lin, "F01", "fx: screen trenger \"text\" eller \"shapes\"")
             m = STR.fullmatch(sk.get("face", ""))
             if m and m.group(1) not in ("north", "east", "south", "west", "up", "down"):
                 f.feil(fil, lin, "F01", "fx: screen.face må være north, east, south, west, up eller down")

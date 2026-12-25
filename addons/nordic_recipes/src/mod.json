@@ -4,7 +4,7 @@
   "name": "Nordic Recipes",
   "version": "0.2.0",
   "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it.",
-  "api": "1.229",
+  "api": "1.230",
   "category": "tools",
   "runtime": "lua",
   "main": "main.lua",

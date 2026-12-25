@@ -1,0 +1,276 @@
+{
+  "structures": [
+    {
+      "id": "warehouse_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "nordic_villages:tarred_planks",
+        "G": "base:chest",
+        "H": "nordic_villages:barrel",
+        "I": "nordic_villages:grain_sack",
+        "J": "nordic_building_blocks:door_oak",
+        "K": "nordic_villages:window_rn",
+        "L": "nordic_villages:lantern",
+        "M": "nordic_villages:window_rw",
+        "N": "nordic_villages:window_re",
+        "O": "nordic_villages:window",
+        "P": "nordic_building_blocks:door_oak_unlc",
+        "Q": "base:birch_planks_stair_s",
+        "R": "nordic_building_blocks:slate_tiles_stair_s",
+        "S": "base:birch_planks_stair",
+        "T": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EFFFFFFFE ",
+          " FG.H.I.GF ",
+          " FG.....GF ",
+          " FG.....GF ",
+          " FG.....GF ",
+          " FG.....GF ",
+          " FH.....IF ",
+          " EFFFJFFFE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EFKFFFKFE ",
+          " F....L..F ",
+          " F.......F ",
+          " M.......N ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFOFPFOFE ",
+          " ...L..... ",
+          "           "
+        ],
+        [
+          "QRRRRRRRRRQ",
+          " EFFFFFFFE ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFFFFFE ",
+          "STTTTTTTTTS",
+          "           "
+        ],
+        [
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "warehouse"
+        },
+        {
+          "type": "store",
+          "at": [
+            2,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "s0"
+        },
+        {
+          "type": "store",
+          "at": [
+            8,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "s1"
+        },
+        {
+          "type": "store",
+          "at": [
+            2,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "s2"
+        },
+        {
+          "type": "store",
+          "at": [
+            8,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "s3"
+        },
+        {
+          "type": "store",
+          "at": [
+            2,
+            1,
+            4
+          ],
+          "dir": "s",
+          "name": "s4"
+        },
+        {
+          "type": "store",
+          "at": [
+            8,
+            1,
+            4
+          ],
+          "dir": "s",
+          "name": "s5"
+        },
+        {
+          "type": "store",
+          "at": [
+            2,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "s6"
+        },
+        {
+          "type": "store",
+          "at": [
+            8,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "s7"
+        },
+        {
+          "type": "store",
+          "at": [
+            2,
+            1,
+            6
+          ],
+          "dir": "s",
+          "name": "s8"
+        },
+        {
+          "type": "store",
+          "at": [
+            8,
+            1,
+            6
+          ],
+          "dir": "s",
+          "name": "s9"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "courier"
+        }
+      ]
+    }
+  ]
+}

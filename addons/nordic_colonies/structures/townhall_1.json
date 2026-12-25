@@ -1,0 +1,152 @@
+{
+  "structures": [
+    {
+      "id": "townhall_1",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:spruce_log",
+        "F": "nordic_villages:shelf",
+        "G": "nordic_building_blocks:bookshelf",
+        "H": "base:chest",
+        "I": "nordic_villages:stool",
+        "J": "nordic_villages:table",
+        "K": "nordic_building_blocks:carpet_red",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_building_blocks:candle",
+        "O": "nordic_villages:window_rw",
+        "P": "nordic_villages:window_re",
+        "Q": "nordic_villages:window",
+        "R": "nordic_building_blocks:door_oak_unlc",
+        "S": "base:spruce_planks_stair_s",
+        "T": "nordic_villages:turf_stair_s",
+        "U": "nordic_building_blocks:wool_red",
+        "V": "base:spruce_planks_stair",
+        "W": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "         ",
+          " AAAAAAA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " AAAAAAA ",
+          " CCDDDCC ",
+          "   DDD   "
+        ],
+        [
+          "         ",
+          " EEEEEEE ",
+          " EFG.GHE ",
+          " E.....E ",
+          " E.IJI.E ",
+          " E..K..E ",
+          " EEELEEE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "         ",
+          " EMEEEME ",
+          " E.N...E ",
+          " O.....P ",
+          " E..N..E ",
+          " E.....E ",
+          " EQEREQE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "STTTTTTTS",
+          " EEEEEEE ",
+          " E..U..E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " EEEEEEE ",
+          "VWWWWWWWV",
+          "         "
+        ],
+        [
+          "         ",
+          "STTTTTTTS",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          "VWWWWWWWV",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "STTTTTTTS",
+          " E.....E ",
+          " E.....E ",
+          "VWWWWWWWV",
+          "         ",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "         ",
+          "STTTTTTTS",
+          "VWWWWWWWV",
+          "         ",
+          "         ",
+          "         ",
+          "         "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "townhall"
+        },
+        {
+          "type": "work",
+          "at": [
+            4,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "chief"
+        }
+      ]
+    }
+  ]
+}

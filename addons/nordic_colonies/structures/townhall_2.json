@@ -1,0 +1,181 @@
+{
+  "structures": [
+    {
+      "id": "townhall_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "nordic_villages:red_boards",
+        "G": "nordic_villages:shelf",
+        "H": "nordic_building_blocks:bookshelf",
+        "I": "base:chest",
+        "J": "nordic_villages:stool",
+        "K": "nordic_villages:table",
+        "L": "nordic_building_blocks:carpet_red",
+        "M": "nordic_building_blocks:door_oak",
+        "N": "nordic_villages:window_rn",
+        "O": "nordic_building_blocks:candle",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "nordic_villages:lantern",
+        "U": "base:birch_planks_stair_s",
+        "V": "nordic_building_blocks:slate_tiles_stair_s",
+        "W": "nordic_building_blocks:wool_red",
+        "X": "base:birch_planks_stair",
+        "Y": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EFFFFFFFE ",
+          " FG.H.H.IF ",
+          " F.......F ",
+          " FJ.JKJ.JF ",
+          " FJ..L..JF ",
+          " FJ..L..JF ",
+          " F...L...F ",
+          " EFFFMFFFE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EFNFFFNFE ",
+          " F..O....F ",
+          " F.......F ",
+          " P...O...Q ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFRFSFRFE ",
+          " ...T..... ",
+          "           "
+        ],
+        [
+          "UVVVVVVVVVU",
+          " EFFFFFFFE ",
+          " F...W...F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFFFFFE ",
+          "XYYYYYYYYYX",
+          "           "
+        ],
+        [
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "XYYYYYYYYYX",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "XYYYYYYYYYX",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          "XYYYYYYYYYX",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          "XYYYYYYYYYX",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "townhall"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "chief"
+        }
+      ]
+    }
+  ]
+}

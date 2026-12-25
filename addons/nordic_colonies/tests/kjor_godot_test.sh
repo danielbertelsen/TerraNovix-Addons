@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Setter alle byggene i structures/ inn i byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.
+# Trenger bygd game/bin og importert prosjekt (tools/godot_oppsett.sh i TerraNovix).
+#   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+# Bruker sin egen hjemmemappe, så verdener, innstillinger og strukturer på maskinen røres ikke.
+set -euo pipefail
+CORE=$(cd "${1:?gi stien til TerraNovix}" && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd)
+python3 "$HERE/../tools/pack.py" /dev/null
+GODOT="${GODOT:-/tmp/gd/Godot_v4.5-stable_linux.x86_64}"
+export HOME=$(mktemp -d)
+export XDG_DATA_HOME="$HOME/data" XDG_DOCUMENTS_DIR="$HOME/Documents"
+NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
+MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
+mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"
+for id in nordic_villages nordic_building_blocks; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
+RUN=("$GODOT" --headless)
+EXTRA=()
+if [ -n "${2:-}" ]; then
+  mkdir -p "$2"
+  RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver vulkan)
+  EXTRA=(--bilder "$(cd "$2" && pwd)")
+fi
+LOG="${LOG:-$HOME/logg.txt}"
+timeout "${TID:-900}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nc_spill_test.gd" -- --innstillingsfil user://nc.cfg --strukturer "$HERE/../structures" "${EXTRA[@]}" 2>&1 |
+  tee "$LOG" | grep -E "^  (ok|FEIL)|ALT OK|FEIL$|SCRIPT ERROR" || true
+! grep -qE "FEIL|SCRIPT ERROR" "$LOG" && grep -q "ALT OK" "$LOG"

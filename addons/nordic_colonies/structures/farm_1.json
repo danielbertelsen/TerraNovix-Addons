@@ -1,0 +1,172 @@
+{
+  "structures": [
+    {
+      "id": "farm_1",
+      "palette": {
+        "A": "base:grass",
+        "B": "nordic_building_blocks:cobblestone",
+        "C": "base:farmland",
+        "D": "base:spruce_planks",
+        "E": "base:water",
+        "F": "base:gravel",
+        "G": "nordic_villages:fence",
+        "H": "base:spruce_log",
+        "I": "base:wheat_3",
+        "J": "base:chest",
+        "K": "nordic_villages:grain_sack",
+        "L": "nordic_villages:barrel",
+        "M": "nordic_building_blocks:hay_bale",
+        "N": "nordic_building_blocks:door_oak",
+        "O": "nordic_villages:window_rn",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "base:spruce_planks_stair_s",
+        "U": "nordic_villages:turf_stair_s",
+        "V": "base:spruce_planks_stair",
+        "W": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "        AAAAAA",
+          " BBBBBBBACCCCA",
+          " BDDDDDBACCCCA",
+          " BDDDDDBACECCA",
+          " BDDDDDBACCCCA",
+          " BDDDDDBACCCCA",
+          " BBBBBBBAAAAAA",
+          " AAFFFAA      ",
+          "   FFF        "
+        ],
+        [
+          "        GGGGGG",
+          " HHHHHHHGIIIIG",
+          " H.J.K.H.IIIIG",
+          " HL...MHGI.IIG",
+          " H.....HGIIIIG",
+          " H.....HGIIIIG",
+          " HHHNHHHGGGGGG",
+          " .......      ",
+          "              "
+        ],
+        [
+          "        ......",
+          " HOHHHOH......",
+          " H.....H......",
+          " P.....Q......",
+          " H.....H......",
+          " H.....H......",
+          " HRHSHRH......",
+          " .......      ",
+          "              "
+        ],
+        [
+          "TUUUUUUUT.....",
+          " HHHHHHH......",
+          " H.....H......",
+          " H.....H......",
+          " H.....H......",
+          " H.....H......",
+          " HHHHHHH......",
+          "VWWWWWWWV     ",
+          "              "
+        ],
+        [
+          "              ",
+          "TUUUUUUUT     ",
+          " H.....H      ",
+          " H.....H      ",
+          " H.....H      ",
+          " H.....H      ",
+          "VWWWWWWWV     ",
+          "              ",
+          "              "
+        ],
+        [
+          "              ",
+          "              ",
+          "TUUUUUUUT     ",
+          " H.....H      ",
+          " H.....H      ",
+          "VWWWWWWWV     ",
+          "              ",
+          "              ",
+          "              "
+        ],
+        [
+          "              ",
+          "              ",
+          "              ",
+          "TUUUUUUUT     ",
+          "VWWWWWWWV     ",
+          "              ",
+          "              ",
+          "              ",
+          "              "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "farm"
+        },
+        {
+          "type": "field",
+          "at": [
+            9,
+            1,
+            1
+          ],
+          "dir": "s",
+          "name": "a"
+        },
+        {
+          "type": "field",
+          "at": [
+            12,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "b"
+        },
+        {
+          "type": "work",
+          "at": [
+            8,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "farmer"
+        }
+      ]
+    }
+  ]
+}

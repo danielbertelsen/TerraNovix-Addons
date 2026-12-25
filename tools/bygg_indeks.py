@@ -42,7 +42,8 @@ def semver_nokkel(v):
 def alle_ider():
     if not ADDONS.is_dir():
         return []
-    return sorted(p.name for p in ADDONS.iterdir() if p.is_dir() and not p.name.startswith("."))
+    # en mappe uten src/ er ikke en addon ennå (nordic_colonies har bare byggene til punkt 601 kommer)
+    return sorted(p.name for p in ADDONS.iterdir() if p.is_dir() and not p.name.startswith(".") and (p / "src").is_dir())
 
 
 def les_mod(id_):

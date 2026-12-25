@@ -1,0 +1,48 @@
+# Nordic Colonies: byggene (punkt 605)
+
+Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme format som strukturverktøyet og Byggeverkstedet eksporterer. **Filene er kilden.** Ingen skript skriver over dem, så det du finpusser i verkstedet blir stående.
+
+Selve addonen (`src/`) kommer i punkt 601. Den lager `worldgen.json` av denne mappa med `tools/pack.py`.
+
+| Bygg | Filer | Hva det er |
+|---|---|---|
+| Rådhus | `townhall_1` til `_3` | Der kolonien styres |
+| Bolig | `residence_1` til `_3` | 2, 4 og 6 senger |
+| Byggmester | `builder_1` til `_3` | Verksted for den som bygger |
+| Lagerhus | `warehouse_1` til `_3` | 4, 10 og 28 kister |
+| Skogshogger | `forester_1` til `_3` | Hytte med tømmerstabel |
+| Gård | `farm_1` til `_3` | Hytte med inngjerdet åker |
+| Gruve | `mine_1` til `_3` | Hytte over en sjakt på 6, 12 og 18 blokker |
+
+Nivå 1 er tømmer under torvtak, nivå 2 er bordkledning under skifer, nivå 3 er større med høyere vegger. Byggene bruker blokker fra base, Nordic Villages og Nordic Building Blocks.
+
+## Hente ut og finpusse
+1. Kopier filene i `addons/nordic_colonies/structures/` til `Dokumenter\TerraNovix\Strukturer\nordic_colonies\` (lag mappa).
+2. Start spillet, Hovedmeny → **Byggeverksted**, og velg addonene **Nordic Villages** og **Nordic Building Blocks**.
+3. I Library ligger byggene under mappa `nordic_colonies`, samlet per bygg. **Åpne** setter et bygg inn på tomta, **Nivåer** viser nivåene side ved side.
+4. Bygg om som du vil, og trykk **Eksporter** med samme navn (`residence_2`). Fila overskrives der den ligger.
+
+## Legge tilbake
+Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\` tilbake til `addons/nordic_colonies/structures/` og commit dem (eller last dem opp til Claude). `python tools/pack.py worldgen.json` sjekker at filene er hele.
+
+## Dette må stå igjen for at kolonien skal virke
+- **Navnet** er filnavnet (`id` i fila). Nytt nivå: `residence_4`.
+- **Ankeret** er samme punkt i alle nivåene av et bygg: midt på bakveggen, én blokk over gulvet. Da ligger nivåene oppå hverandre, og byggmesteren bygger bare forskjellen. Flytt ikke bakveggen: la bygget vokse framover og til sidene.
+- **Markørene** sier hva som er hvor. Flytt dem gjerne, men behold dem:
+
+| Type | Navn | Betyr |
+|---|---|---|
+| `entrance` | | Cella utenfor døra |
+| `hut` | byggets navn | Der addonen setter byggets egen blokk. Cella må være fri |
+| `home` og `bed` | `citizen_0`, `citizen_1` … | Ett par per seng: `bed` på fotenden, `home` på den frie cella ved siden av |
+| `work` | yrket | Der arbeideren står |
+| `store` | `s0`, `s1` … | Én per kiste i lagerhuset |
+| `field` | `a` og `b` | To motsatte hjørner av åkeren |
+| `shaft` | `top` | Toppen av gruvesjakta |
+
+- Bruker du blokker fra en annen addon, skriver verktøyet den i `requires`. Da må Nordic Colonies også kreve den addonen: si fra.
+
+## Skript og test
+- `tools/draw_buildings.py` tegnet førsteutkastene. Det skriver bare filer som ikke finnes. Vil du ha et utkast tegnet på nytt, slett fila først.
+- `tools/pack.py <ut>` samler mappa til én `worldgen.json` og sjekker formatet. Den leser bare.
+- `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

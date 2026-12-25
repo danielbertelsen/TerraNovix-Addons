@@ -1,101 +1,65 @@
--- Oppskriftene til en gjenstand, vist i et sidepanel til venstre for inventaret (Nordic Recipes 0.2).
--- Spillet tegner hver oppskrift selv (elementet «recipe»); her hentes oppskriftene og gjøres om til det elementet.
--- R over en gjenstand viser det som lager den, U det den brukes i. Et klikk på en plass i en oppskrift går videre til den gjenstanden.
-local PER_PAGE = 6 -- panelet blar når de ikke får plass i høyden
-local state = {}  -- spiller -> { item, mode = "makes"/"uses", page, list = { element, ... } }
-local machine_block -- maskin-id -> blokka, lest første gang
+-- Oppskriftspanelet til venstre for inventaret (Nordic Recipes): oppskriftene til en gjenstand, eller favorittene.
+-- Spillet tegner hver oppskrift selv (elementet «recipe»); sources.lua finner dem. R over en gjenstand viser det som lager den,
+-- U det den brukes i. Et klikk på en plass går videre til den gjenstanden, Shift-klikk legger oppskriften i rutenettet.
+local sources = require("sources")
+local PER_PAGE = 3 -- får plass i høyden på en vanlig skjerm; panelet blar på en mindre
+local MAX_FAVORITES = 40
+local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", page, list = { oppføring, ... } }
 
-local function block_of(machine)
-  if not machine_block then
-    machine_block = {}
-    for _, m in ipairs(tnx.machines.types()) do machine_block[m.id] = m.block end
-  end
-  return machine_block[machine]
+-- Favorittene til spilleren i denne verdenen: liste av { key, item, mode }.
+local function favorites(player)
+  return tnx.data.get("favorites_" .. player) or {}
 end
 
--- En oppskrift fra recipes.* som et «recipe»-element: mønsteret rute for rute i benken, ellers ingrediensene på rad.
-local function crafting_widget(r)
-  local w = { type = "recipe", layout = r.type == "smelting" and "furnace" or "grid", inputs = {},
-    outputs = { { item = r.result.item, count = r.result.count } } }
-  if r.time and r.time > 0 then w.time = r.time end
-  if r.station == "furnace" then w.station = "base:furnace" else w.station = r.station_block end -- blokka som er stasjonen
-  local by_item = {}
-  for _, ing in ipairs(r.ingredients) do by_item[ing.item] = ing end
-  if r.type == "shaped" then
-    w.columns = 1
-    for _, row in ipairs(r.pattern) do w.columns = math.max(w.columns, #row) end
-    for _, row in ipairs(r.pattern) do
-      for i = 1, w.columns do
-        local item = r.key[row:sub(i, i)]
-        w.inputs[#w.inputs + 1] = item and { item = item, items = by_item[item] and by_item[item].items } or {}
+local function favorite_index(favs, e)
+  for i, f in ipairs(favs) do
+    if f.key == e.key then return i end
+  end
+end
+
+-- Favorittene som oppføringer. En oppskrift som er borte (addonen er slått av) hoppes over.
+local function favorite_list(player)
+  local list, found = {}, {}
+  for _, f in ipairs(favorites(player)) do
+    local id = f.item .. "\n" .. f.mode
+    found[id] = found[id] or sources.find(f.item, f.mode)
+    for _, e in ipairs(found[id]) do
+      if e.key == f.key then
+        e.item, e.mode = f.item, f.mode
+        list[#list + 1] = e
+        break
       end
     end
-  else
-    for _, ing in ipairs(r.ingredients) do w.inputs[#w.inputs + 1] = { item = ing.item, count = ing.count, items = ing.items } end
-  end
-  return w
-end
-
--- Bufferne i en maskinoppskrift ({ id = mengde }) som plasser, i fast rekkefølge. En #merkelapp får gjenstandene den står for.
-local function slots(amounts, chance)
-  local ids = {}
-  for id in pairs(amounts) do ids[#ids + 1] = id end
-  table.sort(ids)
-  local out = {}
-  for i = 1, math.min(#ids, chance and 6 or 12) do
-    local id = ids[i]
-    local s = { item = id, count = amounts[id] }
-    if chance then
-      if chance[id] then s.chance = chance[id] end
-    elseif id:sub(1, 1) == "#" then
-      s.items = {}
-      for _, it in ipairs(tnx.items.list({ tag = id })) do
-        if #s.items < 32 then s.items[#s.items + 1] = it.id end
-      end
-    end
-    out[#out + 1] = s
-  end
-  return out
-end
-
-local function machine_widget(r)
-  return { type = "recipe", layout = "flow", columns = 2, time = r.time, station = block_of(r.machine),
-    inputs = slots(r.inputs), outputs = slots(r.outputs, type(r.chance) == "table" and r.chance or {}) }
-end
-
--- Alle oppskriftene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn først, så maskiner.
-local function find(item, mode)
-  local list = {}
-  for _, r in ipairs(mode == "makes" and tnx.recipes.for_item(item) or tnx.recipes.uses(item)) do
-    list[#list + 1] = crafting_widget(r)
-  end
-  for _, r in ipairs(tnx.production.recipes(mode == "makes" and { produces = item } or { uses = item })) do
-    if next(r.inputs) and next(r.outputs) then list[#list + 1] = machine_widget(r) end
   end
   return list
 end
 
 local function show(player)
   local s = state[player]
+  local favs = favorites(player)
   local pages = math.max(1, math.ceil(#s.list / PER_PAGE))
   s.page = math.max(1, math.min(s.page, pages))
-  local widgets = {
-    { type = "item", id = "what", item = s.item, enabled = false },
-    { type = "button", id = "makes", text = "nordic_recipes.makes", inline = true, enabled = s.mode ~= "makes" },
-    { type = "button", id = "uses", text = "nordic_recipes.uses", inline = true, enabled = s.mode ~= "uses" },
-  }
+  local widgets = {}
+  if s.item then widgets[#widgets + 1] = { type = "item", id = "what", item = s.item, enabled = false } end
+  widgets[#widgets + 1] = { type = "button", id = "makes", text = "nordic_recipes.makes", inline = s.item ~= nil, enabled = s.item ~= nil and s.mode ~= "makes" }
+  widgets[#widgets + 1] = { type = "button", id = "uses", text = "nordic_recipes.uses", inline = true, enabled = s.item ~= nil and s.mode ~= "uses" }
+  widgets[#widgets + 1] = { type = "button", id = "favorites", text = "nordic_recipes.favorites", inline = true, enabled = s.mode ~= "favorites" }
   if pages > 1 then -- over oppskriftene, så blaingen ikke rulles ut av syne
     widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
-    widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.page", args = { page = s.page, pages = pages }, inline = true }
     widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }
+    widgets[#widgets + 1] = { type = "label", inline = true, text = "nordic_recipes.page", args = { page = s.page, pages = pages } }
   end
   if #s.list == 0 then
-    widgets[#widgets + 1] = { type = "label", text = s.mode == "makes" and "nordic_recipes.none_makes" or "nordic_recipes.none_uses" }
+    widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.none_" .. s.mode }
   end
   for i = (s.page - 1) * PER_PAGE + 1, math.min(s.page * PER_PAGE, #s.list) do
-    local w = s.list[i]
-    w.id = "r" .. i
-    widgets[#widgets + 1] = w
+    local e = s.list[i]
+    widgets[#widgets + 1] = { type = "button", id = "f" .. i, text = favorite_index(favs, e) and "nordic_recipes.favorite_remove" or "nordic_recipes.favorite_add" }
+    if e.recipe then
+      widgets[#widgets + 1] = { type = "button", id = "p" .. i, text = "nordic_recipes.fill", inline = true }
+    end
+    e.widget.id = "r" .. i
+    widgets[#widgets + 1] = e.widget
   end
   tnx.ui.open(player, "recipes", { title = "nordic_recipes.recipes", side = "left", dock = true, widgets = widgets })
 end
@@ -105,8 +69,27 @@ local M = {}
 -- Viser oppskriftene for gjenstanden. `mode`: "makes" (det som lager den) eller "uses" (det den brukes i).
 function M.open(player, item, mode)
   if item:sub(1, 1) == "#" then return end -- en merkelapp er ikke en gjenstand (serveren har sjekket resten)
-  state[player] = { item = item, mode = mode, page = 1, list = find(item, mode) }
+  state[player] = { item = item, mode = mode, page = 1, list = sources.find(item, mode) }
   show(player)
+end
+
+local function open_favorites(player, page)
+  local s = state[player]
+  state[player] = { item = s and s.item, mode = "favorites", page = page or 1, list = favorite_list(player) }
+  show(player)
+end
+
+-- Legger oppføringen til i favorittene, eller tar den ut.
+local function toggle_favorite(player, s, e)
+  local favs = favorites(player)
+  local at = favorite_index(favs, e)
+  if at then
+    table.remove(favs, at)
+  elseif #favs < MAX_FAVORITES then
+    favs[#favs + 1] = { key = e.key, item = e.item or s.item, mode = e.mode or s.mode }
+  end
+  tnx.data.set("favorites_" .. player, favs)
+  if s.mode == "favorites" then open_favorites(player, s.page) else show(player) end
 end
 
 tnx.register_key({ id = "recipe", key = "R", text = "nordic_recipes.key.recipe", context = "item" })
@@ -120,9 +103,17 @@ end)
 tnx.on("ui_action", function(e)
   local s = state[e.player]
   if e.window ~= "recipes" or not s then return end
-  if e.item then -- et klikk på en plass i en oppskrift: videre til den gjenstanden
+  local kind, n = e.button:match("^([rfp])(%d+)$")
+  local entry = n and s.list[tonumber(n)]
+  if entry and (kind == "p" or kind == "r" and e.shift and entry.recipe) then
+    tnx.ui.fill_recipe(e.player, entry.recipe) -- Shift-klikk eller «Legg inn»: ingrediensene inn i rutenettet
+  elseif entry and kind == "f" then
+    toggle_favorite(e.player, s, entry)
+  elseif e.item then -- et klikk på en plass i en oppskrift: videre til den gjenstanden
     M.open(e.player, e.item, e.right and "uses" or "makes")
-  elseif e.button == "makes" or e.button == "uses" then
+  elseif e.button == "favorites" then
+    open_favorites(e.player)
+  elseif (e.button == "makes" or e.button == "uses") and s.item then
     M.open(e.player, s.item, e.button)
   elseif e.button == "prev" or e.button == "next" then
     local pages = math.max(1, math.ceil(#s.list / PER_PAGE))

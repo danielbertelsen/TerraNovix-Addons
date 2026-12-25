@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 232
+  "minor": 234
  },
  "functions": {
   "register_animation": {
@@ -3075,6 +3075,11 @@
    "run": true,
    "signature": "ui.close(player, id)"
   },
+  "ui.fill_recipe": {
+   "register": false,
+   "run": true,
+   "signature": "ui.fill_recipe(player, recipe)"
+  },
   "ui.live": {
    "register": false,
    "run": true,
@@ -3753,6 +3758,7 @@
   "hull_flooding",
   "block_gloss",
   "bus",
+  "catalog_drops",
   "connected_hull",
   "formed_clip_states",
   "fx_screen_shapes",
@@ -3773,8 +3779,10 @@
   "translated_args",
   "ui_catalog",
   "ui_dock",
+  "ui_fill_recipe",
   "ui_nodes",
   "ui_recipe",
+  "ui_recipe_free",
   "water_current",
   "wireless_bus"
  ],

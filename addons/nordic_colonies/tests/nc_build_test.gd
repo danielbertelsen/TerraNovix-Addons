@@ -57,7 +57,8 @@ func _wrong(def: Dictionary, o: Vector3i) -> Dictionary:
 					continue
 				var want: int = 0 if ch == "." else world.find_block(def["palette"][ch])
 				var cell := o + Vector3i(-(x - int(a[0])), y - int(a[1]), -(z - int(a[2])))
-				if cell == Vector3i(main.player.body.pos.floor()) + Vector3i(0, -1, 0): # nobody changes the block a player stands on
+				var feet: Vector3 = main.player.body.pos
+				if cell.x == floori(feet.x) and cell.z == floori(feet.z) and absf(feet.y - 1.0 - cell.y) < 1.0: # nobody changes the block a player stands on
 					continue
 				var got: int = world.get_block(cell)
 				var key: String = "luft" if ch == "." else def["palette"][ch]
@@ -124,6 +125,9 @@ func _start() -> void:
 	check("bakveggen står seks blokker bak byggeplassen", world.get_block(anchor) != wall)
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
+	main.player.body.pos = Vector3(me.x + 8.5, main.player.body.pos.y, me.z - 2.5) # out of the way: the next levels are wider and longer
+	await _until(func() -> bool: return false, 2.0)
+	print("  spilleren står ", main.player.body.pos, " (flyttet fra ", me, ")")
 	# the next levels: ordered with a press on the building in the town hall, and only what differs is built
 	for level in [2, 3]:
 		var def2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/residence_%d.json" % level))["structures"][0]

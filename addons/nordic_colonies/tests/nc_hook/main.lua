@@ -32,3 +32,14 @@ tnx.on("job_released", function(e)
   print("nc_hook: released " .. tostring(e.job) .. " " .. tostring(e.reason) .. s .. " hour=" .. tostring(tnx.calendar.get().hour))
 end)
 tnx.on("job_done", function(e) print("nc_hook: done " .. tostring(e.job) .. " left " .. tostring(e.left)) end)
+-- The machine test: a crusher of "another addon", named as a workplace so that the courier of the colony serves it.
+tnx.register_block({ id = "nc_hook:crusher", shape = "cube", hardness = 1.0, color = "#7a6a9a" })
+tnx.register_machine({ id = "nc_hook:crusher", block = "nc_hook:crusher",
+  buffers = { ["base:stone"] = { capacity = 8, port = "in" }, ["base:sand"] = { capacity = 8, port = "out" } } })
+tnx.register_machine_recipe({ id = "nc_hook:crush", machine = "nc_hook:crusher", time = 1, inputs = { ["base:stone"] = 1 }, outputs = { ["base:sand"] = 1 } })
+print("nc_hook: workplace " .. tostring(tnx.extend("nordic_colonies:workplace", "nc_hook:crusher", { block = "nc_hook:crusher", input = { "base:stone" }, output = "base:sand" })))
+tnx.on("npc_step_failed", function(e)
+  local s = ""
+  for k, v in pairs(e) do s = s .. " " .. tostring(k) .. "=" .. tostring(v) end
+  print("nc_hook: step failed" .. s)
+end)

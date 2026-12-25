@@ -77,7 +77,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Oppskrifter med tilstand (kvalitet, renhet) inn og ut, og sjanse på produkter og biprodukter | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.136 | `recipe_quality`, `recipe_chance` | |
 | Tekstfelt over flere linjer (editor med like brede tegn) og tegneflate med former, klikk og drag i vinduer | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.135 | `ui_text_lines`, `ui_canvas` | F57, A14 |
 | Nodeeditor i vinduer (funksjonsblokkskjema): noder, porter, ledninger, verdier live | [[docs/Nodeeditor\|Nodeeditor]] | punkt 592 | `ui_nodes` | F57, A14 |
-| Endre blokker og dyr fra andre (`modify_block`, `modify_mob`), prioritet mellom addons, lister over alt som finnes, merkelapper på dyr og væsker, områdehendelser for dyr | [[docs/Endre-innhold\|Endre innhold]] | 1.134 | `modify_block`, `modify_mob`, `content_lists`, `mod_priority`, `mob_tags`, `fluid_tags`, `area_mobs` | |
+| Endre blokker og dyr fra andre (`modify_block`, `modify_mob`), prioritet mellom addons, lister over alt som finnes, merkelapper på dyr og væsker, områdehendelser for dyr | [[docs/Endre-innhold\|Endre innhold]] | 1.134 | `modify_block`, `modify_mob`, `content_lists`, `catalog_drops`, `mod_priority`, `mob_tags`, `fluid_tags`, `area_mobs` | |
 | Nett-hendelser (delt, sammenslått, overbelastet), trådløst mellom verdener, viskositet og kompressibilitet i væsker, lekkende rør | [[docs/Energi-og-nett\|Energi og nett]], [[docs/Væsker-og-gass\|Væsker og gass]] | 1.133 | `grid_events`, `wireless_worlds`, `fluid_viscosity`, `pipe_leaks` | |
 | Lyd gjennom vegger (`muffle` på blokker, `sound.muffle`) og tonehøyde (`pitch` i `play_sound` og effekter) | [[docs/Lyd-demping-og-tonehoyde\|Lyd gjennom vegger og tonehøyde]] | 1.132 | `sound_muffle`, `sound_pitch` | F56, A08 |
 | Dekning og flokkplassering for dyr, NPC-er og entiteter (`mobs.find_cover`, `mobs.flank`) | [[docs/Dekning-og-flokk\|Dekning og flokk]] | 1.131 | `mob_cover`, `mob_flank` | F28, A24 |
@@ -117,7 +117,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Kontrakter og oppdrag, betingelser i verden | [[docs/Kontrakter\|Kontrakter]] | 1.25, 1.62 | `contracts`, `contract_world` | F53 |
 | Kart og markører | [[docs/Kart\|Kart]] | 1.26, 1.42 | `map_markers`, `ui_map` | F58 |
 | HUD (tekst, stolper, ikon, bilde, minikart) | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.117 | `hud`, `hud_rich` | F57 |
-| Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all`, `ui_catalog`, `ui_dock`, `key_item_context`, `ui_recipe` | F57, F58 |
+| Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all`, `ui_catalog`, `ui_dock`, `key_item_context`, `ui_recipe`, `ui_fill_recipe`, `ui_recipe_free` | F57, F58 |
 | Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 2), 1.71, 1.147 | `screens` | F57 |
 | Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117, 1.206, punkt 593 | `fx`, `fx_models`, `fx_screens`, `vehicle_fx`, `fx_screen_shapes` | F54, F55, F56, F58 |
 
@@ -834,6 +834,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.register_key(definition)`
 - `tnx.ui.open(player, id, definition)`
 - `tnx.ui.close(player, id)`
+- `tnx.ui.fill_recipe(player, recipe)`
 - `tnx.ui.list(player)`
 - `tnx.ui.live(player, id, field, live)` ([[docs/Nodeeditor|Nodeeditor]])
 - `tnx.ui.values(player, id)`

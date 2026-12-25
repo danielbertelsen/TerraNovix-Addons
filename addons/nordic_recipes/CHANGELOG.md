@@ -1,5 +1,15 @@
 # Nordic Recipes
 
+## 0.3.0
+- Favoritter: «Lagre» over en oppskrift, og knappen «Favoritter» viser dem i panelet til venstre. Lagres per spiller i verdenen.
+- Legg inn: Shift-klikk på en oppskrift for rutenettet (eller knappen «Legg inn») legger ingrediensene i rutenettet fra inventaret ditt.
+- Drops: det blokker (malm, løv, busker som høstes) og dyr slipper vises som oppskrifter, begge veier.
+- Oppskrifter med avslåtte gjenstander vises ikke.
+- «Brukes i» finner maskinoppskrifter som tar gjenstanden gjennom en merkelapp.
+- Andre addons kan legge til egne oppskrifter (`nordic_recipes:recipes`) og maskinens eget oppsett (`nordic_recipes:machine_views`), se GPT-NOTAT.md.
+- Fire oppskrifter per side, og blaingen står på én linje.
+- Trenger core med punkt 630 og 631.
+
 ## 0.2.0
 - Oppskrifter: R over en gjenstand (i lista, inventaret, en kiste eller en oppskrift) viser det som lager den, U det den brukes i. I overlevelse gjør venstre- og høyreklikk i lista det samme.
 - Oppskriftene står i et panel til venstre for inventaret, tegnet slik benken, ovnen eller maskinen viser dem. Håndverk og ovn først, så maskinoppskrifter fra alle addoner. Seks per side, og panelet blar når de ikke får plass.

@@ -4,6 +4,19 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.232 (2026-12-25, Drops i listene til addons (punkt 631))
+- **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
+- Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).
+- Docs: [[docs/Endre-innhold|Endre innhold]]. Test: `game/tools/test_content_changes.gd`.
+- Egenskaper: `catalog_drops`.
+
+## 1.231 (2026-12-25, Legg inn oppskriften, fritt oppsett og «brukes i» gjennom merkelapp (punkt 630))
+- **`tnx.ui.fill_recipe(player, recipe)`**: legger ingrediensene til en oppskrift i spillerens rutenett for håndverk, fra inventaret hans. Det som lå der går tilbake først, og ruter han mangler noe til blir tomme. Rutenettet ligger hos spilleren, så serveren sjekker oppskriften og sender beskjeden.
+- **`layout = "free"`** i elementet `recipe`: hver plass har `x` og `y`, og `arrow = { x, y }` sier hvor pilen står. Slik kan en oppskrift vises med samme oppsett som maskinens eget vindu. På en smal plass krympes oppsettet.
+- **`production.recipes({ uses = vare })`** finner også oppskrifter som tar varen gjennom en `#merkelapp`.
+- Femte del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Tester: `game/tools/test_fill_recipe.gd`, `native/bench/tools_test.cpp`, `native/bench/ui_recipe_test.cpp`, `native/bench/machine_tags_test.cpp`.
+- Egenskaper: `ui_fill_recipe`, `ui_recipe_free`.
+
 ## 1.230 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
 - **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
 - Plassene har gjenstanden under musa, så taster med `context = "item"` (punkt 627) virker på dem.

@@ -1,0 +1,160 @@
+-- Alt som lager eller bruker en gjenstand, som oppføringer panelet kan vise (Nordic Recipes 0.3):
+-- { key = fast navn (til favoritter), recipe = id for rutenettet (kan legges inn), widget = elementet «recipe» }.
+-- Kilder: håndverk og ovn (recipes.*), maskiner (production.recipes), det blokker og dyr slipper (blocks.list, mobs.types)
+-- og oppskrifter andre addons har lagt i registeret `nordic_recipes:recipes`. Avslåtte gjenstander vises aldri.
+local M = {}
+
+tnx.register_extension_point({ id = "nordic_recipes:recipes",
+  description = "Egne oppskrifter som Nordic Recipes skal vise (bier, handel, noe en maskin gjør uten oppskrift)",
+  fields = { layout = "string?", columns = "integer?", inputs = "table", outputs = "table", station = "string?", time = "number?", arrow = "table?" } })
+tnx.register_extension_point({ id = "nordic_recipes:machine_views",
+  description = "Hvor plassene står når en maskins oppskrifter vises: id = maskinen, slots = { [buffer] = { x, y } }, arrow = { x, y }",
+  fields = { slots = "table", arrow = "table" } })
+
+local machine_block, disabled, views, eggs -- lest første gang de trengs
+
+local function load_lists()
+  if disabled then return end
+  disabled, eggs, machine_block, views = {}, {}, {}, {}
+  for _, it in ipairs(tnx.items.list()) do
+    if it.disabled then disabled[it.id] = true end
+    if it.id:sub(-4) == "_egg" then eggs[it.id:sub(1, -5)] = it.id end
+  end
+  for _, m in ipairs(tnx.machines.types()) do machine_block[m.id] = m.block end
+  for _, v in ipairs(tnx.extensions.list("nordic_recipes:machine_views")) do views[v.id] = v.data end
+end
+
+-- Er noe i oppskriften slått av? Da vises den ikke.
+local function off(w)
+  for _, list in ipairs({ w.inputs, w.outputs }) do
+    for _, s in ipairs(list) do
+      if s.item and disabled[s.item] then return true end
+    end
+  end
+  return false
+end
+
+-- En oppskrift fra recipes.* : mønsteret rute for rute i benken, ellers ingrediensene på rad.
+local function crafting_widget(r)
+  local w = { type = "recipe", layout = r.type == "smelting" and "furnace" or "grid", inputs = {},
+    outputs = { { item = r.result.item, count = r.result.count } } }
+  if r.time and r.time > 0 then w.time = r.time end
+  if r.station == "furnace" then w.station = "base:furnace" else w.station = r.station_block end
+  local by_item = {}
+  for _, ing in ipairs(r.ingredients) do by_item[ing.item] = ing end
+  if r.type == "shaped" then
+    w.columns = 1
+    for _, row in ipairs(r.pattern) do w.columns = math.max(w.columns, #row) end
+    for _, row in ipairs(r.pattern) do
+      for i = 1, w.columns do
+        local item = r.key[row:sub(i, i)]
+        w.inputs[#w.inputs + 1] = item and { item = item, items = by_item[item] and by_item[item].items } or {}
+      end
+    end
+  else
+    for _, ing in ipairs(r.ingredients) do w.inputs[#w.inputs + 1] = { item = ing.item, count = ing.count, items = ing.items } end
+  end
+  return w
+end
+
+-- Bufferne i en maskinoppskrift ({ id = mengde }) som plasser, i fast rekkefølge. En #merkelapp får gjenstandene den står for.
+local function slots(amounts, chance, at)
+  local ids = {}
+  for id in pairs(amounts) do ids[#ids + 1] = id end
+  table.sort(ids)
+  local out = {}
+  for i = 1, math.min(#ids, chance and 6 or 12) do
+    local id = ids[i]
+    local s = { item = id, count = amounts[id] }
+    if chance then
+      if chance[id] then s.chance = chance[id] end
+    elseif id:sub(1, 1) == "#" then
+      s.items = {}
+      for _, it in ipairs(tnx.items.list({ tag = id })) do
+        if #s.items < 32 and not it.disabled then s.items[#s.items + 1] = it.id end
+      end
+    end
+    if at then
+      if not at[id] then return nil end -- oppsettet kjenner ikke bufferen: bruk standardoppsettet
+      s.x, s.y = at[id].x, at[id].y
+    end
+    out[#out + 1] = s
+  end
+  return out
+end
+
+-- Maskinens eget oppsett hvis addonen har registrert det (`nordic_recipes:machine_views`), ellers inn og ut på rad.
+local function machine_widget(r)
+  local chance = type(r.chance) == "table" and r.chance or {}
+  local v = views[r.machine]
+  if v then
+    local ins, outs = slots(r.inputs, nil, v.slots), slots(r.outputs, chance, v.slots)
+    if ins and outs then
+      return { type = "recipe", layout = "free", arrow = v.arrow, time = r.time, station = machine_block[r.machine], inputs = ins, outputs = outs }
+    end
+  end
+  return { type = "recipe", layout = "flow", columns = 2, time = r.time, station = machine_block[r.machine],
+    inputs = slots(r.inputs), outputs = slots(r.outputs, chance) }
+end
+
+local function has(list, item, also_members)
+  for _, s in ipairs(list) do
+    if s.item == item then return true end
+    if also_members and type(s.items) == "table" then
+      for _, id in ipairs(s.items) do
+        if id == item then return true end
+      end
+    end
+  end
+  return false
+end
+
+-- Det en blokk eller et dyr slipper: kilden til venstre, det den gir til høyre.
+local function drop_widget(source, drops)
+  local outs = {}
+  for i = 1, math.min(#drops, 6) do
+    local d = drops[i]
+    outs[#outs + 1] = { item = d.item, count = (d.min + d.max) / 2, chance = d.chance < 1 and d.chance or nil }
+  end
+  return { type = "recipe", layout = "flow", columns = 1, inputs = { { item = source } }, outputs = outs }
+end
+
+local function add_drops(list, item, mode, kind, source, shown, drops)
+  if type(drops) ~= "table" or #drops == 0 then return end
+  local hit = mode == "uses" and (source == item or shown == item) or mode == "makes" and has(drops, item)
+  if hit then list[#list + 1] = { key = kind .. ":" .. source, widget = drop_widget(shown, drops) } end
+end
+
+-- Alle oppføringene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn, maskiner, egne oppskrifter, drops.
+function M.find(item, mode)
+  load_lists()
+  local list = {}
+  for _, r in ipairs(mode == "makes" and tnx.recipes.for_item(item) or tnx.recipes.uses(item)) do
+    local grid = (r.type == "shaped" or r.type == "shapeless") and not (r.time and r.time > 0)
+    list[#list + 1] = { key = "c:" .. r.id, recipe = grid and r.id or nil, widget = crafting_widget(r) }
+  end
+  for _, r in ipairs(tnx.production.recipes(mode == "makes" and { produces = item } or { uses = item })) do
+    if next(r.inputs) and next(r.outputs) then list[#list + 1] = { key = "m:" .. r.id, widget = machine_widget(r) } end
+  end
+  for _, x in ipairs(tnx.extensions.list("nordic_recipes:recipes")) do
+    local d = x.data
+    if mode == "makes" and has(d.outputs, item) or mode == "uses" and has(d.inputs, item, true) then
+      list[#list + 1] = { key = "x:" .. x.id, widget = { type = "recipe", layout = d.layout or "flow", columns = d.columns, inputs = d.inputs,
+        outputs = d.outputs, station = d.station, time = d.time, arrow = d.arrow } }
+    end
+  end
+  for _, b in ipairs(tnx.blocks.list({ max = 4096 })) do
+    add_drops(list, item, mode, "b", b.id, b.id, b.drops)
+    add_drops(list, item, mode, "h", b.id, b.id, b.harvest)
+  end
+  for _, m in ipairs(tnx.mobs.types()) do
+    if not m.disabled then add_drops(list, item, mode, "a", m.id, eggs[m.id] or m.id, m.drops) end -- dyret vises som egget sitt
+  end
+  local out = {}
+  for _, e in ipairs(list) do
+    if not off(e.widget) then out[#out + 1] = e end
+  end
+  return out
+end
+
+return M

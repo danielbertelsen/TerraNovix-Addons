@@ -20,10 +20,10 @@ function S.open(player, c, citizens)
   local mine = c.owner == player
   for i, b in ipairs(c.buildings) do
     local k = buildings.kind(b.kind)
-    local more = k and not b.job and b.level < #k.levels
+    local more = k and not b.job and (b.level < #k.levels or b.lacks)
     built[i] = { id = tostring(i), text = k and k.name_key or b.kind, count = b.level, enabled = mine and more or false,
-      note = M .. (b.job and (b.missing and "row_missing" or "row_building") or more and "row_upgrade" or "row_done") }
-    for item, n in pairs(b.missing or {}) do missing[#missing + 1] = { id = i .. item, item = item, count = n, enabled = false } end
+      note = M .. (b.job and (b.missing and "row_missing" or "row_building") or b.lacks and "row_lacking" or more and "row_upgrade" or "row_done") }
+    for item, n in pairs(b.missing or b.lacks or {}) do missing[#missing + 1] = { id = i .. item, item = item, count = n, enabled = false } end
   end
   local widgets = {
     { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" } } },

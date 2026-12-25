@@ -71,12 +71,13 @@ function B.builders(c)
   return n
 end
 
-local function post(c, b, k)
-  b.want, b.missing = b.level + 1, nil
+-- `again`: the level that stands is gone over once more (blocks the builder could not set are still lacking).
+local function post(c, b, k, again)
+  b.want, b.missing = again and b.level or b.level + 1, nil
   b.job = tnx.jobs.post({ board = B.BOARD, kind = B.KIND, x = b.x, y = b.y, z = b.z, build = k.levels[b.want], rotation = b.rot,
     reach = 3.5, -- the anchor lies in the back wall once a level stands: near it is near enough
     -- the floor of our buildings takes the place of the ground, so the site is cleared; an upgrade builds only what differs
-    options = { clear = true, foundation = "base:stone", from = k.levels[b.level] },
+    options = { clear = true, foundation = "base:stone", from = k.levels[b.want - 1] },
     data = { colony = c.id } })
   colony.save(c)
 end
@@ -108,8 +109,9 @@ end
 function B.upgrade(c, i, player)
   local b = c.buildings[i]
   local k = b and B.kind(b.kind)
-  if not k or b.job or b.level >= #k.levels then return end
-  post(c, b, k)
+  if not k or b.job or (b.level >= #k.levels and not b.lacks) then return end
+  post(c, b, k, b.lacks ~= nil)
+  b.lacks = nil
   tnx.players.message(player, M .. "ordered")
 end
 
@@ -127,12 +129,15 @@ tnx.on("job_done", function(e)
   if not c then return end
   -- blocks the builder gave up (somebody stood there, or it could not reach them yet): the same order once or twice more,
   -- and what stands is passed by
-  if (b.skipped or 0) > 0 and (b.again or 0) < 2 then
-    b.again, b.skipped, b.job = (b.again or 0) + 1, nil, nil
-    return post(c, b, B.kind(b.kind))
+  b.level, b.job = b.want, nil
+  if b.skipped and (b.again or 0) < 2 then
+    b.again, b.skipped = (b.again or 0) + 1, nil
+    return post(c, b, B.kind(b.kind), true)
   end
-  b.level, b.job, b.want, b.missing, b.skipped, b.again = b.want, nil, nil, nil, nil, nil
+  -- still lacking after that: the house counts as built, the town hall shows what it lacks, and a press there tries again
+  b.want, b.missing, b.lacks, b.skipped, b.again = nil, nil, b.skipped, nil, nil
   colony.save(c)
+  if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)
 
@@ -147,7 +152,9 @@ end)
 tnx.on("npc_step_failed", function(e)
   local job = tnx.jobs.of("npc:" .. e.id)
   local _, b = of_job(job and job.id)
-  if b then b.skipped = (b.skipped or 0) + 1 end
+  if not b or e.block == "" then return end -- a block that could not be taken away is not shown
+  b.skipped = b.skipped or {}
+  b.skipped[e.block] = (b.skipped[e.block] or 0) + 1
 end)
 
 -- The builder lacks something that no chest of the colony has: the town hall shows what, and the owner is told once.

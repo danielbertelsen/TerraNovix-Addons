@@ -22,7 +22,7 @@
     "nordic_building_blocks"
   ],
   "settings": [
-    { "id": "max_citizens", "type": "slider", "min": 10, "max": 200, "step": 10, "int": true, "default": 50 }
+    { "id": "max_citizens", "type": "slider", "min": 10, "max": 200, "step": 10, "int": true, "default": 100 }
   ],
   "world_options": [
     { "id": "climate", "type": "toggle", "default": true }

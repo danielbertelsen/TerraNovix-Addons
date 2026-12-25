@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 230
+  "minor": 234
  },
  "functions": {
   "register_animation": {
@@ -2865,6 +2865,11 @@
    "run": true,
    "signature": "subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])"
   },
+  "subgrids.assemble_connected": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.assemble_connected(x, y, z [, { stop, tag, check }])"
+  },
   "subgrids.spawn": {
    "register": false,
    "run": true,
@@ -2918,7 +2923,7 @@
   "subgrids.body": {
    "register": false,
    "run": true,
-   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground } | false)"
+   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground, current } | false)"
   },
   "subgrids.pump": {
    "register": false,
@@ -3069,6 +3074,11 @@
    "register": false,
    "run": true,
    "signature": "ui.close(player, id)"
+  },
+  "ui.fill_recipe": {
+   "register": false,
+   "run": true,
+   "signature": "ui.fill_recipe(player, recipe)"
   },
   "ui.live": {
    "register": false,
@@ -3748,6 +3758,8 @@
   "hull_flooding",
   "block_gloss",
   "bus",
+  "catalog_drops",
+  "connected_hull",
   "formed_clip_states",
   "fx_screen_shapes",
   "io_catalog",
@@ -3767,8 +3779,11 @@
   "translated_args",
   "ui_catalog",
   "ui_dock",
+  "ui_fill_recipe",
   "ui_nodes",
   "ui_recipe",
+  "ui_recipe_free",
+  "water_current",
   "wireless_bus"
  ],
  "permissions": [
@@ -3797,6 +3812,7 @@
   "build.place": "world.edit",
   "world.move_region": "world.edit",
   "subgrids.assemble": "world.edit",
+  "subgrids.assemble_connected": "world.edit",
   "subgrids.spawn": "world.edit",
   "subgrids.disassemble": "world.edit",
   "subgrids.move_to": "world.edit",

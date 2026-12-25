@@ -7,6 +7,7 @@
 | `src/blocks.lua` | Skrogblokkene, de fire malene og tallene per båttype (`B.KINDS`: dybde, ripe, advarsel, plassen om bord). Baugen er +x. |
 | `src/boats.lua` | Sette ut, gå om bord, veie, lense, varsle, synke og ta opp. |
 | `src/drive.lua` | Årer, pådrag, ror, brems og HUD. Tallene som skal balanseres, står øverst. |
+| `src/own.lua` | Skrog spilleren bygger selv: måle, sjøsette (`subgrids.assemble_connected`) og gjøre om til blokker igjen. Tallene per båt ligger i `S.own[id]` (samme felter som `B.KINDS`, pluss `own` og `heading`) og lagres i `tnx.data` under `own`. |
 | `src/fuel.lua` | Brenselet i kassene. |
 | `src/effects.lua` | Årene, motorlyd, røyk og skum: høyst to `fx.set` per båt, 10 båter samtidig. |
 | `src/lights.lua` | Lanternene: `_off`-blokker, og ett `fx.set`-lys per båt (høyst 12; med effects.lua blir det 32, grensen for en addon). |
@@ -30,6 +31,11 @@
 - Tunge blokker høyt oppe gir slagside: styrehuset har `THIN` tetthet, og vanlig glass (2500 kg) ga 5 graders krenging.
 - Maskinrommet er bekmørkt uten lampe; malen har en tent lanterne der.
 
-**Ikke laget ennå:** seil, helt egne skrog bygd av spilleren, vekt av det som ligger i kister, strøm i elver.
+- Et eget skrog beholder retningen det ble bygd i, så baugen er ikke alltid lokal +x. Bruk `S.bow(g)` (grader fra verdenen, i radianer) og `kind.heading`, aldri `g.yaw` alene. Slå opp båttypen med `S.get(id)`, ikke `B.KINDS[g.tag]`.
+- `helm` har fire dreininger: grunnstillingen peker mot sør (+z), og malene bruker `helm_re`. Sammenlign med `B.turned(id)`.
+- Hva som er grunn og ikke skrog, avgjøres av `stop()` i `own.lua`: kategorien `natural` (ikke det som hugges med øks), alt som graves med spade, og beddingen.
+- C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
+
+**Ikke laget ennå:** seil, årer på egne skrog, vekt av det som ligger i kister.
 
 **Teksturer:** plassholdere, 16x16, `textures/nordic_boats/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures». `tools/lag_effekter.py <terranovix>` lager årene (`oars.glb` med animasjonen `row`) og motorlyden med kode.

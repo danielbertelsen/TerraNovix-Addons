@@ -2,15 +2,15 @@
   "format": 1,
   "id": "nordic_recipes",
   "name": "Nordic Recipes",
-  "version": "0.2.0",
-  "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it.",
-  "api": "1.230",
+  "version": "0.3.0",
+  "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it, with drops from blocks and animals. Save favourites, and Shift-click a recipe to put its ingredients in the crafting grid.",
+  "api": "1.232",
   "category": "tools",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
-  "requires": [ "ui_catalog", "ui_dock", "addon_keys", "key_item_context", "ui_recipe" ],
-  "permissions": [ "players.items" ],
+  "requires": [ "ui_catalog", "ui_dock", "addon_keys", "key_item_context", "ui_recipe", "extensions", "ui_fill_recipe", "ui_recipe_free", "catalog_drops", "addon_data" ],
+  "permissions": [ "players.items", "data.store" ],
   "settings": [
     { "id": "cell", "type": "slider", "min": 24, "max": 64, "step": 4, "int": true, "default": 32 }
   ]

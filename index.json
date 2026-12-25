@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T23:18:49Z",
+  "generated": "2026-12-25T23:25:22Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -509,9 +509,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 7607,
+      "size": 7739,
       "url": "releases/nordic_recipes/nordic_recipes-0.3.0.zip",
-      "sha256": "1e4c8c5040bf473eb90a2d884fdf9fb3c3b5fb09922ace63d18c33449f42a254",
+      "sha256": "00ce023a5f9026ca085c46989f1701fcd664616defd0bc4c78d5fbbad194c5b0",
       "validated_api": "1.232",
       "versions": [
         "0.1.0",

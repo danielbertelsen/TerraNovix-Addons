@@ -47,7 +47,7 @@ local function show(player)
   if pages > 1 then -- over oppskriftene, så blaingen ikke rulles ut av syne
     widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
     widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }
-    widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.page", args = { page = s.page, pages = pages } }
+    widgets[#widgets + 1] = { type = "label", inline = true, text = "nordic_recipes.page", args = { page = s.page, pages = pages } }
   end
   if #s.list == 0 then
     widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.none_" .. s.mode }

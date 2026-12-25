@@ -53,9 +53,7 @@ func _main() -> void:
 	var cat: Dictionary = load("res://scripts/game_catalog.gd").build(items, bi, null)
 	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
 	cat["mobs"] = [{ "id": "base:cow", "mod": "base", "type": "passive", "tags": [], "disabled": false, "drops": [{ "item": "base:leather", "chance": 1.0, "min": 1, "max": 2 }] }]
-	for it in cat["items"]:
-		if it["id"] == "base:birch_planks":
-			it["disabled"] = true # en avslått gjenstand skal aldri vises, heller ikke som valg i en merkelapp
+	cat["items"] = cat["items"].filter(func(it): return it["id"] != "base:birch_planks") # en avslått gjenstand står ikke i lista, og skal aldri vises
 	host.set_catalog(cat) # listene over alt som finnes, som i spillet, pluss en malm og et dyr som slipper noe
 	world.set_mod_host(host)
 	world.host = true

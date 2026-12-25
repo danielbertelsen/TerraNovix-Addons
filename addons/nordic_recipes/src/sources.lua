@@ -11,14 +11,15 @@ tnx.register_extension_point({ id = "nordic_recipes:machine_views",
   description = "Hvor plassene står når en maskins oppskrifter vises: id = maskinen, slots = { [buffer] = { x, y } }, arrow = { x, y }",
   fields = { slots = "table", arrow = "table" } })
 
-local machine_block, disabled, views, eggs -- lest første gang de trengs
+local machine_block, known, views, eggs -- lest første gang de trengs
 local members = {} -- #merkelapp -> gjenstandene som er med og ikke er slått av (ett oppslag i spillet tar over 100 ms)
 
 local function load_lists()
-  if disabled then return end
-  disabled, eggs, machine_block, views = {}, {}, {}, {}
-  for _, it in ipairs(tnx.items.list()) do
-    if it.disabled then disabled[it.id] = true end
+  if known then return end
+  known, eggs, machine_block, views = {}, {}, {}, {}
+  -- En avslått gjenstand står ikke i lista i det hele tatt. shortcut: lista har tak på 4096, flere gjenstander enn det trenger blaing i core.
+  for _, it in ipairs(tnx.items.list({ max = 4096 })) do
+    if not it.disabled then known[it.id] = true end
     if it.id:sub(-4) == "_egg" then eggs[it.id:sub(1, -5)] = it.id end
   end
   for _, m in ipairs(tnx.machines.types()) do machine_block[m.id] = m.block end
@@ -29,7 +30,7 @@ end
 local function members_of(tag)
   if not members[tag] then
     local list = {}
-    for _, it in ipairs(tnx.items.list({ tag = tag })) do
+    for _, it in ipairs(tnx.items.list({ tag = tag, max = 4096 })) do
       if #list < 32 and not it.disabled then list[#list + 1] = it.id end
     end
     members[tag] = list
@@ -37,14 +38,14 @@ local function members_of(tag)
   return members[tag]
 end
 
--- Tar avslåtte gjenstander ut av valgene på en plass (`items`). Gir false når plassen selv er slått av eller står uten valg.
+-- Tar avslåtte gjenstander ut av valgene på en plass (`items`): de spillet ikke lister. Gir false når plassen står uten valg.
+-- Selve `item` sjekkes ikke mot lista: en buffer i en maskin kan være en væske eller noe annet enn en gjenstand.
 local function clean(s)
   if not s.item then return true end -- en tom rute
-  if disabled[s.item] then return false end
   if type(s.items) == "table" then
     local keep = {}
     for _, id in ipairs(s.items) do
-      if not disabled[id] and #keep < 32 then keep[#keep + 1] = id end
+      if known[id] and #keep < 32 then keep[#keep + 1] = id end
     end
     s.items = keep
     if #keep == 0 and s.item:sub(1, 1) == "#" then return false end

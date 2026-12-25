@@ -35,8 +35,8 @@ tnx.on("mob_used", function(e)
 end)
 
 -- Motoren styrer reinen selv fra tastene og blikket (drive, API 1.186): fram dit rytteren ser, til siden, løp med sprint.
--- H (kan endres under Kontroller) får dyret til å grynte.
-tnx.register_key({ id = "grunt", key = "H", text = "mod.nordic_animals.key_grunt" })
+-- Y (kan endres under Kontroller) får dyret til å grynte. H er spisetasten i core.
+tnx.register_key({ id = "grunt", key = "Y", text = "mod.nordic_animals.key_grunt" })
 tnx.on("key_pressed", function(e)
     if e.key ~= "grunt" then return end
     local seat = tnx.seats.get("player:" .. e.player)

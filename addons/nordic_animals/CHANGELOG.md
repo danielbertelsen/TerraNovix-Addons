@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.9.2
+- **Rettet:** du kunne ikke spise med H når Nordic Animals var på, fordi grynt-tasten til reinen også var H og tok trykket. Reinen grynter nå med Y (kan endres under Kontroller).
+
 ## 0.9.1
 - **Rettet:** en hund som jaget et dyr mer enn 32 blokker bort fra deg, ble stående der. Nå kommer den tilbake til deg etter jakta.
 

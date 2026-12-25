@@ -56,9 +56,10 @@ function N.step(ref, n, dt, in_bed)
   tnx.needs.add(ref, N.HEAT, t > HOT and -(t - HOT) * 0.1 * dt or t <= COOL and 1.5 * dt or 0)
 end
 
--- Cold, wet or too warm: they want to be under their own roof.
+-- Freezing or too warm: they want to be under their own roof. Wet alone does not send them home (nobody would work in rain),
+-- but a soaked citizen freezes twice as fast.
 function N.wants_home(ref)
-  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.WET) or N.low(ref, N.HEAT))
+  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.HEAT))
 end
 
 return N

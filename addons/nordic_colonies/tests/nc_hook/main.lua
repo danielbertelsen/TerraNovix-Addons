@@ -11,20 +11,24 @@ tnx.on("block_changed", function(e)
 end)
 tnx.on("world_started", function() tnx.timers.every(1, "nc_hook:cold") end)
 tnx.on("timer", function(e) if e.name == "nc_hook:cold" and cold then each("cold", 5) end end)
--- The build test: what the builder lacks is put in the last chest that was set down, so that it must fetch it there.
-local chest
-tnx.on("block_changed", function(e) if e.new:sub(1, 10) == "base:chest" then chest = { e.x, e.y, e.z } end end)
+-- The build test: what the builder lacks is put in the chests that were set down, so that it must fetch it there.
+local chests = {}
+tnx.on("block_changed", function(e) if e.new:sub(1, 10) == "base:chest" and e.player ~= 0 then chests[#chests + 1] = { e.x, e.y, e.z } end end)
 tnx.on("npc_needs_material", function(e)
-  if not chest then return end
+  local as = { as = "player:" .. tnx.players.list()[1].id }
   for item, n in pairs(e.missing or {}) do
-    local have = tnx.containers.count(chest[1], chest[2], chest[3], item)
-    if (have.count or 0) < n then
-      local r = tnx.containers.insert(chest[1], chest[2], chest[3], item, n - (have.count or 0), { as = "player:" .. tnx.players.list()[1].id })
-      print("nc_hook: " .. item .. " x" .. n .. " ok=" .. tostring(r.ok) .. " left=" .. tostring(r.left))
+    local lack = n
+    for _, c in ipairs(chests) do lack = lack - (tnx.containers.count(c[1], c[2], c[3], item).count or 0) end
+    for _, c in ipairs(chests) do
+      if lack > 0 then lack = tnx.containers.insert(c[1], c[2], c[3], item, lack, as).left or 0 end
     end
   end
 end)
 tnx.on("job_posted", function(e) print("nc_hook: job " .. tostring(e.job) .. " " .. tostring(e.board) .. " " .. tostring(e.kind)) end)
 tnx.on("job_claimed", function(e) print("nc_hook: claimed " .. tostring(e.job) .. " " .. tostring(e.worker)) end)
-tnx.on("job_released", function(e) print("nc_hook: released " .. tostring(e.job) .. " " .. tostring(e.reason)) end)
+tnx.on("job_released", function(e)
+  local s = ""
+  for k, v in pairs(tnx.needs.list(e.worker) or {}) do s = s .. " " .. k:sub(17) .. "=" .. math.floor(v) end
+  print("nc_hook: released " .. tostring(e.job) .. " " .. tostring(e.reason) .. s .. " hour=" .. tostring(tnx.calendar.get().hour))
+end)
 tnx.on("job_done", function(e) print("nc_hook: done " .. tostring(e.job) .. " left " .. tostring(e.left)) end)

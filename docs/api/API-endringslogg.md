@@ -7,6 +7,8 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 ## 1.230 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
 - **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
 - Plassene har gjenstanden under musa, så taster med `context = "item"` (punkt 627) virker på dem.
+- `recipes.get` og `recipes.list` gir `station_block`, blokka som er stasjonen (`base:crafting_table` for `base:workbench`), så en viser får bilde av stasjonen også for stasjoner fra addons.
+- Sidepaneler (punkt 626) blir aldri bredere enn plassen: linjer brytes, og for høyt innhold blar. Rettet etter PC-test: panelet til venstre dekket inventaret i kreativ.
 - Punkt 628 (felles oppskriftsregister) trengs ikke: oppslagene finnes allerede, og en egen oppskriftstype er bare data i dette elementet.
 - Fjerde del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_recipe_test.cpp`, `game/tools/test_addon_recipe.gd`.
 - Egenskaper: `ui_recipe`.

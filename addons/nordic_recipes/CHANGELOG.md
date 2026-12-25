@@ -2,7 +2,7 @@
 
 ## 0.2.0
 - Oppskrifter: R over en gjenstand (i lista, inventaret, en kiste eller en oppskrift) viser det som lager den, U det den brukes i. I overlevelse gjør venstre- og høyreklikk i lista det samme.
-- Oppskriftene står i et panel til venstre for inventaret, tegnet slik benken, ovnen eller maskinen viser dem. Håndverk og ovn først, så maskinoppskrifter fra alle addoner. To per side.
+- Oppskriftene står i et panel til venstre for inventaret, tegnet slik benken, ovnen eller maskinen viser dem. Håndverk og ovn først, så maskinoppskrifter fra alle addoner. Seks per side, og panelet blar når de ikke får plass.
 - Et klikk på en plass i en oppskrift går videre til den gjenstanden (høyreklikk: det den brukes i).
 - Trenger core med punkt 627 og 629.
 

@@ -1,7 +1,7 @@
 -- Oppskriftene til en gjenstand, vist i et sidepanel til venstre for inventaret (Nordic Recipes 0.2).
 -- Spillet tegner hver oppskrift selv (elementet «recipe»); her hentes oppskriftene og gjøres om til det elementet.
 -- R over en gjenstand viser det som lager den, U det den brukes i. Et klikk på en plass i en oppskrift går videre til den gjenstanden.
-local PER_PAGE = 2
+local PER_PAGE = 6 -- panelet blar når de ikke får plass i høyden
 local state = {}  -- spiller -> { item, mode = "makes"/"uses", page, list = { element, ... } }
 local machine_block -- maskin-id -> blokka, lest første gang
 
@@ -18,7 +18,7 @@ local function crafting_widget(r)
   local w = { type = "recipe", layout = r.type == "smelting" and "furnace" or "grid", inputs = {},
     outputs = { { item = r.result.item, count = r.result.count } } }
   if r.time and r.time > 0 then w.time = r.time end
-  if r.station == "furnace" then w.station = "base:furnace" elseif r.station and r.station ~= "hand" then w.station = r.station end
+  if r.station == "furnace" then w.station = "base:furnace" else w.station = r.station_block end -- blokka som er stasjonen
   local by_item = {}
   for _, ing in ipairs(r.ingredients) do by_item[ing.item] = ing end
   if r.type == "shaped" then
@@ -84,6 +84,11 @@ local function show(player)
     { type = "button", id = "makes", text = "nordic_recipes.makes", inline = true, enabled = s.mode ~= "makes" },
     { type = "button", id = "uses", text = "nordic_recipes.uses", inline = true, enabled = s.mode ~= "uses" },
   }
+  if pages > 1 then -- over oppskriftene, så blaingen ikke rulles ut av syne
+    widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
+    widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.page", args = { page = s.page, pages = pages }, inline = true }
+    widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }
+  end
   if #s.list == 0 then
     widgets[#widgets + 1] = { type = "label", text = s.mode == "makes" and "nordic_recipes.none_makes" or "nordic_recipes.none_uses" }
   end
@@ -91,11 +96,6 @@ local function show(player)
     local w = s.list[i]
     w.id = "r" .. i
     widgets[#widgets + 1] = w
-  end
-  if pages > 1 then
-    widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
-    widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.page", args = { page = s.page, pages = pages }, inline = true }
-    widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }
   end
   tnx.ui.open(player, "recipes", { title = "nordic_recipes.recipes", side = "left", dock = true, widgets = widgets })
 end

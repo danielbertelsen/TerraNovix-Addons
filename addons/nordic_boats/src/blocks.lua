@@ -1,6 +1,6 @@
 -- Blokkene skrogene er laget av, og malene. En båt har baugen mot +x, så rad 1 er venstre side sett forover.
 local M = "nordic_boats:"
-local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", PUMP = M .. "bilge_pump",
+local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", SLIP = M .. "slip", PUMP = M .. "bilge_pump",
   LAMPS = { M .. "lantern", M .. "lantern_red", M .. "lantern_green" } }
 
 local function block(id, tex, boxes, extra)
@@ -42,11 +42,14 @@ for i = 0, 3 do bow[i + 1] = { 0.75 - i * 0.25, R1, i * 0.25, 1 - i * 0.25, R2, 
 for i = 0, 3 do bow[i + 5] = { 0.75 - i * 0.25, 0, i * 0.25, 1 - i * 0.25, 0.12, (i + 1) * 0.25 } end
 block("rail_bow", "rail", bow, RAIL)
 block("mast", "rail", { { 0.42, 0, 0.42, 0.58, 1, 0.58 } }, { density = LIGHT })
--- Rorstanden: pulten og rattet står alltid mot baugen, for det er bare én vei en båt har fram.
-block("helm", "helm", { { 0.7, 0, 0.1, 1, 0.9, 0.9 }, { 0.62, 0.55, 0.3, 0.7, 0.95, 0.7 } }, { interact = "mod", textures = { all = M .. "deck", west = M .. "helm" } })
+-- Rorstanden: pulten og rattet står mot baugen, også i en båt spilleren har bygd selv (own.lua). I malene er det `helm_re`.
+block("helm", "helm", { { 0.1, 0, 0.7, 0.9, 0.9, 1 }, { 0.3, 0.55, 0.62, 0.7, 0.95, 0.7 } }, { rotates = true, place = "face_away", interact = "mod", textures = { all = M .. "deck", back = M .. "helm" } })
 block("engine", "engine", { { 0.05, 0, 0.15, 0.95, 0.6, 0.85 }, { 0.2, 0.6, 0.25, 0.8, 0.8, 0.75 }, { 0.05, 0.6, 0.4, 0.15, 1, 0.6 } }, { sound = "metal", color = "#c08a30", density = 4500 })
 block("fuel_box", "fuel_box", nil, { sound = "metal", color = "#4a4e56", storage = { slots = 9 } })
 block("bilge_pump", "bilge_pump", { { 0.25, 0, 0.25, 0.75, 0.6, 0.75 }, { 0.45, 0.6, 0.45, 0.55, 0.95, 0.55 }, { 0.2, 0.88, 0.45, 0.8, 0.96, 0.55 } }, { sound = "metal", color = "#6a7078", interact = "mod" })
+
+-- Beddingen båten bygges på: den blir aldri med i skroget.
+block("slip", "row_wood", { { 0, 0, 0.1, 1, 1, 0.35 }, { 0, 0, 0.65, 1, 1, 0.9 }, { 0.35, 0.3, 0, 0.65, 0.7, 1 } })
 
 -- Styrehuset, og lanternene. En lanterne er tent eller slukket (`_off`): et klikk på én bytter alle om bord (lights.lua).
 local THIN = 150 -- tynne vegger, så båten ikke blir tung i toppen og krenger
@@ -63,7 +66,7 @@ end
 local ROW = { f = "row_floor", s = "row_side", n = "row_side_rn", a = "row_corner", b = "row_corner_rw", c = "row_corner_rn", d = "row_corner_re",
   e = "row_end_rw", E = "row_end_re", t = "thwart", u = "thwart_side", U = "thwart_side_rn" }
 local MOTOR = { h = "hull", b = "hull_corner_rw", c = "hull_corner_rn", s = "rail", n = "rail_rn", w = "rail_rw", e = "rail_re",
-  k = "rail_end", K = "rail_end_rw", y = "rail_bow_rw", x = "rail_bow_rn", m = "mast", H = "helm", M = "engine", F = "fuel_box", P = "bilge_pump",
+  k = "rail_end", K = "rail_end_rw", y = "rail_bow_rw", x = "rail_bow_rn", m = "mast", H = "helm_re", M = "engine", F = "fuel_box", P = "bilge_pump",
   C = "cabin", G = "cabin_window", L = "base:ladder_e", l = "base:ladder_w", O = "lantern", W = "lantern_off", R = "lantern_red_off", N = "lantern_green_off" }
 
 -- spot: der den som går om bord, havner. rim: ripa over bunnen. draft: hvor dypt tom båt ligger (bare til utsettingen).
@@ -103,6 +106,7 @@ B.KINDS = {
 }
 B.NAMES = { "rowboat", "motorboat", "cutter", "barge" }
 -- En lanterne teller likt om den er tent eller slukket.
+function B.turned(id) return (id:gsub("_r[wne]$", "")) end -- uten dreiningen
 function B.plain(id) return (id:gsub("_off$", "")) end
 for _, name in ipairs(B.NAMES) do
   local kind, palette = B.KINDS[name], {}

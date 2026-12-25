@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 232
+  "minor": 234
  },
  "functions": {
   "register_animation": {
@@ -2865,6 +2865,11 @@
    "run": true,
    "signature": "subgrids.assemble(x1, y1, z1, x2, y2, z2 [, tag])"
   },
+  "subgrids.assemble_connected": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.assemble_connected(x, y, z [, { stop, tag, check }])"
+  },
   "subgrids.spawn": {
    "register": false,
    "run": true,
@@ -2918,7 +2923,7 @@
   "subgrids.body": {
    "register": false,
    "run": true,
-   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground } | false)"
+   "signature": "subgrids.body(id, { mass, drag, angular_drag, friction, buoyancy, gravity, follow_ground, current } | false)"
   },
   "subgrids.pump": {
    "register": false,
@@ -3754,6 +3759,7 @@
   "block_gloss",
   "bus",
   "catalog_drops",
+  "connected_hull",
   "formed_clip_states",
   "fx_screen_shapes",
   "io_catalog",
@@ -3777,6 +3783,7 @@
   "ui_nodes",
   "ui_recipe",
   "ui_recipe_free",
+  "water_current",
   "wireless_bus"
  ],
  "permissions": [
@@ -3805,6 +3812,7 @@
   "build.place": "world.edit",
   "world.move_region": "world.edit",
   "subgrids.assemble": "world.edit",
+  "subgrids.assemble_connected": "world.edit",
   "subgrids.spawn": "world.edit",
   "subgrids.disassemble": "world.edit",
   "subgrids.move_to": "world.edit",

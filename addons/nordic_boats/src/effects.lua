@@ -5,7 +5,7 @@ local BOATS = 10 -- en addon har 32 effekter, og lights.lua bruker 12
 local shown = {} -- båt -> true
 local count = 0
 
-function E.show(id, t, v, g)
+function E.show(id, t, v, g, kind)
   if not shown[id] then
     if count >= BOATS then return end
     shown[id], count = true, count + 1
@@ -24,7 +24,8 @@ function E.show(id, t, v, g)
     tnx.fx.set("a" .. id, engine, def)
   end
   if part > 0.1 then
-    tnx.fx.set("b" .. id, { x = 0, y = 1, z = g.size.z // 2, frame = id }, { range = 80, effect = "foam", rate = 2 + 6 * part, amount = 4 + math.floor(10 * part), offset = { x = -1, y = -0.1 } })
+    local c, s, x, z = math.cos(math.rad(kind.heading or 0)), math.sin(math.rad(kind.heading or 0)), g.size.x / 2, g.size.z / 2 -- midt på hekken
+    tnx.fx.set("b" .. id, { x = math.floor(x - c * (x - 0.5)), y = math.floor(kind.draft), z = math.floor(z + s * (z - 0.5)), frame = id }, { range = 80, effect = "foam", rate = 2 + 6 * part, amount = 4 + math.floor(10 * part), offset = { x = -c, y = -0.1, z = s } })
   else
     tnx.fx.remove("b" .. id)
   end

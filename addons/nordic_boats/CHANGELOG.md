@@ -1,5 +1,13 @@
 # Nordic Boats
 
+## 0.3.0
+Krever core med `water_current` og `connected_hull`.
+- **Bygg din egen båt:** bygg et skrog av hvilke blokker du vil, i vannet eller rett over det, på den nye blokka **bedding** (bedding, jord og stein blir aldri med i båten). Sett et ratt om bord; baugen er dit rattet peker. Høyreklikk rattet: du får vite hvor stort og tungt skroget er, hvor dypt det blir liggende, og om det synker. Klikk en gang til for å sjøsette. Beddingen ryddes og du får den igjen.
+- Med motor og brenselkasse om bord styres den som motorbåten. Flere motorer gir mer fart, og et langt skrog svinger tregere. Tau, lanterner, lensing, last og lekkasje virker som på de andre båtene. Tofter er for passasjerer.
+- **Bygg om:** båtshaken gjør din egen båt til blokker igjen der den ligger. Bygg videre og sjøsett på nytt.
+- **Elvestrøm:** en båt i en elv driver med strømmen, også mens du kjører. En fortøyd båt ligger stille.
+- Rattet kan snus når du setter det.
+
 ## 0.2.1
 Krever core med `steady_push` (API 1.223).
 - Årer, motor og ror dytter nå med ekte krefter i kjernen (`subgrids.push`). Farten er den samme ved alle bildefrekvenser.

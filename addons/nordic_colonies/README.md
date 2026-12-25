@@ -14,13 +14,16 @@ Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598)
 ## Versjon 0.2.0: behov
 Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, de andre plagene sender dem hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
 
+## Versjon 0.3.0: byggmester og lager
+Lag en **byggeplass** (2 planker + 2 pinner på arbeidsbenken gir 2), sett den der døra til bygget skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg. Den første ledige innbyggeren blir byggmester, og kolonien får én byggmester til for hver byggmesterhytte. Byggmesteren henter materialene fra kistene på koloniens land (alle kistene er lager), rydder tomta og legger grunnmur av kuppelstein der bakken mangler. Fanen Bygg i rådhuset viser nivået og hva som mangler, og et trykk på et bygg bestiller neste nivå. Byggmesteren arbeider bare mens en spiller er i nærheten. En bestilling kan ikke avbrytes ennå.
+
 ## For andre addons
 En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
 
 | Register | Felt |
 |---|---|
 | `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
-| `nordic_colonies:building` | `levels` (strukturene, laveste nivå først), `name_key` |
+| `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
 | `nordic_colonies:food` | `item`, `food` (0 til 100) |
 | `nordic_colonies:clothing` | `item`, `warmth` (grader) |
 

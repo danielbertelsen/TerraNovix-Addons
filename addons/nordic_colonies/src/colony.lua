@@ -13,7 +13,7 @@ function C.load()
   for _, k in ipairs(tnx.data.keys()) do
     local c = k:sub(1, 7) == "colony:" and tnx.data.get(k)
     if c then
-      c.beds, c.chests, c.people = c.beds or {}, c.chests or {}, c.people or {}
+      c.beds, c.chests, c.people, c.buildings = c.beds or {}, c.chests or {}, c.people or {}, c.buildings or {}
       all[c.id] = c
     end
   end
@@ -56,7 +56,7 @@ end
 local function found(e)
   local id = (tnx.data.get("next") or 0) + 1
   tnx.data.set("next", id)
-  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, serial = 0 }
+  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, buildings = {}, serial = 0 }
   c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" },
     from = { x = e.x - RADIUS, y = e.y - DOWN, z = e.z - RADIUS }, to = { x = e.x + RADIUS, y = e.y + UP, z = e.z + RADIUS } })
   all[id] = c
@@ -98,11 +98,13 @@ tnx.on("block_changed", function(e)
     if is(e.new) and not is(e.old) then
       c[list][#c[list] + 1] = key
       C.save(c)
+      if list == "chests" and C.on_chest then C.on_chest(c, key, true) end
     elseif is(e.old) and not is(e.new) then
       for i, b in ipairs(c[list]) do
         if b == key then table.remove(c[list], i) break end
       end
       C.save(c)
+      if list == "chests" and C.on_chest then C.on_chest(c, key, false) end
     end
   end
 end)

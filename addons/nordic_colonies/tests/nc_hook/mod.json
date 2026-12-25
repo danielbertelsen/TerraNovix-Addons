@@ -8,6 +8,12 @@
   "category": "gameplay",
   "runtime": "lua",
   "main": "main.lua",
-  "permissions": ["entities.edit"],
-  "depends": ["base", "nordic_colonies"]
+  "permissions": [
+    "entities.edit",
+    "world.edit"
+  ],
+  "depends": [
+    "base",
+    "nordic_colonies"
+  ]
 }

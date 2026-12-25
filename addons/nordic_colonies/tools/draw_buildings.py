@@ -131,7 +131,7 @@ def farm(lvl):
     h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:grain_sack"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay")
     x0, x1, z0, z1 = w + 2, w + 3 + 2 * lvl, 0, 2 + 2 * lvl  # the field beside the hut, fenced, with water in the middle
     hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
-    h.box(x0, x1, 0, 0, z0, z1, "farmland"), h.box(x0, x1, 1, 1, z0, z1, "wheat_3")
+    h.box(x0, x1, 0, 0, z0, z1, "farmland"), h.box(x0, x1, 1, 1, z0, z1, AIR)  # the farmer sows: a builder cannot carry grown wheat
     h.put((x0 + x1) // 2, 0, (z0 + z1) // 2, "water"), h.put((x0 + x1) // 2, 1, (z0 + z1) // 2, AIR)
     for x in range(x0 - 1, x1 + 2):
         for z in range(z0 - 1, z1 + 2):

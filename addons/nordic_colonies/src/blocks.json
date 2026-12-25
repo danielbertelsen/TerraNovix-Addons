@@ -1,6 +1,8 @@
 {
   "blocks": [
     { "id": "nordic_colonies:townhall", "color": "#8a5a32", "hardness": 2.5, "tool": "axe", "sound": "wood", "category": "mechanics",
-      "textures": { "top": "base:crafting_table_top", "side": "base:planks_dark", "bottom": "base:planks_dark" } }
+      "textures": { "top": "base:crafting_table_top", "side": "base:planks_dark", "bottom": "base:planks_dark" } },
+    { "id": "nordic_colonies:site", "color": "#c9a45a", "hardness": 0.5, "tool": "axe", "sound": "wood", "category": "mechanics",
+      "textures": { "all": "base:planks_pale" } }
   ]
 }

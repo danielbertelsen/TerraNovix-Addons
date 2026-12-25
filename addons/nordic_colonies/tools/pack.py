@@ -33,6 +33,13 @@ def main():
         check(f.stem, ss[0])
         out.append(ss[0])
     Path(sys.argv[1]).write_text(json.dumps({"structures": out}, ensure_ascii=False) + "\n", encoding="utf-8")
+    # plans.lua beside it: how far the door lies in front of the anchor, so that a building site can stand where the door will be
+    rows = []
+    for st in out:
+        door = next(m["at"] for m in st["markers"] if m["type"] == "entrance")
+        assert door[0] == st["anchor"][0] and door[1] == st["anchor"][1], st["id"] + ": the entrance must lie straight in front of the anchor"
+        rows.append('  ["%s"] = %d,' % (st["id"], door[2] - st["anchor"][2]))
+    Path(sys.argv[1]).with_name("plans.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
     print("%d structures -> %s" % (len(out), sys.argv[1]))
 
 

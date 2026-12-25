@@ -1,5 +1,13 @@
 # Endringer
 
+## 0.3.0
+- Byggeplass (ny blokk): sett den der døra skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg.
+- Én innbygger blir byggmester (én til for hver byggmesterhytte). Byggmesteren rydder tomta, legger grunnmur der bakken mangler, henter materialene fra kistene på koloniens land og bærer overskuddet tilbake.
+- Rådhuset viser byggene med nivå og hva byggmesteren mangler. Et trykk på et bygg bestiller neste nivå, og bare forskjellen bygges.
+- Bygg fra andre addons (registeret `nordic_colonies:building`) kan bestilles på samme måte.
+- Gårdene har ikke lenger ferdig hvete i åkeren (bonden sår selv).
+- Krever egenskapene `npc_build_options` og `job_build_fetch` i spillet.
+
 ## 0.2.0
 - Innbyggerne har behov: sult og søvn alltid, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (standard på).
 - Sultne innbyggere går til ei kiste på koloniens land og spiser (brød, kjøtt, epler, bær, melk, og mat andre addons har lagt i registeret `nordic_colonies:food`). Finner de ingenting på ti minutter, forlater de kolonien.

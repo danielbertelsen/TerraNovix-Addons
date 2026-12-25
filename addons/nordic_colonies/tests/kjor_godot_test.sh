@@ -25,6 +25,6 @@ if [ -n "${2:-}" ]; then
   EXTRA=(--bilder "$(cd "$2" && pwd)")
 fi
 LOG="${LOG:-$HOME/logg.txt}"
-timeout "${TID:-900}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/${TEST:-nc_spill_test.gd}" -- --innstillingsfil user://nc.cfg --strukturer "$HERE/../structures" "${EXTRA[@]}" 2>&1 |
+timeout "${TID:-900}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/${TEST:-nc_spill_test.gd}" -- --intern-server --innstillingsfil user://nc.cfg --strukturer "$HERE/../structures" "${EXTRA[@]}" 2>&1 |
   tee "$LOG" | grep -E "^  (ok|FEIL|[a-zæøå])|ALT OK|FEIL$|SCRIPT ERROR|\[mod nordic_c" || true
 ! grep -qE "FEIL|SCRIPT ERROR|nordic_colonies.*(error|feil)" "$LOG" && grep -q "ALT OK" "$LOG"

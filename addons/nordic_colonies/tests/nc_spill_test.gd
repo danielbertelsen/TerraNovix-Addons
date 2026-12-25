@@ -6,6 +6,8 @@ var out := ""
 var main
 var world
 var said: Array = []
+var npcs
+var NpcBuild
 
 
 func _initialize() -> void:
@@ -78,6 +80,18 @@ func _start() -> void:
 		await _until(func() -> bool: return not said.is_empty(), 60.0)
 		for k in 20:
 			await process_frame
+		if npcs == null:
+			npcs = main._host.game.entities.npcs
+			NpcBuild = load("res://scripts/npc_build.gd")
+		# the builder must be able to build it from what a player can have: every block costs an item that exists (the game's own rule)
+		var odd := []
+		for key in def["palette"].values():
+			var info = npcs.blocks.get_info(world.find_block(key))
+			var item: String = NpcBuild.item_of(npcs, info, key)
+			var as_block: int = world.find_block(item)
+			if item != "" and (not npcs.items.has_item(item) or (as_block > 0 and not npcs.blocks.get_info(as_block).placeable)) and not item in odd:
+				odd.append(item)
+		check("%s: alle blokkene koster en gjenstand spilleren kan ha %s" % [name, str(odd) if not odd.is_empty() else ""], odd.is_empty())
 		var a: Array = def["anchor"]
 		var cells := 0
 		var wrong := {}

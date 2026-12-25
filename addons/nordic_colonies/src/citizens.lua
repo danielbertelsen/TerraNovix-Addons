@@ -4,6 +4,7 @@ local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
 local needs = require("needs")
+local buildings = require("buildings")
 local Z = {}
 
 local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
@@ -17,9 +18,10 @@ local NAMES = {
   f = { "Alma", "Astrid", "Aud", "Dagny", "Embla", "Frida", "Gerd", "Gudrun", "Hedda", "Hilde", "Ingrid", "Kari", "Liv", "Ragnhild", "Randi", "Sigrid", "Solveig", "Tora", "Turid", "Unni" },
 }
 
-local GO, AROUND = P .. "go", P .. "around"
+local GO, AROUND, WORK = P .. "go", P .. "around", P .. "work"
 tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "go", when = { { memory = GO } }, act = { go = { memory = GO }, reach = 1.5 } },
+  { goal = P .. "work", when = { { memory = WORK } }, act = { work = buildings.BOARD } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
@@ -93,6 +95,15 @@ local function tick()
   for _, c in pairs(colony.all()) do
     move_in(c)
     local food, gone = nil, {} -- nil: not looked yet, false: nothing to eat
+    local orders, builders = false, 0
+    for _, b in ipairs(c.buildings) do orders = orders or b.job ~= nil end
+    for _, who in ipairs(c.people) do builders = builders + (who.job == "builder" and 1 or 0) end
+    for _, who in ipairs(c.people) do -- the first without work becomes a builder when there is something to build
+      if orders and builders < buildings.builders(c) and not who.job then
+        who.job, builders = "builder", builders + 1
+        colony.save(c)
+      end
+    end
     local away = math.huge
     for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
     for i, who in ipairs(c.people) do
@@ -111,6 +122,12 @@ local function tick()
             l.ready = true
             tnx.goals.assign(ref, P .. "life")
             needs.give(ref, who)
+            tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
+          end
+          if who.job == "builder" and not l.builder then -- may build, break and open chests on the guarded land, and takes orders from the board
+            l.builder = true
+            tnx.areas.set_role(c.area, ref, "member")
+            tnx.jobs.join(ref, buildings.BOARD)
           end
           local bed = bed_of(c, i)
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
@@ -136,18 +153,17 @@ local function tick()
               if who.starved > STARVE then gone[#gone + 1] = { id = id, n = who.n } end
             end
           end
-          if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then state = "home" end
+          if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then
+            state = "home"
+          elseif state == "out" and who.job == "builder" and orders then
+            state = "work"
+          end
           local chest = state == "eat" and food.x .. "," .. food.z or nil
           if l.state ~= state or l.chest ~= chest then
             l.state, l.chest = state, chest
-            if state == "eat" then
-              tnx.memory.remember(ref, GO, food.at)
-            elseif state == "home" then
-              tnx.memory.remember(ref, GO, bed)
-            else
-              tnx.memory.forget(ref, GO)
-              tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
-            end
+            local go = state == "eat" and food.at or state == "home" and bed
+            if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
+            if state == "work" then tnx.memory.remember(ref, WORK, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK) end
           end
         end
       end
@@ -172,6 +188,7 @@ end
 tnx.on("timer", function(e) if e.name == P .. "tick" then tick() end end)
 
 colony.on_removed = function(c)
+  buildings.forget(c)
   for id, l in pairs(live) do
     if l.colony == c.id then drop(id) end
   end

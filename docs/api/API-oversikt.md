@@ -76,6 +76,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Regler per verden og `rules.set` mens spillet går, væskefysikk per verden, private og offentlige verdener | [[docs/Regler-per-verden\|Regler per verden]] | 1.137 | `world_rules_per_world`, `rules_set`, `world_fluids`, `world_areas` | F05, F07, A22, A23 |
 | Oppskrifter med tilstand (kvalitet, renhet) inn og ut, og sjanse på produkter og biprodukter | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.136 | `recipe_quality`, `recipe_chance` | |
 | Tekstfelt over flere linjer (editor med like brede tegn) og tegneflate med former, klikk og drag i vinduer | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.135 | `ui_text_lines`, `ui_canvas` | F57, A14 |
+| Nodeeditor i vinduer (funksjonsblokkskjema): noder, porter, ledninger, verdier live | [[docs/Nodeeditor\|Nodeeditor]] | punkt 592 | `ui_nodes` | F57, A14 |
 | Endre blokker og dyr fra andre (`modify_block`, `modify_mob`), prioritet mellom addons, lister over alt som finnes, merkelapper på dyr og væsker, områdehendelser for dyr | [[docs/Endre-innhold\|Endre innhold]] | 1.134 | `modify_block`, `modify_mob`, `content_lists`, `mod_priority`, `mob_tags`, `fluid_tags`, `area_mobs` | |
 | Nett-hendelser (delt, sammenslått, overbelastet), trådløst mellom verdener, viskositet og kompressibilitet i væsker, lekkende rør | [[docs/Energi-og-nett\|Energi og nett]], [[docs/Væsker-og-gass\|Væsker og gass]] | 1.133 | `grid_events`, `wireless_worlds`, `fluid_viscosity`, `pipe_leaks` | |
 | Lyd gjennom vegger (`muffle` på blokker, `sound.muffle`) og tonehøyde (`pitch` i `play_sound` og effekter) | [[docs/Lyd-demping-og-tonehoyde\|Lyd gjennom vegger og tonehøyde]] | 1.132 | `sound_muffle`, `sound_pitch` | F56, A08 |
@@ -99,6 +100,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
+| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus` | F46, A14 |
 | Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105, 1.119 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear` | F26, F27, F28 |
 | NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19, 1.109 | `npcs`, `npc_use` | F26, F44 |
 | Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |
@@ -117,7 +119,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | HUD (tekst, stolper, ikon, bilde, minikart) | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.117 | `hud`, `hud_rich` | F57 |
 | Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all` | F57, F58 |
 | Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 2), 1.71, 1.147 | `screens` | F57 |
-| Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117, 1.206 | `fx`, `fx_models`, `fx_screens`, `vehicle_fx` | F54, F55, F56, F58 |
+| Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117, 1.206, punkt 593 | `fx`, `fx_models`, `fx_screens`, `vehicle_fx`, `fx_screen_shapes` | F54, F55, F56, F58 |
 
 Andre dokumenter som hører til API-et: [[docs/Blokkfysikk|Blokkfysikk]], [[docs/Byggeblokker|Byggeblokker]], [[docs/Trapper og halvblokker|Trapper og halvblokker]], [[docs/Blokkmodeller|Blokkmodeller]], [[docs/Kategorier|Kategorier]], [[docs/Lyd|Lyd]], [[docs/Språk|Språk]], [[docs/Spawn|Spawn]], [[docs/Terrengprofil|Terrengprofil]], [[docs/Terrengstoffer|Terrengstoffer]], [[docs/Hvelv-og-hulestrukturer|Hvelv og hulestrukturer]], [[docs/Heis-og-tog|Heis og tog]], [[docs/Transportoppdrag|Transportoppdrag]], [[docs/Nett-i-spillet|Nett i spillet]], [[docs/Taster-fra-addons|Taster fra addons]], [[docs/Valgfrie-avhengigheter|Valgfrie avhengigheter]], [[docs/Addon-mapper-og-zip|Addon-mapper og zip]], [[docs/Addon-marked|Hent addons]], [[docs/Base-addon|Base-addon]], [[docs/Plassholdere|Plassholdere]] og [[docs/Flerspiller|Flerspiller]].
 
@@ -585,6 +587,15 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.plc.set_vars(x, y, z, vars)` (world.edit)
 - `tnx.plc.list()`
 
+**I/O og buss** ([[docs/IO-og-buss|I/O og buss]]):
+
+- `tnx.register_io(definition)`
+- `tnx.register_bus_node(definition)`
+- `tnx.io.functions(x, y, z)`
+- `tnx.io.read(x, y, z [, name])`
+- `tnx.bus.devices(x, y, z)`
+- `tnx.bus.set_name(x, y, z, name)` (world.edit)
+
 **Dyr** ([[docs/Mobs|Mobs]]):
 
 - `tnx.register_mob(definition)`
@@ -595,6 +606,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.mobs.steer(uid, x, z [, run [, seconds]])` (mobs.control)
 - `tnx.mobs.stand(uid [, seconds])` (mobs.control)
 - `tnx.mobs.kill(uid)` (mobs.control), og for ett dyr (API 1.105, «Dyr fra addons» i [[docs/Mobs|Mobs]]):
+- `tnx.mobs.set_label(target, label)` (mobs.control), navn og status over hodet, punkt 607 ([[docs/Utseende-og-bygging|Utseende og bygging]])
 - `tnx.mobs.set_scale(uid, scale)`
 - `tnx.mobs.set_data(uid, key, value)`
 - `tnx.mobs.remove(uid)`
@@ -612,15 +624,16 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **NPC-er** ([[docs/NPC-API|NPC API]]):
 
-- `tnx.npcs.create(id, type, x, y, z [, name [, owner]])` (mobs.control)
+- `tnx.npcs.create(id, type, x, y, z [, name [, owner [, yaw]]])` (mobs.control)
 - `tnx.npcs.remove(id)` (mobs.control)
 - `tnx.npcs.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
+- `tnx.npcs.set_yaw(id, yaw)` (mobs.control), punkt 583
 - `tnx.npcs.cancel(id)` (mobs.control)
 - `tnx.npcs.give(id, item, count)` (mobs.control)
 - `tnx.npcs.take(id, item, count)` (mobs.control)
 - `tnx.npcs.place(id, x, y, z, block [, facing])` (world.edit)
-- `tnx.npcs.build(id, structure, x, y, z [, rotation])` (world.edit)
-- `tnx.npcs.order(id, player, structure, x, y, z [, rotation])` (mobs.control)
+- `tnx.npcs.build(id, structure, x, y, z [, rotation [, options]])` (world.edit)
+- `tnx.npcs.order(id, player, structure, x, y, z [, rotation [, options]])` (mobs.control)
 - `tnx.npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])` (mobs.control)
 - `tnx.npcs.unprotect_area(area)` (mobs.control)
 - `tnx.npcs.list()`
@@ -641,10 +654,11 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 **Egne entitetsslag** ([[docs/Entitetsslag|Entitetsslag]]):
 
 - `tnx.register_entity_kind(definition)`
-- `tnx.ents.spawn(id, kind, x, y, z [, name [, owner]])` (mobs.control)
+- `tnx.ents.spawn(id, kind, x, y, z [, name [, owner [, yaw]]])` (mobs.control)
 - `tnx.ents.remove(id)` (mobs.control)
 - `tnx.ents.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
 - `tnx.ents.follow(id, path [, options])` (mobs.control)
+- `tnx.ents.set_yaw(id, yaw)` (mobs.control), punkt 583
 - `tnx.ents.cancel(id)` (mobs.control)
 - `tnx.ents.give(id, item, count)` (mobs.control)
 - `tnx.ents.take(id, item, count)` (mobs.control)
@@ -821,6 +835,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.ui.open(player, id, definition)`
 - `tnx.ui.close(player, id)`
 - `tnx.ui.list(player)`
+- `tnx.ui.live(player, id, field, live)` ([[docs/Nodeeditor|Nodeeditor]])
 - `tnx.ui.values(player, id)`
 
 **Skjermer** ([[docs/Skjermoppsett|Skjermoppsett]]):

@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 213
+  "minor": 225
  },
  "functions": {
   "register_animation": {
@@ -798,7 +798,7 @@
   "ents.spawn": {
    "register": false,
    "run": true,
-   "signature": "ents.spawn(id, kind, x, y, z [, name [, owner]])"
+   "signature": "ents.spawn(id, kind, x, y, z [, name [, owner [, yaw]]])"
   },
   "ents.remove": {
    "register": false,
@@ -838,17 +838,22 @@
   "ents.build": {
    "register": false,
    "run": true,
-   "signature": "ents.build(id, structure, x, y, z [, rotation])"
+   "signature": "ents.build(id, structure, x, y, z [, rotation [, options]])"
   },
   "ents.order": {
    "register": false,
    "run": true,
-   "signature": "ents.order(id, player, structure, x, y, z [, rotation])"
+   "signature": "ents.order(id, player, structure, x, y, z [, rotation [, options]])"
   },
   "ents.respawn": {
    "register": false,
    "run": true,
    "signature": "ents.respawn(id [, x, y, z])"
+  },
+  "ents.set_yaw": {
+   "register": false,
+   "run": true,
+   "signature": "ents.set_yaw(id, yaw)"
   },
   "ents.get": {
    "register": false,
@@ -1483,7 +1488,7 @@
   "npcs.create": {
    "register": false,
    "run": true,
-   "signature": "npcs.create(id, type, x, y, z [, name [, owner]])"
+   "signature": "npcs.create(id, type, x, y, z [, name [, owner [, yaw]]])"
   },
   "npcs.remove": {
    "register": false,
@@ -1494,6 +1499,11 @@
    "register": false,
    "run": true,
    "signature": "npcs.respawn(id [, x, y, z])"
+  },
+  "npcs.set_yaw": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.set_yaw(id, yaw)"
   },
   "npcs.move_to": {
    "register": false,
@@ -1523,12 +1533,12 @@
   "npcs.build": {
    "register": false,
    "run": true,
-   "signature": "npcs.build(id, structure, x, y, z [, rotation])"
+   "signature": "npcs.build(id, structure, x, y, z [, rotation [, options]])"
   },
   "npcs.order": {
    "register": false,
    "run": true,
-   "signature": "npcs.order(id, player, structure, x, y, z [, rotation])"
+   "signature": "npcs.order(id, player, structure, x, y, z [, rotation [, options]])"
   },
   "npcs.protect_area": {
    "register": false,
@@ -1780,6 +1790,36 @@
    "run": true,
    "signature": "inventory.select(player, slot)"
   },
+  "register_io": {
+   "register": true,
+   "run": false,
+   "signature": "register_io(definition)"
+  },
+  "register_bus_node": {
+   "register": true,
+   "run": false,
+   "signature": "register_bus_node(definition)"
+  },
+  "io.functions": {
+   "register": false,
+   "run": true,
+   "signature": "io.functions(x, y, z)"
+  },
+  "io.read": {
+   "register": false,
+   "run": true,
+   "signature": "io.read(x, y, z, name)"
+  },
+  "bus.devices": {
+   "register": false,
+   "run": true,
+   "signature": "bus.devices(x, y, z)"
+  },
+  "bus.set_name": {
+   "register": false,
+   "run": true,
+   "signature": "bus.set_name(x, y, z, name)"
+  },
   "order": {
    "register": true,
    "run": false,
@@ -1984,6 +2024,11 @@
    "register": false,
    "run": true,
    "signature": "mobs.set_look(target, look)"
+  },
+  "mobs.set_label": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.set_label(target, label)"
   },
   "register_loot_table": {
    "register": true,
@@ -2229,6 +2274,21 @@
    "register": false,
    "run": true,
    "signature": "nav.reachable(from, to [, options])"
+  },
+  "nav.request": {
+   "register": false,
+   "run": true,
+   "signature": "nav.request(from, to [, options])"
+  },
+  "nav.result": {
+   "register": false,
+   "run": true,
+   "signature": "nav.result(id)"
+  },
+  "nav.cancel": {
+   "register": false,
+   "run": true,
+   "signature": "nav.cancel(id)"
   },
   "register_need": {
    "register": true,
@@ -3010,6 +3070,11 @@
    "run": true,
    "signature": "ui.close(player, id)"
   },
+  "ui.live": {
+   "register": false,
+   "run": true,
+   "signature": "ui.live(player, id, field, live)"
+  },
   "ui.list": {
    "register": false,
    "run": true,
@@ -3184,6 +3249,7 @@
   "day_changed",
   "season_changed",
   "screen_action",
+  "fx_pressed",
   "key_pressed",
   "command",
   "timer",
@@ -3679,7 +3745,26 @@
   "vehicle_fx",
   "dry_rooms",
   "vehicle_shapes",
-  "hull_flooding"
+  "hull_flooding",
+  "bus",
+  "formed_clip_states",
+  "fx_screen_shapes",
+  "io_catalog",
+  "job_build_fetch",
+  "job_carry",
+  "job_dig",
+  "job_machine_stores",
+  "mob_labels",
+  "nav_prefer",
+  "nav_request",
+  "npc_build_options",
+  "npc_doors",
+  "npc_yaw",
+  "signal_faces",
+  "steady_push",
+  "translated_args",
+  "ui_nodes",
+  "wireless_bus"
  ],
  "permissions": [
   "world.edit",
@@ -3735,6 +3820,7 @@
   "transport.send": "world.edit",
   "transport.set_filter": "world.edit",
   "transport.order": "world.edit",
+  "bus.set_name": "world.edit",
   "plc.set_program": "world.edit",
   "plc.start": "world.edit",
   "plc.stop": "world.edit",
@@ -3754,6 +3840,8 @@
   "mobs.find_cover": "mobs.control",
   "mobs.flank": "mobs.control",
   "npcs.respawn": "mobs.control",
+  "npcs.set_yaw": "mobs.control",
+  "ents.set_yaw": "mobs.control",
   "atmosphere.set": "world.edit",
   "atmosphere.add": "world.edit",
   "atmosphere.take": "world.edit",
@@ -3823,6 +3911,7 @@
   "mobs.teleport": "mobs.control",
   "mobs.push": "mobs.control",
   "mobs.set_look": "mobs.control",
+  "mobs.set_label": "mobs.control",
   "mobs.set_life": "mobs.control",
   "mobs.play_clip": "mobs.control",
   "mobs.stop_clip": "mobs.control",

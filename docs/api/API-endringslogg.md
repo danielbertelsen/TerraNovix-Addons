@@ -4,6 +4,100 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.225 (2026-12-25, Basens merkelapper i blokkfiltre og språknøkler som argument (punkt 615 og 614))
+- **Rettet:** `#base:logs` og andre merkelapper fra basen i `world.scan` (`blocks`), `world.raycast` (`ignore`, `only`), `projectiles.spawn` og `subgrids.drive_to` (`roads`) traff ingenting. De slås nå opp på samme måte som `world.has_tag`.
+- **`args` kan være språknøkler** i `players.message`, HUD-elementer, vinduer (også listerader, faner og tegneflaten), skjermer på blokker og `mobs.set_label`: verdien vises på spillerens språk. En tekst som ikke er en nøkkel, vises som den er.
+- Test: `native/bench/tools_test.cpp`, `game/tools/test_addon_hud.gd`.
+- Egenskaper: `translated_args`.
+
+## 1.224 (2026-12-25, Basens varer i maskinbuffere, egne klipp på multiblokker (punkt 580, 555))
+- **`#merkelapp`** i maskinbuffere, plasser og nettfiltre tar nå også basens medlemmer (`#base:logs`), ikke bare det addons har lagt til.
+- **`formed_model.clips`** tar maskinens egne `states` (`register_machine`), ikke bare motorens tilstander. `register_machine` avviser klipp for en tilstand maskinen ikke har.
+- Egenskaper: `formed_clip_states`.
+
+## 1.223 (2026-12-25, Rett vann i fosser og båter (punkt 468 og 557))
+- **`subgrids.push`** gjelder nå i én tick (0,1 s som standard) uansett bildefrekvens. Før varte dyttet ett serversteg, så en motor ble svakere jo høyere FPS var. En addon som dytter hver tick, får den farten kraften skal gi, og kan be om `steady_push`. **Brudd:** krefter som er skrudd opp for å veie opp for dette, blir for sterke.
+- Vannet utenfor vises ikke lenger mellom et tynt skrog og en kiste som står inntil det, og heller ikke i hjørnene.
+- Bratte fosser har ikke lenger mørkeblå trekanter på sidene eller «hull» ved kanten der sanden vises.
+- Test: `native/bench/subgrid_body_test.cpp`, `flood_test.cpp` og `water_slope_test.cpp`.
+- Egenskaper: `steady_push`.
+
+## 1.222 (2026-12-25, Trådløs buss for PLS (punkt 594))
+- **Bussen over radio:** en bussblokk (`register_bus_node`) som også er en trådløs node (`register_wireless_node`, `transceiver`) fører bussen videre til de andre på samme kanal, når begge er innenfor rekkevidden til hverandre. `wireless.set_channel` bytter kanal.
+- **Rettet:** en busskabel med `connects` leder bussen i alle variantene sine, og en dreid PLS (`rotates`) kjører programmet sitt og beholder det etter omstart.
+- **Rettet:** et vindu som får nytt innhold mens spilleren skriver, beholder markøren, angre og fokus i tekstfeltene og listene.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `wireless_bus`.
+
+## 1.221 (2026-12-25, Skjermer på blokker med tegning og trykk (punkt 593))
+- **`shapes`, `pixels` og `press` i `screen`** (`fx.set` og maskineffekter): en skjerm på en blokkside kan ha stolper, grafer, lamper og knapper, med de samme formene som `canvas` i vinduer.
+- **Hendelsen `fx_pressed`:** spilleren høyreklikker på skjermen, og addonen får punktet og formen under det. Serveren sjekker avstanden og finner formen selv.
+- Skjermer teller ikke lenger mot de 32 effektene per addon. En addon kan ha 512 effekter som bare er en skjerm, og de sendes bare til spillerne i nærheten.
+- Test: `native/bench/fx_screens_test.cpp`, `game/tools/test_addon_screens.gd`.
+- Egenskaper: `fx_screen_shapes`.
+
+## 1.220 (2026-12-25, Navn og status over hodet på dyr, NPC-er og entiteter (punkt 607))
+- **`mobs.set_label(target, { name, status, args, color })`** viser navn og status over hodet, på språket til hver spiller. `nil` tar teksten bort.
+- Vises for de 24 nærmeste innen 16 blokker. Innstillingen «Navn over hodet på dyr og folk» slår det av.
+- Protokoll: ny pakke `S_MOB_LABEL` `{ uid, label }`, sendt bare når teksten endres.
+- Test: `game/tools/test_mob_labels.gd`, `native/bench/mob_look_test.cpp`.
+- Egenskaper: `mob_labels`.
+
+## 1.219 (2026-12-25, Arbeid og bæring for NPC-er (punkt 599))
+- **Bærejobber:** `jobs.post` med `carry` (gjenstand), `amount`, `from` og `to`. Arbeidere med `act = { work = tavle }` henter varen, går til målet og leverer. Uten `from` eller `to` brukes lagrene til tavla.
+- **Maskiner, ovner og `storage`-blokker** kan være start, mål og lager (`jobs.add_store`), også i andre verdener enn hovedverdenen. For maskiner gjelder reglene til `machines.insert`/`machines.extract`, så en innbygger kan legge malm i en knuser fra et annet addon. Ovner tar `slot`.
+- **Grave- og hoggejobber:** `jobs.post` med `dig` (en blokk eller en boks, høyst 4096 celler) og `only` (hvilke blokker). Arbeideren får det blokkene slipper, og bærer det til nærmeste lager.
+- **Overskudd etter bygging** bæres tilbake til lageret (slagene arbeideren hentet). Ny fase `unloading` i `goals.get`.
+- **Varianter i en mal** (seng mot sør, dør i begge halvdeler, trapp og vindu som er dreid, gjerde med armer) regnes som gjenstanden som setter dem: byggeren trenger `base:bed`, ikke `base:bed_fs` og `base:bed_hs`. Det gjelder behov (`needed`, `missing`), henting, retur og riving. Én seng dekker fot og hode, én dør begge halvdeler. Blokka som settes, er varianten fra malen.
+- Reglene ligger i C++ (`core/mod/entities/job_work.cpp`, `goal_runner_work.cpp`, `core/mod/api/api_jobs.cpp`). GDScript er lim: handlingen `npc_dig` og spørsmålet `npc_sack_take`.
+- Test: `game/tools/test_npc_work.gd` (ekte kister), `native/bench/job_machine_test.cpp`, `jobs_test.cpp`.
+- Egenskaper: `job_carry`, `job_dig`, `job_machine_stores`.
+
+## 1.218 (2026-12-25, Byggeordrer (punkt 598))
+- **`npcs.build`, `npcs.order`, `ents.build`, `ents.order` og jobber med `build`** tar `options`: `from` (bare forskjellen fra malen som står der bygges: oppgradering mellom to nivåer), `clear` (tomta ryddes: luft i malen graves ut, blokker i veien byttes), `foundation` og `foundation_depth` (fyll under bygget ned til fast grunn).
+- **NPC-er henter materialer selv** når de bygger for en jobbtavle med lagre: de går til lageret, tar det resten av planen mangler (opptil 64 av hvert slag per tur) og bygger videre der de slapp. `npc_needs_material` har nå `missing`.
+- **Høyere enn 4,5 blokker:** stegene i en byggeplan når 32 blokker opp og ned (`npc_build_height` på dyreslaget), så vegger, tak og sjakter bygges fra bakken.
+- Blokker med retning følger dreiningen av bygget. Planen kan ha 8192 steg (før 4096 blokker).
+- **I C++:** byggeplanen (`core/mobs/npc_plan.h`) og byggerens bilder mellom to blokker (`NpcJobSim`, `core/mobs/npc_build_step.h`). GDScript setter selve blokka. Skymåling, 200 byggere: 2,37 → 0,52 ms per bilde (`game/tools/bench_npc.gd`).
+- Test: `game/tools/test_npc_orders.gd`, `game/tools/test_npc_native.gd`, `native/bench/npc_plan_test.cpp`, `npc_build_step_test.cpp`, `jobs_test.cpp`.
+- Egenskaper: `npc_build_options`, `job_build_fetch`.
+
+## 1.217 (2026-12-25, Lange ruter for NPC-er og addons (punkt 600))
+- **`nav.request(from, to [, options])`** bestiller et langt rutesøk (opptil 50000 celler, standard 20000) og gir et nummer med en gang. Søket står i kø og regnes noen celler per bilde (600 for alle til sammen), så det gir ikke hakk. **`nav.result(id)`** gir `status = "pending"` mens søket venter og siden samme svar som `nav.path`, én gang. **`nav.cancel(id)`** avbestiller.
+- **Ruter huskes og deles:** en rute som nådde fram, huskes i to minutter. Den som spør om samme mål fra en celle på ruten (samme kropp, samme verden), får resten av ruten uten nytt søk, etter en sjekk av at den fortsatt kan gås.
+- **Veier foretrekkes:** `prefer = { blokker eller #merkelapper }` og `prefer_cost` (0,1 til 1, standard 0,5) i `nav.path` og `nav.request`, og som felt på dyret (`register_mob`): et steg på de blokkene er billigere, så ruten følger veien når omveien ikke er for lang.
+- **NPC-er og entiteter:** når det vanlige søket (600 celler) ikke når fram, bestiller NPC-en et langt søk, står til svaret kommer og går så hele ruten. Dyr er som før.
+- Søket er `MobPathSearch` og køen `MobRoutes` i `native/src/core/mobs/` (C++). Addons som bruker `nav.path` virker som før.
+- Tester: `native/bench/mob_routes_test.cpp` (måler også 100 og 200 innbyggere som spør samtidig), `nav_api_test.cpp`, `game/tools/test_nav_long.gd`.
+- Egenskaper: `nav_request`, `nav_prefer`.
+
+## 1.216 (2026-12-25, NPC-er: dører, retning, klipp og grense (punkt 583), og hakk når nye dyr kommer (586))
+- **`opens_doors = true`** i `register_mob` og `register_entity_kind`: ruten går gjennom dører, og dyret åpner dem og lukker dem etter seg. Addoner spørres med `before_door_toggle` (`player = 0`, `uid`, `npc` eller `ent`).
+- **`npcs.set_yaw(id, yaw)`** og **`ents.set_yaw(id, yaw)`**, `yaw` som siste felt i `npcs.create` og `ents.spawn`, og `yaw` i `npcs.get`/`npcs.list`.
+- Grensen er 256 NPC-er per verden (før 64). NPC-er som står eller går langs en rute regnes i samme takt som dyr.
+- .glb-klipp som bare dreier et lem, beholder plassen fra hvilestillingen i fila.
+- 586: modeller og mesher til dyreslagene lages mens verdenen lastes, nye dyr får tegningene fordelt på flere bilder (1 ms per bilde), og klientens ende av den lokale kanalen leverer høyst 2 ms pakker per bilde.
+- 608: dyr langt unna går synlig, også på «Lav»: 30 positurer i sekundet til 64 blokker og 15 lenger ute på «Normal» (før 15 til 48 og så 5; «Lav» sto stille fra 24 og får nå 10).
+- Test: `game/tools/test_npc_doors.gd`, `test_mob_models.gd`, `test_mob_view_native.gd`, `test_local_pipe.gd`, `native/bench/mod_test.cpp`, `mob_turns_test.cpp`. Måling: `game/tools/bench_npc.gd`.
+- Egenskaper: `npc_doors`, `npc_yaw`.
+
+## 1.215 (2026-12-25, Nodeeditor i vinduer fra addons (punkt 592))
+- **Elementet `nodes`:** noder med innganger, utganger og felt som spilleren setter ut, flytter og kobler. Addonen gir slagene, og får det ferdige skjemaet som verdien til feltet. Zoom, panorering, minikart og ledninger som følger musa skjer hos spilleren.
+- **`ui.live`:** viser verdier på utgangene og feil på nodene uten å bygge vinduet på nytt. Ny pakke `ui_live` i S_MOD_UI.
+- Vinduer kan være opptil 1600 piksler brede (900 før).
+- **Rettet:** serveren kastet svar fra vinduer på over 16 KB, så lange tekster i et felt over flere linjer forsvant i flerspiller. Grensen er nå 192 KB.
+- Test: `native/bench/ui_nodes_test.cpp`, `game/tools/test_addon_nodes.gd`.
+- Egenskaper: `ui_nodes`.
+
+## 1.214 (2026-12-25, I/O-katalog, buss og signal per side for PLS (punkt 590, 591))
+- **`register_io`, `io.functions`, `io.read`:** hver blokk har en liste med funksjoner automatikk kan lese og sette. Maskiner, nettnoder, multiblokker og signalmoduler har sine fra før; en addon navngir felt i egne komponenter.
+- **`register_bus_node`, `bus.devices`, `bus.set_name`:** busskabler, I/O-porter og enheter. Et program bruker `inp.io.<navn>` og `out.io.<navn>`.
+- PLS-en har sin egen bryter på maskiner (`run`, `speed`), adskilt fra `enabled`. Den slippes når programmet stopper. Ny grunn: `plc_off`.
+- **Signalrollen `io`:** eget nivå ut og inn på hver side og hver kanal (`out.signal`, `out.bundle`, `inp.bundle`), og meldinger inn (`inp.messages`).
+- `out` og det programmet holder lagres i `plc.json`. `plc.status` har `io_errors`.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_catalog`, `bus`, `signal_faces`.
+
 ## 1.213 (2026-12-24, punkt 462: den gamle generatoren er fjernet)
 - **Brudd:** verdenstypen `base:normal` finnes ikke lenger. Alle verdener som ikke er flate, også verdenstyper og dimensjoner fra addons, lages av generatoren `base:regions` ([[docs/Ny-generator|Ny generator]]) med planlagte huler, bergarter i lag, hovedveier, landsbyflater og stempler.
 - **Brudd:** tallene i `terrain_profile` som bare den gamle brukte er borte: `shapes.desert.dunes`, `mountains.to`, `rivers.half_width`, `rivers.creek_half_width`, `caves.tunnel`, `caves.hall_threshold` og `caves.lava_threshold`. En addon som setter dem, lastes ikke. Bruk `rivers.amount`, `caves.large`, `caves.small`, `caves.size` og `mountains.amount` ([[docs/Terrengprofil|Terrengprofil]]).

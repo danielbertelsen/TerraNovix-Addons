@@ -1,9 +1,9 @@
-"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, `canvas` og `lines`/`mono` fra 1.135, docs/Vinduer-fra-addons.md).
+"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, `canvas` og `lines`/`mono` fra 1.135, `nodes` fra punkt 592, docs/Vinduer-fra-addons.md).
 Brukes av validate_addon.py.
 
 - U01 (feil): et element i en `widgets = { ... }`-liste har en feil som kan ses i koden: ukjent `type`, ukjent felt, et felt
   som ikke hører til typen, manglende `id` (alle unntatt `label` og `map`), manglende `text` (`label`, `button`), samme `id` to ganger,
-  eller en `color` som ikke er `#rrggbb` / `#rrggbbaa` (samme regler som native/src/core/mod/api/api_ui.cpp).
+  eller en `color` som ikke er `#rrggbb` / `#rrggbbaa` (samme regler som native/src/core/mod/ui/ui_window.cpp).
 - U02 (advarsel): addonen åpner vinduer med knapper (`tnx.ui.open`), men lytter ikke på `ui_action`, så knappene gjør ingenting.
 - U03 (advarsel): et felt har `notify = true`, men addonen lytter ikke på `ui_changed`, så endringen kommer aldri fram.
 """
@@ -11,9 +11,9 @@ import re
 
 from validate_skjema import FARGE, _linje, _tabell, _toppfelt
 
-TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas"}
+TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas", "nodes"}
 FELLES = {"type", "id", "text", "args", "inline", "tab"}
-FELT = {"toggle", "slider", "choice", "text", "tabs", "list"}  # kan ha notify
+FELT = {"toggle", "slider", "choice", "text", "tabs", "list", "nodes"}  # kan ha notify
 EGNE = {
     "label": {"color", "size"},
     "button": {"close", "enabled"},
@@ -29,6 +29,7 @@ EGNE = {
     "image": {"image", "item", "width", "height"},
     "graph": {"series", "min", "max", "height"},
     "canvas": {"width", "height", "background", "shapes", "press", "drag"},
+    "nodes": {"kinds", "types", "value", "height", "max_nodes", "notify"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
 
@@ -91,6 +92,8 @@ def sjekk_lua(tekst, fil, f):
                 f.feil(fil, lin, "U01", "ui.open: faneelementet (tabs) kan ikke selv stå på en fane (\"tab\")")
             if typ == "graph" and "series" not in felt:
                 f.feil(fil, lin, "U01", "ui.open: en graf (graph) trenger \"series\", en liste med 1-4 { values, color, text, kind }")
+            if typ == "nodes" and "kinds" not in felt:
+                f.feil(fil, lin, "U01", "ui.open: en nodeeditor (nodes) trenger \"kinds\", en liste med 1-128 { id, text, inputs, outputs, params }")
             if typ == "image" and ("image" in felt) == ("item" in felt):
                 f.feil(fil, lin, "U01", "ui.open: et bilde (image) trenger nøyaktig én av \"image\" (tekstur-id) og \"item\" (gjenstand)")
             if typ == "slots" and "machine" in felt and any(k in felt for k in ("items", "max", "accepts", "inventory")):

@@ -56,7 +56,10 @@ func _wrong(def: Dictionary, o: Vector3i) -> Dictionary:
 				if ch == " ":
 					continue
 				var want: int = 0 if ch == "." else world.find_block(def["palette"][ch])
-				var got: int = world.get_block(o + Vector3i(-(x - int(a[0])), y - int(a[1]), -(z - int(a[2]))))
+				var cell := o + Vector3i(-(x - int(a[0])), y - int(a[1]), -(z - int(a[2])))
+				if cell == Vector3i(main.player.body.pos.floor()) + Vector3i(0, -1, 0): # nobody changes the block a player stands on
+					continue
+				var got: int = world.get_block(cell)
 				var key: String = "luft" if ch == "." else def["palette"][ch]
 				# the house is turned half round, so turned blocks (stairs, beds, doors, windows) are other variants of the same block
 				if got != want and not (ch != "." and (world.block_name(got).begins_with(_base(key)) or key.begins_with(_base(world.block_name(got))))):
@@ -87,7 +90,7 @@ func _start() -> void:
 	await _until(func() -> bool: return false, 2.0)
 	world.set_block(o + Vector3i(3, 0, 0), world.find_block("base:bed"))
 	world.set_block(o + Vector3i(3, 0, -1), world.find_block("base:bed_hn"))
-	for i in 3: # three chests: the materials of two levels do not fit in one
+	for i in 4: # four chests: the materials of three levels do not fit in one
 		world.set_block(o + Vector3i(-3 - 2 * i, 0, 0), world.find_block("base:chest"))
 	await _until(func() -> bool: return false, 1.0)
 	main._host.game.game_query.handle({ "op": "containers_insert", "x": o.x - 3, "y": o.y, "z": o.z, "item": "base:bread", "count": 8 }) # a long day
@@ -121,29 +124,30 @@ func _start() -> void:
 	check("bakveggen står seks blokker bak byggeplassen", world.get_block(anchor) != wall)
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
-	# the next level: ordered with a press on the building in the town hall, and only what differs is built
-	var def2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/residence_2.json"))["structures"][0]
-	var left2 := func() -> int: return _wrong(def2, anchor).values().reduce(func(a: int, b: int) -> int: return a + b, 0)
-	var before2: int = left2.call()
-	print("  celler som mangler før nivå 2: ", before2)
-	await _until(func() -> bool: return false, 6.0) # the colony hears that the house is finished a few seconds after the last block
-	main.player.block_used.emit(P + "townhall", o, "", 0)
-	await _until(func() -> bool: return false, 2.0)
-	main._host.set_hour(8.0)
-	_window()._row_pressed("1", P + "townhall", "buildings")
-	await _until(func() -> bool: return false, 2.0)
-	if _window() != null:
-		_window().close_all()
-	main.player.ui_open = false
-	check("byggmesteren begynner på nivå 2", await _until(func() -> bool: return left2.call() < before2, 240.0))
-	var last2 := [before2, Time.get_ticks_msec()]
-	await _until(func() -> bool:
-		var n: int = left2.call()
-		if n != last2[0]: # the old level is first taken down where it differs, so the count goes up before it goes down
-			last2[0] = n
-			last2[1] = Time.get_ticks_msec()
-		return n == 0 or Time.get_ticks_msec() - last2[1] > 240000, 1800.0)
-	var wrong2 := _wrong(def2, anchor)
-	check("nivå 2 står som i fila %s" % (str(wrong2) if not wrong2.is_empty() else ""), wrong2.is_empty())
+	# the next levels: ordered with a press on the building in the town hall, and only what differs is built
+	for level in [2, 3]:
+		var def2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/residence_%d.json" % level))["structures"][0]
+		var left2 := func() -> int: return _wrong(def2, anchor).values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+		var before2: int = left2.call()
+		print("  celler som mangler før nivå %d: %d" % [level, before2])
+		await _until(func() -> bool: return false, 6.0) # the colony hears that the house is finished a few seconds after the last block
+		main.player.block_used.emit(P + "townhall", o, "", 0)
+		await _until(func() -> bool: return false, 2.0)
+		main._host.set_hour(8.0)
+		_window()._row_pressed("1", P + "townhall", "buildings")
+		await _until(func() -> bool: return false, 2.0)
+		if _window() != null:
+			_window().close_all()
+		main.player.ui_open = false
+		check("byggmesteren begynner på nivå %d" % level, await _until(func() -> bool: return left2.call() != before2, 240.0))
+		var last2 := [before2, Time.get_ticks_msec()]
+		await _until(func() -> bool:
+			var n: int = left2.call()
+			if n != last2[0]: # the old level is first taken down where it differs, so the count goes up before it goes down
+				last2[0] = n
+				last2[1] = Time.get_ticks_msec()
+			return n == 0 or Time.get_ticks_msec() - last2[1] > 240000, 1800.0)
+		var wrong2 := _wrong(def2, anchor)
+		check("nivå %d står som i fila %s" % [level, str(wrong2) if not wrong2.is_empty() else ""], wrong2.is_empty())
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)

@@ -117,7 +117,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Kontrakter og oppdrag, betingelser i verden | [[docs/Kontrakter\|Kontrakter]] | 1.25, 1.62 | `contracts`, `contract_world` | F53 |
 | Kart og markører | [[docs/Kart\|Kart]] | 1.26, 1.42 | `map_markers`, `ui_map` | F58 |
 | HUD (tekst, stolper, ikon, bilde, minikart) | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.117 | `hud`, `hud_rich` | F57 |
-| Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all`, `ui_catalog`, `ui_dock`, `key_item_context` | F57, F58 |
+| Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all`, `ui_catalog`, `ui_dock`, `key_item_context`, `ui_recipe` | F57, F58 |
 | Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 2), 1.71, 1.147 | `screens` | F57 |
 | Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117, 1.206, punkt 593 | `fx`, `fx_models`, `fx_screens`, `vehicle_fx`, `fx_screen_shapes` | F54, F55, F56, F58 |
 

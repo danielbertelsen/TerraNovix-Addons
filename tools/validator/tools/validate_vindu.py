@@ -11,7 +11,7 @@ import re
 
 from validate_skjema import FARGE, _linje, _tabell, _toppfelt
 
-TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas", "nodes", "catalog"}
+TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas", "nodes", "catalog", "recipe"}
 FELLES = {"type", "id", "text", "args", "inline", "tab"}
 FELT = {"toggle", "slider", "choice", "text", "tabs", "list", "nodes"}  # kan ha notify
 EGNE = {
@@ -31,6 +31,7 @@ EGNE = {
     "canvas": {"width", "height", "background", "shapes", "press", "drag"},
     "nodes": {"kinds", "types", "value", "height", "max_nodes", "notify"},
     "catalog": {"columns", "rows", "cell", "search", "filters"},
+    "recipe": {"layout", "columns", "inputs", "outputs", "station", "time"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
 

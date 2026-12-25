@@ -1,6 +1,7 @@
 -- Nordic Recipes: gjenstandslista ved siden av inventaret og alle andre menyer (punkt 623 i TerraNovix).
 -- Spillet fyller, søker i og tegner lista selv (elementet «catalog» i et sidepanel). Lua er bare lim: åpne panelet når
 -- spilleren kommer inn, skjule og vise det med en tast, og gi gjenstanden i kreativ modus.
+local recipes = require("recipes")
 local hidden = {} -- spiller -> true: spilleren har skjult lista (gjelder til spilleren kommer inn igjen)
 
 local stacks -- id -> største stabel, lest fra spillet første gang noen klikker
@@ -47,10 +48,15 @@ tnx.on("key_pressed", function(e)
   end
 end)
 
--- Klikk i lista: i kreativ gir venstre én full stabel (etter gjenstandens egen grense) og høyre én. I overlevelse skjer ingenting ennå (oppskrifter kommer i 0.2).
+-- Klikk i lista: i kreativ gir venstre én full stabel (etter gjenstandens egen grense) og høyre én. I overlevelse viser venstre
+-- det som lager gjenstanden og høyre det den brukes i (i kreativ: tastene R og U over gjenstanden).
 tnx.on("ui_action", function(e)
-  if e.window ~= "items" or e.button ~= "items" or not creative(e.player) then return end
-  tnx.inventory.give(e.player, e.item, e.right and 1 or stack_of(e.item))
+  if e.window ~= "items" or e.button ~= "items" then return end
+  if creative(e.player) then
+    tnx.inventory.give(e.player, e.item, e.right and 1 or stack_of(e.item))
+  else
+    recipes.open(e.player, e.item, e.right and "uses" or "makes")
+  end
 end)
 
 -- Spilleren endret rutestørrelsen: lista bygges på nytt for dem som ser den.

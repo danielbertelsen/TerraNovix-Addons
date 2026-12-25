@@ -4,8 +4,9 @@
 
 | Fil | Gjør |
 |---|---|
+| `src/recipes.lua` | Panelet til venstre: henter oppskrifter (`recipes.for_item`, `recipes.uses`, `production.recipes`), gjør dem om til elementet `recipe`, tastene R og U, blaing og klikk videre. |
 | `src/main.lua` | Åpner sidepanelet når spilleren kommer inn, tasten I skjuler og viser det, klikk i kreativ gir gjenstanden. |
 
-**Plan:** 0.2 viser oppskrifter (core-punkt 628 og 629: felles oppskriftsregister og oppskriften vist som i maskinen), 0.3 favoritter til venstre og Shift-klikk som legger inn ingrediensene (punkt 630). Planen og skissen: https://claude.ai/artifact/MMPkZxQ2CmwZrDYKQHH5gB.
+**Plan:** 0.3 favoritter til venstre og Shift-klikk som legger inn ingrediensene (punkt 630). Planen og skissen: https://claude.ai/artifact/MMPkZxQ2CmwZrDYKQHH5gB.
 
-**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn.
+**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn. Ingen tilbake-knapp i oppskriftene. «Brukes i» finner ikke maskinoppskrifter som tar gjenstanden gjennom en #merkelapp. Opplåsinger (`requires_unlock`) vises ikke.

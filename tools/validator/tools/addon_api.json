@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 228
+  "minor": 229
  },
  "functions": {
   "register_animation": {
@@ -3767,6 +3767,7 @@
   "ui_catalog",
   "ui_dock",
   "ui_nodes",
+  "ui_recipe",
   "wireless_bus"
  ],
  "permissions": [

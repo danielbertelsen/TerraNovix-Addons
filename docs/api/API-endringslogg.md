@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.229 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
+- **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
+- Plassene har gjenstanden under musa, så taster med `context = "item"` (punkt 627) virker på dem.
+- Punkt 628 (felles oppskriftsregister) trengs ikke: oppslagene finnes allerede, og en egen oppskriftstype er bare data i dette elementet.
+- Fjerde del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_recipe_test.cpp`, `game/tools/test_addon_recipe.gd`.
+- Egenskaper: `ui_recipe`.
+
 ## 1.228 (2026-12-25, Taster over gjenstander (punkt 627))
 - **`context = "item"`** i `tnx.register_key`: tasten virker når en meny er åpen og musa er over en gjenstand (inventaret, kister, katalogen, plasser i addon-vinduer), og `key_pressed` får `item`. Serveren sjekker at gjenstanden finnes.
 - Tredje del av oppskriftsvinduet (punkt 623). Docs: [[docs/Taster-fra-addons|Taster fra addons]]. Tester: `native/bench/ui_window_test.cpp`, `game/tools/test_addon_window.gd`.

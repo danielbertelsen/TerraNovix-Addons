@@ -1,0 +1,201 @@
+{
+  "structures": [
+    {
+      "id": "farm_2",
+      "palette": {
+        "A": "base:grass",
+        "B": "nordic_building_blocks:cobblestone",
+        "C": "base:farmland",
+        "D": "base:spruce_planks",
+        "E": "base:water",
+        "F": "base:gravel",
+        "G": "nordic_villages:fence",
+        "H": "base:oak_log",
+        "I": "nordic_villages:red_boards",
+        "J": "base:wheat_3",
+        "K": "base:chest",
+        "L": "nordic_villages:grain_sack",
+        "M": "nordic_villages:barrel",
+        "N": "nordic_building_blocks:hay_bale",
+        "O": "nordic_building_blocks:door_oak",
+        "P": "nordic_villages:window_rn",
+        "Q": "nordic_villages:window_rw",
+        "R": "nordic_villages:window_re",
+        "S": "nordic_villages:window",
+        "T": "nordic_building_blocks:door_oak_unlc",
+        "U": "nordic_villages:lantern",
+        "V": "base:birch_planks_stair_s",
+        "W": "nordic_building_blocks:slate_tiles_stair_s",
+        "X": "base:birch_planks_stair",
+        "Y": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "          AAAAAAAA",
+          " BBBBBBBBBACCCCCCA",
+          " BDDDDDDDBACCCCCCA",
+          " BDDDDDDDBACCCCCCA",
+          " BDDDDDDDBACCECCCA",
+          " BDDDDDDDBACCCCCCA",
+          " BDDDDDDDBACCCCCCA",
+          " BDDDDDDDBACCCCCCA",
+          " BBBBBBBBBAAAAAAAA",
+          " AAAFFFAAA        ",
+          "    FFF           "
+        ],
+        [
+          "          GGGGGGGG",
+          " HIIIIIIIHGJJJJJJG",
+          " I..K.L..I.JJJJJJG",
+          " IM.....NIGJJJJJJG",
+          " I.......IGJJ.JJJG",
+          " I.......IGJJJJJJG",
+          " I.......IGJJJJJJG",
+          " I.......IGJJJJJJG",
+          " HIIIOIIIHGGGGGGGG",
+          " .........        ",
+          "                  "
+        ],
+        [
+          "          ........",
+          " HIPIIIPIH........",
+          " I.......I........",
+          " I.......I........",
+          " Q.......R........",
+          " I.......I........",
+          " I.......I........",
+          " I.......I........",
+          " HISITISIH........",
+          " ...U.....        ",
+          "                  "
+        ],
+        [
+          "VWWWWWWWWWV.......",
+          " HIIIIIIIH........",
+          " I.......I........",
+          " I.......I........",
+          " I.......I........",
+          " I.......I........",
+          " I.......I........",
+          " I.......I........",
+          " HIIIIIIIH........",
+          "XYYYYYYYYYX       ",
+          "                  "
+        ],
+        [
+          "                  ",
+          "VWWWWWWWWWV       ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          "XYYYYYYYYYX       ",
+          "                  ",
+          "                  "
+        ],
+        [
+          "                  ",
+          "                  ",
+          "VWWWWWWWWWV       ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          " I.......I        ",
+          "XYYYYYYYYYX       ",
+          "                  ",
+          "                  ",
+          "                  "
+        ],
+        [
+          "                  ",
+          "                  ",
+          "                  ",
+          "VWWWWWWWWWV       ",
+          " I.......I        ",
+          " I.......I        ",
+          "XYYYYYYYYYX       ",
+          "                  ",
+          "                  ",
+          "                  ",
+          "                  "
+        ],
+        [
+          "                  ",
+          "                  ",
+          "                  ",
+          "                  ",
+          "VWWWWWWWWWV       ",
+          "XYYYYYYYYYX       ",
+          "                  ",
+          "                  ",
+          "                  ",
+          "                  ",
+          "                  "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "farm"
+        },
+        {
+          "type": "field",
+          "at": [
+            11,
+            1,
+            1
+          ],
+          "dir": "s",
+          "name": "a"
+        },
+        {
+          "type": "field",
+          "at": [
+            16,
+            1,
+            7
+          ],
+          "dir": "s",
+          "name": "b"
+        },
+        {
+          "type": "work",
+          "at": [
+            10,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "farmer"
+        }
+      ]
+    }
+  ]
+}

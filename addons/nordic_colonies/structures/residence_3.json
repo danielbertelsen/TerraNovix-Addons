@@ -1,0 +1,336 @@
+{
+  "structures": [
+    {
+      "id": "residence_3",
+      "palette": {
+        "A": "base:stone_bricks",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "nordic_villages:ochre_boards",
+        "G": "base:bed_hn",
+        "H": "base:chest",
+        "I": "base:furnace",
+        "J": "base:bed",
+        "K": "nordic_villages:stool",
+        "L": "nordic_villages:table",
+        "M": "nordic_building_blocks:door_oak",
+        "N": "nordic_villages:window_rn",
+        "O": "nordic_villages:lantern",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_building_blocks:candle",
+        "S": "nordic_villages:window",
+        "T": "nordic_building_blocks:door_oak_unlc",
+        "U": "base:birch_planks_stair_s",
+        "V": "nordic_building_blocks:slate_tiles_stair_s",
+        "W": "base:birch_planks_stair",
+        "X": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "             ",
+          " AAAAAAAAAAA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " AAAAAAAAAAA ",
+          " CCCCDDDCCCC ",
+          "     DDD     "
+        ],
+        [
+          "             ",
+          " EFFFFFFFFFE ",
+          " FG..H.I..GF ",
+          " FJ.......JF ",
+          " FG.......GF ",
+          " FJ.......JF ",
+          " FG.......GF ",
+          " FJ...K...JF ",
+          " F....L....F ",
+          " F.........F ",
+          " EFFFFMFFFFE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EFFNFFFNFFE ",
+          " F.....O...F ",
+          " F.........F ",
+          " F.........F ",
+          " P.........Q ",
+          " F.........F ",
+          " F.........F ",
+          " F....R....F ",
+          " F.........F ",
+          " EFFSFTFSFFE ",
+          " ....O...... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EFFFFFFFFFE ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " EFFFFFFFFFE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "UVVVVVVVVVVVU",
+          " EFFFFFFFFFE ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " EFFFFFFFFFE ",
+          "WXXXXXXXXXXXW",
+          "             "
+        ],
+        [
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ]
+      ],
+      "anchor": [
+        6,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            6,
+            1,
+            11
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            6,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "residence"
+        },
+        {
+          "type": "home",
+          "at": [
+            3,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "citizen_0"
+        },
+        {
+          "type": "bed",
+          "at": [
+            2,
+            1,
+            3
+          ],
+          "dir": "n",
+          "name": "citizen_0"
+        },
+        {
+          "type": "home",
+          "at": [
+            3,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "citizen_1"
+        },
+        {
+          "type": "bed",
+          "at": [
+            2,
+            1,
+            5
+          ],
+          "dir": "n",
+          "name": "citizen_1"
+        },
+        {
+          "type": "home",
+          "at": [
+            3,
+            1,
+            7
+          ],
+          "dir": "s",
+          "name": "citizen_2"
+        },
+        {
+          "type": "bed",
+          "at": [
+            2,
+            1,
+            7
+          ],
+          "dir": "n",
+          "name": "citizen_2"
+        },
+        {
+          "type": "home",
+          "at": [
+            9,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "citizen_3"
+        },
+        {
+          "type": "bed",
+          "at": [
+            10,
+            1,
+            3
+          ],
+          "dir": "n",
+          "name": "citizen_3"
+        },
+        {
+          "type": "home",
+          "at": [
+            9,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "citizen_4"
+        },
+        {
+          "type": "bed",
+          "at": [
+            10,
+            1,
+            5
+          ],
+          "dir": "n",
+          "name": "citizen_4"
+        },
+        {
+          "type": "home",
+          "at": [
+            9,
+            1,
+            7
+          ],
+          "dir": "s",
+          "name": "citizen_5"
+        },
+        {
+          "type": "bed",
+          "at": [
+            10,
+            1,
+            7
+          ],
+          "dir": "n",
+          "name": "citizen_5"
+        }
+      ]
+    }
+  ]
+}

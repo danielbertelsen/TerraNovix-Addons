@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""First drafts of the colony buildings: one file per building and level in structures/, in the format the structure tool exports.
+The files are the source once they exist: this script never writes over one. To draw a building again, delete its file first.
+    python3 tools/draw_buildings.py
+Drawn with the house helpers of Nordic Villages (x across the front, y up, z towards the front; the door is in the last wall).
+The anchor is the same cell in every level (the middle of the back wall, one above the floor), so a level lies on top of the one before."""
+import importlib.util
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "structures"
+spec = importlib.util.spec_from_file_location("houses", HERE.parents[1] / "nordic_villages" / "tools" / "houses.py")
+hs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hs)
+House, AIR = hs.House, hs.AIR
+ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the buildings may use
+CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
+WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
+         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks"}
+
+
+def block(b):
+    """The id of a short name: the first choice among the addons the colony requires."""
+    for n in hs.names(b):
+        if n == AIR or n.split(":")[0] in ADDONS:
+            return n
+    raise ValueError(b)
+
+
+def shell(name, lvl):
+    """Walls, roof, door and windows. Level 1 is logs under turf, 2 boards under slate, 3 larger with a taller wall."""
+    h = House("%s_%d" % (name, lvl))
+    w, d, tall = 2 + lvl, 3 + 2 * lvl, 4 if lvl == 3 else 3
+    wall, corner, roof, trim = ("spruce_log", "spruce_log", "v:turf", "spruce_planks") if lvl == 1 else (WALLS[name], "oak_log", "tiles", "birch_planks")
+    h.room(-w, w, 0, d, 1, tall, wall, corner, base="cobble" if lvl < 3 else "stone_bricks")
+    h.gable(-w, w, 0, d, 1 + tall, "x", roof, trim, wall)
+    for x in (-2, 2):
+        h.window(x, 2, d, "s"), h.window(x, 2, 0, "n")
+    h.window(-w, 2, d // 2, "w"), h.window(w, 2, d // 2, "e")
+    h.door(0, 1, d)
+    h.put(-1, 2, d + 1, "v:lantern") if lvl > 1 else None
+    hs.yard(h, -w, w, d + 1, d + 1), hs.path(h, 0, d + 1, d + 2)
+    h.markers.append(("entrance", "", (0, 1, d + 1)))
+    return h, w, d
+
+
+def hut(h, x, z, name):
+    """Where the addon sets the block of the building (the cell is left free)."""
+    h.markers.append(("hut", name, (x, 1, z)))
+
+
+def townhall(lvl):
+    h, w, d = shell("townhall", lvl)
+    hut(h, 0, 1, "townhall")
+    h.put(-1, 1, 1, "books"), h.put(1, 1, 1, "books"), h.put(-1, 2, 1, "candle"), h.put(0, 3, 1, "wool_red")
+    h.put(0, 1, 3, "v:table"), h.put(-1, 1, 3, "v:stool"), h.put(1, 1, 3, "v:stool"), h.put(0, 2, 3, "candle")
+    h.put(w - 1, 1, 1, "chest"), h.put(-w + 1, 1, 1, "v:shelf")
+    for z in range(2, d - 1):
+        h.put(0, 1, z + 1 if z >= 3 else z, "carpet_red") if z != 2 else None
+    if lvl > 1:  # benches for the meeting along the walls
+        for z in range(3, d - 1):
+            h.put(-w + 1, 1, z, "v:stool"), h.put(w - 1, 1, z, "v:stool")
+    if lvl == 3:
+        h.put(-w + 1, 1, 2, "books"), h.put(w - 1, 1, 2, "v:shelf"), h.put(0, 4, 4, "v:hanging_lantern"), h.put(0, 4, 7, "v:hanging_lantern")
+        h.put(-2, 1, d + 1, "v:planter"), h.put(2, 1, d + 1, "v:planter")
+    h.markers.append(("work", "chief", (0, 1, 2)))
+    return h
+
+
+def residence(lvl):
+    h, w, d = shell("residence", lvl)
+    hut(h, 0, 1, "residence")
+    h.put(1, 1, 1, "furnace"), h.put(-1, 1, 1, "chest"), h.put(1, 2, 1, "v:lantern")
+    rows = range(2, d - 1, 2)
+    for side in (-1, 1):
+        for z in rows:
+            h.bed(side * (w - 1), 1, z, "n")
+            h.lives("citizen", (side * (w - 1), 1, z), (side * (w - 2), 1, z))
+    if lvl == 1:
+        h.put(w - 1, 1, 3, "v:table"), h.put(w - 1, 1, 4, "v:stool")
+    else:
+        h.put(0, 1, d - 2, "v:table"), h.put(0, 1, d - 3, "v:stool"), h.put(0, 2, d - 2, "candle")
+    return h
+
+
+def builder(lvl):
+    h, w, d = shell("builder", lvl)
+    hut(h, 0, 1, "builder")
+    h.put(-1, 1, 1, "crafting_table"), h.put(1, 1, 1, "stonecutter"), h.put(-w + 1, 1, 1, "chest"), h.put(w - 1, 1, 1, "v:shelf")
+    h.put(w - 1, 1, 2, "v:table"), h.put(w - 1, 2, 2, "candle"), h.put(-w + 1, 1, 3, "v:barrel")
+    if lvl > 1:
+        h.put(-w + 1, 1, 2, "chest"), h.put(w - 1, 1, 4, "v:shelf"), h.put(-w + 1, 1, 5, "oak_planks"), h.put(-w + 1, 2, 5, "oak_planks_slab")
+    if lvl == 3:
+        h.put(-w + 1, 1, 6, "cobble"), h.put(-w + 1, 1, 7, "stone_bricks"), h.put(w - 1, 1, 6, "oak_log"), h.put(w - 1, 1, 7, "oak_log"), h.put(w - 1, 2, 7, "oak_log")
+    h.markers.append(("work", "builder", (0, 1, 2)))
+    return h
+
+
+def warehouse(lvl):
+    h, w, d = shell("warehouse", lvl)
+    hut(h, 0, 1, "warehouse")
+    n = 0
+    for y in range(1, lvl // 3 + 2):  # level 3 stacks them two high
+        for z in range(1, d - 1, 2 if lvl == 1 else 1):
+            for x in (-w + 1, w - 1):
+                h.put(x, y, z, "chest")
+                h.markers.append(("store", "s%d" % n, (x, y, z)))
+                n += 1
+    h.put(-1, 1, 1, "v:barrel"), h.put(1, 1, 1, "v:grain_sack"), h.put(1, 2, 1, "v:lantern")
+    h.put(-w + 1, 1, d - 1, "v:barrel"), h.put(w - 1, 1, d - 1, "v:grain_sack")
+    h.markers.append(("work", "courier", (0, 1, 2)))
+    return h
+
+
+def forester(lvl):
+    h, w, d = shell("forester", lvl)
+    hut(h, 0, 1, "forester")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "crafting_table"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "v:shelf")
+    hs.yard(h, w + 1, w + 3, 0, d)  # the log pile beside the hut
+    for i in range(lvl + 1):
+        h.box(w + 2, w + 3, 1, 1, 1 + 2 * i, 1 + 2 * i, "spruce_log")
+        h.put(w + 2, 2, 1 + 2 * i, "spruce_log") if i < lvl else None
+    h.markers.append(("work", "forester", (w + 1, 1, 1)))
+    return h
+
+
+def farm(lvl):
+    h, w, d = shell("farm", lvl)
+    hut(h, 0, 1, "farm")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:grain_sack"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay")
+    x0, x1, z0, z1 = w + 2, w + 3 + 2 * lvl, 0, 2 + 2 * lvl  # the field beside the hut, fenced, with water in the middle
+    hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
+    h.box(x0, x1, 0, 0, z0, z1, "farmland"), h.box(x0, x1, 1, 1, z0, z1, "wheat_3")
+    h.put((x0 + x1) // 2, 0, (z0 + z1) // 2, "water"), h.put((x0 + x1) // 2, 1, (z0 + z1) // 2, AIR)
+    for x in range(x0 - 1, x1 + 2):
+        for z in range(z0 - 1, z1 + 2):
+            if (x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)) and (x, z) != (x0 - 1, z0 + 1):  # a gap for the farmer
+                h.put(x, 1, z, "v:fence")
+    h.markers += [("field", "a", (x0, 1, z0)), ("field", "b", (x1, 1, z1)), ("work", "farmer", (x0 - 1, 1, z0 + 1))]
+    return h
+
+
+def mine(lvl):
+    h, w, d = shell("mine", lvl)
+    hut(h, -w + 1, 1, "mine")
+    h.put(w - 1, 1, 1, "chest"), h.put(w - 1, 1, 2, "v:barrel"), h.put(w - 1, 2, 2, "v:lantern")
+    deep = 6 * lvl  # the shaft: a ladder in a stone well down to a chamber. Cells not drawn stay as the rock is
+    h.box(-1, 1, -deep, 0, 1, 3, "cobble")
+    for y in range(-deep, 1):
+        h.put(0, y, 2, "ladder_e")
+    h.box(-3, 3, -deep - 3, -deep, -1, 5, "cobble")
+    h.box(-2, 2, -deep - 2, -deep - 1, 0, 4, AIR)
+    h.put(0, -deep - 1, 2, "ladder_e"), h.put(0, -deep - 2, 2, "ladder_e"), h.put(-2, -deep - 1, 0, "torch")
+    h.put(-1, 1, 2, "v:fence"), h.put(0, 1, 1, "v:fence")  # a rail round the hole
+    h.markers += [("work", "miner", (1, -deep - 2, 2)), ("shaft", "top", (0, 1, 3))]
+    return h
+
+
+def export(h):
+    """The house as the structure tool writes it."""
+    c = h.c
+    xs, ys, zs = zip(*c)
+    x0, x1, y0, y1, z0, z1 = min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)
+    keys = {}
+    for p in sorted(c, key=lambda p: (p[1], p[2], p[0])):
+        b = block(c[p])
+        if b != AIR and b not in keys:
+            keys[b] = CHARS[len(keys)]
+    layers = [["".join((AIR if block(c[(x, y, z)]) == AIR else keys[block(c[(x, y, z)])]) if (x, y, z) in c else " " for x in range(x0, x1 + 1))
+               for z in range(z0, z1 + 1)] for y in range(y0, y1 + 1)]
+    at = lambda p: [p[0] - x0, p[1] - y0, p[2] - z0]
+    marks = []
+    for kind, name, p in h.markers:
+        if kind not in ("bed", "store", "field"):  # a place to stand: free, with something under it
+            assert block(c.get(p, AIR)) == AIR and block(c.get((p[0], p[1] - 1, p[2]), "stone")) != AIR, (h.id, kind, name, p)
+        m = {"type": kind, "at": at(p), "dir": "n" if kind == "bed" else "s"}
+        marks.append({**m, "name": name} if name else m)
+    return {"structures": [{"id": h.id, "palette": {k: b for b, k in keys.items()}, "layers": layers, "anchor": at((0, 1, 0)), "turn_blocks": True,
+                            "requires": sorted({b.split(":")[0] for b in keys} - {"base"}), "markers": marks}]}
+
+
+def main():
+    for draw in (townhall, residence, builder, warehouse, forester, farm, mine):
+        for lvl in (1, 2, 3):
+            h = draw(lvl)
+            f = OUT / (h.id + ".json")
+            if f.exists():
+                print("kept     %s (delete the file to draw it again)" % f.name)
+                continue
+            s = export(h)
+            f.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            st = s["structures"][0]
+            print("written  %-16s %2d x %2d x %2d, %d kinds of block, %d markers" % (f.name, len(st["layers"][0][0]), len(st["layers"]), len(st["layers"][0]), len(st["palette"]), len(st["markers"])))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,148 @@
+{
+  "structures": [
+    {
+      "id": "forester_1",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:grass",
+        "C": "base:spruce_planks",
+        "D": "base:gravel",
+        "E": "base:spruce_log",
+        "F": "base:chest",
+        "G": "base:crafting_table",
+        "H": "nordic_villages:barrel",
+        "I": "nordic_villages:shelf",
+        "J": "nordic_building_blocks:door_oak",
+        "K": "nordic_villages:window_rn",
+        "L": "nordic_villages:window_rw",
+        "M": "nordic_villages:window_re",
+        "N": "nordic_villages:window",
+        "O": "nordic_building_blocks:door_oak_unlc",
+        "P": "base:spruce_planks_stair_s",
+        "Q": "nordic_villages:turf_stair_s",
+        "R": "base:spruce_planks_stair",
+        "S": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " AAAAAAABBB",
+          " BBDDDBB   ",
+          "   DDD     "
+        ],
+        [
+          "           ",
+          " EEEEEEE...",
+          " E.F.G.E.EE",
+          " EH...IE...",
+          " E.....E.EE",
+          " E.....E...",
+          " EEEJEEE...",
+          " .......   ",
+          "           "
+        ],
+        [
+          "           ",
+          " EKEEEKE...",
+          " E.....E.E.",
+          " L.....M...",
+          " E.....E...",
+          " E.....E...",
+          " ENEOENE...",
+          " .......   ",
+          "           "
+        ],
+        [
+          "PQQQQQQQP  ",
+          " EEEEEEE...",
+          " E.....E...",
+          " E.....E...",
+          " E.....E...",
+          " E.....E...",
+          " EEEEEEE...",
+          "RSSSSSSSR  ",
+          "           "
+        ],
+        [
+          "           ",
+          "PQQQQQQQP  ",
+          " E.....E   ",
+          " E.....E   ",
+          " E.....E   ",
+          " E.....E   ",
+          "RSSSSSSSR  ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "PQQQQQQQP  ",
+          " E.....E   ",
+          " E.....E   ",
+          "RSSSSSSSR  ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "PQQQQQQQP  ",
+          "RSSSSSSSR  ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "forester"
+        },
+        {
+          "type": "work",
+          "at": [
+            8,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "forester"
+        }
+      ]
+    }
+  ]
+}

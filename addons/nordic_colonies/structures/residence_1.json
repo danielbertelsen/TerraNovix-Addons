@@ -1,0 +1,181 @@
+{
+  "structures": [
+    {
+      "id": "residence_1",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:spruce_log",
+        "F": "base:bed_hn",
+        "G": "base:chest",
+        "H": "base:furnace",
+        "I": "base:bed",
+        "J": "nordic_villages:table",
+        "K": "nordic_villages:stool",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_villages:lantern",
+        "O": "nordic_villages:window_rw",
+        "P": "nordic_villages:window_re",
+        "Q": "nordic_villages:window",
+        "R": "nordic_building_blocks:door_oak_unlc",
+        "S": "base:spruce_planks_stair_s",
+        "T": "nordic_villages:turf_stair_s",
+        "U": "base:spruce_planks_stair",
+        "V": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "         ",
+          " AAAAAAA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " AAAAAAA ",
+          " CCDDDCC ",
+          "   DDD   "
+        ],
+        [
+          "         ",
+          " EEEEEEE ",
+          " EFG.HFE ",
+          " EI...IE ",
+          " E....JE ",
+          " E....KE ",
+          " EEELEEE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "         ",
+          " EMEEEME ",
+          " E...N.E ",
+          " O.....P ",
+          " E.....E ",
+          " E.....E ",
+          " EQEREQE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "STTTTTTTS",
+          " EEEEEEE ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " EEEEEEE ",
+          "UVVVVVVVU",
+          "         "
+        ],
+        [
+          "         ",
+          "STTTTTTTS",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          "UVVVVVVVU",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "STTTTTTTS",
+          " E.....E ",
+          " E.....E ",
+          "UVVVVVVVU",
+          "         ",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "         ",
+          "STTTTTTTS",
+          "UVVVVVVVU",
+          "         ",
+          "         ",
+          "         ",
+          "         "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "residence"
+        },
+        {
+          "type": "home",
+          "at": [
+            3,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "citizen_0"
+        },
+        {
+          "type": "bed",
+          "at": [
+            2,
+            1,
+            3
+          ],
+          "dir": "n",
+          "name": "citizen_0"
+        },
+        {
+          "type": "home",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "citizen_1"
+        },
+        {
+          "type": "bed",
+          "at": [
+            6,
+            1,
+            3
+          ],
+          "dir": "n",
+          "name": "citizen_1"
+        }
+      ]
+    }
+  ]
+}

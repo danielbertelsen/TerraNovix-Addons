@@ -4,7 +4,7 @@
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
-local front = require("plans") -- structure id -> blocks from the anchor (the back wall) out to the door
+local plans = require("plans") -- structure id -> { front (blocks from the anchor at the back wall out to the door), box, field, dig }
 local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
@@ -27,6 +27,38 @@ end
 function B.kind(id)
   for _, k in ipairs(B.kinds()) do
     if k.id == id then return k end
+  end
+end
+
+-- What pack.py wrote of the level that stands (nil for a building of another addon or one not built yet).
+function B.plan(b)
+  local k = B.kind(b.kind)
+  return k and plans[(k.levels[b.level] or ""):sub(#P + 1)]
+end
+
+-- A place given in blocks from the anchor (x to the right, z to the front), as the game turns structures.
+function B.world(b, dx, dy, dz)
+  local r = b.rot
+  local x = r == 0 and dx or r == 1 and -dz or r == 2 and -dx or dz
+  local z = r == 0 and dz or r == 1 and dx or r == 2 and -dz or -dx
+  return b.x + x, b.y + dy, b.z + z
+end
+
+-- Two corners from the anchor as a box in the world: x0, y0, z0, x1, y1, z1 with the lowest first.
+function B.span(b, s)
+  local x0, y0, z0 = B.world(b, s[1], s[2], s[3])
+  local x1, y1, z1 = B.world(b, s[4], s[5], s[6])
+  return math.min(x0, x1), math.min(y0, y1), math.min(z0, z1), math.max(x0, x1), math.max(y0, y1), math.max(z0, z1)
+end
+
+-- The building that x, y, z lies in, or nil.
+function B.at(c, x, y, z)
+  for i, b in ipairs(c.buildings) do
+    local p = B.plan(b)
+    if p then
+      local x0, y0, z0, x1, y1, z1 = B.span(b, p.box)
+      if x >= x0 and x <= x1 and y >= y0 and y <= y1 and z >= z0 and z <= z1 then return b, i end
+    end
   end
 end
 
@@ -63,7 +95,7 @@ function B.order(c, kind, x, y, z, player)
   else
     rot, fx, fz = dx < 0 and 1 or 3, dx < 0 and -1 or 1, 0
   end
-  local d = k.front or front[k.levels[1]] or 6
+  local d = k.front or (plans[k.levels[1]:sub(#P + 1)] or {}).front or 6
   local b = { kind = kind, level = 0, x = x - fx * d, y = y, z = z - fz * d, rot = rot }
   if colony.at(b.x, b.y, b.z) ~= c then return tnx.players.message(player, M .. "site_outside") end
   c.buildings[#c.buildings + 1] = b
@@ -115,18 +147,11 @@ tnx.on("npc_needs_material", function(e)
   if first then tnx.players.message(c.owner, M .. "needs_material") end
 end)
 
--- The chests of the colony are the stores the builder fetches from.
-colony.on_chest = function(c, key, there)
-  local at = colony.place(key)
-  local pos = { x = math.floor(at.x), y = at.y, z = math.floor(at.z) }
-  if there then tnx.jobs.add_store(B.BOARD, pos) else tnx.jobs.remove_store(B.BOARD, pos) end
-end
-
 function B.forget(c)
   for _, b in ipairs(c.buildings) do
     if b.job then tnx.jobs.cancel(b.job) end
   end
-  for _, key in ipairs(c.chests) do colony.on_chest(c, key, false) end
+  for _, key in ipairs(c.chests) do colony.on_chest(c, key, false) end -- work.lua: the chests are stores of the boards
 end
 
 return B

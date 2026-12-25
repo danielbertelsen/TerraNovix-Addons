@@ -5,6 +5,7 @@ local M = "mod.nordic_colonies."
 local colony = require("colony")
 local needs = require("needs")
 local buildings = require("buildings")
+local work = require("work")
 local Z = {}
 
 local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
@@ -18,13 +19,19 @@ local NAMES = {
   f = { "Alma", "Astrid", "Aud", "Dagny", "Embla", "Frida", "Gerd", "Gudrun", "Hedda", "Hilde", "Ingrid", "Kari", "Liv", "Ragnhild", "Randi", "Sigrid", "Solveig", "Tora", "Turid", "Unni" },
 }
 
-local GO, AROUND, WORK = P .. "go", P .. "around", P .. "work"
+local GO, AROUND, WORK = P .. "go", P .. "around", P .. "work_"
 tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "go", when = { { memory = GO } }, act = { go = { memory = GO }, reach = 1.5 } },
-  { goal = P .. "work", when = { { memory = WORK } }, act = { work = buildings.BOARD } },
+  { goal = P .. "builder", when = { { memory = WORK .. "builder" } }, act = { work = work.BOARDS.builder } },
+  { goal = P .. "forester", when = { { memory = WORK .. "forester" } }, act = { work = work.BOARDS.forester } },
+  { goal = P .. "farmer", when = { { memory = WORK .. "farmer" } }, act = { work = work.BOARDS.farmer } },
+  { goal = P .. "miner", when = { { memory = WORK .. "miner" } }, act = { work = work.BOARDS.miner } },
+  { goal = P .. "courier", when = { { memory = WORK .. "courier" } }, act = { work = work.BOARDS.courier } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
+local TRADES = { "builder", "forester", "farmer", "miner", "courier" }
+local looks = {} -- colony id -> ticks, for what is done now and then
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
 
@@ -95,13 +102,20 @@ local function tick()
   for _, c in pairs(colony.all()) do
     move_in(c)
     local food, gone = nil, {} -- nil: not looked yet, false: nothing to eat
-    local orders, builders = false, 0
-    for _, b in ipairs(c.buildings) do orders = orders or b.job ~= nil end
-    for _, who in ipairs(c.people) do builders = builders + (who.job == "builder" and 1 or 0) end
-    for _, who in ipairs(c.people) do -- the first without work becomes a builder when there is something to build
-      if orders and builders < buildings.builders(c) and not who.job then
-        who.job, builders = "builder", builders + 1
-        colony.save(c)
+    local want, orders = work.wanted(c), false
+    local lacking = false
+    for _, b in ipairs(c.buildings) do orders, lacking = orders or b.job ~= nil, lacking or b.missing ~= nil end
+    for _, who in ipairs(c.people) do
+      if who.job then want[who.job] = (want[who.job] or 0) - 1 end
+    end
+    looks[c.id] = (looks[c.id] or 0) + 1
+    if looks[c.id] % 5 == 0 then work.tick(c) end -- new jobs for the buildings every ten seconds
+    for _, who in ipairs(c.people) do -- those without work take the trades the colony lacks
+      for _, trade in ipairs(TRADES) do
+        if not who.job and (want[trade] or 0) > 0 then
+          who.job, want[trade] = trade, want[trade] - 1
+          colony.save(c)
+        end
       end
     end
     local away = math.huge
@@ -124,10 +138,10 @@ local function tick()
             needs.give(ref, who)
             tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
           end
-          if who.job == "builder" and not l.builder then -- may build, break and open chests on the guarded land, and takes orders from the board
-            l.builder = true
+          if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
+            l.joined = true
             tnx.areas.set_role(c.area, ref, "member")
-            tnx.jobs.join(ref, buildings.BOARD)
+            tnx.jobs.join(ref, work.BOARDS[who.job])
           end
           local bed = bed_of(c, i)
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
@@ -155,7 +169,7 @@ local function tick()
           end
           if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then
             state = "home"
-          elseif state == "out" and who.job == "builder" and orders then
+          elseif state == "out" and who.job and (orders or who.job ~= "builder") then
             state = "work"
           end
           local chest = state == "eat" and food.x .. "," .. food.z or nil
@@ -163,7 +177,16 @@ local function tick()
             l.state, l.chest = state, chest
             local go = state == "eat" and food.at or state == "home" and bed
             if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
-            if state == "work" then tnx.memory.remember(ref, WORK, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK) end
+            if who.job then
+              if state == "work" then tnx.memory.remember(ref, WORK .. who.job, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK .. who.job) end
+            end
+          end
+          -- over the head: the name, and what plagues them or what they do
+          local worst = needs.worst(who)
+          local text = worst and "row_" .. worst or state == "home" and "row_asleep" or who.job == "builder" and lacking and "row_missing" or who.job and "job_" .. who.job or ""
+          if tnx.mobs.set_label and l.label ~= text then
+            l.label = text
+            tnx.mobs.set_label(ref, { name = who.name, status = text ~= "" and M .. text or nil, color = worst and "#ff9a70" or nil })
           end
         end
       end
@@ -188,6 +211,7 @@ end
 tnx.on("timer", function(e) if e.name == P .. "tick" then tick() end end)
 
 colony.on_removed = function(c)
+  work.forget(c)
   buildings.forget(c)
   for id, l in pairs(live) do
     if l.colony == c.id then drop(id) end

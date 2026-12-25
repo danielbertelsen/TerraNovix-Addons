@@ -1,5 +1,12 @@
 # Endringer
 
+## 0.4.0
+- Yrker: skogshoggerhytta gir en skogshogger, gården en bonde, gruva en gruvearbeider og lagerhuset et bud, én per nivå. Ledige innbyggere tar yrkene selv.
+- Skogshoggeren feller trær (stammer med løv på toppen) innen 16 blokker fra hytta. Bonden skjærer moden hvete og sår på nytt med frø fra kistene. Gruvearbeideren driver en gang fra bunnen av sjakta. Alt de får, legger de i nærmeste kiste.
+- Budet tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons (registeret `nordic_colonies:workplace`): bærer inn det maskinen tar, og henter det den lager.
+- Navn og status over hodet på innbyggerne (yrke, sulten, fryser, mangler materialer) når spillet har egenskapen `mob_labels`.
+- Krever egenskapene `job_carry`, `job_dig` og `job_machine_stores` i spillet.
+
 ## 0.3.0
 - Byggeplass (ny blokk): sett den der døra skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg.
 - Én innbygger blir byggmester (én til for hver byggmesterhytte). Byggmesteren rydder tomta, legger grunnmur der bakken mangler, henter materialene fra kistene på koloniens land og bærer overskuddet tilbake.

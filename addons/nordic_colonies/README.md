@@ -17,6 +17,18 @@ Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Kli
 ## Versjon 0.3.0: byggmester og lager
 Lag en **byggeplass** (2 planker + 2 pinner på arbeidsbenken gir 2), sett den der døra til bygget skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg. Den første ledige innbyggeren blir byggmester, og kolonien får én byggmester til for hver byggmesterhytte. Byggmesteren henter materialene fra kistene på koloniens land (alle kistene er lager), rydder tomta og legger grunnmur av kuppelstein der bakken mangler. Fanen Bygg i rådhuset viser nivået og hva som mangler, og et trykk på et bygg bestiller neste nivå. Byggmesteren arbeider bare mens en spiller er i nærheten. En bestilling kan ikke avbrytes ennå.
 
+## Versjon 0.4.0: yrker
+Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledige innbyggere tar yrkene selv. `src/work.lua` sier bare HVA som skal gjøres (jobber på spillets jobbtavler); spillet lar innbyggerne gå, hogge, grave, så og bære.
+
+| Bygg | Yrke | Gjør |
+|---|---|---|
+| Skogshoggerhytte | Skogshogger | Feller trær (stammer med løv eller bar på toppen) innen 16 blokker fra hytta. Planter ikke nytt: spillet har ikke stiklinger ennå. |
+| Gård | Bonde | Skjærer moden hvete i åkeren og sår på nytt. Trenger hvetefrø i ei kiste den første gangen. |
+| Gruve | Gruvearbeider | Driver en gang (3 × 3) fra bunnen av sjakta, 16 blokker per nivå av gruva. |
+| Lagerhus | Bud | Tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons. |
+
+Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
+
 ## For andre addons
 En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
 
@@ -27,7 +39,13 @@ En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic
 | `nordic_colonies:food` | `item`, `food` (0 til 100) |
 | `nordic_colonies:clothing` | `item`, `warmth` (grader) |
 
-Registrene finnes fra 0.1.0. Matregisteret brukes fra 0.2.0; de andre brukes fra versjonen der arbeid (602) kommer.
+Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0. Klær brukes ikke ennå.
+
+Eksempel, en knuser som budet skal betjene (i knuser-addonen, med `"optional_depends": ["nordic_colonies"]`):
+```lua
+tnx.extend("nordic_colonies:workplace", "mymod:crusher", { block = "mymod:crusher", input = { "mymod:ore" }, output = "mymod:dust" })
+```
+Står en slik maskin på koloniens land og kolonien har et lagerhus med ei kiste, bærer budet malm fra kistene inn i maskinen og støvet tilbake til lagerhuset. Maskinen må være satt ut etter at addonen ble slått på.
 
 # Byggene (punkt 605)
 

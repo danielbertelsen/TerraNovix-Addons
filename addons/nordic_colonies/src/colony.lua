@@ -13,7 +13,7 @@ function C.load()
   for _, k in ipairs(tnx.data.keys()) do
     local c = k:sub(1, 7) == "colony:" and tnx.data.get(k)
     if c then
-      c.beds, c.chests, c.people, c.buildings = c.beds or {}, c.chests or {}, c.people or {}, c.buildings or {}
+      c.beds, c.chests, c.people, c.buildings, c.machines = c.beds or {}, c.chests or {}, c.people or {}, c.buildings or {}, c.machines or {}
       all[c.id] = c
     end
   end
@@ -56,7 +56,7 @@ end
 local function found(e)
   local id = (tnx.data.get("next") or 0) + 1
   tnx.data.set("next", id)
-  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, buildings = {}, serial = 0 }
+  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, buildings = {}, machines = {}, serial = 0 }
   c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" },
     from = { x = e.x - RADIUS, y = e.y - DOWN, z = e.z - RADIUS }, to = { x = e.x + RADIUS, y = e.y + UP, z = e.z + RADIUS } })
   all[id] = c
@@ -66,6 +66,7 @@ end
 
 -- The hooks citizens.lua sets: the colony is gone, a bed is gone.
 C.on_removed = function() end
+C.is_machine = function() return false end -- work.lua: a block another addon has named as a workplace
 
 local function remove(c)
   C.on_removed(c)
@@ -94,7 +95,7 @@ tnx.on("block_changed", function(e)
   if not c then return end
   if e.old == C.TOWNHALL and e.x == c.x and e.y == c.y and e.z == c.z then return remove(c) end
   local key = e.x .. "," .. e.y .. "," .. e.z
-  for list, is in pairs({ beds = bed_foot, chests = chest }) do -- the beds and the chests on the land are kept in the colony
+  for list, is in pairs({ beds = bed_foot, chests = chest, machines = C.is_machine }) do -- the beds and the chests on the land are kept in the colony
     if is(e.new) and not is(e.old) then
       c[list][#c[list] + 1] = key
       C.save(c)

@@ -14,7 +14,7 @@ function S.open(player, c, citizens)
   local people, built, missing = {}, {}, {}
   for i, who in ipairs(c.people) do
     local worst = needs.worst(who)
-    people[i] = { id = tostring(who.n), text = M .. (who.job and "row_" .. who.job or "row_citizen"), args = { name = who.name },
+    people[i] = { id = tostring(who.n), text = M .. (who.job and "person_" .. who.job or "row_citizen"), args = { name = who.name },
       note = M .. (worst and "row_" .. worst or asleep and "row_asleep" or "row_awake"), enabled = false }
   end
   local mine = c.owner == player

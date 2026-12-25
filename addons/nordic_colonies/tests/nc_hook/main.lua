@@ -24,3 +24,7 @@ tnx.on("npc_needs_material", function(e)
     end
   end
 end)
+tnx.on("job_posted", function(e) print("nc_hook: job " .. tostring(e.job) .. " " .. tostring(e.board) .. " " .. tostring(e.kind)) end)
+tnx.on("job_claimed", function(e) print("nc_hook: claimed " .. tostring(e.job) .. " " .. tostring(e.worker)) end)
+tnx.on("job_released", function(e) print("nc_hook: released " .. tostring(e.job) .. " " .. tostring(e.reason)) end)
+tnx.on("job_done", function(e) print("nc_hook: done " .. tostring(e.job) .. " left " .. tostring(e.left)) end)

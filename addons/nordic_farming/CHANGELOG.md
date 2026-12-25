@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.2
+- **Regnet gjelder stedet (punkt 641 i core):** vekstene vokser raskere og biene jobber saktere bare der det faktisk regner eller sludder. Under tak, i en ørken og i snø gjør nedbøren ingen forskjell. Krever core med det nye været (`climate_precipitation`).
+
 ## 0.2.1
 - Deig, lintråd, farger og bivokslys har oppskrift i rutenettet (punkt 643 i core): legg ingrediensene i rutene i hvilken som helst rekkefølge. Samme ingredienser og antall som før. Oppskriftene ved stasjonene er uendret.
 

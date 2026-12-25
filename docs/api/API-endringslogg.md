@@ -4,6 +4,36 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.217 (2026-12-25, Trådløs buss for PLS (punkt 594))
+- **Bussen over radio:** en bussblokk (`register_bus_node`) som også er en trådløs node (`register_wireless_node`, `transceiver`) fører bussen videre til de andre på samme kanal, når begge er innenfor rekkevidden til hverandre. `wireless.set_channel` bytter kanal.
+- **Rettet:** en busskabel med `connects` leder bussen i alle variantene sine, og en dreid PLS (`rotates`) kjører programmet sitt og beholder det etter omstart.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `wireless_bus`.
+
+## 1.216 (2026-12-25, Skjermer på blokker med tegning og trykk (punkt 593))
+- **`shapes`, `pixels` og `press` i `screen`** (`fx.set` og maskineffekter): en skjerm på en blokkside kan ha stolper, grafer, lamper og knapper, med de samme formene som `canvas` i vinduer.
+- **Hendelsen `fx_pressed`:** spilleren høyreklikker på skjermen, og addonen får punktet og formen under det. Serveren sjekker avstanden og finner formen selv.
+- Skjermer teller ikke lenger mot de 32 effektene per addon. En addon kan ha 512 effekter som bare er en skjerm, og de sendes bare til spillerne i nærheten.
+- Test: `native/bench/fx_screens_test.cpp`, `game/tools/test_addon_screens.gd`.
+- Egenskaper: `fx_screen_shapes`.
+
+## 1.215 (2026-12-25, Nodeeditor i vinduer fra addons (punkt 592))
+- **Elementet `nodes`:** noder med innganger, utganger og felt som spilleren setter ut, flytter og kobler. Addonen gir slagene, og får det ferdige skjemaet som verdien til feltet. Zoom, panorering, minikart og ledninger som følger musa skjer hos spilleren.
+- **`ui.live`:** viser verdier på utgangene og feil på nodene uten å bygge vinduet på nytt. Ny pakke `ui_live` i S_MOD_UI.
+- Vinduer kan være opptil 1600 piksler brede (900 før).
+- **Rettet:** serveren kastet svar fra vinduer på over 16 KB, så lange tekster i et felt over flere linjer forsvant i flerspiller. Grensen er nå 192 KB.
+- Test: `native/bench/ui_nodes_test.cpp`, `game/tools/test_addon_nodes.gd`.
+- Egenskaper: `ui_nodes`.
+
+## 1.214 (2026-12-25, I/O-katalog, buss og signal per side for PLS (punkt 590, 591))
+- **`register_io`, `io.functions`, `io.read`:** hver blokk har en liste med funksjoner automatikk kan lese og sette. Maskiner, nettnoder, multiblokker og signalmoduler har sine fra før; en addon navngir felt i egne komponenter.
+- **`register_bus_node`, `bus.devices`, `bus.set_name`:** busskabler, I/O-porter og enheter. Et program bruker `inp.io.<navn>` og `out.io.<navn>`.
+- PLS-en har sin egen bryter på maskiner (`run`, `speed`), adskilt fra `enabled`. Den slippes når programmet stopper. Ny grunn: `plc_off`.
+- **Signalrollen `io`:** eget nivå ut og inn på hver side og hver kanal (`out.signal`, `out.bundle`, `inp.bundle`), og meldinger inn (`inp.messages`).
+- `out` og det programmet holder lagres i `plc.json`. `plc.status` har `io_errors`.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_catalog`, `bus`, `signal_faces`.
+
 ## 1.213 (2026-12-24, punkt 462: den gamle generatoren er fjernet)
 - **Brudd:** verdenstypen `base:normal` finnes ikke lenger. Alle verdener som ikke er flate, også verdenstyper og dimensjoner fra addons, lages av generatoren `base:regions` ([[docs/Ny-generator|Ny generator]]) med planlagte huler, bergarter i lag, hovedveier, landsbyflater og stempler.
 - **Brudd:** tallene i `terrain_profile` som bare den gamle brukte er borte: `shapes.desert.dunes`, `mountains.to`, `rivers.half_width`, `rivers.creek_half_width`, `caves.tunnel`, `caves.hall_threshold` og `caves.lava_threshold`. En addon som setter dem, lastes ikke. Bruk `rivers.amount`, `caves.large`, `caves.small`, `caves.size` og `mountains.amount` ([[docs/Terrengprofil|Terrengprofil]]).

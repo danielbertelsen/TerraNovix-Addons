@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 213
+  "minor": 217
  },
  "functions": {
   "register_animation": {
@@ -1780,6 +1780,36 @@
    "run": true,
    "signature": "inventory.select(player, slot)"
   },
+  "register_io": {
+   "register": true,
+   "run": false,
+   "signature": "register_io(definition)"
+  },
+  "register_bus_node": {
+   "register": true,
+   "run": false,
+   "signature": "register_bus_node(definition)"
+  },
+  "io.functions": {
+   "register": false,
+   "run": true,
+   "signature": "io.functions(x, y, z)"
+  },
+  "io.read": {
+   "register": false,
+   "run": true,
+   "signature": "io.read(x, y, z, name)"
+  },
+  "bus.devices": {
+   "register": false,
+   "run": true,
+   "signature": "bus.devices(x, y, z)"
+  },
+  "bus.set_name": {
+   "register": false,
+   "run": true,
+   "signature": "bus.set_name(x, y, z, name)"
+  },
   "order": {
    "register": true,
    "run": false,
@@ -3010,6 +3040,11 @@
    "run": true,
    "signature": "ui.close(player, id)"
   },
+  "ui.live": {
+   "register": false,
+   "run": true,
+   "signature": "ui.live(player, id, field, live)"
+  },
   "ui.list": {
    "register": false,
    "run": true,
@@ -3184,6 +3219,7 @@
   "day_changed",
   "season_changed",
   "screen_action",
+  "fx_pressed",
   "key_pressed",
   "command",
   "timer",
@@ -3679,7 +3715,13 @@
   "vehicle_fx",
   "dry_rooms",
   "vehicle_shapes",
-  "hull_flooding"
+  "hull_flooding",
+  "bus",
+  "fx_screen_shapes",
+  "io_catalog",
+  "signal_faces",
+  "ui_nodes",
+  "wireless_bus"
  ],
  "permissions": [
   "world.edit",
@@ -3735,6 +3777,7 @@
   "transport.send": "world.edit",
   "transport.set_filter": "world.edit",
   "transport.order": "world.edit",
+  "bus.set_name": "world.edit",
   "plc.set_program": "world.edit",
   "plc.start": "world.edit",
   "plc.stop": "world.edit",

@@ -10,7 +10,10 @@
 | `src/gates.lua` | OG, ELLER, IKKE, RS-lås, forsinker som porter i kjernen (`role = "gate"`, C++, API 1.195). De fire dreiningene (`<id>`, `_rw`, `_rn`, `_re`) er egne blokker fra før `rotates` virket på `shape = "boxes"` (525), og porten snus mot spilleren når den settes. Forsinkeren: en blokk per tid (`delay`, `delay_2` … `delay_5` = 0,2–1,0 s), pinnen på plata viser tiden; høyreklikk bytter blokk. |
 | `src/piston.lua` | Skyver opptil 12 blokker med `world.move_region`; hodet settes i `region_moved`. Stopper ved `unbreakable`/`protected`. Alle seks retninger (`up_down`). |
 | `src/dispenser.lua` | Eget lager (`storage = { slots = 9 }`). Ved stigende signal: én gjenstand derfra, inn i kista foran eller ut som drop. Alle seks retninger. |
+| `src/plc.lua` | PLS (0.5.0): blokkene, strømmen (omformer 230 V → eget 24 V-nett `nordic_circuits:dc`), bussrollene og navn på nye porter. Alt som regnes, går i kjernen (`docs/PLS.md`, `docs/IO-og-buss.md` i spillet). |
+| `src/plc_window.lua` | Lua-editoren og navnevinduet. Tegnes på nytt én gang i sekundet mens det er åpent. Kladder ligger i `tnx.data` (`draft:x,y,z`). |
 | `src/recipes.lua` | Arbeidsbenk; lampefarger bare med Nordic Farming. |
+| `tests/plc_spill_test.gd` | PLS-en i det ekte spillet med Nordic Power og Nordic Farming: kvern styrt fra en spak. Kjør `bash tests/kjor_plc_test.sh <terranovix> [mappe for bilder]`. |
 | `tests/nc_godot_test.gd` | Ekte verden i Godot: ledning, spak, knapp, plate, porter, forsinker, stempel, plassering opp/ned, dispenser. Kjør `bash tests/kjor_godot_test.sh <terranovix>` (trenger `tools/godot_oppsett.sh` og `godot --import` først). |
 
 **Retninger:** dreide blokker heter `<id>` (forside sør), `_rw`, `_rn`, `_re`, og for knapp, stempel og dispenser `_ru` (opp) og `_rd` (ned). Venstre/høyre er sett fra porten mot utgangen (`util.lua`).

@@ -1,0 +1,201 @@
+extends SceneTree
+## PLS-en i det ekte spillet (main.tscn, intern server, flat verden) med Nordic Power og Nordic Farming: strømforsyning, CPU, I/O-modul,
+## busskabel og en I/O-port ved en kvern. Editoren åpnes, et program lastes ned og styrer kverna fra en spak.
+## Kjør: bash tests/kjor_plc_test.sh <terranovix-checkout> [mappe for bilder]
+const M := "nordic_circuits:"
+const Y := 8 # overflaten i den flate verdenen
+const PROGRAM := """-- Kverna går når spaken er på, og lampa viser det
+local mill = inp.io.mill
+if out.io.mill then
+	out.io.mill.run = inp.io.module1.signal.up > 0
+	out.io.module1.signal.south = mill.state == "working" and 15 or 0
+end
+print("kverna er", mill and mill.state)"""
+const PAUSE := 0.8 # sekunder serveren får på seg; med bilder (programvaretegning) går spillet mye tregere
+var failures := 0
+var out := ""
+var main
+var player
+var world
+var server
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func check(what: String, ok: bool) -> void:
+	print(("  ok   " if ok else "  FEIL ") + what)
+	failures += int(not ok)
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _wait(secs: float) -> void:
+	await _until(func() -> bool: return false, secs)
+
+
+func _put(id: String, cell: Vector3i) -> void:
+	server.set_block(cell, world.find_block(id))
+
+
+func _name(cell: Vector3i) -> String:
+	return world.block_name(world.get_block(cell))
+
+
+func _state(cell: Vector3i, type: String) -> Dictionary:
+	var s = world.get_block_state(cell)
+	return s.get(type, {}) if s is Dictionary else {}
+
+
+func _answer(window: String, button: String, values := {}, more := {}) -> void:
+	var data := { "window": window, "values": values }
+	if button != "":
+		data["button"] = button
+	data.merge(more)
+	load("res://scripts/mod_ui.gd").answer(1, data)
+	await _wait(PAUSE if out == "" else 3.0)
+
+
+func _window():
+	for n in main.find_children("*", "", true, false):
+		if n.get_script() == load("res://ui/addon_window.gd"):
+			return n
+	return null
+
+
+## Stiller spilleren foran blokka og høyreklikker på den.
+func _open(cell: Vector3i) -> void:
+	_window().close_all()
+	player.ui_open = false
+	player.body.pos = Vector3(cell) + Vector3(0.5, 0.1, 3.0)
+	player.body.vel = Vector3.ZERO
+	await _wait(PAUSE if out == "" else 3.0)
+	player.target = { "hit": true, "block": cell, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(cell) + Vector3(0.5, 0.5, 1.0) }
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _until(func() -> bool: return _window()._shown != "", 6.0)
+	await _wait(PAUSE if out == "" else 2.0)
+
+
+func _shot(name: String) -> void:
+	if out == "":
+		return
+	for i in 4:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+
+
+func _start() -> void:
+	var args := OS.get_cmdline_user_args()
+	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
+	var worlds = root.get_node("Worlds")
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_power", "nordic_farming", "nordic_circuits"])
+	worlds.selected = id
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	check("spilleren er laget", await _until(func() -> bool: return main.player != null, 40.0))
+	if main.player == null:
+		quit(1)
+		return
+	player = main.player
+	server = main._host.game.containers_net.world
+	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
+	for n in main.find_children("*", "CanvasLayer", true, false): # verkstedverdenens egne vinduer
+		if n.get_script() == load("res://ui/structure_window.gd"):
+			n.close()
+
+	var generator := Vector3i(0, Y, -1)
+	var cpu := Vector3i(1, Y, 0)
+	var module := Vector3i(2, Y, 0)
+	var port := Vector3i(5, Y, 1)
+	var quern := Vector3i(6, Y, 1)
+	_put("nordic_power:electric_generator", generator)
+	_put(M + "plc_psu", Vector3i(0, Y, 0))
+	_put(M + "plc_cpu", cpu)
+	_put(M + "io_module", module)
+	for c in [Vector3i(3, Y, 0), Vector3i(4, Y, 0), Vector3i(4, Y, 1)]:
+		_put(M + "bus_cable", c)
+	_put(M + "io_port", port)
+	_put("nordic_farming:quern", quern)
+	_put(M + "lever", module + Vector3i.UP)
+	_put(M + "lamp_green", module + Vector3i.BACK)
+	await _wait(1.0)
+	var connect = load("res://scripts/block_connect.gd") # spillet velger armene når en spiller eller en addon setter blokka
+	for c in [Vector3i(3, Y, 0), Vector3i(4, Y, 0), Vector3i(4, Y, 1)]:
+		server.set_block(c, connect.connect_id(main.blocks, M + "bus_cable", c, world.get_block))
+	await _wait(1.0)
+	check("kabelen får armer mot modulen og svingen (%s)" % _name(Vector3i(4, Y, 0)), _name(Vector3i(4, Y, 0)) == M + "bus_cable_csw" and _name(Vector3i(3, Y, 0)) == M + "bus_cable_cew")
+	check("porten og modulen får navn selv", _state(port, "tnx:bus_node").get("name") == "port1" and _state(module, "tnx:bus_node").get("name") == "module1")
+
+	# Navnet på porten
+	await _open(port)
+	check("vinduet til porten", _window()._shown == M + "plc_name")
+	await _answer(M + "plc_name", "save", { "name": "to ord" })
+	check("et ugyldig navn avvises", _state(port, "tnx:bus_node").get("name") == "port1")
+	await _answer(M + "plc_name", "save", { "name": "mill" })
+	check("porten heter mill", _state(port, "tnx:bus_node").get("name") == "mill")
+	await _shot("1_port")
+
+	# En feil i programmet: teksten blir liggende som kladd
+	await _open(cpu)
+	check("editoren åpnes", _window()._shown == M + "plc")
+	await _answer(M + "plc", "download", { "code": "if then" })
+	await _shot("2_feil")
+	await _open(cpu)
+	check("kladden er der når vinduet åpnes igjen", _window().control_of("code").text == "if then")
+
+	# 24 V fra generatoren er for lite; 230 V starter CPU-en
+	await _answer(M + "plc", "download", { "code": PROGRAM })
+	check("uten strøm står programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "unpowered", 8.0))
+	await _open(generator)
+	await _answer("nordic_power:power_test", "apply", { "voltage": "v230", "amps": 5, "enabled": true }, { "closed": true })
+	check("med 230 V inn går programmet", await _until(func() -> bool: return _state(cpu, "tnx:plc").get("state") == "running", 8.0))
+	for i in player.inventory.slots.size():
+		player.inventory.slots[i] = null
+	player.inventory.add("nordic_farming:rye", 32)
+	await _open(quern)
+	await _answer("nordic_farming:station", "", {}, { "move": { "from": { "field": "bag", "slot": 1 }, "to": { "field": "input", "slot": 8 }, "count": 32 } })
+	await _wait(1.0)
+	check("spaken er av: kverna står (%s)" % _state(quern, "tnx:machine"), _state(quern, "tnx:machine").get("state") == "off")
+	await _open(module + Vector3i.UP)
+	check("spaken på: kverna maler", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "working", 8.0))
+	check("lampa på modulen lyser", await _until(func() -> bool: return _name(module + Vector3i.BACK) == M + "lamp_green_on", 8.0))
+
+	# Lista med enheter: et klikk legger funksjonen nederst i programmet
+	await _open(cpu)
+	await _wait(1.0)
+	await _shot("3_editor")
+	await _answer(M + "plc", "io", { "code": PROGRAM }, { "row": "f1" })
+	check("et klikk i lista legger funksjonen i programmet", _window().control_of("code").text.length() > PROGRAM.length())
+	await _answer(M + "plc", "run", { "code": PROGRAM })
+	check("stopp i editoren stopper programmet, og kverna går av seg selv", _state(cpu, "tnx:plc").get("state") == "stopped")
+
+	_window().close_all()
+	player.ui_open = false
+	if out != "":
+		for n in main.find_children("*", "CanvasLayer", true, false):
+			n.visible = false
+		var cam := Camera3D.new()
+		root.add_child(cam)
+		cam.look_at_from_position(Vector3(3.4, Y + 2.4, 4.6), Vector3(3.0, Y + 0.4, 0.0))
+		cam.make_current()
+		await _wait(3.0)
+		await _shot("4_ute")
+	main.queue_free()
+	await process_frame
+	worlds.selected = ""
+	worlds.delete(id)
+	print("plc_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
+	quit(1 if failures > 0 else 0)

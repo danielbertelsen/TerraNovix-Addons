@@ -64,6 +64,15 @@
     "nordic_boats.rope.tow": "Slepet er festet.",
     "nordic_boats.rope.loose": "Tauene er løst.",
     "nordic_boats.rope.none": "Det er ingen tau i båten.",
-    "block.nordic_boats.cabin_window": "Styrehusvindu"
+    "block.nordic_boats.cabin_window": "Styrehusvindu",
+    "block.nordic_boats.slip": "Bedding",
+    "nordic_boats.own.ready": "Skroget er {blocks} blokker og {tons} tonn. Det blir liggende {draft} m dypt med {free} m fribord. Klikk rattet igjen for å sjøsette.",
+    "nordic_boats.own.sinks": "Skroget på {blocks} blokker og {tons} tonn synker. Gjør sidene høyere, tett hull i bunnen, eller bruk lettere blokker.",
+    "nordic_boats.own.dry": "Skroget må stå i vannet eller rett over det, med vann langs minst to sider.",
+    "nordic_boats.own.too_big": "Skroget er for stort, eller det henger sammen med noe annet. Bygg det på bedding, fri fra kaia (høyst 4096 blokker og 64 i en retning).",
+    "nordic_boats.own.failed": "Båten kunne ikke sjøsettes. Prøv igjen.",
+    "nordic_boats.own.launched": "Båten er sjøsatt. Klikk rattet for å styre.",
+    "nordic_boats.own.blocked": "Noe er i veien der blokkene skal stå. Flytt båten litt.",
+    "nordic_boats.own.landed": "Båten er blokker igjen. Bygg videre, og klikk rattet for å sjøsette på nytt."
   }
 }

@@ -52,7 +52,7 @@ func _hold(id: String) -> void:
 
 
 func _boat(tag: String) -> int:
-	var mark: Array = { "rowboat": [Vector3i(2, 1, 1), "thwart"], "motorboat": [Vector3i(5, 1, 2), "helm"], "cutter": [Vector3i(4, 3, 3), "helm"],
+	var mark: Array = { "rowboat": [Vector3i(2, 1, 1), "thwart"], "motorboat": [Vector3i(5, 1, 2), "helm_re"], "cutter": [Vector3i(4, 3, 3), "helm_re"],
 		"barge": [Vector3i(1, 1, 5), "bilge_pump"] }[tag]
 	for g: Dictionary in world.get_subgrids():
 		if _block(int(g["id"]), mark[0]) == M + mark[1]:
@@ -224,16 +224,17 @@ func _start() -> void:
 	var y0: float = _pose(motor)["position"].y
 	for z in [1, 2, 3]:
 		for x in [2, 3, 4]:
-			world.subgrid_set_block(motor, Vector3i(x, 1, z), world.find_block("base:oak_planks"))
+			world.subgrid_set_block(motor, Vector3i(x, 1, z), world.find_block("base:stone"))
 	await _wait(4.0)
 	var deeper: float = y0 - _pose(motor)["position"].y
-	print("  baat: 9 planker senker båten %.2f" % deeper)
+	print("  baat: 9 stein senker båten %.2f" % deeper)
 	check("last senker båten", deeper > 0.15 and deeper < 0.6)
 	for z in [1, 2, 3]:
 		for x in [2, 3, 4]:
 			world.subgrid_set_block(motor, Vector3i(x, 1, z), 0)
 	chest.inv.clear() if chest.inv.has_method("clear") else chest.inv.set_stack(0, null)
 	await _big(row, game)
+	await _own(game)
 	await _stand(Vector3(_pose(row)["position"].x, Y + 0.1, -12.5))
 	await _hold(M + "boat_hook")
 	_aim(row, Vector3i(1, 1, 0))
@@ -309,3 +310,72 @@ func _big(row: int, game) -> void:
 	await _hold(M + "rope")
 	await _click(row, Vector3i(1, 1, 0))
 	await _click(row, Vector3i(1, 1, 0))
+
+
+## Et skrog spilleren bygger selv av planker, med baugen mot sør: måles, sjøsettes, styres, og blir blokker igjen.
+func _own(game) -> void:
+	var at := Vector3i(33, Y - 1, -6)
+	var put := func(cell: Vector3i, id: String) -> void: server.set_block(at + cell, world.find_block(id))
+	for x in 5:
+		for z in 9:
+			put.call(Vector3i(x, 0, z), "base:oak_planks")
+			for y in [1, 2]:
+				if x in [0, 4] or z in [0, 8]:
+					put.call(Vector3i(x, y, z), "base:oak_planks")
+	put.call(Vector3i(2, 1, 3), M + "helm") # uten dreining peker den mot sør
+	put.call(Vector3i(1, 1, 1), M + "engine")
+	put.call(Vector3i(3, 1, 1), M + "engine")
+	put.call(Vector3i(2, -1, 4), M + "slip")
+	var helm := at + Vector3i(2, 1, 3)
+	await _until(func() -> bool: return world.block_name(maxi(world.get_block(helm), 0)) == M + "helm", 5.0)
+	await _hold("")
+	await _stand(Vector3(at) + Vector3(2.5, 1.1, 5.5))
+	var before: int = world.get_subgrids().size()
+	var use := func() -> void:
+		player.target = { "hit": true, "block": helm, "normal": Vector3i.UP, "distance": 2.0, "point": Vector3(helm) + Vector3(0.5, 1.0, 0.5) }
+		player.block_used.emit(M + "helm", helm, "", 0)
+	use.call()
+	await _wait(1.0)
+	check("første klikk måler bare", world.get_subgrids().size() == before)
+	await _shot("16_eget_paa_bedding", Vector3(at) + Vector3(-6.0, 7.0, 13.0), Vector3(at) + Vector3(2.5, 0.5, 4.5))
+	use.call()
+	check("eget skrog er sjøsatt", await _until(func() -> bool: return world.get_subgrids().size() == before + 1, 5.0))
+	await _wait(3.0)
+	var id := 0
+	for g: Dictionary in world.get_subgrids():
+		if _block(int(g["id"]), Vector3i(2, 1, 3)) == M + "helm":
+			id = int(g["id"])
+	check("det flyter: %s" % _pose(id).get("position", "?"), id != 0 and absf(_pose(id)["position"].y - (Y - 1.2)) < 0.4)
+	check("spilleren ble med, tørt", not player.body.in_fluid and player.body.pos.y < Y + 1.5)
+	check("vannet lukket seg", server.get_block(at + Vector3i(2, 0, 4)) == world.find_block("base:water"))
+	await _shot_at("17_eget_sjosatt", id, Vector3(-6.0, 7.0, 13.0), Vector3(2.5, 0.5, 4.5))
+	await _shot_at("18_eget_rom", id, Vector3(2.5, 6.0, 8.5), Vector3(2.5, 0.8, 3.0))
+	await _click(id, Vector3i(2, 1, 3))
+	var from: Vector3 = _pose(id)["position"]
+	for i in 3:
+		await _keys(1.0, 0.0)
+		await _keys(0.0, 0.0)
+	await _wait(3.0)
+	var went: Vector3 = _pose(id)["position"] - from
+	print("  baat: eget skrog gikk %s" % went)
+	check("det går dit rattet peker", went.z > 3.0 and absf(went.x) < 1.5)
+	await _shot_at("19_eget_fart", id, Vector3(-6.0, 6.0, -5.0), Vector3(2.5, 0.8, 4.5))
+	await _keys(0.0, 0.0, false, true)
+	await _keys(0.0, 0.0)
+	await _wait(6.0)
+	await _keys(0.0, 0.0, true)
+	await _stand(Vector3(41.5, Y + 0.1, _pose(id)["position"].z)) # på land ved siden av
+	await _hold(M + "boat_hook")
+	_aim(id, Vector3i(2, 1, 3))
+	player.item_used.emit(M + "boat_hook", 1, true, Vector3i(2, 1, 3), id)
+	check("båtshaken gjør det til blokker igjen", await _until(func() -> bool: return _pose(id).is_empty(), 5.0))
+	var planks := 0
+	var mine := [world.find_block("base:oak_planks"), world.find_block(M + "helm"), world.find_block(M + "engine")]
+	for x in range(20, 41):
+		for y in range(4, Y + 6):
+			for z in range(-11, 35):
+				if server.get_block(Vector3i(x, y, z)) in mine:
+					planks += 1
+					server.set_block(Vector3i(x, y, z), 0)
+	check("alle blokkene er der (%d)" % planks, planks == 45 + 48 + 3)
+	await _wait(1.0)

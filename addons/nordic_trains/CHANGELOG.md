@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.9.2
+- **Rettet:** kjørecomputeren viste bare de 32 første stasjonene (etter navn), så i en stor verden kunne resten ikke legges inn i ruta. Stasjonene står nå i en liste med søkefelt, inntil 200. Klikk på en stasjon for å legge den til.
+
 ## 0.9.1
 - **Rettet:** med eksosrør på mange tog kunne addonen slå seg av etter kort tid. Da sluttet togene å virke, og nye vogner kunne ikke settes ut. Årsaken var at røyken gikk over grensen på 32 effekter når den flyttet fra ett tog til et annet.
 

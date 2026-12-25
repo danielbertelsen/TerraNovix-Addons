@@ -59,6 +59,13 @@ tnx.on("mob_hurt", function(e)
 end)
 
 local function done(e) busy[e.uid] = nil end
-tnx.on("mob_attack_ended", done)
+tnx.on("mob_attack_ended", function(e)
+    done(e)
+    -- Følgingen etter temming slipper etter 32 blokker, og en jakt kan ende lenger unna enn det.
+    local dog = find(tnx.mobs.list(), e.uid)
+    if dog and dog.id == DOG and dog.life and dog.life.owner and not dog.life.stay then
+        tnx.mobs.follow(dog.uid, dog.life.owner, { distance = 3, max = 128, run = true })
+    end
+end)
 tnx.on("mob_killed", done)
 tnx.on("mob_removed", done)

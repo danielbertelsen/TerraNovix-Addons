@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-24T22:10:34Z",
+  "generated": "2026-12-25T01:16:09Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
@@ -20,9 +20,9 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 357770,
-      "url": "releases/nordic_animals/nordic_animals-0.9.0.zip",
-      "sha256": "6151a2af6931e3bf7ae68425763fa6d897263d1457bb9bc02d943750dd82e9cd",
+      "size": 357893,
+      "url": "releases/nordic_animals/nordic_animals-0.9.1.zip",
+      "sha256": "6b0d0ac023e4dbab825705c6f326226ec901821bb2855b0b76e6460c34d83fd7",
       "validated_api": "1.213",
       "versions": [
         "0.2.7",
@@ -36,7 +36,8 @@
         "0.8.0",
         "0.8.1",
         "0.8.2",
-        "0.9.0"
+        "0.9.0",
+        "0.9.1"
       ]
     },
     {
@@ -506,7 +507,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -548,9 +549,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 80490,
-      "url": "releases/nordic_trains/nordic_trains-0.9.1.zip",
-      "sha256": "8e18754f7ddc56fcb340568661af557d5bbe297c0df76f7b38eaa9d6e8b449f3",
+      "size": 80516,
+      "url": "releases/nordic_trains/nordic_trains-0.9.2.zip",
+      "sha256": "1688e1156825f42f3b994de2e2f0b82c78a0faecbaee4afb125fd47fade024b6",
       "validated_api": "1.213",
       "versions": [
         "0.1.0",
@@ -563,7 +564,8 @@
         "0.7.0",
         "0.8.0",
         "0.9.0",
-        "0.9.1"
+        "0.9.1",
+        "0.9.2"
       ]
     },
     {

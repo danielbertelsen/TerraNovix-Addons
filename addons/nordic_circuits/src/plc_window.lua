@@ -1,4 +1,5 @@
--- Vinduene til PLS-en: editoren på CPU-en (FBD eller Lua, med alt som finnes på bussen), og navnet på en I/O-port eller I/O-modul.
+-- Vinduene til PLS-en: editoren på CPU-en (FBD eller Lua, med alt som finnes på bussen), navnet på en I/O-port, I/O-modul eller
+-- skjerm, og kanalen til en bussradio.
 -- FBD-skjemaet gjøres om til Lua når det lastes ned (fbd_compile.lua), så det som kjører, er alltid Lua.
 local U = require("util")
 local fbd = require("fbd_compile")
@@ -6,7 +7,8 @@ local fbd_kinds = require("fbd_kinds")
 local M = U.M
 local T = "mod.nordic_circuits.plc."
 local CPU = M .. "plc_cpu"
-local NAMED = { [M .. "io_port"] = true, [M .. "io_module"] = true }
+local RADIO = M .. "bus_radio"
+local NAMED = { [M .. "io_port"] = true, [M .. "io_module"] = true, [M .. "screen"] = true, [RADIO] = true }
 local REACH2 = 64
 local MAX_CODE = 16000
 -- spiller -> { x, y, z, block, window, tab, code, diagram, shown (skjemaet vinduet ble åpnet med), message, args, bad, snippets }
@@ -123,10 +125,14 @@ local function show_live(player, s)
 end
 
 local function name_window(s)
+  local radio = s.block == RADIO
   local w = {
-    { type = "text", id = "name", text = T .. "name", max_length = 32, value = s.code },
-    { type = "label", id = "message", text = s.message or T .. "name_help", size = 14, color = s.bad and "#ff7a6a" or "#aab4c0" },
+    { type = "text", id = "name", text = T .. (radio and "channel" or "name"), max_length = 32, value = s.code },
+    { type = "label", id = "message", text = s.message or T .. (radio and "channel_help" or "name_help"), size = 14, color = s.bad and "#ff7a6a" or "#aab4c0" },
   }
+  if radio then
+    w[#w + 1] = { type = "label", id = "heard", text = T .. "heard", args = { n = (tnx.wireless.info(s.x, s.y, s.z) or {}).heard or 0 } }
+  end
   for _, d in ipairs(tnx.bus.devices(s.x, s.y, s.z) or {}) do
     if d.x == s.x and d.y == s.y and d.z == s.z then
       local names = {}
@@ -164,6 +170,8 @@ tnx.on("block_used", function(e)
     s.diagram = tnx.data.get(fbd_key(s)) or { nodes = {}, wires = {} }
     s.shown = s.diagram
     s.tab = (draft or program and not is_fbd(program)) and "lua" or "fbd"
+  elseif base == RADIO then
+    s.code = (tnx.wireless.info(s.x, s.y, s.z) or {}).channel or ""
   else
     s.code = (tnx.components.get_block(s.x, s.y, s.z, "tnx:bus_node") or {}).name or ""
   end
@@ -214,6 +222,12 @@ end
 local function name_action(s, e)
   if e.button ~= "save" then return end
   local name = e.values.name or ""
+  if s.block == RADIO then
+    s.code, s.bad = name, not name:match("^[a-z0-9_:%-]+$")
+    s.message = T .. (s.bad and "channel_bad" or "channel_saved")
+    if not s.bad then tnx.wireless.set_channel(s.x, s.y, s.z, name) end
+    return
+  end
   s.code, s.bad = name, not (name == "" or name:match("^[%a_][%w_]*$"))
   s.message = T .. (s.bad and "name_bad" or "name_saved")
   if not s.bad then tnx.bus.set_name(s.x, s.y, s.z, name) end

@@ -24,6 +24,10 @@ local function pid(id,x,sp,on,kp,ti,td,lo,hi)
  local t=s(id) if not on then S[id]=nil return lo end
  local e=sp-x local i=(t.i or 0)+(ti>0 and kp*e*dt/ti or 0) local d=t.x and dt>0 and kp*td*(t.x-x)/dt or 0
  t.x=x t.i=math.max(lo,math.min(hi,i)) return math.max(lo,math.min(hi,kp*e+t.i+d)) end
+local function press(id,x) local t=s(id) local was=t.p t.p=x return was~=nil and was~=x end
+local function tx(l,x,u)
+ if type(x)=="number" then x=math.floor(n(x)*100+0.5)/100 x=math.abs(x)<1e15 and x==math.floor(x) and string.format("%d",x) or tostring(x) elseif type(x)=="boolean" then x=x and "1" or "0" end
+ return x==nil and l or l..(l~="" and " " or "")..x..(u~="" and " " or "")..u end
 local function pure(x) if type(x)=="number" then return n(x) end if type(x)=="boolean" or type(x)=="string" and #x<=40 then return x end end
 ]]
 
@@ -62,6 +66,7 @@ local MAKE = {
   in_num = function(p) local d = source(p, "source") return d and "n(g(" .. q(d[1]) .. "," .. q(d[2]) .. "))", "no_source" end,
   in_text = function(p) local d = source(p, "source") return d and "g(" .. q(d[1]) .. "," .. q(d[2]) .. ")==" .. q(p.is), "no_source" end,
   in_content = function(p) local d = source(p, "source") return d and "n((g(" .. q(d[1]) .. ",'contents')or{})[" .. q(p.item) .. "])", "no_source" end,
+  in_button = function(p, _, _, id) local d = source(p, "source") return d and "press(" .. id .. ",n(g(" .. q(d[1]) .. "," .. q(d[2]) .. ")))", "no_source" end,
   const_bit = function(p) return tostring(p.on == true) end,
   const_num = function(p) return num(p.value) end,
   and_ = all(" and "),
@@ -86,6 +91,7 @@ local SET = {
   out_bundle = function(p, x) local d = source(p, "target") return d, "bundle." .. p.face .. "[" .. q("nordic_circuits:" .. p.color) .. "]", "lv(" .. x .. ")" end,
   out_bit = function(p, x) local d = source(p, "target") return d, d and d[2], "b(" .. x .. ")" end,
   out_num = function(p, x) local d = source(p, "target") return d, d and d[2], "n(" .. x .. ")" end,
+  out_text = function(p, x) local d = source(p, "target") return d, d and d[2], "tx(" .. q(p.label) .. "," .. x .. "," .. q(p.unit) .. ")" end,
 }
 
 function C.compile(diagram)
@@ -116,7 +122,7 @@ function C.compile(diagram)
       text = "do local q_,r_=(function(a,b,c,d) local q,r do\n" .. p.code .. "\nend return q,r end)(" ..
         table.concat({ wired.a or "nil", wired.b or "nil", wired.c or "nil", wired.d or "nil" }, ",") .. ") v[" .. q(id .. ".q") .. "],v[" .. q(id .. ".r") .. "]=pure(q_),pure(r_) end"
     elseif SET[node.kind] then
-      local x = wired.a or wired.x
+      local x = wired.a or wired.x or node.kind == "out_text" and "nil" -- en fast tekst trenger ingen ledning
       if not x then err = "no_wire" else
         local d, target, value = SET[node.kind](p, x)
         if d then text = "do local d=out.io[" .. q(d[1]) .. "] if d then d." .. target .. "=" .. value .. " end end" else err = "no_target" end

@@ -48,5 +48,7 @@ flate("io_module", PLC, lambda d: ([d.rectangle([x, y, x + 1, y + 1], fill=c) fo
       d.rectangle([5, 7, 10, 8], fill=BUS)))
 flate("io_port", PLC, lambda d: (d.rectangle([4, 4, 11, 11], fill=DARK), d.rectangle([6, 6, 9, 9], fill=BUS)))
 flate("bus_connector", PLC, lambda d: (d.ellipse([3, 3, 12, 12], fill=BUS), d.ellipse([6, 6, 9, 9], fill=DARK)))
+flate("bus_radio", PLC, lambda d: (d.line([8, 6, 8, 13], fill=DARK), d.arc([4, 2, 11, 9], 200, 340, fill=BUS), d.arc([1, 0, 14, 13], 210, 330, fill=BUS), d.rectangle([7, 5, 9, 6], fill=GREEN)))
+flate("screen_front", PLC, lambda d: d.rectangle([1, 1, 14, 14], fill=(16, 20, 24, 255)))
 flate("bus_cable", BUS, lambda d: d.line([0, 8, 15, 8], fill=(160, 100, 200, 255)))
 print("skrev", len(list(UT.glob("*.png"))), "teksturer til", UT)

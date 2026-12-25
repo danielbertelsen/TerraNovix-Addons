@@ -64,6 +64,61 @@ func _answer(window: String, button: String, values := {}, more := {}) -> void:
 	await _wait(PAUSE if out == "" else 3.0)
 
 
+## En skjerm på andre siden av to radioer: teksten, stolpen, grafen og knappen styres fra et skjema.
+func _radio_and_screen(cpu: Vector3i) -> void:
+	var near := Vector3i(3, Y, 1)
+	var far := Vector3i(-4, Y, 1)
+	var screen := Vector3i(-5, Y, 1)
+	_put(M + "bus_radio", near)
+	_put(M + "bus_radio", far)
+	_put(M + "screen", screen)
+	await _wait(1.0)
+	check("skjermen får navn selv", _state(screen, "tnx:bus_node").get("name") == "screen1")
+	await _open(far)
+	await _answer(M + "plc_name", "save", { "name": "Hall 2" })
+	check("en ugyldig kanal avvises", _state(far, "tnx:wireless_node").get("channel", "") != "Hall 2")
+	await _answer(M + "plc_name", "save", { "name": "hall_2" })
+	check("radioen er på kanalen", _state(far, "tnx:wireless_node").get("channel") == "hall_2")
+	var line := func(n: String): return _state(screen, M + "screen").get(n)
+	var diagram := { "nodes": [
+		{ "id": "n1", "kind": "in_num", "x": 20, "y": 30, "params": { "source": "mill.progress" } },
+		{ "id": "n2", "kind": "out_text", "x": 420, "y": 20, "params": { "target": "screen1.line2", "label": "Kvern:", "unit": "" } },
+		{ "id": "n3", "kind": "out_num", "x": 420, "y": 200, "params": { "target": "screen1.bar1" } }, { "id": "n4", "kind": "out_num", "x": 420, "y": 320, "params": { "target": "screen1.graph" } },
+		{ "id": "n5", "kind": "out_text", "x": 720, "y": 20, "params": { "target": "screen1.line1", "label": "Mølla", "unit": "" } },
+		{ "id": "n6", "kind": "out_text", "x": 720, "y": 180, "params": { "target": "screen1.button1", "label": "KJØR", "unit": "" } },
+		{ "id": "n7", "kind": "in_bit", "x": 20, "y": 200, "params": { "source": "screen1.on1" } }, { "id": "n8", "kind": "out_bit", "x": 720, "y": 340, "params": { "target": "mill.run" } } ],
+		"wires": [ { "from": "n1.n", "to": "n2.a" }, { "from": "n1.n", "to": "n3.x" }, { "from": "n1.n", "to": "n4.x" }, { "from": "n7.q", "to": "n8.a" } ] }
+	await _open(near)
+	await _answer(M + "plc_name", "save", { "name": "hall_2" })
+	await _open(cpu)
+	await _change("diagram", diagram)
+	await _answer(M + "plc", "download", { "diagram": diagram })
+	check("på samme kanal får skjermen teksten", await _until(func() -> bool: return line.call("line1") == "Mølla" and line.call("button1") == "KJØR", 30.0))
+	var quern := Vector3i(6, Y, 1)
+	check("kverna står til knappen trykkes", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "off", 30.0))
+	_window().close_all()
+	player.ui_open = false
+	player.body.pos = Vector3(screen) + Vector3(0.5, 0.1, 2.2)
+	await _wait(2.0)
+	var eye := Vector3(screen) + Vector3(0.5, 0.15, 2.5)
+	var hit: Dictionary = main.find_children("*", "", true, false).filter(func(n: Node) -> bool: return "screens" in n and n.screens != null and n.screens.has_method("aimed"))[0].screens.aimed(eye, Vector3(0, 0, -1), 4.0)
+	check("spilleren sikter på skjermen (%s)" % hit, not hit.is_empty())
+	load("res://scripts/mod_ui.gd").answer(1, hit)
+	check("et trykk på knappen starter kverna", await _until(func() -> bool: return line.call("on1") == true and _state(quern, "tnx:machine").get("state") == "working", 30.0))
+	await _wait(6.0)
+	if out != "":
+		var cam := Camera3D.new()
+		root.add_child(cam)
+		cam.look_at_from_position(Vector3(screen) + Vector3(1.0, 1.0, 2.4), Vector3(screen) + Vector3(0.7, 0.5, 1.0))
+		cam.make_current()
+		await _wait(3.0)
+		await _shot("6_skjerm")
+		cam.free()
+	await _open(near)
+	await _answer(M + "plc_name", "save", { "name": "hall_3" })
+	check("på en annen kanal er skjermen borte fra bussen, og kverna stopper", await _until(func() -> bool: return _state(quern, "tnx:machine").get("state") == "off", 30.0))
+
+
 ## Spilleren bytter fane eller endrer skjemaet.
 func _change(field: String, value) -> void:
 	load("res://scripts/mod_ui.gd").answer(1, { "window": M + "plc", "changed": field, "values": { field: value } })
@@ -212,6 +267,7 @@ func _start() -> void:
 	var editor = _window().control_of("diagram")
 	check("skjemaet er der når vinduet åpnes igjen, med verdier på ledningene", editor != null and editor.diagram()["nodes"].size() == 6 and _window()._windows[M + "plc"].get("live", {}).get("values", {}).get("n2.q") == true)
 	await _shot("5_fbd")
+	await _radio_and_screen(cpu)
 
 	_window().close_all()
 	player.ui_open = false

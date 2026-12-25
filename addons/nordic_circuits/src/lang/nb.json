@@ -295,6 +295,25 @@
     "mod.nordic_circuits.fbd.color.blue": "blå",
     "mod.nordic_circuits.fbd.color.purple": "lilla",
     "mod.nordic_circuits.fbd.color.magenta": "magenta",
-    "mod.nordic_circuits.fbd.color.pink": "rosa"
+    "mod.nordic_circuits.fbd.color.pink": "rosa",
+    "block.nordic_circuits.screen": "PLS-skjerm",
+    "block.nordic_circuits.bus_radio": "Bussradio",
+    "mod.nordic_circuits.plc.channel": "Kanal",
+    "mod.nordic_circuits.plc.channel_help": "Radioer på samme kanal innen 64 blokker er på samme buss. Gi hver PLS sin egen kanal.",
+    "mod.nordic_circuits.plc.channel_bad": "Bruk bare små bokstaver a til z, tall, _, : og -",
+    "mod.nordic_circuits.plc.channel_saved": "Kanalen er lagret.",
+    "mod.nordic_circuits.plc.heard": "Hører {n} andre radioer",
+    "mod.nordic_circuits.plc.screen.line": "En linje med tekst",
+    "mod.nordic_circuits.plc.screen.bar": "Stolpe, 0 til 1. Under 0: skjult",
+    "mod.nordic_circuits.plc.screen.graph": "Graf over det siste minuttet",
+    "mod.nordic_circuits.plc.screen.button": "Teksten på knappen. Tom: ingen knapp",
+    "mod.nordic_circuits.plc.screen.on": "Bytter for hvert trykk, og lyser når den er på",
+    "mod.nordic_circuits.plc.screen.press": "Antall trykk",
+    "mod.nordic_circuits.fbd.kind.in_button": "Knapp på skjerm",
+    "mod.nordic_circuits.fbd.tip.in_button": "På i én kjøring når knappen trykkes. For av og på: «Les av/på» med on",
+    "mod.nordic_circuits.fbd.kind.out_text": "Vis tekst",
+    "mod.nordic_circuits.fbd.tip.out_text": "Skriver en linje eller en knapp på en skjerm. Uten ledning vises bare teksten",
+    "mod.nordic_circuits.fbd.param.label": "Tekst",
+    "mod.nordic_circuits.fbd.param.unit": "Enhet"
   }
 }

@@ -1,4 +1,5 @@
--- PLS (docs/PLS.md og docs/IO-og-buss.md i spillet): CPU, strømforsyning, busskabel, busskobling, I/O-port og I/O-modul.
+-- PLS (docs/PLS.md og docs/IO-og-buss.md i spillet): CPU, strømforsyning, busskabel, busskobling, bussradio, I/O-port og I/O-modul.
+-- Skjermen er en enhet på den samme bussen (screen.lua).
 -- Programmet, bussen og signalene går i C++ i kjernen; editoren ligger i plc_window.lua.
 -- Fra venstre mot høyre, sett forfra: strømforsyning, CPU, I/O-moduler. Bussen går gjennom alle sider på CPU, moduler og porter.
 local U = require("util")
@@ -17,11 +18,12 @@ block("plc_psu", { rotates = true, textures = { all = SIDE, front = M .. "plc_ps
 block("io_module", { interact = "mod", textures = { all = M .. "io_module" } })
 block("io_port", { interact = "mod", textures = { all = M .. "io_port" } })
 block("bus_connector", { textures = { all = M .. "bus_connector" } })
+block("bus_radio", { interact = "mod", textures = { all = M .. "bus_radio" } })
 block("bus_cable", { shape = "boxes", textures = { all = M .. "bus_cable" },
   connects = { sides = 6, to = { "self", "#" .. M .. "bus" }, post = { 0.375, 0.375, 0.375, 0.625, 0.625, 0.625 }, arm = { 0.40625, 0.40625, 0, 0.59375, 0.59375, 0.5 } } })
 
-local bus = { M .. "io_module", M .. "io_port", M .. "bus_connector" }
-for _, suffix in ipairs(U.SUFFIX) do bus[#bus + 1] = CPU .. suffix end
+local bus = { M .. "io_module", M .. "io_port", M .. "bus_connector", M .. "bus_radio" }
+for _, suffix in ipairs(U.SUFFIX) do bus[#bus + 1] = CPU .. suffix; bus[#bus + 1] = M .. "screen" .. suffix end
 tnx.add_to_tag(M .. "bus", bus)
 
 -- Uten Nordic Power finnes det ingen strøm å koble til, og da går CPU-en uten.
@@ -34,17 +36,19 @@ tnx.register_plc({ block = CPU, period = 0.2, steps = 20000, memory = 131072, ma
 
 tnx.register_bus_node({ block = M .. "bus_cable", role = "cable" })
 tnx.register_bus_node({ block = M .. "bus_connector", role = "cable" })
+tnx.register_bus_node({ block = M .. "bus_radio", role = "cable" })
+tnx.register_wireless_node({ block = M .. "bus_radio", role = "transceiver", channel = "plc", range = 64 }) -- kanalen stilles i plc_window.lua
 tnx.register_bus_node({ block = M .. "io_port", role = "port" })
 tnx.register_bus_node({ block = M .. "io_module", role = "device" })
 local channels = {}
 for c in U.sorted(WIRE_COLORS) do channels[#channels + 1] = M .. c end -- wires.lua
 tnx.register_signal_node({ block = M .. "io_module", role = "io", bundle = channels })
 
--- En ny port eller modul får et ledig navn med en gang (port1, module2), så den kan brukes før spilleren har gitt den et eget.
-local PREFIX = { [M .. "io_port"] = "port", [M .. "io_module"] = "module" }
+-- En ny port eller modul får et ledig navn med en gang (port1, module2, screen1), så den kan brukes før spilleren har gitt den et eget.
+local PREFIX = { [M .. "io_port"] = "port", [M .. "io_module"] = "module", [M .. "screen"] = "screen" }
 tnx.on("block_changed", function(e)
-  local prefix = PREFIX[e.new]
-  if not prefix or e.old == e.new or (e.frame or 0) ~= 0 then return end
+  local prefix = PREFIX[U.split(e.new or "")]
+  if not prefix or U.split(e.old or "") == U.split(e.new) or (e.frame or 0) ~= 0 then return end
   local n = (tnx.data.get(prefix) or 0) + 1
   tnx.data.set(prefix, n)
   tnx.bus.set_name(e.x, e.y, e.z, prefix .. n)

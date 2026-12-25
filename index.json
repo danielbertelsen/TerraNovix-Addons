@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T14:28:00Z",
+  "generated": "2026-12-25T14:43:41Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -168,8 +168,8 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.6.0",
-      "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, and I/O modules for wires.",
+      "version": "0.7.0",
+      "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.217",
       "requires": [
         "face_wires",
@@ -193,6 +193,9 @@
         "ui_lists",
         "ui_text_lines",
         "ui_nodes",
+        "fx_screen_shapes",
+        "wireless",
+        "wireless_bus",
         "grid_converters",
         "addon_data",
         "areas"
@@ -209,9 +212,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 37264,
-      "url": "releases/nordic_circuits/nordic_circuits-0.6.0.zip",
-      "sha256": "6faf757e814b665309606903e41997809fe788b27e63c4db19e499ec23ce6bd5",
+      "size": 42551,
+      "url": "releases/nordic_circuits/nordic_circuits-0.7.0.zip",
+      "sha256": "ca728f012c19f4505a1f6ae163d2375695e1dbfde46aefaef9ebfb3f655bc353",
       "validated_api": "1.217",
       "versions": [
         "0.1.0",
@@ -221,7 +224,8 @@
         "0.4.1",
         "0.4.2",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.7.0"
       ]
     },
     {

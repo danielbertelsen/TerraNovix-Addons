@@ -13,7 +13,7 @@ local function diagram(...)
     if a then d.wires[#d.wires + 1] = { from = a, to = b } else
       local id, kind, rest = s:match("^(%w+):([%w_]+)%s*(.*)$")
       local p = {}
-      for k, v in rest:gmatch("([%w_]+)=(%S+)") do p[k] = tonumber(v) or v end
+      for k, v in rest:gmatch("([%w_]+)=(%S*)") do p[k] = tonumber(v) or v end
       d.nodes[#d.nodes + 1] = { id = id, kind = kind, params = p }
     end
   end
@@ -26,7 +26,7 @@ local function plc(d)
   return function(io, dt)
     local out = { io = {} }
     for name in pairs(io) do out.io[name] = { signal = {}, bundle = { up = {} } } end
-    local env = { mem = mem, inp = { io = io, dt = dt or 0.2 }, out = out, type = type, tostring = tostring, math = math, print = print }
+    local env = { mem = mem, inp = { io = io, dt = dt or 0.2 }, out = out, type = type, tostring = tostring, math = math, string = string, print = print }
     assert(load(src, "=program", "t", env))()
     return out.v, out.io
   end, errors, src
@@ -73,6 +73,13 @@ check("PID holder ønsket verdi (" .. string.format("%.2f", temp) .. ")", math.a
 run = plc(diagram("a:not_", "b:or_", "a.q>b.a", "b.q>a.a"))
 local first, second = run({})["b.q"], run({})["b.q"]
 check("en ring bruker forrige verdi og bytter hver gang", first ~= second)
+
+run = plc(diagram("a:in_button source=m.press1", "r:rs", "a.q>r.s", "t:out_text target=m.line1 label=Fart unit=%", "u:out_text target=m.button1 label=START unit=", "n:in_num source=m.progress", "n.n>t.a"))
+run({ m = { press1 = 4, progress = 1 } })
+v, io = run({ m = { press1 = 4, progress = 12.346 } })
+check("tekst med verdi og enhet, og fast tekst", io.m.line1 == "Fart 12.35 %" and io.m.button1 == "START" and not v["r.q"])
+v, io = run({ m = { press1 = 5, progress = 1234567 } })
+check("et trykk er på i én kjøring", v["a.q"] and v["r.q"] and io.m.line1 == "Fart 1234567 %" and not run({ m = { press1 = 5 } })["a.q"])
 
 local d = diagram("a:const_num value=4", "l:lua", "a.n>l.b", "z:not_", "y:in_bit source=none", "o:out_bit target=none", "a.n>o.a")
 d.nodes[2].params.code = "if b > 3 then return b * 2, 'x' end"

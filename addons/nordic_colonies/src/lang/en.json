@@ -79,14 +79,14 @@
         "talk_hunger": "{name}: I am hungry. Is there food in a chest here?",
         "talk_night": "{name}: It is late. I am off to bed.",
         "talk_rest": "{name}: I am so tired. I need to rest.",
-        "talk_wet": "{name}: I am soaked. I am going inside until I dry.",
+        "talk_wet": "{name}: I am soaked. I hope it does not turn cold now.",
         "title": "Town hall {name}",
         "too_close": "Too close to another colony."
       }
     },
     "setting": {
       "climate": {
-        "description": "The citizens of the colonies can freeze, overheat and get wet, and then go home. They always need food and sleep.",
+        "description": "The citizens of the colonies can freeze, overheat and get wet. Those who freeze or are too hot go home. They always need food and sleep.",
         "label": "Climate affects the citizens"
       },
       "max_citizens": {

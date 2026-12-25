@@ -79,14 +79,14 @@
         "talk_hunger": "{name}: Jeg er sulten. Finnes det mat i ei kiste her?",
         "talk_night": "{name}: Det er sent. Jeg skal i seng.",
         "talk_rest": "{name}: Jeg er så trøtt. Jeg må hvile litt.",
-        "talk_wet": "{name}: Jeg er gjennomvåt. Jeg går inn til det tørker.",
+        "talk_wet": "{name}: Jeg er gjennomvåt. Måtte det bare ikke bli kaldt nå.",
         "title": "Rådhus {name}",
         "too_close": "For nær en annen koloni."
       }
     },
     "setting": {
       "climate": {
-        "description": "Innbyggerne i koloniene kan fryse, bli for varme og bli våte, og går da hjem. Sult og søvn har de uansett.",
+        "description": "Innbyggerne i koloniene kan fryse, bli for varme og bli våte. De som fryser eller er for varme, går hjem. Sult og søvn har de uansett.",
         "label": "Klima påvirker innbyggerne"
       },
       "max_citizens": {

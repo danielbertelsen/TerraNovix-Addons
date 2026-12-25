@@ -42,8 +42,9 @@ end
 local function post(c, b, k)
   b.want, b.missing = b.level + 1, nil
   b.job = tnx.jobs.post({ board = B.BOARD, kind = B.KIND, x = b.x, y = b.y, z = b.z, build = k.levels[b.want], rotation = b.rot,
+    reach = 3.5, -- the anchor lies in the back wall once a level stands: near it is near enough
     -- the floor of our buildings takes the place of the ground, so the site is cleared; an upgrade builds only what differs
-    options = { clear = true, foundation = "base:cobblestone", from = k.levels[b.level] },
+    options = { clear = true, foundation = "base:stone", from = k.levels[b.level] },
     data = { colony = c.id } })
   colony.save(c)
 end

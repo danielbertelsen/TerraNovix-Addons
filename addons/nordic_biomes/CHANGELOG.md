@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.0
+- **Løvtrærne har egne kvister om vinteren (punkt 645 i core):** bjørk, or, osp, rogn, vier, lerk og hassel har hver sin kvisttekstur (`bare_texture`), og eika bruker basens. Teksturene er plassholdere. I en core uten punkt 645 ser trærne ut som før.
+
 ## 0.14.0
 - **Hvert biom har sitt eget klima (punkt 641 i core):** temperatur, nedbør, fuktighet og hvor mye det blåser. Før hadde alle 15 grader. Vidda (rundt 8 grader om sommeren og -17 om vinteren) og høyfjellet er kalde og vindfulle, granskogen gir le, myra er fuktig, og furumoen er tørr. Regn, sludd, snø og snøfokk følger av dette og årstiden.
 - Krever core med det nye været (`climate_precipitation`, `climate_wind`).

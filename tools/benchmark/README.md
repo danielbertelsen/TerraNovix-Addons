@@ -11,7 +11,7 @@ python tools/benchmark/bench.py bygg sp     --core C:\TerraNovix    # fast bench
 python tools/benchmark/bench.py bygg mp     --core C:\TerraNovix    # fast benchmark, flerspiller
 ```
 
-Krever Godot 4.5, bygd og importert spill (`start.bat bygg` i TerraNovix) og Python 3. Alt går i en egen brukermappe.
+Krever Godot 4.5, bygd og importert spill (`start.bat bygg` i TerraNovix) og Python 3. Alt går i en egen brukermappe, og addons i Dokumenter holdes utenfor (krever core med `TNX_ADDON_DOCS`).
 Bygg verdenen på nytt når core eller addonene har endret seg mye; skal to core-versjoner sammenlignes, bruk samme zip.
 
 | Scene | Hva | Valg |

@@ -34,7 +34,11 @@ class Home:
     def __init__(self, core, mods):
         self.dir = Path(tempfile.mkdtemp(prefix="tnx_bench_"))
         name = next(l.split('"')[1] for l in (core / "game" / "project.godot").read_text(encoding="utf-8").splitlines() if l.startswith("config/name="))
-        self.env = dict(os.environ, APPDATA=str(self.dir), XDG_DATA_HOME=str(self.dir))
+        # TNX_ADDON_DOCS: en tom mappe i stedet for Dokumenter/TerraNovix/Addons, ellers blir spillerens addons med
+        self.env = dict(os.environ, APPDATA=str(self.dir), XDG_DATA_HOME=str(self.dir), TNX_ADDON_DOCS=str(self.dir / "docs"))
+        if "TNX_ADDON_DOCS" not in (core / "game" / "scripts" / "addon_sources.gd").read_text(encoding="utf-8"):
+            print("OBS: denne core-en kan ikke slå av Dokumenter/TerraNovix/Addons. Addons der blir med i benchmarken "
+                  "og kan gi avvist innlogging; flytt dem bort eller oppdater core.")
         self.user = self.dir / ("Godot" if os.name == "nt" else "godot") / "app_userdata" / name
         todo, done = [m for m in mods if m != "base"], set()
         while todo:

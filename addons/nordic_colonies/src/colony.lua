@@ -1,0 +1,116 @@
+-- The colonies: where the town hall stands, the land around it (an area that only the owner builds in) and the beds and chests on that land.
+local P = "nordic_colonies:"
+local M = "mod.nordic_colonies."
+local C = { TOWNHALL = P .. "townhall" }
+local RADIUS, DOWN, UP = 32, 16, 48 -- the land: blocks from the town hall to each side, below and above
+
+local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
+
+function C.save(c)
+  local r = tnx.data.set("colony:" .. c.id, c)
+  if r and r.ok == false then print("nordic_colonies: colony " .. c.id .. " was not saved: " .. tostring(r.reason)) end -- or it is lost in the next load without a word
+end
+
+function C.load()
+  all = {}
+  for _, k in ipairs(tnx.data.keys()) do
+    local c = k:sub(1, 7) == "colony:" and tnx.data.get(k)
+    if c then
+      c.beds, c.chests, c.people, c.buildings, c.machines = c.beds or {}, c.chests or {}, c.people or {}, c.buildings or {}, c.machines or {}
+      all[c.id] = c
+    end
+  end
+end
+
+function C.all() return all end
+
+local function inside(c, x, y, z, grow)
+  local r = RADIUS + (grow or 0)
+  return math.abs(x - c.x) <= r and math.abs(z - c.z) <= r and (grow or (y >= c.y - DOWN and y <= c.y + UP))
+end
+
+-- The colony whose land the cell is on.
+function C.at(x, y, z)
+  for _, c in pairs(all) do
+    if inside(c, x, y, z) then return c end
+  end
+end
+
+-- "x,y,z" of a bed or a chest as a place (the middle of the cell).
+function C.place(key)
+  local x, y, z = (key or ""):match("^(-?%d+),(-?%d+),(-?%d+)$")
+  return x and { x = x + 0.5, y = y + 0, z = z + 0.5 }
+end
+
+function C.of(player)
+  for _, c in pairs(all) do
+    if c.owner == player then return c end
+  end
+end
+
+-- Why a town hall cannot stand here (a language key), or nil.
+local function refused(e)
+  if C.of(e.player) then return M .. "has_colony" end
+  for _, c in pairs(all) do
+    if inside(c, e.x, e.y, e.z, RADIUS) then return M .. "too_close" end -- the lands would overlap
+  end
+end
+
+local function found(e)
+  local id = (tnx.data.get("next") or 0) + 1
+  tnx.data.set("next", id)
+  local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, buildings = {}, machines = {}, serial = 0 }
+  c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" },
+    from = { x = e.x - RADIUS, y = e.y - DOWN, z = e.z - RADIUS }, to = { x = e.x + RADIUS, y = e.y + UP, z = e.z + RADIUS } })
+  all[id] = c
+  C.save(c)
+  tnx.players.message(e.player, M .. "founded", { size = RADIUS * 2 + 1 })
+end
+
+-- The hooks citizens.lua sets: the colony is gone, a bed is gone.
+C.on_removed = function() end
+C.is_machine = function() return false end -- work.lua: a block another addon has named as a workplace
+
+local function remove(c)
+  C.on_removed(c)
+  if c.area then tnx.areas.remove(c.area) end
+  all[c.id] = nil
+  tnx.data.remove("colony:" .. c.id)
+  tnx.players.message(c.owner, M .. "removed")
+end
+
+local function chest(block) return type(block) == "string" and block:sub(1, 10) == "base:chest" end
+local function bed_foot(block) return block == "base:bed" or (type(block) == "string" and block:sub(1, 10) == "base:bed_f") end
+
+tnx.on("before_block_change", function(e)
+  if e.new ~= C.TOWNHALL or e.player == 0 or (e.frame or 0) ~= 0 then return end
+  local why = refused(e)
+  if why then
+    tnx.players.message(e.player, why)
+    return { cancel = true, reason = why }
+  end
+end)
+
+tnx.on("block_changed", function(e)
+  if (e.frame or 0) ~= 0 then return end
+  if e.new == C.TOWNHALL and e.player ~= 0 then return found(e) end
+  local c = C.at(e.x, e.y, e.z)
+  if not c then return end
+  if e.old == C.TOWNHALL and e.x == c.x and e.y == c.y and e.z == c.z then return remove(c) end
+  local key = e.x .. "," .. e.y .. "," .. e.z
+  for list, is in pairs({ beds = bed_foot, chests = chest, machines = C.is_machine }) do -- the beds and the chests on the land are kept in the colony
+    if is(e.new) and not is(e.old) then
+      c[list][#c[list] + 1] = key
+      C.save(c)
+      if list == "chests" and C.on_chest then C.on_chest(c, key, true) end
+    elseif is(e.old) and not is(e.new) then
+      for i, b in ipairs(c[list]) do
+        if b == key then table.remove(c[list], i) break end
+      end
+      C.save(c)
+      if list == "chests" and C.on_chest then C.on_chest(c, key, false) end
+    end
+  end
+end)
+
+return C

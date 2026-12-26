@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "nc_hook",
+  "name": "Nordic Colonies test hook",
+  "version": "0.0.1",
+  "description": "Only for tests/nc_colony_test.gd: lets the test make the citizens hungry or cold. Not shipped.",
+  "api": "1.213",
+  "category": "gameplay",
+  "runtime": "lua",
+  "main": "main.lua",
+  "permissions": [
+    "entities.edit",
+    "world.edit",
+    "weather.control",
+    "mobs.control"
+  ],
+  "depends": [
+    "base",
+    "nordic_colonies"
+  ]
+}

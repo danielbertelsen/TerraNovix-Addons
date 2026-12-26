@@ -17,7 +17,7 @@ House, AIR = hs.House, hs.AIR
 ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the buildings may use
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
-         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks"}
+         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks", "watchtower": "stone_bricks"}
 
 
 def block(b):
@@ -131,7 +131,7 @@ def farm(lvl):
     h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:grain_sack"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay")
     x0, x1, z0, z1 = w + 2, w + 3 + 2 * lvl, 0, 2 + 2 * lvl  # the field beside the hut, fenced, with water in the middle
     hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
-    h.box(x0, x1, 0, 0, z0, z1, "farmland"), h.box(x0, x1, 1, 1, z0, z1, "wheat_3")
+    h.box(x0, x1, 0, 0, z0, z1, "farmland"), h.box(x0, x1, 1, 1, z0, z1, AIR)  # the farmer sows: a builder cannot carry grown wheat
     h.put((x0 + x1) // 2, 0, (z0 + z1) // 2, "water"), h.put((x0 + x1) // 2, 1, (z0 + z1) // 2, AIR)
     for x in range(x0 - 1, x1 + 2):
         for z in range(z0 - 1, z1 + 2):
@@ -145,15 +145,29 @@ def mine(lvl):
     h, w, d = shell("mine", lvl)
     hut(h, -w + 1, 1, "mine")
     h.put(w - 1, 1, 1, "chest"), h.put(w - 1, 1, 2, "v:barrel"), h.put(w - 1, 2, 2, "v:lantern")
-    deep = 6 * lvl  # the shaft: a ladder in a stone well down to a chamber. Cells not drawn stay as the rock is
-    h.box(-1, 1, -deep, 0, 1, 3, "cobble")
-    for y in range(-deep, 1):
-        h.put(0, y, 2, "ladder_e")
+    deep = 6 * lvl  # the shaft: winding stairs of stone round a pillar down to a chamber (citizens cannot climb ladders)
+    ring = [(0, 3), (1, 3), (1, 2), (1, 1), (0, 1), (-1, 1), (-1, 2), (-1, 3)]
+    h.box(-2, 2, -deep, -1, 0, 4, "cobble")
     h.box(-3, 3, -deep - 3, -deep, -1, 5, "cobble")
     h.box(-2, 2, -deep - 2, -deep - 1, 0, 4, AIR)
-    h.put(0, -deep - 1, 2, "ladder_e"), h.put(0, -deep - 2, 2, "ladder_e"), h.put(-2, -deep - 1, 0, "torch")
-    h.put(-1, 1, 2, "v:fence"), h.put(0, 1, 1, "v:fence")  # a rail round the hole
-    h.markers += [("work", "miner", (1, -deep - 2, 2)), ("shaft", "top", (0, 1, 3))]
+    for x, z in ring:
+        h.box(x, x, -deep, -1, z, z, AIR)
+    for k in range(deep + 2):  # one step down for each cell round; the floor of the hut stays over all but the first three
+        x, z = ring[k % 8]
+        h.put(x, -k - 1, z, "cobble")
+        if k < 3:
+            h.put(x, 0, z, AIR)
+    h.put(-2, -deep - 1, 0, "torch")
+    h.markers += [("work", "miner", (0, -deep - 2, 0)), ("shaft", "top", (0, 1, 4))]
+    return h
+
+
+def watchtower(lvl):
+    """A guard house of stone: a chest, a shelf and a lantern, and where the guards gather in front."""
+    h, w, d = shell("watchtower", lvl)
+    hut(h, 0, 1, "watchtower")
+    h.put(-w + 1, 1, 1, "chest"), h.put(w - 1, 1, 1, "v:shelf"), h.put(w - 1, 2, 1, "v:lantern"), h.put(-w + 1, 1, 2, "v:barrel")
+    h.markers.append(("work", "guard", (0, 1, 2)))
     return h
 
 
@@ -181,7 +195,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, mine):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, mine, watchtower):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

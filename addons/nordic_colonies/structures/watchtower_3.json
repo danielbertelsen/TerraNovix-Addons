@@ -1,0 +1,221 @@
+{
+  "structures": [
+    {
+      "id": "watchtower_3",
+      "palette": {
+        "A": "base:stone_bricks",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:chest",
+        "G": "nordic_villages:shelf",
+        "H": "nordic_villages:barrel",
+        "I": "nordic_building_blocks:door_oak",
+        "J": "nordic_villages:window_rn",
+        "K": "nordic_villages:lantern",
+        "L": "nordic_villages:window_rw",
+        "M": "nordic_villages:window_re",
+        "N": "nordic_villages:window",
+        "O": "nordic_building_blocks:door_oak_unlc",
+        "P": "base:birch_planks_stair_s",
+        "Q": "nordic_building_blocks:slate_tiles_stair_s",
+        "R": "base:birch_planks_stair",
+        "S": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "             ",
+          " AAAAAAAAAAA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " AAAAAAAAAAA ",
+          " CCCCDDDCCCC ",
+          "     DDD     "
+        ],
+        [
+          "             ",
+          " EAAAAAAAAAE ",
+          " AF.......GA ",
+          " AH........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAAAAIAAAAE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EAAJAAAJAAE ",
+          " A........KA ",
+          " A.........A ",
+          " A.........A ",
+          " L.........M ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAANAOANAAE ",
+          " ....K...... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EAAAAAAAAAE ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAAAAAAAAAE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "PQQQQQQQQQQQP",
+          " EAAAAAAAAAE ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAAAAAAAAAE ",
+          "RSSSSSSSSSSSR",
+          "             "
+        ],
+        [
+          "             ",
+          "PQQQQQQQQQQQP",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "RSSSSSSSSSSSR",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "PQQQQQQQQQQQP",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "RSSSSSSSSSSSR",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "PQQQQQQQQQQQP",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "RSSSSSSSSSSSR",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "PQQQQQQQQQQQP",
+          " A.........A ",
+          " A.........A ",
+          "RSSSSSSSSSSSR",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "PQQQQQQQQQQQP",
+          "RSSSSSSSSSSSR",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ]
+      ],
+      "anchor": [
+        6,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            6,
+            1,
+            11
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            6,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "watchtower"
+        },
+        {
+          "type": "work",
+          "at": [
+            6,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "guard"
+        }
+      ]
+    }
+  ]
+}

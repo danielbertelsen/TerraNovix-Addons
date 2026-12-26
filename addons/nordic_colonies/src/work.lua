@@ -106,9 +106,20 @@ local function miner(c, b)
   local d = plan.dig
   local x0, y0, z0, x1, y1, z1 = buildings.span(b, { d[1] - 1, d[2], d[3] - 1 - TUNNEL * n, d[1] + 1, d[2] + 2, d[3] - TUNNEL * (n + 1) })
   post(c, b, { board = W.BOARDS.miner, x = x0, y = y0, z = z0, dig = { x = x1, y = y1, z = z1 } })
-  b.mined = n + 1 -- shortcut: counted when the job is given, so a length that fails is not tried again
+  b.mining = b.jobs[#b.jobs]
   colony.save(c)
 end
+
+tnx.on("job_done", function(e) -- a length counts when it is dug, so one that failed is given again
+  for _, c in pairs(colony.all()) do
+    for _, b in ipairs(c.buildings) do
+      if b.mining and b.mining == e.job then
+        b.mined, b.mining = (b.mined or 0) + 1, nil
+        colony.save(c)
+      end
+    end
+  end
+end)
 
 local function xyz(key)
   local at = colony.place(key)

@@ -35,6 +35,12 @@ local looks = {} -- colony id -> ticks, for what is done now and then
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
 
+local function same(a, b)
+  for k, v in pairs(a) do if b[k] ~= v then return false end end
+  for k in pairs(b) do if a[k] == nil then return false end end
+  return true
+end
+
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
 local function bed_of(c, i) return colony.place(c.beds[i]) end
@@ -137,6 +143,12 @@ local function tick()
             tnx.goals.assign(ref, P .. "life")
             needs.give(ref, who)
             tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
+            for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
+            n.items = who.sack or n.items
+          end
+          if not same(who.sack or {}, n.items or {}) then -- kept in the colony, so it is still theirs after a save or a walk far away
+            who.sack = n.items
+            colony.save(c)
           end
           if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
             l.joined = true

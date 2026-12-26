@@ -1,4 +1,4 @@
--- Klima (punkt 641): sommertemperatur, nedbør (1 er vanlig) og hvor mye det blåser (1 er åpent land). Spillet legger til årstid, høyde
+-- Klima (punkt 641): temperatur før årstiden (sommer +5, vinter -20), nedbør (1 er vanlig) og hvor mye det blåser (1 er åpent land). Spillet legger til årstid, høyde
 -- og vær, avgjør om det regner, sludder eller snør, og lager snøfokk av sterk vind om vinteren. Uten klima har et biom 15 grader.
 local P = "nordic_biomes:"
 for id, c in pairs({

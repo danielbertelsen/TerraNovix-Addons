@@ -4,12 +4,34 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.235 (2026-12-25, Greiner og løvdusker på trærne (punkt 645))
-- Trærne nær deg har greiner som vokser ut fra stammen, med dusker av løv eller nåler i stedet for løvkuber. Greinene kobler seg selv til naboblokkene, så det gjelder alle trær, også fra addons og trær du endrer på.
-- Om vinteren står løvtrærne igjen med nakne greiner og kvister i stedet for å bli usynlige. Overgangen er gradvis høst og vår, og noen trær er før andre. Snøvær legger snø på kvistene, og skogen i det fjerne får samme farge.
-- **Ny innstilling «Løv på trærne»** under Grafikk: Fyldig (standard) eller Enkelt (løvkuber som før, med kvister om vinteren).
-- **`"bare_texture": "mod:tekstur"` i blokkdefinisjonen** (egenskapen `block_bare_texture`): kvistteksturen til treslaget. Uten feltet får løvtrær `base:twigs`. Nye teksturer i base: `twigs` og `twigs_birch`.
-- Egenskaper: `block_bare_texture`.
+## 1.237 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
+- **Snøfokk** kommer av seg selv i sterk vind der det er vinter og kaldt, også fra klar himmel (`base:snow_drift`, fra 8 m/s og på fullt fra 20).
+- **`tnx.register_wind_effect`:** en addon bestemmer hvordan det vinden river med seg ser ut (farge, partikler, tåke, lys, lyd), og biomet tar det i bruk med `wind_effects` i `register_climate`. `base:sand` og `base:snow_drift` kan også endres.
+- **Innstillingen Partikler** (av, få, mange) gjelder nå også regn, snø, sand og snøfokk.
+- **Rettet:** årstidsprofiler og biomfarger fra addons (`register_season_profile`, `register_biome_color`) nådde ikke fram til været i spillet.
+- Docs: [[docs/Vær|Vær]]. Tester: `native/bench/weather_test.cpp`, `mod_test.cpp`, `game/tools/test_weather_fx.gd`.
+- Egenskaper: `wind_effects`.
+
+## 1.236 (2026-12-25, Enklere vær som følger biom og årstid (punkt 641, del 1))
+- **Fire værtyper:** `base:clear`, `base:cloudy`, `base:precipitation` og `base:storm`. Hver verden har ett vær, og hvert sted tolker det: temperaturen avgjør regn, sludd eller snø, og biomet avgjør hvor mye det faller og hva vinden gjør. **Brudd:** `base:rain`, `base:thunder`, `base:snow`, `base:fog` og `base:sandstorm` finnes ikke lenger, og `precip` i `register_weather` er bare `"rain"` eller `"none"`.
+- **Vind i m/s** med eget liv, uavhengig av himmelen: storm er 20–30, og det kan blåse hardt fra klar himmel. `wind.set` tar `speed`. **Brudd:** `wind.get().speed` er ekte m/s (var styrken ganger 8).
+- **`register_climate`** får `precipitation` (0–1,5), `wind` (0–3) og `wind_effects` (`{ { id = "base:sand", from = 10, full = 20 } }`). **Brudd:** listen `weather` åpner bare for vær fra addons. Basens fire kommer overalt.
+- **Årstidene glir** mellom midten av hver årstid i stedet for å hoppe ved midnatt, så senhøsten går fra regn via sludd til snø.
+- `climate.at().wet` er sant bare der det faller regn eller sludd, ikke i snø eller i en ørken.
+- Været velges og temperaturen regnes i C++ (`weather_sim.cpp`, `climate_model.h`), på ett sted for spillet og addonene.
+- Docs: [[docs/Vær|Vær]], [[docs/Miljo|Miljø]]. Tester: `native/bench/weather_test.cpp`, `game/tools/test_weather.gd`, `test_weather_fx.gd`, `test_environment.gd`.
+- Egenskaper: `weather_types`, `climate_wind`, `climate_precipitation`.
+
+## 1.235 (2026-12-25, Effektiv temperatur, le og stormvarsel (punkt 641, del 2))
+- **`climate.at` gir `effective_temperature`:** temperaturen på stedet, også i et rom eller ved et bål, justert for vinden og nedbøren der (vindkjøling med ekte formel, og inntil 25 % mer varmetap i regn). I tillegg `wind_speed` (m/s), `precipitation`, `precipitation_amount` og `wind_effects`.
+- **Le bak vegger:** en vegg eller skråning på vindsiden gir le, ikke bare et tak. Det gjelder også `wind.at` og varmen fra blokker ute. Under bakken og i et rom er det vindstille.
+- **`climate.at_many(list)`:** mange steder i ett kall.
+- **Stormvarsel:** hendelsen `weather_warning` kommer omtrent ett minutt før en storm, og `weather.get` har `remaining` og `next`.
+- **Kommandoen `/climate`** viser tallene der du står.
+- **Brudd:** `climate.at().wet` er `false` under tak og under bakken.
+- For C++: `ModApi::climate_here` og `effective_temperature` (`place_climate.h`).
+- Docs: [[docs/Miljo|Miljø]], [[docs/Vær|Vær]]. Tester: `native/bench/environment_test.cpp`, `weather_test.cpp`, `game/tools/test_environment.gd`.
+- Egenskaper: `effective_temperature`, `climate_at_many`, `weather_warning`.
 
 ## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
 - **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.

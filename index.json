@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T12:14:12Z",
+  "generated": "2026-12-26T12:20:16Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -156,7 +156,7 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.196",
       "requires": [],
@@ -171,9 +171,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 99974,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.2.zip",
-      "sha256": "3b66cdb38a33f76a694247542444a94afbdcdebfa86b9e35bd6e74a77d6029e8",
+      "size": 99973,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.3.zip",
+      "sha256": "6e06e71e09486585c6235795d796b03bfd046634bf10b3a61e27c4c3586d4d7d",
       "validated_api": "1.244",
       "versions": [
         "0.1.9",
@@ -181,7 +181,8 @@
         "0.3.0",
         "0.4.0",
         "0.4.1",
-        "0.4.2"
+        "0.4.2",
+        "0.4.3"
       ]
     },
     {

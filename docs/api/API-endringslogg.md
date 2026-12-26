@@ -4,6 +4,60 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.241 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
+- **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
+- **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.
+- **`modify_block(id, { heat = 2 })`:** en addon kan sette varme på basens og andres blokker.
+- Søket etter varme blokker hopper over like rader og er 1,5 til 3 ganger raskere.
+- Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `game/tools/test_atmosphere.gd`.
+- Egenskaper: `modify_block_heat`.
+
+## 1.240 (2026-12-26, Følt temperatur per person (punkt 637))
+- **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
+- **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
+- Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
+- Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
+- Egenskaper: `climate_felt`.
+
+## 1.239 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
+- **Snøfokk** kommer av seg selv i sterk vind der det er vinter og kaldt, også fra klar himmel (`base:snow_drift`, fra 8 m/s og på fullt fra 20).
+- **`tnx.register_wind_effect`:** en addon bestemmer hvordan det vinden river med seg ser ut (farge, partikler, tåke, lys, lyd), og biomet tar det i bruk med `wind_effects` i `register_climate`. `base:sand` og `base:snow_drift` kan også endres.
+- **Innstillingen Partikler** (av, få, mange) gjelder nå også regn, snø, sand og snøfokk.
+- **Rettet:** årstidsprofiler og biomfarger fra addons (`register_season_profile`, `register_biome_color`) nådde ikke fram til været i spillet.
+- Docs: [[docs/Vær|Vær]]. Tester: `native/bench/weather_test.cpp`, `mod_test.cpp`, `game/tools/test_weather_fx.gd`.
+- Egenskaper: `wind_effects`.
+
+## 1.238 (2026-12-25, Enklere vær som følger biom og årstid (punkt 641, del 1))
+- **Fire værtyper:** `base:clear`, `base:cloudy`, `base:precipitation` og `base:storm`. Hver verden har ett vær, og hvert sted tolker det: temperaturen avgjør regn, sludd eller snø, og biomet avgjør hvor mye det faller og hva vinden gjør. **Brudd:** `base:rain`, `base:thunder`, `base:snow`, `base:fog` og `base:sandstorm` finnes ikke lenger, og `precip` i `register_weather` er bare `"rain"` eller `"none"`.
+- **Vind i m/s** med eget liv, uavhengig av himmelen: storm er 20–30, og det kan blåse hardt fra klar himmel. `wind.set` tar `speed`. **Brudd:** `wind.get().speed` er ekte m/s (var styrken ganger 8).
+- **`register_climate`** får `precipitation` (0–1,5), `wind` (0–3) og `wind_effects` (`{ { id = "base:sand", from = 10, full = 20 } }`). **Brudd:** listen `weather` åpner bare for vær fra addons. Basens fire kommer overalt.
+- **Årstidene glir** mellom midten av hver årstid i stedet for å hoppe ved midnatt, så senhøsten går fra regn via sludd til snø.
+- `climate.at().wet` er sant bare der det faller regn eller sludd, ikke i snø eller i en ørken.
+- Været velges og temperaturen regnes i C++ (`weather_sim.cpp`, `climate_model.h`), på ett sted for spillet og addonene.
+- Docs: [[docs/Vær|Vær]], [[docs/Miljo|Miljø]]. Tester: `native/bench/weather_test.cpp`, `game/tools/test_weather.gd`, `test_weather_fx.gd`, `test_environment.gd`.
+- Egenskaper: `weather_types`, `climate_wind`, `climate_precipitation`.
+
+## 1.237 (2026-12-25, Effektiv temperatur, le og stormvarsel (punkt 641, del 2))
+- **`climate.at` gir `effective_temperature`:** temperaturen på stedet, også i et rom eller ved et bål, justert for vinden og nedbøren der (vindkjøling med ekte formel, og inntil 25 % mer varmetap i regn). I tillegg `wind_speed` (m/s), `precipitation`, `precipitation_amount` og `wind_effects`.
+- **Le bak vegger:** en vegg eller skråning på vindsiden gir le, ikke bare et tak. Det gjelder også `wind.at` og varmen fra blokker ute. Under bakken og i et rom er det vindstille.
+- **`climate.at_many(list)`:** mange steder i ett kall.
+- **Stormvarsel:** hendelsen `weather_warning` kommer omtrent ett minutt før en storm, og `weather.get` har `remaining` og `next`.
+- **Kommandoen `/climate`** viser tallene der du står.
+- **Brudd:** `climate.at().wet` er `false` under tak og under bakken.
+- For C++: `ModApi::climate_here` og `effective_temperature` (`place_climate.h`).
+- Docs: [[docs/Miljo|Miljø]], [[docs/Vær|Vær]]. Tester: `native/bench/environment_test.cpp`, `weather_test.cpp`, `game/tools/test_environment.gd`.
+- Egenskaper: `effective_temperature`, `climate_at_many`, `weather_warning`.
+
+## 1.236 (2026-12-25, Rom som varmes raskere (punkt 640))
+- **`tnx.atmosphere.enable({ heat_capacity = 1.25 })`**: en addon kan si hvor tregt rom skifter temperatur (kJ/K per celle, 0,1 til 100000, standard 10 som før). Ber flere addons om det, gjelder det laveste. Verdensregelen `addons.atmosphere.heat_capacity` slår dem når den er satt.
+- Docs: [[docs/Atmosfære|Atmosfære]]. Test: `native/bench/atmo1_test.cpp`.
+- Egenskaper: `atmosphere_heat_capacity`.
+
+## 1.235 (2026-12-25, Klær med varme (punkt 636))
+- **Komponenttypen `tnx:clothing`** med `warmth` (0 til 40 grader) og `rain` (0 til 1, andel nedbør plagget holder ute). Enhver addon kan knytte den til egne gjenstander og andres med `set_components` eller `components.json`, og leser den med `components.get`. Motoren bruker den ikke selv ennå.
+- Docs: [[docs/Gjenstander-API|Gjenstander]] og [[docs/Komponenter|Komponenter]]. Test: `native/bench/component_test.cpp`.
+- Egenskaper: `clothing`.
+
 ## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
 - **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
 - Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).

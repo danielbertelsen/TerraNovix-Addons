@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "nordic_survival",
+  "name": "Nordic Survival",
+  "version": "0.1.0",
+  "description": "Cold and warmth: you freeze in wind, wet clothes and winter nights. Warm clothes of leather, wool and fur, a campfire and a stone hearth, and houses that hold their heat. How fast you freeze follows the difficulty, and the cold can be turned off per world.",
+  "category": "survival",
+  "api": "1.168",
+  "requires": [
+    "climate_felt",
+    "clothing",
+    "atmosphere_heat_capacity",
+    "modify_block_heat",
+    "weather_warning",
+    "needs",
+    "damage_effects",
+    "addon_settings",
+    "player_life"
+  ],
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [
+    "base"
+  ],
+  "optional_depends": [
+    "nordic_animals",
+    "nordic_building_blocks"
+  ],
+  "world_options": [
+    {
+      "id": "cold",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    }
+  ],
+  "permissions": [
+    "players.affect",
+    "entities.edit"
+  ]
+}

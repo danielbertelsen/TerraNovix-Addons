@@ -1,0 +1,27 @@
+{
+  "strings": {
+    "block.nordic_survival.campfire": "Bål",
+    "block.nordic_survival.hearth": "Ildsted av stein",
+    "item.nordic_survival.leather_hat": "Skinnlue",
+    "item.nordic_survival.leather_coat": "Skinnjakke",
+    "item.nordic_survival.leather_trousers": "Skinnbukse",
+    "item.nordic_survival.leather_boots": "Skinnstøvler",
+    "item.nordic_survival.wool_hat": "Ullue",
+    "item.nordic_survival.wool_sweater": "Ullgenser",
+    "item.nordic_survival.wool_trousers": "Ullbukse",
+    "item.nordic_survival.wool_socks": "Ullsokker",
+    "item.nordic_survival.fur_hat": "Pelslue",
+    "item.nordic_survival.fur_coat": "Pelskåpe",
+    "item.nordic_survival.fur_trousers": "Pelsbukse",
+    "item.nordic_survival.fur_boots": "Pelsstøvler",
+    "mod.nordic_survival.warmth": "Varme",
+    "mod.nordic_survival.hud.warmth": "Varme, føles som {degrees}°",
+    "mod.nordic_survival.hud.wetness": "Våt",
+    "mod.nordic_survival.storm.snow": "En snøstorm er på vei. Kom deg inn!",
+    "mod.nordic_survival.storm.wind": "En storm er på vei. Kom deg inn!",
+    "itemcat.nordic_survival.survival": "Nordic Survival",
+    "setting.cold.label": "Kulde",
+    "setting.cold.description": "Du fryser i kulde, vind og våte klær, og rom får sin egen temperatur.",
+    "death.cause.nordic_survival:cold": "Du frøs i hjel"
+  }
+}

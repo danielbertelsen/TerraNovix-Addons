@@ -1,0 +1,18 @@
+-- Bålet og ildstedet: maskiner som bare brenner ved. Motoren gir varmen (`heat` i blocks.json) og lyset mens de arbeider, og brenner videre mens du er borte.
+local prefix = "nordic_survival:"
+local FUEL = { { "#base:logs", 90 }, { "#base:planks", 45 }, { "base:stick", 10 }, { "base:coal", 240 } } -- sekunder i et bål
+
+local function fire(name, times, capacity, height, size)
+  local id, buffers = prefix .. name, {}
+  for _, f in ipairs(FUEL) do buffers[f[1]] = { capacity = capacity, port = "in" } end
+  tnx.register_machine({
+    id = id, block = id, buffers = buffers,
+    fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 } } },
+  })
+  for _, f in ipairs(FUEL) do
+    tnx.register_machine_recipe({ id = id .. "_" .. f[1]:gsub("^#?base:", ""), machine = id, time = f[2] * times, inputs = { [f[1]] = 1 } })
+  end
+end
+
+fire("campfire", 1, 8, -0.25, 0.7)
+fire("hearth", 2, 16, -0.25, 0.45) -- steinen holder på varmen: dobbelt så lenge på samme ved

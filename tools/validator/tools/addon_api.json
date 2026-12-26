@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 234
+  "minor": 241
  },
  "functions": {
   "register_animation": {
@@ -88,7 +88,7 @@
   "atmosphere.enable": {
    "register": true,
    "run": true,
-   "signature": "atmosphere.enable()"
+   "signature": "atmosphere.enable([options])"
   },
   "atmosphere.at": {
    "register": false,
@@ -254,6 +254,56 @@
    "register": false,
    "run": true,
    "signature": "chunks.is_loaded(x, y, z)"
+  },
+  "climate.at": {
+   "register": false,
+   "run": true,
+   "signature": "climate.at(x, y, z)"
+  },
+  "climate.at_many": {
+   "register": false,
+   "run": true,
+   "signature": "climate.at_many(list)"
+  },
+  "climate.felt": {
+   "register": false,
+   "run": true,
+   "signature": "climate.felt(who [, { wearing }])"
+  },
+  "climate.set_wetness": {
+   "register": false,
+   "run": true,
+   "signature": "climate.set_wetness(who, wetness)"
+  },
+  "climate.radiation": {
+   "register": false,
+   "run": true,
+   "signature": "climate.radiation(x, y, z)"
+  },
+  "climate.temperature": {
+   "register": false,
+   "run": true,
+   "signature": "climate.temperature(x, y, z)"
+  },
+  "climate.add_source": {
+   "register": false,
+   "run": true,
+   "signature": "climate.add_source(id, x, y, z, definition)"
+  },
+  "climate.remove_source": {
+   "register": false,
+   "run": true,
+   "signature": "climate.remove_source(id)"
+  },
+  "climate.clear_sources": {
+   "register": false,
+   "run": true,
+   "signature": "climate.clear_sources()"
+  },
+  "climate.sources": {
+   "register": false,
+   "run": true,
+   "signature": "climate.sources()"
   },
   "register_component_type": {
    "register": true,
@@ -930,41 +980,6 @@
    "run": true,
    "signature": "wind.clear()"
   },
-  "climate.at": {
-   "register": false,
-   "run": true,
-   "signature": "climate.at(x, y, z)"
-  },
-  "climate.radiation": {
-   "register": false,
-   "run": true,
-   "signature": "climate.radiation(x, y, z)"
-  },
-  "climate.temperature": {
-   "register": false,
-   "run": true,
-   "signature": "climate.temperature(x, y, z)"
-  },
-  "climate.add_source": {
-   "register": false,
-   "run": true,
-   "signature": "climate.add_source(id, x, y, z, definition)"
-  },
-  "climate.remove_source": {
-   "register": false,
-   "run": true,
-   "signature": "climate.remove_source(id)"
-  },
-  "climate.clear_sources": {
-   "register": false,
-   "run": true,
-   "signature": "climate.clear_sources()"
-  },
-  "climate.sources": {
-   "register": false,
-   "run": true,
-   "signature": "climate.sources()"
-  },
   "register_extension_point": {
    "register": true,
    "run": false,
@@ -1254,6 +1269,11 @@
    "register": true,
    "run": false,
    "signature": "register_climate(definition)"
+  },
+  "register_wind_effect": {
+   "register": true,
+   "run": false,
+   "signature": "register_wind_effect(definition)"
   },
   "register_season_profile": {
    "register": true,
@@ -3256,6 +3276,7 @@
   "player_changed_world",
   "before_world_change",
   "weather_changed",
+  "weather_warning",
   "day_changed",
   "season_changed",
   "screen_action",
@@ -3756,10 +3777,17 @@
   "dry_rooms",
   "vehicle_shapes",
   "hull_flooding",
+  "atmosphere_heat_capacity",
   "block_gloss",
   "bus",
   "catalog_drops",
+  "climate_at_many",
+  "climate_felt",
+  "climate_precipitation",
+  "climate_wind",
+  "clothing",
   "connected_hull",
+  "effective_temperature",
   "formed_clip_states",
   "fx_screen_shapes",
   "io_catalog",
@@ -3769,6 +3797,7 @@
   "job_machine_stores",
   "key_item_context",
   "mob_labels",
+  "modify_block_heat",
   "nav_prefer",
   "nav_request",
   "npc_build_options",
@@ -3784,6 +3813,9 @@
   "ui_recipe",
   "ui_recipe_free",
   "water_current",
+  "weather_types",
+  "weather_warning",
+  "wind_effects",
   "wireless_bus"
  ],
  "permissions": [

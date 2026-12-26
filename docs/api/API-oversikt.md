@@ -281,6 +281,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 - `tnx.register_weather(definition)`
 - `tnx.register_climate(definition)`
+- `tnx.register_wind_effect(definition)`
 - `tnx.register_season_profile(definition)`
 - `tnx.register_biome_color(definition)`
 - `tnx.calendar.get()`
@@ -291,6 +292,9 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.wind.set(definition)` (weather.control)
 - `tnx.wind.clear()` (weather.control)
 - `tnx.climate.at(x, y, z)`
+- `tnx.climate.at_many(list)`
+- `tnx.climate.felt(who [, { wearing }])`
+- `tnx.climate.set_wetness(who, wetness)` (entities.edit)
 - `tnx.climate.temperature(x, y, z)`
 - `tnx.climate.add_source(id, x, y, z, definition)`
 - `tnx.climate.remove_source(id)`
@@ -516,7 +520,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Atmosfære** ([[docs/Atmosfære|Atmosfære]], 1.92):
 
-- `tnx.atmosphere.enable()`
+- `tnx.atmosphere.enable([{ heat_capacity }])`
 - `tnx.atmosphere.at(x, y, z)`
 - `tnx.atmosphere.get(room)`
 - `tnx.atmosphere.of(ref)`

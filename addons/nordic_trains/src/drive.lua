@@ -1,6 +1,7 @@
 -- Kjøring: spilleren setter seg i førersetet (høyreklikk) og stiller pådraget med W og S. Kjernen flytter toget; her regnes bare
 -- fart, bremselengde og hvor det må stoppe, to ganger i sekundet mens et tog kjører.
 local Route = require("route")
+local R = require("rails")
 local B = require("blocks")
 local C = require("cars")
 local K = require("couple")
@@ -169,6 +170,9 @@ local function run(id, t)
   local limit = math.sqrt(2 * t.load.brake * free)
   local decel = t.load.brake
   if not t.brake and v <= limit and free > v * v / (2 * ROLL) + v then decel = t.notch == 0 and ROLL or most < v and accel or decel end
+  local nose = at + t.dir * (t.ahead - 1) -- punkt 676: toget brøyter det det skal kjøre inn i før neste runde, og litt til
+  local stop = at + t.dir * (t.ahead + want * TICK + 4)
+  R.plow(function(d) return tnx.paths.at(r.path, d) end, math.max(0, math.min(r.length, nose)), math.max(0, math.min(r.length, stop)), R.RIDE)
   tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0, keep_facing = true,
     speed = math.max(0.01, math.min(want, limit)), accel = accel, decel = decel, axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
   t.moved = true

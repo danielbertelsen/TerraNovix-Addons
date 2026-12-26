@@ -333,6 +333,33 @@ static void test_hits(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Punkt 676: snow on the track: a wagon can be put down on it, and the train plows it away instead of stopping.
+static void test_snow(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-39.5, 0.5, 60.5, 0.5));
+	const auto snow = [&](int x, int z) { t.access->set_block({ x, 11, z, 0 }, "base:snow"); };
+	const auto at = [&](int x, int y, int z) { std::string id; t.access->get_block({ x, y, z, 0 }, id); return id; };
+	for (int x = -34; x < -20; x++) snow(x, 0), snow(x, 2);
+	for (int x = 0; x < 30; x++) snow(x, -2), snow(x, 0), snow(x, 2), snow(x, 6);
+	t.run(0.2);
+	t.stand(-25, 11, 4);
+	t.use("frame_15", -27, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 1, all(t.said));
+	if (cars.size() != 1) return;
+	t.use("drive_bogie", -22, 2);
+	t.use("drive_bogie", -32, 2);
+	t.seat(cars[0], 12);
+	t.press(1, false, 3);
+	t.run(20);
+	std::printf("snow: loco x %.2f\n", t.g(cars[0]).pose.x);
+	CHECK(t.g(cars[0]).pose.x > 40);
+	for (int x = 0; x < 30; x++)
+		for (int z : { -2, 0, 2 }) CHECK_MSG(at(x, 11, z) == "base:air", std::to_string(x) + " " + std::to_string(z) + " " + at(x, 11, z));
+	CHECK(at(15, 11, 6) == "base:snow"); // beside the train: left alone
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 // Every pair of lengths, with the standing wagon either way round, couples by itself when the train meets it from either side.
 static void test_meet(const char *src) {
 	for (int n : { 7, 11, 15 }) for (int m : { 7, 11, 15 }) for (int turned : { 0, 1 }) for (int way : { 1, -1 }) for (int roll : { 0, 1 }) {
@@ -914,7 +941,7 @@ int main(int argc, char **argv) {
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
-	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src);
+	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	return failures ? 1 : 0;
 }

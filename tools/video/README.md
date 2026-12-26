@@ -6,7 +6,7 @@ Manus: https://claude.ai/artifact/BNSauPxmMTE4woCx8CHoZ2
 
 ## Kjøre på PC-en
 
-Krever ferdig bygd `game/bin` i TerraNovix-mappa, og promoverdenen.
+Krever ferdig bygd `game/bin` i TerraNovix-mappa, og promoverdenen. Kjernen må ha rettelsen «Kjøretøyene følger bildene når spillet filmes» (`endringer/2026-12-26-film-kjoretoy.md`), ellers går toget og båten for fort i filmen.
 
 ```
 python tools/video/video.py bygg   --core C:\TerraNovix --promo C:\TerraNovix_Home\promobilde

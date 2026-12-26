@@ -52,6 +52,10 @@ tnx.on("job_released", function(e)
   for k, v in pairs(tnx.needs.list(e.worker) or {}) do s = s .. " " .. k:sub(17) .. "=" .. math.floor(v) end
   print("nc_hook: released " .. tostring(e.job) .. " " .. tostring(e.reason) .. s .. " hour=" .. tostring(tnx.calendar.get().hour))
 end)
+-- The mine test: clay set down while a build is going on turns to gold when the order is done.
+local built
+tnx.on("block_changed", function(e) if e.new == "base:clay" then built = { e.x, e.y, e.z } end end)
+tnx.on("job_done", function() if built then tnx.world.set_block(built[1], built[2], built[3], "base:gold_ore") end end)
 tnx.on("job_done", function(e) print("nc_hook: done " .. tostring(e.job) .. " left " .. tostring(e.left)) end)
 -- The machine test: a crusher of "another addon", named as a workplace so that the courier of the colony serves it.
 tnx.register_block({ id = "nc_hook:crusher", shape = "cube", hardness = 1.0, color = "#7a6a9a" })

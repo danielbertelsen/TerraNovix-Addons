@@ -42,7 +42,7 @@ local function refresh(p, info)
   if not info then return 0 end
   local flowers = count_flowers(p)
   local speed = math.min(1, flowers / FULL_SPEED)
-  if sky.raining() then speed = speed / 2 end
+  if sky.raining(p) then speed = speed / 2 end
   local on = speed > 0 and not sky.winter()
   if info.enabled ~= on or (on and math.abs(info.speed - speed) > 0.001) then
     tnx.machines.configure(p.x, p.y, p.z, { enabled = on, speed = on and speed or 1 })

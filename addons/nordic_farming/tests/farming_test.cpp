@@ -6,6 +6,7 @@ static std::string ROOT;
 
 // The shared fake world refuses set_block; this one applies it at once (the real server does it in its next step).
 struct TW : FakeWorld {
+	bool terrain_at(int, int, int, std::string &biome, int &height) override { biome = "base:plains"; height = 19; return true; }
 	bool set_block(const BlockPos &bp, const std::string &id) override {
 		if (bp.frame != 0) return false;
 		blocks[{ bp.x, bp.y, bp.z }] = id;
@@ -72,6 +73,19 @@ static void dispatch(FEnv &e, const char *ev, const std::vector<std::pair<std::s
 	for (const auto &f : fields) a.set(f.first, f.second);
 	e.mm.dispatch(ev, a);
 }
+// What the game publishes about the sky: the season, the weather and a climate of 15 degrees where rain falls.
+static ModValue sky_state(const char *season, const char *type) {
+	ModValue s = ModValue::map(), cal = ModValue::map(), model = ModValue::map(), def = ModValue::map(), falls = ModValue::map();
+	cal.set("season", ModValue::string(season));
+	def.set("temperature", ModValue::number(15.0));
+	falls.set("base:precipitation", ModValue::number(0.6));
+	model.set("default", def);
+	model.set("falls", falls);
+	s.set("type", ModValue::string(type));
+	s.set("calendar", cal);
+	s.set("climate_model", model);
+	return s;
+}
 static ModValue S(const std::string &s) { return ModValue::string(s); }
 static ModValue I(int i) { return ModValue::integer(i); }
 
@@ -133,11 +147,8 @@ int main(int argc, char **argv) {
 	update(0, 20, 0, "nordic_farming:potato_3"); // ripe plants are not registered: nothing happens
 	CHECK(at(e, 0, 20, 0) == "nordic_farming:potato_3");
 
-	std::printf("vekst i regn (weather.get().precipitation er en tekst)\n");
-	ModValue rain = ModValue::map();
-	rain.set("type", ModValue::string("base:rain"));
-	rain.set("precipitation", ModValue::string("rain"));
-	e.mm.set_weather_state(rain);
+	std::printf("vekst i regn (climate.at på plantens sted)\n");
+	e.mm.set_weather_state(sky_state("spring", "base:precipitation"));
 	e.w.place(e.mm, 2, 19, 0, "base:farmland");
 	e.w.place(e.mm, 2, 20, 0, "nordic_farming:potato_1");
 	update(2, 20, 0, "nordic_farming:potato_1");
@@ -229,13 +240,7 @@ int main(int argc, char **argv) {
 	CHECK_MSG(machine(68) == "m idle 1.00 smoked_cod=1", machine(68));
 
 	std::printf("bikube: blomster gir fart, vinteren stopper den\n");
-	auto season = [&](const char *name) {
-		ModValue cal = ModValue::map(), sky = ModValue::map();
-		cal.set("season", ModValue::string(name));
-		sky.set("precipitation", ModValue::string(""));
-		sky.set("calendar", cal);
-		e.mm.set_weather_state(sky);
-	};
+	auto season = [&](const char *name) { e.mm.set_weather_state(sky_state(name, "base:clear")); };
 	auto hive_update = [&]() {
 		dispatch(e, "block_update", { { "x", I(72) }, { "y", I(20) }, { "z", I(60) }, { "frame", I(0) }, { "block", S("nordic_farming:beehive") }, { "dt", ModValue::number(10) }, { "reason", S("interval") } });
 		seconds(e, 1);
@@ -247,6 +252,12 @@ int main(int argc, char **argv) {
 	for (int i = 0; i < 6; i++) e.w.place(e.mm, 70 + i, 20, 62, "nordic_farming:flax_3");
 	hive_update();
 	CHECK_MSG(machine(72).rfind("m working 0.50", 0) == 0, "seks blomster er halv fart: " + machine(72));
+	e.mm.set_weather_state(sky_state("summer", "base:precipitation"));
+	hive_update();
+	CHECK_MSG(machine(72).rfind("m working 0.25", 0) == 0, "regn halverer farten: " + machine(72));
+	e.w.place(e.mm, 72, 24, 60, "base:stone");
+	hive_update();
+	CHECK_MSG(machine(72).rfind("m working 0.50", 0) == 0, "kuba står under tak: " + machine(72));
 	season("winter");
 	hive_update();
 	CHECK_MSG(machine(72).rfind("m off", 0) == 0, "vinter: " + machine(72));

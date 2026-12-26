@@ -142,5 +142,18 @@ func _start() -> void:
 	check("stokkene havner i ei kiste", await _until(func() -> bool: return logs.call() >= 4, 120.0))
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
+	# what a citizen carries is still theirs when the figure has been away (the player far off, or the world saved and loaded)
+	var who := ""
+	for id in npcs.npcs:
+		if String(id).begins_with(P):
+			who = id
+	npcs.give(who, "base:apple", 3)
+	await _until(func() -> bool: return false, 5.0)
+	var home: Vector3 = main.player.body.pos
+	main.player.body.pos = home + Vector3(150, 2, 0)
+	check("figurene tas bort når spilleren er langt unna", await _until(func() -> bool: return not npcs.npcs.has(who), 60.0))
+	main.player.body.pos = home + Vector3(0, 1, 0)
+	check("sekken følger med når figuren lages igjen", await _until(func() -> bool:
+		return npcs.npcs.has(who) and int(npcs.info(who)["items"].get("base:apple", 0)) == 3, 90.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)

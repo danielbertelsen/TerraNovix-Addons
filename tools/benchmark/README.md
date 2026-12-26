@@ -30,3 +30,22 @@ ordentlig. `kjøretøy: N, M flyttet seg` viser at togene og båtene går under 
 
 Alle på samme maskin: i `server` og `mp` deler botene CPU-en med serveren, så sammenlign bare kjøringer med samme `--landsbyer`.
 Landsbyfolk er begrenset til 56 figurer i verden, så flere enn tre fulle landsbyer gir ikke flere figurer.
+
+## PC-tall (26-12-2026)
+Ryzen 5 7600, RTX 5060. by100: core `d94231d` (PR 711), benchmark `e0ece5f`. Resten: core `38db4a0c`, benchmark `1be82c5`.
+FPS er snu / sirkel. Server og simulering er fra `/simstats` (D6 = ms per serverbilde, snitt og verste; mål 2,5).
+
+| Scene | FPS | 1 % lav | Verste bilde ms | Server D6 ms (verst) | Sim ms/s | Mest i sim |
+|---|---|---|---|---|---|---|
+| by, 100 innb. | 470 / 501 | 261 / 252 | 9 / 8 | 1,33 (8,0) | 2,31 | entities 2,00 |
+| by, 200 innb. | 359 / 384 | 160 / 150 | 11 / 14 | 2,10 (14,1) | 4,03 | entities 3,72 |
+| by, 200 (2. kjøring) | 355 / 382 | 150 / 150 | 14 / 12 | 2,13 (15,4) | 4,01 | entities 3,68 |
+| server, 3 spillere | 501 / 494 | 341 / 321 | 8 / 7 | 1,20 (14,0) | 0,70 | entities 0,35 |
+| server, 6 spillere | 481 / 452 | 324 / 279 | 8 / 9 | 1,93 (19,3) | 0,87 | entities 0,49 |
+| sp | 517 / 588 | 307 / 340 | 7 / 35 | 1,37 (8,2) | 7,37 | plc 4,11 |
+| mp, 4 spillere | 442 / 411 | 293 / 253 | 19 / 21 | 3,18 (22,7) | 33,61 | tick 15,6, plc 11,3, grid 5,5 |
+
+Kjøretøyene flyttet seg (sp 9 av 9, mp 28 av 28). Ingen feil i loggene. nordic_boats gikk over 5 ms per tick én gang mens serveren lastet mp-verdenen, ikke under målingen.
+
+PC-tallene for «by» er med Nordic Colonies 0.7.0. Fra 0.8.0 er husene rom med varme, så «by» må bygges på nytt og måles på nytt før den sammenlignes.
+I skyen (uten skjerm, core `d94231d`, Colonies 0.8.0, 100 innbyggere, 20 sek): bygger og går uten feil, 17 rom, D6 2,31 ms (verste 11,4), sim 2,73 ms/s.

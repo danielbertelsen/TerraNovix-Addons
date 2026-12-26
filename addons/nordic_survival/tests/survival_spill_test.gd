@@ -253,6 +253,12 @@ func _sleep_and_heat() -> void:
 	await _wait(8.0)
 	check("i ull om sommeren blir du overopphetet (%d grader, %.1f)" % [_felt(), _bar("heat")], _felt() > 36.0 and _bar("heat") > 60.0)
 	await _shot("7_hete")
+	var sun := [_felt(), _bar("heat")]
+	for x in range(-3, 4):
+		for z in range(-3, 4):
+			_put("base:oak_planks", Vector3i(x, Y + 3, 40 + z))
+	await _wait(12.0)
+	check("under tak kjøler du deg: %d mot %d grader, stolpen %.1f mot %.1f" % [_felt(), sun[0], _bar("heat"), sun[1]], _felt() <= 31.0 and _bar("heat") < sun[1] - 4.0)
 
 
 func _done(worlds, id: String) -> void:

@@ -8,6 +8,14 @@ local empty = {} -- "spiller årsak" -> sekunder på 0
 
 function M.ref(id) return "player:" .. id end
 
+-- Det spilleren føler. Core regner med luft, vind, væte og klær, ikke sola: i skyggen (tak, løv eller rom) kjennes varme over 30 grader opptil 8 grader kjøligere.
+local SHADE, SHADE_FROM = 8, 30
+function M.felt(id)
+  local f = tnx.climate.felt(M.ref(id))
+  if f and (f.sheltered or f.room) and f.temperature > SHADE_FROM then f.temperature = math.max(SHADE_FROM, f.temperature - SHADE) end
+  return f
+end
+
 function M.level()
   local d = tnx.rules.get("difficulty")
   return FLOOR[d] and d or "normal"

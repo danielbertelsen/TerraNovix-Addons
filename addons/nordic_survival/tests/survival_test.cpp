@@ -305,8 +305,8 @@ int main(int argc, char **argv) {
 	g.rules("normal", false, false);
 	CHECK(g.eat("base:bread") == 10);
 
-	std::printf("heteslag: 12, 6 og 3 minutter ved 46 grader, vann på kroppen kjøler, og du tørster dobbelt\n");
-	g.weather(46);
+	std::printf("heteslag: 12, 6 og 3 minutter ved 41 grader, vann på kroppen kjøler, og du tørster dobbelt\n");
+	g.weather(41);
 	for (const auto &l : LEVELS) {
 		g.rules(l.name, false, true);
 		g.cmd("need", { "cool", "100" });
@@ -331,7 +331,7 @@ int main(int argc, char **argv) {
 	CHECK_MSG(g.need("cool") == 100 && !g.bars.count("nordic_survival:heat"), g.cmd("need", { "cool" }));
 	g.equipment = { "wool_hat", "wool_sweater", "wool_trousers", "wool_socks" };
 	g.seconds(120);
-	CHECK_MSG(g.need("cool") < 95, g.cmd("need", { "cool" }));
+	CHECK_MSG(g.need("cool") < 90, g.cmd("need", { "cool" }));
 	g.equipment.clear();
 	g.seconds(60);
 

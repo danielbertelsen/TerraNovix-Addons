@@ -51,7 +51,7 @@ end
 
 body.steps[#body.steps + 1] = function(p, alive)
   if not on or not alive then return hide(p.id) end
-  local f = tnx.climate.felt(ref(p.id))
+  local f = body.felt(p.id)
   if not f then return end
   local before = tnx.needs.get(ref(p.id), WARMTH) or 100
   local warmth = tnx.needs.set(ref(p.id), WARMTH, before + change(f.temperature))

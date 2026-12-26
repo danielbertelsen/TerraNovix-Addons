@@ -8,7 +8,7 @@ local TEXT = "mod.nordic_survival."
 local TOO_HOT = 36
 local WET_COOLS = 12 -- grader når du er gjennomvåt
 local LOW = 40 -- under dette blir du treg
-local MINUTES = { easy = 12, normal = 6, hard = 3 } -- fra kjølig til 0 når det føles som 46 grader
+local MINUTES = { easy = 12, normal = 6, hard = 3 } -- fra kjølig til 0 når det føles som 41 grader
 local RECOVER = 1 -- per sekund i skyggen
 
 tnx.register_need({ id = COOL, decay = 0, low = LOW, name_key = TEXT .. "cool" })
@@ -29,12 +29,12 @@ end
 body.steps[#body.steps + 1] = function(p, alive)
   local id = p.id
   if not on or not alive then return hide(id) end
-  local f = tnx.climate.felt(ref(id))
+  local f = body.felt(id)
   if not f then return end
   local over = f.temperature - WET_COOLS * f.wetness - TOO_HOT
   local before = tnx.needs.get(ref(id), COOL) or 100
   if over <= 0 and before >= 100 then return hide(id) end
-  local change = over > 0 and -100 / (MINUTES[body.level()] * 60) * math.min(4, over / 10) or RECOVER
+  local change = over > 0 and -100 / (MINUTES[body.level()] * 60) * math.min(3, over / 5) or RECOVER
   local cool = tnx.needs.set(ref(id), COOL, before + change)
   body.hot[id] = over > 0 or nil
   local key = math.floor(cool + 0.5)

@@ -12,7 +12,7 @@ tnx.register_status_effect({ id = TIRED, duration = 300, modifiers = { speed = 0
 local beds = {} -- spiller -> { x, y, z, felt } der de la seg i natt
 
 tnx.on("sleep_started", function(e)
-  local f = tnx.settings.get("cold") and tnx.climate.felt(body.ref(e.player))
+  local f = tnx.settings.get("cold") and body.felt(e.player)
   beds[e.player] = f and { x = e.x, y = e.y, z = e.z, felt = f.temperature } or nil
 end)
 

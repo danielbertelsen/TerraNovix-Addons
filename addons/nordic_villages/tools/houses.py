@@ -274,6 +274,7 @@ def stave_church():
     # the chancel
     h.room(-3, 3, 0, 4, 1, 4, t, "pine_log", floor="pine_planks")
     h.gable(-3, 3, 0, 3, 5, "z", "tiles", t, t)
+    h.put(-4, 4, 4, stair("tiles", "s")), h.put(4, 4, 4, stair("tiles", "s"))  # the lower roof again: the chancel gable left a hole
     h.box(-1, 1, 1, 3, 4, 4, AIR), h.box(-1, 1, 1, 3, 5, 5, AIR)
     h.window(-1, 3, 0, "n"), h.window(0, 3, 0, "n"), h.window(1, 3, 0, "n")
     h.box(-1, 1, 1, 1, 1, 1, "v:table"), h.put(-1, 2, 1, "candle"), h.put(1, 2, 1, "candle"), h.put(0, 2, 1, "v:planter")
@@ -298,6 +299,7 @@ def stave_church():
     for i, y in ((2, 4), (1, 5)):
         for z in (16, 17, 18, 19):
             h.put(-i, y, z, stair("tiles", "e")), h.put(i, y, z, stair("tiles", "w")), h.box(-i + 1, i - 1, y, y, z, z, t if z < 19 else AIR)
+    h.put(-2, 4, 16, stair("tiles", "n")), h.put(2, 4, 16, stair("tiles", "n"))  # and where the porch roof meets it
     for z in (16, 17, 18, 19):
         h.put(0, 6, z, "tiles_slab")
     h.put(0, 5, 19, t), h.put(0, 7, 19, t + "_slab")

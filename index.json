@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T12:32:47Z",
+  "generated": "2026-12-26T12:38:39Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -157,7 +157,7 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.196",
       "requires": [],
@@ -172,9 +172,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 99974,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.2.zip",
-      "sha256": "3b66cdb38a33f76a694247542444a94afbdcdebfa86b9e35bd6e74a77d6029e8",
+      "size": 99973,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.3.zip",
+      "sha256": "6e06e71e09486585c6235795d796b03bfd046634bf10b3a61e27c4c3586d4d7d",
       "validated_api": "1.244",
       "versions": [
         "0.1.9",
@@ -182,7 +182,8 @@
         "0.3.0",
         "0.4.0",
         "0.4.1",
-        "0.4.2"
+        "0.4.2",
+        "0.4.3"
       ]
     },
     {
@@ -696,7 +697,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade. In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -720,9 +721,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 125132,
-      "url": "releases/nordic_villages/nordic_villages-0.7.1.zip",
-      "sha256": "c2ff2428e81f7262f12505373b2412493500da0db66246b29ed77f6bc7665d35",
+      "size": 125130,
+      "url": "releases/nordic_villages/nordic_villages-0.7.2.zip",
+      "sha256": "c89ad401882420ba9074397ab4f83a3c528314dadf80401b46149515cf549d1b",
       "validated_api": "1.244",
       "versions": [
         "0.1.7",
@@ -733,7 +734,8 @@
         "0.5.0",
         "0.6.0",
         "0.7.0",
-        "0.7.1"
+        "0.7.1",
+        "0.7.2"
       ]
     }
   ]

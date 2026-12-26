@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_villages",
   "name": "Nordic Villages",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade. In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
   "api": "1.198",
   "main": "main.lua",

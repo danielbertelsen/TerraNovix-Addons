@@ -6,7 +6,10 @@ local RADIUS, DOWN, UP = 32, 16, 48 -- the land: blocks from the town hall to ea
 
 local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
 
-function C.save(c) tnx.data.set("colony:" .. c.id, c) end
+function C.save(c)
+  local r = tnx.data.set("colony:" .. c.id, c)
+  if r and r.ok == false then print("nordic_colonies: colony " .. c.id .. " was not saved: " .. tostring(r.reason)) end -- or it is lost in the next load without a word
+end
 
 function C.load()
   all = {}

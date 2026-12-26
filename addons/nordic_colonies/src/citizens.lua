@@ -16,6 +16,7 @@ local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone
 local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)
 local STARVE_APART = 30      -- ticks between two who leave because they starve (one minute)
+local SHOO = 60                -- looks someone who stood in the builder's way keeps away from the bed (two minutes)
 local UNHAPPY = 150           -- ticks under 25 in happiness before someone leaves (five minutes)
 local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
 local NAMES = {
@@ -38,6 +39,7 @@ tnx.register_goal_set({ id = P .. "life", rules = {
 local TRADES = { "builder", "guard", "forester", "farmer", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
 local fresh, old_figures -- the first look after the world started: the figures the game saved are taken over first
+local shooed = {} -- npc id -> looks left away from the bed: it stood where the builder was to put a block
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
 
@@ -174,11 +176,12 @@ local function tick()
     for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
     for i, who in ipairs(c.people) do
       local id, ref = npc_id(c, who), "npc:" .. npc_id(c, who)
+      shooed[id] = shooed[id] and shooed[id] > 1 and shooed[id] - 1 or nil
       local l = live[id]
       if l and away > FAR then
         drop(id)
       elseif not l and away < NEAR and count < ROOM then
-        local at = (night and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+        local at = (night and not shooed[id] and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
         tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
         live[id], count = { colony = c.id, n = who.n }, count + 1
       elseif l then
@@ -204,7 +207,7 @@ local function tick()
           guard.body(n.uid, id)
           out[#out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard", l = l }
           local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
-          local bed = bed_of(c, i)
+          local bed = not shooed[id] and bed_of(c, i)
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
           if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
             for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
@@ -307,12 +310,16 @@ colony.on_removed = function(c)
 end
 
 -- Someone stands where the builder is to put a block (stuck in a hole in the wall on the way to bed): the figure is taken
--- away and made again at the town hall on the next look.
+-- away and made again at the town hall on the next look, and keeps away from its bed for a while. Without that it was made
+-- again at the bed at night, in the house that is being built, and stood in the way once more.
 tnx.on("npc_step_failed", function(e)
   if e.reason ~= "blocked_by_body" then return end
   for id in pairs(live) do
     local n = id ~= e.id and tnx.npcs.get(id)
-    if n and math.abs(n.x - e.x - 0.5) < 1.5 and math.abs(n.z - e.z - 0.5) < 1.5 and math.abs(n.y - e.y) < 3 then drop(id) end
+    if n and math.abs(n.x - e.x - 0.5) < 1.5 and math.abs(n.z - e.z - 0.5) < 1.5 and math.abs(n.y - e.y) < 3 then
+      drop(id)
+      shooed[id] = SHOO
+    end
   end
 end)
 

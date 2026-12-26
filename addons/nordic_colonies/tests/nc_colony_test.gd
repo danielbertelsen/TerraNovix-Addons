@@ -106,6 +106,19 @@ func _start() -> void:
 	check("etter stormen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
 	main._host.set_hour(22.5)
 	check("om natta går de til sengene", await _until(home, 90.0))
+	# someone who stands where the builder is to put a block is moved to the town hall, and keeps away from the bed for a while
+	# (at night they were made again at the bed, and stood in the way once more)
+	var ids: Array = npcs.npcs.keys().filter(func(id) -> bool: return String(id).begins_with(P))
+	ids.sort()
+	var other: String = ids[1]
+	var old = npcs.npcs[other]["mob"]
+	var stood := Vector3i(old.body.pos.floor())
+	main.mods.emit_event("npc_step_failed", { "id": ids[0], "x": stood.x, "y": stood.y, "z": stood.z, "block": "base:stone", "reason": "blocked_by_body" })
+	check("den som sto i veien for byggmesteren tas bort og lages på nytt", await _until(func() -> bool:
+		return npcs.npcs.has(other) and npcs.npcs[other]["mob"] != null and npcs.npcs[other]["mob"] != old, 30.0))
+	await _until(func() -> bool: return false, 3.0)
+	var pos: Vector3 = npcs.npcs[other]["mob"].body.pos
+	check("ved rådhuset, ikke ved senga igjen (%s, rådhuset %s)" % [pos, o], beds.all(func(b: Vector3) -> bool: return Vector2(pos.x - o.x - 0.5, pos.z - o.z - 0.5).length() < Vector2(pos.x - b.x, pos.z - b.z).length()))
 	# a colony where people starve and freeze does not thrive: after five minutes the one who came last leaves, and only that one
 	main._host.set_hour(9.0)
 	world.set_block(chest, 0) # no food left

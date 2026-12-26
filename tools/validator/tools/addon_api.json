@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 237
+  "minor": 240
  },
  "functions": {
   "register_animation": {
@@ -88,7 +88,7 @@
   "atmosphere.enable": {
    "register": true,
    "run": true,
-   "signature": "atmosphere.enable()"
+   "signature": "atmosphere.enable([options])"
   },
   "atmosphere.at": {
    "register": false,
@@ -3767,12 +3767,14 @@
   "dry_rooms",
   "vehicle_shapes",
   "hull_flooding",
+  "atmosphere_heat_capacity",
   "block_gloss",
   "bus",
   "catalog_drops",
   "climate_at_many",
   "climate_precipitation",
   "climate_wind",
+  "clothing",
   "connected_hull",
   "effective_temperature",
   "formed_clip_states",

@@ -1,5 +1,8 @@
 # Nordic Recipes
 
+## 0.3.1
+- Knappene over oppskriftene står på én linje også ved siden av inventaret: én knapp bytter mellom «Lages» og «Brukes», og «Lagret» står ved siden av. R og U virker som før.
+
 ## 0.3.0
 - Favoritter: «Lagre» over en oppskrift, og knappen «Favoritter» viser dem i panelet til venstre. Lagres per spiller i verdenen.
 - Legg inn: Shift-klikk på en oppskrift for rutenettet (eller knappen «Legg inn») legger ingrediensene i rutenettet fra inventaret ditt.

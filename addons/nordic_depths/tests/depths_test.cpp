@@ -6,9 +6,9 @@
 //   depths_test <addon repo> <core> world <seed> <regions> [other addons ...]                    (real land, see world())
 //   depths_test <addon repo> <core> dump <main piece> <seed> <file> [other addons ...]   (the blocks of one place, to draw it)
 #include "gen_test_util.h"
-#include "core/caveplan.h"
-#include "core/place_layout.h"
-#include "core/worldmap.h"
+#include "core/terrain/caveplan.h"
+#include "core/terrain/place_layout.h"
+#include "core/worldmap/worldmap.h"
 
 #include <set>
 #include <unordered_map>
@@ -205,7 +205,8 @@ int world(const std::string &repo, const std::string &core, uint32_t seed, int w
 	CHECK(p.s.ts.profile.set("caves.places", 2, &e));
 	p.s.gen = std::make_unique<TerrainGenerator>(p.s.ts, base_terrain_ids(p.s.registry));
 	const TerrainGenerator &gen = *p.s.gen;
-	const WorldMap &W = gen.region_cache()->world(gen);
+	const auto world_map = gen.region_cache()->world(gen); // delt eier: kartet lever så lenge testen bruker det
+	const WorldMap &W = *world_map;
 	std::set<std::pair<int, int>> used;
 	int places = 0, blocks = 0, wrong = 0, open = 0, wet = 0, apart = 0;
 	std::map<std::string, int> kinds, diff;

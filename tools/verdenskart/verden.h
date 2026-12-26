@@ -2,7 +2,7 @@
 // med den ekte generatoren og mod-motoren fra spillrepoet. Bygges med bygg.sh (bench-hjelperne fra native/bench).
 #pragma once
 #include "gen_test_util.h"
-#include "core/regionmap.h"
+#include "core/worldmap/regionmap.h"
 
 #include <sstream>
 

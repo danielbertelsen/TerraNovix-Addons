@@ -69,6 +69,7 @@ local function tie(player, r)
   ropes[#ropes + 1] = r
   draw(r, p, q)
   save()
+  if r.shore then S.weigh(r.a) end -- strømmen slipper taket
   if S.player(player).mode ~= "creative" then tnx.inventory.take(player, M .. "rope", 1) end
   S.say(player, r.b and "rope.tow" or "rope.moored")
 end
@@ -84,7 +85,8 @@ function S.rope(e, g)
     if D.driven[first.id] then return S.say(e.player, "rope.driven") end
     return tie(e.player, { a = first.id, pa = first.p, shore = { x = e.x, y = e.y, z = e.z, frame = e.frame }, frame = e.frame or 0 })
   end
-  local p = { x = e.x + 0.5, y = B.KINDS[g.tag].rim + 0.07, z = e.z + 0.5 }
+  local _, kind = S.get(g.id)
+  local p = { x = e.x + 0.5, y = (kind.own and e.y + 1 or kind.rim) + 0.07, z = e.z + 0.5 }
   if not first then
     started[e.player] = { id = g.id, p = p }
     return S.say(e.player, "rope.start")
@@ -100,7 +102,7 @@ end
 
 -- Fra boats.lua to ganger i sekundet for hver båt (med `g`). En fortøyd båt holdes i ro, men får synke og stige til den ligger stille.
 function S.moored(id, g)
-  local shore, tow = false, false
+  local shore, tow = S.docked[id] or false, false -- eller ved kai med styrecomputeren
   for _, r in ipairs(ropes) do
     shore = shore or r.shore and r.a == id
     tow = tow or r.b and (r.a == id or r.b == id)
@@ -123,8 +125,10 @@ local function follow(id, hitch, p, q)
   local g = S.get(id)
   if not g or not g.body or D.driven[id] or S.moored(id) then return end
   local want = math.deg(math.atan(-(q.z - p.z), q.x - p.x))
-  if hitch.x < g.pivot.x then want = want + 180 end
-  local off = (want - g.yaw + 180) % 360 - 180
+  local _, kind = S.get(id)
+  local bow = math.rad(kind.heading or 0)
+  if (hitch.x - g.pivot.x) * math.cos(bow) < (hitch.z - g.pivot.z) * math.sin(bow) then want = want + 180 end
+  local off = (want - math.deg(S.bow(g)) + 180) % 360 - 180
   local v = g.velocity
   local speed = math.sqrt(v.x ^ 2 + v.z ^ 2)
   local rate = math.max(-25, math.min(25, off * FOLLOW)) * math.min(1, speed)
@@ -134,7 +138,7 @@ end
 -- Koblede båter kolliderer ikke med hverandre i kjernen, så den som slepes, holdes unna her: hver båt er tre sirkler etter hverandre,
 -- og de to som er nærmest, avgjør.
 local function circles(g)
-  local out, reach, yaw = {}, math.max(0, g.size.x - g.size.z) / 2, math.rad(g.yaw)
+  local out, reach, yaw = {}, math.abs(g.size.x - g.size.z) / 2, math.rad(g.yaw + (g.size.z > g.size.x and 90 or 0))
   for i = -1, 1 do out[i + 2] = { x = g.x + math.cos(yaw) * reach * i, z = g.z - math.sin(yaw) * reach * i } end
   return out
 end
@@ -148,7 +152,7 @@ local function fend(id, other)
       if d < best then best, ux, uz = d, (p.x - q.x) / d, (p.z - q.z) / d end
     end
   end
-  local inside = (g.size.z + o.size.z) / 2 + FENDER - best
+  local inside = (math.min(g.size.x, g.size.z) + math.min(o.size.x, o.size.z)) / 2 + FENDER - best
   local v = g.velocity
   local add = math.min(1, inside) - ((v.x - o.velocity.x) * ux + (v.z - o.velocity.z) * uz)
   if inside > 0 and add > 0 then tnx.subgrids.set_velocity(id, { x = v.x + ux * add, y = v.y, z = v.z + uz * add, yaw = v.yaw, pitch = v.pitch, roll = v.roll }) end

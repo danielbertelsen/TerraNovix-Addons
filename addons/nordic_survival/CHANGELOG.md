@@ -9,7 +9,9 @@ Mat og drikke.
 - **Tre matgrupper** (kjøtt, fisk, korn, grønnsaker, frukt, melk) blant de siste måltidene gir litt helse når du er minst halvmett.
 - **Varm mat** gir 15 varme. Saftig frukt og drikke slukker tørst. Mat fra Nordic Farming, Animals og Biomes er med. Andre addons legger maten sin i merkelappene `nordic_survival:meat`, `fish`, `grain`, `vegetables`, `fruit`, `dairy`, `hot_food`, `drinks` og `juicy`.
 - Tørst og variert mat kan slås av hver for seg når du lager verdenen, og er av i kreativ.
-- Ikke PC-testet.
+- **Mer varme etter PC-prøven:** bålet gir 7 kW (var 4) og ildstedet 5 kW (var 4), rommene varmes nesten dobbelt så fort, og du blir varm raskere. Bålet stopper frysingen i klart vær, og i snøvær når det står under tak.
+- Tømmer og planker fra Nordic Biomes isolerer som basens.
+- Teksten om samme mat står øverst, så stolpene ikke blir brede.
 
 ## 0.1.0 (krever core med punkt 637, 638, 640 og 641)
 Første versjon: kulde og varme.

@@ -30,7 +30,7 @@ local function change(felt)
     local full = 100 / (MINUTES[body.level()] * 60) -- ved -10; dobbelt så fort ved -25, høyst fire ganger
     return -full * math.min(4, (FREEZE - felt) / (FREEZE + 10))
   end
-  if felt > WARM then return math.min(1, 0.1 + (felt - WARM) * 0.09) end -- 100 sekunder ved 20 grader
+  if felt > WARM then return math.min(1.5, 0.2 + (felt - WARM) * 0.1) end -- 0 til 100 på 83 sekunder ved 20 grader
   return 0
 end
 
@@ -68,7 +68,7 @@ local function start()
   on = tnx.settings.get("cold")
   if not on then return end
   tnx.rooms.enable({ detect = "building" })
-  tnx.atmosphere.enable({ heat_capacity = 1.25 }) -- et rom på 5 x 5 x 3 med et ildsted er varmt etter noen minutter
+  tnx.atmosphere.enable({ heat_capacity = 0.7 }) -- et rom på 5 x 5 x 3 med et ildsted er varmt på rundt to minutter
 end
 
 tnx.on("world_started", start)

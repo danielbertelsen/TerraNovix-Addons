@@ -156,7 +156,7 @@ func _start() -> void:
 		_mod("probe_air", [house.x, house.y, house.z + 1, house.x, house.y, house.z - 2])
 		if await _until(func() -> bool: return _felt() > 10.0, 30.0):
 			break
-	check("huset er varmt innen 6 minutter (%d s)" % ((Time.get_ticks_msec() - t) / 1000), _felt() > 10.0)
+	check("huset er varmt innen 3 minutter (%d s)" % ((Time.get_ticks_msec() - t) / 1000), _felt() > 10.0 and Time.get_ticks_msec() - t < 180000)
 	print("  inne: %d grader" % _felt())
 	_mod("probe_warmth", [50])
 	await _wait(10.0)
@@ -174,7 +174,23 @@ func _start() -> void:
 	_mod("probe_fuel", [fire.x, fire.y, fire.z, "base:oak_log", 8])
 	_go(Vector3(fire) + Vector3(0.5, 0.1, 1.8))
 	await _wait(5.0)
-	check("bålet varmer: %d mot %d" % [_felt(), night], _felt() > night + 5.0)
+	check("bålet varmer: %d mot %d" % [_felt(), night], _felt() > 15.0)
+	_mod("probe_warmth", [20])
+	await _wait(20.0)
+	check("bålet varmer deg merkbart på 20 sekunder (20 til %.1f)" % _bar("warmth"), _bar("warmth") > 32.0)
+	main._host.game.weather.set_weather("base:precipitation", 100000.0)
+	await _wait(4.0)
+	print("  snøvær ved bålet uten ly: %d grader" % _felt())
+	for x in range(-1, 2):
+		for z in range(-1, 3):
+			_put("base:oak_planks", fire + Vector3i(x, 3, z))
+	await _wait(4.0)
+	check("under et tak hjelper bålet i snøvær: %d" % _felt(), _felt() > 10.0)
+	for x in range(-1, 2):
+		for z in range(-1, 3):
+			_put("base:air", fire + Vector3i(x, 3, z))
+	main._host.game.weather.set_weather("base:clear", 100000.0)
+	await _wait(2.0)
 	await _look("3_baal", Vector3(fire) + Vector3(1.9, 1.4, 2.2), Vector3(fire) + Vector3(0.5, 0.2, 0.5))
 
 	main._host.game.weather.set_weather("base:storm", 100000.0)

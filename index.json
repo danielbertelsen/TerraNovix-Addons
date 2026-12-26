@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:12:55Z",
+  "generated": "2026-12-26T02:45:14Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -601,9 +601,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 12227,
+      "size": 12379,
       "url": "releases/nordic_survival/nordic_survival-0.2.0.zip",
-      "sha256": "b121b6705c06ec165ab42f8f4bc8fdfd3090fa3f95b35f964cae9a804b5a360f",
+      "sha256": "78e8d03346a5f06f2145693eb432cb2abfdc4a10f9291d6db31e101b6972098e",
       "validated_api": "1.242",
       "versions": [
         "0.1.0",

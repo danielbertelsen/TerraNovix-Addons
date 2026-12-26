@@ -75,7 +75,7 @@ tnx.on("before_player_eat", function(e)
   for _, item in ipairs(meals(e.player)) do if item == e.item then same = same + 1 end end
   local factor = 1 - (1 - FLOOR[body.level()]) * math.min(same, REPEATS) / REPEATS
   if factor >= 1 then return end
-  tnx.hud.set(e.player, "bored", { text = TEXT .. "hud.bored", args = { percent = math.floor(factor * 100 + 0.5) }, anchor = "bottom_left", order = 4, color = "#e0b070", seconds = 5 })
+  tnx.hud.set(e.player, "bored", { text = TEXT .. "hud.bored", args = { percent = math.floor(factor * 100 + 0.5) }, anchor = "top", color = "#e0b070", seconds = 5 })
   return { change = { food = e.food * factor } }
 end)
 

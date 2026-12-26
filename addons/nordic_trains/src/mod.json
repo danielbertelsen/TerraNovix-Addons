@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_trains",
   "name": "Nordic Trains",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
   "api": "1.206",
   "category": "technology",

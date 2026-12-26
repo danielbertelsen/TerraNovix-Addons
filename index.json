@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T10:19:47Z",
+  "generated": "2026-12-26T12:32:47Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -23,7 +23,7 @@
       "size": 357911,
       "url": "releases/nordic_animals/nordic_animals-0.9.2.zip",
       "sha256": "2eeb90117aa094aeacfdce284c0ca7378edbf08c2fa40e491d52f8725fc95391",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -71,7 +71,7 @@
       "size": 1039674,
       "url": "releases/nordic_biomes/nordic_biomes-0.15.0.zip",
       "sha256": "7847f25865e38d31eed405bb859a53a290bf4695a41fd7cac42a224a16a7dfd7",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -144,7 +144,7 @@
       "size": 57303,
       "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
       "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -157,7 +157,7 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.196",
       "requires": [],
@@ -172,16 +172,17 @@
         "players.items",
         "data.store"
       ],
-      "size": 99877,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.1.zip",
-      "sha256": "84c9006e75a7b5f74586f0bffd800a814547a40b871974e4f74db27573613c05",
-      "validated_api": "1.240",
+      "size": 99974,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.2.zip",
+      "sha256": "3b66cdb38a33f76a694247542444a94afbdcdebfa86b9e35bd6e74a77d6029e8",
+      "validated_api": "1.244",
       "versions": [
         "0.1.9",
         "0.2.5",
         "0.3.0",
         "0.4.0",
-        "0.4.1"
+        "0.4.1",
+        "0.4.2"
       ]
     },
     {
@@ -234,7 +235,7 @@
       "size": 42551,
       "url": "releases/nordic_circuits/nordic_circuits-0.7.0.zip",
       "sha256": "ca728f012c19f4505a1f6ae163d2375695e1dbfde46aefaef9ebfb3f655bc353",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -268,7 +269,7 @@
       "size": 58310,
       "url": "releases/nordic_depths/nordic_depths-0.1.0.zip",
       "sha256": "edfa55634121676fa9a0034007dcf0748215f567fae248fe976e993d8a4be1fd",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0"
       ]
@@ -303,7 +304,7 @@
       "size": 85395,
       "url": "releases/nordic_farming/nordic_farming-0.2.2.zip",
       "sha256": "9dfdd8642c3a18d148b99a0dc59baae54f7ab76f8c3e0337a71509681c30f5ed",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -332,7 +333,7 @@
       "size": 23171,
       "url": "releases/nordic_logistics/nordic_logistics-0.6.1.zip",
       "sha256": "ca9f687306f1ef54b284dd2433743e4adc57a32ed2cea8c0d0eca0530a349f79",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -359,7 +360,7 @@
       "size": 51187,
       "url": "releases/nordic_machines/nordic_machines-0.2.0.zip",
       "sha256": "6294dccb809eaacc42cf6d80a6d5183e5e8b8c62a97228a475c7ff2b2bf3af62",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.2.0"
@@ -392,7 +393,7 @@
       "size": 7784,
       "url": "releases/nordic_minecarts/nordic_minecarts-0.2.0.zip",
       "sha256": "7831a58d56bd3747bb4de457a8599ac4d6bc3cf457517079a8b35bc5f9d36725",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -420,7 +421,7 @@
       "size": 2412806,
       "url": "releases/nordic_ores/nordic_ores-0.8.0.zip",
       "sha256": "d164bea72eb41f7aeea050dc08ec29b3fd1c6d40acdfec8b0cfe3f98e741d555",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -490,7 +491,7 @@
       "size": 1584402,
       "url": "releases/nordic_power/nordic_power-0.5.0.zip",
       "sha256": "4fe34071e38923bdffa732058afb285696ffc7882b8c16d29605c05b411a4d8a",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -532,7 +533,7 @@
       "size": 7796,
       "url": "releases/nordic_recipes/nordic_recipes-0.3.1.zip",
       "sha256": "02cbbd1d196d6d176dc526d23a90fd3f1b80f91b3e6ea1bb9ccbc32a6ff57364",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -563,7 +564,7 @@
       "size": 74419,
       "url": "releases/nordic_smithing/nordic_smithing-0.11.1.zip",
       "sha256": "6aa07b39c4f7d6b000d67597985a39922d4049c8180214b6ff1840bad3c1c2cb",
-      "validated_api": "1.240",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -583,9 +584,54 @@
       ]
     },
     {
+      "id": "nordic_survival",
+      "name": "Nordic Survival",
+      "version": "0.3.0",
+      "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
+      "api": "1.168",
+      "requires": [
+        "climate_felt",
+        "clothing",
+        "atmosphere_heat_capacity",
+        "modify_block_heat",
+        "weather_warning",
+        "needs",
+        "damage_effects",
+        "addon_settings",
+        "player_life",
+        "before_eat",
+        "entity_memory",
+        "raycast"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [
+        "nordic_animals",
+        "nordic_biomes",
+        "nordic_building_blocks",
+        "nordic_farming"
+      ],
+      "permissions": [
+        "players.affect",
+        "entities.edit",
+        "players.items",
+        "events.cancel"
+      ],
+      "size": 16176,
+      "url": "releases/nordic_survival/nordic_survival-0.3.0.zip",
+      "sha256": "cae4ff5fdf39996447cfc2d4df2e825faed51f5f25a3a517382cc65bb04b02d5",
+      "validated_api": "1.244",
+      "versions": [
+        "0.1.0",
+        "0.2.0",
+        "0.3.0"
+      ]
+    },
+    {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -627,10 +673,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 80516,
-      "url": "releases/nordic_trains/nordic_trains-0.9.2.zip",
-      "sha256": "1688e1156825f42f3b994de2e2f0b82c78a0faecbaee4afb125fd47fade024b6",
-      "validated_api": "1.240",
+      "size": 80523,
+      "url": "releases/nordic_trains/nordic_trains-0.9.3.zip",
+      "sha256": "9a3dfd3568c49bcba541f4999d8e367ba4dd3efd8edd48e7878741c181ffab6e",
+      "validated_api": "1.244",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -643,13 +689,14 @@
         "0.8.0",
         "0.9.0",
         "0.9.1",
-        "0.9.2"
+        "0.9.2",
+        "0.9.3"
       ]
     },
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade. In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -673,10 +720,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 125123,
-      "url": "releases/nordic_villages/nordic_villages-0.7.0.zip",
-      "sha256": "45d7de00e5f27e510093bbb63572c9259a89177941dba91d72a3cafb1e3ca95f",
-      "validated_api": "1.240",
+      "size": 125132,
+      "url": "releases/nordic_villages/nordic_villages-0.7.1.zip",
+      "sha256": "c2ff2428e81f7262f12505373b2412493500da0db66246b29ed77f6bc7665d35",
+      "validated_api": "1.244",
       "versions": [
         "0.1.7",
         "0.2.0",
@@ -685,7 +732,8 @@
         "0.4.1",
         "0.5.0",
         "0.6.0",
-        "0.7.0"
+        "0.7.0",
+        "0.7.1"
       ]
     }
   ]

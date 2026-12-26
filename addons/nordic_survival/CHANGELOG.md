@@ -1,5 +1,14 @@
 # Nordic Survival: endringer
 
+## 0.3.0 (krever core med punkt 639)
+Søvn, hete og førstehjelp.
+- **Søvn i kulda:** legger du deg der det føles kaldere enn 10 grader, våkner du 15, 30 eller 45 varme kaldere (Lett, Normal, Vanskelig) og er trøtt i fem minutter (litt tregere). Du har alltid minst 5 varme igjen. Klær teller med, og et varmt rom gir god søvn. Følger valget for kulde.
+- **Heteslag:** føles det varmere enn 36 grader, blir du overopphetet, og en egen stolpe viser det. Ved 46 grader tar det 12, 6 eller 3 minutter. Under 40 igjen blir du treg, og på 0 tar du skade med samme gulv som kulden. En vanlig sommerdag går fint uten ull og pels. Skygge, vann på kroppen og drikke kjøler deg, og du tørster dobbelt så fort mens du er for varm. Kan slås av når du lager verdenen.
+- **Bandasje** (2 ull gir 2) helbreder 4 helse på 10 sekunder. **Urtebandasje** (bandasje og en urt) helbreder 8 på 16 sekunder. De brukes ikke opp når du har full helse.
+- **Urtete** (kokt flaske og en urt) slukker tørst, varmer og tar bort vondt i magen.
+- **Urter** er bregner i basen og løvetann, rødkløver, geitrams, prestekrage og einerbær i Nordic Biomes. Andre addons legger planter i merkelappen `nordic_survival:herbs`.
+- De tre nye gjenstandene har enkle fargede ikoner. Tallene er første forslag.
+
 ## 0.2.0 (krever core med punkt 639)
 Mat og drikke.
 - **Tørst fra 0 til 100**, med en stolpe under varmen. Fra full til tom tar 40, 20 eller 13 minutter på Lett, Normal og Vanskelig. På 0 tar du skade, med samme gulv som kulden.

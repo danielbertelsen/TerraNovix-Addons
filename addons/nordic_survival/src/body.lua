@@ -1,5 +1,5 @@
 -- Det kulde og tørst deler: hvem som kan fryse og tørste, tallene per vanskelighetsgrad, skaden på 0, og ett steg i sekundet per spiller.
-local M = { steps = {} } -- funksjoner (spiller, lever): lever er usant i kreativ og når spilleren er død
+local M = { hot = {}, steps = {} } -- hot: spiller -> sant når det er for varmt (heat.lua), da tørster du dobbelt så fort. steps: funksjoner (spiller, lever): lever er usant i kreativ og når spilleren er død
 -- Helsa der skaden stopper: samme gulv som for sult.
 local FLOOR = { easy = 10, normal = 1, hard = 0 }
 local HURT_EVERY = 4 -- sekunder mellom hver skade, som sult

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T02:45:14Z",
+  "generated": "2026-12-26T05:28:49Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -569,8 +569,8 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.2.0",
-      "description": "Cold, thirst and varied food: you freeze in wind, wet clothes and winter nights, you need water, and the same meal again and again fills you less. Warm clothes of leather, wool and fur, a waterskin, a campfire and a stone hearth that also boil water, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
+      "version": "0.3.0",
+      "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.168",
       "requires": [
         "climate_felt",
@@ -601,13 +601,14 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 12379,
-      "url": "releases/nordic_survival/nordic_survival-0.2.0.zip",
-      "sha256": "78e8d03346a5f06f2145693eb432cb2abfdc4a10f9291d6db31e101b6972098e",
+      "size": 15992,
+      "url": "releases/nordic_survival/nordic_survival-0.3.0.zip",
+      "sha256": "f9e0152c21b40c8ac6d1b60a50d5be4579aee9bf9adaf329b125b43560889555",
       "validated_api": "1.242",
       "versions": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     {

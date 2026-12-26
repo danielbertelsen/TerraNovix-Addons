@@ -35,6 +35,15 @@
     "setting.thirst.description": "Du må drikke. Kokt vann er trygt, vann rett fra en innsjø er det ikke alltid.",
     "setting.varied_food.label": "Variert mat",
     "setting.varied_food.description": "Samme mat om igjen metter mindre, og variert mat gir raskere helbredelse.",
-    "death.cause.nordic_survival:dehydration": "Du døde av tørst"
+    "death.cause.nordic_survival:dehydration": "Du døde av tørst",
+    "mod.nordic_survival.cool": "Kjølig",
+    "mod.nordic_survival.hud.heat": "Overopphetet",
+    "mod.nordic_survival.slept_cold": "Du sov dårlig i kulda, og våkner kald og trøtt.",
+    "item.nordic_survival.bandage": "Bandasje",
+    "item.nordic_survival.herb_bandage": "Bandasje med urter",
+    "item.nordic_survival.herb_tea": "Urtete",
+    "setting.heat.label": "Heteslag",
+    "setting.heat.description": "Du blir overopphetet i sterk varme og i tykke klær om sommeren.",
+    "death.cause.nordic_survival:heatstroke": "Du døde av heteslag"
   }
 }

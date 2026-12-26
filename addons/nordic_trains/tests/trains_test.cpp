@@ -734,7 +734,7 @@ static void test_auto(const char *src) {
 	t.run(0.2);
 	t.click(car, 5, 2, 2, "train_computer");
 	const std::string west = "st:-80:11:-4", east = "st:100:11:-4", side = "st:" + std::to_string(sx) + ":11:" + std::to_string(sz);
-	for (const std::string &s : { west, side, west, east }) t.answer("auto", "add", s);
+	for (const std::string &s : { west, side, west, east }) t.answer("auto", "add", "", 5, s);
 	t.answer("auto", "go");
 	std::string seen;
 	bool stood = false;

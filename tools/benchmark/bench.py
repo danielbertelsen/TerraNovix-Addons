@@ -68,6 +68,19 @@ def problems(log):
             if "SCRIPT ERROR" in l or "FEIL:" in l or "error in an" in l or "ukjent blokk" in l]
 
 
+def wait_for(proc, log, seconds):
+    """Venter på måleprosessen. Avvises innloggingen, går spillet til menyen og ville ellers blitt stående til fristen."""
+    end = time.time() + seconds
+    while proc.poll() is None:
+        refused = lines(log, "koblingen mislyktes:")
+        if refused or time.time() > end:
+            proc.kill()
+            if refused:
+                sys.exit("Innloggingen ble avvist: %s (se %s)" % (refused[0], log))
+            raise subprocess.TimeoutExpired(proc.args, seconds)
+        time.sleep(1)
+
+
 def check(log, proc, what):
     bad = problems(log)
     if proc.returncode != 0 or (bad and what == "byggingen"):
@@ -140,8 +153,15 @@ def run(a):
             (home.dir / "spec.json").write_text(json.dumps(measure), encoding="utf-8")
             args = ["--spec", str(home.dir / "spec.json")]
         p = start(a, home, args + ["--ut", str(out.resolve())], log, "maal.gd")
-        p.wait(timeout=a.timeout)
+        wait_for(p, log, a.timeout)
+        refused = lines(log, "koblingen mislyktes:")  # med --connect avslutter spillet selv
+        if refused:
+            sys.exit("Innloggingen ble avvist: %s (se %s)" % (refused[0], log))
         check(log, p, "målingen")
+        for i in range(1, len(others)):  # en avvist bot avslutter stille, og tallene gjelder da færre spillere
+            bot_log = a.out / ("bot%d.log" % i)
+            if lines(bot_log, "koblingen mislyktes:"):
+                sys.exit("Bot %d ble avvist, se %s" % (i, bot_log))
     finally:
         for o in others:
             o.kill()

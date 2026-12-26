@@ -248,6 +248,7 @@
     },
     {
       "id": "nordic_villages:window",
+      "seal": "full",
       "color": "#9FD0FF",
       "hardness": 0.5,
       "sound": "glass",

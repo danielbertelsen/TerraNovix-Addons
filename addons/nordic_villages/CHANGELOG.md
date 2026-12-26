@@ -1,5 +1,11 @@
 # Nordic Villages: endringer
 
+## 0.7.2
+- **Rettet:** stavkirken hadde to hull i det nedre taket (ved koret og ved inngangstaket), så den holdt ikke på varmen. Bare nye landsbyer får rettelsen.
+
+## 0.7.1
+- Sprossevinduet er tett mot luft (`seal`), så hus med vinduer holder på varmen.
+
 ## 0.7.0 (krever API 1.198, core 0.86.0)
 - **Stor huspakke** (punkt 582): 12 nye hus i tillegg til de 9 gamle: høvdinghall, stavkirke, landhandel, bondegård med åker, langhus, vindmølle, rød stue, torvhytte, veverstue, stabbur, badstue og en forlatt hytte med gjemt kiste.
 - **Alle hus er møblert**: senger, ovn eller ildsted, bord, hyller, tepper, lykter og arbeidsplass etter yrket. De gamle husene har også fått trappetak og sprossevinduer.

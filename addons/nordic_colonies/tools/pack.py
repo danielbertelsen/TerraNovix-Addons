@@ -33,6 +33,21 @@ def main():
         check(f.stem, ss[0])
         out.append(ss[0])
     Path(sys.argv[1]).write_text(json.dumps({"structures": out}, ensure_ascii=False) + "\n", encoding="utf-8")
+    # plans.lua beside it: what the colony must know of each structure, in blocks from the anchor (x to the right, z to the front)
+    rows = []
+    for st in out:
+        ax, ay, az = st["anchor"]
+        at = lambda kind: [[m["at"][0] - ax, m["at"][1] - ay, m["at"][2] - az] for m in st["markers"] if m["type"] == kind]
+        door = at("entrance")[0]
+        assert door[0] == 0 and door[1] == 0, st["id"] + ": the entrance must lie straight in front of the anchor"
+        size = [len(st["layers"][0][0]), len(st["layers"]), len(st["layers"][0])]
+        row = "front = %d, box = { %d, %d, %d, %d, %d, %d }" % (door[2], -ax, -ay, -az, size[0] - 1 - ax, size[1] - 1 - ay, size[2] - 1 - az)
+        if at("field"):
+            row += ", field = { %d, %d, %d, %d, %d, %d }" % tuple(at("field")[0] + at("field")[1])
+        if at("shaft"):
+            row += ", dig = { %d, %d, %d }" % tuple(at("work")[0])
+        rows.append('  ["%s"] = { %s },' % (st["id"], row))
+    Path(sys.argv[1]).with_name("plans.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
     print("%d structures -> %s" % (len(out), sys.argv[1]))
 
 

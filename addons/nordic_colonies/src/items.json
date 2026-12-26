@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "id": "nordic_colonies:wool_coat", "texture": "nordic_building_blocks:wool_gray", "stack": 16, "equip": "chest", "color": "#8c8a84" },
+    { "id": "nordic_colonies:rain_cape", "texture": "nordic_building_blocks:wool_brown", "stack": 16, "equip": "back", "color": "#5a4a32" }
+  ]
+}

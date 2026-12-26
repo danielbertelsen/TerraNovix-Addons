@@ -14,7 +14,7 @@ end
 local function stack_of(item)
   if not stacks then
     stacks = {}
-    for _, it in ipairs(tnx.items.list()) do stacks[it.id] = it.stack end
+    for _, it in ipairs(tnx.items.list({ max = 4096 })) do stacks[it.id] = it.stack end
   end
   return stacks[item] or 64
 end

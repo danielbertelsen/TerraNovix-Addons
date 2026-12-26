@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.1
+- Deig, lintråd, farger og bivokslys har oppskrift i rutenettet (punkt 643 i core): legg ingrediensene i rutene i hvilken som helst rekkefølge. Samme ingredienser og antall som før. Oppskriftene ved stasjonene er uendret.
+
 ## 0.2.0 (krever API 1.168)
 Bier, honning og bivoks, og egne vinduer til stasjonene.
 - **Bikube** (arbeidsbenk: 6 planker og 2 lintråd). Sett inn en **bisverm** fra vinduet, så lager biene **vokskaker** av blomstene innenfor 5 blokker: 12 blomster gir full fart (en vokskake på 4 minutter), færre går saktere, regn halverer farten, og om vinteren sover de. Kuba rommer 16. Den jobber videre mens du er borte, og rør og bånd kan tømme den.

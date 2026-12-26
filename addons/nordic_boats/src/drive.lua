@@ -77,14 +77,14 @@ local function step(id, t)
   if not afloat then push, want = 0, 0 elseif side ~= 0 then turn = (want - g.velocity.yaw) * HOLD end
   if push ~= 0 or turn ~= 0 then
     -- Vannrett også når båten krenger, og dreiemoment etter kjernens treghet for en kasse.
-    local yaw, inertia = math.rad(g.yaw), mass * (g.size.x ^ 2 + g.size.z ^ 2) / 12
+    local yaw, inertia = S.bow(g), mass * (g.size.x ^ 2 + g.size.z ^ 2) / 12
     tnx.subgrids.push(id, { fx = math.cos(yaw) * push * mass, fz = -math.sin(yaw) * push * mass, yaw = math.rad(turn) / DT * inertia })
   end
   t.ticks = t.ticks + 1
   if t.ticks % 5 == 1 then
     if t.motor and t.ticks % 20 == 1 then engines(id, t) end
     show(id, t, g, kind, v)
-    E.show(id, t, v, g)
+    E.show(id, t, v, g, kind)
   end
 end
 
@@ -92,9 +92,9 @@ tnx.on("tick", function()
   for id, t in pairs(driven) do step(id, t) end
 end)
 
--- Klikk på et sete. Toftene i robåten: den midterste ror, akterenden er for en passasjer.
-function S.sit(e, g)
-  local base = e.block:gsub("_r[wne]$", "")
+-- Klikk på et sete. Toftene i robåten: den midterste ror, akterenden er for en passasjer. I et eget skrog er alle tofter for passasjerer.
+function S.sit(e, g, kind)
+  local base = B.turned(e.block)
   local motor = base == B.HELM
   local seat = { x = e.x, y = e.y, z = e.z, frame = g.id }
   if base == B.THWART_SIDE then
@@ -104,10 +104,11 @@ function S.sit(e, g)
   end
   if not motor and base ~= B.THWART and base ~= B.STERN then return false end
   if tnx.seats.get("player:" .. e.player) then return true end
-  local driver = base ~= B.STERN
+  local driver = motor or base == B.THWART and not kind.own
+  local bow = math.rad(kind.heading or 0)
   if driver and driven[g.id] then S.say(e.player, "seat.taken") return true end
   if driver and S.moored(g.id) then S.say(e.player, "seat.moored") return true end
-  local r = tnx.seats.sit("player:" .. e.player, seat, { offset = motor and { 0.3, 0.02, 0.5 } or { 0.5, 0.05, 0.5 }, tag = driver and "driver" or "passenger" })
+  local r = tnx.seats.sit("player:" .. e.player, seat, { offset = motor and { 0.5 - 0.2 * math.cos(bow), 0.02, 0.5 + 0.2 * math.sin(bow) } or { 0.5, 0.05, 0.5 }, tag = driver and "driver" or "passenger" })
   if not r.ok then S.say(e.player, "seat.taken") return true end
   if driver then
     local t = { player = e.player, motor = motor, notch = 0, ticks = 0, boxes = {}, engines = {}, seat = seat }

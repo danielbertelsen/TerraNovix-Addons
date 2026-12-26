@@ -10,7 +10,7 @@ LIB=${UT:-/tmp/tnb_kjerne}
 cd "$CORE/native"
 g++ -std=c++17 -O1 -DTNX_BENCH -Isrc -Ilua -Ibench "$HERE/boats_test.cpp" "$LIB/libkjerne.a" -lpthread -o "$LIB/boats_test"
 OUT=$(mktemp -d)
-for part in 1 2 3 4 5 6 7; do ("$LIB/boats_test" "$HERE/../src" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
+for part in 1 2 3 4 5 6 7 8 9 10 11; do ("$LIB/boats_test" "$HERE/../src" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
 wait
-cat "$OUT"/[1-7]
+for part in 1 2 3 4 5 6 7 8 9 10 11; do cat "$OUT/$part"; done
 ! ls "$OUT"/*.feil >/dev/null 2>&1

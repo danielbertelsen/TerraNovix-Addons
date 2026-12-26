@@ -1,6 +1,6 @@
 -- Blokkene skrogene er laget av, og malene. En båt har baugen mot +x, så rad 1 er venstre side sett forover.
 local M = "nordic_boats:"
-local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", SLIP = M .. "slip", PUMP = M .. "bilge_pump",
+local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", SLIP = M .. "slip", PUMP = M .. "bilge_pump", HARBOR = M .. "harbor_sign", COMPUTER = M .. "steering_computer",
   LAMPS = { M .. "lantern", M .. "lantern_red", M .. "lantern_green" } }
 
 local function block(id, tex, boxes, extra)
@@ -9,6 +9,7 @@ local function block(id, tex, boxes, extra)
   for k, v in pairs(extra or {}) do d[k] = v end
   tnx.register_block(d)
 end
+B.block = block
 
 -- En kvart kile i fire trinn: full mot +x og +z. `top` er høyden.
 local function wedge(top)
@@ -50,6 +51,10 @@ block("bilge_pump", "bilge_pump", { { 0.25, 0, 0.25, 0.75, 0.6, 0.75 }, { 0.45, 
 
 -- Beddingen båten bygges på: den blir aldri med i skroget.
 block("slip", "row_wood", { { 0, 0, 0.1, 1, 1, 0.35 }, { 0, 0, 0.65, 1, 1, 0.9 }, { 0.35, 0.3, 0, 0.65, 0.7, 1 } })
+
+-- Havneskiltet på kaia, og computeren som seiler mellom dem (harbors.lua og auto.lua).
+block("harbor_sign", "harbor_sign", { { 0.44, 0, 0.44, 0.56, 0.4, 0.56 }, { 0, 0.4, 0.42, 1, 1, 0.58 } }, { rotates = true, interact = "mod" })
+block("steering_computer", "steering_computer", nil, { rotates = true, interact = "mod", sound = "metal", color = "#33363c", textures = { all = M .. "lantern_cap", front = M .. "steering_computer" } })
 
 -- Styrehuset, og lanternene. En lanterne er tent eller slukket (`_off`): et klikk på én bytter alle om bord (lights.lua).
 local THIN = 150 -- tynne vegger, så båten ikke blir tung i toppen og krenger

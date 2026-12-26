@@ -36,6 +36,31 @@ local function sea(r)
   return top, wet
 end
 
+-- Hviler skroget på grunnen eller står det inntil den? Da kan kaia ha blitt med.
+-- shortcut: et skrog med over 30 000 celler i boksen sjekkes ikke, legg det i `assemble_connected` hvis noen savner det
+local function on_land(r, frame)
+  if r.size.x * r.size.y * r.size.z > 30000 then return false end
+  local wild, solid, cells = {}, {}, {}
+  for _, id in ipairs(stop()) do wild[id] = id ~= B.SLIP end
+  for y = r.y - 1, r.y + r.size.y do
+    for x = r.x - 1, r.x + r.size.x, 32 do
+      local from, to = { x = x, y = y, z = r.z - 1, frame = frame }, { x = math.min(x + 31, r.x + r.size.x), y = y, z = r.z + r.size.z, frame = frame }
+      for _, at in ipairs(tnx.world.scan(from, to, { positions = true, max = 4096 }).positions or {}) do
+        if solid[at.block] == nil then solid[at.block] = (tnx.physics.block(at.block) or {}).medium == "solid" end
+        if solid[at.block] then cells[at.x .. "/" .. at.y .. "/" .. at.z] = wild[at.block] and 1 or wild[at.block] == nil and at or nil end
+      end
+    end
+  end
+  for _, at in pairs(cells) do
+    if at ~= 1 then
+      for _, d in ipairs({ { 1, 0, 0 }, { -1, 0, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } }) do
+        if cells[(at.x + d[1]) .. "/" .. (at.y + d[2]) .. "/" .. (at.z + d[3])] == 1 then return true end
+      end
+    end
+  end
+  return false
+end
+
 -- Vannet som skal stå der en bedding sto: det nærmeste i samme høyde som er kilde eller elv, ikke rennende rester.
 local function water_at(at)
   for out = 1, 32 do
@@ -72,9 +97,7 @@ function S.helm(e)
   local sum = table.concat({ e.x, e.y, e.z, frame, r.blocks, r.mass, r.rim }, "/")
   if asked[e.player] ~= sum then
     asked[e.player] = sum
-    S.say(e.player, "own.ready", args)
-    if wet < 4 then S.say(e.player, "own.quay") end -- noe ligger inntil: kanskje kaia ble med
-    return
+    return S.say(e.player, on_land(r, frame) and "own.quay" or "own.ready", args) -- én melding: den neste skriver over den forrige
   end
   asked[e.player] = nil
   local go = tnx.subgrids.assemble_connected(at, { stop = stop(), tag = "own" })

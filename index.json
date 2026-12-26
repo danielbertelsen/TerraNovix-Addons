@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T00:36:18Z",
+  "generated": "2026-12-26T10:08:18Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -95,8 +95,8 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.3.0",
-      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. They lie deeper with load, take in water through holes, and can sink.",
+      "version": "0.5.0",
+      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
         "subgrids",
@@ -121,27 +121,36 @@
         "addon_data",
         "steady_push",
         "water_current",
-        "connected_hull"
+        "connected_hull",
+        "grid_storage",
+        "components",
+        "chunk_holds",
+        "ui_windows"
       ],
       "depends": [
         "base"
       ],
-      "optional_depends": [],
+      "optional_depends": [
+        "nordic_logistics"
+      ],
       "permissions": [
         "data.store",
         "world.edit",
         "players.items",
-        "players.move"
+        "players.move",
+        "chunks.hold"
       ],
-      "size": 41485,
-      "url": "releases/nordic_boats/nordic_boats-0.3.0.zip",
-      "sha256": "8fa297caea917ffe078cb8c69b76349a137071def89c18652506d260d6b54ab9",
+      "size": 57303,
+      "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
+      "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
       "validated_api": "1.237",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.2.1",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0",
+        "0.5.0"
       ]
     },
     {

@@ -38,7 +38,7 @@ Et **vakttårn** gir kolonien vakter, like mange som nivået. Vaktene går rundt
 - alt som har skadet en innbygger (også en elg),
 - fiendene i et angrep.
 
-**Angrep** kommer om natta når kolonien har minst fire innbyggere: røvere, bueskyttere og troll, flere jo flere som bor der (høyst 12). De går etter nærmeste innbygger, og etter eieren når ingen er ute. Når det blir dag, er de borte. Verdensvalget «Angrep på koloniene» er av, sjelden (hver sjette dag) eller ofte (annenhver dag).
+**Angrep** kommer om natta når kolonien har minst fire innbyggere: én fiende i en liten koloni, og én til for hver tiende innbygger og annenhver vakt (høyst 12). Røvere kommer først, bueskyttere fra ti innbyggere og troll fra tjue. I en verden der fiendtlige dyr er slått av, kommer det ingen angrep. De går etter nærmeste innbygger, og etter eieren når ingen er ute. Når det blir dag, er de borte. Verdensvalget «Angrep på koloniene» er av, sjelden (hver sjette dag) eller ofte (annenhver dag).
 
 Fiendene bruker figuren til landsbyboerne til de får sin egen, og bueskytteren treffer på avstand uten at det tegnes en pil.
 
@@ -53,7 +53,7 @@ En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Coloni
 | `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
 | `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
 | `nordic_colonies:food` | `item`, `food` (0 til 100) |
-| `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown` (fra 0.7.0) |
+| `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown`, `min_people` (innbyggere før den kommer) (fra 0.7.0) |
 
 Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0.
 

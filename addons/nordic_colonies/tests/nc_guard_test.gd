@@ -71,6 +71,7 @@ func _start() -> void:
 	var def: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/watchtower_1.json"))["structures"][0]
 	var ww = load("res://scripts/workshop_world.gd")
 	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"])
+	root.get_node("Worlds").set_rules(root.get_node("Worlds").selected, { "mobs_hostile": true, "mobs_passive": true }) # the workshop has no mobs
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame

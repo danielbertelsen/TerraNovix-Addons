@@ -11,13 +11,13 @@ local EVERY = { rare = 6, often = 2 } -- days between two raids
 local WILD = { ["nordic_animals:wolf"] = true, ["base:wolf"] = true, ["base:bear"] = true }
 
 tnx.register_extension_point({ id = P .. "enemy", description = "A mob that comes with the raids on the colonies: how hard and how far it hits",
-  fields = { mob = "string", damage = "number?", range = "number?", cooldown = "number?" } })
+  fields = { mob = "string", damage = "number?", range = "number?", cooldown = "number?", min_people = "number?" } })
 
 -- Ours. shortcut: they borrow the figure of the villagers until they have their own (see Missing textures)
 local OURS = {
   { mob = P .. "robber", damage = 3, range = 1.4, cooldown = 1.2, health = 20, speed = 1.9, look = "hunter_m" },
-  { mob = P .. "archer", damage = 2, range = 10, cooldown = 2.5, health = 14, speed = 1.7, look = "trader_m" }, -- hits from afar; no arrow is drawn
-  { mob = P .. "troll", damage = 8, range = 2.2, cooldown = 2.0, health = 60, speed = 1.3, look = "smith_m", scale = 1.6 },
+  { mob = P .. "archer", damage = 2, range = 10, cooldown = 2.5, health = 14, speed = 1.7, look = "trader_m", min_people = 10 }, -- hits from afar; no arrow is drawn
+  { mob = P .. "troll", damage = 8, range = 2.2, cooldown = 2.0, health = 60, speed = 1.3, look = "smith_m", scale = 1.6, min_people = 20 },
 }
 for _, e in ipairs(OURS) do
   local s = e.scale or 1
@@ -57,10 +57,17 @@ local function ground(c, away)
   end
 end
 
--- A raid on the colony: a few enemies come out of the dark, more the more people live there.
+-- A raid on the colony: one enemy for a small colony, one more per ten people and per two guards. The harder kinds (min_people)
+-- wait until the colony is big enough to meet them.
 function G.raid(c)
-  local kinds, n = enemies(), 0
-  for _ = 1, math.min(2 + math.floor(#c.people / 10), 12) do
+  local kinds, guards, n = {}, 0, 0
+  for _, e in ipairs(enemies()) do
+    if #c.people >= (e.min_people or 0) then kinds[#kinds + 1] = e end
+  end
+  for _, who in pairs(c.people) do
+    if who.job == "guard" then guards = guards + 1 end
+  end
+  for _ = 1, #kinds > 0 and math.min(1 + math.floor(#c.people / 10) + math.floor(guards / 2), 12) or 0 do
     local at = ground(c, 30) or ground(c, 26)
     if at then
       local e = kinds[math.random(#kinds)]
@@ -75,7 +82,7 @@ end
 -- One look (every other second). `people`: the live citizens of the colony as { id, x, y, z, guard, l }.
 function G.tick(c, people, now)
   local how = tnx.settings.get("raids") or "rare"
-  if EVERY[how] and #c.people >= 4 then
+  if EVERY[how] and #c.people >= 4 and tnx.rules.get("mobs_hostile") ~= false then -- a world without enemies has no raids
     c.raid_day = c.raid_day or now.day + EVERY[how]
     if now.day >= c.raid_day and now.hour >= 22 then
       c.raid_day = now.day + EVERY[how]

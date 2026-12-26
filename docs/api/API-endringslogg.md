@@ -4,13 +4,32 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.245 (2026-12-25, En byggmester med full sekk står ikke lenger fast (retting til punkt 598))
+- **Feilen:** en oppgradering river først, så sekken (16 plasser) ble full av det som ble revet. Det den hentet fikk ikke plass og gikk tapt, bygget sto, og `npc_needs_material` ble sendt mange ganger i sekundet.
+- **Legger fra seg først:** ved lageret legger arbeideren fra seg det resten av planen ikke bruker, før den henter. `npc_needs_material` har fått `needed` (det resten av planen bruker i alt).
+- **Tar aldri mer enn det er plass til:** resten blir i lageret. Det sekken ikke har plass til når noe rives, graves eller gis (`npcs.give`), slippes på bakken ved NPC-en i stedet for å forsvinne.
+- **Spør høyst hvert tiende sekund** for samme blokk.
+- **Hoppede blokker prøves igjen:** et steg som ble gitt opp fordi noen sto i veien eller NPC-en ikke nådde fram, prøves én gang til, sist i planen. Først da meldes `npc_step_failed`. Blokker som alt står, går NPC-en ikke bort til.
+- **Full sekk ved riving:** når det som rives ikke lenger får plass, går NPC-en til nærmeste lager og legger fra seg det bygget ikke trenger (`npc_needs_material` med `full = true`). Flere slag hentet på samme tur telles nå riktig mot plassen i sekken.
+- **Står selv i veien:** NPC-en går til et sted ved siden av cella der det går an å stå. Et byggeoppdrag begynner når NPC-en er innen `reach` (høyst 16) fra ankeret, ikke bare 3,5.
+- **Fundament som alt er fast**, går NPC-en ikke bort til: et bygg som tas opp igjen etter en pause, kommer raskt dit det slapp.
+- **Hopper mot en vegg:** står NPC-en stille i to sekunder på vei til en blokk, ber den om en rute rundt i stedet for å hoppe på stedet til tiden går ut.
+- Test: `native/bench/jobs_test.cpp` (full sekk under oppgradering).
+
 ## 1.244 (2026-12-26, Hendelsen `before_player_eat` (punkt 639))
 - **`before_player_eat`** `{ player, item, food, hunger, max_hunger }` kommer når spilleren har spist, før maten metter. En addon med tillatelsen `events.cancel` kan endre `food` (`{ change = { food = 2 } }`), eller svare `false` så maten ikke metter.
 - Serveren spør, så det gjelder også i flerspiller. Uten addons som lytter koster det ingenting.
 - Docs: [[docs/Moddutvikling|Moddutvikling]]. Test: `native/bench/effects_test.cpp` og `tools/test_server_vitals.sh`.
 - Egenskaper: `before_eat`.
 
-## 1.243 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
+## 1.243 (2026-12-26, Følt temperatur per person (punkt 637))
+- **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
+- **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
+- Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
+- Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
+- Egenskaper: `climate_felt`.
+
+## 1.242 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
 - **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
 - **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.
 - **`modify_block(id, { heat = 2 })`:** en addon kan sette varme på basens og andres blokker.
@@ -19,13 +38,6 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Søket etter varme blokker hopper over like rader og er 1,5 til 3 ganger raskere.
 - Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `room_fill_test.cpp`, `game/tools/test_atmosphere.gd`.
 - Egenskaper: `modify_block_heat`.
-
-## 1.242 (2026-12-26, Følt temperatur per person (punkt 637))
-- **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
-- **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
-- Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
-- Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
-- Egenskaper: `climate_felt`.
 
 ## 1.241 (2026-12-26, Grafikkpakke 4: flatt løv på bakken og fosser med dybde (punkt 612))
 - **`layer_flat`** i en blokk med `"shape": "layer"`: laget tegnes som ett flatt ark rett over bakken uten sider, og bildet dreies en kvart omgang fra rute til rute. To trekanter per rute.

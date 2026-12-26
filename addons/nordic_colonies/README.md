@@ -1,8 +1,75 @@
-# Nordic Colonies: byggene (punkt 605)
+# Nordic Colonies
+
+Din egen bosetting: sett ut et **rådhus**, og folk flytter inn etter hvert som du setter ut senger. Krever Nordic Villages (figurene) og Nordic Building Blocks.
+
+## Versjon 0.1.0 (første del av punkt 601)
+- **Rådhuset** lages på arbeidsbenken (8 planker og 4 stein). Der du setter det, blir det en koloni: landet er 65 × 65 blokker rundt rådhuset, og bare du bygger, graver og åpner kister der. Én koloni per spiller, og ikke oppå en annen.
+- **Innflytting:** hver seng du setter på koloniens land etter at rådhuset står, gir plass til én innbygger. De kommer en om gangen, omtrent ett minutt mellom hver, opp til grensen i innstillingen «Høyeste antall innbyggere per koloni» (50 som standard).
+- **Dagen:** innbyggerne rusler rundt rådhuset om dagen og går til senga si om kvelden (kl. 21 til 6). Figurene finnes bare mens en spiller er i nærheten.
+- **Vinduet** (høyreklikk rådhuset): kolonien med navn, innbyggerne i en liste med søk, og byggene som kommer.
+- Tar du bort rådhuset, legges kolonien ned.
+
+Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598), yrker, lager og behov (punkt 602). Senger som sto der før rådhuset, telles ikke.
+
+## Versjon 0.2.0: behov
+Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, og de som fryser eller er for varme, går hjem. Regn alene sender ingen hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
+
+## Versjon 0.3.0: byggmester og lager
+Lag en **byggeplass** (2 planker + 2 pinner på arbeidsbenken gir 2), sett den der døra til bygget skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg. Den første ledige innbyggeren blir byggmester, og kolonien får én byggmester til for hver byggmesterhytte. Byggmesteren henter materialene fra kistene på koloniens land (alle kistene er lager), rydder tomta og legger grunnmur av stein der bakken mangler. Fanen Bygg i rådhuset viser nivået og hva som mangler, og et trykk på et bygg bestiller neste nivå. Byggmesteren arbeider bare mens en spiller er i nærheten. En bestilling kan ikke avbrytes ennå.
+
+## Versjon 0.4.0: yrker
+Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledige innbyggere tar yrkene selv. `src/work.lua` sier bare HVA som skal gjøres (jobber på spillets jobbtavler); spillet lar innbyggerne gå, hogge, grave, så og bære.
+
+| Bygg | Yrke | Gjør |
+|---|---|---|
+| Skogshoggerhytte | Skogshogger | Feller trær (stammer med løv eller bar på toppen) innen 16 blokker fra hytta. Planter ikke nytt: spillet har ikke stiklinger ennå. |
+| Gård | Bonde | Skjærer moden hvete i åkeren og sår på nytt. Trenger hvetefrø i ei kiste den første gangen. |
+| Gruve | Gruvearbeider | Driver en gang (3 × 3) fra bunnen av sjakta, 16 blokker per nivå av gruva. |
+| Lagerhus | Bud | Tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons. |
+
+Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
+
+## Trivsel
+Rådhuset viser et tall fra 0 til 100: halvparten for dem som er mette, halvparten for dem som ikke mangler noe annet (søvn, varme, tørre klær). Under 50 flytter ingen inn, over 80 kommer de dobbelt så fort, og er tallet under 25 i fem minutter, flytter den som kom sist. Den som ikke har fått noe å spise på ti minutter, forlater kolonien. Sulter flere samtidig, går de én om gangen med et minutt mellom, så du rekker å skaffe mat.
+
+## Vakter og angrep
+Et **vakttårn** gir kolonien vakter, like mange som nivået. Vaktene går rundt rådhuset, også om natta, og går etter:
+- ulv og bjørn som kommer nærmere enn 20 blokker fra et vakttårn,
+- alt som har skadet en innbygger (også en elg),
+- fiendene i et angrep.
+
+**Angrep** kommer om natta når kolonien har minst fire innbyggere: én fiende i en liten koloni, og én til for hver tiende innbygger og annenhver vakt (høyst 12). Røvere kommer først, bueskyttere fra ti innbyggere og troll fra tjue. I en verden der fiendtlige dyr er slått av, kommer det ingen angrep. De går etter nærmeste innbygger, og etter eieren når ingen er ute. Når det blir dag, er de borte. Verdensvalget «Angrep på koloniene» er av, sjelden (hver sjette dag) eller ofte (annenhver dag).
+
+Fiendene bruker figuren til landsbyboerne til de får sin egen, og bueskytteren treffer på avstand uten at det tegnes en pil.
+
+## Ly
+Innbyggerne går hjem når de fryser eller er for varme, og når spillet varsler storm (omtrent ett minutt før). Regn alene sender ingen hjem, men den som er våt, fryser fortere. Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Under tak regner det ikke på dem, og vinden er svak. Husene regnes ikke som lukkede rom ennå (spillets romsøk finner dem åpne), så en ovn varmer ikke hele huset.
+
+## For andre addons
+En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
+
+| Register | Felt |
+|---|---|
+| `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
+| `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
+| `nordic_colonies:food` | `item`, `food` (0 til 100) |
+| `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown`, `min_people` (innbyggere før den kommer) (fra 0.7.0) |
+
+Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0.
+
+**Klær** trenger ikke noe register (fra 0.5.0): en gjenstand med komponenten `tnx:clothing` (`warmth` i grader, `rain` fra 0 til 1) som ligger i ei kiste på koloniens land, tas i bruk av en innbygger som fryser eller er gjennomvåt. Hver innbygger har høyst ett varmt plagg og ett mot regn, og bytter til et bedre når det finnes. Colonies har selv ullkofte og regnslag. Registeret `nordic_colonies:clothing` er borte.
+
+Eksempel, en knuser som budet skal betjene (i knuser-addonen, med `"optional_depends": ["nordic_colonies"]`):
+```lua
+tnx.extend("nordic_colonies:workplace", "mymod:crusher", { block = "mymod:crusher", input = { "mymod:ore" }, output = "mymod:dust" })
+```
+Står en slik maskin på koloniens land og kolonien har et lagerhus med ei kiste, bærer budet malm fra kistene inn i maskinen og støvet tilbake til lagerhuset. Maskinen må være satt ut etter at addonen ble slått på.
+
+# Byggene (punkt 605)
 
 Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme format som strukturverktøyet og Byggeverkstedet eksporterer. **Filene er kilden.** Ingen skript skriver over dem, så det du finpusser i verkstedet blir stående.
 
-Selve addonen (`src/`) kommer i punkt 601. Den lager `worldgen.json` av denne mappa med `tools/pack.py`.
+`src/worldgen.json` lages av denne mappa med `python tools/pack.py src/worldgen.json`. Kjør den etter at en fil er endret (testen sier fra hvis den er glemt).
 
 | Bygg | Filer | Hva det er |
 |---|---|---|
@@ -45,4 +112,5 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 ## Skript og test
 - `tools/draw_buildings.py` tegnet førsteutkastene. Det skriver bare filer som ikke finnes. Vil du ha et utkast tegnet på nytt, slett fila først.
 - `tools/pack.py <ut>` samler mappa til én `worldgen.json` og sjekker formatet. Den leser bare.
+- `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

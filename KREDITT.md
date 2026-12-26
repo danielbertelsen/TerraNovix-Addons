@@ -27,6 +27,7 @@ Beboerne i Nordic Villages er basens egen spillerfigur (`player.glb` i spillrepo
 | Navn | Lenke | Lisens | Hva vi lånte |
 |---|---|---|---|
 | Tinkers' Construct (Minecraft-mod) | https://github.com/SlimeKnights/TinkersConstruct | MIT | Ideen om et smelteverk som murboks av valgfri størrelse med tappekran og støpebord (Nordic Smithing, se også `addons/nordic_smithing/Inspirasjon.md`) |
+| MineColonies (Minecraft-mod) | https://github.com/ldtteam/minecolonies | GPL-3.0 (koden), byggverkene har egne lisenser | Ideen om en koloni med rådhus, innbyggere som flytter inn, arbeidere, lager og bygg i nivåer (Nordic Colonies). Ingen kode og ingen byggverk er kopiert |
 
 ## Verktøy
 Validatoren i `tools/validator/` er en kopi av egen kode fra spillrepoet.

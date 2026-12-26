@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "locale": "en",
+  "name": "English",
+  "strings": {
+    "block": {
+      "nordic_colonies": {
+        "site": "Building site",
+        "townhall": "Town hall"
+      }
+    },
+    "item": {
+      "nordic_colonies": {
+        "wool_coat": "Wool coat",
+        "rain_cape": "Rain cape"
+      }
+    },
+    "mob": {
+      "nordic_colonies": {
+        "robber": "Robber",
+        "archer": "Archer",
+        "troll": "Troll"
+      }
+    },
+    "mod": {
+      "nordic_colonies": {
+        "area": "Colony",
+        "building": {
+          "builder": "Builder's hut",
+          "farm": "Farm",
+          "forester": "Forester's hut",
+          "mine": "Mine",
+          "residence": "Residence",
+          "townhall": "Town hall",
+          "warehouse": "Warehouse",
+          "watchtower": "Watchtower"
+        },
+        "built": "A building is finished (level {level}).",
+        "built_builder": "The builder's hut is finished (level {level}).",
+        "built_farm": "The farm is finished (level {level}).",
+        "built_forester": "The forester's hut is finished (level {level}).",
+        "built_lacking": "Built, but some blocks could not be set. Press the building in the town hall to try again.",
+        "built_mine": "The mine is finished (level {level}).",
+        "built_residence": "The residence is finished (level {level}).",
+        "built_townhall": "The town hall is finished (level {level}).",
+        "built_warehouse": "The warehouse is finished (level {level}).",
+        "climate_off": "The weather does not affect the citizens in this world.",
+        "climate_on": "The weather affects the citizens in this world: they can freeze, overheat and get wet.",
+        "died": "{name} has died.",
+        "founded": "The colony is founded. Its land is {size} blocks wide, and only you build here. Set down beds, and people move in.",
+        "happiness": "Happiness: {value} of 100. Food and beds, warmth and dry clothes make people thrive.",
+        "has_colony": "You already have a colony. Take away its town hall first.",
+        "hint_beds": "Every bed is taken. Set down more beds on the land of the colony to get more citizens.",
+        "hint_site": "A new building: set down a building site where the door shall be, and right-click it. The number is the level.",
+        "hint_unhappy": "People do not thrive, so nobody moves in. See what the citizens lack.",
+        "hint_wait": "There are free beds. New citizens come one at a time.",
+        "hungry": "{name} is hungry and finds no food. Put food in a chest on the land of the colony.",
+        "job_builder": "Builder",
+        "job_courier": "Courier",
+        "job_farmer": "Farmer",
+        "job_forester": "Forester",
+        "job_guard": "Guard",
+        "job_miner": "Miner",
+        "lacking": "These blocks could not be set. Press the building to try again:",
+        "left_unhappy": "{name} did not thrive and has left the colony.",
+        "missing": "The builder lacks this. Put it in a chest on the land of the colony:",
+        "moved_in": "{name} has moved in. The colony has {count} citizens.",
+        "need": {
+          "cold": "Cold",
+          "heat": "Heat",
+          "hunger": "Hunger",
+          "rest": "Sleep",
+          "wet": "Wetness"
+        },
+        "needs_material": "The builder lacks materials. See the tab Buildings in the town hall.",
+        "ordered": "The building is ordered. The builder fetches materials from the chests on the land of the colony.",
+        "person_builder": "{name}, builder",
+        "person_courier": "{name}, courier",
+        "person_farmer": "{name}, farmer",
+        "person_forester": "{name}, forester",
+        "person_guard": "{name}, guard",
+        "person_miner": "{name}, miner",
+        "raid": "The colony is under attack! {count} enemies come out of the dark.",
+        "removed": "The town hall is gone, and the colony is closed.",
+        "rename": "Give the colony this name",
+        "renamed": "The colony is now called {name}.",
+        "row_asleep": "Asleep",
+        "row_awake": "Awake",
+        "row_building": "Being built",
+        "row_citizen": "{name}",
+        "row_cold": "Freezing",
+        "row_done": "Fully built",
+        "row_heat": "Too hot",
+        "row_hunger": "Hungry",
+        "row_lacking": "Lacks blocks, press to try again",
+        "row_missing": "Lacks materials",
+        "row_rest": "Tired",
+        "row_upgrade": "Press to build the next level",
+        "row_wet": "Soaked",
+        "site_hint": "What shall be built here? The door comes where the site stands, and the building rises away from you.",
+        "site_outside": "The building site must stand on the land of your own colony, with room for the whole building.",
+        "site_title": "Building site",
+        "starved": "{name} found no food and has left the colony.",
+        "summary": "Citizens: {people}. Beds: {beds}. Limit: {max}.",
+        "tab_buildings": "Buildings",
+        "tab_colony": "The colony",
+        "tab_people": "Citizens",
+        "talk_cold": "{name}: I am freezing! I am going inside.",
+        "talk_day": "{name}: Good day! It is good to live here.",
+        "talk_heat": "{name}: It is far too hot today. I will stay in the shade.",
+        "talk_hunger": "{name}: I am hungry. Is there food in a chest here?",
+        "talk_night": "{name}: It is late. I am off to bed.",
+        "talk_rest": "{name}: I am so tired. I need to rest.",
+        "talk_wet": "{name}: I am soaked. I hope it does not turn cold now.",
+        "title": "Town hall {name}",
+        "too_close": "Too close to another colony."
+      }
+    },
+    "setting": {
+      "climate": {
+        "description": "The citizens of the colonies can freeze, overheat and get wet. Those who freeze or are too hot go home. They always need food and sleep.",
+        "label": "Climate affects the citizens"
+      },
+      "max_citizens": {
+        "description": "More citizens ask more of the computer.",
+        "label": "Most citizens in a colony"
+      },
+      "raids": {
+        "description": "Robbers, archers and trolls raid the colonies at night. The guards of the watchtowers defend them.",
+        "label": "Raids on the colonies",
+        "option": {
+          "off": "Off",
+          "rare": "Rare",
+          "often": "Often"
+        }
+      }
+    }
+  }
+}

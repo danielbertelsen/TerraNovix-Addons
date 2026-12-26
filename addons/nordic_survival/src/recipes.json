@@ -1,0 +1,35 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_survival:campfire",
+      "type": "shaped",
+      "pattern": [
+        "SS",
+        "LL"
+      ],
+      "key": {
+        "S": "base:stick",
+        "L": "#base:logs"
+      },
+      "result": {
+        "item": "nordic_survival:campfire"
+      }
+    },
+    {
+      "id": "nordic_survival:hearth",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "BBB",
+        "B B",
+        "BBB"
+      ],
+      "key": {
+        "B": "base:stone_bricks"
+      },
+      "result": {
+        "item": "nordic_survival:hearth"
+      }
+    }
+  ]
+}

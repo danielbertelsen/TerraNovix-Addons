@@ -293,6 +293,8 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.wind.clear()` (weather.control)
 - `tnx.climate.at(x, y, z)`
 - `tnx.climate.at_many(list)`
+- `tnx.climate.felt(who [, { wearing }])`
+- `tnx.climate.set_wetness(who, wetness)` (entities.edit)
 - `tnx.climate.temperature(x, y, z)`
 - `tnx.climate.add_source(id, x, y, z, definition)`
 - `tnx.climate.remove_source(id)`

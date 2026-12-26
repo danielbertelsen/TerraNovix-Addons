@@ -1,0 +1,1 @@
+{ "format": 1, "id": "survival_probe", "name": "Survival probe", "version": "0.0.1", "description": "Bare for testen.", "api": "1.168", "runtime": "lua", "main": "main.lua", "depends": ["nordic_survival"], "permissions": ["world.edit", "entities.edit"] }

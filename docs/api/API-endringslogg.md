@@ -4,6 +4,29 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.243 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
+- **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
+- **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.
+- **`modify_block(id, { heat = 2 })`:** en addon kan sette varme på basens og andres blokker.
+- Varmen forsvinner med det samme når ild brenner ut eller lava renner bort, ute og i rom. Før ble den hengende til blokkene ble lest på nytt.
+- Hvor mye regnet demper varmen, følger biomet der blokka står, ikke der du står. Der to biomer møtes, blandes de rute for rute, og dempingen hoppet fra rute til rute.
+- Søket etter varme blokker hopper over like rader og er 1,5 til 3 ganger raskere.
+- Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `room_fill_test.cpp`, `game/tools/test_atmosphere.gd`.
+- Egenskaper: `modify_block_heat`.
+
+## 1.242 (2026-12-26, Følt temperatur per person (punkt 637))
+- **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
+- **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
+- Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
+- Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
+- Egenskaper: `climate_felt`.
+
+## 1.241 (2026-12-26, Grafikkpakke 4: flatt løv på bakken og fosser med dybde (punkt 612))
+- **`layer_flat`** i en blokk med `"shape": "layer"`: laget tegnes som ett flatt ark rett over bakken uten sider, og bildet dreies en kvart omgang fra rute til rute. To trekanter per rute.
+- **Løv på bakken** (`base:leaf_litter_1..2`) bruker det, med to nye teksturer: spredte blader (`leaf_litter`) og tett (`leaf_litter_dense`).
+- **Fosser:** fallende vann er hvitere og har flere striper, og foran hvert fall står et lag til (`FLOW_FALL_FRONT`) som shaderen skyver ut fra fallet og tegner bare stripene av, så fossen får dybde. `fall_depth` og `fall_white` i `water.gdshader`.
+- Test: `lod_far_test` (flatt lag) og `water_slope_test` (det fremre laget).
+
 ## 1.240 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
 - **Snøfokk** kommer av seg selv i sterk vind der det er vinter og kaldt, også fra klar himmel (`base:snow_drift`, fra 8 m/s og på fullt fra 20).
 - **`tnx.register_wind_effect`:** en addon bestemmer hvordan det vinden river med seg ser ut (farge, partikler, tåke, lys, lyd), og biomet tar det i bruk med `wind_effects` i `register_climate`. `base:sand` og `base:snow_drift` kan også endres.

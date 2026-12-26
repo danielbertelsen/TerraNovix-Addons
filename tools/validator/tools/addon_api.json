@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 240
+  "minor": 243
  },
  "functions": {
   "register_animation": {
@@ -264,6 +264,16 @@
    "register": false,
    "run": true,
    "signature": "climate.at_many(list)"
+  },
+  "climate.felt": {
+   "register": false,
+   "run": true,
+   "signature": "climate.felt(who [, { wearing }])"
+  },
+  "climate.set_wetness": {
+   "register": false,
+   "run": true,
+   "signature": "climate.set_wetness(who, wetness)"
   },
   "climate.radiation": {
    "register": false,
@@ -3772,6 +3782,7 @@
   "bus",
   "catalog_drops",
   "climate_at_many",
+  "climate_felt",
   "climate_precipitation",
   "climate_wind",
   "clothing",
@@ -3786,6 +3797,7 @@
   "job_machine_stores",
   "key_item_context",
   "mob_labels",
+  "modify_block_heat",
   "nav_prefer",
   "nav_request",
   "npc_build_options",

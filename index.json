@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T10:06:59Z",
+  "generated": "2026-12-26T10:07:10Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -92,8 +92,8 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.4.0",
-      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay. They lie deeper with load, take in water through holes, and can sink.",
+      "version": "0.5.0",
+      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
         "subgrids",
@@ -120,7 +120,9 @@
         "water_current",
         "connected_hull",
         "grid_storage",
-        "components"
+        "components",
+        "chunk_holds",
+        "ui_windows"
       ],
       "depends": [
         "base"
@@ -132,18 +134,20 @@
         "data.store",
         "world.edit",
         "players.items",
-        "players.move"
+        "players.move",
+        "chunks.hold"
       ],
-      "size": 46925,
-      "url": "releases/nordic_boats/nordic_boats-0.4.0.zip",
-      "sha256": "436b9fa287415f92668d4d8e061d159f7806f7889b47fdf8603d71e36a1175b8",
+      "size": 57303,
+      "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
+      "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
       "validated_api": "1.234",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.2.1",
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.5.0"
       ]
     },
     {

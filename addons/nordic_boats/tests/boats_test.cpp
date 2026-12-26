@@ -30,7 +30,7 @@ struct Game {
 	int aboard = 0; // the player rides along with this boat
 
 	std::string dir; // where the world is saved, empty: nowhere
-	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false) : step(dt), dir(dir) {
+	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false, bool again = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
@@ -96,9 +96,9 @@ struct Game {
 		set->set_fixed_dt(step);
 		const ClientId cid = set->add_client(0);
 		set->set_viewer(cid, 0, 12, 0, 7);
-		settle(*set, pool, cid, 20);
+		if (!again) settle(*set, pool, cid, 20); // opened again: the addon runs before the land is there, as in the game
 		access = std::make_unique<ServerModAccess>(*set);
-		for (int x = -70; x <= 70; x++) // a pond, 7 deep, the surface at y = 10
+		for (int x = -70; x <= 70 && !again; x++) // a pond, 7 deep, the surface at y = 10
 			for (int z = -40; z <= 40; z++)
 				for (int y = 3; y <= 9; y++) access->set_block({ x, y, z, 0 }, "base:water");
 		mm.set_game_query([this](const ModValue &q) {
@@ -485,6 +485,7 @@ static void reload(const std::string &src) {
 	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_reload").string();
 	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
 	int moored = 0, tug = 0, barge = 0;
+	size_t lamps = 0;
 	{
 		Game w(src, 0.05, dir);
 		moored = w.launch("motorboat");
@@ -497,10 +498,19 @@ static void reload(const std::string &src) {
 		w.said.clear();
 		w.click(tug, 0, 3, 3, ROPE), w.click(barge, 12, 2, 3, ROPE);
 		CHECK(w.told("rope.tow"));
+		for (int x = 0; x < 15 && !lamps; x++)
+			for (int y = 0; y < 14 && !lamps; y++)
+				for (int z = 0; z < 7 && !lamps; z++)
+					if (std::string b; w.access->get_block({ x, y, z, tug }, b) && b == NB + "lantern_off") w.click(tug, x, y, z), lamps = 1;
 		w.run(4);
+		std::printf("lys: %zu\n", w.fx.count("l" + std::to_string(tug)));
+		lamps = w.fx.count("l" + std::to_string(tug));
+		CHECK(lamps == 1);
 	}
-	Game w(src, 0.05, dir);
+	Game w(src, 0.05, dir, false, true);
+	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
 	w.run(6);
+	CHECK(w.fx.count("l" + std::to_string(tug)) == lamps);
 	CHECK(w.set->subgrid(moored) && w.set->subgrid(tug) && w.set->subgrid(barge));
 	if (failures) return;
 	CHECK(!w.g(moored).body.on);
@@ -681,6 +691,94 @@ static void dock_fluid(const std::string &src) {
 	w.done("væske ved kai");
 }
 
+// The steering computer: the player drives from one quay to the other once, and the boat sails there and back, with load and in a current.
+static void routes(const std::string &src, bool river, const std::string &name = "motorboat") {
+	const bool big = name == "cutter";
+	const BlockPos helm = big ? BlockPos{ 4, 3, 3, 0 } : BlockPos{ 5, 1, 2, 0 }, computer = big ? BlockPos{ 2, 3, 4, 0 } : BlockPos{ 5, 2, 0, 0 };
+	const std::string dir = (std::filesystem::temp_directory_path() / ("nordic_boats_routes" + name + (river ? "r" : ""))).string();
+	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+	auto first = std::make_unique<Game>(src, 0.05, dir);
+	Game &w = *first;
+	if (river)
+		for (int x = -70; x <= 70; x++)
+			for (int z = -40; z <= 40; z++) w.access->set_block({ x, 9, z, 0 }, RIVER);
+	const int f = w.launch(name, -40, -1.5708); // eastwards
+	if (!f) return;
+	w.access->set_block({ computer.x, computer.y, computer.z, f }, NB + "steering_computer"), w.run(1);
+	const auto sign = [&](int side) {
+		const BlockPos at{ int(std::floor(w.g(f).pose.x)), 11, int(std::floor(w.g(f).pose.z)) + side, 0 };
+		w.access->set_block(at, "base:stone"), w.access->set_block({ at.x, 12, at.z, 0 }, NB + "harbor_sign"), w.run(0.2);
+		return "0/" + std::to_string(at.x) + "/12/" + std::to_string(at.z);
+	};
+	const std::string a = sign(-5);
+	w.aboard = f, w.click(f, helm.x, helm.y, helm.z), w.run(2.2);
+	w.notch(4), w.run(2), w.keys(0, 1), w.run(1), w.keys(0, 0), w.run(river ? 0.5 : 1.5), w.keys(0, -1), w.run(1), w.keys(0, 0, true), w.run(6), w.keys(0, 0);
+	const std::string b = sign(river ? 5 : -5);
+	w.keys(0, 0, false, true), w.run(0.15);
+	const double bx = w.g(f).pose.x, bz = w.g(f).pose.z, byaw = w.g(f).pose.yaw;
+	CHECK(w.told("auto.learned"));
+	const auto press = [&](const char *button, const std::string &row = "") {
+		ModValue e = ModValue::map(), v = ModValue::map();
+		v.set("wait", ModValue::number(10));
+		e.set("player", ModValue::integer(1)), e.set("window", ModValue::string("auto")), e.set("button", ModValue::string(button)), e.set("values", v);
+		if (!row.empty()) e.set("row", ModValue::string(row));
+		w.mm.dispatch("ui_action", e), w.run(0.2);
+	};
+	w.click(f, computer.x, computer.y, computer.z), press("add", a), press("add", b), press("go");
+	CHECK_MSG(w.errors.empty() && w.said.empty(), all(w.errors) + all(w.said));
+	w.aboard = 0, w.stand(bx, 12, bz + 20);
+	const auto load = [&](int from, int to) {
+		for (int i = from; i < to; i++) w.access->set_block({ 2 + i % 3, 1 + i / 9, 1 + i / 3 % 3, f }, "base:stone");
+	};
+	if (!big) load(0, 6);
+	double far = 0, still = 0;
+	int stops = 0;
+	for (int s = 0; s < 260 && stops < 2; s++) {
+		w.run(1);
+		const auto &p = w.g(f).pose;
+		far = std::max(far, std::hypot(p.x - bx, p.z - bz));
+		if (std::getenv("SPOR")) std::printf("  %d: %.1f %.1f yaw %.0f fart %.1f\n", s, p.x, p.z, p.yaw, w.speed(f));
+		still = w.speed(f) < 0.05 && std::fabs(w.g(f).vyaw) < 0.5 ? still + 1 : 0;
+		if (still != 4) continue;
+		stops++;
+		std::printf("rute med %s%s: stopp %d etter %d s, %.2f fra plassen, %.0f grader feil\n", name.c_str(), river ? " i elv" : "", stops, s,
+				stops == 1 ? 0.0 : std::hypot(p.x - bx, p.z - bz), stops == 1 ? 0.0 : std::fabs(std::remainder(p.yaw - byaw, 360)));
+	}
+	CHECK(stops == 2 && far > 25);
+	CHECK(std::hypot(w.g(f).pose.x - bx, w.g(f).pose.z - bz) < 0.6 && std::fabs(std::remainder(w.g(f).pose.yaw - byaw, 360)) < 7);
+	if (river) { // too heavy for the current: it says so to those aboard
+		load(6, 20), w.aboard = f, w.said.clear();
+		for (int i = 0; i < 60 && !has(w.said, "auto.stuck"); i++) w.run(1);
+		CHECK(w.told("auto.stuck"));
+	}
+	if (river || big || failures) return w.done("rute");
+	// Something in the way: it stops in front of it, and sails on when it is gone.
+	for (int i = 0; i < 60 && !(w.g(f).pose.x < 5 && w.speed(f) > 3); i++) w.run(0.5);
+	const int wall = int(w.g(f).pose.x) - 18;
+	const auto build = [&](const std::string &block) {
+		for (int z = -12; z <= 20; z++) w.access->set_block({ wall, 10, z, 0 }, block);
+	};
+	build("base:stone"), w.run(12);
+	std::printf("hindring: ligger %.1f fra den, fart %.2f\n", w.g(f).pose.x - wall, w.speed(f));
+	CHECK(w.speed(f) < 0.2 && w.g(f).pose.x > wall + 4.5);
+	build("base:air"), w.run(6);
+	const double x = w.g(f).pose.x, y = w.g(f).pose.y, kg = w.g(f).body.mass;
+	CHECK(x < wall + 4);
+	// The world is closed under way: it sails on when it opens again.
+	first.reset();
+	Game again(src, 0.05, dir, false, true);
+	CHECK_MSG(near(again.g(f).pose.y, y, 0.3), std::to_string(again.g(f).pose.y - y));
+	for (int i = 0; i < 100 && again.set->stats().loading; i++) again.run(0.1);
+	again.run(2);
+	std::printf("åpnet igjen: %.0f kg mot %.0f, dybde %.2f mot %.2f\n", again.g(f).body.mass, kg, again.draft(f), 10 - y);
+	CHECK(near(again.g(f).body.mass, kg, 1) && near(again.g(f).pose.y, y, 0.3));
+	int calm = 0, s = 0;
+	for (; s < 120 && calm < 5; s++) again.run(1), calm = again.speed(f) < 0.05 && std::fabs(again.g(f).vyaw) < 0.5 ? calm + 1 : 0;
+	std::printf("inn igjen: %.1f -> %.1f på %d s\n", x, again.g(f).pose.x, s);
+	CHECK(near(again.g(f).pose.x, -30.5, 1));
+	again.done("rute");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -693,6 +791,9 @@ int main(int argc, char **argv) {
 	if (part == 6 || !part) reload(src);
 	if (part == 7 || !part) own(src), own_river(src);
 	if (part == 8 || !part) dock_fluid(src);
+	if (part == 9 || !part) routes(src, false);
+	if (part == 10 || !part) routes(src, true);
+	if (part == 11 || !part) routes(src, false, "cutter");
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

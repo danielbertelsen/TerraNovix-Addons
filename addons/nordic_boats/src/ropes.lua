@@ -102,7 +102,7 @@ end
 
 -- Fra boats.lua to ganger i sekundet for hver båt (med `g`). En fortøyd båt holdes i ro, men får synke og stige til den ligger stille.
 function S.moored(id, g)
-  local shore, tow = false, false
+  local shore, tow = S.docked[id] or false, false -- eller ved kai med styrecomputeren
   for _, r in ipairs(ropes) do
     shore = shore or r.shore and r.a == id
     tow = tow or r.b and (r.a == id or r.b == id)

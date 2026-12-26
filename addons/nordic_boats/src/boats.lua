@@ -15,6 +15,7 @@ local known = {}               -- båt -> { base = kg uten vann, water = m3 da d
 local function say(player, key, args) tnx.players.message(player, "nordic_boats." .. key, args) end
 S.say = say
 
+S.docked = {} -- båter styrecomputeren har lagt til kai (auto.lua)
 S.own = {} -- båt -> samme slags tall som i B.KINDS, for skrogene spillerne har bygd selv (own.lua)
 function S.setup(id) setups[id] = { own = true } end
 
@@ -63,6 +64,11 @@ local function body(id, mass)
   return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, mass = mass, current = not S.moored(id) })
 end
 
+-- Er blokkene i begge ender av båten lastet? Når verdenen åpnes, kommer de litt etter addonen.
+local function here(g)
+  return tnx.physics.sample({ x = 0, y = 0, z = 0, frame = g.id }) and tnx.physics.sample({ x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = g.id })
+end
+
 -- Veier blokkene om bord på nytt. Vannet i skroget legger kjernen til selv; her kommer det ekstra (SOAK).
 function S.weigh(id)
   local r = body(id)
@@ -71,6 +77,7 @@ function S.weigh(id)
   local g, kind = S.get(id)
   known[id], k.base, k.water, k.under = k, r.mass + (kind and kind.ballast or 0), -1, nil
   S.soak(id)
+  k.early = g and not here(g)
   if g then S.weighed(id, g) end
   return k
 end
@@ -268,10 +275,13 @@ local function watch()
     local g, kind = S.get(h.id)
     local k = g and S.load(g.id)
     if k then
+      if k.early and here(g) then S.weigh(g.id) end -- lanternene fantes ikke da den ble veid
       S.soak(g.id)
       k.free = S.freeboard(g.id, kind)
       S.moored(g.id, g)
-      if k.free < (kind.awash or -0.2) and not k.under then sink(g, k) end
+      -- Først når ripa har vært under i halvannet sekund: et dykk gjør ikke båten tung for godt.
+      k.wet = k.free < (kind.awash or -0.2) and (k.wet or 0) + 1 or 0
+      if k.wet >= 3 and not k.under then sink(g, k) end
       local low = k.free < kind.warn
       if low and not k.low then S.tell(g, "warn.low") end
       k.low = low or k.low and k.free < kind.warn + 0.1

@@ -376,9 +376,14 @@ func _own(game) -> void:
 	check("vannet lukket seg", server.get_block(at + Vector3i(2, 0, 4)) == world.find_block("base:water"))
 	await _shot_at("17_eget_sjosatt", id, Vector3(-6.0, 7.0, 13.0), Vector3(2.5, 0.5, 4.5))
 	await _shot_at("18_eget_rom", id, Vector3(2.5, 6.0, 8.5), Vector3(2.5, 0.8, 3.0))
+	var computer := Vector3i(3, 1, 6)
+	world.subgrid_set_block(id, computer, world.find_block(M + "steering_computer"))
+	var a := at + Vector3i(-3, 1, 4)
+	server.set_block(a, world.find_block(M + "harbor_sign"))
+	await _wait(0.5)
 	await _click(id, Vector3i(2, 1, 3))
 	var from: Vector3 = _pose(id)["position"]
-	for i in 3:
+	for i in 2:
 		await _keys(1.0, 0.0)
 		await _keys(0.0, 0.0)
 	await _wait(3.0)
@@ -389,7 +394,18 @@ func _own(game) -> void:
 	await _keys(0.0, 0.0, false, true)
 	await _keys(0.0, 0.0)
 	await _wait(6.0)
+	var b := Vector3i(_pose(id)["position"].floor()) + Vector3i(-6, 0, 0)
+	b.y = a.y
+	server.set_block(b, world.find_block(M + "harbor_sign"))
 	await _keys(0.0, 0.0, true)
+	await _wait(0.5)
+	check("båten husker veien: %s" % [_said()], _like("auto.learned", "Havn 1"))
+	await _keys(0.0, 0.0)
+	await _route(id, computer, [a, b], from, _pose(id)["position"])
+	world.subgrid_set_block(id, computer, 0)
+	for sign: Vector3i in [a, b]:
+		server.set_block(sign, 0)
+	await _wait(1.0)
 	await _stand(Vector3(41.5, Y + 0.1, _pose(id)["position"].z)) # på land ved siden av
 	await _hold(M + "boat_hook")
 	_aim(id, Vector3i(2, 1, 3))
@@ -450,3 +466,39 @@ func _cargo(boat: int, game) -> void:
 	for cell in [hatch, beside, private_box]:
 		world.subgrid_set_block(boat, cell, 0)
 	await _wait(1.0)
+
+
+## Styrecomputeren: velg to havner i vinduet, og båten seiler til den første og tilbake uten fører.
+func _route(id: int, computer: Vector3i, signs: Array, first: Vector3, last: Vector3) -> void:
+	var ui = load("res://scripts/mod_ui.gd")
+	for n in main.find_children("*", "", true, false): # verkstedets egne vinduer ligger over
+		if n.get_script() == load("res://ui/structure_window.gd"):
+			n.close()
+	player.ui_open = false
+	await _wait(0.5)
+	await _click(id, computer)
+	var win = main.find_children("*", "", true, false).filter(func(n) -> bool: return n.get_script() == load("res://ui/addon_window.gd"))[0]
+	check("styrecomputeren åpner vinduet sitt", win.is_open())
+	for sign: Vector3i in signs:
+		ui.answer(1, { "window": M + "auto", "button": "add", "row": "0/%d/%d/%d" % [sign.x, sign.y, sign.z], "values": { "wait": 5 } })
+		await _wait(0.3)
+	if out != "":
+		for n in main.find_children("*", "CanvasLayer", true, false): # _shot() har skjult dem
+			n.visible = true
+		for i in 6:
+			await process_frame
+		root.get_texture().get_image().save_png(out.path_join("21_styrecomputer.png"))
+	ui.answer(1, { "window": M + "auto", "button": "go", "values": { "wait": 5 } })
+	ui.answer(1, { "window": M + "auto", "button": "close", "values": {}, "closed": true })
+	var off := func(goal: Vector3) -> float:
+		var p: Vector3 = _pose(id)["position"]
+		return Vector2(p.x - goal.x, p.z - goal.z).length()
+	check("båten seiler til den første havna selv", await _until(func() -> bool: return off.call(first) < 0.6, 60.0))
+	await _shot_at("22_havn", id, Vector3(-6.0, 6.0, 13.0), Vector3(1.0, 0.8, 4.5))
+	check("og tilbake igjen", await _until(func() -> bool: return off.call(last) < 0.6, 60.0))
+	await _wait(2.0)
+	print("  baat: ruta endte %.2f fra plassen" % off.call(last))
+	await _click(id, computer)
+	ui.answer(1, { "window": M + "auto", "button": "go", "values": { "wait": 5 } })
+	ui.answer(1, { "window": M + "auto", "button": "close", "values": {}, "closed": true })
+	await _wait(0.5)

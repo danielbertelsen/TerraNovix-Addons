@@ -2,14 +2,14 @@
   "format": 1,
   "id": "nordic_boats",
   "name": "Nordic Boats",
-  "version": "0.4.0",
-  "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay. They lie deeper with load, take in water through holes, and can sink.",
+  "version": "0.5.0",
+  "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
   "api": "1.223",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
   "optional_depends": [ "nordic_logistics" ],
-  "requires": [ "subgrids", "subgrid_body", "physics_env", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx", "raycast", "dry_rooms", "vehicle_shapes", "hull_flooding", "world_scan", "subgrid_couple", "hanging_load", "curves", "addon_data", "steady_push", "water_current", "connected_hull", "grid_storage", "components" ],
-  "permissions": [ "data.store", "world.edit", "players.items", "players.move" ]
+  "requires": [ "subgrids", "subgrid_body", "physics_env", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx", "raycast", "dry_rooms", "vehicle_shapes", "hull_flooding", "world_scan", "subgrid_couple", "hanging_load", "curves", "addon_data", "steady_push", "water_current", "connected_hull", "grid_storage", "components", "chunk_holds", "ui_windows" ],
+  "permissions": [ "data.store", "world.edit", "players.items", "players.move", "chunks.hold" ]
 }

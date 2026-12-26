@@ -54,7 +54,7 @@ for _, name in ipairs(B.PAINT) do
   block("wagon_wall_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 } }, plate)
   block("wagon_corner_" .. name, "wagon_wall", { { 0, 0, 1 - THIN, 1, 1, 1 }, { 0, 0, 0, THIN, 1, 1 - THIN } }, plate)
   block("wagon_window_" .. name, "wagon_glass", { { 0, 0, 1 - THIN, 1, 0.1, 1 }, { 0, 0.9, 1 - THIN, 1, 1, 1 }, { 0, 0.1, 0.92, 1, 0.9, 0.96 } }, {
-    category = M .. "trains", rotates = true, place = "face_away", color = color, transparent = "blend", tint = "#cfe8f060", sound = "glass", box_looks = { wall, wall, {} } })
+    category = M .. "trains", rotates = true, place = "face_away", color = color, transparent = "blend", tint = "#cfe8f060", sound = "glass", seal = "full", box_looks = { wall, wall, {} } })
   block("wagon_door_" .. name, "wagon_wall", nil, { category = M .. "trains", color = color, tint = color, door = { thickness = THIN, height = 2 },
     textures_upper = { all = M .. "wagon_door" } })
 end

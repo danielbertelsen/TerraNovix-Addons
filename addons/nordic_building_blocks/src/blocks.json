@@ -239,6 +239,7 @@
     },
     {
       "id": "nordic_building_blocks:pane",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "hardness": 0.5,
       "transparent": "blend",
@@ -269,6 +270,7 @@
     },
     {
       "id": "nordic_building_blocks:smoked_pane",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "hardness": 0.5,
       "transparent": "blend",
@@ -469,6 +471,7 @@
     },
     {
       "id": "nordic_building_blocks:framed_window",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "shape": "boxes",
       "rotates": true,
@@ -494,6 +497,7 @@
     },
     {
       "id": "nordic_building_blocks:framed_window_muntins",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "shape": "boxes",
       "rotates": true,
@@ -534,6 +538,7 @@
     },
     {
       "id": "nordic_building_blocks:framed_window_sill",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "shape": "boxes",
       "rotates": true,
@@ -582,6 +587,7 @@
     },
     {
       "id": "nordic_building_blocks:framed_window_complete",
+      "seal": "full",
       "category": "nordic_building_blocks:building",
       "shape": "boxes",
       "rotates": true,
@@ -2707,6 +2713,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_red",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2743,6 +2750,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_orange",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2779,6 +2787,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_yellow",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2815,6 +2824,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_lime",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2851,6 +2861,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_green",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2887,6 +2898,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_cyan",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2923,6 +2935,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_light_blue",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2959,6 +2972,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_blue",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2995,6 +3009,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_purple",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3031,6 +3046,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_magenta",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3067,6 +3083,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_pink",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3103,6 +3120,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_brown",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3139,6 +3157,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_black",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3175,6 +3194,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_gray",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3211,6 +3231,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_light_gray",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3247,6 +3268,7 @@
     },
     {
       "id": "nordic_building_blocks:pane_white",
+      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",

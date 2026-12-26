@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.9.3
+- Vognvinduene er tette mot luft (`seal`).
+
 ## 0.9.2
 - **Rettet:** kjørecomputeren viste bare de 32 første stasjonene (etter navn), så i en stor verden kunne resten ikke legges inn i ruta. Stasjonene står nå i en liste med søkefelt, inntil 200. Klikk på en stasjon for å legge den til.
 

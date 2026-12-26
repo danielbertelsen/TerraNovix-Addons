@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.2
+- Vindusrutene (klar, røykfarget og fargede) og karmvinduene er tette mot luft (`seal`), så rom med vinduer holder på varmen.
+
 ## 0.4.1
 - Karmvinduene (vanlig, med sprosser, med vannbrett og med begge) får retning etter hvor du står når du setter dem (`rotates`). Retningen beholdes når du legger på sprosser (kvist) eller vannbrett (halvblokk). Krever API 1.196.
 

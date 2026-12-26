@@ -30,7 +30,7 @@ struct Game {
 	int aboard = 0; // the player rides along with this boat
 
 	std::string dir; // where the world is saved, empty: nowhere
-	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false) : step(dt), dir(dir) {
+	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false, bool again = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
@@ -96,9 +96,9 @@ struct Game {
 		set->set_fixed_dt(step);
 		const ClientId cid = set->add_client(0);
 		set->set_viewer(cid, 0, 12, 0, 7);
-		settle(*set, pool, cid, 20);
+		if (!again) settle(*set, pool, cid, 20); // opened again: the addon runs before the land is there, as in the game
 		access = std::make_unique<ServerModAccess>(*set);
-		for (int x = -70; x <= 70; x++) // a pond, 7 deep, the surface at y = 10
+		for (int x = -70; x <= 70 && !again; x++) // a pond, 7 deep, the surface at y = 10
 			for (int z = -40; z <= 40; z++)
 				for (int y = 3; y <= 9; y++) access->set_block({ x, y, z, 0 }, "base:water");
 		mm.set_game_query([this](const ModValue &q) {
@@ -485,6 +485,7 @@ static void reload(const std::string &src) {
 	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_reload").string();
 	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
 	int moored = 0, tug = 0, barge = 0;
+	size_t lamps = 0;
 	{
 		Game w(src, 0.05, dir);
 		moored = w.launch("motorboat");
@@ -497,10 +498,19 @@ static void reload(const std::string &src) {
 		w.said.clear();
 		w.click(tug, 0, 3, 3, ROPE), w.click(barge, 12, 2, 3, ROPE);
 		CHECK(w.told("rope.tow"));
+		for (int x = 0; x < 15 && !lamps; x++)
+			for (int y = 0; y < 14 && !lamps; y++)
+				for (int z = 0; z < 7 && !lamps; z++)
+					if (std::string b; w.access->get_block({ x, y, z, tug }, b) && b == NB + "lantern_off") w.click(tug, x, y, z), lamps = 1;
 		w.run(4);
+		std::printf("lys: %zu\n", w.fx.count("l" + std::to_string(tug)));
+		lamps = w.fx.count("l" + std::to_string(tug));
+		CHECK(lamps == 1);
 	}
-	Game w(src, 0.05, dir);
+	Game w(src, 0.05, dir, false, true);
+	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
 	w.run(6);
+	CHECK(w.fx.count("l" + std::to_string(tug)) == lamps);
 	CHECK(w.set->subgrid(moored) && w.set->subgrid(tug) && w.set->subgrid(barge));
 	if (failures) return;
 	CHECK(!w.g(moored).body.on);
@@ -752,11 +762,16 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	std::printf("hindring: ligger %.1f fra den, fart %.2f\n", w.g(f).pose.x - wall, w.speed(f));
 	CHECK(w.speed(f) < 0.2 && w.g(f).pose.x > wall + 4.5);
 	build("base:air"), w.run(6);
-	const double x = w.g(f).pose.x;
+	const double x = w.g(f).pose.x, y = w.g(f).pose.y, kg = w.g(f).body.mass;
 	CHECK(x < wall + 4);
 	// The world is closed under way: it sails on when it opens again.
 	first.reset();
-	Game again(src, 0.05, dir);
+	Game again(src, 0.05, dir, false, true);
+	CHECK_MSG(near(again.g(f).pose.y, y, 0.3), std::to_string(again.g(f).pose.y - y));
+	for (int i = 0; i < 100 && again.set->stats().loading; i++) again.run(0.1);
+	again.run(2);
+	std::printf("åpnet igjen: %.0f kg mot %.0f, dybde %.2f mot %.2f\n", again.g(f).body.mass, kg, again.draft(f), 10 - y);
+	CHECK(near(again.g(f).body.mass, kg, 1) && near(again.g(f).pose.y, y, 0.3));
 	int calm = 0, s = 0;
 	for (; s < 120 && calm < 5; s++) again.run(1), calm = again.speed(f) < 0.05 && std::fabs(again.g(f).vyaw) < 0.5 ? calm + 1 : 0;
 	std::printf("inn igjen: %.1f -> %.1f på %d s\n", x, again.g(f).pose.x, s);

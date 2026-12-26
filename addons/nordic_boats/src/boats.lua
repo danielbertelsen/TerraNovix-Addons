@@ -64,6 +64,11 @@ local function body(id, mass)
   return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, mass = mass, current = not S.moored(id) })
 end
 
+-- Er blokkene i begge ender av båten lastet? Når verdenen åpnes, kommer de litt etter addonen.
+local function here(g)
+  return tnx.physics.sample({ x = 0, y = 0, z = 0, frame = g.id }) and tnx.physics.sample({ x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = g.id })
+end
+
 -- Veier blokkene om bord på nytt. Vannet i skroget legger kjernen til selv; her kommer det ekstra (SOAK).
 function S.weigh(id)
   local r = body(id)
@@ -72,6 +77,7 @@ function S.weigh(id)
   local g, kind = S.get(id)
   known[id], k.base, k.water, k.under = k, r.mass + (kind and kind.ballast or 0), -1, nil
   S.soak(id)
+  k.early = g and not here(g)
   if g then S.weighed(id, g) end
   return k
 end
@@ -269,6 +275,7 @@ local function watch()
     local g, kind = S.get(h.id)
     local k = g and S.load(g.id)
     if k then
+      if k.early and here(g) then S.weigh(g.id) end -- lanternene fantes ikke da den ble veid
       S.soak(g.id)
       k.free = S.freeboard(g.id, kind)
       S.moored(g.id, g)

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:48:46Z",
+  "generated": "2026-12-26T02:50:38Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -137,9 +137,9 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 57179,
+      "size": 57303,
       "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
-      "sha256": "5a3e24b9e96f9cb7e3c1c424e504b7ea9c20e26b3f143018d29eb38f4457a638",
+      "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
       "validated_api": "1.234",
       "versions": [
         "0.1.0",

@@ -9,6 +9,7 @@ Båter som seiler selv. Bruk en core med punkt 650, ellers kan en båt synke nå
 - Kommer båten ikke videre, får de om bord vite hvorfor: tom brenselkasse, for mye last, eller for sterk strøm. Det samme står i vinduet.
 - Er en båt, noen som svømmer, eller land i veien, venter den til det er fritt.
 - **Rettet:** en båt som dykker et øyeblikk, blir ikke lenger tung for godt. Den går ned først når ripa har vært under vann i halvannet sekund.
+- **Rettet:** båtene veies på nytt når blokkene er lastet, så vekta og lyset fra lanternene stemmer når verdenen åpnes.
 
 ## 0.4.0
 Lasting og lossing ved kai. Krever ingen ny core.

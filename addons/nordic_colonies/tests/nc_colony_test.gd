@@ -99,7 +99,8 @@ func _start() -> void:
 	main.player.ui_open = false
 	world.set_block(o + Vector3i(0, 0, 7), 0)
 	check("varme igjen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
-	world.set_block(o + Vector3i(0, 0, 8), world.find_block("base:gravel")) # the hook: a storm while it lies there
+	world.set_block(o + Vector3i(0, 0, 8), world.find_block("base:coal_ore")) # the hook: a storm while it lies there
+	check("det er storm", await _until(func() -> bool: return main.weather.current == "base:storm", 10.0))
 	check("i storm går de hjem", await _until(home, 90.0))
 	world.set_block(o + Vector3i(0, 0, 8), 0)
 	check("etter stormen går de ut", await _until(func() -> bool: return not home.call(), 120.0))

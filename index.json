@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:17:39Z",
+  "generated": "2026-12-26T01:56:13Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -225,8 +225,7 @@
         "world_scan",
         "climate_felt",
         "weather_warning",
-        "clothing",
-        "atmosphere"
+        "clothing"
       ],
       "depends": [
         "base",
@@ -241,9 +240,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 28896,
+      "size": 28717,
       "url": "releases/nordic_colonies/nordic_colonies-0.5.0.zip",
-      "sha256": "e59174d963a550037a4fc9204617f21d26855858f2f7577f985d3f8ff0ee2d2e",
+      "sha256": "cbbeaf391b3b7916fdae08e2de57b7c3b2b487d11a92ed168235d207d46b7dfe",
       "validated_api": "1.242",
       "versions": [
         "0.1.0",

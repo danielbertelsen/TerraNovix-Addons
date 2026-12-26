@@ -29,8 +29,8 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
-## Ly og rom
-Innbyggerne går hjem når de fryser, er for varme eller gjennomvåte, og når spillet varsler storm (omtrent ett minutt før). Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Et hus med seng er et rom spillet følger (senga er anker), så det er varmere inne ved en ovn. Bare rom rundt senger letes opp, så en byggmester i arbeid setter ikke i gang leting over hele tomta.
+## Ly
+Innbyggerne går hjem når de fryser, er for varme eller gjennomvåte, og når spillet varsler storm (omtrent ett minutt før). Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Under tak regner det ikke på dem, og vinden er svak. Husene regnes ikke som lukkede rom ennå (spillets romsøk finner dem åpne), så en ovn varmer ikke hele huset.
 
 ## For andre addons
 En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.

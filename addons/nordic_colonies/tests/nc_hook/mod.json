@@ -10,7 +10,8 @@
   "main": "main.lua",
   "permissions": [
     "entities.edit",
-    "world.edit"
+    "world.edit",
+    "weather.control"
   ],
   "depends": [
     "base",

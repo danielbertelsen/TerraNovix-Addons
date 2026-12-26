@@ -8,7 +8,7 @@
   "category": "gameplay",
   "runtime": "lua",
   "main": "main.lua",
-  "requires": [ "npc_build_options", "job_build_fetch", "job_carry", "job_dig", "job_machine_stores", "world_scan", "climate_felt", "weather_warning", "clothing", "atmosphere" ],
+  "requires": [ "npc_build_options", "job_build_fetch", "job_carry", "job_dig", "job_machine_stores", "world_scan", "climate_felt", "weather_warning", "clothing" ],
   "permissions": [
     "events.cancel",
     "mobs.control",

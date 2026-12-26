@@ -2,8 +2,8 @@
   "format": 1,
   "id": "nordic_survival",
   "name": "Nordic Survival",
-  "version": "0.1.0",
-  "description": "Cold and warmth: you freeze in wind, wet clothes and winter nights. Warm clothes of leather, wool and fur, a campfire and a stone hearth, and houses that hold their heat. How fast you freeze follows the difficulty, and the cold can be turned off per world.",
+  "version": "0.2.0",
+  "description": "Cold, thirst and varied food: you freeze in wind, wet clothes and winter nights, you need water, and the same meal again and again fills you less. Warm clothes of leather, wool and fur, a waterskin, a campfire and a stone hearth that also boil water, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
   "category": "survival",
   "api": "1.168",
   "requires": [
@@ -15,7 +15,10 @@
     "needs",
     "damage_effects",
     "addon_settings",
-    "player_life"
+    "player_life",
+    "before_eat",
+    "entity_memory",
+    "raycast"
   ],
   "runtime": "lua",
   "main": "main.lua",
@@ -24,7 +27,9 @@
   ],
   "optional_depends": [
     "nordic_animals",
-    "nordic_building_blocks"
+    "nordic_biomes",
+    "nordic_building_blocks",
+    "nordic_farming"
   ],
   "world_options": [
     {
@@ -32,10 +37,24 @@
       "type": "toggle",
       "default": true,
       "tab": "addons"
+    },
+    {
+      "id": "thirst",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
+      "id": "varied_food",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
     }
   ],
   "permissions": [
     "players.affect",
-    "entities.edit"
+    "entities.edit",
+    "players.items",
+    "events.cancel"
   ]
 }

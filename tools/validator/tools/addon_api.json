@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 241
+  "minor": 242
  },
  "functions": {
   "register_animation": {
@@ -3386,6 +3386,7 @@
   "machine_drive_changed",
   "before_multiblock_form",
   "before_player_damage",
+  "before_player_eat",
   "before_player_death",
   "effect_applied",
   "effect_expired",
@@ -3778,6 +3779,7 @@
   "vehicle_shapes",
   "hull_flooding",
   "atmosphere_heat_capacity",
+  "before_eat",
   "block_gloss",
   "bus",
   "catalog_drops",

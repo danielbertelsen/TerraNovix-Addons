@@ -22,6 +22,19 @@
     "itemcat.nordic_survival.survival": "Nordic Survival",
     "setting.cold.label": "Cold",
     "setting.cold.description": "You freeze in cold, wind and wet clothes, and rooms get their own temperature.",
-    "death.cause.nordic_survival:cold": "You froze to death"
+    "death.cause.nordic_survival:cold": "You froze to death",
+    "item.nordic_survival.waterskin": "Waterskin",
+    "item.nordic_survival.waterskin_water": "Waterskin with water",
+    "item.nordic_survival.waterskin_boiled": "Waterskin with boiled water",
+    "mod.nordic_survival.thirst": "Water",
+    "mod.nordic_survival.hud.thirst": "Water",
+    "mod.nordic_survival.hud.bored": "The same meal again: it fills {percent} %",
+    "mod.nordic_survival.key.drink": "Drink",
+    "mod.nordic_survival.sick": "That water was not clean. Your stomach hurts.",
+    "setting.thirst.label": "Thirst",
+    "setting.thirst.description": "You have to drink. Boiled water is safe, water straight from a lake sometimes is not.",
+    "setting.varied_food.label": "Varied food",
+    "setting.varied_food.description": "The same food again and again fills you less, and a varied diet heals you faster.",
+    "death.cause.nordic_survival:dehydration": "You died of thirst"
   }
 }

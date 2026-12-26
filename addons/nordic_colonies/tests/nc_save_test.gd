@@ -186,8 +186,11 @@ func _start() -> void:
 	print("  lagrer med %d celler igjen av nivå 2" % left2.call())
 	main.queue_free() # as when the player leaves the world: it is saved
 	await _until(func() -> bool: return false, 5.0)
-	var kept: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(worlds.path_of(worlds.selected) + "/regions/addon_data.json"))["addons"]["nordic_colonies"]["data"]["colony:1"]
-	print("  kolonien i fila: bygg ", kept["buildings"], " sekk ", kept["people"][0].get("sack"))
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(worlds.path_of(worlds.selected) + "/regions/addon_data.json"))["addons"]["nordic_colonies"]["data"]
+	var kept: Dictionary = saved["colony:1"]
+	var people: Array = saved.get("people:1:1", kept.get("people", [])) # the people are saved in parts under their own keys (0.9.0)
+	check("innbyggerne er lagret med kolonien (%d)" % people.size(), people.size() >= 1)
+	print("  kolonien i fila: bygg ", kept["buildings"], " sekk ", people[0].get("sack") if not people.is_empty() else null)
 	check("ordren på nivå 2 er lagret med kolonien", int(kept["buildings"][0].get("want", 0)) == 2 and kept["buildings"][0].has("job"))
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(worlds.path_of(worlds.selected) + "/world.json"))
 	var apples := 0

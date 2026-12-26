@@ -192,8 +192,10 @@ local function tick()
             tnx.goals.assign(ref, P .. "life")
             needs.give(ref, who)
             tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
-            for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
-            n.items = who.sack or n.items
+            if not l.kept then
+              for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
+              n.items = who.sack or n.items
+            end
           end
           if not same(who.sack or {}, n.items or {}) then -- kept in the colony, so it is still theirs after a save or a walk far away
             who.sack = n.items
@@ -274,7 +276,7 @@ local function tick()
   end
 end
 
--- Figures left from the last time the world was open are made again from the colonies. The game saved each with its sack at
+-- Figures left from the last time the world was open are taken over as they are. The game saved each with its sack at
 -- the very moment of the save, and our own copy can be a look old: theirs is the one that counts. Done at the first look, not
 -- at world_started, when the game has not told us yet what they carry.
 function old_figures()
@@ -282,13 +284,18 @@ function old_figures()
     if n.id:sub(1, #P) == P then
       local cid, num = n.id:match("^" .. P .. "c(.-)_(%d+)$")
       local c = colony.all()[tonumber(cid) or cid]
-      for _, who in ipairs(c and n.items and c.people or {}) do
+      local mine
+      for _, who in ipairs(c and c.people or {}) do
         if tostring(who.n) == num then
-          who.sack = n.items
-          colony.save(c)
+          -- kept as it is, with its sack and its work: made again, what it picked up since our last look would be lost
+          mine, live[n.id] = true, { colony = c.id, n = who.n, kept = true }
+          if n.items then
+            who.sack = n.items
+            colony.save(c)
+          end
         end
       end
-      tnx.npcs.remove(n.id)
+      if not mine then tnx.npcs.remove(n.id) end
     end
   end
 end

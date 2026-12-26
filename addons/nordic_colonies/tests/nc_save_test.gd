@@ -97,6 +97,8 @@ func _count(o: Vector3i) -> Dictionary:
 				if id <= 0:
 					continue
 				var name: String = world.block_name(id)
+				if name.begins_with("base:bed_h"): # the head of a bed: one bed is one item, counted at its foot
+					continue
 				add.call("verden", name, 1)
 				if name.begins_with("base:chest"):
 					var got: Dictionary = q.handle({ "op": "containers_list", "x": x, "y": y, "z": z })

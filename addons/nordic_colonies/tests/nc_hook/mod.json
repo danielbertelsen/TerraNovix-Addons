@@ -11,7 +11,8 @@
   "permissions": [
     "entities.edit",
     "world.edit",
-    "weather.control"
+    "weather.control",
+    "mobs.control"
   ],
   "depends": [
     "base",

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:59:28Z",
+  "generated": "2026-12-26T02:20:04Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -213,8 +213,8 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.6.0",
-      "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Other addons can offer workplaces, buildings and food to the colony.",
+      "version": "0.7.0",
+      "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
         "npc_build_options",
@@ -232,7 +232,9 @@
         "nordic_villages",
         "nordic_building_blocks"
       ],
-      "optional_depends": [],
+      "optional_depends": [
+        "nordic_animals"
+      ],
       "permissions": [
         "events.cancel",
         "mobs.control",
@@ -240,9 +242,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 29361,
-      "url": "releases/nordic_colonies/nordic_colonies-0.6.0.zip",
-      "sha256": "32f8453485e1372f375e17e64bd6697b90ec78227af5f242c4139fb8d42b13a8",
+      "size": 32949,
+      "url": "releases/nordic_colonies/nordic_colonies-0.7.0.zip",
+      "sha256": "e9635cdb789a932b458ce3f009f6c3a334da1f688a0f468872750f4ac5e144d8",
       "validated_api": "1.242",
       "versions": [
         "0.1.0",
@@ -250,7 +252,8 @@
         "0.3.0",
         "0.4.0",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.7.0"
       ]
     },
     {

@@ -1,0 +1,176 @@
+{
+  "structures": [
+    {
+      "id": "watchtower_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:stone_bricks",
+        "G": "base:chest",
+        "H": "nordic_villages:shelf",
+        "I": "nordic_villages:barrel",
+        "J": "nordic_building_blocks:door_oak",
+        "K": "nordic_villages:window_rn",
+        "L": "nordic_villages:lantern",
+        "M": "nordic_villages:window_rw",
+        "N": "nordic_villages:window_re",
+        "O": "nordic_villages:window",
+        "P": "nordic_building_blocks:door_oak_unlc",
+        "Q": "base:birch_planks_stair_s",
+        "R": "nordic_building_blocks:slate_tiles_stair_s",
+        "S": "base:birch_planks_stair",
+        "T": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EFFFFFFFE ",
+          " FG.....HF ",
+          " FI......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFJFFFE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EFKFFFKFE ",
+          " F......LF ",
+          " F.......F ",
+          " M.......N ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFOFPFOFE ",
+          " ...L..... ",
+          "           "
+        ],
+        [
+          "QRRRRRRRRRQ",
+          " EFFFFFFFE ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFFFFFE ",
+          "STTTTTTTTTS",
+          "           "
+        ],
+        [
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          " F.......F ",
+          " F.......F ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "QRRRRRRRRRQ",
+          "STTTTTTTTTS",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "watchtower"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "guard"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ local needs = require("needs")
 local clothes = require("clothes")
 local buildings = require("buildings")
 local work = require("work")
+local guard = require("guard")
 local Z = {}
 
 local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
@@ -29,10 +30,11 @@ tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "farmer", when = { { memory = WORK .. "farmer" } }, act = { work = work.BOARDS.farmer } },
   { goal = P .. "miner", when = { { memory = WORK .. "miner" } }, act = { work = work.BOARDS.miner } },
   { goal = P .. "courier", when = { { memory = WORK .. "courier" } }, act = { work = work.BOARDS.courier } },
+  { goal = P .. "guard", when = { { memory = WORK .. "guard" } }, act = { wander = 10, around = WORK .. "guard", pause = 4 } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
-local TRADES = { "builder", "forester", "farmer", "miner", "courier" }
+local TRADES = { "builder", "guard", "forester", "farmer", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
@@ -161,6 +163,7 @@ local function tick()
         end
       end
     end
+    local out = {} -- the live citizens, for the guards
     local away = math.huge
     for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
     for i, who in ipairs(c.people) do
@@ -170,7 +173,7 @@ local function tick()
         drop(id)
       elseif not l and away < NEAR and count < ROOM then
         local at = (night and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
-        tnx.npcs.create(id, "nordic_villages:villager_" .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
+        tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
         live[id], count = { colony = c.id, n = who.n }, count + 1
       elseif l then
         local n = tnx.npcs.get(id)
@@ -190,8 +193,11 @@ local function tick()
           if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
             l.joined = true
             tnx.areas.set_role(c.area, ref, "member")
-            tnx.jobs.join(ref, work.BOARDS[who.job])
+            if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
           end
+          guard.body(n.uid, id)
+          out[#out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard", l = l }
+          local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
           local bed = bed_of(c, i)
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
           if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
@@ -245,6 +251,7 @@ local function tick()
         end
       end
     end
+    guard.tick(c, out, now)
     for _, g in ipairs(gone) do -- after the round, so that nobody is skipped
       leave(c, g.n, "starved")
       live[g.id] = nil

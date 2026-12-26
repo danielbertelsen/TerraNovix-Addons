@@ -58,7 +58,7 @@ func _start() -> void:
 			DirAccess.copy_absolute(src.path_join(f), folder.path_join(f))
 			names.append(f.get_basename())
 	names.sort()
-	check("21 bygg i mappa", names.size() == 21)
+	check("24 bygg i mappa", names.size() == 24)
 	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks"])
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)

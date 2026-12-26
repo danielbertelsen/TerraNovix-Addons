@@ -21,4 +21,7 @@ return {
   ["warehouse_1"] = { front = 6, box = { -4, -1, -1, 4, 5, 7 } },
   ["warehouse_2"] = { front = 8, box = { -5, -1, -1, 5, 6, 9 } },
   ["warehouse_3"] = { front = 10, box = { -6, -1, -1, 6, 8, 11 } },
+  ["watchtower_1"] = { front = 6, box = { -4, -1, -1, 4, 5, 7 } },
+  ["watchtower_2"] = { front = 8, box = { -5, -1, -1, 5, 6, 9 } },
+  ["watchtower_3"] = { front = 10, box = { -6, -1, -1, 6, 8, 11 } },
 }

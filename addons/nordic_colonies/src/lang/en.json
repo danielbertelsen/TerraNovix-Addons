@@ -15,6 +15,13 @@
         "rain_cape": "Rain cape"
       }
     },
+    "mob": {
+      "nordic_colonies": {
+        "robber": "Robber",
+        "archer": "Archer",
+        "troll": "Troll"
+      }
+    },
     "mod": {
       "nordic_colonies": {
         "area": "Colony",
@@ -25,7 +32,8 @@
           "mine": "Mine",
           "residence": "Residence",
           "townhall": "Town hall",
-          "warehouse": "Warehouse"
+          "warehouse": "Warehouse",
+          "watchtower": "Watchtower"
         },
         "built": "A building is finished (level {level}).",
         "built_builder": "The builder's hut is finished (level {level}).",
@@ -51,6 +59,7 @@
         "job_courier": "Courier",
         "job_farmer": "Farmer",
         "job_forester": "Forester",
+        "job_guard": "Guard",
         "job_miner": "Miner",
         "lacking": "These blocks could not be set. Press the building to try again:",
         "left_unhappy": "{name} did not thrive and has left the colony.",
@@ -69,7 +78,9 @@
         "person_courier": "{name}, courier",
         "person_farmer": "{name}, farmer",
         "person_forester": "{name}, forester",
+        "person_guard": "{name}, guard",
         "person_miner": "{name}, miner",
+        "raid": "The colony is under attack! {count} enemies come out of the dark.",
         "removed": "The town hall is gone, and the colony is closed.",
         "rename": "Give the colony this name",
         "renamed": "The colony is now called {name}.",
@@ -113,6 +124,15 @@
       "max_citizens": {
         "description": "More citizens ask more of the computer.",
         "label": "Most citizens in a colony"
+      },
+      "raids": {
+        "description": "Robbers, archers and trolls raid the colonies at night. The guards of the watchtowers defend them.",
+        "label": "Raids on the colonies",
+        "option": {
+          "off": "Off",
+          "rare": "Rare",
+          "often": "Often"
+        }
       }
     }
   }

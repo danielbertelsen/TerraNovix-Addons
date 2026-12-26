@@ -17,7 +17,7 @@ House, AIR = hs.House, hs.AIR
 ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the buildings may use
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
-         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks"}
+         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks", "watchtower": "stone_bricks"}
 
 
 def block(b):
@@ -162,6 +162,15 @@ def mine(lvl):
     return h
 
 
+def watchtower(lvl):
+    """A guard house of stone: a chest, a shelf and a lantern, and where the guards gather in front."""
+    h, w, d = shell("watchtower", lvl)
+    hut(h, 0, 1, "watchtower")
+    h.put(-w + 1, 1, 1, "chest"), h.put(w - 1, 1, 1, "v:shelf"), h.put(w - 1, 2, 1, "v:lantern"), h.put(-w + 1, 1, 2, "v:barrel")
+    h.markers.append(("work", "guard", (0, 1, 2)))
+    return h
+
+
 def export(h):
     """The house as the structure tool writes it."""
     c = h.c
@@ -186,7 +195,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, mine):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, mine, watchtower):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

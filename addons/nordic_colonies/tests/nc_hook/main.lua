@@ -68,3 +68,19 @@ end
 tnx.on("npc_step_failed", function(e)
   for _, n in ipairs(tnx.npcs.list()) do print("nc_hook:   who " .. n.id .. " " .. n.x .. "," .. n.y .. "," .. n.z .. " " .. tostring(n.state)) end
 end)
+-- The guard test: iron ore set down brings a robber of a raid on colony 1 (the block turns to copper ore when he stands there,
+-- and to gold ore when he is struck down).
+local mark
+tnx.on("block_changed", function(e)
+  if e.new ~= "base:iron_ore" then return end
+  mark = { e.x, e.y, e.z }
+  tnx.mobs.spawn("nordic_colonies:robber", e.x + 0.5, e.y + 1, e.z + 0.5, { data = { raid = 1 } })
+end)
+tnx.on("mob_spawned", function(e)
+  if e.id == "nordic_colonies:robber" and mark then tnx.world.set_block(mark[1], mark[2], mark[3], "base:copper_ore") end
+end)
+tnx.on("mob_killed", function(e)
+  print("nc_hook: killed " .. tostring(e.id) .. " by " .. tostring(e.attacker_id))
+  if e.id == "nordic_colonies:robber" and mark then tnx.world.set_block(mark[1], mark[2], mark[3], "base:gold_ore") end
+end)
+tnx.on("mob_attack_ended", function(e) print("nc_hook: attack ended " .. tostring(e.id) .. " " .. tostring(e.target) .. " " .. tostring(e.reason)) end)

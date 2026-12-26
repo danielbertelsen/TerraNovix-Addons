@@ -15,6 +15,13 @@
         "rain_cape": "Regnslag"
       }
     },
+    "mob": {
+      "nordic_colonies": {
+        "robber": "Røver",
+        "archer": "Bueskytter",
+        "troll": "Troll"
+      }
+    },
     "mod": {
       "nordic_colonies": {
         "area": "Koloni",
@@ -25,7 +32,8 @@
           "mine": "Gruve",
           "residence": "Bolig",
           "townhall": "Rådhus",
-          "warehouse": "Lagerhus"
+          "warehouse": "Lagerhus",
+          "watchtower": "Vakttårn"
         },
         "built": "Et bygg er ferdig (nivå {level}).",
         "built_builder": "Byggmesterhytta er ferdig (nivå {level}).",
@@ -51,6 +59,7 @@
         "job_courier": "Bud",
         "job_farmer": "Bonde",
         "job_forester": "Skogshogger",
+        "job_guard": "Vakt",
         "job_miner": "Gruvearbeider",
         "lacking": "Disse blokkene kom ikke på plass. Trykk på bygget for å prøve igjen:",
         "left_unhappy": "{name} trivdes ikke og har flyttet fra kolonien.",
@@ -69,7 +78,9 @@
         "person_courier": "{name}, bud",
         "person_farmer": "{name}, bonde",
         "person_forester": "{name}, skogshogger",
+        "person_guard": "{name}, vakt",
         "person_miner": "{name}, gruvearbeider",
+        "raid": "Kolonien blir angrepet! {count} fiender kommer ut av mørket.",
         "removed": "Rådhuset er borte, og kolonien er lagt ned.",
         "rename": "Gi kolonien dette navnet",
         "renamed": "Kolonien heter nå {name}.",
@@ -113,6 +124,15 @@
       "max_citizens": {
         "description": "Flere innbyggere krever mer av maskinen.",
         "label": "Høyeste antall innbyggere per koloni"
+      },
+      "raids": {
+        "description": "Røvere, bueskyttere og troll angriper koloniene om natta. Vaktene fra vakttårnene forsvarer dem.",
+        "label": "Angrep på koloniene",
+        "option": {
+          "off": "Av",
+          "rare": "Sjelden",
+          "often": "Ofte"
+        }
       }
     }
   }

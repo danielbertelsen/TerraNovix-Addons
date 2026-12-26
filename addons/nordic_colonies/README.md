@@ -32,6 +32,16 @@ Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærme
 ## Trivsel
 Rådhuset viser et tall fra 0 til 100: halvparten for dem som er mette, halvparten for dem som ikke mangler noe annet (søvn, varme, tørre klær). Under 50 flytter ingen inn, over 80 kommer de dobbelt så fort, og er tallet under 25 i fem minutter, flytter den som kom sist.
 
+## Vakter og angrep
+Et **vakttårn** gir kolonien vakter, like mange som nivået. Vaktene går rundt rådhuset, også om natta, og går etter:
+- ulv og bjørn som kommer nærmere enn 20 blokker fra et vakttårn,
+- alt som har skadet en innbygger (også en elg),
+- fiendene i et angrep.
+
+**Angrep** kommer om natta når kolonien har minst fire innbyggere: røvere, bueskyttere og troll, flere jo flere som bor der (høyst 12). De går etter nærmeste innbygger, og etter eieren når ingen er ute. Når det blir dag, er de borte. Verdensvalget «Angrep på koloniene» er av, sjelden (hver sjette dag) eller ofte (annenhver dag).
+
+Fiendene bruker figuren til landsbyboerne til de får sin egen, og bueskytteren treffer på avstand uten at det tegnes en pil.
+
 ## Ly
 Innbyggerne går hjem når de fryser, er for varme eller gjennomvåte, og når spillet varsler storm (omtrent ett minutt før). Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Under tak regner det ikke på dem, og vinden er svak. Husene regnes ikke som lukkede rom ennå (spillets romsøk finner dem åpne), så en ovn varmer ikke hele huset.
 
@@ -43,6 +53,7 @@ En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Coloni
 | `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
 | `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
 | `nordic_colonies:food` | `item`, `food` (0 til 100) |
+| `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown` (fra 0.7.0) |
 
 Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0.
 

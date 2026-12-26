@@ -5,7 +5,7 @@ local P = "nordic_colonies:"
 local colony = require("colony")
 local buildings = require("buildings")
 local W = {}
-W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier" } -- building -> trade
+W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", watchtower = "guard" } -- building -> trade
 W.BOARDS = { builder = buildings.BOARD, forester = P .. "forest", farmer = P .. "farm", miner = P .. "mine", courier = P .. "haul" }
 local REACH = 16      -- blocks from a forester's hut to the trees it fells
 local TUNNEL = 8      -- blocks of tunnel in one job of a miner

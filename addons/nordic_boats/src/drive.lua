@@ -49,23 +49,30 @@ function D.push(id, g, mass, ax, az, rate)
   tnx.subgrids.push(id, { fx = ax * mass, fz = az * mass, yaw = math.rad((rate - g.velocity.yaw) * HOLD) / DT * inertia })
 end
 
+-- På land og under vann hjelper verken årer eller propell. En båt som ligger stille, spør kjernen bare hver femte tick.
+local function afloat_now(id, t, g, kind)
+  local v = g.velocity
+  if not t.sub or t.ticks % 5 == 0 or v.x * v.x + v.z * v.z > 0.09 or math.abs(v.y) > 0.1 then t.sub = tnx.physics.submerged(id) or {} end
+  return (t.sub.fraction or 0) > 0.02 and S.freeboard(id, kind, t.sub) > 0
+end
+
 local function step(id, t)
+  if t.delay and t.delay > 0 then t.delay = t.delay - 1 return end -- autobåtene begynner ikke i samme tick
   local g, kind = S.get(id)
   if not g then driven[id] = nil return end
   local k = S.load(id)
   if t.auto then
-    local wet = (tnx.physics.submerged(id) or {}).fraction or 0
+    local afloat = afloat_now(id, t, g, kind)
     t.ticks = t.ticks + 1
     if t.ticks % 20 == 0 then D.engines(id, t) end
-    S.pilot(id, t, g, kind, k, wet > 0.02 and S.freeboard(id, kind) > 0)
+    S.pilot(id, t, g, kind, k, afloat)
     if t.ticks % 5 == 1 and D.driven[id] == t then E.show(id, t, S.speed(g), g, kind) end
     return
   end
   local keys = tnx.seats.input("player:" .. t.player) or {}
   local forward, side = keys.forward or 0, keys.strafe or 0
   local v = S.speed(g)
-  local wet = (tnx.physics.submerged(id) or {}).fraction or 0
-  local afloat = wet > 0.02 and S.freeboard(id, kind) > 0 -- på land og under vann hjelper verken årer eller propell
+  local afloat = afloat_now(id, t, g, kind)
   local mass = k.base + g.water * 1000 * 3
   local push, want = 0, nil
   if t.motor then

@@ -96,7 +96,7 @@ end
 local function work()
   local boats = {}
   for _, h in ipairs(tnx.subgrids.list()) do
-    local g = S.get(h.id)
+    local g = h.mod == "nordic_boats" and S.get(h.id)
     if g and math.sqrt(g.velocity.x ^ 2 + g.velocity.z ^ 2) < STILL then boats[#boats + 1] = g end
   end
   for _, dock in pairs(docks) do

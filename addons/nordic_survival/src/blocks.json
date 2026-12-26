@@ -1,0 +1,112 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_survival:campfire",
+      "category": "nordic_survival:survival",
+      "sound": "wood",
+      "hardness": 1.0,
+      "tool": "axe",
+      "color": "#6b4a2c",
+      "heat": 7,
+      "shape": "boxes",
+      "shape_full": "base:oak_log",
+      "boxes": [
+        [
+          0.1,
+          0,
+          0.22,
+          0.9,
+          0.14,
+          0.36
+        ],
+        [
+          0.1,
+          0,
+          0.64,
+          0.9,
+          0.14,
+          0.78
+        ],
+        [
+          0.22,
+          0.14,
+          0.1,
+          0.36,
+          0.28,
+          0.9
+        ],
+        [
+          0.64,
+          0.14,
+          0.1,
+          0.78,
+          0.28,
+          0.9
+        ]
+      ],
+      "textures": {
+        "side": "base:oak_log_side",
+        "top": "base:oak_log_side",
+        "bottom": "base:oak_log_side"
+      }
+    },
+    {
+      "id": "nordic_survival:hearth",
+      "category": "nordic_survival:survival",
+      "sound": "stone",
+      "hardness": 2.0,
+      "tool": "pickaxe",
+      "tier": 0,
+      "color": "#7f8491",
+      "heat": 5,
+      "rotates": true,
+      "shape": "boxes",
+      "shape_full": "base:stone_bricks",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.15,
+          1
+        ],
+        [
+          0,
+          0.15,
+          0,
+          1,
+          1,
+          0.15
+        ],
+        [
+          0,
+          0.15,
+          0.15,
+          0.18,
+          0.8,
+          1
+        ],
+        [
+          0.82,
+          0.15,
+          0.15,
+          1,
+          0.8,
+          1
+        ],
+        [
+          0,
+          0.8,
+          0.15,
+          1,
+          1,
+          1
+        ]
+      ],
+      "textures": {
+        "all": "base:stone_bricks"
+      }
+    }
+  ]
+}

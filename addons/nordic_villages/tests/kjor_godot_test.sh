@@ -22,6 +22,6 @@ if [ -n "${2:-}" ]; then
   EXTRA+=(--bilder "$(cd "$2" && pwd)")
 fi
 LOG="${LOG:-$XDG_DATA_HOME/logg.txt}"
-timeout "${TID:-600}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nv_spill_test.gd" -- --innstillingsfil user://nv.cfg "${EXTRA[@]}" 2>&1 |
+timeout "${TID:-600}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nv_spill_test.gd" -- --intern-server --innstillingsfil user://nv.cfg "${EXTRA[@]}" 2>&1 |
   tee "$LOG" | grep -E "^  (ok|FEIL|  |[a-zæøå])|ALT OK|FEIL$|\[mod nordic_v|SCRIPT ERROR|som ikke finnes" || true
 ! grep -qE "FEIL|SCRIPT ERROR|som ikke finnes|nordic_villages.*unknown" "$LOG" && grep -q "ALT OK" "$LOG"

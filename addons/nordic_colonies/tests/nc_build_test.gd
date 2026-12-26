@@ -123,6 +123,15 @@ func _start() -> void:
 	var wrong := _wrong(def, anchor)
 	check("huset står som i fila, med døra på byggeplassen %s" % (str(wrong) if not wrong.is_empty() else ""), wrong.is_empty())
 	check("bakveggen står seks blokker bak byggeplassen", world.get_block(anchor) != wall)
+	var mark := o + Vector3i(0, 4, 0)
+	for i in 12: # the hook turns the ore to gold when a room is sealed
+		world.set_block(mark, 0)
+		world.set_block(mark, world.find_block("base:diamond_ore"))
+		await _until(func() -> bool: return false, 5.0)
+		if world.get_block(mark) == world.find_block("base:gold_ore"):
+			break
+	check("huset er et lukket rom", world.get_block(mark) == world.find_block("base:gold_ore"))
+	world.set_block(mark, 0)
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
 	main.player.body.pos = Vector3(me.x + 8.5, main.player.body.pos.y, me.z - 2.5) # out of the way: the next levels are wider and longer

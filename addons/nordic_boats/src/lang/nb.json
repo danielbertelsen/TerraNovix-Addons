@@ -95,6 +95,8 @@
     "nordic_boats.auto.no_leg": "Båten kjenner ikke veien til neste havn.",
     "nordic_boats.auto.no_engine": "Båten har ingen motor.",
     "nordic_boats.auto.no_fuel": "Brenselkassa er tom.",
+    "nordic_boats.auto.heavy": "Båten ligger for dypt til å seile. Ta av last.",
+    "nordic_boats.auto.stuck": "Båten kommer ikke videre. Den er for tung, strømmen er for sterk, eller den står på grunn.",
     "nordic_boats.auto.off": "Velg minst to havner og start. Båten seiler dem i rekkefølge, om og om igjen. Klikk på en havn i lista for å fjerne den.",
     "nordic_boats.auto.lack": "Båten kjenner ikke veien til havnene i oransje. Kjør dit én gang fra havna før i lista, og stopp ved kaia. Den finner veien tilbake selv.",
     "nordic_boats.auto.add": "Legg til havn (klikk på den)",

@@ -95,6 +95,8 @@
     "nordic_boats.auto.no_leg": "The boat does not know the way to the next harbour.",
     "nordic_boats.auto.no_engine": "The boat has no engine.",
     "nordic_boats.auto.no_fuel": "The fuel box is empty.",
+    "nordic_boats.auto.heavy": "The boat lies too deep to sail. Take off some cargo.",
+    "nordic_boats.auto.stuck": "The boat makes no headway. It is too heavy, the current is too strong, or it is aground.",
     "nordic_boats.auto.off": "Pick at least two harbours and start. The boat sails them in order, over and over. Click a harbour in the list to remove it.",
     "nordic_boats.auto.lack": "The boat does not know the way to the harbours in orange. Drive there once from the harbour before it in the list, and stop at the quay. It finds the way back by itself.",
     "nordic_boats.auto.add": "Add a harbour (click it)",

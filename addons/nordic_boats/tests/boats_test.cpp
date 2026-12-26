@@ -717,7 +717,10 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	w.click(f, computer.x, computer.y, computer.z), press("add", a), press("add", b), press("go");
 	CHECK_MSG(w.errors.empty() && w.said.empty(), all(w.errors) + all(w.said));
 	w.aboard = 0, w.stand(bx, 12, bz + 20);
-	for (int stone = 0; stone < (river || big ? 0 : 4); stone++) w.access->set_block({ 2 + stone % 2, 1, 1 + stone / 2, f }, "base:stone"); // load
+	const auto load = [&](int from, int to) {
+		for (int i = from; i < to; i++) w.access->set_block({ 2 + i % 3, 1 + i / 9, 1 + i / 3 % 3, f }, "base:stone");
+	};
+	if (!big) load(0, 6);
 	double far = 0, still = 0;
 	int stops = 0;
 	for (int s = 0; s < 260 && stops < 2; s++) {
@@ -733,6 +736,11 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	}
 	CHECK(stops == 2 && far > 25);
 	CHECK(std::hypot(w.g(f).pose.x - bx, w.g(f).pose.z - bz) < 0.6 && std::fabs(std::remainder(w.g(f).pose.yaw - byaw, 360)) < 7);
+	if (river) { // too heavy for the current: it says so to those aboard
+		load(6, 20), w.aboard = f, w.said.clear();
+		for (int i = 0; i < 60 && !has(w.said, "auto.stuck"); i++) w.run(1);
+		CHECK(w.told("auto.stuck"));
+	}
 	if (river || big || failures) return w.done("rute");
 	// Something in the way: it stops in front of it, and sails on when it is gone.
 	for (int i = 0; i < 60 && !(w.g(f).pose.x < 5 && w.speed(f) > 3); i++) w.run(0.5);

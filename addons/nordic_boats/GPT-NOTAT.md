@@ -42,6 +42,8 @@
 - HUD-en viser én melding om gangen. Send derfor aldri to på rad til samme spiller.
 - Rute: ute på veien peker baugen mot punktet foran, og bare motoren skyver. Innen 10 blokker eller halvannen båtlengde fra hver ende går den sakte, holder retningen spilleren hadde og bruker sidepropeller. Kjøres veien motsatt, snur den utenfor kaia og rygger inn.
 - `S.docked[id]` er en båt computeren har lagt til kai: `S.moored` i `ropes.lua` svarer ja, så den holdes stille og slås av som kropp.
+- Kjernen lar en båt stå til alle chunkene boksen er i, er lastet (punkt 650). `hold` i `auto.lua` må derfor dekke hele båten.
+- `SIDE` i `auto.lua` er sterk med vilje: med 0,8 kom ikke en motorbåt med seks steinblokker fra kai i strøm.
 - En addon har 256 nøkler i `tnx.data`: hver vei og hver kaiblokk bruker én.
 - Språkfilene har tekstene under `strings`. En nøkkel utenfor vises som nøkkel uten at noe feiler.
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.

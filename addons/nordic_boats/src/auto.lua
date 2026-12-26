@@ -9,9 +9,10 @@ local H = require("harbors")
 local DT = 0.1
 local CRUISE, SLOW = 7, 1.5    -- blokker/s
 local BRAKE = 0.6              -- blokker/s² den regner med å klare når den skal stoppe
-local GAIN, SIDE = 4, 0.8       -- hvor hardt den holder farten; så mye av motorkraften går til sidepropellene, bare i sakte fart
+local GAIN, SIDE = 4, 1.5       -- hvor hardt den holder farten; sidepropellene mot motoren framover, bare i sakte fart. Sterke: båten må fra kai med last i strøm
 local FRONT, HOME, SQUARE = 4, 0.35, 5 -- fri vei foran baugen; framme innen 0,35 blokker og 5 grader
 local PATIENCE = 20            -- sekunder den prøver å komme helt på plass før den nøyer seg med det
+local STUCK = 30               -- sekunder uten å komme videre før den sier fra
 local MAX_STOPS = 32
 local plans = {}               -- båt -> { stops, wait, on, free, at, from }: lagres
 local open = {}                -- spiller -> båten computeren i vinduet står i
@@ -110,8 +111,9 @@ end
 
 local function hold(id, g, c, s)
   local x, z = at(c, s + 48)
-  tnx.chunks.hold("boat" .. id, math.floor(math.min(g.x, x)) - 20, math.floor(g.y) - 2, math.floor(math.min(g.z, z)) - 20,
-    math.floor(math.max(g.x, x)) + 20, math.floor(g.y) + 12, math.floor(math.max(g.z, z)) + 20)
+  local side = 10 + math.max(g.size.x, g.size.z) -- hele båten må ligge i lastet land, ellers venter kjernen med den
+  tnx.chunks.hold("boat" .. id, math.floor(math.min(g.x, x)) - side, math.floor(g.y) - 2, math.floor(math.min(g.z, z)) - side,
+    math.floor(math.max(g.x, x)) + side, math.floor(g.y) + g.size.y + 4, math.floor(math.max(g.z, z)) + side)
 end
 
 local function depart(id, t, plan)
@@ -120,6 +122,13 @@ local function depart(id, t, plan)
   t.wait, t.course = nil, nil
   save(id)
   S.weigh(id) -- en kropp igjen
+end
+
+-- Båten står: grunnen i vinduet, og en beskjed til dem om bord når den er ny.
+local function trouble(t, plan, g, why)
+  plan.note = why
+  if t.told ~= why then S.tell(g, "auto." .. why) end
+  t.told = why
 end
 
 -- Fra drive.lua hver tick for en båt computeren styrer.
@@ -160,7 +169,7 @@ function S.pilot(id, t, g, kind, k, afloat)
   end
   if rem < 2 then want = math.min(want, d * 0.6) end
   if t.ticks % 5 == 0 then
-    local far = careful and 1.5 or FRONT + v * v / (2 * BRAKE)
+    local far = (careful and 1.5 or FRONT + v * v / (2 * BRAKE)) + (t.blocked and 1 or 0) -- litt mer når den venter, så den ikke lister seg fram
     t.blocked = rem > 1 and d > 0.1 and blocked(g, careful and ux or cx, careful and uz or cz, far, not careful and math.abs(off) < 30, kind.draft)
   end
   if t.blocked then want = 0 end
@@ -177,9 +186,11 @@ function S.pilot(id, t, g, kind, k, afloat)
   local rate = clamp(off * 0.8, kind.turn * math.max(0.7, math.min(1, v / 4)))
   local use = math.max(0.05, math.min(1, math.max(math.abs(ahead), math.abs(side)) / math.max(0.01, top)))
   t.notch = clamp(math.floor(ahead / math.max(0.01, top) * 4 + 0.5), 4)
-  if #t.engines == 0 then plan.note = "no_engine"
-  elseif not plan.free and not F.burn(id, t.boxes, #t.engines * use * DT) then plan.note = "no_fuel" end
-  if not afloat or plan.note == "no_engine" or plan.note == "no_fuel" then t.notch = 0 return end
+  if t.blocked or math.abs(off) > 30 or math.abs(t.s - (t.mark or -1)) > 0.5 then t.mark, t.slow = t.s, 0 end
+  t.slow = t.slow + DT
+  local why = #t.engines == 0 and "no_engine" or not afloat and "heavy" or not plan.free and not F.burn(id, t.boxes, #t.engines * use * DT) and "no_fuel"
+  if why then t.notch = 0 return trouble(t, plan, g, why) end
+  if t.slow > STUCK then trouble(t, plan, g, "stuck") else t.told = nil end
   D.push(id, g, mass, ahead * cx - side * cz, ahead * cz + side * cx, rate)
 
   -- Framme?

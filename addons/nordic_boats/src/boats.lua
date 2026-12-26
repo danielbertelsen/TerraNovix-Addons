@@ -272,7 +272,9 @@ local function watch()
       S.soak(g.id)
       k.free = S.freeboard(g.id, kind)
       S.moored(g.id, g)
-      if k.free < (kind.awash or -0.2) and not k.under then sink(g, k) end
+      -- Først når ripa har vært under i halvannet sekund: et dykk gjør ikke båten tung for godt.
+      k.wet = k.free < (kind.awash or -0.2) and (k.wet or 0) + 1 or 0
+      if k.wet >= 3 and not k.under then sink(g, k) end
       local low = k.free < kind.warn
       if low and not k.low then S.tell(g, "warn.low") end
       k.low = low or k.low and k.free < kind.warn + 0.1

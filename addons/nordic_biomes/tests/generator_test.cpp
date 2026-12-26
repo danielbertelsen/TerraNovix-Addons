@@ -62,6 +62,10 @@ int main(int argc, char **argv) {
 		CHECK_MSG(w.s && w.s->loaded("nordic_biomes"), w.log);
 		CHECK_MSG(w.s && w.s->warnings.empty(), w.log);
 		CHECK(w.s && w.s->ts.caves.size() == 6);
+		std::set<std::string> climates; // every biome has its own climate (climate.lua)
+		for (const ModData &d : w.s->mm.content().data) if (d.kind == "climate") climates.insert(d.value.get_string("id"));
+		CHECK(climates.size() == 10);
+		for (const char *b : { "highlands", "vidda", "mountain_plateau", "birch_hillside", "bilberry_spruce_forest", "bog", "pine_heath", "hill_pasture", "hay_meadow", "oak_grove" }) CHECK_MSG(climates.count(N(b)) == 1, b);
 	}
 
 	std::printf("biomer (tre frø, 16000 x 16000 blokker rundt start)\n");

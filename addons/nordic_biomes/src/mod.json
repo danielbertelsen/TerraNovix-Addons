@@ -3,7 +3,7 @@
   "id": "nordic_biomes",
   "name": "Nordic Biomes",
   "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "api": "1.202",
   "main": "main.lua",
   "world_options": [
@@ -118,6 +118,8 @@
   "data_version": 1,
   "requires": [
     "worldgen_caves", "worldgen_stamps", "worldgen_rocks",
+    "climate_precipitation",
+    "climate_wind",
     "cave_looks",
     "cave_decor",
     "cave_structures",

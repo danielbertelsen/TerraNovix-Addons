@@ -20,6 +20,16 @@ r("fuel_box", { { "base:iron_ingot", 4 }, { "#base:planks", 4 } })
 r("helm", { { "base:iron_ingot", 2 }, { "#base:planks", 4 }, { "base:copper_ingot", 1 } })
 r("bilge_pump", { { "base:iron_ingot", 3 }, { "base:copper_ingot", 1 } })
 r("slip", { { "#base:planks", 2 }, { "base:stick", 2 } }, 8)
+r("harbor_sign", { { "base:iron_ingot", 1 }, { "#base:planks", 2 } })
+r("steering_computer", { { "base:iron_ingot", 4 }, { "base:copper_ingot", 4 }, { "base:glass", 1 }, { "base:gold_ingot", 1 } })
+r("cargo_hatch", { { "#base:planks", 4 }, { "base:chest", 2 } })
+r("dock_loader", { { "base:iron_ingot", 4 }, { "base:chest", 2 }, { "base:copper_ingot", 1 } })
+r("dock_unloader", { { "base:iron_ingot", 4 }, { "base:chest", 2 }, { "base:gold_ingot", 1 } })
+if tnx.mods.is_loaded("nordic_logistics") then
+  r("fluid_hatch", { { "base:iron_ingot", 6 }, { "base:glass", 2 } })
+  r("dock_fluid_loader", { { "base:iron_ingot", 6 }, { "base:glass", 2 }, { "base:copper_ingot", 1 } })
+  r("dock_fluid_unloader", { { "base:iron_ingot", 6 }, { "base:glass", 2 }, { "base:gold_ingot", 1 } })
+end
 -- Til reparasjoner, påbygg og egne skrog.
 r("hull", { { "#base:planks", 4 }, { "base:iron_ingot", 1 } }, 4)
 r("hull_corner", { { M .. "hull", 1 } })

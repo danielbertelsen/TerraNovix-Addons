@@ -4,34 +4,53 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.242 (2026-12-26, Hendelsen `before_player_eat` (punkt 639))
+## 1.244 (2026-12-26, Hendelsen `before_player_eat` (punkt 639))
 - **`before_player_eat`** `{ player, item, food, hunger, max_hunger }` kommer når spilleren har spist, før maten metter. En addon med tillatelsen `events.cancel` kan endre `food` (`{ change = { food = 2 } }`), eller svare `false` så maten ikke metter.
 - Serveren spør, så det gjelder også i flerspiller. Uten addons som lytter koster det ingenting.
 - Docs: [[docs/Moddutvikling|Moddutvikling]]. Test: `native/bench/effects_test.cpp` og `tools/test_server_vitals.sh`.
 - Egenskaper: `before_eat`.
 
-## 1.241 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
+## 1.243 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
 - **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
 - **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.
 - **`modify_block(id, { heat = 2 })`:** en addon kan sette varme på basens og andres blokker.
+- Varmen forsvinner med det samme når ild brenner ut eller lava renner bort, ute og i rom. Før ble den hengende til blokkene ble lest på nytt.
+- Hvor mye regnet demper varmen, følger biomet der blokka står, ikke der du står. Der to biomer møtes, blandes de rute for rute, og dempingen hoppet fra rute til rute.
 - Søket etter varme blokker hopper over like rader og er 1,5 til 3 ganger raskere.
-- Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `game/tools/test_atmosphere.gd`.
+- Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `room_fill_test.cpp`, `game/tools/test_atmosphere.gd`.
 - Egenskaper: `modify_block_heat`.
 
-## 1.240 (2026-12-26, Følt temperatur per person (punkt 637))
+## 1.242 (2026-12-26, Følt temperatur per person (punkt 637))
 - **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
 - **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
 - Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
 - Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
 - Egenskaper: `climate_felt`.
 
-## 1.239 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
+## 1.241 (2026-12-26, Grafikkpakke 4: flatt løv på bakken og fosser med dybde (punkt 612))
+- **`layer_flat`** i en blokk med `"shape": "layer"`: laget tegnes som ett flatt ark rett over bakken uten sider, og bildet dreies en kvart omgang fra rute til rute. To trekanter per rute.
+- **Løv på bakken** (`base:leaf_litter_1..2`) bruker det, med to nye teksturer: spredte blader (`leaf_litter`) og tett (`leaf_litter_dense`).
+- **Fosser:** fallende vann er hvitere og har flere striper, og foran hvert fall står et lag til (`FLOW_FALL_FRONT`) som shaderen skyver ut fra fallet og tegner bare stripene av, så fossen får dybde. `fall_depth` og `fall_white` i `water.gdshader`.
+- Test: `lod_far_test` (flatt lag) og `water_slope_test` (det fremre laget).
+
+## 1.240 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
 - **Snøfokk** kommer av seg selv i sterk vind der det er vinter og kaldt, også fra klar himmel (`base:snow_drift`, fra 8 m/s og på fullt fra 20).
 - **`tnx.register_wind_effect`:** en addon bestemmer hvordan det vinden river med seg ser ut (farge, partikler, tåke, lys, lyd), og biomet tar det i bruk med `wind_effects` i `register_climate`. `base:sand` og `base:snow_drift` kan også endres.
 - **Innstillingen Partikler** (av, få, mange) gjelder nå også regn, snø, sand og snøfokk.
 - **Rettet:** årstidsprofiler og biomfarger fra addons (`register_season_profile`, `register_biome_color`) nådde ikke fram til været i spillet.
 - Docs: [[docs/Vær|Vær]]. Tester: `native/bench/weather_test.cpp`, `mod_test.cpp`, `game/tools/test_weather_fx.gd`.
 - Egenskaper: `wind_effects`.
+
+## 1.239 (2026-12-25, Effektiv temperatur, le og stormvarsel (punkt 641, del 2))
+- **`climate.at` gir `effective_temperature`:** temperaturen på stedet, også i et rom eller ved et bål, justert for vinden og nedbøren der (vindkjøling med ekte formel, og inntil 25 % mer varmetap i regn). I tillegg `wind_speed` (m/s), `precipitation`, `precipitation_amount` og `wind_effects`.
+- **Le bak vegger:** en vegg eller skråning på vindsiden gir le, ikke bare et tak. Det gjelder også `wind.at` og varmen fra blokker ute. Under bakken og i et rom er det vindstille.
+- **`climate.at_many(list)`:** mange steder i ett kall.
+- **Stormvarsel:** hendelsen `weather_warning` kommer omtrent ett minutt før en storm, og `weather.get` har `remaining` og `next`.
+- **Kommandoen `/climate`** viser tallene der du står.
+- **Brudd:** `climate.at().wet` er `false` under tak og under bakken.
+- For C++: `ModApi::climate_here` og `effective_temperature` (`place_climate.h`).
+- Docs: [[docs/Miljo|Miljø]], [[docs/Vær|Vær]]. Tester: `native/bench/environment_test.cpp`, `weather_test.cpp`, `game/tools/test_environment.gd`.
+- Egenskaper: `effective_temperature`, `climate_at_many`, `weather_warning`.
 
 ## 1.238 (2026-12-25, Enklere vær som følger biom og årstid (punkt 641, del 1))
 - **Fire værtyper:** `base:clear`, `base:cloudy`, `base:precipitation` og `base:storm`. Hver verden har ett vær, og hvert sted tolker det: temperaturen avgjør regn, sludd eller snø, og biomet avgjør hvor mye det faller og hva vinden gjør. **Brudd:** `base:rain`, `base:thunder`, `base:snow`, `base:fog` og `base:sandstorm` finnes ikke lenger, og `precip` i `register_weather` er bare `"rain"` eller `"none"`.
@@ -43,16 +62,10 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Docs: [[docs/Vær|Vær]], [[docs/Miljo|Miljø]]. Tester: `native/bench/weather_test.cpp`, `game/tools/test_weather.gd`, `test_weather_fx.gd`, `test_environment.gd`.
 - Egenskaper: `weather_types`, `climate_wind`, `climate_precipitation`.
 
-## 1.237 (2026-12-25, Effektiv temperatur, le og stormvarsel (punkt 641, del 2))
-- **`climate.at` gir `effective_temperature`:** temperaturen på stedet, også i et rom eller ved et bål, justert for vinden og nedbøren der (vindkjøling med ekte formel, og inntil 25 % mer varmetap i regn). I tillegg `wind_speed` (m/s), `precipitation`, `precipitation_amount` og `wind_effects`.
-- **Le bak vegger:** en vegg eller skråning på vindsiden gir le, ikke bare et tak. Det gjelder også `wind.at` og varmen fra blokker ute. Under bakken og i et rom er det vindstille.
-- **`climate.at_many(list)`:** mange steder i ett kall.
-- **Stormvarsel:** hendelsen `weather_warning` kommer omtrent ett minutt før en storm, og `weather.get` har `remaining` og `next`.
-- **Kommandoen `/climate`** viser tallene der du står.
-- **Brudd:** `climate.at().wet` er `false` under tak og under bakken.
-- For C++: `ModApi::climate_here` og `effective_temperature` (`place_climate.h`).
-- Docs: [[docs/Miljo|Miljø]], [[docs/Vær|Vær]]. Tester: `native/bench/environment_test.cpp`, `weather_test.cpp`, `game/tools/test_environment.gd`.
-- Egenskaper: `effective_temperature`, `climate_at_many`, `weather_warning`.
+## 1.237 (2026-12-26, Avslåtte ting i maskinoppskrifter og raskt merkelapp-oppslag (punkt 648))
+- **Maskinoppskrifter med noe som er slått av** (en gjenstand med `disabled`, eller en blokk slått av i `disable.json` eller i verdenen) står ikke lenger i `production.recipes` og i maskinens egne lister, og ingen maskin starter dem. En syklus som alt går i en lagret verden, gjøres ferdig. Før gjaldt det bare håndverk og ovn.
+- **`items.list({ tag })`, `blocks.list({ tag })` og `world.has_tag`** slår opp medlemmene av en merkelapp én gang i stedet for å lete gjennom alle addonenes data for hver gjenstand. Med alle Nordic-addonene tok ett kall rundt 140 ms.
+- Docs: [[docs/Maskiner-og-produksjon|Maskiner og produksjon]], [[docs/Disable|Disable]]. Tester: `native/bench/machine_tags_test.cpp`, `game/tools/test_content_changes.gd`.
 
 ## 1.236 (2026-12-25, Rom som varmes raskere (punkt 640))
 - **`tnx.atmosphere.enable({ heat_capacity = 1.25 })`**: en addon kan si hvor tregt rom skifter temperatur (kJ/K per celle, 0,1 til 100000, standard 10 som før). Ber flere addons om det, gjelder det laveste. Verdensregelen `addons.atmosphere.heat_capacity` slår dem når den er satt.

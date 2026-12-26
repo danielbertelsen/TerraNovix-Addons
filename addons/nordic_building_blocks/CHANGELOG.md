@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.3
+- Takene (tretak og teglstein) er tette mot luft (`seal`), så rom under dem holder på varmen.
+
 ## 0.4.2
 - Vindusrutene (klar, røykfarget og fargede) og karmvinduene er tette mot luft (`seal`), så rom med vinduer holder på varmen.
 

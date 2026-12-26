@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.7.2
+- **Rettet:** stavkirken hadde to hull i det nedre taket (ved koret og ved inngangstaket), så den holdt ikke på varmen. Bare nye landsbyer får rettelsen.
+
 ## 0.7.1
 - Sprossevinduet er tett mot luft (`seal`), så hus med vinduer holder på varmen.
 

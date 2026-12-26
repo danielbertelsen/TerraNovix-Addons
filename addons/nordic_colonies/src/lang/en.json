@@ -97,6 +97,7 @@
         "row_rest": "Tired",
         "row_upgrade": "Press to build the next level",
         "row_wet": "Soaked",
+        "save_failed": "The colony could not be saved ({reason}). Tell the maker of Nordic Colonies: what happens now is lost when you leave the world.",
         "site_hint": "What shall be built here? The door comes where the site stands, and the building rises away from you.",
         "site_outside": "The building site must stand on the land of your own colony, with room for the whole building.",
         "site_title": "Building site",

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T01:56:13Z",
+  "generated": "2026-12-26T01:59:28Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -213,7 +213,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Other addons can offer workplaces, buildings and food to the colony.",
       "api": "1.213",
       "requires": [
@@ -240,16 +240,17 @@
         "data.store",
         "world.edit"
       ],
-      "size": 28717,
-      "url": "releases/nordic_colonies/nordic_colonies-0.5.0.zip",
-      "sha256": "cbbeaf391b3b7916fdae08e2de57b7c3b2b487d11a92ed168235d207d46b7dfe",
+      "size": 29361,
+      "url": "releases/nordic_colonies/nordic_colonies-0.6.0.zip",
+      "sha256": "32f8453485e1372f375e17e64bd6697b90ec78227af5f242c4139fb8d42b13a8",
       "validated_api": "1.242",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {

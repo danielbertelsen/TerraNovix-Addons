@@ -17,6 +17,7 @@ function S.open(player, c, citizens)
     people[i] = { id = tostring(who.n), text = M .. (who.job and "person_" .. who.job or "row_citizen"), args = { name = who.name },
       note = M .. (worst and "row_" .. worst or asleep and "row_asleep" or "row_awake"), enabled = false }
   end
+  local happy = citizens.happiness(c)
   local mine = c.owner == player
   for i, b in ipairs(c.buildings) do
     local k = buildings.kind(b.kind)
@@ -29,7 +30,8 @@ function S.open(player, c, citizens)
   local widgets = {
     { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" } } },
     { type = "label", tab = "colony", text = M .. "summary", args = { people = #c.people, beds = #c.beds, max = tnx.settings.get("max_citizens") or 50 } },
-    { type = "label", tab = "colony", text = M .. (#c.beds > #c.people and "hint_wait" or "hint_beds") },
+    { type = "label", tab = "colony", text = M .. "happiness", args = { value = happy } },
+    { type = "label", tab = "colony", text = M .. (happy < 50 and "hint_unhappy" or #c.beds > #c.people and "hint_wait" or "hint_beds") },
     { type = "label", tab = "colony", text = M .. (needs.climate() and "climate_on" or "climate_off") },
     { type = "text", id = "name", tab = "colony", value = c.name, max_length = 40 },
     { type = "button", id = "rename", tab = "colony", text = M .. "rename", enabled = mine },

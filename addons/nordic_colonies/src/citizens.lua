@@ -14,6 +14,7 @@ local ROOM = 230              -- NPCs in the world before we stop making figures
 local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone
 local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)
+local UNHAPPY = 150           -- ticks under 25 in happiness before someone leaves (five minutes)
 local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Ragnar", "Sigurd", "Steinar", "Torstein", "Trygve" },
@@ -81,10 +82,36 @@ end
 
 function Z.asleep(hour) return hour < 6 or hour >= 21 end
 
+-- How well the colony thrives, 0 to 100: half for those who are fed, half for those who lack nothing else (sleep, warmth, dry
+-- clothes). It decides who comes: nobody moves to a colony under 50, they come twice as fast over 80, and under 25 people leave.
+function Z.happiness(c)
+  if #c.people == 0 then return 100 end
+  local fed, well = 0, 0
+  for _, who in ipairs(c.people) do
+    local worst = needs.worst(who)
+    if worst ~= "hunger" and not who.starved then fed = fed + 1 end
+    if not worst or worst == "hunger" then well = well + 1 end
+  end
+  return math.floor(50 * (fed + well) / #c.people + 0.5)
+end
+
 local function move_in(c)
   local cap = math.min(#c.beds, tnx.settings.get("max_citizens") or 50)
-  waited[c.id] = (waited[c.id] or WAIT) + 1
-  if #c.people >= cap or waited[c.id] < WAIT then return end
+  local happy = Z.happiness(c)
+  waited[c.id] = (waited[c.id] or WAIT) + (happy >= 80 and 2 or 1)
+  c.sad = happy < 25 and (c.sad or 0) + 1 or nil
+  if c.sad and c.sad > UNHAPPY and #c.people > 0 then -- the one who came last goes first
+    c.sad = nil
+    local who = c.people[#c.people]
+    local id = P .. "c" .. c.id .. "_" .. who.n
+    if live[id] then tnx.npcs.remove(id) end
+    live[id] = nil
+    table.remove(c.people)
+    colony.save(c)
+    tnx.players.message(c.owner, M .. "left_unhappy", { name = who.name })
+    return
+  end
+  if #c.people >= cap or waited[c.id] < WAIT or happy < 50 then return end
   waited[c.id] = 0
   c.serial = c.serial + 1
   local sex = (c.serial * 7 + c.id) % 2 == 0 and "m" or "f"

@@ -3,6 +3,7 @@
 ## 0.8.0
 - Rom: et hus med seng er et lukket rom spillet følger, så en ovn eller et ildsted varmer hele huset og det holder på varmen. Bare rom rundt senger letes opp.
 - Krever egenskapen `atmosphere` i spillet.
+- Etter lasting beholdes figurene spillet lagret, med sekk og arbeid som de var (før ble de laget på nytt, og det de hadde plukket opp i lagringsøyeblikket kunne bli borte).
 
 ## 0.4.0
 - Yrker: skogshoggerhytta gir en skogshogger, gården en bonde, gruva en gruvearbeider og lagerhuset et bud, én per nivå. Ledige innbyggere tar yrkene selv.

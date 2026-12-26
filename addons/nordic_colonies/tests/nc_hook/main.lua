@@ -11,6 +11,15 @@ tnx.on("block_changed", function(e)
 end)
 tnx.on("world_started", function() tnx.timers.every(1, "nc_hook:cold") end)
 tnx.on("timer", function(e) if e.name == "nc_hook:cold" and cold then each("cold", 5) end end)
+local workers = {} -- those who have taken a job stay rested and fed: the tests are about the work
+tnx.on("timer", function(e)
+  if e.name ~= "nc_hook:cold" then return end
+  for ref in pairs(workers) do
+    if tnx.npcs.get(ref:sub(5)) then
+      for _, need in ipairs({ "rest", "hunger" }) do tnx.needs.set(ref, "nordic_colonies:" .. need, 100) end
+    end
+  end
+end)
 -- The build test: what the builder lacks is put in the chests that were set down, so that it must fetch it there.
 local chests = {}
 tnx.on("block_changed", function(e) if e.new:sub(1, 10) == "base:chest" and e.player ~= 0 then chests[#chests + 1] = { e.x, e.y, e.z } end end)
@@ -29,7 +38,7 @@ tnx.on("job_posted", function(e) print("nc_hook: job " .. tostring(e.job) .. " "
 tnx.on("job_claimed", function(e)
   print("nc_hook: claimed " .. tostring(e.job) .. " " .. tostring(e.worker))
   -- three levels in one go is more than a day's work: the tests are about the building, so the worker starts each job rested and fed
-  for _, need in ipairs({ "rest", "hunger" }) do tnx.needs.set(e.worker, "nordic_colonies:" .. need, 100) end
+  workers[e.worker] = true
 end)
 tnx.on("job_released", function(e)
   local s = ""
@@ -47,4 +56,14 @@ tnx.on("npc_step_failed", function(e)
   local s = ""
   for k, v in pairs(e) do s = s .. " " .. tostring(k) .. "=" .. tostring(v) end
   print("nc_hook: step failed" .. s)
+end)
+for _, ev in ipairs({ "npc_arrived", "npc_stuck", "npc_waiting", "npc_build_started", "npc_build_done" }) do
+  tnx.on(ev, function(e)
+    local n = tnx.npcs.get and tnx.npcs.get(e.id) or {}
+    print("nc_hook: " .. ev .. " " .. tostring(e.id) .. " " .. tostring(e.reason or "") .. " at " .. math.floor(n.x or 0) .. "," .. math.floor(n.y or 0) .. "," .. math.floor(n.z or 0)
+      .. " phase " .. tostring(((tnx.goals.get("npc:" .. e.id) or {}).act or {}).phase))
+  end)
+end
+tnx.on("npc_step_failed", function(e)
+  for _, n in ipairs(tnx.npcs.list()) do print("nc_hook:   who " .. n.id .. " " .. n.x .. "," .. n.y .. "," .. n.z .. " " .. tostring(n.state)) end
 end)

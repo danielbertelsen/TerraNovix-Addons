@@ -44,6 +44,7 @@
         "job_farmer": "Farmer",
         "job_forester": "Forester",
         "job_miner": "Miner",
+        "lacking": "These blocks could not be set. Press the building to try again:",
         "missing": "The builder lacks this. Put it in a chest on the land of the colony:",
         "moved_in": "{name} has moved in. The colony has {count} citizens.",
         "need": {

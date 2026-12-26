@@ -44,6 +44,7 @@
         "job_farmer": "Bonde",
         "job_forester": "Skogshogger",
         "job_miner": "Gruvearbeider",
+        "lacking": "Disse blokkene kom ikke på plass. Trykk på bygget for å prøve igjen:",
         "missing": "Byggmesteren mangler dette. Legg det i ei kiste på koloniens land:",
         "moved_in": "{name} har flyttet inn. Kolonien har {count} innbyggere.",
         "need": {

@@ -155,5 +155,14 @@ func _start() -> void:
 	main.player.body.pos = home + Vector3(0, 1, 0)
 	check("sekken følger med når figuren lages igjen", await _until(func() -> bool:
 		return npcs.npcs.has(who) and int(npcs.info(who)["items"].get("base:apple", 0)) == 3, 90.0))
+	# a save takes the sack as it is at that very moment: what came into it since the colony last looked is not lost in the load
+	npcs.give(who, "base:apple", 2)
+	var old = npcs.npcs[who]["mob"]
+	main.mods.emit_event("world_started", {}) # what the addons hear when the world is loaded
+	check("figuren lages på nytt etter lasting", await _until(func() -> bool:
+		return npcs.npcs.has(who) and npcs.npcs[who]["mob"] != null and npcs.npcs[who]["mob"] != old, 90.0))
+	await _until(func() -> bool: return false, 6.0)
+	var apples := int(npcs.info(who)["items"].get("base:apple", 0))
+	check("sekken er som da det ble lagret (%d epler)" % apples, apples == 5)
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)

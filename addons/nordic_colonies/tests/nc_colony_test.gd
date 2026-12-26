@@ -106,6 +106,13 @@ func _start() -> void:
 	check("etter stormen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
 	main._host.set_hour(22.5)
 	check("om natta går de til sengene", await _until(home, 90.0))
+	# a colony where people starve and freeze does not thrive: after five minutes the one who came last leaves, and only that one
+	main._host.set_hour(9.0)
+	world.set_block(chest, 0) # no food left
+	world.set_block(o + Vector3i(0, 0, 7), world.find_block("base:obsidian")) # the hook: hungry and cold while it lies there
+	check("to bor der fortsatt etter fire minutter uten mat og varme", not await _until(func() -> bool: return _people().size() < 2, 240.0))
+	check("den som kom sist flytter når kolonien ikke trives", await _until(func() -> bool: return _people().size() == 1, 150.0))
+	world.set_block(o + Vector3i(0, 0, 7), 0)
 	world.set_block(o, 0)
 	check("uten rådhus er innbyggerne borte", await _until(func() -> bool: return _people().is_empty(), 10.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)

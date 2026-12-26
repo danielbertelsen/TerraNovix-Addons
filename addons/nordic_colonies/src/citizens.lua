@@ -15,6 +15,7 @@ local ROOM = 230              -- NPCs in the world before we stop making figures
 local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone
 local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)
+local STARVE_APART = 30      -- ticks between two who leave because they starve (one minute)
 local UNHAPPY = 150           -- ticks under 25 in happiness before someone leaves (five minutes)
 local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
 local NAMES = {
@@ -36,6 +37,7 @@ tnx.register_goal_set({ id = P .. "life", rules = {
 
 local TRADES = { "builder", "guard", "forester", "farmer", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
+local fresh, old_figures -- the first look after the world started: the figures the game saved are taken over first
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
 
@@ -90,9 +92,9 @@ function Z.happiness(c)
   if #c.people == 0 then return 100 end
   local fed, well = 0, 0
   for _, who in ipairs(c.people) do
-    local worst = needs.worst(who)
-    if worst ~= "hunger" and not who.starved then fed = fed + 1 end
-    if not worst or worst == "hunger" then well = well + 1 end
+    local hungry, other = needs.lacks(who)
+    if not hungry and not who.starved then fed = fed + 1 end
+    if not other then well = well + 1 end
   end
   return math.floor(50 * (fed + well) / #c.people + 0.5)
 end
@@ -137,6 +139,10 @@ local function drop(id)
 end
 
 local function tick()
+  if fresh then
+    fresh = false
+    return old_figures()
+  end
   local now = tnx.calendar.get()
   local night = Z.asleep(now.hour + (now.minute or 0) / 60)
   local players = {}
@@ -252,7 +258,12 @@ local function tick()
       end
     end
     guard.tick(c, out, now)
-    for _, g in ipairs(gone) do -- after the round, so that nobody is skipped
+    -- after the round, so that nobody is skipped. One at a time, a minute apart: when the food runs out everyone starves at
+    -- once, and the owner must have the time to do something about it before the colony is empty
+    c.mourn = (c.mourn or 0) - 1
+    local g = c.mourn <= 0 and gone[1]
+    if g then
+      c.mourn = STARVE_APART
       leave(c, g.n, "starved")
       live[g.id] = nil
       tnx.npcs.remove(g.id)
@@ -260,12 +271,28 @@ local function tick()
   end
 end
 
--- Figures left from the last time the world was open are made again from the colonies.
+-- Figures left from the last time the world was open are made again from the colonies. The game saved each with its sack at
+-- the very moment of the save, and our own copy can be a look old: theirs is the one that counts. Done at the first look, not
+-- at world_started, when the game has not told us yet what they carry.
+function old_figures()
+  for _, n in ipairs(tnx.npcs.list()) do
+    if n.id:sub(1, #P) == P then
+      local cid, num = n.id:match("^" .. P .. "c(.-)_(%d+)$")
+      local c = colony.all()[tonumber(cid) or cid]
+      for _, who in ipairs(c and n.items and c.people or {}) do
+        if tostring(who.n) == num then
+          who.sack = n.items
+          colony.save(c)
+        end
+      end
+      tnx.npcs.remove(n.id)
+    end
+  end
+end
+
 function Z.start()
   live, waited = {}, {}
-  for _, n in ipairs(tnx.npcs.list()) do
-    if n.id:sub(1, #P) == P then tnx.npcs.remove(n.id) end
-  end
+  fresh = true
   tnx.timers.every(TICK, P .. "tick")
 end
 

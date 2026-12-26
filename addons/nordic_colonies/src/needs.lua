@@ -43,6 +43,19 @@ function N.worst(who)
   return worst and worst:sub(#P + 1)
 end
 
+-- Whether someone kept in the colony is hungry, and whether they lack anything else (each on its own: one who starves and
+-- freezes lacks both).
+function N.lacks(who)
+  local hungry, other = false, false
+  for _, id in ipairs(N.ALL) do
+    local v = who.needs and who.needs[id]
+    if v and v <= LOW then
+      if id == N.HUNGER then hungry = true elseif id == N.REST or N.climate() then other = true end
+    end
+  end
+  return hungry, other
+end
+
 -- A storm is on its way or blows now: everyone goes home (the game warns about a minute before).
 local warned = false
 tnx.on("weather_warning", function() warned = true end)
@@ -66,9 +79,10 @@ function N.step(ref, dt, in_bed, wearing)
   tnx.needs.add(ref, N.HEAT, t > HOT and -(t - HOT) * 0.1 * dt or t <= COOL and 1.5 * dt or 0)
 end
 
--- Freezing, too warm or soaked, or a storm: they want to be under their own roof. Clothes keep them out longer.
+-- Freezing, too warm, or a storm: they want to be under their own roof. Clothes keep them out longer. Rain alone sends nobody
+-- home (they would get nothing done in a wet week): being wet makes them colder, and the cold does.
 function N.wants_home(ref)
-  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.HEAT) or N.low(ref, N.WET) or N.storm())
+  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.HEAT) or N.storm())
 end
 
 return N

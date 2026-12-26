@@ -175,7 +175,7 @@
 		  "textures": { "side": "base:birch_log_side", "top": "base:birch_log_top", "bottom": "base:birch_log_top" } },
 		{ "id": "base:birch_planks", "sound": "wood", "category": "building", "shapes": ["slab", "stair"], "flammable": 20, "burn": 5, "hardness": 2.0, "tool": "axe", "color": "#e2d0a0", "shape": "rounded", "edges": {"style": "chamfer", "radius": 0.06},
 		  "textures": { "all": "base:planks_birch" } },
-		{ "id": "base:birch_leaves", "season": "deciduous", "sound": "leaves", "category": "natural", "tree": "leaves", "flammable": 60, "burn": 20, "hardness": 0.2, "drops": [{"item":"base:stick","chance":0.12}], "color": "#8fd36a", "shape": "rounded", "textures": {"all": "base:leaves"}, "tint": "#8fd36a", "transparent": "cutout" },
+		{ "id": "base:birch_leaves", "season": "deciduous", "sound": "leaves", "category": "natural", "tree": "leaves", "flammable": 60, "burn": 20, "hardness": 0.2, "drops": [{"item":"base:stick","chance":0.12}], "color": "#8fd36a", "shape": "rounded", "textures": {"all": "base:leaves"}, "bare_texture": "base:twigs_birch", "tint": "#8fd36a", "transparent": "cutout" },
 		{ "id": "base:pine_log", "sound": "wood", "category": "natural", "tree": "log", "flammable": 20, "burn": 4, "hardness": 2.0, "tool": "axe", "color": "#78502e", "shape": "rounded", "edges": {"style": "round", "radius": 0.25, "sharp": ["top", "bottom"]},
 		  "textures": { "side": "base:pine_log_side", "top": "base:pine_log_top", "bottom": "base:pine_log_top" } },
 		{ "id": "base:pine_planks", "sound": "wood", "category": "building", "shapes": ["slab", "stair"], "flammable": 20, "burn": 5, "hardness": 2.0, "tool": "axe", "color": "#d6aa60", "shape": "rounded", "edges": {"style": "chamfer", "radius": 0.06},

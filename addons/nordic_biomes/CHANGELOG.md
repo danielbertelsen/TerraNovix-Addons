@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.14.0
+- **Løvtrærne har egne kvister om vinteren (punkt 645 i core):** bjørk, or, osp, rogn, vier, lerk og hassel har hver sin kvisttekstur (`bare_texture`), og eika bruker basens. Teksturene er plassholdere. I en core uten punkt 645 ser trærne ut som før.
+
 ## 0.13.1
 - Planker, heller og trapper har mønster i rutenettet (punkt 643 i core): planker er en stokk, heller tre på rad og trapper en trapp av seks. Samme ingredienser og antall som før. Oppskriftslista i inventaret blir fjernet i core.
 

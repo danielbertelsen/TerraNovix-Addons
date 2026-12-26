@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.235 (2026-12-25, Greiner og løvdusker på trærne (punkt 645))
+- Trærne nær deg har greiner som vokser ut fra stammen, med dusker av løv eller nåler i stedet for løvkuber. Greinene kobler seg selv til naboblokkene, så det gjelder alle trær, også fra addons og trær du endrer på.
+- Om vinteren står løvtrærne igjen med nakne greiner og kvister i stedet for å bli usynlige. Overgangen er gradvis høst og vår, og noen trær er før andre. Snøvær legger snø på kvistene, og skogen i det fjerne får samme farge.
+- **Ny innstilling «Løv på trærne»** under Grafikk: Fyldig (standard) eller Enkelt (løvkuber som før, med kvister om vinteren).
+- **`"bare_texture": "mod:tekstur"` i blokkdefinisjonen** (egenskapen `block_bare_texture`): kvistteksturen til treslaget. Uten feltet får løvtrær `base:twigs`. Nye teksturer i base: `twigs` og `twigs_birch`.
+- Egenskaper: `block_bare_texture`.
+
 ## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
 - **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
 - Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).

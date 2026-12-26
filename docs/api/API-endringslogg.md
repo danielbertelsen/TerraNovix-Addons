@@ -4,6 +4,16 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.236 (2026-12-25, Rom som varmes raskere (punkt 640))
+- **`tnx.atmosphere.enable({ heat_capacity = 1.25 })`**: en addon kan si hvor tregt rom skifter temperatur (kJ/K per celle, 0,1 til 100000, standard 10 som før). Ber flere addons om det, gjelder det laveste. Verdensregelen `addons.atmosphere.heat_capacity` slår dem når den er satt.
+- Docs: [[docs/Atmosfære|Atmosfære]]. Test: `native/bench/atmo1_test.cpp`.
+- Egenskaper: `atmosphere_heat_capacity`.
+
+## 1.235 (2026-12-25, Klær med varme (punkt 636))
+- **Komponenttypen `tnx:clothing`** med `warmth` (0 til 40 grader) og `rain` (0 til 1, andel nedbør plagget holder ute). Enhver addon kan knytte den til egne gjenstander og andres med `set_components` eller `components.json`, og leser den med `components.get`. Motoren bruker den ikke selv ennå.
+- Docs: [[docs/Gjenstander-API|Gjenstander]] og [[docs/Komponenter|Komponenter]]. Test: `native/bench/component_test.cpp`.
+- Egenskaper: `clothing`.
+
 ## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
 - **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
 - Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).

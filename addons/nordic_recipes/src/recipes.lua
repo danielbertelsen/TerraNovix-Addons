@@ -41,9 +41,11 @@ local function show(player)
   s.page = math.max(1, math.min(s.page, pages))
   local widgets = {}
   if s.item then widgets[#widgets + 1] = { type = "item", id = "what", item = s.item, enabled = false } end
-  widgets[#widgets + 1] = { type = "button", id = "makes", text = "nordic_recipes.makes", inline = s.item ~= nil, enabled = s.item ~= nil and s.mode ~= "makes" }
-  widgets[#widgets + 1] = { type = "button", id = "uses", text = "nordic_recipes.uses", inline = true, enabled = s.item ~= nil and s.mode ~= "uses" }
-  widgets[#widgets + 1] = { type = "button", id = "favorites", text = "nordic_recipes.favorites", inline = true, enabled = s.mode ~= "favorites" }
+  if s.item then -- én knapp bytter mellom «lages» og «brukes»: tre knapper får ikke plass på én linje ved siden av inventaret
+    local other = s.mode == "makes" and "uses" or "makes"
+    widgets[#widgets + 1] = { type = "button", id = other, text = "nordic_recipes." .. other, inline = true }
+  end
+  widgets[#widgets + 1] = { type = "button", id = "favorites", text = "nordic_recipes.favorites", inline = s.item ~= nil, enabled = s.mode ~= "favorites" }
   if pages > 1 then -- over oppskriftene, så blaingen ikke rulles ut av syne
     widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
     widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }

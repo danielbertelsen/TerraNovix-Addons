@@ -1,7 +1,7 @@
 # Nordic Biomes: endringer
 
 ## 0.15.1
-- **Engtorva får kort gress nær spilleren (punkt 644 i core):** `nordic_biomes:meadow_turf` har `"cover": "base:short_grass"`. De andre biomene bruker basens gressblokk og får gresset derfra. I en core uten punkt 644 ser bakken ut som før.
+- **Engtorva får kort gress nær spilleren (punkt 644 i core):** `nordic_biomes:meadow_turf` har `"cover": "nordic_biomes:meadow_grass"`, en ny plante med kort gress malt i engtorvas egen farge, så stråene ikke skiller seg fra bakken. De andre biomene bruker basens gressblokk og får gresset derfra. I en core uten punkt 644 ser bakken ut som før.
 
 ## 0.15.0
 - **Løvtrærne har egne kvister om vinteren (punkt 645 i core):** bjørk, or, osp, rogn, vier, lerk og hassel har hver sin kvisttekstur (`bare_texture`), og eika bruker basens. Teksturene er plassholdere. I en core uten punkt 645 ser trærne ut som før.

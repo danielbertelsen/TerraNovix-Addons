@@ -161,6 +161,18 @@
       "tint": "#d3d5bb"
     },
     {
+      "id": "nordic_biomes:meadow_grass",
+      "shape": "cross",
+      "color": "#6e8241",
+      "hardness": 0.0,
+      "drops": [],
+      "textures": {
+        "all": "nordic_biomes:meadow_grass"
+      },
+      "transparent": "cutout",
+      "season": "grass"
+    },
+    {
       "id": "nordic_biomes:heather",
       "shape": "cross",
       "color": "#aa7b98",
@@ -415,7 +427,7 @@
     },
     {
       "id": "nordic_biomes:meadow_turf",
-      "cover": "base:short_grass",
+      "cover": "nordic_biomes:meadow_grass",
       "shape": "rounded",
       "color": "#779353",
       "hardness": 0.65,

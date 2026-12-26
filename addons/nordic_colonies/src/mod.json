@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_colonies",
   "name": "Nordic Colonies",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
   "api": "1.213",
   "category": "gameplay",

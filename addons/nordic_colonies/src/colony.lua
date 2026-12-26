@@ -6,9 +6,38 @@ local RADIUS, DOWN, UP = 32, 16, 48 -- the land: blocks from the town hall to ea
 
 local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
 
-function C.save(c)
-  local r = tnx.data.set("colony:" .. c.id, c)
-  if r and r.ok == false then print("nordic_colonies: colony " .. c.id .. " was not saved: " .. tostring(r.reason)) end -- or it is lost in the next load without a word
+-- One saved value holds 32 KiB, and 200 citizens are more than that: the colony is saved without its people, and the people in
+-- parts of PART under their own keys.
+local PART = 16
+local told = {} -- colony id -> the reason the owner was last told of
+
+local function set(c, key, value)
+  local r = tnx.data.set(key, value)
+  if not r or r.ok ~= false then return true end
+  print("nordic_colonies: ERROR colony " .. c.id .. " was not saved (" .. key .. "): " .. tostring(r.reason))
+  if told[c.id] ~= r.reason then -- or it is lost in the next load without a word
+    told[c.id] = r.reason
+    tnx.players.message(c.owner, M .. "save_failed", { reason = tostring(r.reason) })
+  end
+  return false
+end
+
+-- `i`: only the part with citizen number `i` in the list (their sack or needs changed); without it everything.
+function C.save(c, i)
+  local parts = math.ceil(#c.people / PART)
+  for p = i and math.ceil(i / PART) or 1, i and math.ceil(i / PART) or parts do
+    local part = {}
+    for n = (p - 1) * PART + 1, math.min(p * PART, #c.people) do part[#part + 1] = c.people[n] end
+    set(c, "people:" .. c.id .. ":" .. p, part)
+  end
+  if i then return end
+  for p = parts + 1, c.parts or 0 do tnx.data.remove("people:" .. c.id .. ":" .. p) end -- fewer people than last time
+  local head = {}
+  for k, v in pairs(c) do
+    if k ~= "people" then head[k] = v end
+  end
+  head.parts = parts
+  if set(c, "colony:" .. c.id, head) then c.parts, told[c.id] = parts, nil end
 end
 
 function C.load()
@@ -17,6 +46,9 @@ function C.load()
     local c = k:sub(1, 7) == "colony:" and tnx.data.get(k)
     if c then
       c.beds, c.chests, c.people, c.buildings, c.machines = c.beds or {}, c.chests or {}, c.people or {}, c.buildings or {}, c.machines or {}
+      for p = 1, c.parts or 0 do
+        for _, who in ipairs(tnx.data.get("people:" .. c.id .. ":" .. p) or {}) do c.people[#c.people + 1] = who end
+      end
       all[c.id] = c
     end
   end
@@ -76,6 +108,7 @@ local function remove(c)
   if c.area then tnx.areas.remove(c.area) end
   all[c.id] = nil
   tnx.data.remove("colony:" .. c.id)
+  for p = 1, c.parts or 0 do tnx.data.remove("people:" .. c.id .. ":" .. p) end
   tnx.players.message(c.owner, M .. "removed")
 end
 

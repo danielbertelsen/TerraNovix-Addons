@@ -2,9 +2,9 @@
   "format": 1,
   "id": "nordic_circuits",
   "name": "Nordic Circuits",
-  "version": "0.4.2",
-  "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, and a dispenser.",
-  "api": "1.197",
+  "version": "0.7.0",
+  "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
+  "api": "1.217",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",
@@ -12,7 +12,8 @@
     "base"
   ],
   "optional_depends": [
-    "nordic_farming"
+    "nordic_farming",
+    "nordic_power"
   ],
   "requires": [
     "face_wires",
@@ -28,10 +29,24 @@
     "signal_bundles",
     "block_turn_up_down",
     "turned_boxes",
-    "wire_lit"
+    "wire_lit",
+    "plc",
+    "bus",
+    "io_catalog",
+    "signal_faces",
+    "ui_lists",
+    "ui_text_lines",
+    "ui_nodes",
+    "fx_screen_shapes",
+    "wireless",
+    "wireless_bus",
+    "grid_converters",
+    "addon_data",
+    "areas"
   ],
   "permissions": [
     "world.edit",
-    "players.items"
+    "players.items",
+    "data.store"
   ]
 }

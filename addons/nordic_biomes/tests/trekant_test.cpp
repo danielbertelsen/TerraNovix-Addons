@@ -4,7 +4,7 @@
 // Skriver trekanter per chunk (nivå 0, 1 og 2) og ms per chunk (generering og mesh) i eikeskog, granskog og et snitt av land.
 #include "verden.h"
 
-#include "core/mesher.h"
+#include "core/mesh/mesher.h"
 
 #include <chrono>
 #include <thread>

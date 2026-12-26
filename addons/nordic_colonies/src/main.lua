@@ -8,8 +8,11 @@ tnx.register_extension_point({ id = "nordic_colonies:building", description = "A
   fields = { levels = "table", name_key = "string?", front = "number?" } })
 tnx.register_extension_point({ id = "nordic_colonies:food", description = "An item citizens eat, and how much it fills (0 to 100)",
   fields = { item = "string", food = "number" } })
-tnx.register_extension_point({ id = "nordic_colonies:clothing", description = "An item citizens wear, and how many degrees it warms",
-  fields = { item = "string", warmth = "number" } })
+
+-- Rooms: a house with a bed is a room the game follows, so it is warmer inside by a stove and nobody is rained on there.
+-- Only rooms round beds are looked for (anchors), so a builder at work does not make the game search the whole site.
+tnx.atmosphere.enable()
+tnx.register_room_anchor({ block = "base:bed", side = "self", variants = true })
 
 local colony = require("colony")
 local citizens = require("citizens")

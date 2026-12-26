@@ -4,6 +4,7 @@ local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
 local needs = require("needs")
+local clothes = require("clothes")
 local buildings = require("buildings")
 local work = require("work")
 local Z = {}
@@ -44,6 +45,15 @@ end
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
 local function bed_of(c, i) return colony.place(c.beds[i]) end
+
+local function chests(c) -- where the chests of the colony stand, as whole blocks
+  local out = {}
+  for _, key in ipairs(c.chests) do
+    local at = colony.place(key)
+    out[#out + 1] = { x = math.floor(at.x), y = at.y, z = math.floor(at.z) }
+  end
+  return out
+end
 
 -- The first chest on the land with something to eat: { at, x, y, z, item, food }, or nil.
 local function larder(c)
@@ -157,7 +167,12 @@ local function tick()
           end
           local bed = bed_of(c, i)
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
-          needs.step(ref, n, TICK, in_bed and (night or needs.low(ref, needs.REST)))
+          if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
+            for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
+              if needs.low(ref, need) and clothes.dress(who, kind, chests(c), c.owner) then colony.save(c) end
+            end
+          end
+          needs.step(ref, TICK, in_bed and (night or needs.low(ref, needs.REST)), clothes.wearing(who))
           needs.keep(ref, who)
           local state = "out"
           if needs.low(ref, needs.HUNGER) then -- food first, then a roof, then the day

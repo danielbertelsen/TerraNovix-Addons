@@ -9,6 +9,12 @@
         "townhall": "Rådhus"
       }
     },
+    "item": {
+      "nordic_colonies": {
+        "wool_coat": "Ullkofte",
+        "rain_cape": "Regnslag"
+      }
+    },
     "mod": {
       "nordic_colonies": {
         "area": "Koloni",

@@ -4,6 +4,136 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.242 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
+- **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
+- **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.
+- **`modify_block(id, { heat = 2 })`:** en addon kan sette varme på basens og andres blokker.
+- Søket etter varme blokker hopper over like rader og er 1,5 til 3 ganger raskere.
+- Docs: [[docs/Miljo|Miljø]]. Tester: `native/bench/heat_outdoor_test.cpp`, `atmo1_test.cpp`, `modify_test.cpp`, `game/tools/test_atmosphere.gd`.
+- Egenskaper: `modify_block_heat`.
+
+## 1.241 (2026-12-26, Følt temperatur per person (punkt 637))
+- **`tnx.climate.felt(who)`**: temperaturen en spiller, et dyr eller en NPC kjenner, med lufta der de er (rom og bål), vinden, egen væte og klærne de har på seg (`tnx:clothing`). Motoren holder væten per person: den stiger i regn og vann og synker i opphold, fortest i varmen.
+- **`tnx.climate.set_wetness(who, 0..1)`** setter væten.
+- Spillet selv gjør ingenting med tallet. Nordic Survival og Nordic Colonies bruker det.
+- Docs: [[docs/Miljo|Miljø]]. Test: `native/bench/felt_test.cpp`.
+- Egenskaper: `climate_felt`.
+
+## 1.240 (2026-12-25, Snøfokk og egne vindvirkninger (punkt 641, del 3))
+- **Snøfokk** kommer av seg selv i sterk vind der det er vinter og kaldt, også fra klar himmel (`base:snow_drift`, fra 8 m/s og på fullt fra 20).
+- **`tnx.register_wind_effect`:** en addon bestemmer hvordan det vinden river med seg ser ut (farge, partikler, tåke, lys, lyd), og biomet tar det i bruk med `wind_effects` i `register_climate`. `base:sand` og `base:snow_drift` kan også endres.
+- **Innstillingen Partikler** (av, få, mange) gjelder nå også regn, snø, sand og snøfokk.
+- **Rettet:** årstidsprofiler og biomfarger fra addons (`register_season_profile`, `register_biome_color`) nådde ikke fram til været i spillet.
+- Docs: [[docs/Vær|Vær]]. Tester: `native/bench/weather_test.cpp`, `mod_test.cpp`, `game/tools/test_weather_fx.gd`.
+- Egenskaper: `wind_effects`.
+
+## 1.239 (2026-12-25, Enklere vær som følger biom og årstid (punkt 641, del 1))
+- **Fire værtyper:** `base:clear`, `base:cloudy`, `base:precipitation` og `base:storm`. Hver verden har ett vær, og hvert sted tolker det: temperaturen avgjør regn, sludd eller snø, og biomet avgjør hvor mye det faller og hva vinden gjør. **Brudd:** `base:rain`, `base:thunder`, `base:snow`, `base:fog` og `base:sandstorm` finnes ikke lenger, og `precip` i `register_weather` er bare `"rain"` eller `"none"`.
+- **Vind i m/s** med eget liv, uavhengig av himmelen: storm er 20–30, og det kan blåse hardt fra klar himmel. `wind.set` tar `speed`. **Brudd:** `wind.get().speed` er ekte m/s (var styrken ganger 8).
+- **`register_climate`** får `precipitation` (0–1,5), `wind` (0–3) og `wind_effects` (`{ { id = "base:sand", from = 10, full = 20 } }`). **Brudd:** listen `weather` åpner bare for vær fra addons. Basens fire kommer overalt.
+- **Årstidene glir** mellom midten av hver årstid i stedet for å hoppe ved midnatt, så senhøsten går fra regn via sludd til snø.
+- `climate.at().wet` er sant bare der det faller regn eller sludd, ikke i snø eller i en ørken.
+- Været velges og temperaturen regnes i C++ (`weather_sim.cpp`, `climate_model.h`), på ett sted for spillet og addonene.
+- Docs: [[docs/Vær|Vær]], [[docs/Miljo|Miljø]]. Tester: `native/bench/weather_test.cpp`, `game/tools/test_weather.gd`, `test_weather_fx.gd`, `test_environment.gd`.
+- Egenskaper: `weather_types`, `climate_wind`, `climate_precipitation`.
+
+## 1.238 (2026-12-25, Effektiv temperatur, le og stormvarsel (punkt 641, del 2))
+- **`climate.at` gir `effective_temperature`:** temperaturen på stedet, også i et rom eller ved et bål, justert for vinden og nedbøren der (vindkjøling med ekte formel, og inntil 25 % mer varmetap i regn). I tillegg `wind_speed` (m/s), `precipitation`, `precipitation_amount` og `wind_effects`.
+- **Le bak vegger:** en vegg eller skråning på vindsiden gir le, ikke bare et tak. Det gjelder også `wind.at` og varmen fra blokker ute. Under bakken og i et rom er det vindstille.
+- **`climate.at_many(list)`:** mange steder i ett kall.
+- **Stormvarsel:** hendelsen `weather_warning` kommer omtrent ett minutt før en storm, og `weather.get` har `remaining` og `next`.
+- **Kommandoen `/climate`** viser tallene der du står.
+- **Brudd:** `climate.at().wet` er `false` under tak og under bakken.
+- For C++: `ModApi::climate_here` og `effective_temperature` (`place_climate.h`).
+- Docs: [[docs/Miljo|Miljø]], [[docs/Vær|Vær]]. Tester: `native/bench/environment_test.cpp`, `weather_test.cpp`, `game/tools/test_environment.gd`.
+- Egenskaper: `effective_temperature`, `climate_at_many`, `weather_warning`.
+
+## 1.237 (2026-12-25, En byggmester med full sekk står ikke lenger fast (retting til punkt 598))
+- **Feilen:** en oppgradering river først, så sekken (16 plasser) ble full av det som ble revet. Det den hentet fikk ikke plass og gikk tapt, bygget sto, og `npc_needs_material` ble sendt mange ganger i sekundet.
+- **Legger fra seg først:** ved lageret legger arbeideren fra seg det resten av planen ikke bruker, før den henter. `npc_needs_material` har fått `needed` (det resten av planen bruker i alt).
+- **Tar aldri mer enn det er plass til:** resten blir i lageret. Det sekken ikke har plass til når noe rives, graves eller gis (`npcs.give`), slippes på bakken ved NPC-en i stedet for å forsvinne.
+- **Spør høyst hvert tiende sekund** for samme blokk.
+- **Hoppede blokker prøves igjen:** et steg som ble gitt opp fordi noen sto i veien eller NPC-en ikke nådde fram, prøves én gang til, sist i planen. Først da meldes `npc_step_failed`. Blokker som alt står, går NPC-en ikke bort til.
+- **Full sekk ved riving:** når det som rives ikke lenger får plass, går NPC-en til nærmeste lager og legger fra seg det bygget ikke trenger (`npc_needs_material` med `full = true`). Flere slag hentet på samme tur telles nå riktig mot plassen i sekken.
+- **Står selv i veien:** NPC-en går til et sted ved siden av cella der det går an å stå. Et byggeoppdrag begynner når NPC-en er innen `reach` (høyst 16) fra ankeret, ikke bare 3,5.
+- **Fundament som alt er fast**, går NPC-en ikke bort til: et bygg som tas opp igjen etter en pause, kommer raskt dit det slapp.
+- **Hopper mot en vegg:** står NPC-en stille i to sekunder på vei til en blokk, ber den om en rute rundt i stedet for å hoppe på stedet til tiden går ut.
+- Test: `native/bench/jobs_test.cpp` (full sekk under oppgradering).
+
+## 1.236 (2026-12-25, Rom som varmes raskere (punkt 640))
+- **`tnx.atmosphere.enable({ heat_capacity = 1.25 })`**: en addon kan si hvor tregt rom skifter temperatur (kJ/K per celle, 0,1 til 100000, standard 10 som før). Ber flere addons om det, gjelder det laveste. Verdensregelen `addons.atmosphere.heat_capacity` slår dem når den er satt.
+- Docs: [[docs/Atmosfære|Atmosfære]]. Test: `native/bench/atmo1_test.cpp`.
+- Egenskaper: `atmosphere_heat_capacity`.
+
+## 1.235 (2026-12-25, Klær med varme (punkt 636))
+- **Komponenttypen `tnx:clothing`** med `warmth` (0 til 40 grader) og `rain` (0 til 1, andel nedbør plagget holder ute). Enhver addon kan knytte den til egne gjenstander og andres med `set_components` eller `components.json`, og leser den med `components.get`. Motoren bruker den ikke selv ennå.
+- Docs: [[docs/Gjenstander-API|Gjenstander]] og [[docs/Komponenter|Komponenter]]. Test: `native/bench/component_test.cpp`.
+- Egenskaper: `clothing`.
+
+## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
+- **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
+- Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).
+- Docs: [[docs/Endre-innhold|Endre innhold]]. Test: `game/tools/test_content_changes.gd`.
+- Egenskaper: `catalog_drops`.
+
+## 1.233 (2026-12-25, Legg inn oppskriften, fritt oppsett og «brukes i» gjennom merkelapp (punkt 630))
+- **`tnx.ui.fill_recipe(player, recipe)`**: legger ingrediensene til en oppskrift i spillerens rutenett for håndverk, fra inventaret hans. Det som lå der går tilbake først, og ruter han mangler noe til blir tomme. Rutenettet ligger hos spilleren, så serveren sjekker oppskriften og sender beskjeden.
+- **`layout = "free"`** i elementet `recipe`: hver plass har `x` og `y`, og `arrow = { x, y }` sier hvor pilen står. Slik kan en oppskrift vises med samme oppsett som maskinens eget vindu. På en smal plass krympes oppsettet.
+- **`production.recipes({ uses = vare })`** finner også oppskrifter som tar varen gjennom en `#merkelapp`.
+- Femte del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Tester: `game/tools/test_fill_recipe.gd`, `native/bench/tools_test.cpp`, `native/bench/ui_recipe_test.cpp`, `native/bench/machine_tags_test.cpp`.
+- Egenskaper: `ui_fill_recipe`, `ui_recipe_free`.
+
+## 1.232 (2026-12-25, Kjøretøy av det som henger sammen (punkt 634))
+- **`subgrids.assemble_connected(x, y, z, { stop, tag, check })`** gjør blokkene som henger sammen med én blokk til et kjøretøy, så spilleren kan bygge en båt fritt. Den stopper ved luft, væske og blokkene i `stop`.
+- `check = true` ser bare etter: størrelse, vekt, tørre rom, hvor høyt vannet renner inn, og hvor dypt båten blir liggende (eller at den synker).
+- Vannet lukker seg der båten lå, også i rommene, og ei elv får elveblokkene sine tilbake.
+- Treblokker (`sound: "wood"`) uten egen `density` veier nå 600 kg per m3, ikke 1500, så en båt av planker flyter.
+- Test: `native/bench/subgrid_connect_test.cpp`.
+- Egenskaper: `connected_hull`.
+
+## 1.231 (2026-12-25, Elvestrøm tar med seg båter (punkt 633))
+- En kropp (`subgrids.body`) som ligger i rennende væske, driver med den: motstanden regnes mot farten vannet har, ikke mot stille vann. En elv tar båten med ca. 1 blokk i sekundet.
+- **`subgrids.body(id, { current = false })`** slår det av, for en fortøyd båt. Lagres med kjøretøyet.
+- Bare strømmen i overflata teller. De svake strømmene under en stille sjø flytter ikke båter.
+- Nye sjekker i `test_vehicle_blocks.gd` viser at halvblokker og tynne vegger om bord har sin egen form når man går (punkt 632, løst i punkt 552).
+- Test: `native/bench/subgrid_body_test.cpp`.
+- Egenskaper: `water_current`.
+
+## 1.230 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
+- **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
+- Plassene har gjenstanden under musa, så taster med `context = "item"` (punkt 627) virker på dem.
+- `recipes.get` og `recipes.list` gir `station_block`, blokka som er stasjonen (`base:crafting_table` for `base:workbench`), så en viser får bilde av stasjonen også for stasjoner fra addons.
+- Sidepaneler (punkt 626) blir aldri bredere enn plassen: linjer brytes, og for høyt innhold blar. Rettet etter PC-test: panelet til venstre dekket inventaret i kreativ.
+- Punkt 628 (felles oppskriftsregister) trengs ikke: oppslagene finnes allerede, og en egen oppskriftstype er bare data i dette elementet.
+- Fjerde del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_recipe_test.cpp`, `game/tools/test_addon_recipe.gd`.
+- Egenskaper: `ui_recipe`.
+
+## 1.229 (2026-12-25, Taster over gjenstander (punkt 627))
+- **`context = "item"`** i `tnx.register_key`: tasten virker når en meny er åpen og musa er over en gjenstand (inventaret, kister, katalogen, plasser i addon-vinduer), og `key_pressed` får `item`. Serveren sjekker at gjenstanden finnes.
+- Tredje del av oppskriftsvinduet (punkt 623). Docs: [[docs/Taster-fra-addons|Taster fra addons]]. Tester: `native/bench/ui_window_test.cpp`, `game/tools/test_addon_window.gd`.
+- Egenskaper: `key_item_context`.
+
+## 1.228 (2026-12-25, Sidepaneler ved inventaret og alle menyer (punkt 626))
+- **`dock = true`** i `ui.open` (med `side = "left"` eller `"right"`): vinduet er et sidepanel som vises ved siden av inventaret, kister, ovnen, benken og alle addon-vinduer, og fyller plassen ut til skjermkanten i hele høyden. Det holder ikke på kontrollene, lukkes ikke med Esc og blir stående når spilleren dør.
+- En katalog med `rows = 0` fyller høyden, og valgene og sideteksten i katalogen krymper i et smalt panel.
+- Andre del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `game/tools/test_addon_dock.gd`, `native/bench/ui_catalog_test.cpp`.
+- Egenskaper: `ui_dock`.
+
+## 1.227 (2026-12-25, Katalog-element i vinduer (punkt 625))
+- **`{ type = "catalog", id = ... }`** i `ui.open`: alle gjenstandene i spillet i et rutenett med søk (navn, id, `@addon`, `#merkelapp`) og valg av addon og kategori. Spillet fyller det selv, så addonen sender bare `columns`, `rows` (0 = det som får plass), `cell`, `search` og `filters`. Et klikk gir `ui_action` med `item`, `right` og `shift`.
+- Søket ligger i C++ (`ItemSearch`) og rutenettet tegner bare siden som vises. Nye ikoner lages høyst 3 ms per bilde.
+- Første del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_catalog_test.cpp`, `game/tools/test_addon_catalog.gd`.
+- Egenskaper: `ui_catalog`.
+
+## 1.226 (2026-12-25, Grafikkpakke 2: grønn li, dis i dalene, snøgrense, glans og vann uten striper (punkt 610))
+- **`"gloss": 0..1` i blokkdefinisjonen** (egenskapen `block_gloss`): hvor blank flaten er (0 = matt som før, 1 = blank). I base: is, glass, obsidian, skifer og snø. Uten feltet er blokken som før.
+- **Grønn li:** fra LOD 1 ser sidene på gressblokker ut som toppen, så en li ikke blir stripete av de brune sidene.
+- **Dis i dalene** (`mist` i `himmel.json`): lav dis som tetner med avstanden, i blokkene, det fjerne landet og vannet. Følger innstillingen Avstandståke (0 = av).
+- **Jevn snøgrense:** fra LOD 2 tar celler med blandet overflate fargen til flertallet rundt seg, så fjellene ikke er prikkete.
+- **Vann uten striper:** bølger som er kortere enn et par piksler tas ut, så vann sett flatt ikke flimrer i vannrette striper.
+- Nettpakkene er uendret. Se `docs/Lys-og-himmel.md`.
+- Egenskaper: `block_gloss`.
+
 ## 1.225 (2026-12-25, Basens merkelapper i blokkfiltre og språknøkler som argument (punkt 615 og 614))
 - **Rettet:** `#base:logs` og andre merkelapper fra basen i `world.scan` (`blocks`), `world.raycast` (`ignore`, `only`), `projectiles.spawn` og `subgrids.drive_to` (`roads`) traff ingenting. De slås nå opp på samme måte som `world.has_tag`.
 - **`args` kan være språknøkler** i `players.message`, HUD-elementer, vinduer (også listerader, faner og tegneflaten), skjermer på blokker og `mobs.set_label`: verdien vises på spillerens språk. En tekst som ikke er en nøkkel, vises som den er.

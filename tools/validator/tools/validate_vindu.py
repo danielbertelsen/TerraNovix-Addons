@@ -1,4 +1,4 @@
-"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, `canvas` og `lines`/`mono` fra 1.135, `nodes` fra punkt 592, docs/Vinduer-fra-addons.md).
+"""Addon-validatoren: vinduer fra addons (ui.*, API 1.36, `map` fra 1.42, `tabs` og `list` fra 1.53, `slots` fra 1.74, `image` og `inventory` fra 1.77, `machine` på slots fra 1.100, `graph` og `quick` fra 1.117, `canvas` og `lines`/`mono` fra 1.135, `nodes` fra punkt 592, `catalog` fra punkt 625, docs/Vinduer-fra-addons.md).
 Brukes av validate_addon.py.
 
 - U01 (feil): et element i en `widgets = { ... }`-liste har en feil som kan ses i koden: ukjent `type`, ukjent felt, et felt
@@ -11,7 +11,7 @@ import re
 
 from validate_skjema import FARGE, _linje, _tabell, _toppfelt
 
-TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas", "nodes"}
+TYPER = {"label", "button", "toggle", "slider", "choice", "text", "item", "map", "tabs", "list", "slots", "image", "graph", "canvas", "nodes", "catalog", "recipe"}
 FELLES = {"type", "id", "text", "args", "inline", "tab"}
 FELT = {"toggle", "slider", "choice", "text", "tabs", "list", "nodes"}  # kan ha notify
 EGNE = {
@@ -30,6 +30,8 @@ EGNE = {
     "graph": {"series", "min", "max", "height"},
     "canvas": {"width", "height", "background", "shapes", "press", "drag"},
     "nodes": {"kinds", "types", "value", "height", "max_nodes", "notify"},
+    "catalog": {"columns", "rows", "cell", "search", "filters"},
+    "recipe": {"layout", "columns", "inputs", "outputs", "station", "time"},
 }
 ID = re.compile(r"[a-z0-9_]{1,32}")
 

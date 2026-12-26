@@ -29,17 +29,21 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
+## Ly og rom
+Innbyggerne går hjem når de fryser, er for varme eller gjennomvåte, og når spillet varsler storm (omtrent ett minutt før). Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Et hus med seng er et rom spillet følger (senga er anker), så det er varmere inne ved en ovn. Bare rom rundt senger letes opp, så en byggmester i arbeid setter ikke i gang leting over hele tomta.
+
 ## For andre addons
-En addon kan gi kolonien arbeidsplasser, bygg, mat og klær uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
+En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.
 
 | Register | Felt |
 |---|---|
 | `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
 | `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
 | `nordic_colonies:food` | `item`, `food` (0 til 100) |
-| `nordic_colonies:clothing` | `item`, `warmth` (grader) |
 
-Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0. Klær brukes ikke ennå.
+Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0.
+
+**Klær** trenger ikke noe register (fra 0.5.0): en gjenstand med komponenten `tnx:clothing` (`warmth` i grader, `rain` fra 0 til 1) som ligger i ei kiste på koloniens land, tas i bruk av en innbygger som fryser eller er gjennomvåt. Hver innbygger har høyst ett varmt plagg og ett mot regn, og bytter til et bedre når det finnes. Colonies har selv ullkofte og regnslag. Registeret `nordic_colonies:clothing` er borte.
 
 Eksempel, en knuser som budet skal betjene (i knuser-addonen, med `"optional_depends": ["nordic_colonies"]`):
 ```lua

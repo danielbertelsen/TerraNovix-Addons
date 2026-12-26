@@ -8,6 +8,7 @@ end
 tnx.on("block_changed", function(e)
   if e.new == "base:glass" then each("hunger", 10) end
   if e.new == "base:sand" then cold = true elseif e.old == "base:sand" then cold = false end
+  if e.new == "base:gravel" and e.player ~= nil then tnx.weather.set("base:storm") elseif e.old == "base:gravel" and e.new == "base:air" then tnx.weather.set("base:clear") end
 end)
 tnx.on("world_started", function() tnx.timers.every(1, "nc_hook:cold") end)
 tnx.on("timer", function(e) if e.name == "nc_hook:cold" and cold then each("cold", 5) end end)
@@ -66,4 +67,9 @@ for _, ev in ipairs({ "npc_arrived", "npc_stuck", "npc_waiting", "npc_build_star
 end
 tnx.on("npc_step_failed", function(e)
   for _, n in ipairs(tnx.npcs.list()) do print("nc_hook:   who " .. n.id .. " " .. n.x .. "," .. n.y .. "," .. n.z .. " " .. tostring(n.state)) end
+end)
+tnx.on("job_done", function() -- what the search for rooms costs while a builder builds
+  local l = tnx.rooms.limits() or {}
+  print("nc_hook: rooms " .. #(tnx.rooms.list() or {}) .. " detect " .. tostring(l.detect) .. " scans " .. tostring(l.scans) .. " scan_ms_max " .. tostring(l.scan_ms_max)
+    .. " scan_ms_avg " .. tostring(l.scan_ms_avg) .. " step_ms_max " .. tostring(l.step_ms_max))
 end)

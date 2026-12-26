@@ -5,7 +5,7 @@ local N = {}
 N.HUNGER, N.REST, N.COLD, N.HEAT, N.WET = P .. "hunger", P .. "rest", P .. "cold", P .. "heat", P .. "wet"
 N.ALL = { N.HUNGER, N.REST, N.COLD, N.HEAT, N.WET }
 local LOW = 30
-local FREEZING, MILD, HOT, COOL = 5, 10, 28, 24 -- degrees: colder than the first chills, warmer than the second warms again; the same for heat
+local FREEZING, MILD, HOT, COOL = 5, 10, 28, 24 -- degrees they feel: colder than the first chills, warmer than the second warms again; the same for heat
 
 tnx.register_need({ id = N.HUNGER, decay = 0.06, low = LOW, name_key = "mod.nordic_colonies.need.hunger" }) -- hungry after about twenty minutes
 tnx.register_need({ id = N.REST, decay = 0.04, low = LOW, name_key = "mod.nordic_colonies.need.rest" })
@@ -43,23 +43,32 @@ function N.worst(who)
   return worst and worst:sub(#P + 1)
 end
 
--- One tick (`dt` seconds) of weather and sleep for a figure at x, y, z. `in_bed`: at the bed at night.
-function N.step(ref, n, dt, in_bed)
+-- A storm is on its way or blows now: everyone goes home (the game warns about a minute before).
+local warned = false
+tnx.on("weather_warning", function() warned = true end)
+function N.storm()
+  local w = tnx.weather.get()
+  local on = w and w.type == "base:storm"
+  if on then warned = false end
+  return on or warned
+end
+
+-- One tick (`dt` seconds) of weather and sleep for a figure. `in_bed`: at the bed at night. `wearing`: the clothes they have on.
+-- The game knows what they feel (climate.felt): the air where they stand (also in a room), the wind, how wet they are, their clothes.
+function N.step(ref, dt, in_bed, wearing)
   if in_bed then tnx.needs.add(ref, N.REST, 0.5 * dt) end
   if not N.climate() then return end
-  local k = tnx.climate.at(math.floor(n.x), math.floor(n.y), math.floor(n.z))
-  if not k then return end
-  local t = k.temperature
-  local soaked = (tnx.needs.get(ref, N.WET) or 100) < 50
-  tnx.needs.add(ref, N.WET, (k.wet and not k.sheltered) and -2 * dt or (t > 15 and 2 or 1) * dt)
-  tnx.needs.add(ref, N.COLD, t < FREEZING and -(FREEZING - t) * 0.08 * (soaked and 2 or 1) * dt or t >= MILD and 1.5 * dt or 0)
+  local f = tnx.climate.felt(ref, { wearing = wearing })
+  if not f then return end
+  local t = f.temperature
+  tnx.needs.set(ref, N.WET, 100 - 100 * (f.wetness or 0))
+  tnx.needs.add(ref, N.COLD, t < FREEZING and -(FREEZING - t) * 0.08 * dt or t >= MILD and 1.5 * dt or 0)
   tnx.needs.add(ref, N.HEAT, t > HOT and -(t - HOT) * 0.1 * dt or t <= COOL and 1.5 * dt or 0)
 end
 
--- Freezing or too warm: they want to be under their own roof. Wet alone does not send them home (nobody would work in rain),
--- but a soaked citizen freezes twice as fast.
+-- Freezing, too warm or soaked, or a storm: they want to be under their own roof. Clothes keep them out longer.
 function N.wants_home(ref)
-  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.HEAT))
+  return N.climate() and (N.low(ref, N.COLD) or N.low(ref, N.HEAT) or N.low(ref, N.WET) or N.storm())
 end
 
 return N

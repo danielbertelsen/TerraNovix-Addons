@@ -9,6 +9,12 @@
         "townhall": "Town hall"
       }
     },
+    "item": {
+      "nordic_colonies": {
+        "wool_coat": "Wool coat",
+        "rain_cape": "Rain cape"
+      }
+    },
     "mod": {
       "nordic_colonies": {
         "area": "Colony",

@@ -89,12 +89,20 @@ func _start() -> void:
 	var home := func() -> bool:
 		return _people().all(func(n) -> bool: return beds.any(func(b: Vector3) -> bool: return n["mob"].body.pos.distance_to(b) < 3.0))
 	main.player.block_used.emit(P + "townhall", o, "", 0) # the window again: now with the needs in the list
+	q.handle({ "op": "containers_insert", "x": chest.x, "y": chest.y, "z": chest.z, "item": P + "wool_coat", "count": 2 })
+	var coats := func() -> int: return int(q.handle({ "op": "containers_count", "x": chest.x, "y": chest.y, "z": chest.z, "item": P + "wool_coat" }).get("count", -1))
+	check("ullkoftene ligger i kista", coats.call() == 2)
 	world.set_block(o + Vector3i(0, 0, 7), world.find_block("base:sand")) # the hook: everyone is cold while it lies there
 	check("kalde innbyggere går hjem midt på dagen", await _until(home, 90.0))
+	check("de som fryser tar hver sin ullkofte fra kista", await _until(func() -> bool: return coats.call() == 0, 40.0))
 	_window().close_all()
 	main.player.ui_open = false
 	world.set_block(o + Vector3i(0, 0, 7), 0)
 	check("varme igjen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
+	world.set_block(o + Vector3i(0, 0, 8), world.find_block("base:gravel")) # the hook: a storm while it lies there
+	check("i storm går de hjem", await _until(home, 90.0))
+	world.set_block(o + Vector3i(0, 0, 8), 0)
+	check("etter stormen går de ut", await _until(func() -> bool: return not home.call(), 120.0))
 	main._host.set_hour(22.5)
 	check("om natta går de til sengene", await _until(home, 90.0))
 	world.set_block(o, 0)

@@ -5,7 +5,8 @@ local THIRST = "nordic_survival:thirst"
 local SICK = "nordic_survival:sick"
 local DRY = "nordic_survival:dehydration"
 local TEXT = "mod.nordic_survival."
-local SKIN, RAW, BOILED = "nordic_survival:waterskin", "nordic_survival:waterskin_water", "nordic_survival:waterskin_boiled"
+local SKIN, RAW, BOILED, TEA = "nordic_survival:waterskin", "nordic_survival:waterskin_water", "nordic_survival:waterskin_boiled", "nordic_survival:herb_tea"
+local COOLS = 15 -- det du drikker, tar litt av heten
 local MINUTES = { easy = 40, normal = 20, hard = 40 / 3 } -- fra full til tom
 local LOW = 25
 local SKIN_DRINK = 60 -- en flaske
@@ -31,6 +32,7 @@ body.steps[#body.steps + 1] = function(p, alive)
     return
   end
   local speed = tnx.effects.has({ player = id }, SICK) and 2 or 1 -- vondt i magen: dobbelt så tørst
+  if body.hot[id] then speed = speed * 2 end
   local value = tnx.needs.set(ref(id), THIRST, (tnx.needs.get(ref(id), THIRST) or 100) - speed * 100 / (MINUTES[body.level()] * 60))
   local key = math.floor(value + 0.5)
   if shown[id] ~= key then
@@ -45,6 +47,7 @@ local function drink(id, amount, raw)
   if not on or busy[id] or (tnx.needs.get(ref(id), THIRST) or 100) > 98 then return false end
   busy[id] = true
   tnx.needs.add(ref(id), THIRST, amount)
+  if body.hot[id] then tnx.needs.add(ref(id), "nordic_survival:cool", COOLS) end
   if raw and math.random() < SICK_CHANCE then
     tnx.effects.apply({ player = id }, SICK)
     tnx.players.message(id, TEXT .. "sick")
@@ -73,6 +76,12 @@ end
 tnx.on("item_used", function(e)
   if e.item == RAW or e.item == BOILED then
     empty_skin(e.player, e.item)
+  elseif e.item == TEA and not busy[e.player] and tnx.inventory.count(e.player, TEA) > 0 then -- virker også når tørsten er av
+    if not drink(e.player, SKIN_DRINK) then busy[e.player] = true end
+    tnx.needs.add(ref(e.player), "nordic_survival:warmth", 20)
+    tnx.effects.remove({ player = e.player }, SICK)
+    tnx.inventory.take(e.player, TEA, 1)
+    tnx.inventory.give(e.player, SKIN, 1)
   elseif e.item == SKIN and not busy[e.player] and aims_at_water(e.player) then
     busy[e.player] = true
     tnx.inventory.take(e.player, SKIN, 1)

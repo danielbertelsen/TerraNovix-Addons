@@ -35,6 +35,15 @@
     "setting.thirst.description": "You have to drink. Boiled water is safe, water straight from a lake sometimes is not.",
     "setting.varied_food.label": "Varied food",
     "setting.varied_food.description": "The same food again and again fills you less, and a varied diet heals you faster.",
-    "death.cause.nordic_survival:dehydration": "You died of thirst"
+    "death.cause.nordic_survival:dehydration": "You died of thirst",
+    "mod.nordic_survival.cool": "Cool",
+    "mod.nordic_survival.hud.heat": "Overheated",
+    "mod.nordic_survival.slept_cold": "You slept badly in the cold, and wake up chilled and tired.",
+    "item.nordic_survival.bandage": "Bandage",
+    "item.nordic_survival.herb_bandage": "Herb bandage",
+    "item.nordic_survival.herb_tea": "Herb tea",
+    "setting.heat.label": "Heatstroke",
+    "setting.heat.description": "You overheat in strong heat, and in thick clothes in summer.",
+    "death.cause.nordic_survival:heatstroke": "You died of heatstroke"
   }
 }

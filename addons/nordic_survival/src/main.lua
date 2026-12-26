@@ -1,7 +1,10 @@
--- Nordic Survival: kulde, tørst og variert mat. Core regner følt temperatur, væte, rom og varmekilder; her står bare hva det gjør med spilleren.
+-- Nordic Survival: kulde, hete, tørst, søvn og variert mat. Core regner følt temperatur, væte, rom og varmekilder; her står bare hva det gjør med spilleren.
 require("clothes")
 require("fires")
 require("houses")
 require("cold")
+require("heat")
 require("thirst")
 require("food")
+require("sleep")
+require("healing")

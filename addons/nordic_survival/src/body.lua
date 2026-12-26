@@ -1,5 +1,5 @@
 -- Det kulde og tørst deler: hvem som kan fryse og tørste, tallene per vanskelighetsgrad, skaden på 0, og ett steg i sekundet per spiller.
-local M = { steps = {} } -- funksjoner (spiller, lever): lever er usant i kreativ og når spilleren er død
+local M = { hot = {}, steps = {} } -- hot: spiller -> sant når det er for varmt (heat.lua), da tørster du dobbelt så fort. steps: funksjoner (spiller, lever): lever er usant i kreativ og når spilleren er død
 -- Helsa der skaden stopper: samme gulv som for sult.
 local FLOOR = { easy = 10, normal = 1, hard = 0 }
 local HURT_EVERY = 4 -- sekunder mellom hver skade, som sult
@@ -7,6 +7,14 @@ local clock = 0
 local empty = {} -- "spiller årsak" -> sekunder på 0
 
 function M.ref(id) return "player:" .. id end
+
+-- Det spilleren føler. Core regner med luft, vind, væte og klær, ikke sola: i skyggen (tak, løv eller rom) kjennes varme over 30 grader opptil 8 grader kjøligere.
+local SHADE, SHADE_FROM = 8, 30
+function M.felt(id)
+  local f = tnx.climate.felt(M.ref(id))
+  if f and (f.sheltered or f.room) and f.temperature > SHADE_FROM then f.temperature = math.max(SHADE_FROM, f.temperature - SHADE) end
+  return f
+end
 
 function M.level()
   local d = tnx.rules.get("difficulty")

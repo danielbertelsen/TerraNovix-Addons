@@ -20,6 +20,27 @@
       "color": "#4f8fc0",
       "icon": "generic",
       "stack": 1
+    },
+    {
+      "id": "nordic_survival:bandage",
+      "category": "nordic_survival:survival",
+      "color": "#e8e2d2",
+      "icon": "generic",
+      "stack": 16
+    },
+    {
+      "id": "nordic_survival:herb_bandage",
+      "category": "nordic_survival:survival",
+      "color": "#b9cfa0",
+      "icon": "generic",
+      "stack": 16
+    },
+    {
+      "id": "nordic_survival:herb_tea",
+      "category": "nordic_survival:survival",
+      "color": "#8fae4c",
+      "icon": "generic",
+      "stack": 1
     }
   ]
 }

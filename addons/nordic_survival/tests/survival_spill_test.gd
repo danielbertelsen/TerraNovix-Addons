@@ -130,6 +130,7 @@ func _start() -> void:
 	main._host.game.weather.set_weather("base:clear", 100000.0)
 	await _food_and_water()
 	if "--bare-mat" in args:
+		await _sleep_and_heat()
 		_done(worlds, id)
 		return
 	var house := Vector3i(40, Y, 0)
@@ -206,7 +207,58 @@ func _start() -> void:
 	await _wait(10.0)
 	check("på 0 tar du skade (%.1f av %.1f)" % [player.vitals.health, hp], player.vitals.health < hp)
 	await _shot("5_fryser")
+	await _sleep_and_heat()
 	_done(worlds, id)
+
+
+## En natt i en seng ute om vinteren, bandasje, og en sommerdag i ull.
+func _sleep_and_heat() -> void:
+	_wear("wool", ["", "", "", ""])
+	main._host.game.weather.day_count = 3
+	main._host.game.weather.set_weather("base:clear", 100000.0)
+	main._host.game._clock.set_hour(23.0)
+	_go(Vector3(0.5, Y + 0.1, 40.5))
+	var bed := Vector3i(2, Y, 40)
+	_put("base:bed", bed)
+	_mod("probe_warmth", [80])
+	await _wait(4.0)
+	check("før natta er det kaldt i senga (%d)" % _felt(), _felt() < 5.0)
+	player.interact_requested.emit(bed, "bed", 0)
+	check("du legger deg", await _until(func() -> bool: return main.sleep_ctl.sleeping, 8.0))
+	check("natta er over", await _until(func() -> bool: return not main.sleep_ctl.sleeping and absf(main.day_night.hour - 6.0) < 0.3, 20.0))
+	await _wait(2.0)
+	check("du våkner kald (80 til %.1f) og trøtt" % _bar("warmth"), _bar("warmth") > 40.0 and _bar("warmth") < 58.0)
+	await _shot("6_morgen")
+
+	for i in player.inventory.slots.size():
+		player.inventory.slots[i] = null
+	player.inventory.add(P + "herb_bandage", 2)
+	player.select_slot(0)
+	_mod("probe_warmth", [100])
+	var lives = main._host.game.vitals_net.lives[1]["v"]
+	lives.health = 8.0
+	await _wait(2.0)
+	await _use()
+	await _wait(18.0)
+	check("bandasjen helbreder (8 til %.1f) og én er brukt" % player.vitals.health, absf(player.vitals.health - 16.0) < 1.1 and player.inventory.count(P + "herb_bandage") == 1)
+
+	main._host.game.weather.day_count = 1
+	main._host.game.weather.set_weather("base:clear", 100000.0)
+	main._host.game._clock.set_hour(14.0)
+	await _wait(3.0)
+	var bare := _felt()
+	check("sommerdag uten klær går fint (%d)" % bare, bare > 20.0 and _bar("heat") < 0.0)
+	_wear("wool", ["hat", "sweater", "trousers", "socks"])
+	_mod("probe_cool", [35])
+	await _wait(8.0)
+	check("i ull om sommeren blir du overopphetet (%d grader, %.1f)" % [_felt(), _bar("heat")], _felt() > 36.0 and _bar("heat") > 60.0)
+	await _shot("7_hete")
+	var sun := [_felt(), _bar("heat")]
+	for x in range(-3, 4):
+		for z in range(-3, 4):
+			_put("base:oak_planks", Vector3i(x, Y + 3, 40 + z))
+	await _wait(12.0)
+	check("under tak kjøler du deg: %d mot %d grader, stolpen %.1f mot %.1f" % [_felt(), sun[0], _bar("heat"), sun[1]], _felt() <= 31.0 and _bar("heat") < sun[1] - 4.0)
 
 
 func _done(worlds, id: String) -> void:

@@ -11,7 +11,11 @@ static const char *DRIVER = R"(
 		elseif e.name == "need" then
 			if e.args[2] then tnx.needs.set("player:1", "nordic_survival:" .. e.args[1], tonumber(e.args[2])) end
 			tnx.log("info", string.format("need %.1f", tnx.needs.get("player:1", "nordic_survival:" .. e.args[1]) or -1))
+		elseif e.name == "wet" then
+			tnx.climate.set_wetness("player:1", 1)
+			tnx.log("info", "wet")
 		elseif e.name == "sick" then
+			if e.args[1] then tnx.effects.apply({ player = 1 }, "nordic_survival:sick") end
 			tnx.log("info", "sick " .. tostring(tnx.effects.has({ player = 1 }, "nordic_survival:sick")))
 		elseif e.name == "put" then
 			tnx.log("info", "put " .. tnx.machines.insert(10, 64, 10, e.args[1], tonumber(e.args[2])))
@@ -136,6 +140,19 @@ struct Game {
 			if (x.key == "give") bag[x.args.get_string("item")] += x.args.get_int("count");
 		}
 	}
+	void sleep() { // a night in the bed where the player stands
+		publish();
+		ModValue a = ModValue::map();
+		a.set("player", ModValue::integer(1));
+		a.set("x", ModValue::integer(0));
+		a.set("y", ModValue::integer(64));
+		a.set("z", ModValue::integer(0));
+		mm.dispatch("sleep_started", a);
+		ModValue n = ModValue::map();
+		n.set("day", ModValue::integer(2));
+		n.set("hour", ModValue::integer(6));
+		mm.dispatch("night_skipped", n);
+	}
 	double need(const char *name) { return std::atof(cmd("need", { name }).c_str() + 5); }
 	double warmth() { return std::atof(cmd("warm").c_str() + 5); }
 };
@@ -160,7 +177,7 @@ int main(int argc, char **argv) {
 	for (auto &m : pkg.mods) if (m.folder == "src") m.folder = "nordic_survival";
 	ModFiles d;
 	d.folder = "surv_test";
-	d.files = { { "mod.json", R"({"id":"surv_test","api":"1.168","main":"main.lua","depends":["nordic_survival"],"permissions":["world.edit","entities.edit"]})" }, { "main.lua", DRIVER }, { "tags.json", slurp(std::string(argv[1]) + "/game/mods/base/tags.json") } };
+	d.files = { { "mod.json", R"({"id":"surv_test","api":"1.168","main":"main.lua","depends":["nordic_survival"],"permissions":["world.edit","entities.edit","players.affect"]})" }, { "main.lua", DRIVER }, { "tags.json", slurp(std::string(argv[1]) + "/game/mods/base/tags.json") } };
 	pkg.mods.push_back(d);
 	g.mm.load(pkg);
 	for (const ModInfo &i : g.mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
@@ -287,6 +304,78 @@ int main(int argc, char **argv) {
 	for (int i = 0; i < 7; i++) CHECK(g.eat("base:bread") == 10);
 	g.rules("normal", false, false);
 	CHECK(g.eat("base:bread") == 10);
+
+	std::printf("heteslag: 12, 6 og 3 minutter ved 41 grader, vann på kroppen kjøler, og du tørster dobbelt\n");
+	g.weather(41);
+	for (const auto &l : LEVELS) {
+		g.rules(l.name, false, true);
+		g.cmd("need", { "cool", "100" });
+		g.cmd("need", { "thirst", "100" });
+		g.seconds(l.half);
+		CHECK_MSG(about(g.need("cool"), 50, 1.5), std::string(l.name) + " " + g.cmd("need", { "cool" }));
+	}
+	CHECK_MSG(about(g.need("thirst"), 100 - 2 * 100 * 90 / 800.0, 1), g.cmd("need", { "thirst" }));
+	CHECK(g.bars.count("nordic_survival:heat"));
+	g.rules("normal", false, true);
+	g.health = 20;
+	g.cmd("need", { "cool", "0" });
+	g.seconds(100);
+	CHECK_MSG(g.health == 1, std::to_string(g.health));
+	g.cmd("need", { "cool", "50" });
+	g.cmd("wet");
+	g.seconds(10);
+	CHECK_MSG(g.need("cool") > 58, g.cmd("need", { "cool" }));
+	g.weather(30); // plain summer heat is fine without clothes, but not in wool
+	g.cmd("need", { "cool", "50" });
+	g.seconds(60);
+	CHECK_MSG(g.need("cool") == 100 && !g.bars.count("nordic_survival:heat"), g.cmd("need", { "cool" }));
+	g.equipment = { "wool_hat", "wool_sweater", "wool_trousers", "wool_socks" };
+	g.seconds(120);
+	CHECK_MSG(g.need("cool") < 90, g.cmd("need", { "cool" }));
+	g.equipment.clear();
+	g.seconds(60);
+
+	std::printf("søvn: kaldt rom tar varme og gjør deg trøtt, varmt rom gjør ingenting\n");
+	const double COST[] = { 15, 30, 45 };
+	for (int i = 0; i < 3; i++) {
+		g.rules(LEVELS[i].name, true, false);
+		g.weather(2);
+		g.cmd("set", { "80" });
+		g.sleep();
+		CHECK_MSG(about(g.warmth(), 80 - COST[i], 0.01) && g.cmd("warm").find("speed 0.90") != std::string::npos, g.cmd("warm"));
+		g.seconds(301);
+	}
+	g.cmd("set", { "20" });
+	g.sleep();
+	CHECK_MSG(g.warmth() == 5, g.cmd("warm"));
+	g.weather(20);
+	g.seconds(301);
+	g.cmd("set", { "80" });
+	g.sleep();
+	CHECK_MSG(g.warmth() == 80 && g.cmd("warm").find("speed 1.00") != std::string::npos, g.cmd("warm"));
+
+	std::printf("bandasje og urtete\n");
+	for (const auto &b : { std::pair<const char *, double>{ "nordic_survival:bandage", 4 }, { "nordic_survival:herb_bandage", 8 } }) {
+		g.bag = { { b.first, 2 } };
+		g.health = 20;
+		g.use(b.first);
+		CHECK(g.bag[b.first] == 2); // nothing to heal
+		g.health = 5;
+		g.healed = 0;
+		g.use(b.first);
+		g.use(b.first); // the first one still works
+		CHECK_MSG(g.bag[b.first] == 1, std::to_string(g.bag[b.first]));
+		g.seconds(20);
+		CHECK_MSG(about(g.healed, b.second, 0.5), std::to_string(g.healed));
+	}
+	g.rules("normal", true, true);
+	g.cmd("set", { "50" });
+	g.cmd("need", { "thirst", "30" });
+	g.bag = { { "nordic_survival:herb_tea", 1 } };
+	g.cmd("sick", { "on" });
+	CHECK(g.cmd("sick").find("true") != std::string::npos);
+	g.use("nordic_survival:herb_tea");
+	CHECK_MSG(g.warmth() == 70 && about(g.need("thirst"), 90, 0.1) && g.cmd("sick").find("false") != std::string::npos && g.bag["nordic_survival:waterskin"] == 1 && g.bag["nordic_survival:herb_tea"] == 0, g.cmd("warm") + g.cmd("need", { "thirst" }));
 
 	std::printf(failures ? "%d FEIL\n" : "survival_test: alt OK\n", failures);
 	return failures ? 1 : 0;

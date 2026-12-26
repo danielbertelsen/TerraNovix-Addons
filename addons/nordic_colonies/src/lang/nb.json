@@ -97,6 +97,7 @@
         "row_rest": "Trøtt",
         "row_upgrade": "Trykk for å bygge neste nivå",
         "row_wet": "Gjennomvåt",
+        "save_failed": "Kolonien kunne ikke lagres ({reason}). Si fra til den som lager Nordic Colonies: det som skjer nå, er borte når du forlater verdenen.",
         "site_hint": "Hva skal bygges her? Døra kommer der byggeplassen står, og bygget reiser seg bort fra deg.",
         "site_outside": "Byggeplassen må stå på landet til din egen koloni, med plass til hele bygget.",
         "site_title": "Byggeplass",

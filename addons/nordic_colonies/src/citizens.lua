@@ -199,7 +199,7 @@ local function tick()
           end
           if not same(who.sack or {}, n.items or {}) then -- kept in the colony, so it is still theirs after a save or a walk far away
             who.sack = n.items
-            colony.save(c)
+            colony.save(c, i)
           end
           if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
             l.joined = true
@@ -213,7 +213,7 @@ local function tick()
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
           if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
             for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
-              if needs.low(ref, need) and clothes.dress(who, kind, chests(c), c.owner) then colony.save(c) end
+              if needs.low(ref, need) and clothes.dress(who, kind, chests(c), c.owner) then colony.save(c, i) end
             end
           end
           needs.step(ref, TICK, in_bed and (night or needs.low(ref, needs.REST)), clothes.wearing(who))

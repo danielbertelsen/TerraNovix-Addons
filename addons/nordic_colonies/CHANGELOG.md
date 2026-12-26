@@ -1,5 +1,10 @@
 # Endringer
 
+## 0.9.0
+- Store kolonier lagres: kolonien lagres for seg og innbyggerne i biter på 16, så 200 innbyggere får plass (før ble en koloni over ca. 120 innbyggere ikke lagret i det hele tatt).
+- Går en lagring ikke, får eieren beskjed, og det står som ERROR i loggen.
+- Flere kister enn en jobbtavle kan ha som lagre gir ikke lenger en feil. Kistene over grensen er vanlige kister som arbeiderne ikke henter fra.
+
 ## 0.8.0
 - Rom: et hus med seng er et lukket rom spillet følger, så en ovn eller et ildsted varmer hele huset og det holder på varmen. Bare rom rundt senger letes opp.
 - Krever egenskapen `atmosphere` i spillet.

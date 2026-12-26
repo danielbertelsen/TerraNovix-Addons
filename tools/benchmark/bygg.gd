@@ -16,21 +16,37 @@ func _go() -> void:
 	for m in spec["mods"]:
 		mods[m] = true
 	var w: Dictionary = spec["world"]
-	var extra := { "enabled_folders": mods, "world_type": w["type"] }
+	var extra := { "enabled_folders": mods, "world_type": w.get("type", "") }
 	if w.has("flat"):
 		extra["flat"] = w["flat"]
-	var id: String = worlds.create(spec["name"], str(int(w["seed"])), w["rules"], extra)
+	# «open»: en verden som finnes fra før (tools/video bygger videre på promoverdenen)
+	var id: String = w["open"] if w.has("open") else worlds.create(spec["name"], str(int(w["seed"])), w["rules"], extra)
 	if not await start_game(id):
 		return
 	root.disable_3d = true
 	await until(func() -> bool: return not main._host.game.server.players().is_empty(), 60.0)
 	stand(v3(spec["stand"]))
 	await quiet()
+	await _steps(spec.get("steps", []))
+	await quiet()
+	for name in _cars: # hvor de står nå, så en kjøring som kjører dem kan sees i loggen
+		for g: Dictionary in world.get_subgrids():
+			if int(g["id"]) == _cars[name]:
+				print("BENCH_CAR %s %d %.1f %.1f %.1f" % [name, _cars[name], g["position"].x, g["position"].y, g["position"].z])
+	main._host.save()
+	say("lagret, verden " + id)
+	await wait(2.0)
+	print("BENCH_WORLD " + id)
+	quit()
+
+
+## Gjør stegene etter tur.
+func _steps(steps: Array) -> void:
 	var done := 0
-	for step in spec.get("steps", []):
+	for step in steps:
 		done += 1
 		if done % 50 == 0:
-			say("steg %d av %d" % [done, spec["steps"].size()])
+			say("steg %d av %d" % [done, steps.size()])
 		match step[0]:
 			"blocks":
 				await _blocks(step[1])
@@ -101,16 +117,13 @@ func _go() -> void:
 				var g = main._host.game
 				var me: Dictionary = g.server.players()[0]
 				say("/%s -> %s" % [step[1], g.server.commands.run(int(me["cid"]), String(me.get("pid", "")), step[1])])
-	await quiet()
-	for name in _cars: # hvor de står nå, så en kjøring som kjører dem kan sees i loggen
-		for g: Dictionary in world.get_subgrids():
-			if int(g["id"]) == _cars[name]:
-				print("BENCH_CAR %s %d %.1f %.1f %.1f" % [name, _cars[name], g["position"].x, g["position"].y, g["position"].z])
-	main._host.save()
-	say("lagret, verden " + id)
-	await wait(2.0)
-	print("BENCH_WORLD " + id)
-	quit()
+			_:
+				await _extra(step)
+
+
+## Steg som bare finnes i en utvidelse av dette skriptet (tools/video/bygg_film.gd).
+func _extra(step: Array) -> void:
+	say("FEIL: ukjent steg %s" % step[0])
 
 
 var _ids := {}

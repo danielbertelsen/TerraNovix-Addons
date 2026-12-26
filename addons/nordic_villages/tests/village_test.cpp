@@ -4,8 +4,8 @@
 //
 //   tests/kjor_tester.sh <terranovix-checkout>
 #include "gen_test_util.h"
-#include "core/regionmap.h"
-#include "core/worldmap.h"
+#include "core/worldmap/regionmap.h"
+#include "core/worldmap/worldmap.h"
 #include "core/mod/world/worldgen_spec.h"
 
 #include <fstream>

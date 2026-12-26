@@ -518,7 +518,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Atmosfære** ([[docs/Atmosfære|Atmosfære]], 1.92):
 
-- `tnx.atmosphere.enable()`
+- `tnx.atmosphere.enable([{ heat_capacity }])`
 - `tnx.atmosphere.at(x, y, z)`
 - `tnx.atmosphere.get(room)`
 - `tnx.atmosphere.of(ref)`

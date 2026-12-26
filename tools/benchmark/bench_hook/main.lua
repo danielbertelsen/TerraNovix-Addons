@@ -8,3 +8,7 @@ tnx.on("timer", function(e)
     print("BENCH_VILLAGE " .. v.x .. " " .. v.y .. " " .. v.z)
   end
 end)
+
+-- En strømkilde uten brensel, så benchmarken kan måle nettet og ikke mating av generatorer.
+tnx.register_block({ id = "bench_hook:source", color = "#ffdd33" })
+tnx.register_grid_node({ block = "bench_hook:source", resource = "tnx:power", role = "source", voltage = 230, rate = 1000000 })

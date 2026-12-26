@@ -9,6 +9,8 @@ const FrameBudget := preload("res://scripts/frame_budget.gd")
 const HitchLog := preload("res://scripts/hitch_log.gd")
 
 var replies := PackedStringArray()
+var _before := {}
+var _moved := {}
 
 
 func _go() -> void:
@@ -39,6 +41,7 @@ func _go() -> void:
 	Engine.max_fps = 0
 	var result := { "gpu": RenderingServer.get_video_adapter_name(), "cpu": OS.get_processor_name(), "threads": OS.get_processor_count() }
 	var secs := float(spec.get("seconds", 60.0))
+	_before = _cars()
 	result["snu"] = await measure(secs, at, 0.0)
 	result["sirkel"] = await measure(secs, at, float(spec.get("circle", 40.0)))
 	replies.clear()
@@ -46,6 +49,9 @@ func _go() -> void:
 	await until(func() -> bool: return not replies.is_empty(), 10.0)
 	await wait(1.0)
 	result["simstats"] = "\n".join(replies)
+	result["vehicles"] = _before.size()
+	result["vehicles_moved"] = _moved.size()
+	result["vehicles_still"] = _before.keys().filter(func(id) -> bool: return not _moved.has(id)).map(func(id) -> String: return "%d %s" % [id, _before[id]])
 	var w: Dictionary = world.get_stats()
 	result["chunks"] = { "client": w.get("client_chunks"), "gfx": w.get("gfx_chunks"), "triangles": w.get("triangles") }
 	result["memory_mb"] = Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0
@@ -54,6 +60,13 @@ func _go() -> void:
 	f.close()
 	say("ferdig")
 	quit()
+
+
+func _cars() -> Dictionary:
+	var out := {}
+	for g: Dictionary in world.get_subgrids():
+		out[int(g["id"])] = g["position"]
+	return out
 
 
 ## En juks-kommando slik spilleren skriver den, på intern server eller over nettet.
@@ -96,9 +109,17 @@ func measure(secs: float, center: Vector3, radius: float) -> Dictionary:
 			player.yaw = turn
 		player.body.vel = Vector3.ZERO
 		ask += dt
+		if ask >= 1.0:
+			var now_at := _cars() # et tog som går fram og tilbake, kan være tilbake der det startet til slutt
+			for id in now_at:
+				if _before.has(id) and _before[id].distance_to(now_at[id]) > 1.0:
+					_moved[id] = now_at[id]
 		var host = main.get("_host")
-		if ask >= 1.0 and host != null and host.has_method("server_stats"):
+		if ask >= 1.0:
 			ask = 0.0
+		else:
+			continue
+		if host != null and host.has_method("server_stats"):
 			var s: Dictionary = host.server_stats()
 			if not s.is_empty():
 				server.append(s)

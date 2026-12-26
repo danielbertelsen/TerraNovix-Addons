@@ -88,10 +88,11 @@ def build(a, scene):
     if "patch" in scene:
         data_file = folder / "regions" / "addon_data.json"
         data = json.loads((data_file).read_text(encoding="utf-8"))
-        scene["patch"](data)
+        cars = {v.split()[0]: [int(v.split()[1])] + [float(n) for n in v.split()[2:]] for v in lines(log, "BENCH_CAR")}
+        scene["patch"](data, cars)
         (data_file).write_text(json.dumps(data), encoding="utf-8")
     measure = dict(scene["measure"], world=world)
-    if a.scene == "server":
+    if a.scene in ("server", "mp"):
         measure["villages"] = [[int(n) for n in v.split()] for v in lines(log, "BENCH_VILLAGE")]
         if not measure["villages"]:
             sys.exit("Ingen landsbyer funnet, se %s" % log)
@@ -123,11 +124,13 @@ def run(a):
                     sys.exit("Serveren startet ikke, se %s" % server_log)
                 time.sleep(1)
             join = ["--connect", "127.0.0.1:%d" % PORT]
-            for i, v in enumerate(villages):
-                spec = dict(measure, stand=[v[0] + 0.5, v[1] + 25, v[2] - 30.5], bot_stand=[v[0] + 0.5, v[1] + 25, v[2] - 30.5])
-                (home.dir / ("spec%d.json" % i)).write_text(json.dumps(spec), encoding="utf-8")
-                if i == 0:
-                    continue
+            # «server»: den som måler står i den første landsbyen. «mp»: den står ved industrien, og botene i landsbyene.
+            spots = [[v[0] + 0.5, v[1] + 25, v[2] - 30.5] for v in villages]
+            if "stand" not in measure:
+                measure["stand"] = spots.pop(0)
+            (home.dir / "spec0.json").write_text(json.dumps(measure), encoding="utf-8")
+            for i, spot in enumerate(spots, 1):
+                (home.dir / ("spec%d.json" % i)).write_text(json.dumps(dict(measure, bot_stand=spot)), encoding="utf-8")
                 a2 = argparse.Namespace(**dict(vars(a), headless=True))
                 others.append(start(a2, home, join + ["--navn", "Bot%d" % i, "--noekkel", "%032x" % i, "--spec", str(home.dir / ("spec%d.json" % i))],
                                     a.out / ("bot%d.log" % i), "maal.gd"))
@@ -165,6 +168,8 @@ def report(r):
         if s:
             print("        server: fps %.0f, core %.2f gd %.2f addons %.2f ms per bilde, verste core+base %.1f ms"
                   % (s["fps"], s["core_ms"], s["gdscript_ms"], s["lua_addons_ms"], s["worst_ms"]))
+    if r.get("vehicles"):
+        print("kjøretøy: %d, %d flyttet seg under målingen (en tog ved stasjon kan stå)" % (r["vehicles"], r["vehicles_moved"]))
     print(r["simstats"])
     if r["errors"]:
         print("OBS, feil i loggen:", *r["errors"][:5], sep="\n  ")
@@ -179,7 +184,7 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "ut", help="hvor verdener og resultater legges")
     ap.add_argument("--headless", action="store_true", help="uten tegning (skyen): bare simuleringen")
     ap.add_argument("--innbyggere", type=int, default=100, help="scenen «by»")
-    ap.add_argument("--villages", "--landsbyer", type=int, default=6, help="scenen «server»: en spiller i hver")
+    ap.add_argument("--villages", "--landsbyer", type=int, default=3, help="scenene «server» og «mp»: en spiller i hver")
     ap.add_argument("--seconds", "--sek", type=float, default=0, help="kortere målinger (prøvekjøring)")
     ap.add_argument("--timeout", type=float, default=1800)
     a = ap.parse_args()

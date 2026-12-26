@@ -1,0 +1,20 @@
+{ "format": 1, "locale": "nb", "strings": {
+  "nordic_recipes.favorite_add": "Lagre",
+  "nordic_recipes.favorite_remove": "Fjern",
+  "nordic_recipes.favorites": "Lagret",
+  "nordic_recipes.fill": "Legg inn",
+  "nordic_recipes.key.recipe": "Oppskrifter for gjenstanden under musa",
+  "nordic_recipes.key.toggle": "Vis eller skjul gjenstandslista",
+  "nordic_recipes.key.uses": "Hva gjenstanden under musa brukes i",
+  "nordic_recipes.makes": "Lages",
+  "nordic_recipes.none_favorites": "Ingen favoritter ennå. Trykk «Lagre» over en oppskrift.",
+  "nordic_recipes.none_makes": "Ingen oppskrift lager denne, og ingenting slipper den.",
+  "nordic_recipes.none_uses": "Ingen oppskrift bruker denne.",
+  "nordic_recipes.page": "{page} / {pages}",
+  "nordic_recipes.recipes": "Oppskrifter",
+  "nordic_recipes.title": "Gjenstander",
+  "nordic_recipes.uses": "Brukes",
+  "setting.cell.description": "Mindre ruter gir plass til flere gjenstander på hver side.",
+  "setting.cell.format": "{value} piksler",
+  "setting.cell.label": "Størrelse på rutene i gjenstandslista"
+} }

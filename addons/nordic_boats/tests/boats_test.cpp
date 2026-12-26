@@ -7,6 +7,7 @@
 #include <filesystem>
 
 static const std::string NB = "nordic_boats:";
+static const std::string RIVER = "base:water_current_s_8"; // runs south, +z
 static ModValue xyz(double x, double y, double z) {
 	ModValue v = ModValue::map();
 	v.set("x", ModValue::number(x)), v.set("y", ModValue::number(y)), v.set("z", ModValue::number(z));
@@ -29,13 +30,28 @@ struct Game {
 	int aboard = 0; // the player rides along with this boat
 
 	std::string dir; // where the world is saved, empty: nowhere
-	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "") : step(dt), dir(dir) {
+	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false, bool again = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
 		mm.set_base_blocks(base);
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
 		pkg.mods[0].folder = "nordic_boats";
+		if (logistics) {
+			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
+				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
+				pkg.mods.back().folder = id;
+			}
+			ModFiles drv; // looks into the tanks, and fills one
+			drv.folder = "drv";
+			drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit"]})" });
+			drv.files.push_back({ "main.lua", R"(tnx.on("command", function(e)
+				if e.add then tnx.transport.insert(e.at, "tnx:water", e.add) end
+				local c = tnx.transport.contents(e.at)
+				tnx.players.message(1, string.format("%.2f", c and c.items["tnx:water"] or 0))
+			end))" });
+			pkg.mods.push_back(drv);
+		}
 		mm.load(pkg);
 		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
 		std::vector<std::string> own;
@@ -49,8 +65,25 @@ struct Game {
 		for (const ModValue &b : mm.content().blocks)
 			for (const char *way : { "", "_rw", "_rn", "_re" })
 				if (const BlockId id = registry->find(b.get_string("id") + way); id > 0) registry->edit(id).density = float(b.get_number("density", -1));
-		const BlockId water = registry->find("base:water");
-		registry->edit(water).shape = BlockShape::Fluid;
+		// The whole family, or the fluid step takes the water for something solid.
+		std::vector<std::string> flows = { "base:water", "base:water_fall" };
+		for (int l = 1; l < FLUID_LEVELS; l++) flows.push_back("base:water_flow_" + std::to_string(l));
+		for (size_t i = 0; i < flows.size(); i++) {
+			BlockType t;
+			t.id = flows[i];
+			const BlockId id = registry->find(flows[i]) > 0 ? registry->find(flows[i]) : registry->add(t);
+			registry->edit(id).shape = BlockShape::Fluid, registry->edit(id).fluid_level = uint8_t(i < 2 ? FLUID_LEVELS : i - 1), registry->edit(id).fluid_fall = i == 1;
+		}
+		BlockType river;
+		river.id = RIVER, river.shape = BlockShape::Fluid, river.fluid_level = 8, river.fluid_current = 2;
+		registry->add(river);
+		std::vector<BlockId> turns(registry->size()); // what a block becomes a quarter to the left
+		for (size_t i = 0; i < turns.size(); i++) turns[i] = BlockId(i);
+		for (const ModValue &b : mm.content().blocks)
+			for (int i = 0; i < 4 && b.get_bool("rotates"); i++) {
+				static const char *const LEFT[4] = { "", "_re", "_rn", "_rw" };
+				turns[size_t(registry->find(b.get_string("id") + LEFT[i]))] = registry->find(b.get_string("id") + LEFT[(i + 1) % 4]);
+			}
 		set = std::make_unique<WorldSet>(*registry, pool);
 		ServerConfig cfg = flat_config(*registry, dir);
 		std::vector<std::string> warnings;
@@ -59,12 +92,13 @@ struct Game {
 		CHECK(warnings.empty());
 		set->add(0, cfg);
 		set->enable_subgrids(cfg);
+		set->set_block_turns(turns);
 		set->set_fixed_dt(step);
 		const ClientId cid = set->add_client(0);
 		set->set_viewer(cid, 0, 12, 0, 7);
-		settle(*set, pool, cid, 20);
+		if (!again) settle(*set, pool, cid, 20); // opened again: the addon runs before the land is there, as in the game
 		access = std::make_unique<ServerModAccess>(*set);
-		for (int x = -70; x <= 70; x++) // a pond, 7 deep, the surface at y = 10
+		for (int x = -70; x <= 70 && !again; x++) // a pond, 7 deep, the surface at y = 10
 			for (int z = -40; z <= 40; z++)
 				for (int y = 3; y <= 9; y++) access->set_block({ x, y, z, 0 }, "base:water");
 		mm.set_game_query([this](const ModValue &q) {
@@ -394,7 +428,7 @@ static void moor(const std::string &src) {
 	w.click(0, 5, 10, 0, ROPE);
 	CHECK(w.told("rope.moored"));
 	w.run(8);
-	CHECK(!w.g(f).body.on);
+	CHECK(!w.g(f).body.on && !w.g(f).body.current);
 	w.click(f, 5, 1, 2);
 	CHECK(w.told("seat.moored"));
 	w.use(NB + "boat_hook", f, 1, 1, 0);
@@ -407,7 +441,7 @@ static void moor(const std::string &src) {
 	CHECK(w.draft(f) > before + 0.1 && !w.g(f).body.on && std::hypot(w.g(f).pose.x - x0, w.g(f).pose.z - z0) < 0.3);
 	w.said.clear();
 	w.click(f, 4, 1, 3, ROPE), w.click(f, 4, 1, 3, ROPE), w.run(1);
-	CHECK(w.told("rope.loose") && w.g(f).body.on);
+	CHECK(w.told("rope.loose") && w.g(f).body.on && w.g(f).body.current);
 	w.click(f, 4, 1, 3, ROPE), w.click(0, 60, 10, 0, ROPE);
 	CHECK(w.told("rope.far"));
 	w.done("fortøyning");
@@ -451,6 +485,7 @@ static void reload(const std::string &src) {
 	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_reload").string();
 	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
 	int moored = 0, tug = 0, barge = 0;
+	size_t lamps = 0;
 	{
 		Game w(src, 0.05, dir);
 		moored = w.launch("motorboat");
@@ -463,10 +498,19 @@ static void reload(const std::string &src) {
 		w.said.clear();
 		w.click(tug, 0, 3, 3, ROPE), w.click(barge, 12, 2, 3, ROPE);
 		CHECK(w.told("rope.tow"));
+		for (int x = 0; x < 15 && !lamps; x++)
+			for (int y = 0; y < 14 && !lamps; y++)
+				for (int z = 0; z < 7 && !lamps; z++)
+					if (std::string b; w.access->get_block({ x, y, z, tug }, b) && b == NB + "lantern_off") w.click(tug, x, y, z), lamps = 1;
 		w.run(4);
+		std::printf("lys: %zu\n", w.fx.count("l" + std::to_string(tug)));
+		lamps = w.fx.count("l" + std::to_string(tug));
+		CHECK(lamps == 1);
 	}
-	Game w(src, 0.05, dir);
+	Game w(src, 0.05, dir, false, true);
+	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
 	w.run(6);
+	CHECK(w.fx.count("l" + std::to_string(tug)) == lamps);
 	CHECK(w.set->subgrid(moored) && w.set->subgrid(tug) && w.set->subgrid(barge));
 	if (failures) return;
 	CHECK(!w.g(moored).body.on);
@@ -482,6 +526,259 @@ static void reload(const std::string &src) {
 	w.done("inn igjen");
 }
 
+// A hull the player built, the bow in each of the four directions: measured, launched, driven, set down as blocks and launched again.
+static void own(const std::string &src) {
+	const struct { const char *turn; int ax, az; } WAYS[4] = { { "_re", 1, 0 }, { "_rn", 0, -1 }, { "_rw", -1, 0 }, { "", 0, 1 } };
+	for (const auto &way : WAYS) {
+		const std::string dir = (std::filesystem::temp_directory_path() / ("nordic_boats_own" + std::string(way.turn))).string();
+		std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+		int f = 0;
+		BlockPos helm{ -way.ax * 2, 9, -way.az * 2, 0 };
+		{
+			Game w(src, 0.05, dir);
+			// 9 long and 5 wide, two high around an open hold, in the water, on a slip.
+			const auto put = [&](int along, int y, int across, const std::string &id) {
+				return w.access->set_block({ along * way.ax + across * way.az, y, along * way.az + across * way.ax, 0 }, id);
+			};
+			for (int a = -4; a <= 4; a++)
+				for (int c = -2; c <= 2; c++) {
+					put(a, 8, c, NB + "hull");
+					if (std::abs(a) == 4 || std::abs(c) == 2) put(a, 9, c, NB + "hull"), put(a, 10, c, NB + "hull");
+					else put(a, 9, c, "base:air");
+				}
+			put(0, 7, 0, NB + "slip");
+			put(-2, 9, 0, NB + "helm" + way.turn), put(-3, 9, 1, NB + "engine");
+			w.run(0.5), w.said.clear();
+			w.click(0, helm.x, 9, helm.z);
+			CHECK(w.told("own.ready") && !w.boat());
+			w.click(0, helm.x, 9, helm.z), w.run(4);
+			CHECK(w.told("own.launched"));
+			f = w.boat();
+			CHECK(f);
+			if (!f) return;
+			std::string b;
+			w.access->get_block({ 0, 7, 0, 0 }, b);
+			CHECK_MSG(b == "base:water", b); // the slip is gone
+			w.access->get_block({ 0, 8, 0, 0 }, b);
+			CHECK_MSG(b == "base:water", b); // and the sea has closed
+			std::printf("eget skrog%s: %.2f dypt, helling %.1f / %.1f\n", way.turn, w.draft(f), w.g(f).pose.pitch, w.g(f).pose.roll);
+			CHECK(w.draft(f) > 0.8 && w.draft(f) < 2 && std::fabs(w.g(f).pose.pitch) < 5 && std::fabs(w.g(f).pose.roll) < 5);
+		}
+		Game w(src, 0.05, dir); // the bow is remembered
+		w.run(2);
+		CHECK(w.set->subgrid(f));
+		if (failures) return;
+		const auto cell = [&] { // the helm in the boat's own cells
+			const double lx = way.ax ? 9 : 5, lz = way.ax ? 5 : 9;
+			return BlockPos{ int(lx / 2 - way.ax * 2), 1, int(lz / 2 - way.az * 2), f };
+		};
+		const BlockPos h = cell();
+		w.aboard = f, w.click(f, h.x, h.y, h.z);
+		CHECK(w.hud.empty() || w.hud.count("speed"));
+		const double x0 = w.g(f).pose.x, z0 = w.g(f).pose.z;
+		w.notch(4), w.run(2);
+		const double dx = w.g(f).pose.x - x0, dz = w.g(f).pose.z - z0, fwd = dx * way.ax + dz * way.az, off = std::fabs(dx * way.az) + std::fabs(dz * way.ax);
+		std::printf("eget skrog%s: %.1f blokker fram, %.1f til siden, %.1f blokker/s\n", way.turn, fwd, off, w.speed(f));
+		CHECK(fwd > 10 && off < 3 && w.speed(f) > 3);
+		w.keys(0, 1), w.run(1.5);
+		std::printf("eget skrog%s: svinger %.0f grader/s, krenger %.1f / %.1f\n", way.turn, w.g(f).vyaw, w.g(f).pose.pitch, w.g(f).pose.roll);
+		CHECK(w.g(f).vyaw < -5); // D: to the right
+		w.keys(0, 0, true), w.run(12);
+		w.keys(0, 0, false, true), w.run(4);
+		w.aboard = 0, w.stand(0, 12, 0), w.said.clear();
+		w.use(NB + "boat_hook", f, h.x, h.y, h.z), w.run(1);
+		CHECK(w.told("own.landed") && !w.boat());
+		int n = 0;
+		for (int x = -70; x <= 70; x++)
+			for (int z = -40; z <= 40; z++)
+				for (int y = 5; y <= 13; y++) {
+					std::string b;
+					w.access->get_block({ x, y, z, 0 }, b);
+					if (b.rfind(NB, 0) != 0) continue;
+					n++;
+					if (b.rfind(NB + "helm", 0) == 0) helm = { x, y, z, 0 };
+				}
+		CHECK_MSG(n == 45 + 2 * 24 + 2, std::to_string(n));
+		w.click(0, helm.x, helm.y, helm.z);
+		CHECK(w.told("own.ready"));
+		w.done("eget skrog");
+	}
+	Game w(src);
+	w.access->set_block({ 0, 14, -45, 0 }, NB + "helm"), w.run(0.5), w.click(0, 0, 14, -45);
+	CHECK(w.told("own.dry")); // it floats, but there is no water
+	for (int i = 0; i < 70; i++) w.access->set_block({ i - 30, 11, 0, 0 }, NB + "hull");
+	w.access->set_block({ 0, 12, 0, 0 }, NB + "helm"), w.run(0.5), w.click(0, 0, 12, 0);
+	CHECK(w.told("own.too_big"));
+	w.done("egne skrog som ikke går");
+}
+
+// Launched in a river: the river closes behind it and takes it along. Then a big ship is set down as blocks.
+static void own_river(const std::string &src) {
+	Game w(src);
+	for (int x = -70; x <= 70; x++)
+		for (int z = -40; z <= 40; z++) w.access->set_block({ x, 9, z, 0 }, RIVER);
+	const auto build = [&](int y, int wide, int long_) {
+		for (int x = -wide; x <= wide; x++)
+			for (int z = -long_; z <= long_; z++) {
+				w.access->set_block({ x, y, z, 0 }, NB + "hull");
+				if (std::abs(x) == wide || std::abs(z) == long_) w.access->set_block({ x, y + 1, z, 0 }, NB + "hull"), w.access->set_block({ x, y + 2, z, 0 }, NB + "hull");
+			}
+		w.access->set_block({ 0, y + 1, 1, 0 }, NB + "helm");
+	};
+	build(8, 2, 4);
+	w.access->set_block({ 0, 7, 0, 0 }, NB + "slip"), w.access->set_block({ 3, 9, 0, 0 }, NB + "slip");
+	w.run(0.5), w.said.clear();
+	w.click(0, 0, 9, 1);
+	CHECK(w.told("own.ready"));
+	w.click(0, 0, 9, 1), w.run(3);
+	const int f = w.boat();
+	CHECK(f);
+	if (!f) return;
+	int wrong = 0;
+	std::string b;
+	for (int x = -8; x <= 8; x++)
+		for (int z = -8; z <= 8; z++) w.access->get_block({ x, 9, z, 0 }, b), wrong += b != RIVER;
+	CHECK_MSG(!wrong, std::to_string(wrong));
+	w.access->get_block({ 0, 7, 0, 0 }, b);
+	CHECK_MSG(b == "base:water", b);
+	const double z0 = w.g(f).pose.z;
+	w.run(15);
+	std::printf("eget skrog i elv: %.2f dypt, drev %.1f blokker på 15 s\n", w.draft(f), w.g(f).pose.z - z0);
+	CHECK(w.g(f).pose.z - z0 > 5 && !has(w.said, "warn.low"));
+	w.other = f;
+	w.set->teleport_subgrid(f, "", { 0, -60, w.g(f).pose.y, 0, 0 });
+	build(9, 10, 30), w.run(0.5), w.said.clear();
+	w.click(0, 0, 10, 1);
+	CHECK(w.told("own.ready"));
+	w.click(0, 0, 10, 1), w.run(4);
+	const int big = w.boat();
+	CHECK(big);
+	w.said.clear(), w.stand(40, 12, 0);
+	w.use(NB + "boat_hook", big, 10, 1, 31), w.run(2);
+	std::printf("21 x 61: %s\n", all(w.said).c_str());
+	CHECK(w.told("own.landed") && !w.boat());
+	w.done("egne skrog i elv");
+}
+
+// With Nordic Logistics: water from the quay through the hatch into the tank aboard, out again at an unloader, and nothing under way.
+static void dock_fluid(const std::string &src) {
+	Game w(src, 0.05, "", true);
+	const int f = w.launch("motorboat", -60, -1.5708);
+	if (!f) return;
+	const auto tank = [&](BlockPos p, double add) {
+		ModValue e = ModValue::map(), at = xyz(p.x, p.y, p.z);
+		at.set("frame", ModValue::integer(p.frame)), e.set("at", at);
+		if (add > 0) e.set("add", ModValue::number(add));
+		w.collect(), w.said.clear();
+		e.set("name", ModValue::string("tank")), w.mm.dispatch("command", e);
+		w.collect();
+		return w.said.empty() ? -1 : std::atof(w.said.back().c_str());
+	};
+	const BlockPos hatch{ 2, 1, 1, f }, inside{ 2, 1, 2, f };
+	w.access->set_block(hatch, NB + "fluid_hatch"), w.access->set_block(inside, "nordic_logistics:tank"), w.run(3);
+	const BlockPos quay{ int(std::floor(w.g(f).pose.x - w.g(f).px + 2)), 10, int(std::floor(w.g(f).pose.z - 4)), 0 };
+	w.access->set_block(quay, NB + "dock_fluid_loader"), w.run(2);
+	CHECK(near(tank(quay, 10), 10, 0.01));
+	w.aboard = f, w.said.clear(), w.run(1.5);
+	CHECK(w.told("dock.loading"));
+	w.run(15);
+	std::printf("væske: kai %.2f, luke %.2f, tank %.2f\n", tank(quay, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(inside, 0) > 9 && near(tank(quay, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	w.access->set_block(quay, "base:air"), w.run(0.5), w.access->set_block(quay, NB + "dock_fluid_unloader");
+	w.run(15);
+	std::printf("væske: kai %.2f, luke %.2f, tank %.2f\n", tank(quay, 0), tank(hatch, 0), tank(inside, 0));
+	CHECK(tank(quay, 0) > 9);
+	w.done("væske ved kai");
+}
+
+// The steering computer: the player drives from one quay to the other once, and the boat sails there and back, with load and in a current.
+static void routes(const std::string &src, bool river, const std::string &name = "motorboat") {
+	const bool big = name == "cutter";
+	const BlockPos helm = big ? BlockPos{ 4, 3, 3, 0 } : BlockPos{ 5, 1, 2, 0 }, computer = big ? BlockPos{ 2, 3, 4, 0 } : BlockPos{ 5, 2, 0, 0 };
+	const std::string dir = (std::filesystem::temp_directory_path() / ("nordic_boats_routes" + name + (river ? "r" : ""))).string();
+	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+	auto first = std::make_unique<Game>(src, 0.05, dir);
+	Game &w = *first;
+	if (river)
+		for (int x = -70; x <= 70; x++)
+			for (int z = -40; z <= 40; z++) w.access->set_block({ x, 9, z, 0 }, RIVER);
+	const int f = w.launch(name, -40, -1.5708); // eastwards
+	if (!f) return;
+	w.access->set_block({ computer.x, computer.y, computer.z, f }, NB + "steering_computer"), w.run(1);
+	const auto sign = [&](int side) {
+		const BlockPos at{ int(std::floor(w.g(f).pose.x)), 11, int(std::floor(w.g(f).pose.z)) + side, 0 };
+		w.access->set_block(at, "base:stone"), w.access->set_block({ at.x, 12, at.z, 0 }, NB + "harbor_sign"), w.run(0.2);
+		return "0/" + std::to_string(at.x) + "/12/" + std::to_string(at.z);
+	};
+	const std::string a = sign(-5);
+	w.aboard = f, w.click(f, helm.x, helm.y, helm.z), w.run(2.2);
+	w.notch(4), w.run(2), w.keys(0, 1), w.run(1), w.keys(0, 0), w.run(river ? 0.5 : 1.5), w.keys(0, -1), w.run(1), w.keys(0, 0, true), w.run(6), w.keys(0, 0);
+	const std::string b = sign(river ? 5 : -5);
+	w.keys(0, 0, false, true), w.run(0.15);
+	const double bx = w.g(f).pose.x, bz = w.g(f).pose.z, byaw = w.g(f).pose.yaw;
+	CHECK(w.told("auto.learned"));
+	const auto press = [&](const char *button, const std::string &row = "") {
+		ModValue e = ModValue::map(), v = ModValue::map();
+		v.set("wait", ModValue::number(10));
+		e.set("player", ModValue::integer(1)), e.set("window", ModValue::string("auto")), e.set("button", ModValue::string(button)), e.set("values", v);
+		if (!row.empty()) e.set("row", ModValue::string(row));
+		w.mm.dispatch("ui_action", e), w.run(0.2);
+	};
+	w.click(f, computer.x, computer.y, computer.z), press("add", a), press("add", b), press("go");
+	CHECK_MSG(w.errors.empty() && w.said.empty(), all(w.errors) + all(w.said));
+	w.aboard = 0, w.stand(bx, 12, bz + 20);
+	const auto load = [&](int from, int to) {
+		for (int i = from; i < to; i++) w.access->set_block({ 2 + i % 3, 1 + i / 9, 1 + i / 3 % 3, f }, "base:stone");
+	};
+	if (!big) load(0, 6);
+	double far = 0, still = 0;
+	int stops = 0;
+	for (int s = 0; s < 260 && stops < 2; s++) {
+		w.run(1);
+		const auto &p = w.g(f).pose;
+		far = std::max(far, std::hypot(p.x - bx, p.z - bz));
+		if (std::getenv("SPOR")) std::printf("  %d: %.1f %.1f yaw %.0f fart %.1f\n", s, p.x, p.z, p.yaw, w.speed(f));
+		still = w.speed(f) < 0.05 && std::fabs(w.g(f).vyaw) < 0.5 ? still + 1 : 0;
+		if (still != 4) continue;
+		stops++;
+		std::printf("rute med %s%s: stopp %d etter %d s, %.2f fra plassen, %.0f grader feil\n", name.c_str(), river ? " i elv" : "", stops, s,
+				stops == 1 ? 0.0 : std::hypot(p.x - bx, p.z - bz), stops == 1 ? 0.0 : std::fabs(std::remainder(p.yaw - byaw, 360)));
+	}
+	CHECK(stops == 2 && far > 25);
+	CHECK(std::hypot(w.g(f).pose.x - bx, w.g(f).pose.z - bz) < 0.6 && std::fabs(std::remainder(w.g(f).pose.yaw - byaw, 360)) < 7);
+	if (river) { // too heavy for the current: it says so to those aboard
+		load(6, 20), w.aboard = f, w.said.clear();
+		for (int i = 0; i < 60 && !has(w.said, "auto.stuck"); i++) w.run(1);
+		CHECK(w.told("auto.stuck"));
+	}
+	if (river || big || failures) return w.done("rute");
+	// Something in the way: it stops in front of it, and sails on when it is gone.
+	for (int i = 0; i < 60 && !(w.g(f).pose.x < 5 && w.speed(f) > 3); i++) w.run(0.5);
+	const int wall = int(w.g(f).pose.x) - 18;
+	const auto build = [&](const std::string &block) {
+		for (int z = -12; z <= 20; z++) w.access->set_block({ wall, 10, z, 0 }, block);
+	};
+	build("base:stone"), w.run(12);
+	std::printf("hindring: ligger %.1f fra den, fart %.2f\n", w.g(f).pose.x - wall, w.speed(f));
+	CHECK(w.speed(f) < 0.2 && w.g(f).pose.x > wall + 4.5);
+	build("base:air"), w.run(6);
+	const double x = w.g(f).pose.x, y = w.g(f).pose.y, kg = w.g(f).body.mass;
+	CHECK(x < wall + 4);
+	// The world is closed under way: it sails on when it opens again.
+	first.reset();
+	Game again(src, 0.05, dir, false, true);
+	CHECK_MSG(near(again.g(f).pose.y, y, 0.3), std::to_string(again.g(f).pose.y - y));
+	for (int i = 0; i < 100 && again.set->stats().loading; i++) again.run(0.1);
+	again.run(2);
+	std::printf("åpnet igjen: %.0f kg mot %.0f, dybde %.2f mot %.2f\n", again.g(f).body.mass, kg, again.draft(f), 10 - y);
+	CHECK(near(again.g(f).body.mass, kg, 1) && near(again.g(f).pose.y, y, 0.3));
+	int calm = 0, s = 0;
+	for (; s < 120 && calm < 5; s++) again.run(1), calm = again.speed(f) < 0.05 && std::fabs(again.g(f).vyaw) < 0.5 ? calm + 1 : 0;
+	std::printf("inn igjen: %.1f -> %.1f på %d s\n", x, again.g(f).pose.x, s);
+	CHECK(near(again.g(f).pose.x, -30.5, 1));
+	again.done("rute");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -492,6 +789,11 @@ int main(int argc, char **argv) {
 	if (part == 4 || !part) hulls(src);
 	if (part == 5 || !part) moor(src), tow(src, false), tow(src, true);
 	if (part == 6 || !part) reload(src);
+	if (part == 7 || !part) own(src), own_river(src);
+	if (part == 8 || !part) dock_fluid(src);
+	if (part == 9 || !part) routes(src, false);
+	if (part == 10 || !part) routes(src, true);
+	if (part == 11 || !part) routes(src, false, "cutter");
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

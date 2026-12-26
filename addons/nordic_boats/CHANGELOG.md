@@ -1,5 +1,37 @@
 # Nordic Boats
 
+## 0.5.0
+Båter som seiler selv. Bruk en core med punkt 650, ellers kan en båt synke når verdenen åpnes.
+- **Havneskilt:** sett det på kaia og gi havna et navn. Båten hører til havna når skroget ligger innen 8 blokker fra skiltet.
+- **Styrecomputer** om bord: kjør båten én gang fra den ene havna til den andre, og stopp eller reis deg ved kaia. Da husker den veien, og finner veien tilbake selv.
+- Høyreklikk computeren, velg havnene i rekkefølge og hvor lenge båten skal ligge i hver, og start. Den seiler om og om igjen, også når ingen er i nærheten og etter at verden er lukket.
+- Båten bruker motoren og brenselet sitt som ellers. Den legger til slik du gjorde, også med last om bord og i strøm. Ved kai ligger den stille, så laste- og losseblokkene virker.
+- Kommer båten ikke videre, får de om bord vite hvorfor: tom brenselkasse, for mye last, eller for sterk strøm. Det samme står i vinduet.
+- Er en båt, noen som svømmer, eller land i veien, venter den til det er fritt.
+- **Rettet:** en båt som dykker et øyeblikk, blir ikke lenger tung for godt. Den går ned først når ripa har vært under vann i halvannet sekund.
+- **Rettet:** båtene veies på nytt når blokkene er lastet, så vekta og lyset fra lanternene stemmer når verdenen åpnes.
+
+## 0.4.0
+Lasting og lossing ved kai. Krever ingen ny core.
+- **Lasteblokk** og **losseblokk** på kaia, og en **lasteluke** om bord. Når båten ligger stille med luka innen 4,5 blokker fra kaiblokka, flyttes varene av seg selv, 16 i sekundet. Fortøy gjerne båten.
+- Kaiblokkene er vanlige kister med 54 plasser. Ut- og innmaterne i Nordic Logistics fyller og tømmer dem, og du kan gjøre det for hånd.
+- **Last er luka og kistene som står inntil den**, og kistene inntil dem igjen (høyst 64). Andre kister om bord røres ikke.
+- **Væske** (med Nordic Logistics): tilsvarende kaiblokker og en væskeluke med plass til 16 m³. Tanker om bord henger på luka med rør. 2 m³ i sekundet.
+- **Rettet:** ved sjøsetting av egne skrog kom varselet om at kaia ble med, på feil sted. Nå kommer det når det som blir sjøsatt, henger fast i land, også når kaia er av planker.
+
+## 0.3.0
+Krever core med `water_current` og `connected_hull`.
+- **Bygg din egen båt:** bygg et skrog av hvilke blokker du vil, i vannet eller rett over det, på den nye blokka **bedding** (bedding, jord og stein blir aldri med i båten). Sett et ratt om bord; baugen er dit rattet peker. Høyreklikk rattet: du får vite hvor stort og tungt skroget er, hvor dypt det blir liggende, og om det synker. Klikk en gang til for å sjøsette. Beddingen ryddes og du får den igjen.
+- Med motor og brenselkasse om bord styres den som motorbåten. Flere motorer gir mer fart, og et langt skrog svinger tregere. Tau, lanterner, lensing, last og lekkasje virker som på de andre båtene. Tofter er for passasjerer.
+- **Bygg om:** båtshaken gjør din egen båt til blokker igjen der den ligger. Bygg videre og sjøsett på nytt.
+- **Elvestrøm:** en båt i en elv driver med strømmen, også mens du kjører. En fortøyd båt ligger stille.
+- Rattet kan snus når du setter det.
+
+## 0.2.1
+Krever core med `steady_push` (API 1.223).
+- Årer, motor og ror dytter nå med ekte krefter i kjernen (`subgrids.push`). Farten er den samme ved alle bildefrekvenser.
+- Vann vises ikke lenger mellom et tynt skrog og en kiste som står inntil det, så du kan bygge med tynne skrogblokker.
+
 ## 0.2.0
 Større ferdige skrog, lanterner og tau. Krever fortsatt core 0.108.0 (API 1.212).
 - **Skøyte** (15 x 7): styrehus, maskinrom under dekk med to motorer, to brenselkasser og lensepumpe, og et åpent lasterom med stige. Et skott deler skroget, så hun flyter med hull i ett rom og synker med hull i begge.

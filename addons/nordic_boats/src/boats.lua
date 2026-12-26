@@ -6,7 +6,7 @@ local S = {}
 -- motorbåten når hullet ikke tettes, mens robåten flyter med ripa i vannskorpa.
 local SOAK = 3
 local SUNK = 1200              -- kg per blokk når ripa har vært under vann: treverket trekker vann, og båten går til bunns
-local KEEL = { x = 0.3, y = 1, z = 3 }
+local KEEL, KEEL_ACROSS = { x = 0.3, y = 1, z = 3 }, { x = 3, y = 1, z = 0.3 } -- den andre når baugen er langs z
 local SCRAP = 0.2              -- sekunder til blokkene som ble satt til luft, er borte
 
 local setups = {}              -- subgrid-id -> { x, y, z, yaw } mens båten settes ut, eller true mens den tas bort
@@ -15,11 +15,19 @@ local known = {}               -- båt -> { base = kg uten vann, water = m3 da d
 local function say(player, key, args) tnx.players.message(player, "nordic_boats." .. key, args) end
 S.say = say
 
+S.docked = {} -- båter styrecomputeren har lagt til kai (auto.lua)
+S.own = {} -- båt -> samme slags tall som i B.KINDS, for skrogene spillerne har bygd selv (own.lua)
+function S.setup(id) setups[id] = { own = true } end
+
 -- Båten med denne id-en og hva slags det er, eller nil.
 function S.get(id)
   local g = id and id ~= 0 and not setups[id] and tnx.subgrids.get(id)
-  if g and g.mod == "nordic_boats" and B.KINDS[g.tag] then return g, B.KINDS[g.tag] end
+  local kind = g and g.mod == "nordic_boats" and (S.own[id] or B.KINDS[g.tag])
+  if kind then return g, kind end
 end
+
+-- Retningen baugen peker i verdenen, i radianer. Malene har den mot lokal +x.
+function S.bow(g) return math.rad(g.yaw + (S.own[g.id] and S.own[g.id].heading or 0)) end
 
 function S.player(id)
   for _, p in ipairs(tnx.players.list()) do
@@ -34,7 +42,7 @@ end
 
 -- Farten forover (negativ: bakover).
 function S.speed(g)
-  local yaw = math.rad(g.yaw)
+  local yaw = S.bow(g)
   return g.velocity.x * math.cos(yaw) - g.velocity.z * math.sin(yaw)
 end
 
@@ -50,14 +58,26 @@ function S.freeboard(id, kind)
   return kind.rim - (s and s.depth or 0)
 end
 
+-- Gjør båten til en kropp, eller gir den ny vekt. Strømmen i ei elv tar den med seg når den ikke er fortøyd.
+local function body(id, mass)
+  local own = S.own[id]
+  return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, mass = mass, current = not S.moored(id) })
+end
+
+-- Er blokkene i begge ender av båten lastet? Når verdenen åpnes, kommer de litt etter addonen.
+local function here(g)
+  return tnx.physics.sample({ x = 0, y = 0, z = 0, frame = g.id }) and tnx.physics.sample({ x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = g.id })
+end
+
 -- Veier blokkene om bord på nytt. Vannet i skroget legger kjernen til selv; her kommer det ekstra (SOAK).
 function S.weigh(id)
-  local r = tnx.subgrids.body(id, { drag = KEEL, angular_drag = 2 })
+  local r = body(id)
   if not r.ok then return end
   local k = known[id] or {}
   local g, kind = S.get(id)
   known[id], k.base, k.water, k.under = k, r.mass + (kind and kind.ballast or 0), -1, nil
   S.soak(id)
+  k.early = g and not here(g)
   if g then S.weighed(id, g) end
   return k
 end
@@ -66,14 +86,14 @@ function S.soak(id)
   local g, k = tnx.subgrids.get(id), known[id]
   if not g or k.under or math.abs(g.water - k.water) < 0.05 then return end
   k.water = g.water
-  tnx.subgrids.body(id, { drag = KEEL, angular_drag = 2, mass = k.base + g.water * 1000 * (SOAK - 1) })
+  body(id, k.base + g.water * 1000 * (SOAK - 1))
 end
 
 local function sink(g, k)
   local n = 0
   for _, count in pairs(S.scan(g).counts) do n = n + count end
   k.under = true
-  tnx.subgrids.body(g.id, { drag = KEEL, angular_drag = 2, mass = math.max(k.base, n * SUNK) + g.water * 1000 })
+  body(g.id, math.max(k.base, n * SUNK) + g.water * 1000)
 end
 
 function S.weighed() end -- lights.lua
@@ -85,6 +105,8 @@ local function is_water(x, y, z)
   local s = tnx.physics.sample(x, y, z)
   return s and s.medium == "fluid" and s.density < 2000
 end
+
+S.is_water = is_water
 
 -- Er det vann under hele båten, og luft over? Båten kan ligge skrått, så punktene følger yaw.
 local function fits(x, y, z, yaw, kind)
@@ -139,7 +161,7 @@ tnx.on("subgrid_assembled", function(e)
   local at = setups[e.id]
   if type(at) ~= "table" then return end
   setups[e.id] = nil
-  tnx.subgrids.teleport(e.id, { x = at.x, y = at.y, z = at.z, yaw = at.yaw, pitch = 0, roll = 0 })
+  if not at.own then tnx.subgrids.teleport(e.id, { x = at.x, y = at.y, z = at.z, yaw = at.yaw, pitch = 0, roll = 0 }) end
   S.weigh(e.id)
 end)
 
@@ -202,6 +224,7 @@ local function pick_up(player, g, kind)
     if S.aboard(g, p) then return say(player, "pick.people") end
   end
   if S.roped(g.id) then return say(player, "pick.roped") end
+  if kind.own then return S.land(player, g) end
   local have = {}
   for id, n in pairs(S.scan(g).counts) do have[B.plain(id)] = (have[B.plain(id)] or 0) + n end
   for id, n in pairs(kind.count) do
@@ -222,11 +245,14 @@ end
 
 function S.sit() end -- drive.lua: true når klikket var på et sete
 function S.rope() end -- ropes.lua
+function S.helm() end -- own.lua
+function S.land() end -- own.lua
 function S.lamp() end -- lights.lua: true når klikket var på en lanterne
 tnx.on("block_used", function(e)
   local g, kind = S.get(e.frame)
   if e.item == M .. "rope" then return S.rope(e, g) end
   if S.lamp(e, g) then return end
+  if not g and B.turned(e.block) == B.HELM and (e.frame or 0) < 1000000 then return S.helm(e) end
   if not g then return end
   if e.block == B.PUMP then return bail(e.player, g) end
   if S.sit(e, g, kind) or e.item ~= "" then return end
@@ -249,10 +275,13 @@ local function watch()
     local g, kind = S.get(h.id)
     local k = g and S.load(g.id)
     if k then
+      if k.early and here(g) then S.weigh(g.id) end -- lanternene fantes ikke da den ble veid
       S.soak(g.id)
       k.free = S.freeboard(g.id, kind)
       S.moored(g.id, g)
-      if k.free < (kind.awash or -0.2) and not k.under then sink(g, k) end
+      -- Først når ripa har vært under i halvannet sekund: et dykk gjør ikke båten tung for godt.
+      k.wet = k.free < (kind.awash or -0.2) and (k.wet or 0) + 1 or 0
+      if k.wet >= 3 and not k.under then sink(g, k) end
       local low = k.free < kind.warn
       if low and not k.low then S.tell(g, "warn.low") end
       k.low = low or k.low and k.free < kind.warn + 0.1

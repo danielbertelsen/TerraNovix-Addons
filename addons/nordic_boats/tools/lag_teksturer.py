@@ -58,3 +58,25 @@ tex("blocks", "lantern_red", (190, 34, 28, 255), lambda d: d.rectangle([5, 5, 10
 tex("blocks", "lantern_green", (24, 140, 62, 255), lambda d: d.rectangle([5, 5, 10, 11], fill=(96, 236, 130, 255)))
 tex("blocks", "lantern_cap", MOERK, lambda d: d.rectangle([0, 0, 15, 15], outline=STAAL))
 tex("blocks", "cabin_window", (170, 214, 232, 70), lambda d: (d.rectangle([0, 0, 15, 15], outline=(206, 200, 186, 255), width=2), d.line([4, 10, 10, 4], fill=(240, 250, 255, 150))))
+
+
+def kai(farge, opp, grunn=(92, 96, 104, 255)):
+    """Kaiblokk: ramme, og en pil opp (laster båten) eller ned (losser)."""
+    def tegn(d):
+        d.rectangle([0, 0, 15, 15], outline=MOERK)
+        d.rectangle([2, 2, 13, 13], outline=farge)
+        y = (4, 8) if opp else (11, 7)
+        d.polygon([(7.5, y[0]), (4, y[1]), (11, y[1])], fill=farge)
+        d.rectangle([6, 7, 9, 11] if opp else [6, 4, 9, 8], fill=farge)
+    return grunn, tegn
+
+
+BLAA = (86, 160, 214, 255)
+tex("blocks", "dock_loader", *kai(GUL, True))
+tex("blocks", "dock_unloader", *kai(GUL, False))
+tex("blocks", "dock_fluid_loader", *kai(BLAA, True))
+tex("blocks", "dock_fluid_unloader", *kai(BLAA, False))
+tex("blocks", "cargo_hatch", (168, 124, 78, 255), lambda d: (d.rectangle([0, 0, 15, 15], outline=MOERK), d.rectangle([3, 3, 12, 12], outline=(120, 84, 50, 255)), d.line([7, 3, 7, 12], fill=(120, 84, 50, 255)), d.rectangle([6, 6, 9, 8], fill=GUL)))
+tex("blocks", "fluid_hatch", (168, 124, 78, 255), lambda d: (d.rectangle([0, 0, 15, 15], outline=MOERK), d.ellipse([3, 3, 12, 12], fill=BLAA, outline=MOERK)))
+tex("blocks", "harbor_sign", (28, 74, 116, 255), lambda d: (d.rectangle([1, 1, 14, 8], outline=HVIT), d.rectangle([4, 4, 11, 5], fill=HVIT)))
+tex("blocks", "steering_computer", MOERK, lambda d: (d.rectangle([2, 2, 13, 9], fill=(16, 48, 74, 255)), d.line([4, 7, 7, 4], fill=(110, 200, 240, 255)), d.line([7, 4, 11, 5], fill=(110, 200, 240, 255)), [d.rectangle([x, 12, x + 1, 13], fill=GUL) for x in (3, 7, 11)]))

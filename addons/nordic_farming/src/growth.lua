@@ -1,6 +1,6 @@
 -- Vekst: hver plante er en blokk (<id>_1, _2, _3). Motoren holder tiden (register_update): den finner plantene selv,
 -- husker fravær og søvn, og gir `dt`. Snittet per trinn er `seconds`; sjansen regnes av dt, så resultatet er likt
--- om dt er 5 sekunder eller et døgn. Om vinteren står veksten stille; regn gir litt raskere vekst.
+-- om dt er 5 sekunder eller et døgn. Om vinteren står veksten stille; regn på planten gir litt raskere vekst.
 local data = require("data")
 local sky = require("sky")
 local prefix = "nordic_farming:"
@@ -21,7 +21,7 @@ tnx.on("block_update", function(e)
   if sky.winter() then return end
   if tnx.world.get_block(e.x, e.y - 1, e.z) ~= "base:farmland" then return end
   local dt = e.dt
-  if sky.raining() then dt = dt * RAIN end
+  if sky.raining(e) then dt = dt * RAIN end
   if math.random() < 1 - math.exp(-dt / st.seconds) then
     tnx.world.set_block(e.x, e.y, e.z, st.next)
   end

@@ -18,14 +18,19 @@ function L.wearing(who)
   return out
 end
 
--- The best piece of a kind ("warmth" or "rain") in the chests: { x, y, z, item }, or nil. `than`: only one better than this item.
+-- The best piece of a kind ("warmth" or "rain") in the chests: { x, y, z, item, from }, or nil. `than`: only one better than this
+-- item. A chest is read once and kept in its entry (`items`): the caller hands the same list to everyone in one look, or 200
+-- who freeze read 300 chests each.
 function L.find(chests, kind, than)
   local best, most = nil, than and (L.of(than) or {})[kind] or 0
   for _, at in ipairs(chests) do
-    local got = tnx.containers.list(at.x, at.y, at.z)
-    for item in pairs(got and got.items or {}) do
+    if not at.items then
+      local got = tnx.containers.list(at.x, at.y, at.z)
+      at.items = got and got.items or {}
+    end
+    for item in pairs(at.items) do
       local k = L.of(item)
-      if k and (k[kind] or 0) > most then best, most = { x = at.x, y = at.y, z = at.z, item = item }, k[kind] end
+      if k and (k[kind] or 0) > most then best, most = { x = at.x, y = at.y, z = at.z, item = item, from = at }, k[kind] end
     end
   end
   return best
@@ -38,8 +43,12 @@ function L.dress(who, kind, chests, owner)
   local at = L.find(chests, kind, who.clothes[kind])
   if not at then return false end
   local got = tnx.containers.extract(at.x, at.y, at.z, at.item, 1, { as = "player:" .. owner })
+  at.from.items[at.item] = (at.from.items[at.item] or 1) > 1 and at.from.items[at.item] - 1 or nil -- what we read of the chest follows
   if not (got and got.ok and got.moved == 1) then return false end
-  if who.clothes[kind] then tnx.containers.insert(at.x, at.y, at.z, who.clothes[kind], 1, { as = "player:" .. owner }) end
+  if who.clothes[kind] then
+    tnx.containers.insert(at.x, at.y, at.z, who.clothes[kind], 1, { as = "player:" .. owner })
+    at.from.items[who.clothes[kind]] = (at.from.items[who.clothes[kind]] or 0) + 1
+  end
   who.clothes[kind] = at.item
   return true
 end

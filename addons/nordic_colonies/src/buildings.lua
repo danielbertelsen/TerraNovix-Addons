@@ -43,7 +43,7 @@ end
 local function post(c, b, k, again)
   b.want, b.missing = again and b.level or b.level + 1, nil
   b.job = tnx.jobs.post({ board = B.BOARD, kind = B.KIND, x = b.x, y = b.y, z = b.z, build = k.levels[b.want], rotation = b.rot,
-    reach = 3.5, -- the anchor lies in the back wall once a level stands: near it is near enough
+    reach = 10, -- the anchor lies in the back wall once a level stands, and the builder walks to each block: near is enough
     -- the floor of our buildings takes the place of the ground, so the site is cleared; an upgrade builds only what differs
     options = { clear = true, foundation = "base:stone", from = k.levels[b.want - 1] },
     data = { colony = c.id } })
@@ -99,14 +99,27 @@ tnx.on("job_done", function(e)
   -- and what stands is passed by
   b.level, b.job = b.want, nil
   if b.skipped and (b.again or 0) < 2 then
-    b.again, b.skipped = (b.again or 0) + 1, nil
+    b.again, b.last, b.skipped, b.fails = (b.again or 0) + 1, b.skipped, nil, nil -- `last`: what to show if the next round never gets going
     return post(c, b, B.kind(b.kind), true)
   end
   -- still lacking after that: the house counts as built, the town hall shows what it lacks, and a press there tries again
-  b.want, b.missing, b.lacks, b.skipped, b.again = nil, nil, b.skipped, nil, nil
+  b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
   if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
+end)
+
+-- Going over a level again, the builder cannot get to work (no way there, time and again): it is given up, and the town hall
+-- shows what the house lacks, so that it does not stand as "being built" for ever.
+tnx.on("job_released", function(e)
+  local c, b = of_job(e.job)
+  if not c or not b.again or (e.reason ~= "no_path" and e.reason ~= "timeout" and e.reason ~= "stuck") then return end
+  b.fails = (b.fails or 0) + 1
+  if b.fails < 3 then return end
+  b.job, b.want, b.missing, b.lacks, b.skipped, b.again, b.fails = nil, nil, nil, b.skipped or b.last or {}, nil, nil, nil
+  colony.save(c)
+  tnx.jobs.cancel(e.job)
+  tnx.players.message(c.owner, M .. "built_lacking")
 end)
 
 tnx.on("job_cancelled", function(e)
@@ -129,7 +142,7 @@ end)
 tnx.on("npc_needs_material", function(e)
   local job = tnx.jobs.of("npc:" .. e.id)
   local c, b = of_job(job and job.id)
-  if not c then return end
+  if not c or e.full or not next(e.missing or {}) then return end -- a full sack lacks nothing
   local first = not b.missing
   b.missing = e.missing
   if first then tnx.players.message(c.owner, M .. "needs_material") end

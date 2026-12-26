@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-25T21:04:08Z",
+  "generated": "2026-12-26T00:40:20Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -233,9 +233,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 21946,
+      "size": 22440,
       "url": "releases/nordic_colonies/nordic_colonies-0.3.0.zip",
-      "sha256": "b7485b7af19a042a4e875f5f5d058e94b3405891c90fc3bdc0c6182b3ec07064",
+      "sha256": "c42fb82c85ecc7fee86599443b9623aeae6c80672818c5b4b86d58517cf58a38",
       "validated_api": "1.225",
       "versions": [
         "0.1.0",

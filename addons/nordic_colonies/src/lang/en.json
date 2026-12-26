@@ -39,6 +39,7 @@
         "hint_site": "A new building: set down a building site where the door shall be, and right-click it. The number is the level.",
         "hint_wait": "There are free beds. New citizens come one at a time.",
         "hungry": "{name} is hungry and finds no food. Put food in a chest on the land of the colony.",
+        "lacking": "These blocks could not be set. Press the building to try again:",
         "missing": "The builder lacks this. Put it in a chest on the land of the colony:",
         "moved_in": "{name} has moved in. The colony has {count} citizens.",
         "need": {

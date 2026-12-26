@@ -11,7 +11,7 @@ function S.open(player, c, citizens)
   open[player] = c.id
   local now = tnx.calendar.get()
   local asleep = citizens.asleep(now.hour + (now.minute or 0) / 60)
-  local people, built, missing = {}, {}, {}
+  local people, built, missing, lacking = {}, {}, {}, false
   for i, who in ipairs(c.people) do
     local worst = needs.worst(who)
     people[i] = { id = tostring(who.n), text = M .. (who.job and "row_" .. who.job or "row_citizen"), args = { name = who.name },
@@ -23,6 +23,7 @@ function S.open(player, c, citizens)
     local more = k and not b.job and (b.level < #k.levels or b.lacks)
     built[i] = { id = tostring(i), text = k and k.name_key or b.kind, count = b.level, enabled = mine and more or false,
       note = M .. (b.job and (b.missing and "row_missing" or "row_building") or b.lacks and "row_lacking" or more and "row_upgrade" or "row_done") }
+    lacking = lacking or (b.lacks ~= nil and not b.missing)
     for item, n in pairs(b.missing or b.lacks or {}) do missing[#missing + 1] = { id = i .. item, item = item, count = n, enabled = false } end
   end
   local widgets = {
@@ -37,7 +38,7 @@ function S.open(player, c, citizens)
     { type = "list", id = "buildings", tab = "buildings", rows = built, height = #missing > 0 and 160 or 280, press = true },
   }
   if #missing > 0 then
-    widgets[#widgets + 1] = { type = "label", tab = "buildings", text = M .. "missing" }
+    widgets[#widgets + 1] = { type = "label", tab = "buildings", text = M .. (lacking and "lacking" or "missing") }
     widgets[#widgets + 1] = { type = "list", id = "missing", tab = "buildings", rows = missing, height = 120 }
   end
   tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 560, widgets = widgets })

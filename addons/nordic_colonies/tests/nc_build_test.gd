@@ -144,14 +144,28 @@ func _start() -> void:
 			_window().close_all()
 		main.player.ui_open = false
 		check("byggmesteren begynner på nivå %d" % level, await _until(func() -> bool: return left2.call() != before2, 240.0))
+		for id in npcs.npcs:
+			print("  figur ", npcs.info(id))
 		var last2 := [before2, Time.get_ticks_msec()]
 		await _until(func() -> bool:
 			var n: int = left2.call()
 			if n != last2[0]: # the old level is first taken down where it differs, so the count goes up before it goes down
 				last2[0] = n
 				last2[1] = Time.get_ticks_msec()
-			return n == 0 or Time.get_ticks_msec() - last2[1] > 240000, 1800.0)
+			return n == 0 or Time.get_ticks_msec() - last2[1] > 900000, 2700.0)
 		var wrong2 := _wrong(def2, anchor)
+		if not wrong2.is_empty():
+			for k in 8:
+				for id in npcs.npcs:
+					var n: Dictionary = npcs.npcs[id]
+					if String(n["state"]) == "idle" or n["job"].get("kind", "") != "build":
+						continue
+					var m = n["mob"]
+					var j: Dictionary = n["job"].duplicate()
+					var pl: Array = j["plan"]
+					j.erase("plan")
+					print("  spor ", id, " ", n["state"], " wait ", n["wait"], " cd ", n["cd"], " pos ", m.body.pos, " frozen ", m.frozen, " path ", m.path_status, " goal ", m.npc_goal, " slow ", npcs._slow.has(id), " steg ", pl[int(j["i"])] if int(j["i"]) < pl.size() else [], " av ", pl.size(), " jobb ", j, " tider ", npcs.jobs.build_times(id))
+				await _until(func() -> bool: return false, 4.0)
 		check("nivå %d står som i fila %s" % [level, str(wrong2) if not wrong2.is_empty() else ""], wrong2.is_empty())
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)

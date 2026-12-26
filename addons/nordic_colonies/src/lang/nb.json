@@ -39,6 +39,7 @@
         "hint_site": "Nytt bygg: sett ut en byggeplass der døra skal være, og høyreklikk på den. Tallet er nivået.",
         "hint_wait": "Det er ledige senger. Nye innbyggere kommer en om gangen.",
         "hungry": "{name} er sulten og finner ingen mat. Legg mat i ei kiste på koloniens land.",
+        "lacking": "Disse blokkene kom ikke på plass. Trykk på bygget for å prøve igjen:",
         "missing": "Byggmesteren mangler dette. Legg det i ei kiste på koloniens land:",
         "moved_in": "{name} har flyttet inn. Kolonien har {count} innbyggere.",
         "need": {

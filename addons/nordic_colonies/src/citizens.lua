@@ -194,6 +194,16 @@ colony.on_removed = function(c)
   end
 end
 
+-- Someone stands where the builder is to put a block (stuck in a hole in the wall on the way to bed): the figure is taken
+-- away and made again at the town hall on the next look.
+tnx.on("npc_step_failed", function(e)
+  if e.reason ~= "blocked_by_body" then return end
+  for id in pairs(live) do
+    local n = id ~= e.id and tnx.npcs.get(id)
+    if n and math.abs(n.x - e.x - 0.5) < 1.5 and math.abs(n.z - e.z - 0.5) < 1.5 and math.abs(n.y - e.y) < 3 then drop(id) end
+  end
+end)
+
 tnx.on("npc_died", function(e)
   local l = live[e.id]
   local c = l and colony.all()[l.colony]

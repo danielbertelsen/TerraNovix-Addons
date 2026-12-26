@@ -56,6 +56,14 @@ end)
 local built
 tnx.on("block_changed", function(e) if e.new == "base:clay" then built = { e.x, e.y, e.z } end end)
 tnx.on("job_done", function() if built then tnx.world.set_block(built[1], built[2], built[3], "base:gold_ore") end end)
+-- A diamond ore set down turns to gold when a room the game follows is sealed.
+tnx.on("block_changed", function(e)
+  if e.new ~= "base:diamond_ore" then return end
+  local sealed, rooms = 0, tnx.rooms.list() or {}
+  for _, r in ipairs(rooms) do if r.sealed then sealed = sealed + 1 end end
+  print("nc_hook: rooms " .. #rooms .. " sealed " .. sealed)
+  if sealed > 0 then tnx.world.set_block(e.x, e.y, e.z, "base:gold_ore") end
+end)
 tnx.on("job_done", function(e) print("nc_hook: done " .. tostring(e.job) .. " left " .. tostring(e.left)) end)
 -- The machine test: a crusher of "another addon", named as a workplace so that the courier of the colony serves it.
 tnx.register_block({ id = "nc_hook:crusher", shape = "cube", hardness = 1.0, color = "#7a6a9a" })

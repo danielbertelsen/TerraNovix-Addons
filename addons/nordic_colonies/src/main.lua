@@ -2,6 +2,11 @@
 -- colony.lua: the colonies, their land and beds. citizens.lua: the people. screen.lua: the window of the town hall.
 
 -- Registers other addons can add to without requiring this one (optional_depends + tnx.extend, see README).
+-- Rooms: a house with a bed is a room the game follows, so a stove warms the whole house and it keeps the warmth.
+-- Only rooms round beds are looked for (anchors), so a builder at work does not make the game search the whole site.
+tnx.atmosphere.enable()
+tnx.register_room_anchor({ block = "base:bed", side = "self", variants = true })
+
 tnx.register_extension_point({ id = "nordic_colonies:workplace", description = "A block a citizen can work at: what goes in and what comes out",
   fields = { block = "string", input = "table?", output = "any?", skill = "string?" } })
 tnx.register_extension_point({ id = "nordic_colonies:building", description = "A building in levels: the structures of its levels, lowest first",

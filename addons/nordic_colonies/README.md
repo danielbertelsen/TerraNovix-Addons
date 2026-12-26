@@ -42,8 +42,8 @@ Et **vakttårn** gir kolonien vakter, like mange som nivået. Vaktene går rundt
 
 Fiendene bruker figuren til landsbyboerne til de får sin egen, og bueskytteren treffer på avstand uten at det tegnes en pil.
 
-## Ly
-Innbyggerne går hjem når de fryser eller er for varme, og når spillet varsler storm (omtrent ett minutt før). Regn alene sender ingen hjem, men den som er våt, fryser fortere. Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Under tak regner det ikke på dem, og vinden er svak. Husene regnes ikke som lukkede rom ennå (spillets romsøk finner dem åpne), så en ovn varmer ikke hele huset.
+## Ly og rom
+Innbyggerne går hjem når de fryser eller er for varme, og når spillet varsler storm (omtrent ett minutt før). Regn alene sender ingen hjem, men den som er våt, fryser fortere. Hva de kjenner, regner spillet ut (`climate.felt`): lufta der de står, vinden, hvor våte de er og klærne. Under tak regner det ikke på dem, og vinden er svak. Et hus med seng er et rom spillet følger (senga er anker): en ovn eller et ildsted varmer hele huset, og det holder på varmen når døra er lukket. Bare rom rundt senger letes opp, så en byggmester i arbeid setter ikke i gang leting over hele tomta. Spillet må ha tette vinduer og trapper (punkt 654).
 
 ## For andre addons
 En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Colonies: før opp `nordic_colonies` i `optional_depends` og legg oppføringer i registrene med `tnx.extend`, som svarer `false` uten feil når Colonies ikke er med.

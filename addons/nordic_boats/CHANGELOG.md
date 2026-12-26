@@ -1,5 +1,13 @@
 # Nordic Boats
 
+## 0.5.0
+Båter som seiler selv. Krever ingen ny core.
+- **Havneskilt:** sett det på kaia og gi havna et navn. Båten hører til havna når skroget ligger innen 8 blokker fra skiltet.
+- **Styrecomputer** om bord: kjør båten én gang fra den ene havna til den andre, og stopp eller reis deg ved kaia. Da husker den veien, og finner veien tilbake selv.
+- Høyreklikk computeren, velg havnene i rekkefølge og hvor lenge båten skal ligge i hver, og start. Den seiler om og om igjen, også når ingen er i nærheten og etter at verden er lukket.
+- Båten bruker motoren og brenselet sitt som ellers. Den legger til slik du gjorde, også med last om bord og i strøm. Ved kai ligger den stille, så laste- og losseblokkene virker.
+- Er en båt, noen som svømmer, eller land i veien, venter den til det er fritt.
+
 ## 0.4.0
 Lasting og lossing ved kai. Krever ingen ny core.
 - **Lasteblokk** og **losseblokk** på kaia, og en **lasteluke** om bord. Når båten ligger stille med luka innen 4,5 blokker fra kaiblokka, flyttes varene av seg selv, 16 i sekundet. Fortøy gjerne båten.

@@ -15,6 +15,7 @@ local known = {}               -- båt -> { base = kg uten vann, water = m3 da d
 local function say(player, key, args) tnx.players.message(player, "nordic_boats." .. key, args) end
 S.say = say
 
+S.docked = {} -- båter styrecomputeren har lagt til kai (auto.lua)
 S.own = {} -- båt -> samme slags tall som i B.KINDS, for skrogene spillerne har bygd selv (own.lua)
 function S.setup(id) setups[id] = { own = true } end
 

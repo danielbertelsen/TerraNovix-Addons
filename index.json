@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T16:55:46Z",
+  "generated": "2026-12-26T18:28:56Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -96,7 +96,7 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
@@ -141,9 +141,9 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 57303,
-      "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
-      "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
+      "size": 57581,
+      "url": "releases/nordic_boats/nordic_boats-0.5.1.zip",
+      "sha256": "505b8a492c3654f17e454cc25edb1086ffa7599a35a5974157b0c4794fda8f4e",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",
@@ -151,7 +151,8 @@
         "0.2.1",
         "0.3.0",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.5.1"
       ]
     },
     {

@@ -79,6 +79,7 @@
       "tint": "#9ebd62",
       "flammable": 60,
       "burn": 45,
+      "bare_texture": "base:twigs_birch",
       "season": "deciduous",
       "edges": {
         "sharp": [
@@ -200,6 +201,7 @@
         "all": "nordic_biomes:hazel"
       },
       "transparent": "cutout",
+      "bare_texture": "nordic_biomes:hazel_twigs",
       "season": "deciduous"
     },
     {
@@ -663,6 +665,7 @@
         "all": "base:leaves"
       },
       "tint": "#4f7a45",
+      "bare_texture": "nordic_biomes:alder_twigs",
       "season": "deciduous",
       "edges": {
         "sharp": [
@@ -740,6 +743,7 @@
         "all": "base:leaves"
       },
       "tint": "#8fc060",
+      "bare_texture": "nordic_biomes:aspen_twigs",
       "season": "deciduous",
       "edges": {
         "sharp": [
@@ -817,6 +821,7 @@
         "all": "base:leaves"
       },
       "tint": "#6f9a4f",
+      "bare_texture": "nordic_biomes:rowan_twigs",
       "season": "deciduous",
       "edges": {
         "sharp": [
@@ -898,6 +903,7 @@
         "all": "base:leaves"
       },
       "tint": "#9cbc5c",
+      "bare_texture": "nordic_biomes:willow_twigs",
       "season": "deciduous",
       "edges": {
         "sharp": [
@@ -1052,6 +1058,7 @@
         "all": "base:needles"
       },
       "tint": "#8cae5a",
+      "bare_texture": "nordic_biomes:larch_twigs",
       "season": "deciduous",
       "edges": {
         "sharp": [

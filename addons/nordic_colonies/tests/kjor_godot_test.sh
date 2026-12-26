@@ -25,6 +25,10 @@ if [ -n "${2:-}" ]; then
   EXTRA=(--bilder "$(cd "$2" && pwd)")
 fi
 LOG="${LOG:-$HOME/logg.txt}"
+# En skriptfeil stopper testskriptet, men spillet går videre til tidsgrensa: stopp det med en gang, så testen feiler straks.
+( while sleep 3; do if grep -q "SCRIPT ERROR" "$LOG" 2>/dev/null; then sleep 2; pkill -f -- "--script $HERE/${TEST:-nc_spill_test.gd}" || true; break; fi; done ) &
+VAKT=$!
+trap 'kill $VAKT 2>/dev/null || true' EXIT
 timeout "${TID:-900}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/${TEST:-nc_spill_test.gd}" -- --intern-server --innstillingsfil user://nc.cfg --strukturer "$HERE/../structures" "${EXTRA[@]}" 2>&1 |
   tee "$LOG" | grep -E "^  (ok|FEIL|[a-zæøå])|ALT OK|FEIL$|SCRIPT ERROR|\[mod nordic_c" || true
 ! grep -qE "FEIL|SCRIPT ERROR|nordic_colonies.*(error|feil)" "$LOG" && grep -q "ALT OK" "$LOG"

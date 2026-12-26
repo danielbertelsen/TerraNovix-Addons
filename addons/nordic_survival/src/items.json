@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "nordic_survival:waterskin",
+      "category": "nordic_survival:survival",
+      "color": "#8a5a34",
+      "icon": "generic",
+      "stack": 4
+    },
+    {
+      "id": "nordic_survival:waterskin_water",
+      "category": "nordic_survival:survival",
+      "color": "#5d6f7d",
+      "icon": "generic",
+      "stack": 1
+    },
+    {
+      "id": "nordic_survival:waterskin_boiled",
+      "category": "nordic_survival:survival",
+      "color": "#4f8fc0",
+      "icon": "generic",
+      "stack": 1
+    }
+  ]
+}

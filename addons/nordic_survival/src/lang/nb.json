@@ -22,6 +22,19 @@
     "itemcat.nordic_survival.survival": "Nordic Survival",
     "setting.cold.label": "Kulde",
     "setting.cold.description": "Du fryser i kulde, vind og våte klær, og rom får sin egen temperatur.",
-    "death.cause.nordic_survival:cold": "Du frøs i hjel"
+    "death.cause.nordic_survival:cold": "Du frøs i hjel",
+    "item.nordic_survival.waterskin": "Skinnflaske",
+    "item.nordic_survival.waterskin_water": "Skinnflaske med vann",
+    "item.nordic_survival.waterskin_boiled": "Skinnflaske med kokt vann",
+    "mod.nordic_survival.thirst": "Drikke",
+    "mod.nordic_survival.hud.thirst": "Drikke",
+    "mod.nordic_survival.hud.bored": "Samme mat igjen: den metter {percent} %",
+    "mod.nordic_survival.key.drink": "Drikk",
+    "mod.nordic_survival.sick": "Vannet var ikke rent. Du får vondt i magen.",
+    "setting.thirst.label": "Tørst",
+    "setting.thirst.description": "Du må drikke. Kokt vann er trygt, vann rett fra en innsjø er det ikke alltid.",
+    "setting.varied_food.label": "Variert mat",
+    "setting.varied_food.description": "Samme mat om igjen metter mindre, og variert mat gir raskere helbredelse.",
+    "death.cause.nordic_survival:dehydration": "Du døde av tørst"
   }
 }

@@ -4,6 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.244 (2026-12-26, Hendelsen `before_player_eat` (punkt 639))
+- **`before_player_eat`** `{ player, item, food, hunger, max_hunger }` kommer når spilleren har spist, før maten metter. En addon med tillatelsen `events.cancel` kan endre `food` (`{ change = { food = 2 } }`), eller svare `false` så maten ikke metter.
+- Serveren spør, så det gjelder også i flerspiller. Uten addons som lytter koster det ingenting.
+- Docs: [[docs/Moddutvikling|Moddutvikling]]. Test: `native/bench/effects_test.cpp` og `tools/test_server_vitals.sh`.
+- Egenskaper: `before_eat`.
+
 ## 1.243 (2026-12-26, Varme fra ild, fakkel, lava og tent ovn (punkt 638))
 - **Basens blokker varmer:** ovn mens den brenner (4 kW), ild (3), lava (1 per blokk) og fakkel (0,25). Ute varmer de lufta rundt seg, dempet av været, og i rom med luft varmer de rommet. Leses med `climate.at` der spilleren står. Spillet selv bruker ikke tallet ennå.
 - **En ovn (`interact = "furnace"`) gir varmen sin bare mens den brenner.** Gjelder også addonblokker med ovn.

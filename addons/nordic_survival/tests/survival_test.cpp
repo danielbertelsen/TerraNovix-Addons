@@ -8,11 +8,16 @@ static const char *DRIVER = R"(
 			tnx.log("info", string.format("warm %.1f speed %.2f", tnx.needs.get("player:1", "nordic_survival:warmth") or -1, tnx.effects.modifier({ player = 1 }, "speed")))
 		elseif e.name == "set" then
 			tnx.needs.set("player:1", "nordic_survival:warmth", tonumber(e.args[1]))
+		elseif e.name == "need" then
+			if e.args[2] then tnx.needs.set("player:1", "nordic_survival:" .. e.args[1], tonumber(e.args[2])) end
+			tnx.log("info", string.format("need %.1f", tnx.needs.get("player:1", "nordic_survival:" .. e.args[1]) or -1))
+		elseif e.name == "sick" then
+			tnx.log("info", "sick " .. tostring(tnx.effects.has({ player = 1 }, "nordic_survival:sick")))
 		elseif e.name == "put" then
 			tnx.log("info", "put " .. tnx.machines.insert(10, 64, 10, e.args[1], tonumber(e.args[2])))
 		elseif e.name == "fire" then
 			local i = tnx.machines.info(10, 64, 10)
-			tnx.log("info", "fire " .. i.state .. " heat " .. string.format("%.1f", tnx.climate.at(11, 64, 10).heat_delta or 0))
+			tnx.log("info", "fire " .. i.state .. " kokt " .. i.buffers["nordic_survival:waterskin_boiled"].amount .. " heat " .. string.format("%.1f", tnx.climate.at(11, 64, 10).heat_delta or 0))
 		end
 	end)
 )";
@@ -30,8 +35,9 @@ struct Game {
 	ModManager mm;
 	Plains w;
 	std::vector<std::string> equipment;
+	std::map<std::string, int> bag;
 	std::string mode = "survival";
-	double health = 20, hurt = 0;
+	double health = 20, hurt = 0, healed = 0;
 	std::set<std::string> bars;
 
 	void weather(double degrees) {
@@ -45,11 +51,13 @@ struct Game {
 		s.set("climate_model", model);
 		mm.set_weather_state(s);
 	}
-	void rules(const char *difficulty, bool cold) {
+	void rules(const char *difficulty, bool cold, bool rest = false) { // rest: thirst and varied food
 		ModValue r = ModValue::map(), world = ModValue::map(), mine = ModValue::map();
 		r.set("difficulty", ModValue::string(difficulty));
 		mm.set_world_rules(r);
 		mine.set("cold", ModValue::boolean(cold));
+		mine.set("thirst", ModValue::boolean(rest));
+		mine.set("varied_food", ModValue::boolean(rest));
 		world.set("nordic_survival", mine);
 		mm.set_settings_values(ModValue::map(), world);
 	}
@@ -67,6 +75,12 @@ struct Game {
 		pl.set("equipment", eq);
 		pl.set("mode", ModValue::string(mode));
 		pl.set("health", ModValue::number(health));
+		pl.set("max_health", ModValue::number(20));
+		pl.set("hunger", ModValue::number(15));
+		pl.set("max_hunger", ModValue::number(20));
+		ModValue inv = ModValue::map();
+		for (const auto &kv : bag) inv.set(kv.first, ModValue::integer(kv.second));
+		pl.set("counts", inv);
 		all.set("1", pl);
 		st.set("players", all);
 		mm.set_game_state(st);
@@ -82,6 +96,7 @@ struct Game {
 					hurt += n;
 					health -= n;
 				}
+				if (a.key == "player_heal") healed += a.args.get_number("amount");
 				if (a.key == "hud_set") bars.insert(a.args.get_string("id"));
 				if (a.key == "hud_remove") bars.erase(a.args.get_string("id"));
 			}
@@ -98,6 +113,30 @@ struct Game {
 		const std::vector<std::string> log = take_log(mm);
 		return log.empty() ? "" : log.back();
 	}
+	// Eats something: how much of its 10 points it fills.
+	double eat(const std::string &item) {
+		publish();
+		ModValue a = ModValue::map();
+		a.set("player", ModValue::integer(1));
+		a.set("item", ModValue::string(item));
+		a.set("food", ModValue::number(10));
+		std::string why;
+		CHECK(mm.before_event("before_player_eat", a, why));
+		mm.dispatch("item_eaten", a);
+		return a.get_number("food");
+	}
+	void use(const std::string &item) {
+		publish();
+		ModValue a = ModValue::map();
+		a.set("player", ModValue::integer(1));
+		a.set("item", ModValue::string(item));
+		mm.dispatch("item_used", a);
+		for (const ModAction &x : mm.take_actions()) {
+			if (x.key == "take") bag[x.args.get_string("item")] -= x.args.get_int("count");
+			if (x.key == "give") bag[x.args.get_string("item")] += x.args.get_int("count");
+		}
+	}
+	double need(const char *name) { return std::atof(cmd("need", { name }).c_str() + 5); }
 	double warmth() { return std::atof(cmd("warm").c_str() + 5); }
 };
 
@@ -194,6 +233,60 @@ int main(int argc, char **argv) {
 	CHECK_MSG(g.cmd("fire").find("fire working") != std::string::npos, g.cmd("fire"));
 	g.seconds(12);
 	CHECK_MSG(g.cmd("fire").find("fire idle") != std::string::npos, g.cmd("fire"));
+
+	CHECK_MSG(g.cmd("put", { "base:stick", "3" }).find("put 3") != std::string::npos, "put");
+	CHECK_MSG(g.cmd("put", { "nordic_survival:waterskin_water", "1" }).find("put 1") != std::string::npos, "put");
+	g.seconds(32);
+	CHECK_MSG(g.cmd("fire").find("fire idle kokt 1") != std::string::npos, g.cmd("fire")); // the sticks boiled the water, and did not just burn
+
+	std::printf("tørst: 40, 20 og 13 minutter, skade på 0, og flaska\n");
+	const double MIN[] = { 40, 20, 40.0 / 3 };
+	for (int i = 0; i < 3; i++) {
+		g.rules(LEVELS[i].name, false, true);
+		g.cmd("need", { "thirst", "100" });
+		g.seconds(120);
+		CHECK_MSG(about(g.need("thirst"), 100 - 200 / MIN[i], 0.3), std::string(LEVELS[i].name) + " " + g.cmd("need", { "thirst" }));
+	}
+	g.rules("normal", false, true);
+	g.cmd("need", { "thirst", "0" });
+	g.health = 20;
+	g.seconds(100);
+	CHECK_MSG(g.health == 1 && g.bars.count("nordic_survival:thirst"), std::to_string(g.health));
+	g.bag = { { "nordic_survival:waterskin_boiled", 1 } };
+	g.use("nordic_survival:waterskin_boiled");
+	CHECK_MSG(about(g.need("thirst"), 60, 0.1) && g.bag["nordic_survival:waterskin"] == 1 && g.bag["nordic_survival:waterskin_boiled"] == 0, g.cmd("need", { "thirst" }));
+	int sick = 0;
+	for (int i = 0; i < 300; i++) {
+		g.cmd("need", { "thirst", "10" });
+		g.bag = { { "nordic_survival:waterskin_water", 1 } };
+		g.seconds(1);
+		g.use("nordic_survival:waterskin_water");
+		if (g.cmd("sick").find("true") != std::string::npos) {
+			sick++;
+			g.seconds(61);
+		}
+	}
+	CHECK_MSG(sick > 12 && sick < 50, std::to_string(sick)); // one in ten
+
+	std::printf("variert mat: samme mat ned til halvparten, tre grupper helbreder\n");
+	const double WANT[] = { 10, 9, 8, 7, 6, 5, 5 };
+	for (double want : WANT) {
+		const double got = g.eat("base:bread");
+		CHECK_MSG(about(got, want, 0.01), std::to_string(got));
+	}
+	g.cmd("need", { "thirst", "50" });
+	g.health = 10;
+	g.healed = 0;
+	g.seconds(60);
+	CHECK_MSG(g.healed == 0, std::to_string(g.healed));
+	CHECK(g.eat("base:apple") == 10 && g.eat("base:cooked_meat") == 10);
+	CHECK_MSG(about(g.need("thirst"), 50 - 5 + 8, 0.3), g.cmd("need", { "thirst" })); // the apple is juicy
+	g.seconds(60);
+	CHECK_MSG(g.healed == 3, std::to_string(g.healed));
+	g.rules("easy", false, true);
+	for (int i = 0; i < 7; i++) CHECK(g.eat("base:bread") == 10);
+	g.rules("normal", false, false);
+	CHECK(g.eat("base:bread") == 10);
 
 	std::printf(failures ? "%d FEIL\n" : "survival_test: alt OK\n", failures);
 	return failures ? 1 : 0;

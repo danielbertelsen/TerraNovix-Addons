@@ -128,6 +128,10 @@ func _start() -> void:
 	main._host.game.weather.day_count = 3
 	main._host.game._clock.set_hour(2.0)
 	main._host.game.weather.set_weather("base:clear", 100000.0)
+	await _food_and_water()
+	if "--bare-mat" in args:
+		_done(worlds, id)
+		return
 	var house := Vector3i(40, Y, 0)
 	_house(house)
 	_put(P + "hearth", house + Vector3i(0, 0, -2))
@@ -152,7 +156,7 @@ func _start() -> void:
 		_mod("probe_air", [house.x, house.y, house.z + 1, house.x, house.y, house.z - 2])
 		if await _until(func() -> bool: return _felt() > 10.0, 30.0):
 			break
-	check("huset er varmt innen 6 minutter (%d s)" % ((Time.get_ticks_msec() - t) / 1000), _felt() > 10.0)
+	check("huset er varmt innen 3 minutter (%d s)" % ((Time.get_ticks_msec() - t) / 1000), _felt() > 10.0 and Time.get_ticks_msec() - t < 180000)
 	print("  inne: %d grader" % _felt())
 	_mod("probe_warmth", [50])
 	await _wait(10.0)
@@ -170,7 +174,23 @@ func _start() -> void:
 	_mod("probe_fuel", [fire.x, fire.y, fire.z, "base:oak_log", 8])
 	_go(Vector3(fire) + Vector3(0.5, 0.1, 1.8))
 	await _wait(5.0)
-	check("bålet varmer: %d mot %d" % [_felt(), night], _felt() > night + 5.0)
+	check("bålet varmer: %d mot %d" % [_felt(), night], _felt() > 15.0)
+	_mod("probe_warmth", [20])
+	await _wait(20.0)
+	check("bålet varmer deg merkbart på 20 sekunder (20 til %.1f)" % _bar("warmth"), _bar("warmth") > 32.0)
+	main._host.game.weather.set_weather("base:precipitation", 100000.0)
+	await _wait(4.0)
+	print("  snøvær ved bålet uten ly: %d grader" % _felt())
+	for x in range(-1, 2):
+		for z in range(-1, 3):
+			_put("base:oak_planks", fire + Vector3i(x, 3, z))
+	await _wait(4.0)
+	check("under et tak hjelper bålet i snøvær: %d" % _felt(), _felt() > 10.0)
+	for x in range(-1, 2):
+		for z in range(-1, 3):
+			_put("base:air", fire + Vector3i(x, 3, z))
+	main._host.game.weather.set_weather("base:clear", 100000.0)
+	await _wait(2.0)
 	await _look("3_baal", Vector3(fire) + Vector3(1.9, 1.4, 2.2), Vector3(fire) + Vector3(0.5, 0.2, 0.5))
 
 	main._host.game.weather.set_weather("base:storm", 100000.0)
@@ -186,9 +206,65 @@ func _start() -> void:
 	await _wait(10.0)
 	check("på 0 tar du skade (%.1f av %.1f)" % [player.vitals.health, hp], player.vitals.health < hp)
 	await _shot("5_fryser")
+	_done(worlds, id)
+
+
+func _done(worlds, id: String) -> void:
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""
 	worlds.delete(id)
 	print("survival_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
 	quit(1 if failures > 0 else 0)
+
+
+## Samme mat om igjen, og drikke fra vannet og fra flaska.
+func _food_and_water() -> void:
+	for i in player.inventory.slots.size():
+		player.inventory.slots[i] = null
+	player.inventory.add("base:bread", 3)
+	player.inventory.add(P + "waterskin", 2)
+	player.select_slot(0)
+	await _wait(2.0)
+	var filled: Array = []
+	for i in 2:
+		main._host.game.vitals_net.lives[1]["v"].hunger = 5.0
+		await _wait(1.5)
+		var before: float = player.vitals.hunger
+		player._eat_held()
+		await _wait(2.5)
+		filled.append(player.vitals.hunger - before)
+	check("det andre brødet metter mindre: %.1f og %.1f" % filled, absf(filled[0] - 6.0) < 0.3 and absf(filled[1] - 5.4) < 0.3)
+	await _shot("0_mat")
+
+	_put("base:water", Vector3i(0, Y - 1, -2))
+	_go(Vector3(0.5, Y + 0.1, 0.5))
+	player.yaw = 0.0
+	player.pitch = -0.75
+	_mod("probe_thirst", [20])
+	await _wait(2.0)
+	_key("drink")
+	await _wait(1.5)
+	check("du drikker rett fra vannet (%.1f)" % _bar("thirst"), _bar("thirst") > 40.0)
+	player.select_slot(1)
+	await _wait(0.5)
+	await _use()
+	check("flaska er fylt", player.inventory.count(P + "waterskin_water") == 1 and player.inventory.count(P + "waterskin") == 1)
+	player.pitch = 0.5
+	_mod("probe_thirst", [20])
+	await _wait(1.5)
+	_key("drink")
+	await _wait(1.5)
+	check("du drikker av flaska og får den tomme igjen (%.1f)" % _bar("thirst"), _bar("thirst") > 75.0 and player.inventory.count(P + "waterskin") == 2)
+
+
+func _key(id: String) -> void:
+	load("res://scripts/mod_ui.gd").answer(1, { "key": P + id }) # det tasten sender (addon_keys.gd)
+
+
+func _use() -> void:
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(1.5)

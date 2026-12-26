@@ -13,11 +13,11 @@ mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_survival"
 cp -r "$HERE/probe" "$MODS/survival_probe"
 RUN=("$GODOT" --headless)
-EXTRA=()
+EXTRA=(${BARE_MAT:+--bare-mat})
 if [ -n "${2:-}" ]; then
   mkdir -p "$2"
   RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver vulkan)
-  EXTRA=(--bilder "$(cd "$2" && pwd)")
+  EXTRA+=(--bilder "$(cd "$2" && pwd)")
 fi
 timeout "${TID:-600}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/survival_spill_test.gd" -- --innstillingsfil user://ns.cfg --intern-server "${EXTRA[@]}" 2>&1 |
   tee "$XDG_DATA_HOME/logg.txt" | grep -E "  ok |  FEIL|ALT OK|FEIL$|\[mod nordic|\[mod surv|SCRIPT ERROR|som ikke finnes" || true

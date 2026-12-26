@@ -1,5 +1,18 @@
 # Nordic Survival: endringer
 
+## 0.2.0 (krever core med punkt 639)
+Mat og drikke.
+- **Tørst fra 0 til 100**, med en stolpe under varmen. Fra full til tom tar 40, 20 eller 13 minutter på Lett, Normal og Vanskelig. På 0 tar du skade, med samme gulv som kulden.
+- **Drikk med tasten Z** når du ser på vann, ellers av en full flaske i sekken. Urent vann gir vondt i magen én av ti ganger: litt tregere og dobbelt så tørst i ett minutt.
+- **Skinnflaske** (3 skinn). Fyll den ved å bruke den mot vann. Kok den i bålet, ildstedet eller ovnen, så er vannet trygt.
+- **Variert mat:** spiser du det samme igjen og igjen, metter det 10 prosentpoeng mindre for hver gang, ned til halvparten på Normal og 30 % på Vanskelig. På Lett er det alltid fullt. Spillet husker de åtte siste måltidene.
+- **Tre matgrupper** (kjøtt, fisk, korn, grønnsaker, frukt, melk) blant de siste måltidene gir litt helse når du er minst halvmett.
+- **Varm mat** gir 15 varme. Saftig frukt og drikke slukker tørst. Mat fra Nordic Farming, Animals og Biomes er med. Andre addons legger maten sin i merkelappene `nordic_survival:meat`, `fish`, `grain`, `vegetables`, `fruit`, `dairy`, `hot_food`, `drinks` og `juicy`.
+- Tørst og variert mat kan slås av hver for seg når du lager verdenen, og er av i kreativ.
+- **Mer varme etter PC-prøven:** bålet gir 7 kW (var 4) og ildstedet 5 kW (var 4), rommene varmes nesten dobbelt så fort, og du blir varm raskere. Bålet stopper frysingen i klart vær, og i snøvær når det står under tak.
+- Tømmer og planker fra Nordic Biomes isolerer som basens.
+- Teksten om samme mat står øverst, så stolpene ikke blir brede.
+
 ## 0.1.0 (krever core med punkt 637, 638, 640 og 641)
 Første versjon: kulde og varme.
 - **Varme fra 0 til 100**, med en stolpe nederst til venstre som også sier hva det føles som. Den synker når følt temperatur (luft, vind, væte og klær) er under 5 grader og stiger over 10. Under 30 blir du treg, under 10 enda tregere, og på 0 tar du skade.

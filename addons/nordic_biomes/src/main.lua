@@ -9,6 +9,7 @@ end
 require("bilberries")
 require("loot")
 require("colors")
+require("climate")
 require("flora")
 local models = require("trees")
 local prefix = "nordic_biomes:"

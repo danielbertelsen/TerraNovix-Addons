@@ -8,11 +8,14 @@
 | `src/boats.lua` | Sette ut, gå om bord, veie, lense, varsle, synke og ta opp. |
 | `src/drive.lua` | Årer, pådrag, ror, brems og HUD. Tallene som skal balanseres, står øverst. |
 | `src/own.lua` | Skrog spilleren bygger selv: måle, sjøsette (`subgrids.assemble_connected`) og gjøre om til blokker igjen. Tallene per båt ligger i `S.own[id]` (samme felter som `B.KINDS`, pluss `own` og `heading`) og lagres i `tnx.data` under `own`. |
+| `src/cargo.lua` | Lasting ved kai: kaiblokker, luker, og timeren `cargo` hvert sekund. Kaiblokkene lagres i `tnx.data` under `dock:<frame>:<x>:<y>:<z>`; er det ingen, går ikke timeren. |
+| `src/harbors.lua` | Havneskiltene (`H.all`, lagret samlet under `harbors`) og veiene mellom dem. `S.track` tar opp turen mens en spiller kjører en båt med styrecomputer; veien lagres som tekst under `leg:<båt>:<fra>><til>`. |
+| `src/auto.lua` | Styrecomputeren: vinduet, ruta (`auto:<båt>`) og `S.pilot`, som styrer båten hver tick. Tallene som skal balanseres, står øverst. |
 | `src/fuel.lua` | Brenselet i kassene. |
 | `src/effects.lua` | Årene, motorlyd, røyk og skum: høyst to `fx.set` per båt, 10 båter samtidig. |
 | `src/lights.lua` | Lanternene: `_off`-blokker, og ett `fx.set`-lys per båt (høyst 12; med effects.lua blir det 32, grensen for en addon). |
 | `src/ropes.lua` | Fortøyning og slep. Slepet er en `chain`-kobling i kjernen; tauet er en kurve som legges på nytt når endene flytter seg. Lagres med `tnx.data`. |
-| `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 15 s når motoren er bygd). |
+| `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren (ca. 20 s når motoren er bygd). |
 | `tests/kjor_godot_test.sh <terranovix> [bildemappe]` | Det ekte spillet (ca. 1,5 min). Med bildemappe også bilder. |
 
 **Må huskes**
@@ -34,6 +37,15 @@
 - Et eget skrog beholder retningen det ble bygd i, så baugen er ikke alltid lokal +x. Bruk `S.bow(g)` (grader fra verdenen, i radianer) og `kind.heading`, aldri `g.yaw` alene. Slå opp båttypen med `S.get(id)`, ikke `B.KINDS[g.tag]`.
 - `helm` har fire dreininger: grunnstillingen peker mot sør (+z), og malene bruker `helm_re`. Sammenlign med `B.turned(id)`.
 - Hva som er grunn og ikke skrog, avgjøres av `stop()` i `own.lua`: kategorien `natural` (ikke det som hugges med øks), alt som graves med spade, og beddingen.
+- Lasting: avstanden måles i båtens egne retninger (`subgrids.to_local`) til midten av luka, så båten kan ligge skjevt. Bare `base:chest` og lasteluker regnes som last.
+- Væskeluka bytter prioritet i nettet (`tnx:grid_node`): under lasting trekker tankene om bord fra den, under lossing gir de til den.
+- HUD-en viser én melding om gangen. Send derfor aldri to på rad til samme spiller.
+- Rute: ute på veien peker baugen mot punktet foran, og bare motoren skyver. Innen 10 blokker eller halvannen båtlengde fra hver ende går den sakte, holder retningen spilleren hadde og bruker sidepropeller. Kjøres veien motsatt, snur den utenfor kaia og rygger inn.
+- `S.docked[id]` er en båt computeren har lagt til kai: `S.moored` i `ropes.lua` svarer ja, så den holdes stille og slås av som kropp.
+- Kjernen lar en båt stå til alle chunkene boksen er i, er lastet (punkt 650). `hold` i `auto.lua` må derfor dekke hele båten.
+- `SIDE` i `auto.lua` er sterk med vilje: med 0,8 kom ikke en motorbåt med seks steinblokker fra kai i strøm.
+- En addon har 256 nøkler i `tnx.data`: hver vei og hver kaiblokk bruker én.
+- Språkfilene har tekstene under `strings`. En nøkkel utenfor vises som nøkkel uten at noe feiler.
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
 
 **Ikke laget ennå:** seil, årer på egne skrog, vekt av det som ligger i kister.

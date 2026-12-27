@@ -1,5 +1,9 @@
 # Nordic Smithing: endringer
 
+## 0.16.0
+- Smelting, legeringer og støping av verktøyhoder vises i Nordic Recipes (R og U over gjenstanden), når den addonen er på.
+- «Blokker»-knappen i smelteverksvinduet er fjernet. Gjenstandslista i Nordic Recipes gjør jobben.
+
 ## 0.15.1 (krever API 1.170)
 - Ambolt, esse og slipebenk er erstattet av **verktøybenk, rustningsbenk og reparasjonsbenk** med egne modeller (gamle blokker blir til de nye).
 - **Støpeformer for verktøyhoder og sverdblad**, egne modeller for støping.

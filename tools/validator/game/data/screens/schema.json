@@ -16,6 +16,7 @@
     "focus": "string",
     "dim": "color",
     "background": "string",
+    "structure": "string",
     "shade": "number01",
     "camera": "camera",
     "back": "bool",
@@ -84,7 +85,7 @@
     "theme_textures": ["logo", "keyart", "button_normal", "button_hover", "button_pressed", "button_disabled", "button_selected", "panel_frame", "panel_oak", "panel_stone", "slot_normal", "slot_hover", "slot_selected", "input_field", "tooltip_frame", "divider"]
   },
   "screens": {
-    "main_menu": {"top": ["background", "shade"], "context": ["menu"], "required_actions": ["screen:addons", "quit"], "binds": ["version", "commit", "continue_name"], "conditions": ["can_continue"], "parts": [], "forbidden_actions": ["back"]},
+    "main_menu": {"top": ["background", "structure", "shade"], "context": ["menu"], "required_actions": ["screen:addons", "quit"], "binds": ["version", "commit", "continue_name"], "conditions": ["can_continue"], "parts": [], "forbidden_actions": ["back"]},
     "pause_menu": {"lua_values": true, "top": ["dim"], "context": ["game"], "required_actions": ["close", "main_menu"], "binds": ["version", "commit", "world_name"], "conditions": ["cheats", "creative", "multiplayer"], "parts": []},
     "death_screen": {"lua_values": true, "top": ["dim"], "context": ["game", "dead"], "forbidden_actions": ["back", "close", "screen:*", "set:*", "toggle:*"], "required_actions": ["respawn", "main_menu"], "binds": ["death_cause"], "conditions": ["hardcore"], "parts": []},
     "inventory": {"lua_values": true, "top": ["dim", "panel", "padding"], "context": ["game", "inventory"], "required_parts": ["work"], "required_groups": ["backpack", "hotbar"], "slot_groups": ["hotbar", "backpack", "equipment", "craft", "craft_result"], "binds": ["title"], "conditions": ["cheats", "creative", "kind_player", "kind_chest", "kind_furnace", "kind_station", "right_panel_open"], "parts": ["title", "cheat_button", "sort_button", "equipment", "work", "hand_crafting", "recipe_helper", "player_model", "armor", "player_main", "hotbar", "hover", "hint"], "forbidden_actions": ["screen:*"]},

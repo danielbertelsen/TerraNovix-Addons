@@ -24,4 +24,4 @@ tnx.extend("nordic_recipes:machine_views", "mymod:crusher", { arrow = { x = 2, y
   slots = { ["#mymod:ore"] = { x = 0, y = 0 }, ["mymod:dust"] = { x = 4, y = 0 }, ["base:gravel"] = { x = 4, y = 1 } } })
 ```
 
-**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn. Ingen tilbake-knapp i oppskriftene. Opplåsinger (`requires_unlock`) vises ikke. Ingen av Nordic-addonene har registrert maskinoppsettet sitt ennå (Ores og Smithing venter på Daniels lokale endringer). Dyr vises som egget sitt. Verktøykrav for drops vises ikke.
+**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn. Ingen tilbake-knapp i oppskriftene. Opplåsinger (`requires_unlock`) vises ikke. Nordic Ores trenger ikke eget maskinoppsett (én plass inn, én ut). Nordic Smithing legger inn smelting, legering og støping som egne oppskrifter (`recipe_views.lua`). Dyr vises som egget sitt. Verktøykrav for drops vises ikke.

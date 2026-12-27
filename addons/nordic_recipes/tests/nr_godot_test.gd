@@ -52,6 +52,8 @@ func _main() -> void:
 	host.set_recipe_book(book.to_book()) # basens oppskrifter, som i spillet
 	var cat: Dictionary = load("res://scripts/game_catalog.gd").build(items, bi, null)
 	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
+	for i in 5000:
+		cat["items"].append({ "id": "aa:filler_%04d" % i, "mod": "aa", "block": false, "stack": 64, "category": "", "tags": [], "disabled": false })
 	cat["mobs"] = [{ "id": "base:cow", "mod": "base", "type": "passive", "tags": [], "disabled": false, "drops": [{ "item": "base:leather", "chance": 1.0, "min": 1, "max": 2 }] }]
 	cat["items"] = cat["items"].filter(func(it): return it["id"] != "base:birch_planks") # en avslått gjenstand står ikke i lista, og skal aldri vises
 	host.set_catalog(cat) # listene over alt som finnes, som i spillet, pluss en malm og et dyr som slipper noe
@@ -77,12 +79,20 @@ func _main() -> void:
 	var shown := _recipes()
 	check("kista vises slik benken viser den: %s" % str(shown.map(func(w): return [w["layout"], w["inputs"].size(), w.get("station", "")])),
 		shown.size() >= 1 and shown[0]["layout"] == "grid" and shown[0]["inputs"].size() == 9 and shown[0]["inputs"][4]["item"] == "" and shown[0]["outputs"][0]["item"] == "base:chest" and shown[0].get("station", "") == "base:crafting_table")
+	check("panelet er lite og inntil inventaret", _opened.back().get("dock") == true and _opened.back().get("fit") == true and int(_opened.back()["width"]) == 340)
+	check("to oppskrifter per side", shown.size() <= 2)
 	check("en merkelapp har gjenstandene den står for", shown.size() >= 1 and shown[0]["inputs"][0]["item"] == "#base:planks" and shown[0]["inputs"][0]["items"].size() >= 2)
 	check("en avslått gjenstand er ikke blant valgene i merkelappen", shown.size() >= 1 and not "base:birch_planks" in shown[0]["inputs"][0]["items"] and "base:oak_planks" in shown[0]["inputs"][0]["items"])
 	check("et klikk på plankene går videre til plankene", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "r1", "item": "base:oak_planks", "values": {} }) and _recipes().any(func(w): return w["outputs"][0]["item"] == "base:oak_planks"))
 	check("U viser det sand brukes i (glass i ovnen)", host.ui_answer(1, { "key": "nordic_recipes:uses", "item": "base:sand" }) and _recipes().any(func(w): return w["layout"] == "furnace" and w["outputs"][0]["item"] == "base:glass"))
 	check("uten spiller i kreativ viser et klikk i lista oppskriftene", host.ui_answer(1, { "window": "nordic_recipes:items", "button": "items", "item": "base:chest", "right": false, "shift": false, "values": {} }) and _recipes().size() >= 1)
 	check("knappen «Brukes i» bytter visning", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "uses", "values": {} }) and _recipes().size() >= 0 and _opened.size() == 1)
+	# 0.4: alt fra arbeidsbenken i 3 x 3, også uten fast mønster (planker av en stokk).
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:oak_planks" })
+	var planks := _recipes()
+	check("en oppskrift uten fast mønster står i 3 x 3 med merket", planks.size() >= 1 and planks[0]["inputs"].size() == 9 and int(planks[0]["columns"]) == 3 and planks[0]["inputs"][0]["item"] != "" and planks[0]["inputs"][1]["item"] == "" and _opened.back()["widgets"].any(func(w): return w.get("text") == "nordic_recipes.shapeless"))
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" })
+	check("valgene er der også med over 5000 gjenstander i spillet", _recipes()[0]["inputs"][0]["items"].size() >= 2)
 	# 0.3: drops, favoritter og legg inn.
 	check("R over kull viser malmen som slipper det", host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:coal" }) and _recipes().any(func(w): return w["inputs"][0]["item"] == "test:ore" and w["outputs"][0]["item"] == "base:coal" and is_equal_approx(w["outputs"][0]["chance"], 0.5)))
 	check("R over lær viser dyret som slipper det", host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:leather" }) and _recipes().any(func(w): return String(w["inputs"][0]["item"]).begins_with("base:cow")))

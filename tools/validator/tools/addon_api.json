@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 245
+  "minor": 251
  },
  "functions": {
   "register_animation": {
@@ -1110,96 +1110,6 @@
    "run": true,
    "signature": "fluids.place(x, y, z, id, amount)"
   },
-  "register_block": {
-   "register": true,
-   "run": false,
-   "signature": "register_block(definition)"
-  },
-  "register_ore": {
-   "register": true,
-   "run": false,
-   "signature": "register_ore(definition)"
-  },
-  "register_pool": {
-   "register": true,
-   "run": false,
-   "signature": "register_pool(definition)"
-  },
-  "register_biome": {
-   "register": true,
-   "run": false,
-   "signature": "register_biome(definition)"
-  },
-  "register_structure": {
-   "register": true,
-   "run": false,
-   "signature": "register_structure(definition)"
-  },
-  "disable_biomes": {
-   "register": true,
-   "run": false,
-   "signature": "disable_biomes(list)"
-  },
-  "disable": {
-   "register": true,
-   "run": false,
-   "signature": "disable(spec)"
-  },
-  "replace_biomes": {
-   "register": true,
-   "run": false,
-   "signature": "replace_biomes(table)"
-  },
-  "biome_options": {
-   "register": true,
-   "run": false,
-   "signature": "biome_options(list)"
-  },
-  "biome_roles": {
-   "register": true,
-   "run": false,
-   "signature": "biome_roles(table)"
-  },
-  "terrain_profile": {
-   "register": true,
-   "run": false,
-   "signature": "terrain_profile(table)"
-  },
-  "register_road": {
-   "register": true,
-   "run": false,
-   "signature": "register_road(definition)"
-  },
-  "register_cave": {
-   "register": true,
-   "run": false,
-   "signature": "register_cave(definition)"
-  },
-  "register_stamp": {
-   "register": true,
-   "run": false,
-   "signature": "register_stamp(definition)"
-  },
-  "register_bridge": {
-   "register": true,
-   "run": false,
-   "signature": "register_bridge(definition)"
-  },
-  "register_tunnel": {
-   "register": true,
-   "run": false,
-   "signature": "register_tunnel(definition)"
-  },
-  "register_rock": {
-   "register": true,
-   "run": false,
-   "signature": "register_rock(definition)"
-  },
-  "on_generate": {
-   "register": true,
-   "run": false,
-   "signature": "on_generate(options, function)"
-  },
   "register_lang": {
    "register": true,
    "run": false,
@@ -1350,55 +1260,40 @@
    "run": false,
    "signature": "register_category(definition)"
   },
-  "weather.get": {
+  "inventory.give": {
    "register": false,
    "run": true,
-   "signature": "weather.get([frame])"
+   "signature": "inventory.give(player, item, count [, data])"
   },
-  "weather.set": {
+  "inventory.take": {
    "register": false,
    "run": true,
-   "signature": "weather.set(id [, seconds [, frame]])"
+   "signature": "inventory.take(player, item, count)"
   },
-  "log": {
-   "register": true,
-   "run": true,
-   "signature": "log(level, text)"
-  },
-  "info": {
-   "register": true,
-   "run": true,
-   "signature": "info()"
-  },
-  "mods.version": {
-   "register": true,
-   "run": true,
-   "signature": "mods.version(id)"
-  },
-  "mods.is_loaded": {
-   "register": true,
-   "run": true,
-   "signature": "mods.is_loaded(id)"
-  },
-  "world.block_exists": {
-   "register": true,
-   "run": true,
-   "signature": "world.block_exists(id)"
-  },
-  "world.has_tag": {
-   "register": true,
-   "run": true,
-   "signature": "world.has_tag(id, tag)"
-  },
-  "world.get_block": {
+  "inventory.count": {
    "register": false,
    "run": true,
-   "signature": "world.get_block(x, y, z)"
+   "signature": "inventory.count(player, item)"
   },
-  "world.set_block": {
+  "inventory.held": {
    "register": false,
    "run": true,
-   "signature": "world.set_block(x, y, z, id)"
+   "signature": "inventory.held(player)"
+  },
+  "inventory.set_held_data": {
+   "register": false,
+   "run": true,
+   "signature": "inventory.set_held_data(player, data)"
+  },
+  "items.exists": {
+   "register": false,
+   "run": true,
+   "signature": "items.exists(id)"
+  },
+  "items.drop": {
+   "register": false,
+   "run": true,
+   "signature": "items.drop(item, count, x, y, z)"
   },
   "mobs.spawn": {
    "register": false,
@@ -1469,41 +1364,6 @@
    "register": false,
    "run": true,
    "signature": "mobs.kill(uid)"
-  },
-  "inventory.give": {
-   "register": false,
-   "run": true,
-   "signature": "inventory.give(player, item, count [, data])"
-  },
-  "inventory.take": {
-   "register": false,
-   "run": true,
-   "signature": "inventory.take(player, item, count)"
-  },
-  "inventory.count": {
-   "register": false,
-   "run": true,
-   "signature": "inventory.count(player, item)"
-  },
-  "inventory.held": {
-   "register": false,
-   "run": true,
-   "signature": "inventory.held(player)"
-  },
-  "inventory.set_held_data": {
-   "register": false,
-   "run": true,
-   "signature": "inventory.set_held_data(player, data)"
-  },
-  "items.exists": {
-   "register": false,
-   "run": true,
-   "signature": "items.exists(id)"
-  },
-  "items.drop": {
-   "register": false,
-   "run": true,
-   "signature": "items.drop(item, count, x, y, z)"
   },
   "npcs.create": {
    "register": false,
@@ -1629,6 +1489,151 @@
    "register": false,
    "run": true,
    "signature": "players.message(id, key [, args])"
+  },
+  "weather.get": {
+   "register": false,
+   "run": true,
+   "signature": "weather.get([frame])"
+  },
+  "weather.set": {
+   "register": false,
+   "run": true,
+   "signature": "weather.set(id [, seconds [, frame]])"
+  },
+  "log": {
+   "register": true,
+   "run": true,
+   "signature": "log(level, text)"
+  },
+  "info": {
+   "register": true,
+   "run": true,
+   "signature": "info()"
+  },
+  "mods.version": {
+   "register": true,
+   "run": true,
+   "signature": "mods.version(id)"
+  },
+  "mods.is_loaded": {
+   "register": true,
+   "run": true,
+   "signature": "mods.is_loaded(id)"
+  },
+  "world.block_exists": {
+   "register": true,
+   "run": true,
+   "signature": "world.block_exists(id)"
+  },
+  "world.has_tag": {
+   "register": true,
+   "run": true,
+   "signature": "world.has_tag(id, tag)"
+  },
+  "world.get_block": {
+   "register": false,
+   "run": true,
+   "signature": "world.get_block(x, y, z)"
+  },
+  "world.set_block": {
+   "register": false,
+   "run": true,
+   "signature": "world.set_block(x, y, z, id)"
+  },
+  "register_block": {
+   "register": true,
+   "run": false,
+   "signature": "register_block(definition)"
+  },
+  "register_ore": {
+   "register": true,
+   "run": false,
+   "signature": "register_ore(definition)"
+  },
+  "register_pool": {
+   "register": true,
+   "run": false,
+   "signature": "register_pool(definition)"
+  },
+  "register_biome": {
+   "register": true,
+   "run": false,
+   "signature": "register_biome(definition)"
+  },
+  "register_structure": {
+   "register": true,
+   "run": false,
+   "signature": "register_structure(definition)"
+  },
+  "disable_biomes": {
+   "register": true,
+   "run": false,
+   "signature": "disable_biomes(list)"
+  },
+  "disable": {
+   "register": true,
+   "run": false,
+   "signature": "disable(spec)"
+  },
+  "replace_biomes": {
+   "register": true,
+   "run": false,
+   "signature": "replace_biomes(table)"
+  },
+  "biome_options": {
+   "register": true,
+   "run": false,
+   "signature": "biome_options(list)"
+  },
+  "biome_roles": {
+   "register": true,
+   "run": false,
+   "signature": "biome_roles(table)"
+  },
+  "terrain_profile": {
+   "register": true,
+   "run": false,
+   "signature": "terrain_profile(table)"
+  },
+  "register_road": {
+   "register": true,
+   "run": false,
+   "signature": "register_road(definition)"
+  },
+  "register_cave": {
+   "register": true,
+   "run": false,
+   "signature": "register_cave(definition)"
+  },
+  "register_stamp": {
+   "register": true,
+   "run": false,
+   "signature": "register_stamp(definition)"
+  },
+  "register_bridge": {
+   "register": true,
+   "run": false,
+   "signature": "register_bridge(definition)"
+  },
+  "register_tunnel": {
+   "register": true,
+   "run": false,
+   "signature": "register_tunnel(definition)"
+  },
+  "register_landform": {
+   "register": true,
+   "run": false,
+   "signature": "register_landform(definition)"
+  },
+  "register_rock": {
+   "register": true,
+   "run": false,
+   "signature": "register_rock(definition)"
+  },
+  "on_generate": {
+   "register": true,
+   "run": false,
+   "signature": "on_generate(options, function)"
   },
   "fx.play": {
    "register": false,
@@ -3721,7 +3726,6 @@
   "ui_canvas_tip",
   "ui_close_key",
   "mob_life_api",
-  "ui_block_menu",
   "multiblock_hatches",
   "fluid_items",
   "mob_flee",
@@ -3780,7 +3784,10 @@
   "hull_flooding",
   "atmosphere_heat_capacity",
   "before_eat",
+  "block_bare_texture",
   "block_gloss",
+  "block_light_color",
+  "block_light_range",
   "bus",
   "catalog_drops",
   "climate_at_many",
@@ -3810,6 +3817,7 @@
   "translated_args",
   "ui_catalog",
   "ui_dock",
+  "ui_dock_fit",
   "ui_fill_recipe",
   "ui_nodes",
   "ui_recipe",
@@ -3818,7 +3826,8 @@
   "weather_types",
   "weather_warning",
   "wind_effects",
-  "wireless_bus"
+  "wireless_bus",
+  "worldgen_landforms"
  ],
  "permissions": [
   "world.edit",

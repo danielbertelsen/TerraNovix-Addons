@@ -6,7 +6,7 @@ Byggeklosser, tak, vinduer, møbler og 16 farger.
 
 ## Moduler til arbeidsbenken
 
-Sett dem ved siden av arbeidsbenken.
+Sett dem inntil 4 blokker fra arbeidsbenken.
 
 {recipe nordic_building_blocks:stonecutter_bench}
 {recipe nordic_building_blocks:spinning_wheel}

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T19:42:58Z",
+  "generated": "2026-12-27T19:43:18Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -180,9 +180,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 100877,
+      "size": 100883,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.4.zip",
-      "sha256": "4f9edd86a484b638a85d37be57d61ba3e0674abddb692bbc47ef3d72d72ad0af",
+      "sha256": "1a65201cefe404cdafe5ece5605e69ff670ccdde7fe28d875023197c6fa015ae",
       "validated_api": "1.253",
       "versions": [
         "0.1.9",

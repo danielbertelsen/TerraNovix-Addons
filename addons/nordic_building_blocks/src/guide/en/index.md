@@ -6,7 +6,7 @@ Building pieces, roofs, windows, furniture and 16 colours.
 
 ## Workbench modules
 
-Place them next to the workbench.
+Place them within 4 blocks of the workbench.
 
 {recipe nordic_building_blocks:stonecutter_bench}
 {recipe nordic_building_blocks:spinning_wheel}

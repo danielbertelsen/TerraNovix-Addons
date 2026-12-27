@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.7.3
+- Smia bruker verktøybenken, rustningsbenken og reparasjonsbenken fra Nordic Smithing 0.15.1. Uten dette ble smia borte fra landsbyene.
+
 ## 0.7.2
 - **Rettet:** stavkirken hadde to hull i det nedre taket (ved koret og ved inngangstaket), så den holdt ikke på varmen. Bare nye landsbyer får rettelsen.
 

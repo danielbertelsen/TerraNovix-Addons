@@ -21,14 +21,12 @@
       {
         "type": "widget",
         "widget": "state",
-        "wrap": true,
-        "align_h": "center"
+        "wrap": true
       },
       {
         "type": "widget",
         "widget": "missing",
-        "wrap": true,
-        "align_h": "center"
+        "wrap": true
       },
       {
         "type": "hbox",

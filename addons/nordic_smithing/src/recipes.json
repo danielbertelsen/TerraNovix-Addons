@@ -179,8 +179,8 @@
       }
     },
     {
-      "id": "nordic_smithing:anvil",
-      "type": "process",
+      "id": "nordic_smithing:tool_bench",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -188,14 +188,13 @@
           "count": 4
         }
       ],
-      "time": 5,
       "result": {
-        "item": "nordic_smithing:anvil"
+        "item": "nordic_smithing:tool_bench"
       }
     },
     {
-      "id": "nordic_smithing:forge",
-      "type": "process",
+      "id": "nordic_smithing:armor_bench",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -207,14 +206,13 @@
           "count": 2
         }
       ],
-      "time": 4,
       "result": {
-        "item": "nordic_smithing:forge"
+        "item": "nordic_smithing:armor_bench"
       }
     },
     {
-      "id": "nordic_smithing:grindstone",
-      "type": "process",
+      "id": "nordic_smithing:repair_bench",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -226,157 +224,186 @@
           "count": 2
         }
       ],
-      "time": 3,
       "result": {
-        "item": "nordic_smithing:grindstone"
+        "item": "nordic_smithing:repair_bench"
       }
     },
     {
       "id": "nordic_smithing:bronze_helmet",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing"
-      ],
-      "ingredients": [
-        {
-          "item": "nordic_smithing:bronze_ingot",
-          "count": 5
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:bronze_helmet"
+      },
+      "pattern": [
+        "MMM",
+        "M M"
+      ],
+      "key": {
+        "M": "nordic_smithing:bronze_ingot"
       }
     },
     {
       "id": "nordic_smithing:bronze_chestplate",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing"
-      ],
-      "ingredients": [
-        {
-          "item": "nordic_smithing:bronze_ingot",
-          "count": 8
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:bronze_chestplate"
+      },
+      "pattern": [
+        "M M",
+        "MMM",
+        "MMM"
+      ],
+      "key": {
+        "M": "nordic_smithing:bronze_ingot"
       }
     },
     {
       "id": "nordic_smithing:bronze_leggings",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing"
-      ],
-      "ingredients": [
-        {
-          "item": "nordic_smithing:bronze_ingot",
-          "count": 7
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:bronze_leggings"
+      },
+      "pattern": [
+        "MMM",
+        "M M",
+        "M M"
+      ],
+      "key": {
+        "M": "nordic_smithing:bronze_ingot"
       }
     },
     {
       "id": "nordic_smithing:bronze_boots",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing"
-      ],
-      "ingredients": [
-        {
-          "item": "nordic_smithing:bronze_ingot",
-          "count": 4
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:bronze_boots"
+      },
+      "pattern": [
+        "M M",
+        "M M"
+      ],
+      "key": {
+        "M": "nordic_smithing:bronze_ingot"
       }
     },
     {
       "id": "nordic_smithing:steel_helmet",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing",
-        "forge"
-      ],
-      "ingredients": [
-        {
-          "item": "#nordic_smithing:steel_ingots",
-          "count": 5
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:steel_helmet"
+      },
+      "pattern": [
+        "MMM",
+        "M M"
+      ],
+      "key": {
+        "M": "#nordic_smithing:steel_ingots"
       }
     },
     {
       "id": "nordic_smithing:steel_chestplate",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing",
-        "forge"
-      ],
-      "ingredients": [
-        {
-          "item": "#nordic_smithing:steel_ingots",
-          "count": 8
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:steel_chestplate"
+      },
+      "pattern": [
+        "M M",
+        "MMM",
+        "MMM"
+      ],
+      "key": {
+        "M": "#nordic_smithing:steel_ingots"
       }
     },
     {
       "id": "nordic_smithing:steel_leggings",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing",
-        "forge"
-      ],
-      "ingredients": [
-        {
-          "item": "#nordic_smithing:steel_ingots",
-          "count": 7
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:steel_leggings"
+      },
+      "pattern": [
+        "MMM",
+        "M M",
+        "M M"
+      ],
+      "key": {
+        "M": "#nordic_smithing:steel_ingots"
       }
     },
     {
       "id": "nordic_smithing:steel_boots",
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "smithing",
-        "forge"
-      ],
-      "ingredients": [
-        {
-          "item": "#nordic_smithing:steel_ingots",
-          "count": 4
-        }
-      ],
-      "time": 3,
+      "type": "shaped",
+      "station": "nordic_smithing:armor_bench",
       "result": {
         "item": "nordic_smithing:steel_boots"
+      },
+      "pattern": [
+        "M M",
+        "M M"
+      ],
+      "key": {
+        "M": "#nordic_smithing:steel_ingots"
+      }
+    },
+    {
+      "id": "nordic_smithing:smelter_window",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_smithing:smelter_bricks",
+          "count": 1
+        },
+        {
+          "item": "base:glass",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_smithing:smelter_window"
+      }
+    },
+    {
+      "id": "nordic_smithing:configurable_fluid_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_smithing:liquid_fuel_hatch"
+        },
+        {
+          "item": "base:iron_ingot"
+        }
+      ],
+      "result": {
+        "item": "nordic_smithing:configurable_fluid_hatch"
+      }
+    },
+    {
+      "id": "nordic_smithing:configurable_item_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_smithing:item_hatch"
+        },
+        {
+          "item": "base:iron_ingot"
+        }
+      ],
+      "result": {
+        "item": "nordic_smithing:configurable_item_hatch"
       }
     }
   ]

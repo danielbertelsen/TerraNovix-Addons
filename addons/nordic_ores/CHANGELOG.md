@@ -1,5 +1,11 @@
 # Nordic Ores: endringer
 
+## 0.9.0 (krever API 1.186)
+- **Knuseren er bygget om:** akselinntaket (nytt, erstatter knuserpanelet) står rett under kontrollen, og vinduet åpnes på kontrollen. Drives bare av aksel (kreativ motor eller sveiv via `tnx:shaft`); en strømkabel kan ikke lenger kobles rett til.
+- Nytt knuservindu med turtall, moment, fremdrift, inn- og utgangsplass og rotering av byggehologrammet.
+- Nye teksturer på metall-, mineral- og kobberblokkene.
+- Rettet ved innlegging: akselinntaket på kontrollen hadde en port motoren avviser, så addonen ikke lastet.
+
 ## 0.8.0
 - **Malm etter bergart (punkt 459):** hva en forekomst inneholder, avhenger av berget den ligger i. Granitt og gneis har mer gull, tinn, wolfram, uran, litium og kvarts; basalt og gabbro mer jern, kobber, nikkel, kobolt, krom, platina, titan og diamant; skifer mer kull, grafitt, svovel, sølv, bly og sink; tuff mer svovel, kobber, gull og sølv; kalkstein mer kalk, bly, sink, salt og fosfat. Tallene står i `rich_in` i `main.lua`. Mengden malm er omtrent som før.
 - Malmen legges også i gneis, gabbro, tuff og kalkstein fra Nordic Biomes (med utseendet til granitt, basalt, dypstein og stein).

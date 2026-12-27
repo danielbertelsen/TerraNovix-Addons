@@ -1,5 +1,5 @@
 // Nordic Ores storage blocks in the real mod engine (no Godot): data loads without warnings, blocks and tags exist, copper oxidises
-// stage by stage only with open air, and an axe scrapes one stage back.
+// stage by stage only with open air, an axe scrapes one stage back, and the crusher runs from a shaft below its inlet.
 #include "grid_test_world.h"
 
 static std::string ROOT;
@@ -32,7 +32,7 @@ struct FEnv {
 static ModFiles driver() {
 	ModFiles d;
 	d.folder = "ores_test";
-	d.files.push_back({ "mod.json", R"({"id":"ores_test","api":"1.168","main":"main.lua","depends":["nordic_ores"],"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"ores_test","api":"1.168","main":"main.lua","depends":["nordic_ores"],"permissions":["world.edit","players.items"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			if e.name == "ex" then
@@ -41,6 +41,13 @@ static ModFiles driver() {
 				tnx.log("info", "bx " .. e.args[1] .. " " .. tostring(tnx.world.block_exists(e.args[1])))
 			elseif e.name == "tag" then
 				tnx.log("info", "tag " .. tostring(tnx.world.has_tag(e.args[1], e.args[2])))
+			elseif e.name == "ins" then
+				tnx.log("info", "ins " .. tostring(tnx.machines.insert(10, 30, 10, e.args[1], 4)))
+			elseif e.name == "mi" then
+				local i = tnx.machines.info(10, 30, 10)
+				local out = 0
+				for id, b in pairs(i.buffers) do if id:find("crushed") then out = out + b.amount end end
+				tnx.log("info", "mi formed=" .. tostring(i.formed) .. " state=" .. tostring(i.state) .. " crushed=" .. math.floor(out))
 			end
 		end)
 	)" });
@@ -133,6 +140,21 @@ int main(int argc, char **argv) {
 	dispatch(e, "item_used", { { "player", I(1) }, { "item", S("base:iron_pickaxe") }, { "count", I(1) }, { "has_target", ModValue::boolean(true) }, { "x", I(0) }, { "y", I(20) }, { "z", I(0) } });
 	seconds(e, 0.5);
 	CHECK_MSG(at(e, 0, 20, 0) == "nordic_ores:copper_block_weathered", "hakke skraper ikke");
+
+	std::printf("knuser: formes og knuser med motor under akselinntaket\n");
+	const std::string F = "nordic_ores:machine_frame";
+	for (int y = 29; y <= 31; y++) for (int z = 10; z <= 12; z++) for (int x = 9; x <= 11; x++) {
+		std::string b = F;
+		if (x == 10 && y == 29 && z == 10) b = "nordic_ores:crusher_shaft_inlet";
+		if (x == 10 && y == 30 && z == 10) b = "nordic_ores:crusher_controller";
+		e.w.place(e.mm, x, y, z, b);
+	}
+	e.w.place(e.mm, 10, 28, 10, "nordic_ores:creative_motor");
+	seconds(e, 3);
+	const std::string ins = e.cmd("ins", { "base:iron_ore" }, "ins ");
+	seconds(e, 30);
+	const std::string mi = e.cmd("mi", {}, "mi ");
+	CHECK_MSG(mi.find("formed=true") != std::string::npos && mi.find("crushed=0") == std::string::npos, ins + " / " + mi);
 
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");

@@ -389,8 +389,7 @@
     "mod.name": "Nordic Ores",
     "mod.description": "Ore deposits, surface clues, hand mining and furnace smelting.",
     "block.nordic_ores.machine_frame": "Machine Frame",
-    "block.nordic_ores.crusher_controller": "Crusher Core",
-    "block.nordic_ores.crusher_panel": "Crusher Panel",
+    "block.nordic_ores.crusher_controller": "Crusher Controller",
     "item.nordic_ores.crushed_copper": "Crushed Copper",
     "nordic_ores.crusher.title": "Crusher",
     "nordic_ores.crusher.state.manual_off": "Switched off",
@@ -399,7 +398,7 @@
     "nordic_ores.crusher.state.idle": "Waiting for metal ore",
     "nordic_ores.crusher.state.working": "Crushing",
     "nordic_ores.crusher.state.blocked": "Output full",
-    "nordic_ores.crusher.state.unpowered": "No power: right-click a hand crank next to the crusher",
+    "nordic_ores.crusher.state.unpowered": "No shaft power. Connect a drive to the shaft inlet.",
     "item.nordic_ores.crushed_iron": "Crushed Iron",
     "item.nordic_ores.crushed_tin": "Crushed Tin",
     "item.nordic_ores.crushed_zinc": "Crushed Zinc",
@@ -613,11 +612,6 @@
     "nordic_ores.prospect.start_target.fluorite": "Looking for fluorite within {radius} blocks…",
     "block.nordic_ores.item_input_hatch": "Item Input Hatch",
     "block.nordic_ores.item_output_hatch": "Item Output Hatch",
-    "nordic_ores.machine.power_title": "Power",
-    "nordic_ores.machine.power_shaft": "Rotation · {rpm} RPM · {torque} Nm · {power} W",
-    "nordic_ores.machine.power_electric": "Electricity · {volts} V · {amps} A · {power} W",
-    "nordic_ores.machine.power_none": "No power. Use a hand crank next to the machine or connect electricity.",
-    "nordic_ores.machine.progress": "Progress {percent}%",
     "nordic_ores.machine.input": "Input",
     "nordic_ores.machine.output": "Output",
     "nordic_ores.machine.inventory": "Your inventory",
@@ -625,7 +619,6 @@
     "nordic_ores.machine.off": "Off",
     "nordic_ores.machine.preview": "Show construction",
     "nordic_ores.machine.missing": "Missing {missing} · Obstructed {wrong} · Unloaded {unloaded}",
-    "nordic_ores.machine.place_front": "Place this panel next to the machine core, on the side you want to use as the front.",
     "block.nordic_ores.iron_block": "Iron block",
     "block.nordic_ores.raw_iron_block": "Raw iron block",
     "block.nordic_ores.raw_copper_block": "Raw copper block",
@@ -672,6 +665,8 @@
     "block.nordic_ores.fluorite_block": "Fluorite block",
     "block.nordic_ores.diamond_block": "Diamond block",
     "block.nordic_ores.quartz_bricks": "Quartz bricks",
-    "itemcat.nordic_ores.storage": "Metal and mineral blocks"
+    "itemcat.nordic_ores.storage": "Metal and mineral blocks",
+    "block.nordic_ores.crusher_shaft_inlet": "Crusher Shaft Inlet",
+    "nordic_ores.machine.rotate": "Rotate build preview"
   }
 }

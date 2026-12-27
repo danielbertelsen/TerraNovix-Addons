@@ -6,8 +6,11 @@
 -- bottom row of the inside. The engine accepts any box from 1x1x1 to 3x3x3 inside with the controller in a face.
 local B = {}
 
-local BRICKS = "nordic_smithing:smelter_bricks"
+local smelter = require("smelter")
+local BRICKS = smelter.BRICKS
 local GHOST = "smelter"
+local walls = {}
+for _, id in ipairs(smelter.WALLS) do walls[id] = true end
 
 B.shown = {} -- player -> { x, y, z, n, ax, az }
 
@@ -41,9 +44,11 @@ function B.cells(ctrl, n, ax, az)
     for x = lo.x - 1, hi.x + 1 do
         for y = lo.y - 1, hi.y do
             for z = lo.z - 1, hi.z + 1 do
-                local shell = x < lo.x or x > hi.x or y < lo.y or y > hi.y or z < lo.z or z > hi.z
-                if shell and not (x == ctrl.x and y == ctrl.y and z == ctrl.z) then
-                    cells[#cells + 1] = { x = x, y = y, z = z, block = BRICKS }
+                local outside_axes = (x < lo.x or x > hi.x) and 1 or 0
+                if y < lo.y then outside_axes = outside_axes + 1 end
+                if z < lo.z or z > hi.z then outside_axes = outside_axes + 1 end
+                if outside_axes > 0 and not (x == ctrl.x and y == ctrl.y and z == ctrl.z) then
+                    cells[#cells + 1] = { x = x, y = y, z = z, wall = outside_axes == 1 }
                 end
             end
         end
@@ -51,14 +56,19 @@ function B.cells(ctrl, n, ax, az)
     return cells
 end
 
--- How many bricks are still missing (glass counts as a wall, but not in a corner or edge, where only bricks do).
-function B.missing(cells)
-    local n = 0
+-- Windows and hatches already in a wall do not need brick ghosts. Edges still require bricks.
+local function pending(cells)
+    local result = {}
     for _, c in ipairs(cells) do
-        if tnx.world.get_block(c) ~= BRICKS then n = n + 1 end
+        local block = tnx.world.get_block(c.x, c.y, c.z)
+        if block ~= BRICKS and not (c.wall and walls[block]) then
+            result[#result + 1] = { x = c.x, y = c.y, z = c.z, block = BRICKS }
+        end
     end
-    return n
+    return result
 end
+
+function B.missing(cells) return #pending(cells) end
 
 local function player_pos(player)
     for _, p in ipairs(tnx.players.list()) do
@@ -78,7 +88,12 @@ function B.show(player, ctrl, n)
         ax, az = B.direction(ctrl, p.x, p.z)
     end
     B.shown[player] = { x = ctrl.x, y = ctrl.y, z = ctrl.z, n = n, ax = ax, az = az }
-    tnx.build.preview(player, GHOST, B.cells(ctrl, n, ax, az))
+    local cells = pending(B.cells(ctrl, n, ax, az))
+    if #cells > 0 then
+        tnx.build.preview(player, GHOST, cells)
+    else
+        tnx.build.clear_preview(player, GHOST)
+    end
 end
 
 function B.hide(player)
@@ -99,7 +114,9 @@ end
 function B.build(player, ctrl)
     local cells = B.current(player, ctrl)
     if not cells then return nil end
-    return tnx.build.place(cells, { from = "player:" .. player, max = 128 })
+    local todo = pending(cells)
+    if #todo == 0 then return nil end
+    return tnx.build.place(todo, { from = "player:" .. player, max = 128 })
 end
 
 -- A finished box: the ghost has done its job.

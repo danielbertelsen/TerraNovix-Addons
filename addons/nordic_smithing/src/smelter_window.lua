@@ -1,10 +1,9 @@
 -- The smelter window: built or not (and ghost blocks to build by), state, a drawing of the tank and the temperature,
--- one input slot, one fuel slot, what the player carries that fits, casting and the on/off switch.
+-- one input slot, one fuel slot, and the player's inventory.
 local smelter = require("smelter")
 local metals = require("metals")
 local build = require("smelter_build")
 local tank = require("tank")
-local alloys = require("alloys")
 local casting = require("casting")
 local liquid = require("liquid")
 
@@ -53,6 +52,10 @@ function W.reason_key(info, x, y, z)
 end
 
 -- The tank (layers of molten metal, bottom up, each a shape to click) and a thermometer.
+local function units(n)
+    return string.format("%g", math.floor(n * 100 + 0.5) / 100)
+end
+
 local function drawing(contents, capacity, temp, fuels, fuel_cap)
     local shapes = {}
     local TX, TY, TW, TH = 54, 12, 110, 176
@@ -72,11 +75,11 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
         local own = metals.by_id[l.metal] ~= nil
         shapes[#shapes + 1] = { kind = "rect", id = "m_" .. l.metal, x = TX + 2, y = y, w = TW - 4, h = h, fill = m.color or "#ff9040", width = 0,
             tip = TEXT .. (own and ("tip_" .. l.metal) or "tip_other"),
-            tip_args = { units = math.floor(l.units), percent = pct, name = m.name or l.metal } }
+            tip_args = { units = units(l.units), percent = pct, name = m.name or l.metal } }
         local ty = 14 + (i - 1) * 18
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = ty, size = 14, color = m.color or "#ff9040",
             text = m.name or ("block.nordic_smithing.metal_" .. l.metal) }
-        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 125, y = ty, size = 14, color = "#dbc6a9", text = tostring(math.floor(l.units)) }
+        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 125, y = ty, size = 14, color = "#dbc6a9", text = units(l.units) }
     end
     if #list == 0 then
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = 14, size = 14, color = "#a99d8d", text = TEXT .. "tank_empty" }
@@ -85,7 +88,7 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
     for _, l in ipairs(list) do total = total + l.units end
     shapes[1].tip_args.free = math.max(0, math.floor(capacity - total))
     shapes[#shapes + 1] = { kind = "text", x = TX, y = TY + TH + 4, size = 13, color = "#a99d8d",
-        text = TEXT .. "tank_amount", args = { units = math.floor(total), capacity = capacity } }
+        text = TEXT .. "tank_amount", args = { units = units(total), capacity = capacity } }
     -- the small tank of liquid fuel at the left (API 1.167 hatch): layers by fluid, hover says what and how much
     local FX, FW = 12, 30
     shapes[#shapes + 1] = { kind = "rect", x = FX, y = TY, w = FW, h = TH, fill = "#1a1410", color = "#6b5a48", width = 2,
@@ -141,8 +144,8 @@ function W.render(player, force)
     local missing = ghost and build.missing(ghost) or 0
 
     local picked = tank.preferred(s.x, s.y, s.z)
-    local coke = info.buffers and info.buffers[alloys.COKE] and math.floor(info.buffers[alloys.COKE].amount) or 0
-    local parts = { tostring(picked), coke, key, temp, progress, tostring(formed), structure.volume or 0, info.manual or "", capacity, ghost_n or 0, missing }
+    local parts = { tostring(picked), key, temp, progress, tostring(formed), capacity,
+        tostring(s.build_help), ghost_n or 0, missing }
     for metal, units in pairs(contents) do parts[#parts + 1] = metal .. "=" .. units end
     for f, m3 in pairs(lfuel) do parts[#parts + 1] = f .. "=" .. string.format("%.2f", m3) end
     for _, id in ipairs(inputs) do parts[#parts + 1] = math.floor(info.buffers[id].amount) end
@@ -152,13 +155,16 @@ function W.render(player, force)
     s.signature = signature
 
     local widgets = {}
-    if formed and structure.size then
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "built", color = "#9cc48a", size = 20,
-            args = { x = structure.size.x, y = structure.size.y, z = structure.size.z,
-                     speed = string.format("%.1f", smelter.speed_for(structure.volume)), capacity = capacity } }
-    else
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "not_built", color = "#ec957d", size = 20 }
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "how_to_build", color = "#dbc6a9" }
+    if not formed then
+        widgets[#widgets + 1] = { type = "canvas", id = "structure", width = 40, height = 40,
+            background = "#231e1a", press = true, shapes = {
+                { kind = "rect", id = "structure_help", x = 0, y = 0, w = 40, h = 40,
+                  fill = "#231e1a", width = 0, tip = TEXT .. "structure_help" },
+                { kind = "line", points = { 13, 13, 27, 27 }, color = "#e37561", width = 3 },
+                { kind = "line", points = { 13, 27, 27, 13 }, color = "#e37561", width = 3 },
+            } }
+    end
+    if not formed and s.build_help then
         if ghost then
             widgets[#widgets + 1] = { type = "label", text = TEXT .. "ghost_missing", color = "#e7b36a", args = { n = ghost_n, missing = missing } }
         end
@@ -170,13 +176,14 @@ function W.render(player, force)
         widgets[#widgets + 1] = { type = "button", id = "build", text = TEXT .. "build", enabled = ghost ~= nil and missing > 0 }
     end
 
-    local tone = key == "working" and "#e7b36a" or (key == "no_fuel" or key == "tank_full" or key == "unformed") and "#ec957d" or "#dbc6a9"
-    widgets[#widgets + 1] = { type = "label", text = TEXT .. "state." .. key, color = tone, size = 17 }
-    if key == "working" then
-        widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
-    end
     widgets[#widgets + 1] = drawing(contents, capacity, temp, lfuel, fuel_cap)
-    widgets[#widgets + 1] = { type = "label", text = TEXT .. "alloys", size = 13, color = "#a99d8d" }
+    if formed then
+        local tone = key == "working" and "#e7b36a" or (key == "no_fuel" or key == "tank_full") and "#ec957d" or "#dbc6a9"
+        widgets[#widgets + 1] = { type = "label", text = TEXT .. "state." .. key, color = tone, size = 17 }
+        if key == "working" then
+            widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
+        end
+    end
     -- the faucet pours the metal picked by a click on its layer (else the one there is most of)
     if next(contents) then
         local pour = casting.pick(contents, picked)
@@ -193,9 +200,6 @@ function W.render(player, force)
     -- the player's hotbar and bag as in the inventory (API 1.158); the engine keeps it up to date
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
-    widgets[#widgets + 1] = { type = "button", id = "cast_all", text = TEXT .. "cast_all", enabled = next(contents) ~= nil }
-    widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", inline = true, enabled = info.manual == "off" }
-    widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", inline = true, enabled = info.manual ~= "off" }
     tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, block_menu = true, widgets = widgets }) -- API 1.166: «Blokker»-knappen
 end
 
@@ -205,9 +209,6 @@ tnx.on("block_used", function(e)
     if not can_use(e.player, s) then return end
     close(e.player)
     sessions[e.player] = s
-    -- Not built yet: show the smallest box at once, so the player sees where the bricks go.
-    local st = tnx.multiblock.info(s.x, s.y, s.z)
-    if not (st and st.formed) and not build.current(e.player, s) then build.show(e.player, s, 1) end
     W.render(e.player, true)
 end)
 
@@ -216,19 +217,24 @@ tnx.on("ui_action", function(e)
     if not s or e.window ~= WINDOW then return end
     if not can_use(e.player, s) then close(e.player); return end
     local b = e.button or ""
-    if b == "off" or b == "auto" then
-        tnx.machines.configure(s.x, s.y, s.z, { manual = b })
-    elseif b:match("^show_%d$") then
+    local structure = tnx.multiblock.info(s.x, s.y, s.z)
+    local unformed = not (structure and structure.formed)
+    if b == "structure" and unformed then
+        s.build_help = not s.build_help
+        if s.build_help then
+            if not build.current(e.player, s) then build.show(e.player, s, 1) end
+        else
+            build.hide(e.player)
+        end
+    elseif unformed and s.build_help and b:match("^show_%d$") then
         build.show(e.player, s, tonumber(b:sub(6)))
-    elseif b == "hide" then
+    elseif unformed and s.build_help and b == "hide" then
         build.hide(e.player)
-    elseif b == "build" then
+    elseif unformed and s.build_help and b == "build" then
         local r = build.build(e.player, s)
         if r and r.placed == 0 and next(r.missing or {}) then tnx.players.message(e.player, TEXT .. "no_bricks") end
     elseif b == "tank" and (e.shape or ""):match("^m_") then
         tank.prefer(s.x, s.y, s.z, e.shape:sub(3)) -- a click on a layer picks what the faucet pours (casting nothing)
-    elseif b == "cast_all" then
-        for metal, units in pairs(tank.get(s.x, s.y, s.z)) do smelter.cast(e.player, s.x, s.y, s.z, metal, units) end
     end
     W.render(e.player, true)
 end)

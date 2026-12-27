@@ -6255,7 +6255,7 @@
       }
     },
     {
-      "id": "nordic_ores:crusher_panel",
+      "id": "nordic_ores:crusher_shaft_inlet",
       "shape": "cube",
       "hardness": 3.2,
       "tool": "pickaxe",
@@ -6263,11 +6263,11 @@
       "category": "building",
       "sound": "stone",
       "inventory": "creative",
-      "color": "#60534a",
+      "color": "#b08a3c",
       "textures": {
         "top": "nordic_ores:machine_frame",
         "bottom": "nordic_ores:machine_frame",
-        "side": "nordic_ores:crusher_panel"
+        "side": "nordic_ores:hand_crank"
       }
     },
     {

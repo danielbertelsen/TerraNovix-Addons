@@ -19,7 +19,7 @@ FANCY = {  # short name: (block of another addon, ..., without them). Materials 
     "chain": (BB + "chain", V + "post"), "wax": (NF + "beeswax_candle", V + "lantern"),
     "quern": (NF + "quern", "base:crafting_table"), "kitchen": (NF + "kitchen", "base:furnace"), "smoker": (NF + "smokehouse", "base:furnace"), "hive": (NF + "beehive", V + "barrel"),
     "potato": (NF + "potato_3", "base:wheat_3"), "carrot": (NF + "carrot_3", "base:wheat_2"), "cabbage": (NF + "cabbage_3", "base:berry_bush_ripe"), "flax": (NF + "flax_3", "base:wheat_3"), "barley": (NF + "barley_3", "base:wheat_3"),
-    "anvil": (NS + "anvil", "base:stone_slab"), "forge": (NS + "forge", "base:furnace"), "grindstone": (NS + "grindstone", "base:crafting_table"),
+    "anvil": (NS + "tool_bench", "base:stone_slab"), "forge": (NS + "armor_bench", "base:furnace"), "grindstone": (NS + "repair_bench", "base:crafting_table"),
     "pot": (ND + "cauldron", V + "barrel"), "fire": (ND + "fire_pit", "base:furnace"), "fur": (ND + "fur_bed", V + "rug"), "meat": (ND + "hanging_meat", V + "hanging_lantern"), "web": (ND + "cobweb", AIR), "rubble": (ND + "rubble", "base:pebbles"), "bowl": (ND + "fire_bowl", V + "lantern"),
     "crate": (NL + "crate", V + "barrel"),
     **{"wool_" + c: (BB + "wool_" + c, V + ("red" if c == "red" else "cream") + "_awning_cloth") for c in ("red", "blue", "white", "yellow", "green")},

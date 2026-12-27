@@ -1,19 +1,19 @@
 {
   "format": 1,
-  "modules": [
+  "stations": [
     {
-      "block": "nordic_smithing:anvil",
-      "provides": [
-        "smithing"
-      ],
-      "tier": 2
+      "id": "nordic_smithing:tool_bench",
+      "block": "nordic_smithing:tool_bench",
+      "tier": 2,
+      "radius": 1,
+      "max_modules": 0
     },
     {
-      "block": "nordic_smithing:forge",
-      "provides": [
-        "forge"
-      ],
-      "tier": 2
+      "id": "nordic_smithing:armor_bench",
+      "block": "nordic_smithing:armor_bench",
+      "tier": 2,
+      "radius": 1,
+      "max_modules": 0
     }
   ]
 }

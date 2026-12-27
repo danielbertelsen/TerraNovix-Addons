@@ -1,5 +1,12 @@
 # Nordic Smithing: endringer
 
+## 0.15.1 (krever API 1.170)
+- Ambolt, esse og slipebenk er erstattet av **verktøybenk, rustningsbenk og reparasjonsbenk** med egne modeller (gamle blokker blir til de nye).
+- **Støpeformer for verktøyhoder og sverdblad**, egne modeller for støping.
+- **Stillbare luker** for væske og ting (retning, innhold og filter), og smelteverksvindu som blokk.
+- Smelteverksvinduet: byggehjelpen vises ved å klikke på krysset, og knappen «Støp alt» er borte (metallet tappes med kran).
+- Beholdt fra 0.11: en bøtte er 9 barrer, og byggestein fra alle bergarter kan brukes i oppskriftene.
+
 ## 0.11.1
 - Smelteverksteinen og slipesteinen kan lages av all byggestein (`#base:building_stone`), siden berget nå har flere bergarter (punkt 459).
 

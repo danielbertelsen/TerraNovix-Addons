@@ -196,55 +196,265 @@
       }
     },
     {
-      "id": "nordic_smithing:anvil",
-      "shape": "rounded",
-      "edges": {
-        "style": "chamfer",
-        "radius": 0.06
-      },
+      "id": "nordic_smithing:tool_bench",
+      "shape": "model",
       "color": "#4f5662",
       "textures": {
-        "top": "base:anvil_top",
-        "side": "base:anvil_side",
-        "bottom": "base:anvil_top"
+        "all": "nordic_smithing:smithing_atlas"
       },
       "hardness": 4.0,
       "tool": "pickaxe",
       "tier": 0,
       "category": "nordic_smithing:smithing",
-      "sound": "stone"
+      "sound": "stone",
+      "old_ids": [
+        "nordic_smithing:anvil"
+      ],
+      "model": "tool_bench",
+      "model_far": "tool_bench",
+      "collision": [
+        [
+          0.04,
+          0.69,
+          0.1,
+          0.96,
+          0.78,
+          0.9
+        ],
+        [
+          0.09,
+          0,
+          0.14,
+          0.2,
+          0.7,
+          0.25
+        ],
+        [
+          0.09,
+          0,
+          0.75,
+          0.2,
+          0.7,
+          0.86
+        ],
+        [
+          0.8,
+          0,
+          0.14,
+          0.91,
+          0.7,
+          0.25
+        ],
+        [
+          0.8,
+          0,
+          0.75,
+          0.91,
+          0.7,
+          0.86
+        ],
+        [
+          0.1,
+          0.78,
+          0.13,
+          0.9,
+          0.98,
+          0.2
+        ],
+        [
+          0.13,
+          0.78,
+          0.26,
+          0.87,
+          0.9,
+          0.8
+        ]
+      ]
     },
     {
-      "id": "nordic_smithing:forge",
-      "shape": "cube",
+      "id": "nordic_smithing:armor_bench",
+      "shape": "model",
       "color": "#8a4a32",
       "textures": {
-        "top": "base:furnace_top",
-        "side": "base:furnace_side",
-        "bottom": "base:furnace_top"
+        "all": "nordic_smithing:smithing_atlas"
       },
       "hardness": 3.0,
       "tool": "pickaxe",
       "tier": 0,
       "category": "nordic_smithing:smithing",
-      "sound": "stone"
+      "sound": "stone",
+      "old_ids": [
+        "nordic_smithing:forge"
+      ],
+      "model": "armor_bench",
+      "model_far": "armor_bench",
+      "collision": [
+        [
+          0.04,
+          0.69,
+          0.1,
+          0.96,
+          0.78,
+          0.9
+        ],
+        [
+          0.09,
+          0,
+          0.14,
+          0.2,
+          0.7,
+          0.25
+        ],
+        [
+          0.09,
+          0,
+          0.75,
+          0.2,
+          0.7,
+          0.86
+        ],
+        [
+          0.8,
+          0,
+          0.14,
+          0.91,
+          0.7,
+          0.25
+        ],
+        [
+          0.8,
+          0,
+          0.75,
+          0.91,
+          0.7,
+          0.86
+        ],
+        [
+          0.26,
+          0.78,
+          0.34,
+          0.9,
+          0.97,
+          0.77
+        ]
+      ]
     },
     {
-      "id": "nordic_smithing:grindstone",
-      "shape": "rounded",
-      "edges": {
-        "style": "chamfer",
-        "radius": 0.06
-      },
+      "id": "nordic_smithing:repair_bench",
+      "shape": "model",
       "color": "#8a8f9c",
       "textures": {
-        "all": "base:stone_bricks"
+        "all": "nordic_smithing:smithing_atlas"
       },
       "hardness": 3.0,
       "tool": "pickaxe",
       "tier": 0,
       "category": "nordic_smithing:smithing",
-      "sound": "stone"
+      "sound": "stone",
+      "old_ids": [
+        "nordic_smithing:grindstone"
+      ],
+      "model": "repair_bench",
+      "model_far": "repair_bench",
+      "collision": [
+        [
+          0.04,
+          0.69,
+          0.1,
+          0.96,
+          0.78,
+          0.9
+        ],
+        [
+          0.09,
+          0,
+          0.14,
+          0.2,
+          0.7,
+          0.25
+        ],
+        [
+          0.09,
+          0,
+          0.75,
+          0.2,
+          0.7,
+          0.86
+        ],
+        [
+          0.8,
+          0,
+          0.14,
+          0.91,
+          0.7,
+          0.25
+        ],
+        [
+          0.8,
+          0,
+          0.75,
+          0.91,
+          0.7,
+          0.86
+        ],
+        [
+          0.15,
+          0.78,
+          0.25,
+          0.82,
+          0.99,
+          0.63
+        ]
+      ]
+    },
+    {
+      "id": "nordic_smithing:smelter_window",
+      "shape": "cube",
+      "transparent": "blend",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 0,
+      "sound": "glass",
+      "category": "nordic_smithing:smithing",
+      "color": "#78655a",
+      "tint": "#ffffff",
+      "textures": {
+        "top": "nordic_smithing:smelter_bricks",
+        "bottom": "nordic_smithing:smelter_bricks",
+        "side": "nordic_smithing:smelter_window"
+      }
+    },
+    {
+      "id": "nordic_smithing:configurable_fluid_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_smithing:smithing",
+      "sound": "stone",
+      "color": "#9a3a14",
+      "textures": {
+        "top": "nordic_smithing:smelter_bricks",
+        "bottom": "nordic_smithing:smelter_bricks",
+        "side": "nordic_smithing:liquid_fuel_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_smithing:configurable_item_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_smithing:smithing",
+      "sound": "stone",
+      "color": "#7a5a3a",
+      "textures": {
+        "top": "nordic_smithing:smelter_bricks",
+        "bottom": "nordic_smithing:smelter_bricks",
+        "side": "nordic_smithing:item_hatch"
+      },
+      "interact": "mod"
     }
   ]
 }

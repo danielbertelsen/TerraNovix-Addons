@@ -389,8 +389,7 @@
     "mod.name": "Nordic Ores",
     "mod.description": "Malmforekomster, overflatespor, manuell utvinning og ovnssmelting.",
     "block.nordic_ores.machine_frame": "Maskinramme",
-    "block.nordic_ores.crusher_controller": "Knuserkjerne",
-    "block.nordic_ores.crusher_panel": "Knuserpanel",
+    "block.nordic_ores.crusher_controller": "Knusekontroller",
     "item.nordic_ores.crushed_copper": "Knust kobber",
     "nordic_ores.crusher.title": "Knuser",
     "nordic_ores.crusher.state.manual_off": "Slått av",
@@ -399,7 +398,7 @@
     "nordic_ores.crusher.state.idle": "Venter på metallmalm",
     "nordic_ores.crusher.state.working": "Knuser",
     "nordic_ores.crusher.state.blocked": "Utgangen er full",
-    "nordic_ores.crusher.state.unpowered": "Mangler kraft: høyreklikk en håndsveiv ved knuseren",
+    "nordic_ores.crusher.state.unpowered": "Mangler akseldrift. Koble til akselinntaket.",
     "item.nordic_ores.crushed_iron": "Knust jern",
     "item.nordic_ores.crushed_tin": "Knust tinn",
     "item.nordic_ores.crushed_zinc": "Knust sink",
@@ -613,11 +612,6 @@
     "nordic_ores.prospect.start_target.fluorite": "Leter etter fluoritt innen {radius} blokker …",
     "block.nordic_ores.item_input_hatch": "Inngangsluke",
     "block.nordic_ores.item_output_hatch": "Utgangsluke",
-    "nordic_ores.machine.power_title": "Kraft",
-    "nordic_ores.machine.power_shaft": "Rotasjon · {rpm} RPM · {torque} Nm · {power} W",
-    "nordic_ores.machine.power_electric": "Strøm · {volts} V · {amps} A · {power} W",
-    "nordic_ores.machine.power_none": "Ingen kraft. Bruk en håndsveiv inntil maskinen eller koble til strøm.",
-    "nordic_ores.machine.progress": "Fremdrift {percent} %",
     "nordic_ores.machine.input": "Inn",
     "nordic_ores.machine.output": "Ut",
     "nordic_ores.machine.inventory": "Ditt inventar",
@@ -625,7 +619,6 @@
     "nordic_ores.machine.off": "Av",
     "nordic_ores.machine.preview": "Vis byggehologram",
     "nordic_ores.machine.missing": "Mangler {missing} · Sperret {wrong} · Ulastet {unloaded}",
-    "nordic_ores.machine.place_front": "Sett panelet inntil maskinkjernen, på siden du vil bruke som front.",
     "block.nordic_ores.iron_block": "Jernblokk",
     "block.nordic_ores.raw_iron_block": "Råjernblokk",
     "block.nordic_ores.raw_copper_block": "Råkobberblokk",
@@ -672,6 +665,8 @@
     "block.nordic_ores.fluorite_block": "Fluorittblokk",
     "block.nordic_ores.diamond_block": "Diamantblokk",
     "block.nordic_ores.quartz_bricks": "Kvartsmurstein",
-    "itemcat.nordic_ores.storage": "Metall- og mineralblokker"
+    "itemcat.nordic_ores.storage": "Metall- og mineralblokker",
+    "block.nordic_ores.crusher_shaft_inlet": "Knuserens akselinntak",
+    "nordic_ores.machine.rotate": "Roter byggehologram"
   }
 }

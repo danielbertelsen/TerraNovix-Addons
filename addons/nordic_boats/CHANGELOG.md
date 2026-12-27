@@ -1,5 +1,11 @@
 # Nordic Boats
 
+## 0.5.1
+Båtene koster mindre for serveren. De oppfører seg som før.
+- Spør om vannet én gang per tick i stedet for to, og hver femte tick når båten ligger stille.
+- Vakta, styrecomputeren og tauene henter ikke de samme kjøretøyene flere ganger, og tog blir ikke hentet av vakta.
+- Båtene som seiler selv, begynner i hver sin tick når verdenen åpnes.
+
 ## 0.5.0
 Båter som seiler selv. Bruk en core med punkt 650, ellers kan en båt synke når verdenen åpnes.
 - **Havneskilt:** sett det på kaia og gi havna et navn. Båten hører til havna når skroget ligger innen 8 blokker fra skiltet.

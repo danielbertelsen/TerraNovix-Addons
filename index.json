@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-26T16:56:03Z",
+  "generated": "2026-12-27T03:19:16Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -44,7 +44,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.0",
+      "version": "0.15.1",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -68,9 +68,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1039674,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.0.zip",
-      "sha256": "7847f25865e38d31eed405bb859a53a290bf4695a41fd7cac42a224a16a7dfd7",
+      "size": 1042360,
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.1.zip",
+      "sha256": "d38ee5309e41b31579b1a4137b3bbbe0110a5ff1ffa0f24bb8ea70d05e8115b1",
       "validated_api": "1.245",
       "versions": [
         "0.3.7",
@@ -90,13 +90,14 @@
         "0.13.0",
         "0.13.1",
         "0.14.0",
-        "0.15.0"
+        "0.15.0",
+        "0.15.1"
       ]
     },
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
@@ -141,9 +142,9 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 57303,
-      "url": "releases/nordic_boats/nordic_boats-0.5.0.zip",
-      "sha256": "505af48976160a9f2b03eb31c753ceb66648eb71763e088acd5ba7b41e6d69ca",
+      "size": 57581,
+      "url": "releases/nordic_boats/nordic_boats-0.5.1.zip",
+      "sha256": "505b8a492c3654f17e454cc25edb1086ffa7599a35a5974157b0c4794fda8f4e",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",
@@ -151,7 +152,8 @@
         "0.2.1",
         "0.3.0",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.5.1"
       ]
     },
     {
@@ -252,7 +254,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -282,9 +284,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 34868,
-      "url": "releases/nordic_colonies/nordic_colonies-0.9.0.zip",
-      "sha256": "679f6b2fe0496de013aa51dfc3cd323f5ae1bc771963e44e3685dc0c41370620",
+      "size": 35132,
+      "url": "releases/nordic_colonies/nordic_colonies-0.9.1.zip",
+      "sha256": "068f0378f0aab43be594dea7c5119dd47fddaadfe4d7a02bc31825bbe1c13d23",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",
@@ -295,7 +297,8 @@
         "0.6.0",
         "0.7.0",
         "0.8.0",
-        "0.9.0"
+        "0.9.0",
+        "0.9.1"
       ]
     },
     {
@@ -681,7 +684,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -696,6 +699,7 @@
         "vehicle_blocks",
         "containers",
         "timers",
+        "world_scan",
         "hud",
         "fx",
         "fx_models",
@@ -723,9 +727,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 80523,
-      "url": "releases/nordic_trains/nordic_trains-0.9.3.zip",
-      "sha256": "9a3dfd3568c49bcba541f4999d8e367ba4dd3efd8edd48e7878741c181ffab6e",
+      "size": 82427,
+      "url": "releases/nordic_trains/nordic_trains-0.9.4.zip",
+      "sha256": "8bf12f8c2c787668d793b5e6ec8ff23c315f39091f5043f41747c62296adfc08",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",
@@ -740,7 +744,8 @@
         "0.9.0",
         "0.9.1",
         "0.9.2",
-        "0.9.3"
+        "0.9.3",
+        "0.9.4"
       ]
     },
     {

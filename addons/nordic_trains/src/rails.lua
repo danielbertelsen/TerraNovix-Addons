@@ -1,4 +1,5 @@
 -- Sporet er 3 blokker bredt: pukk, sviller og to skinner i et tverrsnitt motoren trekker langs kurven.
+local P = require("plow")
 local M = "nordic_trains:"
 local C = M .. "trains"
 local RAIL = "#9aa0a8"
@@ -70,7 +71,7 @@ function R.in_the_way(id, from, to, half, low)
       for h = low, 5 do
         local x, y, z = math.floor(p.x - p.dz * u), math.floor(p.y + 0.01) + h, math.floor(p.z + p.dx * u)
         local b = tnx.world.get_block(x, y, z)
-        if b and b ~= "base:air" then return { x = x, y = y, z = z } end
+        if b and b ~= "base:air" and not P.snow(b) then return { x = x, y = y, z = z } end
       end
     end
   end

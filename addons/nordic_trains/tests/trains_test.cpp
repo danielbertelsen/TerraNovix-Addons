@@ -333,6 +333,70 @@ static void test_hits(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Punkt 676: snow on the track: a wagon can be put down on it, and the train plows it away instead of stopping.
+static void test_snow(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-39.5, 0.5, 60.5, 0.5));
+	const auto snow = [&](int x, int z) { t.access->set_block({ x, 11, z, 0 }, "base:snow"); };
+	const auto at = [&](int x, int y, int z) { std::string id; t.access->get_block({ x, y, z, 0 }, id); return id; };
+	for (int x = -34; x < -20; x++) snow(x, 0), snow(x, 2);
+	for (int x = 0; x < 30; x++) snow(x, -2), snow(x, 0), snow(x, 2), snow(x, 6);
+	t.run(0.2);
+	t.stand(-25, 11, 4);
+	t.use("frame_15", -27, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 1, all(t.said));
+	if (cars.size() != 1) return;
+	t.use("drive_bogie", -22, 2);
+	t.use("drive_bogie", -32, 2);
+	t.seat(cars[0], 12);
+	t.press(1, false, 3);
+	t.run(20);
+	std::printf("snow: loco x %.2f\n", t.g(cars[0]).pose.x);
+	CHECK(t.g(cars[0]).pose.x > 40);
+	for (int x = 0; x < 30; x++)
+		for (int z : { -2, 0, 2 }) CHECK_MSG(at(x, 11, z) == "base:air", std::to_string(x) + " " + std::to_string(z) + " " + at(x, 11, z));
+	CHECK(at(15, 11, 6) == "base:snow"); // beside the train: left alone
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
+// Heavy snow on a long stretch, and more of it laid while the train is moving: right in front of it, and further on where it
+// has already looked. It never gets stuck, and the queue of snow to take away is emptied.
+static void test_snowfall(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-60.5, 0.5, 20.5, 0.5));
+	CHECK(t.lay(20.5, 0.5, 100.5, 0.5));
+	const auto snow = [&](int x) { for (int z = -3; z <= 3; z++) t.access->set_block({ x, 11, z, 0 }, "base:snow"); };
+	for (int x = -20; x < 90; x += 3) snow(x);
+	t.run(0.2);
+	t.stand(-45, 11, 4);
+	t.use("frame_15", -47, 1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 1, all(t.said));
+	if (cars.size() != 1) return;
+	t.use("drive_bogie", -42, 2);
+	t.use("drive_bogie", -52, 2);
+	t.seat(cars[0], 12);
+	t.press(1, false, 5);
+	t.run(7); // about x 3, at 14 blocks a second
+	const int front = int(std::floor(t.g(cars[0]).pose.x + 7.5));
+	CHECK_MSG(t.speed(cars[0]) > 8 && front < 40, std::to_string(front));
+	for (int x : { front + 8, front + 30 }) snow(x), snow(x + 1);
+	double slowest = 100;
+	for (int i = 0; i < 40; i++) t.run(0.1), slowest = std::min(slowest, t.speed(cars[0]));
+	CHECK_MSG(slowest > 8, std::to_string(slowest));
+	t.run(12);
+	std::printf("snowfall: loco x %.2f, slowest %.1f\n", t.g(cars[0]).pose.x, slowest);
+	CHECK(t.g(cars[0]).pose.x > 90);
+	for (int x = 0; x < 90; x++)
+		for (int z = -2; z <= 2; z++) {
+			std::string id;
+			t.access->get_block({ x, 11, z, 0 }, id);
+			CHECK_MSG(id == "base:air", std::to_string(x) + " " + std::to_string(z) + " " + id);
+		}
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 // Every pair of lengths, with the standing wagon either way round, couples by itself when the train meets it from either side.
 static void test_meet(const char *src) {
 	for (int n : { 7, 11, 15 }) for (int m : { 7, 11, 15 }) for (int turned : { 0, 1 }) for (int way : { 1, -1 }) for (int roll : { 0, 1 }) {
@@ -707,7 +771,7 @@ static void test_auto(const char *src) {
 	t.run(0.2);
 	t.click(car, 5, 2, 2, "train_computer");
 	const std::string west = "st:-80:11:-4", east = "st:100:11:-4", side = "st:" + std::to_string(sx) + ":11:" + std::to_string(sz);
-	for (const std::string &s : { west, side, west, east }) t.answer("auto", "add", s);
+	for (const std::string &s : { west, side, west, east }) t.answer("auto", "add", "", 5, s);
 	t.answer("auto", "go");
 	std::string seen;
 	bool stood = false;
@@ -914,7 +978,7 @@ int main(int argc, char **argv) {
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
-	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src);
+	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	return failures ? 1 : 0;
 }

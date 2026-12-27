@@ -52,9 +52,9 @@ function S.aboard(g, p)
   return l.x >= 0 and l.x <= g.size.x and l.z >= 0 and l.z <= g.size.z and l.y > 0.5 and l.y < g.size.y + 3
 end
 
--- Hvor langt ripa er over vannet.
-function S.freeboard(id, kind)
-  local s = tnx.physics.submerged(id)
+-- Hvor langt ripa er over vannet. `s`: svaret fra `physics.submerged` når den som spør, har det fra før.
+function S.freeboard(id, kind, s)
+  s = s or tnx.physics.submerged(id)
   return kind.rim - (s and s.depth or 0)
 end
 
@@ -82,8 +82,9 @@ function S.weigh(id)
   return k
 end
 
-function S.soak(id)
-  local g, k = tnx.subgrids.get(id), known[id]
+function S.soak(id, g)
+  g = g or tnx.subgrids.get(id)
+  local k = known[id]
   if not g or k.under or math.abs(g.water - k.water) < 0.05 then return end
   k.water = g.water
   body(id, k.base + g.water * 1000 * (SOAK - 1))
@@ -272,11 +273,12 @@ end)
 -- To ganger i sekundet: vann som trekker ned, og beskjed når ripa kommer nær vannet.
 local function watch()
   for _, h in ipairs(tnx.subgrids.list()) do
-    local g, kind = S.get(h.id)
+    local g, kind
+    if h.mod == "nordic_boats" then g, kind = S.get(h.id) end -- tog og vogner er ikke vaktas sak
     local k = g and S.load(g.id)
     if k then
       if k.early and here(g) then S.weigh(g.id) end -- lanternene fantes ikke da den ble veid
-      S.soak(g.id)
+      S.soak(g.id, g)
       k.free = S.freeboard(g.id, kind)
       S.moored(g.id, g)
       -- Først når ripa har vært under i halvannet sekund: et dykk gjør ikke båten tung for godt.

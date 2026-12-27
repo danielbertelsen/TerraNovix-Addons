@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.5
+- Slåtteenga har halvparten så mange blomster (punkt 690). Gresset er som før. Gjelder land som lages etter oppdateringen.
+
 ## 0.15.4
 - **Nye teksturer:** vinterkvistene til or, osp, rogn, vier, lerk og hassel.
 

@@ -14,6 +14,8 @@ local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures 
 local ROOM = 230              -- NPCs in the world before we stop making figures (the game holds 256, and the villages want some)
 local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone
+local ROUND = TICK * 10       -- the same in ticks of the game (ten a second)
+local STEP = 4                -- ticks between two parts of the round: ROUND / STEP parts
 local STARVE = 300            -- ticks with nothing at all to eat before someone leaves the colony (ten minutes)
 local STARVE_APART = 30      -- ticks between two who leave because they starve (one minute)
 local SHOO = 60                -- looks someone who stood in the builder's way keeps away from the bed (two minutes)
@@ -38,7 +40,8 @@ tnx.register_goal_set({ id = P .. "life", rules = {
 
 local TRADES = { "builder", "guard", "forester", "farmer", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
-local fresh, old_figures -- the first look after the world started: the figures the game saved are taken over first
+local steps, done, phase = nil, 0, 0 -- the round under way (nil until the world has started)
+local fresh, old_figures -- the first round after the world started: the figures the game saved are taken over first
 local shooed = {} -- npc id -> looks left away from the bed: it stood where the builder was to put a block
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
 local waited = {} -- colony id -> ticks since someone moved in
@@ -140,22 +143,143 @@ local function drop(id)
   live[id] = nil
 end
 
-local function tick()
-  if fresh then
-    fresh = false
-    return old_figures()
+-- One look at one citizen (`i`: where they stand in the list of the colony). `r` is the round, `k` what it knows of the colony.
+local function look(r, k, who, i)
+  local c, night, away, orders, lacking = k.c, r.night, k.away, k.orders, k.lacking
+  local id, ref = npc_id(c, who), "npc:" .. npc_id(c, who)
+  shooed[id] = shooed[id] and shooed[id] > 1 and shooed[id] - 1 or nil
+  local l = live[id]
+  if l and away > FAR then
+    drop(id)
+  elseif not l and away < NEAR and r.count < ROOM then
+    local at = (night and not shooed[id] and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+    tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
+    live[id], r.count = { colony = c.id, n = who.n }, r.count + 1
+  elseif l then
+    local n = r.npcs[id]
+    if n and n.alive and n.uid >= 0 then
+      if not l.ready then
+        l.ready = true
+        tnx.goals.assign(ref, P .. "life")
+        needs.give(ref, who)
+        tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
+        if not l.kept then
+          for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
+          n.items = who.sack or n.items
+        end
+      end
+      if not same(who.sack or {}, n.items or {}) then -- kept in the colony, so it is still theirs after a save or a walk far away
+        who.sack = n.items
+        colony.save(c, i)
+      end
+      if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
+        l.joined = true
+        tnx.areas.set_role(c.area, ref, "member")
+        if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
+      end
+      guard.body(n.uid, id)
+      k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard", l = l }
+      local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
+      local bed = not shooed[id] and bed_of(c, i)
+      local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
+      if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
+        for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
+          if needs.low(ref, need) then
+            k.stock = k.stock or chests(c) -- read once in a round, however many freeze
+            if clothes.dress(who, kind, k.stock, c.owner) then colony.save(c, i) end
+          end
+        end
+      end
+      needs.step(ref, TICK, in_bed and (night or needs.low(ref, needs.REST)), k.felt[id])
+      needs.keep(ref, who)
+      local state = "out"
+      if needs.low(ref, needs.HUNGER) then -- food first, then a roof, then the day
+        if k.food == nil then k.food = larder(c) or false end
+        local food = k.food
+        if food then
+          state, l.hungry = "eat", (l.state == "eat" and l.hungry or 0) + 1
+          -- shortcut: eats from where they stand after a minute, because figures cannot open doors yet (core PR 647)
+          if (n.x - food.at.x) ^ 2 + (n.y - food.at.y) ^ 2 + (n.z - food.at.z) ^ 2 < 6.25 or l.hungry > EAT_ANYWAY then
+            l.hungry = 0
+            local got = tnx.containers.extract(food.x, food.y, food.z, food.item, 1, { as = "player:" .. c.owner }) -- the land is guarded: they take as the owner
+            if got and got.ok and got.moved == 1 then
+              tnx.needs.add(ref, needs.HUNGER, food.food)
+            else
+              k.food = nil -- that chest is out of it: the next one looks again (not after every bite: the food may lie in the last chest)
+            end
+            state, l.hungry = "out", 0
+          end
+          who.starved = nil
+        else
+          who.starved = (who.starved or 0) + 1
+          if who.starved == 1 then tnx.players.message(c.owner, M .. "hungry", { name = who.name }) end
+          if who.starved > STARVE then k.gone[#k.gone + 1] = { id = id, n = who.n } end
+        end
+      end
+      if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then
+        state = "home"
+      elseif state == "out" and who.job and (orders or who.job ~= "builder") then
+        state = "work"
+      end
+      local food = state == "eat" and k.food -- the chest they are on their way to
+      local chest = food and food.x .. "," .. food.z or nil
+      if l.state ~= state or l.chest ~= chest then
+        l.state, l.chest = state, chest
+        local go = food and food.at or state == "home" and bed
+        if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
+        if who.job then
+          if state == "work" then tnx.memory.remember(ref, WORK .. who.job, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK .. who.job) end
+        end
+      end
+      -- over the head: the name, and what plagues them or what they do
+      local worst = needs.worst(who)
+      local text = worst and "row_" .. worst or state == "home" and "row_asleep" or who.job == "builder" and lacking and "row_missing" or who.job and "job_" .. who.job or ""
+      if tnx.mobs.set_label and l.label ~= text then
+        l.label = text
+        tnx.mobs.set_label(ref, { name = who.name, status = text ~= "" and M .. text or nil, color = worst and "#ff9a70" or nil })
+      end
+    end
   end
+end
+
+-- After the citizens of a colony: the guards, and at most one who has starved.
+local function finish(r, k)
+  local c, gone, out = k.c, k.gone, {}
+  for _, p in ipairs(k.out) do
+    if live[p.id] then out[#out + 1] = p end -- not one who died or left since we looked at them
+  end
+  guard.tick(c, out, r.now)
+  -- after the round, so that nobody is skipped. One at a time, a minute apart: when the food runs out everyone starves at
+  -- once, and the owner must have the time to do something about it before the colony is empty
+  c.mourn = (c.mourn or 0) - 1
+  local g = c.mourn <= 0 and gone[1]
+  if g then
+    c.mourn = STARVE_APART
+    leave(c, g.n, "starved")
+    live[g.id] = nil
+    tnx.npcs.remove(g.id)
+  end
+end
+
+-- A round: what is done for each colony as a whole is done at once, and the rest is lined up as steps (one for each building
+-- with work to give out, one for each citizen, then the guards) that the ticks of the round share between them.
+local function round()
+  local steps = {}
   local now = tnx.calendar.get()
-  local night = Z.asleep(now.hour + (now.minute or 0) / 60)
+  local list = tnx.npcs.list()
+  local r = { now = now, night = Z.asleep(now.hour + (now.minute or 0) / 60), count = #list, npcs = {} }
+  for _, n in ipairs(list) do r.npcs[n.id] = n end
   local players = {}
   for _, p in ipairs(tnx.players.list()) do
     if (p.frame or 0) == 0 and p.x then players[#players + 1] = p end
   end
-  local count = #tnx.npcs.list()
   for _, c in pairs(colony.all()) do
+    local function step(f) -- a colony that is gone before its turn is left alone
+      steps[#steps + 1] = function()
+        if colony.all()[c.id] == c then f() end
+      end
+    end
     move_in(c)
-    local food, gone = nil, {} -- nil: not looked yet, false: nothing to eat
-    local stock -- the chests as clothes.lua read them in this look
     local want, orders = work.wanted(c), false
     local lacking = false
     for _, b in ipairs(c.buildings) do orders, lacking = orders or b.job ~= nil, lacking or b.missing ~= nil end
@@ -163,7 +287,9 @@ local function tick()
       if who.job then want[who.job] = (want[who.job] or 0) - 1 end
     end
     looks[c.id] = (looks[c.id] or 0) + 1
-    if looks[c.id] % 5 == 0 then work.tick(c) end -- new jobs for the buildings every ten seconds
+    if looks[c.id] % 5 == 0 then -- new jobs for the buildings every ten seconds
+      for _, b in ipairs(c.buildings) do step(function() work.building(c, b) end) end
+    end
     for _, who in ipairs(c.people) do -- those without work take the trades the colony lacks
       for _, trade in ipairs(TRADES) do
         if not who.job and (want[trade] or 0) > 0 then
@@ -172,116 +298,47 @@ local function tick()
         end
       end
     end
-    local out = {} -- the live citizens, for the guards
     local away = math.huge
     for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
-    for i, who in ipairs(c.people) do
-      local id, ref = npc_id(c, who), "npc:" .. npc_id(c, who)
-      shooed[id] = shooed[id] and shooed[id] > 1 and shooed[id] - 1 or nil
-      local l = live[id]
-      if l and away > FAR then
-        drop(id)
-      elseif not l and away < NEAR and count < ROOM then
-        local at = (night and not shooed[id] and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
-        tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
-        live[id], count = { colony = c.id, n = who.n }, count + 1
-      elseif l then
-        local n = tnx.npcs.get(id)
-        if n and n.alive and n.uid >= 0 then
-          if not l.ready then
-            l.ready = true
-            tnx.goals.assign(ref, P .. "life")
-            needs.give(ref, who)
-            tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
-            if not l.kept then
-              for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
-              n.items = who.sack or n.items
-            end
-          end
-          if not same(who.sack or {}, n.items or {}) then -- kept in the colony, so it is still theirs after a save or a walk far away
-            who.sack = n.items
-            colony.save(c, i)
-          end
-          if who.job and not l.joined then -- may build, break and open chests on the guarded land, and takes jobs from the board of the trade
-            l.joined = true
-            tnx.areas.set_role(c.area, ref, "member")
-            if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
-          end
-          guard.body(n.uid, id)
-          out[#out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard", l = l }
-          local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
-          local bed = not shooed[id] and bed_of(c, i)
-          local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
-          if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
-            for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
-              if needs.low(ref, need) then
-                stock = stock or chests(c) -- read once in a look, however many freeze
-                if clothes.dress(who, kind, stock, c.owner) then colony.save(c, i) end
-              end
-            end
-          end
-          needs.step(ref, TICK, in_bed and (night or needs.low(ref, needs.REST)), clothes.wearing(who))
-          needs.keep(ref, who)
-          local state = "out"
-          if needs.low(ref, needs.HUNGER) then -- food first, then a roof, then the day
-            if food == nil then food = larder(c) or false end
-            if food then
-              state, l.hungry = "eat", (l.state == "eat" and l.hungry or 0) + 1
-              -- shortcut: eats from where they stand after a minute, because figures cannot open doors yet (core PR 647)
-              if (n.x - food.at.x) ^ 2 + (n.y - food.at.y) ^ 2 + (n.z - food.at.z) ^ 2 < 6.25 or l.hungry > EAT_ANYWAY then
-                l.hungry = 0
-                local got = tnx.containers.extract(food.x, food.y, food.z, food.item, 1, { as = "player:" .. c.owner }) -- the land is guarded: they take as the owner
-                if got and got.ok and got.moved == 1 then
-                  tnx.needs.add(ref, needs.HUNGER, food.food)
-                else
-                  food = nil -- that chest is out of it: the next one looks again (not after every bite: the food may lie in the last chest)
-                end
-                state, l.hungry = "out", 0
-              end
-              who.starved = nil
-            else
-              who.starved = (who.starved or 0) + 1
-              if who.starved == 1 then tnx.players.message(c.owner, M .. "hungry", { name = who.name }) end
-              if who.starved > STARVE then gone[#gone + 1] = { id = id, n = who.n } end
-            end
-          end
-          if state ~= "eat" and bed and (night or needs.low(ref, needs.REST) or needs.wants_home(ref)) then
-            state = "home"
-          elseif state == "out" and who.job and (orders or who.job ~= "builder") then
-            state = "work"
-          end
-          local chest = state == "eat" and food.x .. "," .. food.z or nil
-          if l.state ~= state or l.chest ~= chest then
-            l.state, l.chest = state, chest
-            local go = state == "eat" and food.at or state == "home" and bed
-            if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
-            if who.job then
-              if state == "work" then tnx.memory.remember(ref, WORK .. who.job, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK .. who.job) end
-            end
-          end
-          -- over the head: the name, and what plagues them or what they do
-          local worst = needs.worst(who)
-          local text = worst and "row_" .. worst or state == "home" and "row_asleep" or who.job == "builder" and lacking and "row_missing" or who.job and "job_" .. who.job or ""
-          if tnx.mobs.set_label and l.label ~= text then
-            l.label = text
-            tnx.mobs.set_label(ref, { name = who.name, status = text ~= "" and M .. text or nil, color = worst and "#ff9a70" or nil })
-          end
+    -- food = nil: not looked yet, false: nothing to eat. stock: the chests as clothes.lua read them in this round.
+    local k = { c = c, want = want, orders = orders, lacking = lacking, away = away, gone = {}, out = {}, felt = {} } -- out: the live citizens, for the guards
+    for _, who in ipairs(c.people) do
+      local id = npc_id(c, who)
+      if needs.climate() and r.npcs[id] then k.felt[id] = tnx.climate.felt("npc:" .. id, { wearing = clothes.wearing(who) }) end
+      step(function()
+        for i, other in ipairs(c.people) do -- where they stand now: the list may have changed since the round began
+          if other == who then return look(r, k, who, i) end
         end
-      end
+      end)
     end
-    guard.tick(c, out, now)
-    -- after the round, so that nobody is skipped. One at a time, a minute apart: when the food runs out everyone starves at
-    -- once, and the owner must have the time to do something about it before the colony is empty
-    c.mourn = (c.mourn or 0) - 1
-    local g = c.mourn <= 0 and gone[1]
-    if g then
-      c.mourn = STARVE_APART
-      leave(c, g.n, "starved")
-      live[g.id] = nil
-      tnx.npcs.remove(g.id)
+    step(function() finish(r, k) end)
+  end
+  return steps
+end
+
+-- Everyone is looked at once in TICK seconds, in a part of the round every STEP ticks, so that a big colony does not stall the
+-- server. Where the figures are and what they feel is asked for all of them at the start of the round: the first such question
+-- after the game has told us the state anew makes it list every NPC again, which costs far more than a few citizens do.
+tnx.on("tick", function()
+  if not steps then return end
+  if phase % STEP ~= 0 then
+    phase = (phase + 1) % ROUND
+    return
+  end
+  if phase == 0 then
+    if fresh then
+      fresh, steps, done = false, {}, 0
+      old_figures()
+    else
+      steps, done = round(), 0
     end
   end
-end
+  for _ = 1, math.ceil((#steps - done) / ((ROUND - phase) / STEP)) do
+    done = done + 1
+    steps[done]()
+  end
+  phase = (phase + 1) % ROUND
+end)
 
 -- Figures left from the last time the world was open are taken over as they are. The game saved each with its sack at
 -- the very moment of the save, and our own copy can be a look old: theirs is the one that counts. Done at the first look, not
@@ -310,10 +367,8 @@ end
 function Z.start()
   live, waited = {}, {}
   fresh = true
-  tnx.timers.every(TICK, P .. "tick")
+  steps, done, phase = {}, 0, 1 -- the first round begins two seconds after the start
 end
-
-tnx.on("timer", function(e) if e.name == P .. "tick" then tick() end end)
 
 colony.on_removed = function(c)
   work.forget(c)

@@ -35,11 +35,11 @@ local function register(kind, name, logic, extra)
     local looks
     if extra then -- pinnen har sin egen tekstur, så den synes mot plata
       boxes[3] = turn(extra, suf)
-      local plate = { textures = { all = M .. kind } }
+      local plate = { textures = { all = M .. kind .. suf } }
       looks = { plate, plate, { textures = { all = M .. "delay_pin" } } }
     end
     tnx.register_block({ id = id .. suf, shape = "boxes", boxes = boxes, box_looks = looks, hardness = 0.3, sound = "stone",
-      category = M .. "circuits", textures = { all = M .. kind }, placeable = name == kind and suf == "",
+      category = M .. "circuits", textures = { all = M .. kind .. suf }, placeable = name == kind and suf == "",
       inventory = name ~= kind and "none" or nil, drops = { { item = M .. kind } },
       interact = kind == "delay" and "mod" or nil }) -- høyreklikk stiller tiden, setter ikke en blokk
     local def = logic(U.FACES[suf])

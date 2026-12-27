@@ -45,9 +45,9 @@
         ]
       ],
       "textures": {
-        "side": "base:oak_log_side",
-        "top": "base:oak_log_side",
-        "bottom": "base:oak_log_side"
+        "side": "nordic_survival:campfire",
+        "top": "nordic_survival:campfire",
+        "bottom": "nordic_survival:campfire"
       }
     },
     {
@@ -105,7 +105,7 @@
         ]
       ],
       "textures": {
-        "all": "base:stone_bricks"
+        "all": "nordic_survival:hearth"
       }
     }
   ]

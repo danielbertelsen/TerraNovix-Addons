@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-27T17:12:43Z",
+  "generated": "2026-12-27T17:29:35Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
@@ -20,9 +20,9 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 357911,
-      "url": "releases/nordic_animals/nordic_animals-0.9.2.zip",
-      "sha256": "2eeb90117aa094aeacfdce284c0ca7378edbf08c2fa40e491d52f8725fc95391",
+      "size": 364061,
+      "url": "releases/nordic_animals/nordic_animals-0.9.3.zip",
+      "sha256": "b4859b5205299903d59be6ebece4878a21ba3d2326c9b1ca2e5f37a0cbc2fe54",
       "validated_api": "1.251",
       "versions": [
         "0.2.7",
@@ -38,13 +38,14 @@
         "0.8.2",
         "0.9.0",
         "0.9.1",
-        "0.9.2"
+        "0.9.2",
+        "0.9.3"
       ]
     },
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.1",
+      "version": "0.15.2",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -68,9 +69,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1042360,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.1.zip",
-      "sha256": "d38ee5309e41b31579b1a4137b3bbbe0110a5ff1ffa0f24bb8ea70d05e8115b1",
+      "size": 1064051,
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.2.zip",
+      "sha256": "0d30fd8c7a5541680cd0dd63c2ff9dc600a93e982c6bc6c2f783a84ccc3d3677",
       "validated_api": "1.251",
       "versions": [
         "0.3.7",
@@ -91,13 +92,14 @@
         "0.13.1",
         "0.14.0",
         "0.15.0",
-        "0.15.1"
+        "0.15.1",
+        "0.15.2"
       ]
     },
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
@@ -142,9 +144,9 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 57581,
-      "url": "releases/nordic_boats/nordic_boats-0.5.1.zip",
-      "sha256": "505b8a492c3654f17e454cc25edb1086ffa7599a35a5974157b0c4794fda8f4e",
+      "size": 226610,
+      "url": "releases/nordic_boats/nordic_boats-0.5.2.zip",
+      "sha256": "61b024c2cf9d2af051a9a2a79f5d96b8629d53eecb8761c5a3317b699b23cb6b",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -153,7 +155,8 @@
         "0.3.0",
         "0.4.0",
         "0.5.0",
-        "0.5.1"
+        "0.5.1",
+        "0.5.2"
       ]
     },
     {
@@ -191,7 +194,7 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.217",
       "requires": [
@@ -235,9 +238,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 42551,
-      "url": "releases/nordic_circuits/nordic_circuits-0.7.0.zip",
-      "sha256": "ca728f012c19f4505a1f6ae163d2375695e1dbfde46aefaef9ebfb3f655bc353",
+      "size": 328140,
+      "url": "releases/nordic_circuits/nordic_circuits-0.7.1.zip",
+      "sha256": "9d63e2e3f41117b7bfc8b0be27421d821d471c95ddc0b9dbc242ed8ac185f06c",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -248,13 +251,14 @@
         "0.4.2",
         "0.5.0",
         "0.6.0",
-        "0.7.0"
+        "0.7.0",
+        "0.7.1"
       ]
     },
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -285,9 +289,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 35247,
-      "url": "releases/nordic_colonies/nordic_colonies-0.9.2.zip",
-      "sha256": "2547bc68ed2a44c77d65fd926d97c1127e7d299af4376625f930d9afacc4f5ea",
+      "size": 74025,
+      "url": "releases/nordic_colonies/nordic_colonies-0.9.3.zip",
+      "sha256": "3f1226d1498c21b560b7aeeaabacd837d3b77b026b1947929d5bef57a5563f98",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -300,13 +304,14 @@
         "0.8.0",
         "0.9.0",
         "0.9.1",
-        "0.9.2"
+        "0.9.2",
+        "0.9.3"
       ]
     },
     {
       "id": "nordic_depths",
       "name": "Nordic Depths",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Places under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time from many rooms and looks. For worlds of the type base:regions.",
       "api": "1.202",
       "requires": [
@@ -321,18 +326,19 @@
         "nordic_building_blocks"
       ],
       "permissions": [],
-      "size": 58310,
-      "url": "releases/nordic_depths/nordic_depths-0.1.0.zip",
-      "sha256": "edfa55634121676fa9a0034007dcf0748215f567fae248fe976e993d8a4be1fd",
+      "size": 102033,
+      "url": "releases/nordic_depths/nordic_depths-0.1.1.zip",
+      "sha256": "f404c657206a9fabe4b7214e03843fb76b87055a4702bb08ac8f92e07923e592",
       "validated_api": "1.251",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.1.1"
       ]
     },
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey and beeswax, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
       "requires": [
@@ -356,9 +362,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 85384,
-      "url": "releases/nordic_farming/nordic_farming-0.2.3.zip",
-      "sha256": "adcd34c01e07cb2d7001d5ee4830a83eecedbcdfefaab20a6837d6456175cfa6",
+      "size": 160256,
+      "url": "releases/nordic_farming/nordic_farming-0.2.4.zip",
+      "sha256": "9a8a01eb17d468b2fb843bf35e91b59319640c67318962d93e04ac3c084b70bc",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -368,7 +374,8 @@
         "0.2.0",
         "0.2.1",
         "0.2.2",
-        "0.2.3"
+        "0.2.3",
+        "0.2.4"
       ]
     },
     {
@@ -425,7 +432,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
       "api": "1.193",
       "requires": [
@@ -446,14 +453,15 @@
         "players.move",
         "data.store"
       ],
-      "size": 7784,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.0.zip",
-      "sha256": "7831a58d56bd3747bb4de457a8599ac4d6bc3cf457517079a8b35bc5f9d36725",
+      "size": 41585,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.1.zip",
+      "sha256": "06d8dc2fc0e010acb3df90bf29d541465238ea24f4027622c2ef180ef518fbbd",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
         "0.1.1",
-        "0.2.0"
+        "0.2.0",
+        "0.2.1"
       ]
     },
     {
@@ -648,7 +656,7 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.168",
       "requires": [
@@ -680,20 +688,21 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 16176,
-      "url": "releases/nordic_survival/nordic_survival-0.3.0.zip",
-      "sha256": "cae4ff5fdf39996447cfc2d4df2e825faed51f5f25a3a517382cc65bb04b02d5",
+      "size": 149155,
+      "url": "releases/nordic_survival/nordic_survival-0.3.1.zip",
+      "sha256": "f0821f8be8ab77ea2da200f11c023eb0c83d8f2e228ef54c15f809b40ba188b4",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
         "0.2.0",
-        "0.3.0"
+        "0.3.0",
+        "0.3.1"
       ]
     },
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.9.4",
+      "version": "0.9.5",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -736,9 +745,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 82427,
-      "url": "releases/nordic_trains/nordic_trains-0.9.4.zip",
-      "sha256": "8bf12f8c2c787668d793b5e6ec8ff23c315f39091f5043f41747c62296adfc08",
+      "size": 266955,
+      "url": "releases/nordic_trains/nordic_trains-0.9.5.zip",
+      "sha256": "e0af22d4482533e7b6eac5f100a73b0e57c5fabde5d020246ddb215aa963cd51",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -754,7 +763,8 @@
         "0.9.1",
         "0.9.2",
         "0.9.3",
-        "0.9.4"
+        "0.9.4",
+        "0.9.5"
       ]
     },
     {

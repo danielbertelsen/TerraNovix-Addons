@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.3.1
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64. Bålet, ildstedet, klærne, flaskene, bandasjene og urteteen har fått egne teksturer.
+
 ## 0.3.0 (krever core med punkt 639)
 Søvn, hete og førstehjelp.
 - **Søvn i kulda:** legger du deg der det føles kaldere enn 10 grader, våkner du 15, 30 eller 45 varme kaldere (Lett, Normal, Vanskelig) og er trøtt i fem minutter (litt tregere). Du har alltid minst 5 varme igjen. Klær teller med, og et varmt rom gir god søvn. Følger valget for kulde.

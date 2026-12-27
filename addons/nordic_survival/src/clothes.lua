@@ -10,7 +10,7 @@ local PATTERN = {
 local function set(material, color, worn, pieces)
   for _, p in ipairs(pieces) do
     local id = prefix .. p.id
-    tnx.register_item({ id = id, category = prefix .. "survival", color = color, stack = 1, equip = p.slot, worn = { color = worn, parts = p.slot == "feet" and { "leg_r", "leg_l" } or nil } })
+    tnx.register_item({ id = id, category = prefix .. "survival", color = color, texture = id, stack = 1, equip = p.slot, worn = { color = worn, parts = p.slot == "feet" and { "leg_r", "leg_l" } or nil } })
     tnx.set_components(id, { components = { ["tnx:clothing"] = { warmth = p.warmth, rain = p.rain } } })
     tnx.register_recipe({ id = id, type = "shaped", station = "base:workbench", pattern = PATTERN[p.slot], key = { X = material }, result = { item = id } })
   end

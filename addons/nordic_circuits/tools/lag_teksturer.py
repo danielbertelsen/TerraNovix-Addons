@@ -13,7 +13,8 @@ def flate(navn, bunn, tegn=None):
     d.rectangle([0, 0, 15, 15], outline=tuple(max(0, c - 40) for c in bunn[:3]) + (255,))
     if tegn:
         tegn(d)
-    im.save(UT / f"{navn}.png")
+    if not (UT / f"{navn}.png").exists():  # ferdige teksturer skrives ikke over
+        im.save(UT / f"{navn}.png")
 
 
 GATE = (150, 150, 145, 255)

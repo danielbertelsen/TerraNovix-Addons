@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.5.2
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.5.1
 Båtene koster mindre for serveren. De oppfører seg som før.
 - Spør om vannet én gang per tick i stedet for to, og hver femte tick når båten ligger stille.

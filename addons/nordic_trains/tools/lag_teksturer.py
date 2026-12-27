@@ -15,7 +15,8 @@ def tex(mappe, navn, bunn, tegn=None, ramme=True):
     if tegn:
         tegn(d)
     (R / mappe).mkdir(parents=True, exist_ok=True)
-    im.save(R / mappe / f"{navn}.png")
+    if not (R / mappe / f"{navn}.png").exists():  # ferdige teksturer skrives ikke over
+        im.save(R / mappe / f"{navn}.png")
 
 
 def prikker(d):

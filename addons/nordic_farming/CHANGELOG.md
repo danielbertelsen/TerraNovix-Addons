@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.4
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.2.3
 - «Blokker»-knappen i stasjonsvinduene er fjernet. Gjenstandslista i Nordic Recipes gjør jobben.
 

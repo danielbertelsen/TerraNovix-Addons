@@ -328,7 +328,7 @@ TEX = SRC / "textures" / "nordic_biomes"
 
 def save(sub, name, im):
     (TEX / sub).mkdir(parents=True, exist_ok=True)
-    im.save(TEX / sub / (name + ".png"))
+    if not (TEX / sub / (name + ".png")).exists(): im.save(TEX / sub / (name + ".png"))
 
 
 def noise_tile(base, spread=0.18, pattern=None):

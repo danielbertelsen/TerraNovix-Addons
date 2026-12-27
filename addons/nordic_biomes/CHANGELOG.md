@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.2
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.15.1
 - **Engtorva får kort gress nær spilleren (punkt 644 i core):** `nordic_biomes:meadow_turf` har `"cover": "nordic_biomes:meadow_grass"`, en ny plante med kort gress malt i engtorvas egen farge, så stråene ikke skiller seg fra bakken. De gjennomsiktige pikslene i teksturen har gressfargen, ellers blør de inn som tynne mørke streker når stråene ses på skrå (addon-teksturer går ikke gjennom Godots import). De andre biomene bruker basens gressblokk og får gresset derfra. I en core uten punkt 644 ser bakken ut som før.
 

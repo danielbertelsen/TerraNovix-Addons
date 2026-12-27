@@ -14,7 +14,8 @@ def tex(mappe, navn, bunn, tegn=None):
     d.rectangle([0, 0, 15, 15], outline=tuple(max(0, c - 40) for c in bunn[:3]) + (255,))
     if tegn:
         tegn(d)
-    im.save(R / mappe / f"{navn}.png")
+    if not (R / mappe / f"{navn}.png").exists():  # ferdige teksturer skrives ikke over
+        im.save(R / mappe / f"{navn}.png")
 
 
 GRAA, BRUN = (150, 154, 160, 255), (94, 70, 48, 255)

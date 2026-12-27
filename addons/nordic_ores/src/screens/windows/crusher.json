@@ -1,0 +1,139 @@
+{
+  "format": 2,
+  "root": {
+    "type": "vbox",
+    "children": [
+      {
+        "type": "hbox",
+        "children": [
+          {
+            "type": "part",
+            "part": "title",
+            "expand": "h"
+          },
+          {
+            "type": "part",
+            "part": "close"
+          }
+        ],
+        "gap": 8
+      },
+      {
+        "type": "widget",
+        "widget": "state",
+        "wrap": true,
+        "align_h": "center"
+      },
+      {
+        "type": "widget",
+        "widget": "missing",
+        "wrap": true,
+        "align_h": "center"
+      },
+      {
+        "type": "hbox",
+        "children": [
+          {
+            "type": "widget",
+            "widget": "preview"
+          },
+          {
+            "type": "widget",
+            "widget": "rotate"
+          }
+        ],
+        "gap": 8,
+        "pack": "center"
+      },
+      {
+        "type": "hbox",
+        "children": [
+          {
+            "type": "widget",
+            "widget": "rpm",
+            "align_v": "center"
+          },
+          {
+            "type": "vbox",
+            "children": [
+              {
+                "type": "widget",
+                "widget": "lab_in",
+                "align_h": "center"
+              },
+              {
+                "type": "widget",
+                "widget": "input",
+                "align_h": "center"
+              }
+            ],
+            "gap": 5,
+            "align_v": "center"
+          },
+          {
+            "type": "widget",
+            "widget": "progress",
+            "align_v": "center"
+          },
+          {
+            "type": "vbox",
+            "children": [
+              {
+                "type": "widget",
+                "widget": "lab_out",
+                "align_h": "center"
+              },
+              {
+                "type": "widget",
+                "widget": "output",
+                "align_h": "center"
+              }
+            ],
+            "gap": 5,
+            "align_v": "center"
+          },
+          {
+            "type": "widget",
+            "widget": "torque",
+            "align_v": "center"
+          }
+        ],
+        "pack": "center",
+        "gap": 12
+      },
+      {
+        "type": "hbox",
+        "children": [
+          {
+            "type": "widget",
+            "widget": "auto"
+          },
+          {
+            "type": "widget",
+            "widget": "off"
+          }
+        ],
+        "gap": 8,
+        "pack": "center"
+      },
+      {
+        "type": "rule",
+        "color": "accent:0.35",
+        "thickness": 2
+      },
+      {
+        "type": "widget",
+        "widget": "lab_bag"
+      },
+      {
+        "type": "widget",
+        "widget": "bag"
+      },
+      {
+        "type": "part",
+        "part": "rest"
+      }
+    ],
+    "gap": 8
+  }
+}

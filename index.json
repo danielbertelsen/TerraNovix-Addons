@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T03:19:16Z",
+  "generated": "2026-12-27T14:29:34Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -456,9 +456,9 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.8.0",
-      "description": "Ore deposits, hand mining, furnace smelting and a multiblock copper crusher.",
-      "api": "1.181",
+      "version": "0.9.0",
+      "description": "Ore deposits, hand mining, furnace smelting and a shaft-driven multiblock crusher.",
+      "api": "1.186",
       "requires": [],
       "depends": [
         "base"
@@ -471,9 +471,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2412806,
-      "url": "releases/nordic_ores/nordic_ores-0.8.0.zip",
-      "sha256": "d164bea72eb41f7aeea050dc08ec29b3fd1c6d40acdfec8b0cfe3f98e741d555",
+      "size": 2417242,
+      "url": "releases/nordic_ores/nordic_ores-0.9.0.zip",
+      "sha256": "a4ee9c82a2093e2924ff4080c0aac8d0813edf5033b8316c4f03cb24feeb6dd6",
       "validated_api": "1.245",
       "versions": [
         "0.1.3",
@@ -484,7 +484,8 @@
         "0.5.0",
         "0.6.0",
         "0.7.0",
-        "0.8.0"
+        "0.8.0",
+        "0.9.0"
       ]
     },
     {
@@ -597,9 +598,9 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.11.1",
-      "description": "A small-scale smithy: a smelter you build as a brick box of any size from 1x1x1 to 3x3x3 inside (ghost blocks show where the bricks go), fired with coal, logs or liquid fuel such as lava (hatches for items, fuel and liquid fuel). Ore and ingots melt into a tank of molten metal; raw ore gives 1.5x. Works alone; with Nordic Ores it also smelts its metals and crushed ore.",
-      "api": "1.168",
+      "version": "0.15.1",
+      "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
+      "api": "1.170",
       "requires": [],
       "depends": [
         "base"
@@ -614,9 +615,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 74419,
-      "url": "releases/nordic_smithing/nordic_smithing-0.11.1.zip",
-      "sha256": "6aa07b39c4f7d6b000d67597985a39922d4049c8180214b6ff1840bad3c1c2cb",
+      "size": 204493,
+      "url": "releases/nordic_smithing/nordic_smithing-0.15.1.zip",
+      "sha256": "f8b171a6f340197ae2af44dc6cff7b8c8a34eca37561bd6f13c3538afcea7bc5",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",
@@ -633,7 +634,8 @@
         "0.8.1",
         "0.10.0",
         "0.11.0",
-        "0.11.1"
+        "0.11.1",
+        "0.15.1"
       ]
     },
     {

@@ -160,14 +160,14 @@
       }
     },
     {
-      "id": "nordic_ores:craft_crusher_panel",
+      "id": "nordic_ores:craft_crusher_shaft_inlet",
       "type": "shapeless",
       "ingredients": [
         "nordic_ores:machine_frame",
         "base:copper_ingot"
       ],
       "result": {
-        "item": "nordic_ores:crusher_panel",
+        "item": "nordic_ores:crusher_shaft_inlet",
         "count": 1
       }
     },

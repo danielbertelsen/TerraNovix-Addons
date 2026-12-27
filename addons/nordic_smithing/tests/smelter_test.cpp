@@ -220,7 +220,9 @@ int main(int argc, char **argv) {
 		Seen a = actions();
 		std::string errs = errors();
 		CHECK_MSG(errs.empty(), errs);
-		CHECK_MSG(a.opens == 1 && a.first == "nordic_smithing.smelter.not_built", a.first);
+		CHECK_MSG(a.opens == 1 && a.ghost_set == 0, a.first); // the build help waits for a click on the cross
+		CHECK(press("structure", 20, 20));
+		a = actions();
 		CHECK_MSG(a.ghost_set == 1 && a.ghost_cells == 16, std::to_string(a.ghost_set) + " " + std::to_string(a.ghost_cells));
 		{ // dragging full stacks of coal and iron ore from the bag into the fuel and input slots (Daniel's play test, 16-12):
 		  // as much as there is room for goes in (fuel 16, input 16 before the box is built), the rest stays with the player
@@ -268,7 +270,7 @@ int main(int argc, char **argv) {
 		a = actions();
 		errs = errors();
 		CHECK_MSG(errs.empty(), errs);
-		CHECK_MSG(a.ghost_remove == 1 && a.first == "nordic_smithing.smelter.built", a.first + " remove=" + std::to_string(a.ghost_remove));
+		CHECK_MSG(a.ghost_remove == 1, a.first + " remove=" + std::to_string(a.ghost_remove));
 		std::string mb = e.cmd("mb", { std::to_string(CX), std::to_string(CY), std::to_string(CZ) }, "mb ");
 		CHECK_MSG(has(mb, "formed=true volume=27"), mb);
 		e.cmd("ins", { std::to_string(CX), std::to_string(CY), std::to_string(CZ), "base:coal", "4" }, "ins ");
@@ -281,9 +283,6 @@ int main(int argc, char **argv) {
 		CHECK(press("tank", 60, 185)); // the bottom of the tank: the iron layer
 		a = actions();
 		CHECK_MSG(a.given["base:iron_ingot"] == 0, std::to_string(a.given["base:iron_ingot"])); // clicking the tank casts nothing (0.8.2)
-		CHECK(press("cast_all"));
-		a = actions();
-		CHECK_MSG(a.given["base:iron_ingot"] == 9, std::to_string(a.given["base:iron_ingot"])); // 6 ore = 9 units
 		errs = errors();
 		CHECK_MSG(errs.empty(), errs);
 	}
@@ -429,12 +428,12 @@ int main(int argc, char **argv) {
 		CHECK_MSG(has(fx, "nordic_smithing:metal_stream") && has(fx, "nordic_smithing:molten_iron"), "strålen vises: " + fx);
 		seconds(e, 1.5);
 		look();
-		CHECK_MSG(has(fx, "nordic_smithing:metal_fill"), "metallet stiger i formen");
+		CHECK_MSG(has(fx, "nordic_smithing:fill_ingot"), "metallet stiger i formen");
 		r = use_basin("");
 		CHECK_MSG(r.second.empty(), "ikke ferdig ennå (helles og kjøles)");
 		seconds(e, 6);
 		look();
-		CHECK_MSG(has(fx, "\"nordic_smithing:ingot\"") && has(fx, "nordic_smithing:solid_iron"), "barren vises i formen");
+		CHECK_MSG(has(fx, "nordic_smithing:cast_ingot") && has(fx, "nordic_smithing:solid_iron"), "barren vises i formen");
 		r = use_basin("");
 		CHECK_MSG(r.second["base:iron_ingot"] == 1, "en jernbarre er ferdig");
 		seconds(e, 7);

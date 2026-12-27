@@ -41,7 +41,9 @@
       "armor": 1,
       "worn": {
         "color": "#d9a05a"
-      }
+      },
+      "stack": 1,
+      "durability": 200
     },
     {
       "id": "nordic_smithing:bronze_chestplate",
@@ -52,7 +54,9 @@
       "armor": 3,
       "worn": {
         "color": "#d9a05a"
-      }
+      },
+      "stack": 1,
+      "durability": 200
     },
     {
       "id": "nordic_smithing:bronze_leggings",
@@ -63,7 +67,9 @@
       "armor": 2,
       "worn": {
         "color": "#d9a05a"
-      }
+      },
+      "stack": 1,
+      "durability": 200
     },
     {
       "id": "nordic_smithing:bronze_boots",
@@ -78,7 +84,9 @@
           "leg_r",
           "leg_l"
         ]
-      }
+      },
+      "stack": 1,
+      "durability": 200
     },
     {
       "id": "nordic_smithing:steel_helmet",
@@ -89,7 +97,9 @@
       "armor": 3,
       "worn": {
         "color": "#c4ccd6"
-      }
+      },
+      "stack": 1,
+      "durability": 500
     },
     {
       "id": "nordic_smithing:steel_chestplate",
@@ -100,7 +110,9 @@
       "armor": 5,
       "worn": {
         "color": "#c4ccd6"
-      }
+      },
+      "stack": 1,
+      "durability": 500
     },
     {
       "id": "nordic_smithing:steel_leggings",
@@ -111,7 +123,9 @@
       "armor": 4,
       "worn": {
         "color": "#c4ccd6"
-      }
+      },
+      "stack": 1,
+      "durability": 500
     },
     {
       "id": "nordic_smithing:steel_boots",
@@ -126,13 +140,36 @@
           "leg_r",
           "leg_l"
         ]
-      }
+      },
+      "stack": 1,
+      "durability": 500
     },
     {
       "id": "nordic_smithing:steel_ingot",
       "category": "nordic_smithing:smithing",
       "color": "#c4ccd6",
       "stack": 64
+    },
+    {
+      "id": "nordic_smithing:anvil",
+      "block": "nordic_smithing:tool_bench",
+      "color": "#4f5662",
+      "category": "nordic_smithing:smithing",
+      "inventory": "none"
+    },
+    {
+      "id": "nordic_smithing:forge",
+      "block": "nordic_smithing:armor_bench",
+      "color": "#8a4a32",
+      "category": "nordic_smithing:smithing",
+      "inventory": "none"
+    },
+    {
+      "id": "nordic_smithing:grindstone",
+      "block": "nordic_smithing:repair_bench",
+      "color": "#8a8f9c",
+      "category": "nordic_smithing:smithing",
+      "inventory": "none"
     }
   ],
   "tool_materials": {

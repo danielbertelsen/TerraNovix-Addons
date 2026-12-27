@@ -24,7 +24,9 @@ local blocks = {}
 tnx = {
     register_multiblock = function() end, register_machine = function(d) tnx.machine_def = d end,
     register_machine_recipe = function(r) tnx.recipes = tnx.recipes or {}; tnx.recipes[#tnx.recipes + 1] = r end,
+    register_recipe = function() end,
     register_fluid = function() end, register_item = function() end, register_extension_point = function() end,
+    register_component_type = function() end, register_grid_node = function() end, set_components = function() end,
     add_to_tag = function() end, log = function() end,
     mods = { is_loaded = function() return false end }, extensions = { list = function() return {} end },
     on = function(name, fn) handlers[name] = handlers[name] or {}; table.insert(handlers[name], fn) end,
@@ -36,7 +38,7 @@ tnx = {
     },
     multiblock = { info = function() return structure end, list = function() return { { x = 1, y = 2, z = 3 } } end },
     players = { list = function() return { { id = 7, x = -1.5, y = 2, z = 3.5, frame = 0 } } end, message = function() end },
-    world = { get_block = function(p) return blocks[p.x .. "," .. p.y .. "," .. p.z] or (p.x == 1 and p.y == 2 and p.z == 3 and CTRL) or "base:air" end },
+    world = { get_block = function(p, y, z) if type(p) == "number" then p = { x = p, y = y, z = z } end return blocks[p.x .. "," .. p.y .. "," .. p.z] or (p.x == 1 and p.y == 2 and p.z == 3 and CTRL) or "base:air" end },
     areas = { can = function() return { allowed = true } end },
     inventory = { count = function(p, id) return id == "base:iron_ore" and 5 or 0 end,
                   give = function(p, id, n) given[id] = (given[id] or 0) + n end },
@@ -92,7 +94,7 @@ check(configured[#configured].enabled == false and smelter.tank_full(1, 2, 3), "
 fire("block_used", { player = 7, block = CTRL, x = 1, y = 2, z = 3, frame = 0, item = "" })
 check(#opened == 1, "høyreklikk åpner vinduet")
 local w = last()
-check(w[1].text == "nordic_smithing.smelter.built" and w[1].args.capacity == 128, "ferdig bygget står øverst med kapasiteten")
+check(find(w, function(x) return x.id == "structure" end) == nil, "et ferdig smelteverk har ingen byggehjelp")
 check(#previews == 0, "et ferdig smelteverk viser ingen byggetegning")
 check(find(w, function(x) return x.text == "nordic_smithing.smelter.state.tank_full" end), "tilstanden sier at tanken er full")
 local input = find(w, function(x) return x.id == "input" end)
@@ -126,12 +128,8 @@ tank.add(1, 2, 3, "copper", 2)
 tank.add(1, 2, 3, "tin", 1)
 check(smelter.mix(1, 2, 3) == 2 and tank.get(1, 2, 3).bronze == 4 and tank.get(1, 2, 3).copper == nil, "3 kobber + 1 tinn blandes til 4 bronse av seg selv")
 check(tank.get(1, 2, 3).steel == 4 and tank.get(1, 2, 3).iron == 123 and machine.buffers["nordic_smithing:coke"].amount == 0, "med koks i inngangen: 4 jern + 1 koks gir 4 stål")
-fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "cast_all" })
-check(given["base:iron_ingot"] == 123 and given["nordic_smithing:steel_ingot"] == 4 and given["nordic_smithing:bronze_ingot"] == 4, "støp alt gir også stålbarrer")
-tank.add(1, 2, 3, "iron", 4)
-fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "cast_all" })
-check(configured[#configured].enabled == true, "plass i tanken igjen: maskinen går")
-check(given["base:iron_ingot"] == 127 and next(tank.get(1, 2, 3)) == nil, "støp alt tømmer tanken til barrer")
+tank.clear(1, 2, 3) -- the window has no «cast all» any more: metal leaves through the faucet
+fire("tick", { dt = 0.6 })
 
 -- nothing changed: no redraw; a change redraws
 local n = #opened
@@ -146,9 +144,6 @@ check(window.reason_key({ manual = "off" }, 1, 2, 3) == "manual_off", "håndbryt
 check(window.reason_key({ formed = false }, 1, 2, 3) == "unformed", "ikke bygget")
 check(window.reason_key({ formed = true, state = "unpowered", reason = "no_fuel" }, 1, 2, 3) == "no_fuel", "uten brensel")
 
--- the off button
-fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "off" })
-check(configured[#configured].manual == "off", "Av-knappen slår av for hånd")
 
 -- the box, as ghost cells: the player stands west of the controller, so the box goes east
 local cells = build.cells({ x = 1, y = 2, z = 3 }, 1, 1, 0)
@@ -161,19 +156,21 @@ check(dx == 1 and dz == 0, "spilleren vest for kontrollen: boksen går østover"
 dx, dz = build.direction({ x = 1, y = 2, z = 3 }, 1.5, 9)
 check(dx == 0 and dz == -1, "spilleren sør: boksen går nordover")
 
--- not built: the window says so, explains, and shows the smallest box at once
+-- not built: a cross at the top; a click on it shows the build help and the smallest box
 structure.formed = false
 machine.formed = false
 fire("ui_closed", { player = 7, window = "nordic_smithing_smelter" })
 fire("block_used", { player = 7, block = CTRL, x = 1, y = 2, z = 3, frame = 0, item = "" })
 w = last()
-check(w[1].text == "nordic_smithing.smelter.not_built" and w[2].text == "nordic_smithing.smelter.how_to_build", "ikke ferdig bygget står øverst, med forklaring")
-check(#previews == 1 and #previews[1].cells == 16, "byggetegningen for 1x1x1 vises med en gang")
+check(w[1].id == "structure" and #previews == 0, "ikke ferdig bygget: krysset står øverst, uten byggetegning")
+fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "structure" })
+w = last()
+check(#previews == 1 and #previews[1].cells == 16, "et klikk på krysset viser byggetegningen for 1x1x1")
 local missing = find(w, function(x) return x.text == "nordic_smithing.smelter.ghost_missing" end)
 check(missing and missing.args.missing == 16 and missing.args.n == 1, "vinduet sier hvor mange murstein som mangler")
 blocks["2,1,3"] = BRICKS
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_3" })
-check(#previews == 2 and #previews[2].cells == #build.cells({ x = 1, y = 2, z = 3 }, 3, 1, 0), "knappen 3x3x3 viser den store boksen")
+check(#previews == 2 and #previews[2].cells == #build.cells({ x = 1, y = 2, z = 3 }, 3, 1, 0) - 1, "knappen 3x3x3 viser den store boksen, uten murstein som allerede står")
 missing = find(last(), function(x) return x.text == "nordic_smithing.smelter.ghost_missing" end)
 check(missing.args.n == 3, "teksten følger størrelsen")
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "build" })
@@ -183,7 +180,7 @@ check(cleared[#cleared] == "smelter" and build.current(7, { x = 1, y = 2, z = 3 
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_2" })
 structure.formed, machine.formed = true, true
 fire("multiblock_formed", { multiblock = "nordic_smithing:smelter", x = 1, y = 2, z = 3 })
-check(build.current(7, { x = 1, y = 2, z = 3 }) == nil and last()[1].text == "nordic_smithing.smelter.built", "ferdig bygget: tegningen forsvinner og vinduet sier det")
+check(build.current(7, { x = 1, y = 2, z = 3 }) == nil and find(last(), function(x) return x.id == "structure" end) == nil, "ferdig bygget: tegningen og byggehjelpen forsvinner")
 
 -- breaking it gives the buffers and the tank (as ingots) to the player
 tank.add(1, 2, 3, "gold", 4)
@@ -192,6 +189,7 @@ fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 
 check(given["base:iron_ore"] == 4 and given["base:coal"] == 2 and given["base:gold_ingot"] == 4 and next(tank.get(1, 2, 3)) == nil, "innholdet og tanken gis til spilleren")
 
 -- a ghost whose controller is gone disappears (broken without the event too)
+structure.formed, machine.formed = false, false
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_1" })
 check(build.current(7, { x = 1, y = 2, z = 3 }) ~= nil, "tegningen vises igjen")
 local real_get = tnx.world.get_block
@@ -202,6 +200,8 @@ tnx.world.get_block = real_get
 fire("ui_action", { player = 7, window = "nordic_smithing_smelter", button = "show_1" })
 fire("before_machine_remove", { machine = "nordic_smithing:smelter", x = 1, y = 2, z = 3, player = 7 })
 check(build.current(7, { x = 1, y = 2, z = 3 }) == nil, "kontrollen brytes: tegningen forsvinner med en gang")
+
+structure.formed, machine.formed = true, true
 
 -- 0.7.0: the hatches and the liquid fuel (API 1.167)
 local messages, inserted, emptied = {}, {}, {}
@@ -325,22 +325,25 @@ check(casting.fill(7, 0, 0, 0) == "filled" and filled == "metal:iron" and tank.t
 tank.add(1, 2, 3, "iron", 8)
 check(casting.fill(7, 0, 0, 0) == "bucket_low" and tank.total(1, 2, 3) == 8, "8 barrer fyller ikke en bøtte")
 
--- 0.10.0: the grindstone grinds a worn tool back with an ingot of its metal
-local grind = require("grindstone")
-check(grind.material("nordic_smithing:bronze_pickaxe") and grind.material("base:iron_sword") and not grind.material("nordic_smithing:bronze_helmet")
-      and not grind.material("base:iron_pickaxe_head"), "slipebenken kjenner verktøy av metall, ikke rustning eller hoder")
-local held, ingots, setdata, taken = { item = "nordic_smithing:steel_axe", count = 1, data = { wear = 300, handle = "x" } }, { ["nordic_smithing:steel_ingot"] = 0 }, nil, 0
-tnx.inventory.held = function() return held end
-tnx.inventory.count = function(p, id) return ingots[id] or 0 end
+-- the repair bench gives a quarter of the life back for one ingot of the tool's metal
+local said
+tnx.players.message = function(p, k) said = k end
+tnx.play_sound = function() end
+local held, ingots, setdata, taken = { item = "nordic_smithing:steel_axe", count = 1, data = { wear = 300, handle = "x" } }, 0, nil, 0
+tnx.inventory.list = function() return { selected = 1 } end
+tnx.inventory.get = function(p, slot) return slot == 1 and held or nil end
+tnx.inventory.count = function(p, id) return id == "nordic_smithing:steel_ingot" and ingots or 0 end
 tnx.inventory.take = function() taken = taken + 1 end
-tnx.inventory.set_held_data = function(p, d) setdata = d end
-check(grind.use(7) == "no_ingot" and setdata == nil, "uten barre slipes ingenting")
-ingots["nordic_smithing:steel_ingot"] = 2
-check(grind.use(7) == "ground" and taken == 1 and setdata.wear == 175 and setdata.handle == "x", "en barre gir en fjerdedel av levetiden tilbake og beholder resten av dataene")
+tnx.inventory.set_slot_data = function(p, slot, d) setdata = d end
+require("repair_bench")
+local function repair() fire("block_used", { player = 7, block = "nordic_smithing:repair_bench", item = held.item, x = 0, y = 0, z = 0, frame = 0 }) return said end
+check(repair() == "nordic_smithing.repair.no_material" and setdata == nil, "uten barre repareres ingenting")
+ingots = 2
+check(repair() == "nordic_smithing.repair.repaired" and taken == 1 and setdata.wear == 175 and setdata.handle == "x", "en barre gir en fjerdedel av levetiden tilbake og beholder resten av dataene")
 held.data = { wear = 0 }
-check(grind.use(7) == "fine", "et uslitt verktøy slipes ikke")
+check(repair() == "nordic_smithing.repair.fine", "et uslitt verktøy repareres ikke")
 held = { item = "base:stone", count = 1 }
-check(grind.use(7) == "no_tool", "andre ting slipes ikke")
+check(repair() == "nordic_smithing.repair.unsupported", "andre ting repareres ikke")
 
 print(fails == 0 and "test_window: alt ok" or ("test_window: " .. fails .. " feil"))
 if fails > 0 then error("test_window feilet") end

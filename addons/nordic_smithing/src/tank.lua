@@ -42,19 +42,23 @@ function T.add(x, y, z, metal, units)
     save()
 end
 
--- Takes up to `units` whole units of one metal; gives how many it took.
-function T.take(x, y, z, metal, units)
+local function take(x, y, z, metal, units, whole)
     local t = all()
     local k = key(x, y, z)
-    local have = t[k] and t[k][metal] or 0
-    local n = math.max(0, math.min(math.floor(have), math.floor(units)))
-    if n == 0 then return 0 end
+    local have = (t[k] and t[k][metal]) or 0
+    local limit = math.min(have, units)
+    local n = math.max(0, whole and math.floor(limit) or limit)
+    if n <= 0 then return 0 end
     t[k][metal] = have - n
     if t[k][metal] <= 0 then t[k][metal] = nil end
     if next(t[k]) == nil then t[k] = nil end
     save()
     return n
 end
+
+-- Moulds and alloy recipes use whole ingot units; pipes can carry fractions.
+function T.take(x, y, z, metal, units) return take(x, y, z, metal, units, true) end
+function T.take_fluid(x, y, z, metal, units) return take(x, y, z, metal, units, false) end
 
 -- Empties the tank and gives what was in it.
 function T.clear(x, y, z)

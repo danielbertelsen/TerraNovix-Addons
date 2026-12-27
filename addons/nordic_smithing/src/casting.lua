@@ -1,6 +1,6 @@
 -- Tapping and casting (0.5.0, Daniel 17-12): the drain in a side wall of the smelter only gives access to the tank. A
 -- faucet hangs on the outside of the drain and pours into the casting basin right below it when the player right-clicks it.
--- One ingot mould to start with: one unit of metal becomes one ingot.
+-- An ingot takes one unit of metal; a tool head or sword blade takes three.
 --
 --   - The drain (nordic_smithing:smelter_tap, the id from 0.4.0) is a wall block of the smelter (it counts as wall, like
 --     bricks and glass), in a side wall.
@@ -17,9 +17,10 @@
 -- (effect models, API 1.55) is set again from that after a load.
 local smelter = require("smelter")
 local tank = require("tank")
+local parts = require("cast_parts")
 
 local P = "nordic_smithing:"
-local C = { DRAIN = P .. "smelter_tap", FAUCET = P .. "faucet", BASIN = P .. "casting_basin", MOULD = P .. "ingot_mould",
+local C = { DRAIN = P .. "smelter_tap", FAUCET = P .. "faucet", BASIN = P .. "casting_basin",
             POUR = 3, COOL = 3, STEP = 0.25 }
 local KEY = "basins"
 local basins
@@ -29,7 +30,7 @@ local surfaces = {} -- fx id -> true for the smelter surfaces shown now
 -- Metals with their own textures (tools/lag_modeller.py); others use the default colour.
 local TEXTURED = { iron = true, copper = true, gold = true, tin = true, zinc = true, lead = true, silver = true,
                    aluminium = true, nickel = true, titanium = true, tungsten = true, uranium = true, lithium = true,
-                   cobalt = true, platinum = true, chromium = true }
+                   cobalt = true, platinum = true, chromium = true, bronze = true, brass = true, steel = true }
 local function molten(metal) return P .. "molten_" .. (TEXTURED[metal] and metal or "default") end
 local function solid(metal) return P .. "solid_" .. (TEXTURED[metal] and metal or "default") end
 
@@ -108,11 +109,12 @@ function C.source(x, y, z)
 end
 
 -- The metal a faucet draws: the one the player picked in the window when the tank has it, else the one with the most units (by id when even).
-function C.pick(contents, preferred)
-    if preferred and (contents[preferred] or 0) >= 1 then return preferred end
+function C.pick(contents, preferred, minimum, accepts)
+    minimum = minimum or 1
+    if preferred and (contents[preferred] or 0) >= minimum and (not accepts or accepts(preferred)) then return preferred end
     local best, n = nil, 0
     for metal, units in pairs(contents) do
-        if units >= 1 and (units > n or (units == n and best and metal < best)) then best, n = metal, units end
+        if units >= minimum and (not accepts or accepts(metal)) and (units > n or (units == n and best and metal < best)) then best, n = metal, units end
     end
     return best
 end
@@ -120,15 +122,16 @@ end
 -- What a basin shows: the mould on top, the metal rising in it while it pours and cools, the ingot when it is ready.
 function C.look(basin)
     if not basin or not basin.mould then return nil end
-    local parts = { { id = P .. "ingot_mould", texture = P .. "mould_clay" } }
+    local mould = parts.by_kind[basin.mould]
+    if not mould then return nil end
+    local visuals = { { id = mould.item, texture = P .. "smithing_atlas", offset = { y = 0.75 } } }
     if basin.ready then
-        parts[2] = { id = P .. "ingot", texture = solid(basin.metal) }
+        visuals[2] = { id = P .. "cast_" .. basin.mould, texture = solid(basin.metal), offset = { y = 0.797 } }
     elseif basin.metal then
-        local fill = basin.pour and (1 - basin.pour / C.POUR) or 1
-        fill = math.max(0.05, math.min(1, fill))
-        parts[2] = { id = P .. "metal_fill", texture = molten(basin.metal), offset = { y = 0.775 + fill * 0.1 } }
+        local fill = math.max(0.02, math.min(1, basin.pour and (1 - basin.pour / C.POUR) or 1))
+        visuals[2] = { id = P .. "fill_" .. basin.mould, texture = molten(basin.metal), offset = { y = 0.797 + fill * 0.083 } }
     end
-    return { model = parts, range = 48 }
+    return { model = visuals, range = 48 }
 end
 
 local function show_basin(x, y, z)
@@ -144,7 +147,7 @@ local function stream(f, metal, on)
         light = { color = (m and m.color) or "#ff8a3a", energy = 1.2, range = 3 }, range = 48 })
 end
 
--- The player right-clicks a faucet: pour one unit into the mould below. Gives what happened, for tests.
+-- The player right-clicks a faucet: pour the mould's complete charge of one metal.
 function C.pour(x, y, z, turn)
     local b = all()
     local k = key(x, y - 1, z)
@@ -154,10 +157,25 @@ function C.pour(x, y, z, turn)
     if basin.metal or basin.ready then return "busy" end
     local c = C.source(x, y, z)
     if not c then return "no_smelter" end
-    local metal = C.pick(tank.get(c.x, c.y, c.z), tank.preferred(c.x, c.y, c.z))
-    local m = metal and smelter.metal(metal)
-    if not (m and m.ingot) then return "empty" end
-    if tank.take(c.x, c.y, c.z, metal, 1) ~= 1 then return "empty" end
+    local mould = parts.by_kind[basin.mould]
+    if not mould then return "no_mould" end
+    local contents = tank.get(c.x, c.y, c.z)
+    local preferred = tank.preferred(c.x, c.y, c.z)
+    local function output(metal)
+        local definition = smelter.metal(metal)
+        return definition and parts.result(mould, definition)
+    end
+    local metal
+    if mould.outputs and preferred then
+        if not output(preferred) then return "unsupported_metal" end
+        if (contents[preferred] or 0) < mould.units then return "need_metal" end
+        metal = preferred
+    else
+        metal = C.pick(contents, preferred, mould.units, output)
+    end
+    if not metal then return mould.outputs and "need_metal" or "empty" end
+    if tank.take(c.x, c.y, c.z, metal, mould.units) ~= mould.units then return "empty" end
+    basin.output = output(metal)
     basin.metal, basin.pour, basin.left = metal, C.POUR, C.POUR + C.COOL
     basin.faucet = { x = x, y = y, z = z, turn = turn or 0 }
     save()
@@ -210,6 +228,7 @@ function C.step(dt)
         local x, y, z = k:match("^(-?%d+),(-?%d+),(-?%d+)$")
         x, y, z = tonumber(x), tonumber(y), tonumber(z)
         if basin.metal and not basin.ready then
+            if first and basin.pour and basin.faucet then stream(basin.faucet, basin.metal, true) end
             basin.left = (basin.left or 0) - dt
             if basin.pour then
                 basin.pour = basin.pour - dt
@@ -220,8 +239,10 @@ function C.step(dt)
                 end
             end
             if basin.left <= 0 then
-                local m = smelter.metal(basin.metal)
-                basin.ready = m and m.ingot or nil
+                local metal = smelter.metal(basin.metal)
+                local mould = parts.by_kind[basin.mould]
+                basin.ready = basin.output or (metal and mould and parts.result(mould, metal)) or nil
+                basin.output = nil
                 basin.left, basin.pour = nil, nil
                 if not basin.ready then basin.metal = nil end
                 tnx.play_sound("base:fire_extinguish", x + 0.5, y + 0.5, z + 0.5, 0.4, 1.0)
@@ -247,7 +268,8 @@ local function empty_out(x, y, z)
     if basin.faucet then stream(basin.faucet, nil, false) end
     show_basin(x, y, z)
     local out = {}
-    if basin.mould then out[#out + 1] = C.MOULD end
+    local mould = parts.by_kind[basin.mould]
+    if mould then out[#out + 1] = mould.item end
     if basin.ready then out[#out + 1] = basin.ready end
     return out
 end
@@ -275,17 +297,19 @@ function C.use(player, x, y, z, item)
     local b = all()
     local basin = b[k]
     local result = "nothing"
+    local incoming = parts.by_mould[item]
     if basin and basin.ready then
         tnx.inventory.give(player, basin.ready, 1)
         basin.ready, basin.metal = nil, nil
         result = "took_ingot"
-    elseif (not basin or not basin.mould) and item == C.MOULD and (tnx.inventory.count(player, C.MOULD) or 0) > 0 then
-        tnx.inventory.take(player, C.MOULD, 1)
-        b[k] = { mould = "ingot" }
+    elseif (not basin or not basin.mould) and incoming and (tnx.inventory.count(player, item) or 0) > 0 then
+        tnx.inventory.take(player, item, 1)
+        b[k] = { mould = incoming }
         result = "mould_in"
     elseif basin and basin.mould and not basin.metal and (item == nil or item == "") then
         b[k] = nil
-        tnx.inventory.give(player, C.MOULD, 1)
+        local mould = parts.by_kind[basin.mould]
+        if mould then tnx.inventory.give(player, mould.item, 1) end
         result = "mould_out"
     end
     if result ~= "nothing" then
@@ -306,7 +330,10 @@ tnx.on("block_used", function(e)
         if e.item and e.item ~= "" and not tnx.items.fluid(e.item) and tnx.items.filled(e.item, "tnx:water") then
             if C.fill(e.player, e.x, e.y, e.z) == "bucket_low" then tnx.players.message(e.player, "nordic_smithing.smelter.bucket_low") end
         else
-            C.pour(e.x, e.y, e.z, turn)
+            local result = C.pour(e.x, e.y, e.z, turn)
+            if result == "need_metal" or result == "unsupported_metal" then
+                tnx.players.message(e.player, "nordic_smithing.casting." .. result)
+            end
         end
     end
 end)

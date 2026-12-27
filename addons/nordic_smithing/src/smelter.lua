@@ -1,4 +1,4 @@
--- The smelter: a box of smelter bricks (glass windows allowed) of any size from 1x1x1 to 3x3x3 inside (API 1.124), open
+-- The smelter: a box of smelter bricks (inspection windows and glass allowed) of any size from 1x1x1 to 3x3x3 inside (API 1.124), open
 -- at the top (no roof, API 1.163: the molten metal shows inside, casting.lua), with
 -- the controller in one of the walls. Coal or logs heat it (fuel drive, API 1.125); below 700 C it waits, from 1100 C it
 -- works at full speed. A bigger box holds more molten metal and works faster.
@@ -13,6 +13,7 @@ local metals = require("metals")
 local tank = require("tank")
 local liquid = require("liquid")
 local alloys = require("alloys")
+local ports = require("port_defs")
 
 local P = "nordic_smithing:"
 local ID = P .. "smelter"
@@ -43,15 +44,21 @@ tnx.add_to_tag(liquid.TAG, { "tnx:lava" })
 local BURN = { [liquid.ITEM] = liquid.UNIT }
 for id, secs in pairs(M.FUEL) do BURN[id] = secs end
 
+M.WALLS = { BRICKS, "base:glass", P .. "smelter_window", P .. "smelter_tap", M.ITEM_HATCH, M.FUEL_HATCH, M.LIQUID_HATCH, ports.FLUID, ports.ITEM }
+
 tnx.register_multiblock({
     id = ID, controller = CTRL,
-    frame = { walls = { BRICKS, "base:glass", P .. "smelter_tap", M.ITEM_HATCH, M.FUEL_HATCH, M.LIQUID_HATCH }, corners = BRICKS, inside = { "base:air" }, open_top = true,
+    frame = { walls = M.WALLS, corners = BRICKS, inside = { "base:air" }, open_top = true,
               min = { x = 1, y = 1, z = 1 }, max = { x = 3, y = 3, z = 3 } },
     -- API 1.167: hoppers and networks that touch a hatch fill the controller's machine (only these buffers, only inwards)
     hatches = {
         { block = M.ITEM_HATCH, buffers = { IN }, mode = "in" },
         { block = M.FUEL_HATCH, buffers = { FUEL }, mode = "in" },
         { block = M.LIQUID_HATCH, buffers = { liquid.GROUP }, mode = "in" },
+        -- Configurable valves expose their own endpoint before hatch routing.
+        -- These entries let the multiblock track which controller owns each valve.
+        { block = ports.FLUID, buffers = { liquid.GROUP }, mode = "both" },
+        { block = ports.ITEM, buffers = { IN }, mode = "both" },
     },
 })
 
@@ -149,16 +156,6 @@ tnx.on("machine_done", function(e)
     M.gate(e.x, e.y, e.z)
 end)
 
--- Casts up to n ingots of a metal from the tank into the player's inventory. Gives how many.
-function M.cast(player, x, y, z, metal, n)
-    local m = M.metal(metal)
-    if not m or not m.ingot then return 0 end
-    local got = tank.take(x, y, z, metal, n)
-    if got > 0 then tnx.inventory.give(player, m.ingot, got) end
-    M.gate(x, y, z)
-    return got
-end
-
 -- Mixes alloys in the tank by themselves: as long as the tank holds the parts of an alloy (and the coke it needs is in the
 -- input), the parts become the alloy. Gives how many mixes were made.
 function M.mix(x, y, z)
@@ -192,7 +189,13 @@ end
 
 -- Structures already in a world that was loaded give no formed event: size them once the world is running.
 function M.size_all()
-    for _, s in ipairs(tnx.multiblock.list(ID)) do apply_size(s.x, s.y, s.z) end
+    for _, s in ipairs(tnx.multiblock.list(ID)) do
+        local info = tnx.machines.info(s.x, s.y, s.z)
+        if info and info.manual == "off" then
+            tnx.machines.configure(s.x, s.y, s.z, { manual = "auto" })
+        end
+        apply_size(s.x, s.y, s.z)
+    end
 end
 
 -- Breaking the controller gives back what was inside: the buffers, and the tank as ingots.

@@ -189,7 +189,8 @@ end
 colony.on_chest = function(c, key, there)
   local x, y, z = xyz(key)
   for _, board in pairs(W.BOARDS) do
-    if there then tnx.jobs.add_store(board, { x = x, y = y, z = z }) else tnx.jobs.remove_store(board, { x = x, y = y, z = z }) end
+    -- a board holds so many stores and no more (64 in older games): the chests past that are still chests, only not stores
+    if there then pcall(tnx.jobs.add_store, board, { x = x, y = y, z = z }) else tnx.jobs.remove_store(board, { x = x, y = y, z = z }) end
   end
 end
 

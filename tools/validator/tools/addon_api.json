@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 251
+  "minor": 253
  },
  "functions": {
   "register_animation": {
@@ -2938,7 +2938,12 @@
   "subgrids.set_collide": {
    "register": false,
    "run": true,
-   "signature": "subgrids.set_collide(id, on)"
+   "signature": "subgrids.set_collide(id, on [, clearance])"
+  },
+  "subgrids.stops": {
+   "register": false,
+   "run": true,
+   "signature": "subgrids.stops(x, y, z)"
   },
   "subgrids.get": {
    "register": false,
@@ -3822,6 +3827,7 @@
   "ui_nodes",
   "ui_recipe",
   "ui_recipe_free",
+  "vehicle_clearance",
   "water_current",
   "weather_types",
   "weather_warning",

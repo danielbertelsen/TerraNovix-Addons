@@ -1,5 +1,12 @@
 # Nordic Trains
 
+## 0.10.0
+- **Toget krasjer ikke lenger i ting du ikke ser:** strø på skogbunnen og småstein stopper det ikke, og vognene går klar av en kant på én blokk ved siden av sporet. Vognene stopper fortsatt i det som står på selve sporet, og i alt som er høyere.
+- **Utsetting av vogner** følger samme regel, så planter og bakken ved sporet gir ikke lenger «ikke plass».
+- **Tving vogna inn:** er det ikke plass, sier spillet hvor mange blokker som er i veien. Klikk en gang til innen 10 sekunder for å fjerne dem (tingene faller på bakken). Kister med innhold og vernede blokker fjernes ikke.
+- Når toget stopper, får føreren vite hvor hindringen står.
+- Krever en ny core (`vehicle_clearance`).
+
 ## 0.9.5
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
 

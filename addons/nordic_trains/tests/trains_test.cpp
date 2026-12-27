@@ -112,6 +112,9 @@ struct Game {
 		held.set("item", ModValue::string("nordic_trains:track_layer")), held.set("count", ModValue::integer(1));
 		me.set("mode", ModValue::string(creative ? "creative" : "survival"));
 		me.set("creative", ModValue::boolean(creative)), me.set("held", held);
+		ModValue counts = ModValue::map();
+		counts.set("nordic_trains:frame_15", ModValue::integer(1));
+		me.set("counts", counts);
 		me.set("yaw", ModValue::number(yaw)), me.set("pitch", ModValue::number(0));
 		all.set("1", me), all.set("2", me), state.set("players", all);
 		mm.set_game_state(state);
@@ -362,6 +365,29 @@ static void test_snow(const char *src) {
 
 // Heavy snow on a long stretch, and more of it laid while the train is moving: right in front of it, and further on where it
 // has already looked. It never gets stuck, and the queue of snow to take away is emptied.
+// Punkt 693: something on the track: the game says so, and a second click digs it away and puts the wagon down. Plants, litter and the
+// ground one block up beside the track are not in the way (punkt 692).
+static void test_force(const char *src) {
+	Game t(src);
+	CHECK(t.lay(-39.5, 0.5, 60.5, 0.5));
+	const auto at = [&](int x, int y, int z) { std::string id; t.access->get_block({ x, y, z, 0 }, id); return id; };
+	for (int x = -36; x < -18; x++) t.access->set_block({ x, 11, 2, 0 }, "base:stone"), t.access->set_block({ x, 11, -2, 0 }, "base:stone"); // a bank
+	t.run(0.2);
+	t.access->set_block({ -27, 12, 0, 0 }, "base:stone"); // and a rock on the track
+	t.run(0.2);
+	t.stand(-25, 11, 4);
+	t.use("frame_15", -27, 1);
+	CHECK_MSG(t.cars().empty(), "placed into a rock");
+	CHECK(t.told("nordic_trains.car.blocked_force"));
+	CHECK(at(-27, 12, 0) == "base:stone");
+	t.use("frame_15", -27, 1);
+	t.run(1);
+	CHECK_MSG(t.cars().size() == 1, all(t.said));
+	CHECK_MSG(at(-27, 12, 0) == "base:air", at(-27, 12, 0));
+	CHECK(at(-27, 11, 2) == "base:stone"); // the bank beside the track is left alone
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 static void test_snowfall(const char *src) {
 	Game t(src);
 	CHECK(t.lay(-60.5, 0.5, 20.5, 0.5));
@@ -978,7 +1004,7 @@ int main(int argc, char **argv) {
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
-	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src);
+	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	return failures ? 1 : 0;
 }

@@ -230,6 +230,7 @@ tnx.on("subgrid_path_blocked", function(e)
   end
   t.notch = 0
   show(t, 0, "blocked")
+  if t.player and e.block and e.at then C.say(t.player, "train.hit", { x = e.at.x, y = e.at.y, z = e.at.z }) end
 end)
 
 -- Når verden åpnes igjen: seter lagres ikke, så bare tog med kjørecomputer kjører videre.

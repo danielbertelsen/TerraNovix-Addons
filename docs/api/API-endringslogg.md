@@ -4,6 +4,21 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.253 (2026-12-27, Snillere kollisjon for kjøretøy (punkt 692))
+- **Strø og småstein stopper ikke lenger kjøretøy**: en blokk med bokser som alle ligger innenfor en kvart blokk fra gulvet, teller ikke (vann, planter og snølag gjorde det ikke fra før).
+- **`subgrids.set_collide(id, on, clearance)`**: blokker lavere enn `clearance` blokker over bunnen av boksen stopper ikke kjøretøyet. For vogner som er bredere enn sporet.
+- **`subgrids.stops(x, y, z)`**: om blokka her er en som stopper et kjøretøy.
+- Test: `native/bench/vehicle_shape_test.cpp`.
+- Egenskaper: `vehicle_clearance`.
+
+## 1.252 (2026-12-27, Guidebok i spillet (punkt 695))
+- Tasten P og knappen «Guide» i inventaret åpner en bok med ett kapittel per addon, sti øverst, søk, hjem, tilbake og fram.
+- **Mappen `guide/` i en addon:** tekstfiler per språk (`guide/nb/*.md`, `guide/en/*.md`) blir sidene til addonen, uten Lua. Se `docs/Guidebok.md`.
+- Hver addon får kapitler med blokkene, gjenstandene, dyrene og biomene sine av seg selv, med oppskrifter og fakta fra spillet. Det som er slått av, er grått.
+- Startguide for basen og sider om styring, verdener og addons, på norsk og engelsk.
+- Zip-addons pakker nå også ut `.md`-filer og bilder i jpg og webp.
+- Tester: `game/tools/test_guide.gd`.
+
 ## 1.251 (2026-12-27, Lite sidepanel, riktig navn i inventaret og «Blokker»-knappen fjernet (punkt 688, 689, 686))
 - **`fit = true`** i `ui.open` (sammen med `dock = true`): sidepanelet er så stort som innholdet, høyst `width` bredt, og står inntil menyen. Knappene i det er små.
 - Plassene i elementet `recipe` er 40 piksler (før 52).

@@ -4,7 +4,8 @@ extends "bygg_film.gd"
 ## Med "stills" (mappe) tas bare ett bilde midt i hvert opptak, for prøving i skyen. "fps": true måler i stedet bildefrekvensen.
 ## Et opptak: {name, seconds, from, to, at, at_to, fov, hour, day, weather, steps (samme steg som når verdenen bygges),
 ## settle (sekunder å vente), stand, player (vis figuren), text, point, card, logo, dim,
-## until ([[x, z], avstand, retning], steget «until» rett før opptaket), hud (vis spillets vinduer), screen (en skjerm fra game/ui), scroll (linjer som ruller bak kortet)}.
+## until ([[x, z], avstand, retning], steget «until» rett før opptaket), hud (vis spillets vinduer), screen (en skjerm fra game/ui),
+## screen_scale, corner_at og text_at (flytter logoene og teksten, se overlay.gd), scroll (linjer som ruller bak kortet)}.
 
 const Overlay := preload("overlay.gd")
 var overlay: CanvasLayer
@@ -86,7 +87,15 @@ func _prepare(shot: Dictionary) -> void:
 		_screen = CanvasLayer.new()
 		_screen.layer = 100
 		root.add_child(_screen)
-		_screen.add_child(load(shot["screen"]).new())
+		var view: Control = load(shot["screen"]).new()
+		_screen.add_child(view)
+		if shot.has("screen_scale"): # mindre, så logoene og teksten får plass ved siden av; skyggen bak (første barn) dekker fortsatt alt
+			var k := float(shot["screen_scale"])
+			_screen.scale = Vector2(k, k)
+			_screen.offset = Vector2(0, root.get_visible_rect().size.y * 0.02)
+			var shade: Control = view.get_child(0)
+			shade.scale = Vector2.ONE / k
+			shade.position = -_screen.offset / k
 	cam.fov = float(shot.get("fov", 55))
 	cam.make_current()
 

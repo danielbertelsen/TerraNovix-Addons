@@ -79,12 +79,17 @@ func setup(spec_line: String) -> void:
 	add_child(box)
 	corner = box
 	corner.reset_size()
-	corner.position = Vector2(size.x - corner.get_combined_minimum_size().x - 24 * s, 24 * s)
 
 
 ## `t` er sekunder inn i opptaket, `mark` punktet i bildet teksten peker på (INF: ingen strek).
 func show_shot(shot: Dictionary, t: float, mark: Vector2) -> void:
 	var seconds := float(shot["seconds"])
+	var wide_corner := corner.get_combined_minimum_size().x
+	corner.position = Vector2(size.x - wide_corner - 24 * s, 24 * s)
+	if shot.has("corner_at"): # midten og toppen av hjørnet, i andeler av bildet: opptak av vinduer har knapper oppe til høyre
+		corner.position = Vector2(size.x * float(shot["corner_at"][0]) - wide_corner * 0.5, size.y * float(shot["corner_at"][1]))
+	for c: Control in corner.get_children():
+		c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if shot.has("corner_at") else Control.SIZE_SHRINK_END
 	var fade := clampf(minf(t / 0.4, (seconds - t) / 0.4), 0.0, 1.0)
 	var is_card: bool = shot.has("card") or shot.get("logo", false)
 	dim.color = Color(0.02, 0.04, 0.08, float(shot.get("dim", 0.55 if is_card else 0.0)))
@@ -110,7 +115,8 @@ func show_shot(shot: Dictionary, t: float, mark: Vector2) -> void:
 		caption_text.custom_minimum_size.x = minf(wide + 8 * s, size.x * 0.8)
 		caption.reset_size()
 		var w := caption.get_combined_minimum_size()
-		caption.position = Vector2((size.x - w.x) * 0.5, size.y * 0.84 - w.y * 0.5)
+		var at: Array = shot.get("text_at", [0.5, 0.84])
+		caption.position = Vector2(size.x * float(at[0]) - w.x * 0.5, size.y * float(at[1]) - w.y * 0.5)
 	var pointing := has_text and mark != Vector2.INF
 	line.visible = pointing
 	dot.visible = pointing

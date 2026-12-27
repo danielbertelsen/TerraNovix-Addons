@@ -131,6 +131,10 @@ WIDE = ["Four seasons and changing weather.\nWild animals and living villages.\n
         "Pipes, power grids and programmable circuits.\nTrains, minecarts and boats you build yourself."]
 
 
+# ildfat i trollhallen: på trinnene opp til tronen, rundt skjelettet og langs golvet (x, høyde, z i tegningen «throne»)
+HALL_FIRES = [(15, 5, 9), (21, 5, 9), (8, 2, 14), (13, 2, 14), (19, 2, 14), (24, 2, 14), (9, 3, 12), (22, 3, 12), (11, 1, 24), (24, 1, 24), (12, 1, 29), (3, 1, 25), (12, 1, 34), (20, 1, 30), (30, 1, 20), (4, 1, 19)]
+
+
 def lang(facts=None):
     """`facts`: tallene fra kjernen og målingen (video.py): functions, events, api (linjer), end (siste linje)."""
     f = facts or {"functions": 0, "events": 0, "api": [], "end": ""}
@@ -145,7 +149,8 @@ def lang(facts=None):
         herd(5, text="17 animals that hunt, flee and raise their young", point=[4596, 186, 1479]),
         village(5, text="Villages where people work and trade"),
         # folk flytter inn i sengene om natta og går ut om morgenen
-        tun("koloni", 5, [16, y + 4, 26], [0, y + 4, 2], "Found your own colony", steps=[["cmd", "time set 2"], ["wait", 12], ["cmd", "time set 7"], ["wait", 45]]),
+        tun("koloni", 5, [16, y + 4, 26], [0, y + 4, 2], "Found your own colony", steps=[["cmd", "time set 2"], ["wait", 12], ["cmd", "time set 7"], ["wait", 45],
+            ["event", "command", {"player": 1, "name": "film_folk", "args": ["11", str(y), "10", "16"]}], ["wait", 6]]),
         shot("hus", "natur", 4, [4167, 155.5, 151], [4165, 155, 149], [4152, 153.5, 136], day=SUMMER, hour=15, text="Build it your way", settle=4),
         tun("gard", 5, [-58, y + 5, 206], [-70, y, 190], "Grow, cook and fish", [-68, y + 1, 191]),
         shot("overleve", "promo", 5, [4600, 187.3, 1480], [4599.2, 187, 1479], [4594.5, 185.6, 1473.5], day=WINTER, hour=17.5, weather="precipitation", player=True,
@@ -163,12 +168,14 @@ def lang(facts=None):
             steps=[["stand", [92, y + 4, 194]], ["event", "item_used", {"player": 1, "item": "nordic_minecarts:minecart", "has_target": True, "x": 92, "y": y - 1, "z": 190}],
                    ["wait", 3], ["event", "seat_input", {"player": 1, "forward": 1, "strafe": 0}]]),
         tun("bat", 4, [4, y + 3, 207], [-8, y, 198], "Build boats that really float", [-8, y + 1, 199]),
-        tun("troll", 5, [-28, y + 6, -383], [-41, y + 2, -404], "Discover what lies below", point=[-42, y + 2, -396], end=[-31, y + 5, -386]),
-        tun("oppskrift", 4, [0, y + 6, 60], [0, y + 3, 100], "Look up any recipe", hud=True,
+        # hallen er tom for folk (Nordic Depths har ingen troll, bare hallen etter dem): kjempeskjelettet til venstre, tronen innerst, og nok ild til at det synes
+        tun("troll", 5, [-38, y + 6, -378], [-46, y + 4, -406], "Discover what lies below", point=[-43, y + 7, -412], end=[-39.5, y + 5.5, -382],
+            steps=[["set", [x - 60, y + h, z - 420], [x - 60, y + h, z - 420], "nordic_depths:fire_bowl"] for x, h, z in HALL_FIRES], settle=5),
+        tun("oppskrift", 4, [0, y + 6, 60], [0, y + 3, 100], "Look up any recipe", hud=True, text_at=[0.156, 0.55], corner_at=[0.156, 0.8],  # i den tomme delen av oppskriftsvinduet
             steps=[["inventory", True], ["answer", {"key": "nordic_recipes:recipe", "item": "nordic_logistics:extractor"}], ["wait", 3]]),
         shot("eget", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, card="Don’t like the add-ons?\nBuild your own with AI using the API docs.", dim=0.5),
         shot("api", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, card="%d API functions.\n%d events." % (f["functions"], f["events"]), scroll=f["api"], dim=0.8),
-        shot("avpa", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, screen="res://ui/addons_screen.gd", text="Turn any add-on off. Even the base game."),
+        shot("avpa", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, screen="res://ui/addons_screen.gd", screen_scale=0.8, text="Turn any add-on off. Even the base game.", text_at=[0.5, 0.92]),
         shot("endre", "promo", 4.5, *VIEW, fov=48, day=AUTUMN, hour=16.6, card="Add-ons can change or remove\nblocks, items, animals and biomes.", dim=0.5),
         shot("slutt", "promo", 6, *VIEW, fov=48, day=WINTER, hour=13, logo=True, card=f["end"], dim=0.6),
     ]

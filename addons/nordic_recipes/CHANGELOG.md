@@ -1,5 +1,12 @@
 # Nordic Recipes
 
+## 0.4.0
+- Et klikk i kreativ på noe som bare stables til 1, gir én. Lista spillet ga addonen, stoppet på 4096 gjenstander, så ting fra de siste addonene fikk 64 (punkt 686).
+- Oppskriftene står i et lite panel inntil inventaret, omtrent som i Not Enough Items: to per side, `<` og `>` øverst bytter mellom arbeidsbenken, ovnen, maskinene og det som slipper gjenstanden, og blaingen er nederst (punkt 688).
+- Alt som lages i arbeidsbenken, vises i rutenettet på 3 x 3. Oppskrifter uten fast mønster har én ingrediens per rute og er merket «Uten fast mønster».
+- Oppskrifter og drops fra alle addonene er med, også når det er flere enn 4096 gjenstander.
+- Trenger core med punkt 688.
+
 ## 0.3.1
 - Knappene over oppskriftene står på én linje også ved siden av inventaret: én knapp bytter mellom «Lages» og «Brukes», og «Lagret» står ved siden av. R og U virker som før.
 

@@ -4,6 +4,53 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.251 (2026-12-27, Lite sidepanel, riktig navn i inventaret og «Blokker»-knappen fjernet (punkt 688, 689, 686))
+- **`fit = true`** i `ui.open` (sammen med `dock = true`): sidepanelet er så stort som innholdet, høyst `width` bredt, og står inntil menyen. Knappene i det er små.
+- Plassene i elementet `recipe` er 40 piksler (før 52).
+- Navnelinja i inventaret følger det som ligger under musa: den viste navnet på forrige gjenstand når innholdet i plassen ble byttet, og etter at musa hadde forlatt plassen.
+- Øverst i filtrene i gjenstandskatalogen står det nå «Alle addons» og «Alle kategorier» (før «Addons» og «Kategorier», som så ut som overskrifter).
+- `items.list`, `blocks.list` og `mobs.types` gir opptil 65536 oppføringer (før 4096). Med alle Nordic-addonene er det rundt 8000 gjenstander.
+- **Brudd:** `block_menu` i `ui.open` og «Blokker»-knappen er fjernet (egenskapen `ui_block_menu` også). Gjenstandslista i Nordic Recipes gjør jobben.
+- Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `game/tools/test_addon_dock.gd`, `game/tools/test_inventory_slots.gd`, `native/bench/ui_catalog_test.cpp`.
+- Egenskaper: `ui_dock_fit`.
+
+## 1.250 (2026-12-26, Ekte gress: fyldige tuster og gress på bakken nær spilleren (punkt 644))
+- **`tuft`** i en plante (`"shape": "cross"`): planten tegnes som tre flater i stjerne med ulik dreining, plass og høyde fra rute til rute, i stedet for et kryss. `base:tall_grass` og `base:fern` bruker det.
+- **`cover`** i en blokk: id-en til en plante som vokser som kort gress oppå blokken (tre flater i stjerne som fyller blokka, 12 trekanter) når det er luft over. `base:grass` har den nye planten `base:short_grass` med egen tett tekstur (`short_grass.png`), malt i samme farge som `grass_top.png` og uten `tint`, så stråene får nøyaktig bakkens farge i alle årstider. Gresset svaier i vinden og følger årstidsfargene som planten.
+- Gresset lages bare i chunkene nærmest spilleren (`grass_distance` på `VoxelWorld`) og tones ned mot bakken utover (`grass_reach` i `block.gdshader`).
+- Ny innstilling **Gress på bakken** (`grass_detail`): Av, Nær (24 blokker) eller Langt (48 blokker).
+- Nivåvalget i `client_world.cpp` er flyttet til `client_world_lod.cpp`.
+- Test: `lod_far_test` og `mesh_split_test`.
+
+## 1.249 (2026-12-26, Lys som når lenger enn 15 blokker (punkt 550))
+- **Nytt blokkfelt** `light_range` (16–32 blokker), i blokkdata, `register_block` og `modify_block`. `light` er fortsatt styrken ved kilden.
+- Vanlige blokker koster det samme som før. `world.light` regner fortsatt bare `light` blokker.
+- Test: `native/bench/light_look_test.cpp`.
+- Egenskaper: `block_light_range`.
+
+## 1.248 (2026-12-26, Egen farge og styrke på lyset fra blokker (punkt 550))
+- **Nye blokkfelt** `light_temperature` (kelvin, 1000–12000), `light_color` ("#rrggbb") og `light_strength` (0,125–1,875), i blokkdata, `register_block` og `modify_block`. `light` er fortsatt rekkevidden (0–15).
+- Lys med ulik farge blandes der de møtes.
+- Det vanlige blokklyset (fakler, lykter) er mindre oransje: `#ffc896` i stedet for `#ff9a44`. Lava og ild i basen beholder den gamle fargen.
+- Test: `native/bench/light_look_test.cpp`.
+- Farge og styrke ligger i en egen verdi per hjørne (`CUSTOM1.x`), bare på flater med slikt lys i nærheten.
+- Egenskaper: `block_light_color`.
+
+## 1.247 (2026-12-26, Landskapsvalg og landformer for kontinenter (punkt 540))
+- **Fanen Landskap** i «Opprett verden» gjelder nå også verdenstypen Kontinenter: biomstørrelse, hav, fjell, fjellhøyde, sletter (nytt valg), åser, elver, store innsjøer, fosser og fjorder, og profilene Normal, Fjordland, Sletteland og Innsjøland. Med alt på Normal er landet det samme som før.
+- **`register_landform`** / `landforms` i `worldgen.json`: en addon former landet i flekker av en kontinentverden (lag av åser, rygger og taffelfjell, terrasser, flate land) med tall. Se `docs/Landformer.md`.
+- Terrengprofilen har to nye tall: `land.plains` og `mountains.height` (bare kontinenter). `terrain_profile` fra addons gjelder nå også kontinenter for `coast.sea`, `coast.fjords`, `mountains.amount`, `land.hills` og `lakes.amount`.
+- En tunnel som to hovedveier deler, lages én gang, ikke én gang per vei. Før kunne den få to tunneltyper eller lamper fra begge ender.
+- Test: `native/bench/landform_test.cpp`, `game/tools/test_worlds.gd`.
+- Egenskaper: `worldgen_landforms`.
+
+## 1.246 (2026-12-25, Greiner og løvdusker på trærne (punkt 645))
+- Trærne nær deg har greiner som vokser ut fra stammen, med dusker av løv eller nåler i stedet for løvkuber. Greinene kobler seg selv til naboblokkene, så det gjelder alle trær, også fra addons og trær du endrer på.
+- Om vinteren står løvtrærne igjen med nakne greiner og kvister i stedet for å bli usynlige. Overgangen er gradvis høst og vår, og noen trær er før andre. Snøvær legger snø på kvistene, og skogen i det fjerne får samme farge.
+- **Ny innstilling «Løv på trærne»** under Grafikk: Fyldig (standard) eller Enkelt (løvkuber som før, med kvister om vinteren).
+- **`"bare_texture": "mod:tekstur"` i blokkdefinisjonen** (egenskapen `block_bare_texture`): kvistteksturen til treslaget. Uten feltet får løvtrær `base:twigs`. Nye teksturer i base: `twigs` og `twigs_birch`.
+- Egenskaper: `block_bare_texture`.
+
 ## 1.245 (2026-12-25, En byggmester med full sekk står ikke lenger fast (retting til punkt 598))
 - **Feilen:** en oppgradering river først, så sekken (16 plasser) ble full av det som ble revet. Det den hentet fikk ikke plass og gikk tapt, bygget sto, og `npc_needs_material` ble sendt mange ganger i sekundet.
 - **Legger fra seg først:** ved lageret legger arbeideren fra seg det resten av planen ikke bruker, før den henter. `npc_needs_material` har fått `needed` (det resten av planen bruker i alt).

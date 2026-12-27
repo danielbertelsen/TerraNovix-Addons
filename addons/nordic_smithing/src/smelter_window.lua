@@ -200,7 +200,7 @@ function W.render(player, force)
     -- the player's hotbar and bag as in the inventory (API 1.158); the engine keeps it up to date
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
-    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, block_menu = true, widgets = widgets }) -- API 1.166: «Blokker»-knappen
+    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, widgets = widgets })
 end
 
 tnx.on("block_used", function(e)

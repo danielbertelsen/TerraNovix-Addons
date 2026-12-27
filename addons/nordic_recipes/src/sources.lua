@@ -1,8 +1,9 @@
 -- Alt som lager eller bruker en gjenstand, som oppføringer panelet kan vise (Nordic Recipes 0.3):
--- { key = fast navn (til favoritter), recipe = id for rutenettet (kan legges inn), widget = elementet «recipe» }.
+-- { key = fast navn (til favoritter), recipe = id for rutenettet (kan legges inn), widget = elementet «recipe»,
+--   group = tekstnøkkelen til fanen (benken, ovnen, maskinen, drops), shapeless = true uten fast mønster }.
 -- Kilder: håndverk og ovn (recipes.*), maskiner (production.recipes), det blokker og dyr slipper (blocks.list, mobs.types)
 -- og oppskrifter andre addons har lagt i registeret `nordic_recipes:recipes`. Avslåtte gjenstander vises aldri.
-local M = {}
+local M = { ALL = 65536 } -- ALL: så mange listene kan ha (standard er 1000, og alle Nordic-addonene har rundt 8000 gjenstander)
 
 tnx.register_extension_point({ id = "nordic_recipes:recipes",
   description = "Egne oppskrifter som Nordic Recipes skal vise (bier, handel, noe en maskin gjør uten oppskrift)",
@@ -17,8 +18,8 @@ local members = {} -- #merkelapp -> gjenstandene som er med og ikke er slått av
 local function load_lists()
   if known then return end
   known, eggs, machine_block, views = {}, {}, {}, {}
-  -- En avslått gjenstand står ikke i lista i det hele tatt. shortcut: lista har tak på 4096, flere gjenstander enn det trenger blaing i core.
-  for _, it in ipairs(tnx.items.list({ max = 4096 })) do
+  -- En avslått gjenstand står ikke i lista i det hele tatt.
+  for _, it in ipairs(tnx.items.list({ max = M.ALL })) do
     if not it.disabled then known[it.id] = true end
     if it.id:sub(-4) == "_egg" then eggs[it.id:sub(1, -5)] = it.id end
   end
@@ -30,7 +31,7 @@ end
 local function members_of(tag)
   if not members[tag] then
     local list = {}
-    for _, it in ipairs(tnx.items.list({ tag = tag, max = 4096 })) do
+    for _, it in ipairs(tnx.items.list({ tag = tag, max = M.ALL })) do
       if #list < 32 and not it.disabled then list[#list + 1] = it.id end
     end
     members[tag] = list
@@ -63,26 +64,39 @@ local function off(w)
   return false
 end
 
--- En oppskrift fra recipes.* : mønsteret rute for rute i benken, ellers ingrediensene på rad.
+local BENCH = "base:crafting_table"
+
+-- En oppskrift fra recipes.*. Alt utenom ovnen vises i benkens rutenett på 3 x 3: et mønster øverst til venstre, og uten fast
+-- mønster ingrediensene i rekkefølge, én per rute slik de legges.
 local function crafting_widget(r)
-  local w = { type = "recipe", layout = r.type == "smelting" and "furnace" or "grid", inputs = {},
+  local w = { type = "recipe", layout = "grid", columns = 3, inputs = {}, station = r.station_block or BENCH,
     outputs = { { item = r.result.item, count = r.result.count } } }
   if r.time and r.time > 0 then w.time = r.time end
-  if r.station == "furnace" then w.station = "base:furnace" else w.station = r.station_block end
-  local by_item = {}
-  for _, ing in ipairs(r.ingredients) do by_item[ing.item] = ing end
+  if r.type == "smelting" then
+    w.layout, w.columns, w.station = "furnace", nil, r.station == "furnace" and "base:furnace" or r.station_block
+    for _, ing in ipairs(r.ingredients) do w.inputs[#w.inputs + 1] = { item = ing.item, count = ing.count, items = ing.items } end
+    return w
+  end
   if r.type == "shaped" then
-    w.columns = 1
-    for _, row in ipairs(r.pattern) do w.columns = math.max(w.columns, #row) end
-    for _, row in ipairs(r.pattern) do
-      for i = 1, w.columns do
-        local item = r.key[row:sub(i, i)]
+    local by_item = {}
+    for _, ing in ipairs(r.ingredients) do by_item[ing.item] = ing end
+    for y = 1, 3 do
+      for x = 1, 3 do
+        local item = r.key[(r.pattern[y] or ""):sub(x, x)]
         w.inputs[#w.inputs + 1] = item and { item = item, items = by_item[item] and by_item[item].items } or {}
       end
     end
-  else
-    for _, ing in ipairs(r.ingredients) do w.inputs[#w.inputs + 1] = { item = ing.item, count = ing.count, items = ing.items } end
+    return w
   end
+  local total = 0
+  for _, ing in ipairs(r.ingredients) do total = total + (ing.count or 1) end
+  local spread = r.type == "shapeless" and total <= 9
+  for _, ing in ipairs(r.ingredients) do
+    for _ = 1, spread and ing.count or 1 do
+      w.inputs[#w.inputs + 1] = { item = ing.item, count = not spread and ing.count or nil, items = ing.items }
+    end
+  end
+  while #w.inputs < 9 do w.inputs[#w.inputs + 1] = {} end
   return w
 end
 
@@ -148,7 +162,7 @@ end
 local function add_drops(list, item, mode, kind, source, shown, drops)
   if type(drops) ~= "table" or #drops == 0 then return end
   local hit = mode == "uses" and (source == item or shown == item) or mode == "makes" and has(drops, item)
-  if hit then list[#list + 1] = { key = kind .. ":" .. source, widget = drop_widget(shown, drops) } end
+  if hit then list[#list + 1] = { key = kind .. ":" .. source, group = "nordic_recipes.drops", widget = drop_widget(shown, drops) } end
 end
 
 -- Alle oppføringene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn, maskiner, egne oppskrifter, drops.
@@ -157,7 +171,7 @@ function M.find(item, mode)
   local list = {}
   for _, r in ipairs(mode == "makes" and tnx.recipes.for_item(item) or tnx.recipes.uses(item)) do
     local grid = (r.type == "shaped" or r.type == "shapeless") and not (r.time and r.time > 0)
-    list[#list + 1] = { key = "c:" .. r.id, recipe = grid and r.id or nil, widget = crafting_widget(r) }
+    list[#list + 1] = { key = "c:" .. r.id, recipe = grid and r.id or nil, shapeless = r.type == "shapeless", widget = crafting_widget(r) }
   end
   for _, r in ipairs(tnx.production.recipes(mode == "makes" and { produces = item } or { uses = item })) do
     if next(r.inputs) and next(r.outputs) then list[#list + 1] = { key = "m:" .. r.id, widget = machine_widget(r) } end
@@ -169,7 +183,7 @@ function M.find(item, mode)
         outputs = d.outputs, station = d.station, time = d.time, arrow = d.arrow } }
     end
   end
-  for _, b in ipairs(tnx.blocks.list({ max = 4096 })) do
+  for _, b in ipairs(tnx.blocks.list({ max = M.ALL })) do
     add_drops(list, item, mode, "b", b.id, b.id, b.drops)
     add_drops(list, item, mode, "h", b.id, b.id, b.harvest)
   end
@@ -178,6 +192,8 @@ function M.find(item, mode)
   end
   local out = {}
   for _, e in ipairs(list) do
+    local station = e.widget.station
+    e.group = e.group or station and "block." .. station:gsub(":", ".") or "nordic_recipes.other"
     if not off(e.widget) then out[#out + 1] = e end
   end
   return out

@@ -2,9 +2,9 @@
 -- Spillet tegner hver oppskrift selv (elementet «recipe»); sources.lua finner dem. R over en gjenstand viser det som lager den,
 -- U det den brukes i. Et klikk på en plass går videre til den gjenstanden, Shift-klikk legger oppskriften i rutenettet.
 local sources = require("sources")
-local PER_PAGE = 3 -- får plass i høyden på en vanlig skjerm; panelet blar på en mindre
+local PER_PAGE = 2 -- som i Not Enough Items: to under hverandre i et lite panel
 local MAX_FAVORITES = 40
-local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", page, list = { oppføring, ... } }
+local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", group, page, list = { oppføring, ... } }
 
 -- Favorittene til spilleren i denne verdenen: liste av { key, item, mode }.
 local function favorites(player)
@@ -34,36 +34,67 @@ local function favorite_list(player)
   return list
 end
 
+-- Fanene (benken, ovnen, en maskin, drops) i den rekkefølgen de dukker opp: liste av { text, at = { plass i s.list, ... } }.
+-- Favorittene står på én fane.
+local function groups_of(s)
+  local groups, by_text = {}, {}
+  for i, e in ipairs(s.list) do
+    local text = s.mode == "favorites" and "nordic_recipes.favorites" or e.group
+    if not by_text[text] then
+      by_text[text] = { text = text, at = {} }
+      groups[#groups + 1] = by_text[text]
+    end
+    local at = by_text[text].at
+    at[#at + 1] = i
+  end
+  return groups
+end
+
+-- En linje med < tekst >.
+local function add_pager(widgets, prev, next_id, text, args)
+  widgets[#widgets + 1] = { type = "button", id = prev, text = "<" }
+  widgets[#widgets + 1] = { type = "label", inline = true, text = text, args = args }
+  widgets[#widgets + 1] = { type = "button", id = next_id, text = ">", inline = true }
+end
+
 local function show(player)
   local s = state[player]
   local favs = favorites(player)
-  local pages = math.max(1, math.ceil(#s.list / PER_PAGE))
-  s.page = math.max(1, math.min(s.page, pages))
+  s.groups = groups_of(s)
+  s.group = math.max(1, math.min(s.group or 1, #s.groups))
+  local group = s.groups[s.group] or { at = {} }
+  s.pages = math.max(1, math.ceil(#group.at / PER_PAGE))
+  s.page = math.max(1, math.min(s.page, s.pages))
   local widgets = {}
-  if s.item then widgets[#widgets + 1] = { type = "item", id = "what", item = s.item, enabled = false } end
-  if s.item then -- én knapp bytter mellom «lages» og «brukes»: tre knapper får ikke plass på én linje ved siden av inventaret
+  if s.item then
     local other = s.mode == "makes" and "uses" or "makes"
+    widgets[#widgets + 1] = { type = "item", id = "what", item = s.item, enabled = false }
     widgets[#widgets + 1] = { type = "button", id = other, text = "nordic_recipes." .. other, inline = true }
   end
   widgets[#widgets + 1] = { type = "button", id = "favorites", text = "nordic_recipes.favorites", inline = s.item ~= nil, enabled = s.mode ~= "favorites" }
-  if pages > 1 then -- over oppskriftene, så blaingen ikke rulles ut av syne
-    widgets[#widgets + 1] = { type = "button", id = "prev", text = "<" }
-    widgets[#widgets + 1] = { type = "button", id = "next", text = ">", inline = true }
-    widgets[#widgets + 1] = { type = "label", inline = true, text = "nordic_recipes.page", args = { page = s.page, pages = pages } }
+  if #s.groups > 1 then
+    add_pager(widgets, "prev_group", "next_group", group.text)
+  elseif group.text and s.mode ~= "favorites" then
+    widgets[#widgets + 1] = { type = "label", text = group.text }
   end
   if #s.list == 0 then
     widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.none_" .. s.mode }
   end
-  for i = (s.page - 1) * PER_PAGE + 1, math.min(s.page * PER_PAGE, #s.list) do
+  for n = (s.page - 1) * PER_PAGE + 1, math.min(s.page * PER_PAGE, #group.at) do
+    local i = group.at[n]
     local e = s.list[i]
+    e.widget.id = "r" .. i
+    widgets[#widgets + 1] = e.widget
     widgets[#widgets + 1] = { type = "button", id = "f" .. i, text = favorite_index(favs, e) and "nordic_recipes.favorite_remove" or "nordic_recipes.favorite_add" }
     if e.recipe then
       widgets[#widgets + 1] = { type = "button", id = "p" .. i, text = "nordic_recipes.fill", inline = true }
     end
-    e.widget.id = "r" .. i
-    widgets[#widgets + 1] = e.widget
+    if e.shapeless then
+      widgets[#widgets + 1] = { type = "label", text = "nordic_recipes.shapeless", size = 13, color = "#a99d8d" }
+    end
   end
-  tnx.ui.open(player, "recipes", { title = "nordic_recipes.recipes", side = "left", dock = true, widgets = widgets })
+  if s.pages > 1 then add_pager(widgets, "prev", "next", "nordic_recipes.page", { page = s.page, pages = s.pages }) end
+  tnx.ui.open(player, "recipes", { title = "nordic_recipes.title_" .. s.mode, side = "left", dock = true, fit = true, width = 340, widgets = widgets })
 end
 
 local M = {}
@@ -118,8 +149,11 @@ tnx.on("ui_action", function(e)
   elseif (e.button == "makes" or e.button == "uses") and s.item then
     M.open(e.player, s.item, e.button)
   elseif e.button == "prev" or e.button == "next" then
-    local pages = math.max(1, math.ceil(#s.list / PER_PAGE))
-    s.page = (s.page - 1 + (e.button == "next" and 1 or -1)) % pages + 1
+    s.page = (s.page - 1 + (e.button == "next" and 1 or -1)) % s.pages + 1
+    show(e.player)
+  elseif (e.button == "prev_group" or e.button == "next_group") and #s.groups > 1 then
+    s.group = (s.group - 1 + (e.button == "next_group" and 1 or -1)) % #s.groups + 1
+    s.page = 1
     show(e.player)
   end
 end)

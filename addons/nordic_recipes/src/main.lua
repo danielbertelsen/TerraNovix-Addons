@@ -2,6 +2,7 @@
 -- Spillet fyller, søker i og tegner lista selv (elementet «catalog» i et sidepanel). Lua er bare lim: åpne panelet når
 -- spilleren kommer inn, skjule og vise det med en tast, og gi gjenstanden i kreativ modus.
 local recipes = require("recipes")
+local sources = require("sources")
 local hidden = {} -- spiller -> true: spilleren har skjult lista (gjelder til spilleren kommer inn igjen)
 
 local stacks -- id -> største stabel, lest fra spillet første gang noen klikker
@@ -14,9 +15,9 @@ end
 local function stack_of(item)
   if not stacks then
     stacks = {}
-    for _, it in ipairs(tnx.items.list({ max = 4096 })) do stacks[it.id] = it.stack end
+    for _, it in ipairs(tnx.items.list({ max = sources.ALL })) do stacks[it.id] = it.stack end
   end
-  return stacks[item] or 64
+  return stacks[item] or 1 -- ukjent: heller én enn et fullt inventar (punkt 686)
 end
 
 local function creative(player)

@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.3
+- «Blokker»-knappen i stasjonsvinduene er fjernet. Gjenstandslista i Nordic Recipes gjør jobben.
+
 ## 0.2.2
 - **Regnet gjelder stedet (punkt 641 i core):** vekstene vokser raskere og biene jobber saktere bare der det faktisk regner eller sludder. Under tak, i en ørken og i snø gjør nedbøren ingen forskjell. Krever core med det nye været (`climate_precipitation`).
 

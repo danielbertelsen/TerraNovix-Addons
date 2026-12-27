@@ -33,7 +33,7 @@ local function render(player)
   widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = M.TEXT .. "machine.bag", size = 15, color = "#a99d8d" }
   widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
   -- likt innhold sendes ikke på nytt av motoren
-  tnx.ui.open(player, s.view.window, { title = "block." .. s.block:gsub(":", "."), width = s.view.width, block_menu = true, widgets = widgets })
+  tnx.ui.open(player, s.view.window, { title = "block." .. s.block:gsub(":", "."), width = s.view.width, widgets = widgets })
 end
 
 tnx.on("block_used", function(e)

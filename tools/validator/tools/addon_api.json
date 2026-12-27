@@ -2898,7 +2898,7 @@
   "subgrids.spawn": {
    "register": false,
    "run": true,
-   "signature": "subgrids.spawn(structure, x, y, z [, yaw [, tag]])"
+   "signature": "subgrids.spawn(structure, x, y, z [, yaw [, tag [, overlap]]])"
   },
   "subgrids.disassemble": {
    "register": false,

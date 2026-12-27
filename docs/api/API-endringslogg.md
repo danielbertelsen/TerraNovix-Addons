@@ -8,7 +8,9 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **Strø og småstein stopper ikke lenger kjøretøy**: en blokk med bokser som alle ligger innenfor en kvart blokk fra gulvet, teller ikke (vann, planter og snølag gjorde det ikke fra før).
 - **`subgrids.set_collide(id, on, clearance)`**: blokker lavere enn `clearance` blokker over bunnen av boksen stopper ikke kjøretøyet. For vogner som er bredere enn sporet.
 - **`subgrids.stops(x, y, z)`**: om blokka her er en som stopper et kjøretøy.
-- Test: `native/bench/vehicle_shape_test.cpp`.
+- **Skinner kan legges over strø**: kurveverktøyet regner slike blokker som fri bane.
+- **`subgrids.spawn(..., overlap)`**: kjøretøyet kan lages der cellene ikke er frie, når det flyttes rett på plass etterpå.
+- Test: `native/bench/subgrid_spawn_test.cpp`, `native/bench/vehicle_shape_test.cpp`, `native/bench/curve_tool_test.cpp`.
 - Egenskaper: `vehicle_clearance`.
 
 ## 1.252 (2026-12-27, Guidebok i spillet (punkt 695))

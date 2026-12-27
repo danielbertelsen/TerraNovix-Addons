@@ -25,6 +25,7 @@ def rgb(h):
 
 
 def png(path, px):
+    if path.exists(): return  # ferdige teksturer skrives ikke over
     h, w = len(px), len(px[0])
     raw = b"".join(b"\0" + bytes(max(0, min(255, int(c))) for p in row for c in p) for row in px)
     chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))

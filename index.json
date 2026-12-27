@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T21:45:32Z",
+  "generated": "2026-12-27T21:56:33Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -46,7 +46,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.3",
+      "version": "0.15.4",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -70,9 +70,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1064752,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.3.zip",
-      "sha256": "3a8dd7cf1a1abb09cdac17ad3067fed9dfc2cfb5e294b0acf39b74032f09b677",
+      "size": 1058220,
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.4.zip",
+      "sha256": "2debd294574ed0d09fdb088086fdcc46c493b94cae7e13a0e645c940092b9bd9",
       "validated_api": "1.253",
       "versions": [
         "0.3.7",
@@ -95,7 +95,8 @@
         "0.15.0",
         "0.15.1",
         "0.15.2",
-        "0.15.3"
+        "0.15.3",
+        "0.15.4"
       ]
     },
     {
@@ -263,7 +264,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.9.4",
+      "version": "0.9.5",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -294,9 +295,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 78644,
-      "url": "releases/nordic_colonies/nordic_colonies-0.9.4.zip",
-      "sha256": "d020cb88a2c90b4f1ee60ae68b3a88d2f1d0700cd708168ce579cd23db189f77",
+      "size": 143713,
+      "url": "releases/nordic_colonies/nordic_colonies-0.9.5.zip",
+      "sha256": "91b9ed5c30a8c7e30c819365797b31c94919e344cb44aa62911970fc26f9fc89",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -311,7 +312,8 @@
         "0.9.1",
         "0.9.2",
         "0.9.3",
-        "0.9.4"
+        "0.9.4",
+        "0.9.5"
       ]
     },
     {
@@ -516,7 +518,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "description": "Water wheels, windmills, hydro power, gearboxes, generators, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
@@ -567,9 +569,9 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1594666,
-      "url": "releases/nordic_power/nordic_power-0.5.1.zip",
-      "sha256": "7ec605c35d51b5d1bd7bd3b92b0efdc65b0394a5d578535e2b5e007a4f86fb76",
+      "size": 1687461,
+      "url": "releases/nordic_power/nordic_power-0.5.2.zip",
+      "sha256": "f9d463f2d1738d0d52583ddd125279a786baae87abea34d95aa9d58a24869a56",
       "validated_api": "1.253",
       "versions": [
         "0.2.4",
@@ -581,7 +583,8 @@
         "0.3.3",
         "0.4.0",
         "0.5.0",
-        "0.5.1"
+        "0.5.1",
+        "0.5.2"
       ]
     },
     {

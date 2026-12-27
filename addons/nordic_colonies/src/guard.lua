@@ -13,18 +13,18 @@ local WILD = { ["nordic_animals:wolf"] = true, ["base:wolf"] = true, ["base:bear
 tnx.register_extension_point({ id = P .. "enemy", description = "A mob that comes with the raids on the colonies: how hard and how far it hits",
   fields = { mob = "string", damage = "number?", range = "number?", cooldown = "number?", min_people = "number?" } })
 
--- Ours. shortcut: they borrow the figure of the villagers until they have their own (see Missing textures)
+-- Ours. The figure of the villagers, with our own textures (textures/<name>.png).
 local OURS = {
-  { mob = P .. "robber", damage = 3, range = 1.4, cooldown = 1.2, health = 20, speed = 1.9, look = "hunter_m" },
-  { mob = P .. "archer", damage = 2, range = 10, cooldown = 2.5, health = 14, speed = 1.7, look = "trader_m", min_people = 10 }, -- hits from afar; no arrow is drawn
-  { mob = P .. "troll", damage = 8, range = 2.2, cooldown = 2.0, health = 60, speed = 1.3, look = "smith_m", scale = 1.6, min_people = 20 },
+  { mob = P .. "robber", damage = 3, range = 1.4, cooldown = 1.2, health = 20, speed = 1.9 },
+  { mob = P .. "archer", damage = 2, range = 10, cooldown = 2.5, health = 14, speed = 1.7, min_people = 10 }, -- hits from afar; no arrow is drawn
+  { mob = P .. "troll", damage = 8, range = 2.2, cooldown = 2.0, health = 60, speed = 1.3, scale = 1.6, min_people = 20 },
 }
 for _, e in ipairs(OURS) do
   local s = e.scale or 1
   tnx.register_mob({ id = e.mob, type = "hostile", health = e.health, width = 0.6 * s, height = 1.8 * s, speed = e.speed, chase_speed = e.speed * 2,
     habitat = { biomes = {} }, drops = {}, pass_through = { "nordic_building_blocks:door_*" },
     behaviors = { { ["do"] = "attack_melee", when = "always", damage = e.damage, range = math.min(e.range, 2.5), cooldown = e.cooldown, chase_range = 16, give_up = 20 }, { ["do"] = "wander" } },
-    model = { id = "nordic_villages:villager", texture = "nordic_villages:" .. e.look, scale = s, walk_speed = 4,
+    model = { id = "nordic_villages:villager", texture = e.mob, scale = s, walk_speed = 4,
       animations = { idle = "Idle", walk = "Walk", run = "Sprint", hurt = "Hit", death = "Death" } } })
 end
 

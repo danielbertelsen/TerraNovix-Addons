@@ -87,8 +87,8 @@ def run(a, home, script, spec, log, engine=()):
         print("OBS, feil i %s:" % log, *bad[:8], sep="\n  ")
 
 
-def build(a):
-    for name in a.worlds or filmscener.WORLDS:
+def build(a, worlds):
+    for name in worlds:
         w = filmscener.WORLDS[name]()
         shutil.rmtree(a.out / ("hjem_" + name), ignore_errors=True)
         home = Home(a, name, w["mods"])
@@ -169,7 +169,7 @@ def facts(a, stills):
     if not fps.exists() and not stills and not a.only:
         sys.exit("Kjør «video.py fps» først: sluttbildet viser den målte bildefrekvensen")
     m = json.loads(fps.read_text()) if fps.exists() else {"fps": "?", "size": "?"}
-    end = "%s FPS · %s · Max graphics · 4 km view distance\n%s" % (m["fps"], m["size"], filmscener.PC.replace("Recorded on ", ""))
+    end = "%s FPS · %s\nMax graphics · 4 km view distance\n%s" % (m["fps"], m["size"], filmscener.PC.replace("Recorded on ", ""))
     return {"functions": int(n[1]), "events": int(n[2]), "api": re.findall(r"^\| `(tnx\..*?)` \|", text, re.M)[::6][:70], "end": end}
 
 
@@ -226,6 +226,8 @@ def film(a, stills):
     if a.scale != 1:
         w, h = int(w * a.scale) // 2 * 2, int(h * a.scale) // 2 * 2
     shots = [s for s in video["shots"] if not a.only or s["name"] in a.only]
+    if not stills and not a.behold:  # det som ble filmet sist, ligger igjen i verdenen: fulle kister, snøflekker, bål
+        build(a, list(dict.fromkeys(s["world"] for s in shots)))
     parts = {}
     folder = a.out / a.video
     folder.mkdir(exist_ok=True)
@@ -253,7 +255,7 @@ def film(a, stills):
     missing = [s["name"] for s in shots if s["name"] not in parts]
     if missing:
         print("OBS: mangler opptakene", *missing)
-    cut(a, [s for s in shots if s["name"] in parts], parts, a.out / (a.video + ".mp4"))
+    cut(a, [s for s in shots if s["name"] in parts], parts, a.out / (a.video + ("-utvalg" if a.only else "") + ".mp4"))
     if not missing:
         for avi, _, _ in parts.values():
             avi.unlink(missing_ok=True)
@@ -288,6 +290,7 @@ def main():
     ap.add_argument("--worlds", nargs="*", help="bygg bare disse")
     ap.add_argument("--only", nargs="*", help="bare disse opptakene")
     ap.add_argument("--shots", type=Path, help="json med {size, shots} i stedet for scenene i filmscener.py (for å prøve kameraer)")
+    ap.add_argument("--behold", action="store_true", help="film i verdenene som de er, uten å bygge dem på nytt først")
     ap.add_argument("--scale", type=float, default=1, help="mindre bilde (prøvekjøring)")
     ap.add_argument("--lett", action="store_true", help="lett grafikk (prøvekjøring i skyen)")
     ap.add_argument("--headless", action="store_true", help="bygg uten vindu")
@@ -297,7 +300,7 @@ def main():
     a.godot = bench.find_godot(a.godot)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.action == "bygg":
-        build(a)
+        build(a, a.worlds or filmscener.WORLDS)
     elif a.action == "fps":
         measure(a)
     elif not a.video:

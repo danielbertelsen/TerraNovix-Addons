@@ -119,6 +119,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | HUD (tekst, stolper, ikon, bilde, minikart) | [[docs/HUD-og-innstillinger\|HUD og innstillinger]] | 1.33, 1.117 | `hud`, `hud_rich` | F57 |
 | Vinduer og taster | [[docs/Vinduer-fra-addons\|Vinduer fra addons]] | 1.36, 1.42, 1.53, 1.74, 1.80, 1.117, 1.158 | `ui_windows`, `addon_keys`, `ui_lists`, `ui_slots`, `ui_slot_state`, `ui_graph`, `ui_quick_move`, `ui_side_windows`, `ui_inventory_all`, `ui_catalog`, `ui_dock`, `key_item_context`, `ui_recipe`, `ui_fill_recipe`, `ui_recipe_free` | F57, F58 |
 | Skjermoppsett som data: menyer, inventar, HUD og tema uten kode; knapper til Lua og skjermer åpnet fra Lua | [[docs/Skjermoppsett\|Skjermoppsett]] | data (format 2), 1.71, 1.147 | `screens` | F57 |
+| Sider i guideboka (`guide/<språk>/*.md`), uten kode | [[docs/Guidebok\|Guidebok]] | punkt 695 | | |
 | Effekter, lys, lyd, modeller som beveger seg og egne partikler | [[docs/Effekter-fra-addons\|Effekter fra addons]] | 1.0, 1.38, 1.55, 1.117, 1.206, punkt 593 | `fx`, `fx_models`, `fx_screens`, `vehicle_fx`, `fx_screen_shapes` | F54, F55, F56, F58 |
 
 Andre dokumenter som hører til API-et: [[docs/Blokkfysikk|Blokkfysikk]], [[docs/Byggeblokker|Byggeblokker]], [[docs/Trapper og halvblokker|Trapper og halvblokker]], [[docs/Blokkmodeller|Blokkmodeller]], [[docs/Kategorier|Kategorier]], [[docs/Lyd|Lyd]], [[docs/Språk|Språk]], [[docs/Spawn|Spawn]], [[docs/Terrengprofil|Terrengprofil]], [[docs/Terrengstoffer|Terrengstoffer]], [[docs/Hvelv-og-hulestrukturer|Hvelv og hulestrukturer]], [[docs/Heis-og-tog|Heis og tog]], [[docs/Transportoppdrag|Transportoppdrag]], [[docs/Nett-i-spillet|Nett i spillet]], [[docs/Taster-fra-addons|Taster fra addons]], [[docs/Valgfrie-avhengigheter|Valgfrie avhengigheter]], [[docs/Addon-mapper-og-zip|Addon-mapper og zip]], [[docs/Addon-marked|Hent addons]], [[docs/Base-addon|Base-addon]], [[docs/Plassholdere|Plassholdere]] og [[docs/Flerspiller|Flerspiller]].
@@ -329,7 +330,8 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.subgrids.turn(id, angle [, radius [, speed [, { accel, decel }]]])` (world.edit)
 - `tnx.subgrids.stop(id)` (world.edit)
 - `tnx.subgrids.set_ease(id, accel [, decel])` (world.edit)
-- `tnx.subgrids.set_collide(id, on)` (world.edit)
+- `tnx.subgrids.set_collide(id, on [, clearance])` (world.edit)
+- `tnx.subgrids.stops(x, y, z)`
 - `tnx.subgrids.get(id)`
 - `tnx.subgrids.list([frame])`
 - `tnx.subgrids.to_world(id, x, y, z)`

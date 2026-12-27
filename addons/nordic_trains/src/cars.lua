@@ -103,6 +103,30 @@ local function nose_sign(e, curve)
   return p and p.look and p.look.x * a.dx + p.look.z * a.dz < 0 and -1 or 1
 end
 
+-- Punkt 693: er noe i veien, sier spillet fra, og et nytt klikk på samme sted innen FORCE_WAIT sekunder graver det bort.
+local FORCE_WAIT = 10
+local pending, asked = {}, 0 -- per spiller: stedet det sist var for trangt
+
+local function no_room(e, key, hits)
+  asked = asked + 1
+  pending[e.player] = { key = key, n = asked }
+  tnx.timers.after(FORCE_WAIT, "force_forget", { player = e.player, n = asked })
+  say(e.player, "car.blocked_force", { count = #hits, x = hits[1].x, y = hits[1].y, z = hits[1].z })
+end
+
+-- Graver bort det som står i veien (tingene faller på bakken). Ingenting røres om én av blokkene ikke kan tas: en kiste med
+-- innhold, et vernet område eller en blokk som ikke kan graves.
+local function clear_way(e, hits)
+  local how = { into = "drop", as = "player:" .. e.player }
+  for _, h in ipairs(hits) do
+    local box = tnx.containers.list(h.x, h.y, h.z)
+    if box.ok and next(box.items or {}) then return false, "car.force_container", h end
+    if not tnx.world.can_dig(h.x, h.y, h.z, how).ok then return false, "car.force_protected", h end
+  end
+  for _, h in ipairs(hits) do tnx.world.dig(h.x, h.y, h.z, how) end
+  return true
+end
+
 local function place_car(e, length)
   local px, py, pz = e.x + 0.5, e.y + 1, e.z + 0.5
   local curve = rails.near(px, py, pz, 2.5)[1]
@@ -119,22 +143,27 @@ local function place_car(e, length)
   local sign = nose_sign(e, curve)
   local dx, dz = a.dx * sign, a.dz * sign
   W.plow(function(d) return tnx.curves.at(curve.id, d) end, math.max(0, s - length / 2), math.min(len, s + length / 2), 0, 0)
-  if rails.in_the_way(curve.id, s - length / 2, s + length / 2, 2, 0) then return say(e.player, "car.blocked") end
-  -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor settes vogna alltid ut med nesa mot +x,
-  -- der det er luft (på sporet eller over det), og flyttes rett på skinnene i neste steg (finish).
-  local x, z, r = math.floor(a.x), math.floor(a.z), nil
-  local y = math.floor(a.y + rails.RIDE)
-  for _ = 1, 8 do
-    r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, 0, CAR)
-    if r.ok then break end
-    y = y + 6
+  local hits = rails.blocking(curve.id, s - length / 2, s + length / 2, 2)
+  if #hits > 0 then
+    local key, was = curve.id .. ":" .. math.floor(s) .. ":" .. length, pending[e.player]
+    if not (was and was.key == key) then return no_room(e, key, hits) end
+    pending[e.player] = nil
+    local ok, why, at = clear_way(e, hits)
+    if not ok then return say(e.player, why, at) end
+    -- Blokkene forsvinner i neste tikk: vogna settes ut rett etter.
+    return tnx.timers.after(0.2, "force_place", { player = e.player, item = e.item, x = e.x, y = e.y, z = e.z, length = length })
   end
+  -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor lages vogna alltid med nesa mot +x og
+  -- flyttes rett på skinnene i neste steg (finish). Der den lages, trenger den ikke ha plass (`overlap`): i en tunnel eller en
+  -- bratt skråning har den det bare langs sporet, og det er alt sjekket over.
+  local x, y, z = math.floor(a.x), math.floor(a.y + rails.RIDE), math.floor(a.z)
+  local r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, 0, CAR, true)
   if not r.ok then return say(e.player, "car.blocked") end
   local axle = B.AXLE[length]
   local set = { length = length, waiting = 3, bogies = {}, x = a.x, y = a.y + rails.RIDE, z = a.z, yaw = math.deg(math.atan(-dz, dx)) }
   setups[r.id], part_of[r.id] = set, r.id
   for i, d in ipairs({ axle, -axle }) do
-    local b = tnx.subgrids.spawn(BOGIE, x + d, y, z, 0, BOGIE)
+    local b = tnx.subgrids.spawn(BOGIE, x + d, y, z, 0, BOGIE, true)
     if b.ok then set.bogies[i], part_of[b.id] = b.id, r.id else set.waiting = set.waiting - 1 end
   end
   tnx.inventory.take(e.player, e.item, 1)
@@ -183,7 +212,24 @@ tnx.on("timer", function(e)
     tnx.subgrids.couple(id, "b" .. i, b, "top", { joint = "chain", range = 4 })
     tnx.subgrids.set_collide(b, true)
   end
-  tnx.subgrids.set_collide(id, true)
+  tnx.subgrids.set_collide(id, true, rails.CLEARANCE)
+end)
+
+tnx.on("timer", function(e)
+  if e.name ~= "force_place" then return end
+  local d = e.data
+  if tnx.inventory.count(d.player, d.item) > 0 then place_car(d, d.length) end
+end)
+
+tnx.on("timer", function(e)
+  if e.name ~= "force_forget" then return end
+  local was = pending[e.data.player]
+  if was and was.n == e.data.n then pending[e.data.player] = nil end
+end)
+
+-- Vogner satt ut før punkt 692 får klaringen når verdenen åpnes.
+tnx.on("world_started", function()
+  for id in pairs(C.all()) do tnx.subgrids.set_collide(id, true, rails.CLEARANCE) end
 end)
 
 -- Drivboggi: bytter ut den nærmeste løpeboggien.

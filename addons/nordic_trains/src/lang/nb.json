@@ -20,6 +20,9 @@
   "block.nordic_trains.fluid_hatch": "Væskeluke",
   "block.nordic_trains.station": "Stasjonsskilt",
   "block.nordic_trains.train_computer": "Kjørecomputer",
+  "nordic_trains.car.blocked_force": "Ikke plass til vogna (blokker i veien: {count}, blant annet ved {x}, {y}, {z}). Klikk en gang til for å tvinge den inn og fjerne dem.",
+  "nordic_trains.car.force_container": "Kan ikke tvinge vogna inn: det står en kiste eller ovn med innhold ved {x}, {y}, {z}.",
+  "nordic_trains.car.force_protected": "Kan ikke tvinge vogna inn: blokka ved {x}, {y}, {z} kan ikke fjernes.",
   "nordic_trains.station.title": "Stasjon",
   "nordic_trains.station.name": "Navn",
   "nordic_trains.station.ok": "Lagre",
@@ -102,5 +105,6 @@
   "nordic_trains.hud.no_fuel": "Tomt for brensel",
   "nordic_trains.hud.too_heavy": "For tungt. Toget trenger flere drivboggier.",
   "nordic_trains.hud.weight": "{tons} tonn",
-  "nordic_trains.hud.load": "{tons} tonn, brensel til {minutes} min"
+  "nordic_trains.hud.load": "{tons} tonn, brensel til {minutes} min",
+  "nordic_trains.train.hit": "Toget stoppet: noe står i veien ved {x}, {y}, {z}."
 } }

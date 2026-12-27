@@ -62,25 +62,35 @@ tnx.on("before_curve_place", function(e)
   end
 end)
 
--- Den første blokka som står for nær sporet mellom `from` og `to` (langs kurven): innen `half` blokker til siden og fra
--- blokk `low` til 5 over sporet. Gir { x, y, z } eller nil.
-function R.in_the_way(id, from, to, half, low)
+-- Blokkene som står så nær sporet mellom `from` og `to` (langs kurven) at toget ville stoppet i dem: innen `half` blokker til
+-- siden og opp til toppen av vogna. Samme regel som kjernen: planter, strø og småstein teller ikke, boggiene (inntil 1 blokk til
+-- siden) går klar av det under en halv blokk over hjulbunnen, og resten av vogna klar av en kant på en blokk (R.CLEARANCE).
+-- Snø brøytes og teller ikke. Gir lista { { x, y, z }, ... }; med `first` bare den første.
+R.CLEARANCE = 1
+function R.blocking(id, from, to, half, first)
+  local out, seen = {}, {}
   for d = from, to, 1 do
     local p = tnx.curves.at(id, d)
+    local bottom = p.y + R.RIDE
     for u = -half, half do
-      for h = low, 5 do
-        local x, y, z = math.floor(p.x - p.dz * u), math.floor(p.y + 0.01) + h, math.floor(p.z + p.dx * u)
-        local b = tnx.world.get_block(x, y, z)
-        if b and b ~= "base:air" and not P.snow(b) then return { x = x, y = y, z = z } end
+      for y = math.floor(bottom + (math.abs(u) <= 1 and 0.5 or R.CLEARANCE)), math.floor(bottom + 6 - 0.02) do
+        local x, z = math.floor(p.x - p.dz * u), math.floor(p.z + p.dx * u)
+        local key = x .. " " .. y .. " " .. z
+        if not seen[key] and tnx.subgrids.stops(x, y, z) and not P.snow(tnx.world.get_block(x, y, z)) then
+          seen[key] = true
+          out[#out + 1] = { x = x, y = y, z = z }
+          if first then return out end
+        end
       end
     end
   end
+  return out
 end
 
 -- Vognene er 5 brede, så vi sier fra når noe står så nær sporet at toget stopper der.
 tnx.on("curve_placed", function(e)
   if e.profile ~= R.PROFILE then return end
-  local hit = R.in_the_way(e.id, 1, e.length - 1, 3, 1)
+  local hit = R.blocking(e.id, 1, e.length - 1, 3, true)[1]
   if hit then tnx.players.message(e.player, "nordic_trains.track.narrow", hit) end
 end)
 

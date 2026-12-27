@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.10.1
+- **Toghjelp i guideboka** (tast P): hvordan du lager ditt første tog, spor og sporveksler, vogner, kjøring, strøm, signaler og lasting, på norsk og engelsk.
+
 ## 0.10.0
 - **Toget krasjer ikke lenger i ting du ikke ser:** strø på skogbunnen og småstein stopper det ikke, og vognene går klar av en kant på én blokk ved siden av sporet. Vognene stopper fortsatt i det som står på selve sporet, og i alt som er høyere.
 - **Utsetting av vogner** følger samme regel, så planter og bakken ved sporet gir ikke lenger «ikke plass».

@@ -1,5 +1,8 @@
 # Endringer i Nordic Machines base
 
+## 0.2.1
+- Side i guideboka (punkt 624).
+
 ## 0.2.0
 - Krever API 1.106 (`item_orders`, `empty_tags`). Alle 78 deler er `on_demand`: bare det andre addoner bestiller
   (med `orders` i mod.json, `tnx.order` eller bruk i oppskrift/multiblokk), og det som trengs for å lage det, vises.

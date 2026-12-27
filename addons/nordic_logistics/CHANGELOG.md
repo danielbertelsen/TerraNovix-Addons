@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.6.2
+- **Sider i guideboka** (tast P): flytte gjenstander, transportbånd, væske og gass, på norsk og engelsk.
+
 ## 0.6.1
 Ferdige teksturer for væskerør, gassrør og tank. Ingen annen endring.
 

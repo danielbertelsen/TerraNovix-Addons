@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.4
+- Sider i guideboka (punkt 624).
+
 ## 0.9.3
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64. Rådhuset, byggeplassen, ullkofta og regnslaget har fått egne teksturer.
 

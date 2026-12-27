@@ -1,0 +1,24 @@
+---
+title: Buildings and jobs
+icon: nordic_colonies:site
+order: 2
+---
+{recipe nordic_colonies:site}
+
+1. Place the building site where the door of the building should be.
+2. Right-click it and choose a building. The building rises away from you.
+3. A free citizen becomes the builder and fetches materials from the chests on the land.
+
+If something is missing, it is listed in the **Buildings** tab of the town hall. Press a building there to order the next level. An order cannot be cancelled.
+
+## The buildings
+
+- **Residence**: 2, 4 and 6 beds.
+- **Builder's hut**: one more builder.
+- **Warehouse**: storage, and a courier who empties the work chests and feeds machines.
+- **Forester's hut**: fells trees nearby.
+- **Farm**: harvests and sows wheat. Put wheat seeds in a chest the first time.
+- **Mine**: digs a tunnel from the bottom of the shaft.
+- **Watchtower**: [guards](raids).
+
+Each work building gives work to as many as its level. All chests on the land are storage. The builder only works while you are nearby.

@@ -1,0 +1,24 @@
+---
+title: Bygg og yrker
+icon: nordic_colonies:site
+order: 2
+---
+{recipe nordic_colonies:site}
+
+1. Sett byggeplassen der døra til bygget skal være.
+2. Høyreklikk på den og velg bygg. Bygget reiser seg bort fra deg.
+3. En ledig innbygger blir byggmester og henter materialene fra kistene på landet.
+
+Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der for å bestille neste nivå. En bestilling kan ikke avbrytes.
+
+## Byggene
+
+- **Bolig**: 2, 4 og 6 senger.
+- **Byggmesterhytte**: én byggmester til.
+- **Lagerhus**: lager, og et bud som tømmer arbeidskistene og mater maskiner.
+- **Skogshoggerhytte**: feller trær i nærheten.
+- **Gård**: høster og sår hvete. Legg hvetefrø i en kiste første gang.
+- **Gruve**: graver en gang fra bunnen av sjakta.
+- **Vakttårn**: [vakter](raids).
+
+Hvert arbeidsbygg gir arbeid til like mange som nivået. Alle kister på landet er lager. Byggmesteren arbeider bare mens du er i nærheten.

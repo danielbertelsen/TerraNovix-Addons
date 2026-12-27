@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.5.3
+- Sider i guideboka (punkt 624).
+
 ## 0.5.2
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
 

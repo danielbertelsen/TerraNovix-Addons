@@ -1,5 +1,8 @@
 # Nordic Minecarts
 
+## 0.2.2
+- Sider i guideboka (punkt 624).
+
 ## 0.2.1
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
 

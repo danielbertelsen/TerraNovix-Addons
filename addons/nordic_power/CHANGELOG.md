@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.5.1
+- **Sider i guideboka** (tast P): din første strøm, vannhjul og vindmølle, aksling og girkasse, vannkraftverk, kabler og luftlinjer, trafoer og batteribank, på norsk og engelsk.
+
 ## 0.5.0
 Vannkraftverk og to større generatorer. Alt på 600 o/min, uten girkasse.
 - **Vanninntak** (multiblokk 3×3×2): rista settes mot et vann eller en elv. Vannføringen følger hvor mye vann som står foran den (minst 60 blokker, full ved 300: 0,64 m³/s). Vannet brukes ikke opp.

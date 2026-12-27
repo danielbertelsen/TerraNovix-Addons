@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.3.2
+- Sider i guideboka (punkt 624).
+
 ## 0.3.1
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64. Bålet, ildstedet, klærne, flaskene, bandasjene og urteteen har fått egne teksturer.
 

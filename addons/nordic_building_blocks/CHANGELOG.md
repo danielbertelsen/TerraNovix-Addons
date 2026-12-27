@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.4
+- Side i guideboka (punkt 624).
+
 ## 0.4.3
 - Takene (tretak og teglstein) er tette mot luft (`seal`), så rom under dem holder på varmen.
 

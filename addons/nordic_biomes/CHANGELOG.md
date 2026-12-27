@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.3
+- Side i guideboka (punkt 624).
+
 ## 0.15.2
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
 

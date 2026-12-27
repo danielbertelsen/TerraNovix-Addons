@@ -21,7 +21,9 @@ python tools/video/video.py film lang   --core C:\TerraNovix --promo C:\TerraNov
 - `bilder` tar ett bilde midt i hvert opptak. Se over dem før filmingen.
 - `fps` måler bildefrekvensen i et vanlig spill med samme innstillinger. Tallet står på sluttbildet i den lange videoen. Mål alene, uten andre tester på PC-en.
 - Snø som ligger på sporet stopper toget, så `film` rydder sporet først. Opptakene tas i biter på ca. 20 sekunder, for Godots avi-filer tåler ikke mer enn 4 GB.
-- `film` gir `ut/teaser.mp4` og `ut/lang.mp4`. Filmen er 60 bilder i sekundet uansett hvor fort maskinen tegner. Med `--only navn navn` tas bare de opptakene, og filmen heter `ut/lang-utvalg.mp4`, så den hele ikke blir skrevet over.
+- `film` gir `ut/teaser.mp4` og `ut/lang.mp4`. Filmen er 60 bilder i sekundet uansett hvor fort maskinen tegner. Opptakene går over i hverandre på et halvt sekund (`FADE` i `filmscener.py`).
+- Hvert opptak blir liggende som `ut/lang/navn.mp4`. Med `--only navn navn` filmes bare de, og hele filmen klippes på nytt med dem i. `klipp` klipper på nytt uten å filme.
+- `--fra gammel.mp4` sammen med `--only` henter resten av opptakene ut av en film som er klippet uten overganger. Ta en kopi av filmen først, `film` skriver over `ut/lang.mp4`.
 - `--godot` sier hvor Godot er, hvis den ikke finnes av seg selv. ffmpeg hentes med pip hvis den mangler.
 - Mens den kjører ligger det en `game/override.cfg` i TerraNovix-mappa (bildestørrelsen). Den tas vekk etterpå.
 

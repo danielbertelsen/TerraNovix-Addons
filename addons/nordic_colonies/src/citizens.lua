@@ -155,6 +155,7 @@ local function tick()
   for _, c in pairs(colony.all()) do
     move_in(c)
     local food, gone = nil, {} -- nil: not looked yet, false: nothing to eat
+    local stock -- the chests as clothes.lua read them in this look
     local want, orders = work.wanted(c), false
     local lacking = false
     for _, b in ipairs(c.buildings) do orders, lacking = orders or b.job ~= nil, lacking or b.missing ~= nil end
@@ -213,7 +214,10 @@ local function tick()
           local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
           if needs.climate() and looks[c.id] % 5 == 0 then -- now and then: a coat for one who freezes, a cape for one who is soaked
             for kind, need in pairs({ warmth = needs.COLD, rain = needs.WET }) do
-              if needs.low(ref, need) and clothes.dress(who, kind, chests(c), c.owner) then colony.save(c, i) end
+              if needs.low(ref, need) then
+                stock = stock or chests(c) -- read once in a look, however many freeze
+                if clothes.dress(who, kind, stock, c.owner) then colony.save(c, i) end
+              end
             end
           end
           needs.step(ref, TICK, in_bed and (night or needs.low(ref, needs.REST)), clothes.wearing(who))
@@ -227,8 +231,11 @@ local function tick()
               if (n.x - food.at.x) ^ 2 + (n.y - food.at.y) ^ 2 + (n.z - food.at.z) ^ 2 < 6.25 or l.hungry > EAT_ANYWAY then
                 l.hungry = 0
                 local got = tnx.containers.extract(food.x, food.y, food.z, food.item, 1, { as = "player:" .. c.owner }) -- the land is guarded: they take as the owner
-                if got and got.ok and got.moved == 1 then tnx.needs.add(ref, needs.HUNGER, food.food) end
-                food = nil -- the next one looks again: that may have been the last piece
+                if got and got.ok and got.moved == 1 then
+                  tnx.needs.add(ref, needs.HUNGER, food.food)
+                else
+                  food = nil -- that chest is out of it: the next one looks again (not after every bite: the food may lie in the last chest)
+                end
                 state, l.hungry = "out", 0
               end
               who.starved = nil

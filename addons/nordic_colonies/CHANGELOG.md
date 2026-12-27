@@ -1,5 +1,9 @@
 # Endringer
 
+## 0.9.1
+- Lange stopp i store kolonier er borte: hver innbygger som frøs eller var våt, lette etter klær i alle kistene hvert tiende sekund (200 innbyggere og 300 kister ga ett bilde på ett til to sekunder). Nå leses kistene høyst én gang per runde.
+- Matletingen gjentas bare når en kiste går tom, ikke etter hver matbit.
+
 ## 0.9.0
 - Store kolonier lagres: kolonien lagres for seg og innbyggerne i biter på 16, så 200 innbyggere får plass (før ble en koloni over ca. 120 innbyggere ikke lagret i det hele tatt).
 - Går en lagring ikke, får eieren beskjed, og det står som ERROR i loggen.

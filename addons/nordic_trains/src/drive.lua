@@ -174,9 +174,12 @@ local function run(id, t)
   -- Punkt 676: toget brøyter to sekunder foran seg. Bare det nye siden forrige runde leses; fra start og ny rute hele stykket.
   local nose = at + t.dir * (t.ahead - 1)
   local stop = math.max(0, math.min(r.length, nose + t.dir * (want * 2 + 7)))
+  local function at_route(d) return tnx.paths.at(r.path, d) end
+  -- Rett foran nesa leses hver runde: snø som har falt eller blitt lagt der siden sist, skal ikke stoppe toget.
+  W.plow(at_route, math.max(0, math.min(r.length, nose)), math.max(0, math.min(r.length, nose + t.dir * (v + 5))), R.RIDE, math.huge)
   local from = v > 0.05 and t.plowed == r and t.plowed_to or math.max(0, math.min(r.length, nose))
   if t.dir * (stop - from) > 0 then
-    W.plow(function(d) return tnx.paths.at(r.path, d) end, from, stop, R.RIDE, v + 4 - t.dir * (from - nose))
+    W.plow(at_route, from, stop, R.RIDE, v + 4 - t.dir * (from - nose))
     t.plowed, t.plowed_to = r, stop
   end
   tnx.subgrids.follow(id, r.path, { at = at, stop_at = at + t.dir * free, reverse = t.dir < 0, keep_facing = true,
@@ -220,6 +223,11 @@ end)
 tnx.on("subgrid_path_blocked", function(e)
   local t = trains[e.id]
   if not t then return end
+  if e.block and W.snow(e.block) and e.at then -- snø stopper aldri toget for godt: blokka tas bort, og pådraget står
+    tnx.world.set_block(e.at.x, e.at.y, e.at.z, "base:air")
+    t.plowed = nil
+    return
+  end
   t.notch = 0
   show(t, 0, "blocked")
 end)

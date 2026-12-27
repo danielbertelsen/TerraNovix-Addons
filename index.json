@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T02:31:08Z",
+  "generated": "2026-12-27T02:58:48Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -724,9 +724,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 82199,
+      "size": 82427,
       "url": "releases/nordic_trains/nordic_trains-0.9.4.zip",
-      "sha256": "28b3924da5dd267ba7f67bc198f228ab9213c87c8a1d72aff733ab86d86785fe",
+      "sha256": "8bf12f8c2c787668d793b5e6ec8ff23c315f39091f5043f41747c62296adfc08",
       "validated_api": "1.245",
       "versions": [
         "0.1.0",

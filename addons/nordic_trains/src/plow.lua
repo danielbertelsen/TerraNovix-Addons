@@ -5,7 +5,7 @@ local HALF = 3           -- blokker til siden for sporet
 local EVERY = 0.1        -- sekunder mellom hver runde
 local SPREAD = 15        -- køen tømmes over omtrent så mange runder, minst LEAST blokker per runde
 local LEAST = 4
-local queue, first, queued = {}, 1, {} -- blokkene som venter, i den rekkefølgen toget når dem
+local queue, first, last, queued = {}, 1, 0, {} -- blokkene som venter, i den rekkefølgen toget når dem
 local running = false
 local P = {}
 
@@ -40,7 +40,8 @@ function P.plow(at, from, to, lift, near)
           clear(q)
         elseif not queued[q.key] then
           queued[q.key] = true
-          queue[#queue + 1] = q
+          last = last + 1 -- `#queue` gjelder ikke når plassene foran er tømt
+          queue[last] = q
         end
       end
     end
@@ -54,14 +55,14 @@ end
 
 tnx.on("timer", function(e)
   if e.name ~= "plow" then return end
-  for _ = 1, math.max(LEAST, math.ceil((#queue - first + 1) / SPREAD)) do
+  for _ = 1, math.max(LEAST, math.ceil((last - first + 1) / SPREAD)) do
     local q = queue[first]
     if not q then break end
     queue[first], first = nil, first + 1
     clear(q)
   end
   if not queue[first] then
-    queue, first, running = {}, 1, false
+    queue, first, last, running = {}, 1, 0, false
     tnx.timers.cancel("plow")
   end
 end)

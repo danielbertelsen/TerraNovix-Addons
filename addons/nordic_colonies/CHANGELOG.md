@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.2
+- Byggene med bjørketrapper finnes også med Nordic Biomes: Biomes slår av bjørka i basen, så byggene bruker da bjørka i Biomes. Før ble de utelatt med en advarsel ved start.
+
 ## 0.9.1
 - Lange stopp i store kolonier er borte: hver innbygger som frøs eller var våt, lette etter klær i alle kistene hvert tiende sekund (200 innbyggere og 300 kister ga ett bilde på ett til to sekunder). Nå leses kistene høyst én gang per runde.
 - Matletingen gjentas bare når en kiste går tom, ikke etter hver matbit.

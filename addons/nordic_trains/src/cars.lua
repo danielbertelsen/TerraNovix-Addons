@@ -153,23 +153,17 @@ local function place_car(e, length)
     -- Blokkene forsvinner i neste tikk: vogna settes ut rett etter.
     return tnx.timers.after(0.2, "force_place", { player = e.player, item = e.item, x = e.x, y = e.y, z = e.z, length = length })
   end
-  -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor settes vogna alltid ut med nesa mot +x,
-  -- der det er luft (på sporet eller over det), og flyttes rett på skinnene i neste steg (finish).
-  local x, z, r = math.floor(a.x), math.floor(a.z), nil
-  local y = math.floor(a.y + rails.RIDE)
-  for _, up in ipairs({ 0, 1, 2, 6, 12, 18, 24, 30 }) do -- først like over sporet: i en tunnel er det ikke plass høyere oppe
-    r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y + up, z, 0, CAR)
-    if r.ok then
-      y = y + up
-      break
-    end
-  end
+  -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor lages vogna alltid med nesa mot +x og
+  -- flyttes rett på skinnene i neste steg (finish). Der den lages, trenger den ikke ha plass (`overlap`): i en tunnel eller en
+  -- bratt skråning har den det bare langs sporet, og det er alt sjekket over.
+  local x, y, z = math.floor(a.x), math.floor(a.y + rails.RIDE), math.floor(a.z)
+  local r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, 0, CAR, true)
   if not r.ok then return say(e.player, "car.blocked") end
   local axle = B.AXLE[length]
   local set = { length = length, waiting = 3, bogies = {}, x = a.x, y = a.y + rails.RIDE, z = a.z, yaw = math.deg(math.atan(-dz, dx)) }
   setups[r.id], part_of[r.id] = set, r.id
   for i, d in ipairs({ axle, -axle }) do
-    local b = tnx.subgrids.spawn(BOGIE, x + d, y, z, 0, BOGIE)
+    local b = tnx.subgrids.spawn(BOGIE, x + d, y, z, 0, BOGIE, true)
     if b.ok then set.bogies[i], part_of[b.id] = b.id, r.id else set.waiting = set.waiting - 1 end
   end
   tnx.inventory.take(e.player, e.item, 1)

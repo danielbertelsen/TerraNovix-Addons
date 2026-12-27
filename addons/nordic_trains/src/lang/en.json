@@ -20,7 +20,7 @@
   "block.nordic_trains.fluid_hatch": "Fluid Hatch",
   "block.nordic_trains.station": "Station Sign",
   "block.nordic_trains.train_computer": "Train Computer",
-  "nordic_trains.car.blocked_force": "No room for the wagon: {count} blocks are in the way, one at {x}, {y}, {z}. Click again to force it in and remove them.",
+  "nordic_trains.car.blocked_force": "No room for the wagon (blocks in the way: {count}, one at {x}, {y}, {z}). Click again to force it in and remove them.",
   "nordic_trains.car.force_container": "Cannot force the wagon in: a chest or furnace with contents stands at {x}, {y}, {z}.",
   "nordic_trains.car.force_protected": "Cannot force the wagon in: the block at {x}, {y}, {z} cannot be removed.",
   "nordic_trains.station.title": "Station",

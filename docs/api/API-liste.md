@@ -815,7 +815,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`blocks`](#blocks), [
 | `tnx.subgrids.set_hit_vehicles(id, on)` | K | world.edit |
 | `tnx.subgrids.set_joint(id, coupler, { min, max, limits, spring, damping, rest, break_force, speed, rpm, accel, to, free, push, max_torque, drive })` | K |  |
 | `tnx.subgrids.set_velocity(id, { x, y, z, yaw, pitch, roll })` | K |  |
-| `tnx.subgrids.spawn(structure, x, y, z [, yaw [, tag]])` | K | world.edit |
+| `tnx.subgrids.spawn(structure, x, y, z [, yaw [, tag [, overlap]]])` | K | world.edit |
 | `tnx.subgrids.spin(id, { axis, at, speed, rpm, accel, to, free, spring, damping, rest, min, max, limits, push, max_torque, drive } \| false)` | K |  |
 | `tnx.subgrids.stop(id)` | K | world.edit |
 | `tnx.subgrids.stops(x, y, z)` | K |  |

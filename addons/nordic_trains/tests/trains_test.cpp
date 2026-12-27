@@ -388,6 +388,28 @@ static void test_force(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// A wagon goes into a north-south tunnel under a high mountain: there is room for it only along the track.
+static void test_tunnel(const char *src) {
+	Game t(src);
+	CHECK(t.lay(0.5, -39.5, 0.5, 39.5));
+	for (int z = -20; z <= 20; z++)
+		for (int x = -8; x <= 8; x++)
+			for (int y = 11; y < 51; y++)
+				if (x < -2 || x > 2 || y >= 18) t.access->set_block({ x, y, z, 0 }, "base:stone");
+	t.run(0.2);
+	t.stand(1, 11, 4);
+	t.use("frame_15", 0, 1);
+	t.run(1);
+	const std::vector<int> cars = t.cars();
+	CHECK_MSG(cars.size() == 1, all(t.said));
+	if (cars.size() != 1) return;
+	CHECK_MSG(near(t.g(cars[0]).pose.x, 0.5, 0.1) && t.g(cars[0]).pose.y < 13, std::to_string(t.g(cars[0]).pose.x) + " " + std::to_string(t.g(cars[0]).pose.y));
+	int bogies = 0;
+	for (const SubgridCoupler &c : t.g(cars[0]).couplers) bogies += c.kind == "bogie" && c.other;
+	CHECK_MSG(bogies == 2, std::to_string(bogies));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 static void test_snowfall(const char *src) {
 	Game t(src);
 	CHECK(t.lay(-60.5, 0.5, 20.5, 0.5));
@@ -1004,7 +1026,7 @@ int main(int argc, char **argv) {
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
-	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src);
+	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src), test_tunnel(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	return failures ? 1 : 0;
 }

@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.9.3
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.9.2
 - **Rettet:** du kunne ikke spise med H når Nordic Animals var på, fordi grynt-tasten til reinen også var H og tok trykket. Reinen grynter nå med Y (kan endres under Kontroller).
 

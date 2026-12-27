@@ -12,7 +12,8 @@ def tex(mappe, navn, bunn, tegn):
     im = Image.new("RGBA", (16, 16), bunn)
     tegn(ImageDraw.Draw(im))
     (R / mappe).mkdir(parents=True, exist_ok=True)
-    im.save(R / mappe / f"{navn}.png")
+    if not (R / mappe / f"{navn}.png").exists():  # ferdige teksturer skrives ikke over
+        im.save(R / mappe / f"{navn}.png")
 
 
 def bord(mork, skjoter=()):

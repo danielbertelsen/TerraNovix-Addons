@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.9.5
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.9.4
 - **Toget brøyter snø:** snølag og snøblokker tas bort foran toget, inntil 3 blokker fra midten av sporet og 2 blokker opp, så sporet ligger brøytet bak det. Blokkene tas litt om gangen, så det ikke gir hakk. Snøblokker du selv har satt der, forsvinner også.
 - **Rettet:** dype snøfall stoppet toget, og snø på sporet hindret deg i å sette ned en vogn.

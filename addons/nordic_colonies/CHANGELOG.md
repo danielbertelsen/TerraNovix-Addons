@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.3
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64. Rådhuset, byggeplassen, ullkofta og regnslaget har fått egne teksturer.
+
 ## 0.9.2
 - Byggene med bjørketrapper finnes også med Nordic Biomes: Biomes slår av bjørka i basen, så byggene bruker da bjørka i Biomes. Før ble de utelatt med en advarsel ved start.
 

@@ -1,5 +1,8 @@
 # Nordic Minecarts
 
+## 0.2.1
+- **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
+
 ## 0.2.0
 - Bruker kurveverktøyet fra core 0.81 (punkt 523): skinneleggeren legger endene midt i blokka (`center`), musehjulet endrer buradius (`radius` 3–32, standard 8) og en ende midt på en skinne lager en sporveksel (`split`).
 - Skjøter og sporveksler: i enden av en bane spør vogna core (`curves.at_point`) og fortsetter på skinnen som peker videre i kjøreretningen. Ved en sporveksel bestemmer sporvekselnøkkelen (ny) om den tar rett fram eller avgrening; valget lagres per blokk.

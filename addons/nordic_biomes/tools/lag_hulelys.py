@@ -89,7 +89,8 @@ def dump(p, data):
 
 
 for name, draw, sub in (("glow_mushroom", mushrooms, "plants"), ("glow_lichen", lichen, "plants"), ("cave_crystal", crystal, "blocks")):
-    tile(draw).save(SRC / "textures" / "nordic_biomes" / sub / (name + ".png"))
+    p = SRC / "textures" / "nordic_biomes" / sub / (name + ".png")
+    if not p.exists(): tile(draw).save(p)  # ferdige teksturer skrives ikke over
 
 ids = {M + b[0] for b in BLOCKS}
 bj = load("blocks.json")

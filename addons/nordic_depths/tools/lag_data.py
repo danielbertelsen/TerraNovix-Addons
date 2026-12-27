@@ -80,7 +80,8 @@ def texture(name, base, spread, extra=None):
     if extra:
         extra(im, rnd)
     os.makedirs(os.path.join(SRC, "textures", "nordic_depths"), exist_ok=True)
-    im.save(os.path.join(SRC, "textures", "nordic_depths", name + ".png"))
+    p = os.path.join(SRC, "textures", "nordic_depths", name + ".png")
+    if not os.path.exists(p): im.save(p)  # ferdige teksturer skrives ikke over
 
 
 def cracks(color, n):

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T20:40:39Z",
+  "generated": "2026-12-27T21:45:32Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -345,7 +345,7 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey and beeswax, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
       "requires": [
@@ -369,9 +369,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 165377,
-      "url": "releases/nordic_farming/nordic_farming-0.2.5.zip",
-      "sha256": "63e1bb63a9e1cb46796ba7e5c2eb8759f9a42766eab5a936002317d74f865ce8",
+      "size": 565211,
+      "url": "releases/nordic_farming/nordic_farming-0.2.6.zip",
+      "sha256": "e302f64a6732d7aef20f28581c64ff5c11a0eeb9ad7d722c27503c80454ced8a",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -383,7 +383,8 @@
         "0.2.2",
         "0.2.3",
         "0.2.4",
-        "0.2.5"
+        "0.2.5",
+        "0.2.6"
       ]
     },
     {
@@ -442,7 +443,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
       "api": "1.193",
       "requires": [
@@ -463,16 +464,17 @@
         "players.move",
         "data.store"
       ],
-      "size": 42605,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.2.zip",
-      "sha256": "ffe34834a4801b2b01cfaa37d2d278c4b4ba844d13afe9458a2808c2561db0d6",
+      "size": 46235,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.3.zip",
+      "sha256": "32dbb59625eada2065bc125240c806cf65a7d42872afd85ce4ca680c104d6ea0",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
         "0.1.1",
         "0.2.0",
         "0.2.1",
-        "0.2.2"
+        "0.2.2",
+        "0.2.3"
       ]
     },
     {
@@ -625,7 +627,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.16.2",
+      "version": "0.16.3",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
       "api": "1.170",
       "requires": [],
@@ -643,9 +645,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 209283,
-      "url": "releases/nordic_smithing/nordic_smithing-0.16.2.zip",
-      "sha256": "a78beabcdda2169e2300ce0572d55cf4247164acbe36a094db48c36427cc24ca",
+      "size": 249706,
+      "url": "releases/nordic_smithing/nordic_smithing-0.16.3.zip",
+      "sha256": "52f3160c93e3200c40b2bac5498e027b4080886ddad876b6922bd81392516fa9",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -666,7 +668,8 @@
         "0.15.1",
         "0.16.0",
         "0.16.1",
-        "0.16.2"
+        "0.16.2",
+        "0.16.3"
       ]
     },
     {
@@ -719,7 +722,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -763,9 +766,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 278729,
-      "url": "releases/nordic_trains/nordic_trains-0.10.1.zip",
-      "sha256": "e61c883e7796f752afb653a19043013d433083972731a9cd9a1b269271c9b363",
+      "size": 279722,
+      "url": "releases/nordic_trains/nordic_trains-0.10.2.zip",
+      "sha256": "e52151aca31977ce83777a16873c672723c3d72cd0b9e899fc1eccaa731e017b",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -784,7 +787,8 @@
         "0.9.4",
         "0.9.5",
         "0.10.0",
-        "0.10.1"
+        "0.10.1",
+        "0.10.2"
       ]
     },
     {

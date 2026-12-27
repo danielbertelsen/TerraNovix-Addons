@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.6
+- **Nye teksturer:** plassholderne for fargestoff, frø, fisk, mat, avlinger og de 13 vekstene i tre trinn er byttet med ferdige teksturer i 64×64.
+
 ## 0.2.5
 - Sider i guideboka (punkt 624).
 

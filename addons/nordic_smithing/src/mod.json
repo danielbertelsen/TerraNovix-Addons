@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_smithing",
   "name": "Nordic Smithing",
-  "version": "0.16.2",
+  "version": "0.16.3",
   "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
   "category": "machines",
   "api": "1.170",

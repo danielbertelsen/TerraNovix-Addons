@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.16.3
+- **Nye teksturer:** rustningen i bronse og stål har fått egne ikoner (før bare en farge).
+
 ## 0.16.2
 - **Sider i guideboka** (tast P): smelteverket, støping, legeringer, verktøy og rustning, på norsk og engelsk.
 

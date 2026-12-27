@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.10.2
+- **Ny tekstur:** baksiden av lyssignalet.
+
 ## 0.10.1
 - **Toghjelp i guideboka** (tast P): hvordan du lager ditt første tog, spor og sporveksler, vogner, kjøring, strøm, signaler og lasting, på norsk og engelsk.
 

@@ -1,4 +1,5 @@
 -- Sporet er 3 blokker bredt: pukk, sviller og to skinner i et tverrsnitt motoren trekker langs kurven.
+local P = require("plow")
 local M = "nordic_trains:"
 local C = M .. "trains"
 local RAIL = "#9aa0a8"
@@ -61,29 +62,6 @@ tnx.on("before_curve_place", function(e)
   end
 end)
 
-local function snow(b) return b == "base:snow" or b:find("snow_layer", 1, true) ~= nil end
-
--- Tar bort snøen (snølag og snøblokker) i toghøyde nær sporet, fra avstanden `from` til `to` (`from` kan være størst).
--- `at(d)` gir punkt og retning i avstanden d, og `lift` er hvor høyt over sporet det punktet ligger (ruta til et tog går i RIDE).
-function R.plow(at, from, to, lift)
-  local seen, dir = {}, to < from and -1 or 1
-  for d = from, to, 0.5 * dir do
-    local p = at(d)
-    local low = math.ceil(p.y - lift - 0.05)
-    for u = -3, 3, 0.5 do
-      local x, z = math.floor(p.x - p.dz * u), math.floor(p.z + p.dx * u)
-      for y = low, low + 1 do
-        local key = x .. " " .. y .. " " .. z
-        if not seen[key] then
-          seen[key] = true
-          local b = tnx.world.get_block(x, y, z)
-          if b and snow(b) then tnx.world.set_block(x, y, z, "base:air") end
-        end
-      end
-    end
-  end
-end
-
 -- Den første blokka som står for nær sporet mellom `from` og `to` (langs kurven): innen `half` blokker til siden og fra
 -- blokk `low` til 5 over sporet. Gir { x, y, z } eller nil.
 function R.in_the_way(id, from, to, half, low)
@@ -93,7 +71,7 @@ function R.in_the_way(id, from, to, half, low)
       for h = low, 5 do
         local x, y, z = math.floor(p.x - p.dz * u), math.floor(p.y + 0.01) + h, math.floor(p.z + p.dx * u)
         local b = tnx.world.get_block(x, y, z)
-        if b and b ~= "base:air" and not snow(b) then return { x = x, y = y, z = z } end
+        if b and b ~= "base:air" and not P.snow(b) then return { x = x, y = y, z = z } end
       end
     end
   end

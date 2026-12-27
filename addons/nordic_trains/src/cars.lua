@@ -1,5 +1,6 @@
 -- Vognene: ett subgrid for vogna og ett for hver boggi. Boggiene er koblet til vogna på samme bane, så de dreier for seg selv.
 local rails = require("rails")
+local W = require("plow")
 local B = require("blocks")
 local Route = require("route")
 local M = "nordic_trains:"
@@ -117,7 +118,7 @@ local function place_car(e, length)
   end
   local sign = nose_sign(e, curve)
   local dx, dz = a.dx * sign, a.dz * sign
-  rails.plow(function(d) return tnx.curves.at(curve.id, d) end, math.max(0, s - length / 2), math.min(len, s + length / 2), 0)
+  W.plow(function(d) return tnx.curves.at(curve.id, d) end, math.max(0, s - length / 2), math.min(len, s + length / 2), 0, 0)
   if rails.in_the_way(curve.id, s - length / 2, s + length / 2, 2, 0) then return say(e.player, "car.blocked") end
   -- `spawn` dreier blokkene i malen, ikke kjøretøyet, og nesa må være lokal +x. Derfor settes vogna alltid ut med nesa mot +x,
   -- der det er luft (på sporet eller over det), og flyttes rett på skinnene i neste steg (finish).

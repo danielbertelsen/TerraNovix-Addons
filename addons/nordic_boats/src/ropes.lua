@@ -121,11 +121,10 @@ function S.moored(id, g)
 end
 
 -- Den som slepes, legger seg etter tauet: enden tauet sitter i, peker mot den andre båten.
-local function follow(id, hitch, p, q)
-  local g = S.get(id)
-  if not g or not g.body or D.driven[id] or S.moored(id) then return end
+local function follow(g, kind, hitch, p, q)
+  local id = g.id
+  if not g.body or D.driven[id] or S.moored(id) then return end
   local want = math.deg(math.atan(-(q.z - p.z), q.x - p.x))
-  local _, kind = S.get(id)
   local bow = math.rad(kind.heading or 0)
   if (hitch.x - g.pivot.x) * math.cos(bow) < (hitch.z - g.pivot.z) * math.sin(bow) then want = want + 180 end
   local off = (want - math.deg(S.bow(g)) + 180) % 360 - 180
@@ -142,8 +141,8 @@ local function circles(g)
   for i = -1, 1 do out[i + 2] = { x = g.x + math.cos(yaw) * reach * i, z = g.z - math.sin(yaw) * reach * i } end
   return out
 end
-local function fend(id, other)
-  local g, o = S.get(id), S.get(other)
+local function fend(g, o)
+  local id = g.id
   if not g.body or S.moored(id) then return end
   local mine, theirs, best, ux, uz = circles(g), circles(o), math.huge, 0, 0
   for _, p in ipairs(mine) do
@@ -161,7 +160,10 @@ end
 tnx.on("tick", function()
   for i = #ropes, 1, -1 do
     local r = ropes[i]
-    if not S.get(r.a) or r.b and not S.get(r.b) then
+    local a, kind_a = S.get(r.a)
+    local b, kind_b
+    if r.b then b, kind_b = S.get(r.b) end
+    if not a or r.b and not b then
       untie(r)
     else
       local p, q = ends(r)
@@ -171,15 +173,15 @@ tnx.on("tick", function()
         else
           local gap, lead = apart(p, q), D.driven[r.a] or not D.driven[r.b]
           if gap > r.length - 0.3 then
-            if lead then follow(r.b, r.pb, q, p) else follow(r.a, r.pa, p, q) end
+            if lead then follow(b, kind_b, r.pb, q, p) else follow(a, kind_a, r.pa, p, q) end
           elseif lead then
-            fend(r.b, r.a)
+            fend(b, a)
           else
-            fend(r.a, r.b)
+            fend(a, b)
           end
           draw(r, p, q)
         end
-      elseif not drawn[r.n] or tnx.subgrids.get(r.a).body then
+      elseif not drawn[r.n] or a.body then
         draw(r, p, q)
       end
     end

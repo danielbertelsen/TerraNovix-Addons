@@ -84,7 +84,6 @@ local function blocked(g, ux, uz, far, land, draft)
   local mine, wide = reach(g, ux, uz), reach(g, -uz, ux)
   for _, o in ipairs(tnx.subgrids.list()) do
     if o.id ~= g.id and (o.frame or 0) == (g.frame or 0) and math.abs(o.x - g.x) + math.abs(o.z - g.z) < 120 and math.abs(o.y - g.y) < 8 then
-      o = tnx.subgrids.get(o.id)
       local dx, dz = o.x - g.x, o.z - g.z
       if dx * ux + dz * uz > 0 and not touches(g, o, dx, dz) then
         for i = 1, math.ceil(far / 2) do
@@ -204,8 +203,8 @@ function S.pilot(id, t, g, kind, k, afloat)
   end
 end
 
-local function start(id)
-  D.driven[id] = { player = 0, auto = true, motor = true, notch = 0, ticks = 0, boxes = {}, engines = {} }
+local function start(id, delay)
+  D.driven[id] = { player = 0, auto = true, motor = true, notch = 0, ticks = 0, delay = delay, boxes = {}, engines = {} }
   D.engines(id, D.driven[id])
 end
 
@@ -303,11 +302,15 @@ tnx.on("block_changed", function(e)
 end)
 
 tnx.on("world_started", function()
+  local n = 0
   for _, k in ipairs(tnx.data.keys()) do
     local id = tonumber(k:match("^auto:(%d+)$"))
     if id and S.get(id) then
       plans[id] = tnx.data.get(k)
-      if plans[id].on then start(id) end
+      if plans[id].on then
+        start(id, n * 2 % 20) -- veiing, skanning og strekninger havner i hver sin tick
+        n = n + 1
+      end
     elseif id then
       tnx.data.remove(k)
       tnx.chunks.release("boat" .. id)

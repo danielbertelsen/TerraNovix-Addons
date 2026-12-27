@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T20:40:39Z",
+  "generated": "2026-12-27T21:56:33Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -46,7 +46,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.3",
+      "version": "0.15.4",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -70,9 +70,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1064752,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.3.zip",
-      "sha256": "3a8dd7cf1a1abb09cdac17ad3067fed9dfc2cfb5e294b0acf39b74032f09b677",
+      "size": 1058220,
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.4.zip",
+      "sha256": "2debd294574ed0d09fdb088086fdcc46c493b94cae7e13a0e645c940092b9bd9",
       "validated_api": "1.253",
       "versions": [
         "0.3.7",
@@ -95,7 +95,8 @@
         "0.15.0",
         "0.15.1",
         "0.15.2",
-        "0.15.3"
+        "0.15.3",
+        "0.15.4"
       ]
     },
     {
@@ -263,7 +264,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.9.4",
+      "version": "0.9.5",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -294,9 +295,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 78644,
-      "url": "releases/nordic_colonies/nordic_colonies-0.9.4.zip",
-      "sha256": "d020cb88a2c90b4f1ee60ae68b3a88d2f1d0700cd708168ce579cd23db189f77",
+      "size": 143713,
+      "url": "releases/nordic_colonies/nordic_colonies-0.9.5.zip",
+      "sha256": "91b9ed5c30a8c7e30c819365797b31c94919e344cb44aa62911970fc26f9fc89",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -311,7 +312,8 @@
         "0.9.1",
         "0.9.2",
         "0.9.3",
-        "0.9.4"
+        "0.9.4",
+        "0.9.5"
       ]
     },
     {
@@ -345,7 +347,7 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey and beeswax, breads, porridge, soups, stews, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
       "requires": [
@@ -369,9 +371,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 165377,
-      "url": "releases/nordic_farming/nordic_farming-0.2.5.zip",
-      "sha256": "63e1bb63a9e1cb46796ba7e5c2eb8759f9a42766eab5a936002317d74f865ce8",
+      "size": 565211,
+      "url": "releases/nordic_farming/nordic_farming-0.2.6.zip",
+      "sha256": "e302f64a6732d7aef20f28581c64ff5c11a0eeb9ad7d722c27503c80454ced8a",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -383,7 +385,8 @@
         "0.2.2",
         "0.2.3",
         "0.2.4",
-        "0.2.5"
+        "0.2.5",
+        "0.2.6"
       ]
     },
     {
@@ -442,7 +445,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
       "api": "1.193",
       "requires": [
@@ -463,16 +466,17 @@
         "players.move",
         "data.store"
       ],
-      "size": 42605,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.2.zip",
-      "sha256": "ffe34834a4801b2b01cfaa37d2d278c4b4ba844d13afe9458a2808c2561db0d6",
+      "size": 46235,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.3.zip",
+      "sha256": "32dbb59625eada2065bc125240c806cf65a7d42872afd85ce4ca680c104d6ea0",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
         "0.1.1",
         "0.2.0",
         "0.2.1",
-        "0.2.2"
+        "0.2.2",
+        "0.2.3"
       ]
     },
     {
@@ -514,7 +518,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "description": "Water wheels, windmills, hydro power, gearboxes, generators, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
@@ -565,9 +569,9 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1594666,
-      "url": "releases/nordic_power/nordic_power-0.5.1.zip",
-      "sha256": "7ec605c35d51b5d1bd7bd3b92b0efdc65b0394a5d578535e2b5e007a4f86fb76",
+      "size": 1687461,
+      "url": "releases/nordic_power/nordic_power-0.5.2.zip",
+      "sha256": "f9d463f2d1738d0d52583ddd125279a786baae87abea34d95aa9d58a24869a56",
       "validated_api": "1.253",
       "versions": [
         "0.2.4",
@@ -579,7 +583,8 @@
         "0.3.3",
         "0.4.0",
         "0.5.0",
-        "0.5.1"
+        "0.5.1",
+        "0.5.2"
       ]
     },
     {
@@ -625,7 +630,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.16.2",
+      "version": "0.16.3",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
       "api": "1.170",
       "requires": [],
@@ -643,9 +648,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 209283,
-      "url": "releases/nordic_smithing/nordic_smithing-0.16.2.zip",
-      "sha256": "a78beabcdda2169e2300ce0572d55cf4247164acbe36a094db48c36427cc24ca",
+      "size": 249706,
+      "url": "releases/nordic_smithing/nordic_smithing-0.16.3.zip",
+      "sha256": "52f3160c93e3200c40b2bac5498e027b4080886ddad876b6922bd81392516fa9",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -666,7 +671,8 @@
         "0.15.1",
         "0.16.0",
         "0.16.1",
-        "0.16.2"
+        "0.16.2",
+        "0.16.3"
       ]
     },
     {
@@ -719,7 +725,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -763,9 +769,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 278729,
-      "url": "releases/nordic_trains/nordic_trains-0.10.1.zip",
-      "sha256": "e61c883e7796f752afb653a19043013d433083972731a9cd9a1b269271c9b363",
+      "size": 279722,
+      "url": "releases/nordic_trains/nordic_trains-0.10.2.zip",
+      "sha256": "e52151aca31977ce83777a16873c672723c3d72cd0b9e899fc1eccaa731e017b",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -784,7 +790,8 @@
         "0.9.4",
         "0.9.5",
         "0.10.0",
-        "0.10.1"
+        "0.10.1",
+        "0.10.2"
       ]
     },
     {

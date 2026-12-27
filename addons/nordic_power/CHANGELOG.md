@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.5.2
+- **Nye teksturer:** maskinarket, vannhjul, vindmølle, batterier, inntak, rør, turbin og generator har fått ferdige teksturer.
+
 ## 0.5.1
 - **Sider i guideboka** (tast P): din første strøm, vannhjul og vindmølle, aksling og girkasse, vannkraftverk, kabler og luftlinjer, trafoer og batteribank, på norsk og engelsk.
 

@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.5
+- **Nye teksturer:** røveren, bueskytteren og trollet har fått egne drakter i stedet for jegerens, handelsmannens og smedens.
+
 ## 0.9.4
 - Sider i guideboka (punkt 624).
 

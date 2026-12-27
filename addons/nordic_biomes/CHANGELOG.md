@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.4
+- **Nye teksturer:** vinterkvistene til or, osp, rogn, vier, lerk og hassel.
+
 ## 0.15.3
 - Side i guideboka (punkt 624).
 

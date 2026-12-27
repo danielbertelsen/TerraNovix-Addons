@@ -34,6 +34,7 @@
     },
     {
       "id": "nordic_smithing:bronze_helmet",
+      "texture": "nordic_smithing:bronze_helmet",
       "category": "combat",
       "color": "#d9a05a",
       "icon": "generic",
@@ -47,6 +48,7 @@
     },
     {
       "id": "nordic_smithing:bronze_chestplate",
+      "texture": "nordic_smithing:bronze_chestplate",
       "category": "combat",
       "color": "#d9a05a",
       "icon": "generic",
@@ -60,6 +62,7 @@
     },
     {
       "id": "nordic_smithing:bronze_leggings",
+      "texture": "nordic_smithing:bronze_leggings",
       "category": "combat",
       "color": "#d9a05a",
       "icon": "generic",
@@ -73,6 +76,7 @@
     },
     {
       "id": "nordic_smithing:bronze_boots",
+      "texture": "nordic_smithing:bronze_boots",
       "category": "combat",
       "color": "#d9a05a",
       "icon": "generic",
@@ -90,6 +94,7 @@
     },
     {
       "id": "nordic_smithing:steel_helmet",
+      "texture": "nordic_smithing:steel_helmet",
       "category": "combat",
       "color": "#c4ccd6",
       "icon": "generic",
@@ -103,6 +108,7 @@
     },
     {
       "id": "nordic_smithing:steel_chestplate",
+      "texture": "nordic_smithing:steel_chestplate",
       "category": "combat",
       "color": "#c4ccd6",
       "icon": "generic",
@@ -116,6 +122,7 @@
     },
     {
       "id": "nordic_smithing:steel_leggings",
+      "texture": "nordic_smithing:steel_leggings",
       "category": "combat",
       "color": "#c4ccd6",
       "icon": "generic",
@@ -129,6 +136,7 @@
     },
     {
       "id": "nordic_smithing:steel_boots",
+      "texture": "nordic_smithing:steel_boots",
       "category": "combat",
       "color": "#c4ccd6",
       "icon": "generic",

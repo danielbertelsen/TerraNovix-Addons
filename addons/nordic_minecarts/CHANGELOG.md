@@ -1,5 +1,8 @@
 # Nordic Minecarts
 
+## 0.2.3
+- **Ny tekstur:** ikonet for sporvekselnøkkelen.
+
 ## 0.2.2
 - Sider i guideboka (punkt 624).
 

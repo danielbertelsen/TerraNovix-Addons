@@ -86,11 +86,32 @@ def shot(name, world, seconds, start, end, at, at_to=None, **more):
 VIEW = ([4647, 192, 1544], [4640, 192, 1541], [4555, 189.5, 1505])
 SUMMER, AUTUMN, WINTER = 150, 250, 350
 N = "nordic_animals:"
+FADE = 0.5  # sekunder to opptak går over i hverandre når de klippes
 
 
-def seasons(seconds, **more):
-    return [shot(n, "promo", seconds, *VIEW, fov=48, day=d, hour=h, **more) for n, d, h in
-            (("var", 50, 10), ("sommer", SUMMER, 13), ("host", AUTUMN, 16.6), ("vinter", WINTER, 13))]
+# Toget går i skyttel mellom to stasjoner uten å snu: den ene veien går lokomotivet først, den andre rygger det. Derfor begynner hvert
+# opptak der toget kan sees, på turen med lokomotivet først. Turen er målt: (sekunder etter avgang, x, z). Etter 19 s rygger det tilbake.
+TRIP = [(0.5, 4587.3, 1454.5), (2, 4585.4, 1456.4), (3, 4583.2, 1458.6), (4, 4580.2, 1461.5), (5, 4576.7, 1465.3), (6, 4573.1, 1470.3), (7, 4570.1, 1476.9),
+        (8, 4568.7, 1485), (9, 4568.5, 1494.2), (10, 4568.5, 1504.3), (11, 4568.5, 1514.3), (12, 4568.5, 1522.3), (13, 4568.5, 1528.4), (14, 4568.5, 1532.6)]
+
+
+def forward(t):
+    """Stedet toget er `t` sekunder etter avgang, som «until»: opptaket begynner når det er der på vei framover."""
+    t = min(max(t, TRIP[0][0]), TRIP[-1][0])
+    (t0, x0, z0), (t1, x1, z1) = next((a, b) for a, b in zip(TRIP, TRIP[1:]) if a[0] <= t <= b[0])
+    k = (t - t0) / (t1 - t0)
+    return [[round(x0 + (x1 - x0) * k, 1), round(z0 + (z1 - z0) * k, 1)], 1.0, 1]
+
+
+def view(name, seconds, start=8, **more):
+    """Utsikten over dalen, med toget `start` sekunder ut i turen."""
+    return shot(name, "promo", seconds, *VIEW, fov=48, until=forward(start), **more)
+
+
+def seasons(seconds, start, **more):
+    """Samme sted i fire årstider. Toget fortsetter fra den ene til den neste, som om året gikk mens det kjørte forbi."""
+    return [view(n, seconds, start + i * (seconds - FADE), day=d, hour=h, **more) for i, (n, d, h) in
+            enumerate((("var", 50, 10), ("sommer", SUMMER, 13), ("host", AUTUMN, 16.6), ("vinter", WINTER, 13)))]
 
 
 def herd(seconds, name="flokk", **more):
@@ -98,13 +119,13 @@ def herd(seconds, name="flokk", **more):
     herd = [("reindeer", 4588 + (i * 5) % 14, 1474 + (i * 3) % 9) for i in range(12)]
     herd += [("red_deer", 4601, 1480), ("red_deer", 4603, 1477), ("goat", 4597, 1484), ("hare", 4600, 1486), ("wolf", 4580, 1488), ("wolf", 4583, 1491)]
     return shot(name, "promo", seconds, [4611, 188.6, 1494], [4608, 188.2, 1491], [4595, 185.6, 1479], day=SUMMER, hour=9, settle=0,
-                steps=[["cmd", "summon %s%s %.1f 186 %.1f" % (N, m, x, z)] for m, x, z in herd], **more)
+                steps=[["until"] + forward(3.5)] + [["cmd", "summon %s%s %.1f 186 %.1f" % (N, m, x, z)] for m, x, z in herd], **more)
 
 
 def tog(seconds, name="tog", day=WINTER, view=None, **more):
     """Toget går fram og tilbake av seg selv: opptaket begynner når lokomotivet kommer mot brua, under strømledningene."""
     return shot(name, "promo", seconds, *(view or ([4596, 191, 1494], [4594, 190.5, 1492], [4569, 186, 1476])), day=day, hour=13, settle=0,
-                steps=[["event", "command", {"player": 1, "name": "film_clear_track", "args": []}]], until=[[4582.5, 1459.5], 2.5, 1], **more)
+                steps=[["event", "command", {"player": 1, "name": "film_clear_track", "args": []}]], until=forward(3.25), **more)
 
 
 def village(seconds, name="landsby", **more):
@@ -119,9 +140,9 @@ def tun(name, seconds, start, at, text, point=None, end=None, **more):
 
 
 def teaser():
-    logo = shot("logo", "promo", 3, *VIEW, fov=48, day=SUMMER, hour=13, logo=True, dim=0.75)
-    end = tog(5, logo=True, dim=0.0, card_y=-0.25, fov=62, view=([4583, 189, 1496], [4582, 188.6, 1494], [4572, 186, 1474]))
-    return {"size": (1080, 1920), "shots": [logo] + seasons(3) + [herd(5), village(5), end]}
+    logo = view("logo", 3.5, 1, day=SUMMER, hour=13, logo=True, dim=0.75)
+    end = tog(5.5, logo=True, dim=0.0, card_y=-0.25, fov=62, view=([4583, 189, 1496], [4582, 188.6, 1494], [4572, 186, 1474]))
+    return {"size": (1080, 1920), "shots": [logo] + seasons(3.5, 4) + [herd(5.5), village(5), end]}
 
 
 STORY = ("My kids and I wanted what Minecraft couldn’t give us:\na game with really good add-on support,\ndeeper simulation and a livelier world.\n\n"
@@ -140,12 +161,12 @@ def lang(facts=None):
     f = facts or {"functions": 0, "events": 0, "api": [], "end": ""}
     y = Y
     shots = [
-        shot("logo", "promo", 4, *VIEW, fov=48, day=SUMMER, hour=13, logo=True, dim=0.7),
-        shot("historien", "promo", 14, [4660, 215, 1580], [4640, 205, 1560], [4560, 188, 1480], day=AUTUMN, hour=17, card=STORY, dim=0.45),
+        view("logo", 4, day=SUMMER, hour=13, logo=True, dim=0.7),
+        shot("historien", "promo", 14, [4660, 215, 1580], [4640, 205, 1560], [4560, 188, 1480], until=forward(1), day=AUTUMN, hour=17, card=STORY, dim=0.45),
         shot("bredde1", "natur", 4, [4240, 175, 190], [4230, 172, 180], [4200, 156, 147], day=SUMMER, hour=9, card=WIDE[0], dim=0.35),
         shot("bredde2", "verksted", 3.5, [-40, y + 14, 225], [-46, y + 12, 215], [-80, y, 150], day=SUMMER, hour=9, card=WIDE[1], dim=0.35),
         shot("bredde3", "verksted", 3.5, [110, y + 14, 165], [106, y + 12, 160], [60, y, 120], day=SUMMER, hour=17, card=WIDE[2], dim=0.35),
-        *seasons(2.5, text="Explore Nordic nature"),
+        *seasons(2.5, 7, text="Explore Nordic nature"),
         herd(5, text="17 animals that hunt, flee and raise their young", point=[4596, 186, 1479]),
         village(5, text="Villages where people work and trade"),
         # folk flytter inn i sengene om natta og går ut om morgenen
@@ -155,7 +176,7 @@ def lang(facts=None):
         tun("gard", 5, [-58, y + 5, 206], [-70, y, 190], "Grow, cook and fish", [-68, y + 1, 191]),
         shot("overleve", "promo", 5, [4600, 187.3, 1480], [4599.2, 187, 1479], [4594.5, 185.6, 1473.5], day=WINTER, hour=17.5, weather="precipitation", player=True,
              stand=[4593.5, 185, 1473], steps=[["set", [4595, 185, 1474], [4595, 185, 1474], "nordic_survival:campfire"], ["wait", 1],
-                    ["event", "command", {"player": 1, "name": "film_feed", "args": ["4595", "185", "1474"]}], ["wait", 2]], text="Survive the winter", settle=6),
+                    ["event", "command", {"player": 1, "name": "film_feed", "args": ["4595", "185", "1474"]}], ["wait", 2]], text="Survive the winter", settle=6, until=forward(3)),
         tun("malm", 4, [-110, y + 4, 149], [-121, y + 3, 133], "Mine and process ore", [-120, y + 2, 138]),
         tun("smie", 4, [-91, y + 3.5, 139], [-80, y + 1.5, 129], "Build your own smelter", [-83, y + 2, 131]),
         tun("maskiner", 4, [-37, y + 3, 138], [-40.5, y + 1.8, 127], "Build your own machines", [-39, y + 2, 129]),
@@ -173,11 +194,11 @@ def lang(facts=None):
             steps=[["set", [x - 60, y + h, z - 420], [x - 60, y + h, z - 420], "nordic_depths:fire_bowl"] for x, h, z in HALL_FIRES], settle=5),
         tun("oppskrift", 4, [0, y + 6, 60], [0, y + 3, 100], "Look up any recipe", hud=True, text_at=[0.156, 0.55], corner_at=[0.156, 0.8],  # i den tomme delen av oppskriftsvinduet
             steps=[["inventory", True], ["answer", {"key": "nordic_recipes:recipe", "item": "nordic_logistics:extractor"}], ["wait", 3]]),
-        shot("eget", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, card="Don’t like the add-ons?\nBuild your own with AI using the API docs.", dim=0.5),
-        shot("api", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, card="%d API functions.\n%d events." % (f["functions"], f["events"]), scroll=f["api"], dim=0.8),
-        shot("avpa", "promo", 5, *VIEW, fov=48, day=SUMMER, hour=18, screen="res://ui/addons_screen.gd", screen_scale=0.8, text="Turn any add-on off. Even the base game.", text_at=[0.5, 0.92]),
-        shot("endre", "promo", 4.5, *VIEW, fov=48, day=AUTUMN, hour=16.6, card="Add-ons can change or remove\nblocks, items, animals and biomes.", dim=0.5),
-        shot("slutt", "promo", 6, *VIEW, fov=48, day=WINTER, hour=13, logo=True, card=f["end"], dim=0.6),
+        view("eget", 5, day=SUMMER, hour=18, card="Don’t like the add-ons?\nBuild your own with AI using the API docs.", dim=0.5),
+        view("api", 5, day=SUMMER, hour=18, card="%d API functions.\n%d events." % (f["functions"], f["events"]), scroll=f["api"], dim=0.8),
+        view("avpa", 5, day=SUMMER, hour=18, screen="res://ui/addons_screen.gd", screen_scale=0.8, text="Turn any add-on off. Even the base game.", text_at=[0.5, 0.92]),
+        view("endre", 4.5, day=AUTUMN, hour=16.6, card="Add-ons can change or remove\nblocks, items, animals and biomes.", dim=0.5),
+        view("slutt", 6, day=WINTER, hour=13, logo=True, card=f["end"], dim=0.6),
     ]
     next(s for s in shots if s["name"] == "oppskrift").pop("point")  # teksten gjelder hele vinduet
     return {"size": (1920, 1080), "shots": shots}

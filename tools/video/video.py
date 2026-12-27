@@ -2,6 +2,7 @@
 """Lager videoene av TerraNovix. Se README.md.
     python video.py bygg  --core C:/TerraNovix --promo <mappe eller zip med promoverdenen>   (en gang)
     python video.py film  teaser|lang --core C:/TerraNovix                                   (gir ut/teaser.mp4 og ut/lang.mp4)
+    python video.py klipp teaser|lang --core C:/TerraNovix                                   (klipper på nytt av opptakene som ligger der)
     python video.py bilder teaser|lang --core C:/TerraNovix                                  (ett bilde per opptak, for å se over)
     python video.py fps    --core C:/TerraNovix            (ekte måling uten filming, til sluttbildet i den lange videoen; kjøres før «film lang»)
 Godot tegner hvert bilde for seg (--write-movie), så filmen er jevn uansett hvor fort maskinen er. Teksten, strekene og logoene
@@ -185,7 +186,8 @@ def override(a, w, h):
 def measure(a):
     """Bildefrekvensen i 1920 x 1080 med de samme innstillingene, tegnet som i et vanlig spill (ingen filming, uten bildelås)."""
     home, world = open_world(a, "promo")
-    spec = spec_for(a, world, [dict(filmscener.seasons(20)[1], name="fps")]) | {"fps": True}
+    still = {k: v for k, v in filmscener.seasons(20, 1)[1].items() if k != "until"}
+    spec = spec_for(a, world, [still | {"name": "fps"}]) | {"fps": True}
     spec["settings"] |= {"vsync": False, "max_fps": 0}
     log, f = a.out / "fps.log", override(a, 1920, 1080)
     try:
@@ -228,9 +230,13 @@ def film(a, stills):
     shots = [s for s in video["shots"] if not a.only or s["name"] in a.only]
     if not stills and not a.behold:  # det som ble filmet sist, ligger igjen i verdenen: fulle kister, snøflekker, bål
         build(a, list(dict.fromkeys(s["world"] for s in shots)))
-    parts = {}
     folder = a.out / a.video
     folder.mkdir(exist_ok=True)
+    if a.fra:
+        split(a, video["shots"], folder)
+    if not stills:
+        for s in shots:  # mislykkes et opptak, skal ikke det gamle bli med i filmen
+            (folder / (s["name"] + ".mp4")).unlink(missing_ok=True)
     for name, part, some in runs(shots, 9999 if stills else PART):
         home, world = open_world(a, name)
         spec = spec_for(a, world, some)
@@ -248,40 +254,60 @@ def film(a, stills):
             print("OBS: opptaket ble ikke ferdig, se", log)
         for line in bench.lines(log, "FILM_SHOT"):
             shot, first, count = line.split()
-            parts[shot] = (avi, int(first), int(count))
+            clip(a, avi, int(first), int(count), folder / (shot + ".mp4"))
+        if not stills:
+            avi.unlink(missing_ok=True)
     if stills:
         print("Bilder i", folder)
-        return
-    missing = [s["name"] for s in shots if s["name"] not in parts]
+    else:
+        cut(a, video["shots"], folder)
+
+
+def clip(a, avi, first, count, out):
+    """Tar vare på ett opptak for seg, nesten uten tap, så klippingen kan endres uten å filme på nytt."""
+    subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", "-i", str(avi), "-filter_complex",
+                           "[0:v]trim=start_frame=%d:end_frame=%d,setpts=PTS-STARTPTS[v];[0:a]atrim=%f:%f,asetpts=PTS-STARTPTS[a]"
+                           % (first, first + count, first / 60, (first + count) / 60), "-map", "[v]", "-map", "[a]",
+                           "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", str(out)])
+
+
+def split(a, shots, folder):
+    """Henter opptakene som ikke filmes nå, ut av --fra, en film klippet uten overganger (før 27-12): der ligger de rett etter hverandre."""
+    at = 0
+    for s in shots:
+        n = round(s["seconds"] * 60)
+        if s["name"] not in a.only:
+            clip(a, a.fra, at, n, folder / (s["name"] + ".mp4"))
+        at += n
+
+
+def cut(a, shots, folder):
+    """Setter opptakene sammen i rekkefølgen fra filmscener.py. Bilde og lyd går over i hverandre (FADE), og slutten toner ut."""
+    missing = [s["name"] for s in shots if not (folder / (s["name"] + ".mp4")).exists()]
     if missing:
-        print("OBS: mangler opptakene", *missing)
-    cut(a, [s for s in shots if s["name"] in parts], parts, a.out / (a.video + ("-utvalg" if a.only else "") + ".mp4"))
-    if not missing:
-        for avi, _, _ in parts.values():
-            avi.unlink(missing_ok=True)
-
-
-def cut(a, shots, parts, out):
-    """Klipper opptakene ut av filmene (bilde nr. first og utover, lyden med) og setter dem sammen."""
-    inputs, graph, labels = [], [], []
-    files = list(dict.fromkeys(str(parts[s["name"]][0]) for s in shots))
-    for f in files:
-        inputs += ["-i", f]
+        print("Filmen er ikke klippet, disse opptakene mangler ennå:", *missing)
+        return
+    d, inputs, graph, at = filmscener.FADE, [], [], 0
     for i, s in enumerate(shots):
-        avi, first, count = parts[s["name"]]
-        k, t0, t1 = files.index(str(avi)), first / 60, (first + count) / 60
-        graph.append("[%d:v]trim=start_frame=%d:end_frame=%d,setpts=PTS-STARTPTS[v%d]" % (k, first, first + count, i))
-        graph.append("[%d:a]atrim=%f:%f,asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st=%f:d=0.3[a%d]" % (k, t0, t1, max(t1 - t0 - 0.3, 0), i))
-        labels.append("[v%d][a%d]" % (i, i))
-    graph.append("%sconcat=n=%d:v=1:a=1[v][a]" % ("".join(labels), len(shots)))
+        inputs += ["-i", str(folder / (s["name"] + ".mp4"))]
+        graph.append("[%d:v]settb=1/60,fps=60[v%d]" % (i, i))
+    v, sound = "v0", "0:a"
+    for i, s in enumerate(shots[1:], 1):
+        at += shots[i - 1]["seconds"] - d
+        graph.append("[%s][v%d]xfade=transition=fade:duration=%g:offset=%g[x%d]" % (v, i, d, at, i))
+        graph.append("[%s][%d:a]acrossfade=d=%g[y%d]" % (sound, i, d, i))
+        v, sound = "x%d" % i, "y%d" % i
+    end = at + shots[-1]["seconds"] - d
+    graph.append("[%s]fade=t=out:st=%g:d=%g[v];[%s]afade=t=out:st=%g:d=%g[a]" % (v, end, d, sound, end, d))
+    out = folder.with_suffix(".mp4")
     subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(graph), "-map", "[v]", "-map", "[a]",
                            "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
-    print("Ferdig:", out)
+    print("Ferdig: %s (%.1f sekunder)" % (out, end + d))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["bygg", "fps", "film", "bilder"])
+    ap.add_argument("action", choices=["bygg", "fps", "film", "klipp", "bilder"])
     ap.add_argument("video", nargs="?", choices=sorted(filmscener.VIDEOS))
     ap.add_argument("--core", type=Path, required=True)
     ap.add_argument("--promo", type=Path)
@@ -290,6 +316,7 @@ def main():
     ap.add_argument("--worlds", nargs="*", help="bygg bare disse")
     ap.add_argument("--only", nargs="*", help="bare disse opptakene")
     ap.add_argument("--shots", type=Path, help="json med {size, shots} i stedet for scenene i filmscener.py (for å prøve kameraer)")
+    ap.add_argument("--fra", type=Path, help="hent opptakene som ikke er i --only, ut av denne filmen (klippet uten overganger)")
     ap.add_argument("--behold", action="store_true", help="film i verdenene som de er, uten å bygge dem på nytt først")
     ap.add_argument("--scale", type=float, default=1, help="mindre bilde (prøvekjøring)")
     ap.add_argument("--lett", action="store_true", help="lett grafikk (prøvekjøring i skyen)")
@@ -305,6 +332,10 @@ def main():
         measure(a)
     elif not a.video:
         ap.error("hvilken video?")
+    elif a.fra and not (a.only and a.fra.is_file()):
+        ap.error("--fra trenger --only (opptakene som skal filmes på nytt) og en film som finnes")
+    elif a.action == "klipp":
+        cut(a, filmscener.VIDEOS[a.video]()["shots"], a.out / a.video)
     else:
         film(a, a.action == "bilder")
 

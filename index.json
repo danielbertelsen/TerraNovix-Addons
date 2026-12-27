@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-27T17:29:35Z",
+  "generated": "2026-12-27T17:49:14Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -611,7 +611,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.16.0",
+      "version": "0.16.1",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
       "api": "1.170",
       "requires": [],
@@ -629,9 +629,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 205228,
-      "url": "releases/nordic_smithing/nordic_smithing-0.16.0.zip",
-      "sha256": "07a3b5d33e8cc2dd78a990cfca10634a45b0cf4c38f918cab9d6a23cb455d4aa",
+      "size": 205231,
+      "url": "releases/nordic_smithing/nordic_smithing-0.16.1.zip",
+      "sha256": "ffc9c14dc24e69ae0469e2f391b568748ea9a66a74322e0ce3fd8cd8444f2c4b",
       "validated_api": "1.251",
       "versions": [
         "0.1.0",
@@ -650,7 +650,8 @@
         "0.11.0",
         "0.11.1",
         "0.15.1",
-        "0.16.0"
+        "0.16.0",
+        "0.16.1"
       ]
     },
     {

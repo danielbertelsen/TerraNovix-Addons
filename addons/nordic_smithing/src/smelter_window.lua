@@ -79,7 +79,7 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
         local ty = 14 + (i - 1) * 18
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = ty, size = 14, color = m.color or "#ff9040",
             text = m.name or ("block.nordic_smithing.metal_" .. l.metal) }
-        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 125, y = ty, size = 14, color = "#dbc6a9", text = units(l.units) }
+        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 140, y = ty, size = 14, color = "#dbc6a9", text = units(l.units) }
     end
     if #list == 0 then
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = 14, size = 14, color = "#a99d8d", text = TEXT .. "tank_empty" }
@@ -112,7 +112,7 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
         text = TEXT .. (#flist > 0 and "fuel_tank_amount" or "fuel_tank_empty"),
         args = { amount = string.format("%.1f", ftotal), capacity = fuel_cap } }
     -- thermometer at the right: red up to the temperature, marks at "melts" and "full speed"
-    local HX, HY, HW, HH = 380, 12, 22, 176
+    local HX, HY, HW, HH = 440, 12, 22, 176
     local function at(t) return HY + HH - math.floor(HH * math.max(0, math.min(t, smelter.MAX_TEMP)) / smelter.MAX_TEMP + 0.5) end
     shapes[#shapes + 1] = { kind = "rect", x = HX, y = HY, w = HW, h = HH, fill = "#1a1410", color = "#6b5a48", width = 2 }
     shapes[#shapes + 1] = { kind = "rect", x = HX + 2, y = at(temp), w = HW - 4, h = HY + HH - at(temp), fill = "#e0602a", width = 0 }
@@ -122,7 +122,7 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
     shapes[#shapes + 1] = { kind = "text", x = HX - 92, y = at(smelter.MIN_TEMP) - 8, size = 12, color = "#e7b36a", text = TEXT .. "mark_melt" }
     shapes[#shapes + 1] = { kind = "text", x = HX - 92, y = at(smelter.FULL_TEMP) - 8, size = 12, color = "#e7b36a", text = TEXT .. "mark_full" }
     shapes[#shapes + 1] = { kind = "text", x = HX - 18, y = HY + HH + 4, size = 13, color = "#e0602a", text = temp .. " °C" }
-    return { type = "canvas", id = "tank", width = 420, height = 232, background = "#231e1a", press = true, shapes = shapes }
+    return { type = "canvas", id = "tank", width = 480, height = 232, background = "#231e1a", press = true, shapes = shapes }
 end
 
 function W.render(player, force)
@@ -189,7 +189,7 @@ function W.render(player, force)
         local pour = casting.pick(contents, picked)
         local pm = pour and smelter.metal(pour)
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "pour_pick", size = 14, color = "#a99d8d",
-            args = { name = pm and (pm.name or pm.id) or "-" } }
+            args = { name = pm and (pm.name or ("block.nordic_smithing.metal_" .. pm.id)) or "-" } }
     end
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "input", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "input", size = 1, inline = true,
@@ -200,7 +200,7 @@ function W.render(player, force)
     -- the player's hotbar and bag as in the inventory (API 1.158); the engine keeps it up to date
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
-    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 460, widgets = widgets })
+    tnx.ui.open(player, WINDOW, { title = TEXT .. "title", width = 520, widgets = widgets })
 end
 
 tnx.on("block_used", function(e)

@@ -1,5 +1,9 @@
 # Nordic Smithing: endringer
 
+## 0.16.1
+- Smelteverket: tallene i tanken ligger ikke lenger oppå «full fart» når det er flere metaller.
+- Smelteverket: «Kranen heller» viser metallets navn («Flytende jern») i stedet for «iron».
+
 ## 0.16.0
 - Smelting, legeringer og støping av verktøyhoder vises i Nordic Recipes (R og U over gjenstanden), når den addonen er på.
 - «Blokker»-knappen i smelteverksvinduet er fjernet. Gjenstandslista i Nordic Recipes gjør jobben.

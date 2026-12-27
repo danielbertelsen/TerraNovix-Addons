@@ -166,10 +166,12 @@ static std::string info(Env &e, int x, int y, int z) {
 }
 
 static void wind(Env &e, double strength) {
+	// The game publishes speeds in m/s (20 = strength 1). `forced` keeps the biome from weakening it.
+	// It blows from the side: from behind, the mill itself would shelter the rotor.
 	ModValue w = ModValue::map(), per = ModValue::map(), s = ModValue::map();
-	w.set("x", ModValue::number(0)), w.set("z", ModValue::number(1)), w.set("strength", ModValue::number(strength));
-	per.set("0", ModValue::number(strength));
-	w.set("strengths", per);
+	w.set("x", ModValue::number(1)), w.set("z", ModValue::number(0)), w.set("forced", ModValue::boolean(true));
+	per.set("0", ModValue::number(strength * 20.0));
+	w.set("speeds", per);
 	s.set("env_wind", w);
 	e.mm.set_weather_state(s);
 }

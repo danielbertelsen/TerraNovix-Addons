@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Collects structures/*.json (one structure each, as the structure tool exports them) into one worldgen.json for the addon.
-    python3 tools/pack.py <out/worldgen.json>
+"""Collects structures/*.json (one structure each, as the structure tool exports them) into structures.lua and plans.lua.
+    python3 tools/pack.py <out folder, normally src>
 Only reads the structure files. Checks what the game would refuse: rows of one length, known palette letters, markers inside."""
 import json
 import sys
@@ -25,15 +25,26 @@ def check(name, s):
     assert len(s["anchor"]) == 3, name
 
 
+def lua(v):
+    if isinstance(v, dict):
+        return "{" + ",".join("[%s]=%s" % (lua(k), lua(x)) for k, x in v.items()) + "}"
+    if isinstance(v, list):
+        return "{" + ",".join(map(lua, v)) + "}"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return json.dumps(v, ensure_ascii=False)
+
+
 def main():
+    folder = Path(sys.argv[1])
     out = []
     for f in sorted(SRC.glob("*.json")):
         ss = json.loads(f.read_text(encoding="utf-8"))["structures"]
         assert len(ss) == 1, f.name + ": one structure per file"
         check(f.stem, ss[0])
         out.append(ss[0])
-    Path(sys.argv[1]).write_text(json.dumps({"structures": out}, ensure_ascii=False) + "\n", encoding="utf-8")
-    # plans.lua beside it: what the colony must know of each structure, in blocks from the anchor (x to the right, z to the front)
+    (folder / "structures.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "".join("  " + lua(s) + ",\n" for s in out) + "}\n", encoding="utf-8")
+    # plans.lua: what the colony must know of each structure, in blocks from the anchor (x to the right, z to the front)
     rows = []
     for st in out:
         ax, ay, az = st["anchor"]
@@ -47,8 +58,8 @@ def main():
         if at("shaft"):
             row += ", dig = { %d, %d, %d }" % tuple(at("work")[0])
         rows.append('  ["%s"] = { %s },' % (st["id"], row))
-    Path(sys.argv[1]).with_name("plans.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
-    print("%d structures -> %s" % (len(out), sys.argv[1]))
+    (folder / "plans.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
+    print("%d structures -> %s" % (len(out), folder))
 
 
 if __name__ == "__main__":

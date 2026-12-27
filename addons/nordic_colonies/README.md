@@ -69,7 +69,7 @@ Står en slik maskin på koloniens land og kolonien har et lagerhus med ei kiste
 
 Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme format som strukturverktøyet og Byggeverkstedet eksporterer. **Filene er kilden.** Ingen skript skriver over dem, så det du finpusser i verkstedet blir stående.
 
-`src/worldgen.json` lages av denne mappa med `python tools/pack.py src/worldgen.json`. Kjør den etter at en fil er endret (testen sier fra hvis den er glemt).
+`src/structures.lua` og `src/plans.lua` lages av denne mappa med `python tools/pack.py src`. Kjør den etter at en fil er endret (testen sier fra hvis den er glemt).
 
 | Bygg | Filer | Hva det er |
 |---|---|---|
@@ -90,7 +90,7 @@ Nivå 1 er tømmer under torvtak, nivå 2 er bordkledning under skifer, nivå 3 
 4. Bygg om som du vil, og trykk **Eksporter** med samme navn (`residence_2`). Fila overskrives der den ligger.
 
 ## Legge tilbake
-Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\` tilbake til `addons/nordic_colonies/structures/` og commit dem (eller last dem opp til Claude). `python tools/pack.py worldgen.json` sjekker at filene er hele.
+Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\` tilbake til `addons/nordic_colonies/structures/` og commit dem (eller last dem opp til Claude). `python tools/pack.py src` sjekker at filene er hele.
 
 ## Dette må stå igjen for at kolonien skal virke
 - **Navnet** er filnavnet (`id` i fila). Nytt nivå: `residence_4`.
@@ -111,6 +111,7 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 
 ## Skript og test
 - `tools/draw_buildings.py` tegnet førsteutkastene. Det skriver bare filer som ikke finnes. Vil du ha et utkast tegnet på nytt, slett fila først.
-- `tools/pack.py <ut>` samler mappa til én `worldgen.json` og sjekker formatet. Den leser bare.
+- `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua` og sjekker formatet. `structures/` leses bare.
+- Med Nordic Biomes bytter `src/main.lua` basens bjørk og furu med Biomes sine.
 - `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

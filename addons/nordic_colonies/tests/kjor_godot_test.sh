@@ -2,13 +2,15 @@
 # Setter alle byggene i structures/ inn i byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.
 # Trenger bygd game/bin og importert prosjekt (tools/godot_oppsett.sh i TerraNovix).
 #   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+#   BIOMES=1 TEST=nc_biomes_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   alle byggene finnes med Nordic Biomes (og uten BIOMES)
 #   TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   kolonien: rådhus, senger, innflytting, natt
 # Bruker sin egen hjemmemappe, så verdener, innstillinger og strukturer på maskinen røres ikke.
 set -euo pipefail
 CORE=$(cd "${1:?gi stien til TerraNovix}" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
-python3 "$HERE/../tools/pack.py" /tmp/nc_worldgen.json
-cmp -s /tmp/nc_worldgen.json "$HERE/../src/worldgen.json" || { echo "FEIL: src/worldgen.json er ikke laget av structures/ (kjør tools/pack.py src/worldgen.json)"; exit 1; }
+PACK=$(mktemp -d)
+python3 "$HERE/../tools/pack.py" "$PACK"
+for f in structures.lua plans.lua; do cmp -s "$PACK/$f" "$HERE/../src/$f" || { echo "FEIL: src/$f er ikke laget av structures/ (kjør tools/pack.py src)"; exit 1; }; done
 GODOT="${GODOT:-/tmp/gd/Godot_v4.5-stable_linux.x86_64}"
 export HOME=$(mktemp -d)
 export XDG_DATA_HOME="$HOME/data" XDG_DOCUMENTS_DIR="$HOME/Documents"
@@ -16,6 +18,7 @@ NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"
 for id in nordic_villages nordic_building_blocks nordic_colonies; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
+if [ "${BIOMES:-}" = 1 ]; then cp -r "$HERE/../../nordic_biomes/src" "$MODS/nordic_biomes"; fi
 cp -r "$HERE/nc_hook" "$MODS/nc_hook" # bare for kolonitesten: gjør innbyggerne sultne eller kalde
 RUN=("$GODOT" --headless)
 EXTRA=()

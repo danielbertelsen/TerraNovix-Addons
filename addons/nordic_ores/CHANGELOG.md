@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.9.1
+- **Sider i guideboka** (tast P): å finne malm, dybdene, knuseren og lagringsblokkene, på norsk og engelsk.
+- **Rettet (punkt 585):** addonen slo av kobberet som stikker opp nær startstedet, så den første kobberhakka krevde graving.
+
 ## 0.9.0 (krever API 1.186)
 - **Knuseren er bygget om:** akselinntaket (nytt, erstatter knuserpanelet) står rett under kontrollen, og vinduet åpnes på kontrollen. Drives bare av aksel (kreativ motor eller sveiv via `tnx:shaft`); en strømkabel kan ikke lenger kobles rett til.
 - Nytt knuservindu med turtall, moment, fremdrift, inn- og utgangsplass og rotering av byggehologrammet.

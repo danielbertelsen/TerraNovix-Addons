@@ -13,6 +13,8 @@ class FakeWorld:
 	func register_block(d: Dictionary) -> int:
 		n += 1
 		return n
+	func set_structure_turns(_pairs: PackedInt32Array) -> int:
+		return 0
 
 func _initialize() -> void:
 	process_frame.connect(_run, CONNECT_ONE_SHOT)

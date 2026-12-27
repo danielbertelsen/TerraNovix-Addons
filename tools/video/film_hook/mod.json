@@ -1,0 +1,1 @@
+{ "format": 1, "id": "film_hook", "name": "Film hook", "version": "1.0.0", "description": "Helper for the video tool: finds places to film.", "api": "1.186", "runtime": "lua", "main": "main.lua", "permissions": ["world.edit", "mobs.control"] }

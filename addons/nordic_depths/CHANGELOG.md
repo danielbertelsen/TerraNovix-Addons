@@ -1,5 +1,8 @@
 # Nordic Depths: endringer
 
+## 0.1.2
+- Side i guideboka (punkt 624).
+
 ## 0.1.1
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64.
 

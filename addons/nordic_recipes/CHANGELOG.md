@@ -1,5 +1,8 @@
 # Nordic Recipes
 
+## 0.4.1
+- Side i guideboka (punkt 624).
+
 ## 0.4.0
 - Et klikk i kreativ på noe som bare stables til 1, gir én. Lista spillet ga addonen, stoppet på 4096 gjenstander, så ting fra de siste addonene fikk 64 (punkt 686).
 - Oppskriftene står i et lite panel inntil inventaret, omtrent som i Not Enough Items: to per side, `<` og `>` øverst bytter mellom arbeidsbenken, ovnen, maskinene og det som slipper gjenstanden, og blaingen er nederst (punkt 688).

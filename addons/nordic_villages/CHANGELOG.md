@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.7.4
+- Sider i guideboka (punkt 624).
+
 ## 0.7.3
 - Smia bruker verktøybenken, rustningsbenken og reparasjonsbenken fra Nordic Smithing 0.15.1. Uten dette ble smia borte fra landsbyene.
 

@@ -1,0 +1,21 @@
+---
+title: Nordic Building Blocks
+icon: nordic_building_blocks:stonecutter_bench
+---
+Byggeklosser, tak, vinduer, møbler og 16 farger.
+
+## Moduler til arbeidsbenken
+
+Sett dem ved siden av arbeidsbenken.
+
+{recipe nordic_building_blocks:stonecutter_bench}
+{recipe nordic_building_blocks:spinning_wheel}
+
+- Stenhoggerbenken gir polert stein, murstein og fliser 1 til 1.
+- Rokken er til spinning.
+
+## Tips
+
+- Høyreklikk en stokk med øks for å fjerne barken.
+- Tak og vinduer er tette, så rom under dem holder på varmen.
+- Karmvinduer vender etter hvor du står. En kvist gir sprosser, en halvblokk gir vannbrett.

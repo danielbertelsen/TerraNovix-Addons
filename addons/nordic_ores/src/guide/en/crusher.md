@@ -8,7 +8,7 @@ The crusher turns 1 metal ore into 2 crushed ores, and each smelts into one ingo
 ## Building
 It is 3 × 3 × 3 blocks: the controller in the middle at the front, the shaft inlet right below it, one machine frame in the centre and frames elsewhere. Hatches can take the place of frames.
 
-{recipe nordic_ores:craft_machine_frame}
+{recipe nordic_ores:machine_frame}
 {recipe nordic_ores:crusher_controller}
 {recipe nordic_ores:crusher_shaft_inlet}
 

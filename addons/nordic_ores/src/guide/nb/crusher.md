@@ -8,7 +8,7 @@ Knuseren gjør 1 metallmalm til 2 knuste, og hver av dem smeltes til en barre. D
 ## Bygging
 Den er 3 × 3 × 3 blokker: kontrollen midt foran, akselinntaket rett under den, en maskinramme i midten og rammer ellers. Luker kan stå i stedet for rammer.
 
-{recipe nordic_ores:craft_machine_frame}
+{recipe nordic_ores:machine_frame}
 {recipe nordic_ores:crusher_controller}
 {recipe nordic_ores:crusher_shaft_inlet}
 

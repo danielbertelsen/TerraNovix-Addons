@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.7.2
+- Sider i guideboka (punkt 624).
+
 ## 0.7.1
 - **Nye teksturer:** plassholderne er byttet med ferdige teksturer i 64×64. Portene har dreide kopier av toppteksturen, så inngangene og utgangen stemmer i alle fire retninger.
 

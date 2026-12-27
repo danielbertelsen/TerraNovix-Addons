@@ -1,0 +1,13 @@
+---
+title: Nordic Recipes
+icon: base:chest
+---
+A list of all items beside the inventory and other menus.
+
+- Search by name, `@addon` or `#tag`.
+- {key:addon_nordic_recipes_recipe} over an item shows how it is made.
+- {key:addon_nordic_recipes_uses} shows what it is used in.
+- {key:addon_nordic_recipes_toggle} hides or shows the list.
+- **Save** above a recipe makes it a favourite.
+- Shift-click a recipe to put its ingredients in the crafting grid.
+- In creative a click gives you the item.

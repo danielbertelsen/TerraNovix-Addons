@@ -1,5 +1,9 @@
 # Endringer
 
+## 0.9.6
+- **Jevnere server i store byer (punkt 669):** innbyggerne gjennomgås noen få om gangen i stedet for alle på én gang.
+- Har koloniene til sammen over 50 innbyggere, ses hver innbygger på hvert fjerde sekund i stedet for hvert annet. Behov, sult og vakter går like fort som før, men det kan gå et par sekunder lenger før en innbygger reagerer.
+
 ## 0.9.5
 - **Nye teksturer:** røveren, bueskytteren og trollet har fått egne drakter i stedet for jegerens, handelsmannens og smedens.
 

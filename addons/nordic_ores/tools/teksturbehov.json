@@ -26,5 +26,10 @@
   "washed_lithium": "Renset malm, lithium (rene korn, et par dråper)",
   "washed_cobalt": "Renset malm, cobalt (rene korn, et par dråper)",
   "washed_platinum": "Renset malm, platinum (rene korn, et par dråper)",
-  "washed_chromium": "Renset malm, chromium (rene korn, et par dråper)"
+  "washed_chromium": "Renset malm, chromium (rene korn, et par dråper)",
+  "arc_controller": "Lysbueovnens kontroller",
+  "electrode_holder": "Elektrodeholder",
+  "metal_inlet_valve": "Inntaksventil for metall",
+  "metal_outlet_valve": "Uttaksventil for metall",
+  "stainless_steel_ingot": "Barre av rustfritt stål"
 }

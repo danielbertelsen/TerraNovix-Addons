@@ -233,6 +233,8 @@ end)
 
 require("crusher")
 require("washer")
+require("arc_furnace")
+require("casting")
 require("power")
 require("prospect")
 require("oxidize")

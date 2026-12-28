@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T14:14:31Z",
+  "generated": "2026-12-28T17:22:08Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -23,7 +23,7 @@
       "size": 367650,
       "url": "releases/nordic_animals/nordic_animals-0.9.4.zip",
       "sha256": "af4b3697d9fcfc201e1498839c63b799ace6e93aa3ffcfbd15833908a0df18d6",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -73,7 +73,7 @@
       "size": 1058212,
       "url": "releases/nordic_biomes/nordic_biomes-0.15.5.zip",
       "sha256": "8b9885a676f23e0a6d9e49d6abb5ef0b628bbd813b1661384ba414c1e0bf00d0",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -151,7 +151,7 @@
       "size": 231275,
       "url": "releases/nordic_boats/nordic_boats-0.5.3.zip",
       "sha256": "759e4b56c6e30986d6ea85fa96b5fd335db30c6b1725b7a417ef5e0d9f1bfaf2",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -185,7 +185,7 @@
       "size": 100883,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.4.zip",
       "sha256": "1a65201cefe404cdafe5ece5605e69ff670ccdde7fe28d875023197c6fa015ae",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -247,7 +247,7 @@
       "size": 332545,
       "url": "releases/nordic_circuits/nordic_circuits-0.7.3.zip",
       "sha256": "9fcffa40cdb1fd3afdd1bc001627d02caa9c5c6e738a85f36adfcd2fc427a9e3",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -300,7 +300,7 @@
       "size": 144746,
       "url": "releases/nordic_colonies/nordic_colonies-0.9.6.zip",
       "sha256": "fc0bcbe467cd3e5feb6e417e3a9d5e51dc96d961fa9c379f7881a1615b1365ea",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -340,7 +340,7 @@
       "size": 102743,
       "url": "releases/nordic_depths/nordic_depths-0.1.2.zip",
       "sha256": "228fc2f68ef5252e77d27caa7ddc76b54a3ba16bb256feb382abaaa0d04d00ab",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -377,7 +377,7 @@
       "size": 565211,
       "url": "releases/nordic_farming/nordic_farming-0.2.6.zip",
       "sha256": "e302f64a6732d7aef20f28581c64ff5c11a0eeb9ad7d722c27503c80454ced8a",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -410,7 +410,7 @@
       "size": 26026,
       "url": "releases/nordic_logistics/nordic_logistics-0.6.2.zip",
       "sha256": "c0bf058bc4a17102816dc86fcda7f82af97d459ac1497e477dd99b29cd8f785e",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -438,7 +438,7 @@
       "size": 51822,
       "url": "releases/nordic_machines/nordic_machines-0.2.1.zip",
       "sha256": "bd95bf7a919371c39a2a7b9edf40a1bc702cea952a550aed1b314dc99744e737",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -472,7 +472,7 @@
       "size": 46235,
       "url": "releases/nordic_minecarts/nordic_minecarts-0.2.3.zip",
       "sha256": "32dbb59625eada2065bc125240c806cf65a7d42872afd85ce4ca680c104d6ea0",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -485,7 +485,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
@@ -499,12 +499,13 @@
         "world.edit",
         "players.items",
         "events.cancel",
-        "data.store"
+        "data.store",
+        "chunks.hold"
       ],
-      "size": 2557354,
-      "url": "releases/nordic_ores/nordic_ores-0.11.0.zip",
-      "sha256": "93d668977e33d83c2fdd52d379441ea889fde985cb86ffdc5f4faad7c652ff6e",
-      "validated_api": "1.253",
+      "size": 2592012,
+      "url": "releases/nordic_ores/nordic_ores-0.12.0.zip",
+      "sha256": "61f68ce16964d5df16d521f75e1b05903c382046133012d6353587671e7e7a8a",
+      "validated_api": "1.254",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -518,7 +519,8 @@
         "0.9.0",
         "0.9.1",
         "0.10.0",
-        "0.11.0"
+        "0.11.0",
+        "0.12.0"
       ]
     },
     {
@@ -578,7 +580,7 @@
       "size": 1701786,
       "url": "releases/nordic_power/nordic_power-0.6.0.zip",
       "sha256": "7c1ffbc6815965750b4040cf9ca85748fdbf587f82838219530d908626e584ed",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -597,7 +599,7 @@
     {
       "id": "nordic_recipes",
       "name": "Nordic Recipes",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it, with drops from blocks and animals. Save favourites, and Shift-click a recipe to put its ingredients in the crafting grid.",
       "api": "1.232",
       "requires": [
@@ -621,17 +623,18 @@
         "players.items",
         "data.store"
       ],
-      "size": 9344,
-      "url": "releases/nordic_recipes/nordic_recipes-0.4.1.zip",
-      "sha256": "15f9a5db9d9bf3c59afbf6ee067898d3a83248952d523b97dc740a298759acfe",
-      "validated_api": "1.253",
+      "size": 9538,
+      "url": "releases/nordic_recipes/nordic_recipes-0.4.2.zip",
+      "sha256": "237ad99f981536d427f5199fbe08aaa68c4ab2af0f29db817a5c9491dae999a6",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
         "0.3.1",
         "0.4.0",
-        "0.4.1"
+        "0.4.1",
+        "0.4.2"
       ]
     },
     {
@@ -658,7 +661,7 @@
       "size": 249955,
       "url": "releases/nordic_smithing/nordic_smithing-0.16.5.zip",
       "sha256": "712ef5d3d1ae305d37c3c04cc5cf7a09d52fcec1ece0367485c6730a93d92907",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -722,7 +725,7 @@
       "size": 154213,
       "url": "releases/nordic_survival/nordic_survival-0.3.2.zip",
       "sha256": "976862dcd2b2e41776142c2721c4d6ba0452663bfab275de059be5a58ef3e508",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -781,7 +784,7 @@
       "size": 279722,
       "url": "releases/nordic_trains/nordic_trains-0.10.2.zip",
       "sha256": "e52151aca31977ce83777a16873c672723c3d72cd0b9e899fc1eccaa731e017b",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -833,7 +836,7 @@
       "size": 126435,
       "url": "releases/nordic_villages/nordic_villages-0.7.4.zip",
       "sha256": "5550c1c44eb1fdb35064800414a602daabc64a969ec07f6849ebf80628012da4",
-      "validated_api": "1.253",
+      "validated_api": "1.254",
       "versions": [
         "0.1.7",
         "0.2.0",

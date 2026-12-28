@@ -454,6 +454,25 @@
       }
     },
     {
+      "id": "nordic_ores:stone_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:item_output_hatch",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:stone_hatch",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_ores:pack_iron",
       "type": "process",
       "station": "base:workbench",
@@ -1923,6 +1942,12 @@
       }
     },
     {"id": "nordic_ores:craft_metal_faucet", "type": "shapeless", "ingredients": ["base:iron_ingot", "base:iron_ingot", "base:stone"], "result": {"item": "nordic_ores:metal_faucet", "count": 1}},
-    {"id": "nordic_ores:craft_ingot_mould_basin", "type": "shapeless", "ingredients": ["base:stone", "base:stone", "base:stone", "base:clay", "base:clay"], "result": {"item": "nordic_ores:ingot_mould_basin", "count": 1}}
+    {"id": "nordic_ores:craft_ingot_mould_basin", "type": "shapeless", "ingredients": ["base:stone", "base:stone", "base:stone", "base:clay", "base:clay"], "result": {"item": "nordic_ores:ingot_mould_basin", "count": 1}},
+    {"id": "nordic_ores:drill_controller_1", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:machine_frame", "count": 1}, {"item": "base:iron_ingot", "count": 4}, {"item": "base:copper_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_controller_1", "count": 1}},
+    {"id": "nordic_ores:drill_controller_2", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:drill_controller_1", "count": 1}, {"item": "nordic_ores:nickel_ingot", "count": 4}, {"item": "base:gold_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_controller_2", "count": 1}},
+    {"id": "nordic_ores:drill_controller_3", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:drill_controller_2", "count": 1}, {"item": "nordic_ores:titanium_ingot", "count": 4}, {"item": "nordic_ores:cobalt_ingot", "count": 4}], "result": {"item": "nordic_ores:drill_controller_3", "count": 1}},
+    {"id": "nordic_ores:drill_head_1", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 6}], "result": {"item": "nordic_ores:drill_head_1", "count": 1}},
+    {"id": "nordic_ores:drill_head_2", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 2}, {"item": "nordic_ores:chromium_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_head_2", "count": 1}},
+    {"id": "nordic_ores:drill_head_3", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:tungsten_ingot", "count": 2}, {"item": "base:diamond", "count": 1}], "result": {"item": "nordic_ores:drill_head_3", "count": 1}}
   ]
 }

@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.254 (2026-12-28, Automatisk radius for skinner og rød forhåndsvisning (punkt 691))
+- Verktøy med `curve_tool.radius = { min, max }`: radiusen følger det spilleren sikter på, og en ny skinne går ut i tangenten til den den bygger videre på. **Brudd:** `default` og C_MOD_UI { curve_place = { radius } } brukes ikke, og musehjulet endrer ikke radiusen.
+- Høyden følger også: ut fra en lagt skinne med samme stigning, inn i neste med dens stigning, og frem til punktet man sikter på.
+- Forhåndsvisningen er rød med modell også når buen er for krapp, og når serveren eller en addon sier nei.
+- `before_curve_place` kalles også mens spilleren sikter, med `preview = true`. Meldinger og andre handlinger den gir da, når ingen.
+- Pakkene: C_MOD_UI { curve_place } kan ha `check` (nummer), og serveren svarer med S_MOD_UI { curve_check, seq, ok, key, args }.
+
 ## 1.253 (2026-12-27, Snillere kollisjon for kjøretøy (punkt 692))
 - **Strø og småstein stopper ikke lenger kjøretøy**: en blokk med bokser som alle ligger innenfor en kvart blokk fra gulvet, teller ikke (vann, planter og snølag gjorde det ikke fra før).
 - **`subgrids.set_collide(id, on, clearance)`**: blokker lavere enn `clearance` blokker over bunnen av boksen stopper ikke kjøretøyet. For vogner som er bredere enn sporet.

@@ -1,7 +1,6 @@
 -- The bigger generators: a 600 rpm shaft in, 1 kV straight to a cable or 22 kV straight to an overhead line.
 local station = require("station")
 local prefix = "nordic_power:"
-local text = "nordic_power.drive."
 local designs = {
   { id = "generator_1000", volts = 1000, rate = 20000, efficiency = .94, pattern = {
     { "SKO", "GCG" },
@@ -14,14 +13,7 @@ local designs = {
   } },
 }
 
-local function status(pos)
-  local c = tnx.grid.converter(pos) or {}
-  local function label(name, args) return { type = "label", text = text .. name, args = args } end
-  local a, b = c.a or {}, c.b or {}
-  return { label("rpm", { value = string.format("%.0f", math.abs(a.voltage or 0)) }),
-    label("volts", { value = string.format("%.0f", b.voltage or 0) }),
-    label("through_kw", { input = string.format("%.1f", (c.input or 0) / 1000), output = string.format("%.1f", (c.output or 0) / 1000) }) }
-end
+local status = station.converter_status({ { "rpm", "a" }, { "volts", "b" } }, "through_kw")
 
 return function(_, block)
   for _, d in ipairs(designs) do

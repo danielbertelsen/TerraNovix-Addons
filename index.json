@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T12:49:03Z",
+  "generated": "2026-12-28T14:13:32Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -523,8 +523,8 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.5.2",
-      "description": "Water wheels, windmills, hydro power, gearboxes, generators, cables, pylons and transformer stations.",
+      "version": "0.6.0",
+      "description": "Water wheels, windmills, hydro power, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
         "resource_grid",
@@ -574,9 +574,9 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1687461,
-      "url": "releases/nordic_power/nordic_power-0.5.2.zip",
-      "sha256": "f9d463f2d1738d0d52583ddd125279a786baae87abea34d95aa9d58a24869a56",
+      "size": 1701786,
+      "url": "releases/nordic_power/nordic_power-0.6.0.zip",
+      "sha256": "7c1ffbc6815965750b4040cf9ca85748fdbf587f82838219530d908626e584ed",
       "validated_api": "1.253",
       "versions": [
         "0.2.4",
@@ -589,7 +589,8 @@
         "0.4.0",
         "0.5.0",
         "0.5.1",
-        "0.5.2"
+        "0.5.2",
+        "0.6.0"
       ]
     },
     {

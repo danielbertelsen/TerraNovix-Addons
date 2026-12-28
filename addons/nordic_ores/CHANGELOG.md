@@ -1,5 +1,12 @@
 # Nordic Ores: endringer
 
+## 0.12.0
+- **Malmfelt under grunnfjellet:** ni slags felt med 1 000 til 10 000 malm, hver med hovedmalm, bimalm og sjelden malm. Gull- og wolframfelt (med diamant, titan, uran og platina) ligger bare under fjell. Feltene blir tomme. Den geologiske skanneren viser felt innen 256 blokker.
+- **Boretårn i tre tiers** på aksling: borer 1 × 1, 2 × 2 eller 3 × 3 ned til grunnfjellet, setter borerør i hullet og henter så malm fra feltet. Tier 1 gir 1 malm per 4 s, tier 2 per 2 s og tier 3 per sekund.
+- **Tre valg i Opprett verden:** hvor ofte det er vanlige malmårer, hvor store de er, og størrelsen på malmfeltene. «Normal» gir samme malm som før.
+- Inn- og utgangslukene bruker den felles vareressursen `tnx:items`, så bånd og rør fra Nordic Logistics kan kobles rett til. Før måtte det stå en kiste imellom.
+- Krever grunnfjell i core (punkt 714) for å stoppe på grunnfjellet; uten det stopper boret nederst i verdenen.
+
 ## 0.11.0
 - **Lysbueovn:** ny 5×4×5 multiblokk på 200 kW / 22 kV (strøm fra Nordic Power). 9 knuste eller rensede + 1 grafitt gir 1 m³ flytende metall. Bronse, messing, stål og rustfritt stål.
 - Ovnen har bare flytende metall. **Tappekran og barrestøpeform:** kranen mot uttaksventilen, formen under, én barre om gangen.

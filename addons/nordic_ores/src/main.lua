@@ -127,11 +127,22 @@ local function paint(g, surface_at, ore_in, x, y, z, rx, ry, rz, salt)
     end
 end
 
+-- The world's own choice (Create world): how many veins, and how large (a radius: 1.26 is twice the ore, 1.6 four times).
+local FREQUENCY = ({ rare = 0.5, normal = 1, often = 2, very_often = 3 })[tnx.settings.get("vein_frequency")] or 1
+local SIZE = ({ small = 0.75, normal = 1, large = 1.26, huge = 1.6 })[tnx.settings.get("vein_size")] or 1
+local function sized(radius) return math.max(1, math.floor(radius * SIZE + 0.5)) end
+
 local deposits = {
     { cell = 24, tries = 3, chance = 54, extra = 29, reach = 3, x = 2, y = 1, z = 2, variation = 2, salt = 13 },
     { cell = 64, tries = 2, chance = 41, extra = 24, reach = 7, x = 4, y = 2, z = 3, variation = 3, salt = 29 },
     { cell = 144, tries = 1, chance = 32, extra = 29, reach = 14, x = 10, y = 5, z = 8, variation = 5, salt = 53 },
 }
+
+for _, layer in ipairs(deposits) do
+    layer.reach = math.ceil(layer.reach * SIZE)
+    -- more veins are more tries, as the chance cannot go above 100 %
+    if FREQUENCY > 1 then layer.tries = layer.tries * FREQUENCY end
+end
 
 local function generate_deposits(g, surface_at, layer)
     local size, reach = layer.cell, layer.reach
@@ -150,6 +161,7 @@ local function generate_deposits(g, surface_at, layer)
                         and z >= g.z0 - reach and z <= z_end + reach then
                         local surface = surface_at(x, z)
                         local chance = layer.chance + (mountain(g, surface) and layer.extra or 0)
+                        if FREQUENCY < 1 then chance = chance * FREQUENCY end
                         local detail = hash(g.seed, ax, ay, az, salt + 79)
                         if (random >> 48) % 100 < chance then
                             local rx = layer.x + ((detail >> 16) % layer.variation)
@@ -159,7 +171,7 @@ local function generate_deposits(g, surface_at, layer)
                             paint(g, surface_at, function(rock)
                                 if found[rock] == nil then found[rock] = choose_ore(surface, y, detail & 0xffff, rock) or false end
                                 return found[rock]
-                            end, x, y, z, rx, ry, rz, salt)
+                            end, x, y, z, sized(rx), sized(ry), sized(rz), salt)
                         end
                     end
                 end
@@ -184,7 +196,7 @@ local function for_outcrops(g, surface_at, reach, visit)
             if x >= g.x0 - reach and x < g.x0 + g.size + reach
                 and z >= g.z0 - reach and z < g.z0 + g.size + reach then
                 local s = surface_at(x, z)
-                local chance = mountain(g, s) and 63 or 33
+                local chance = (mountain(g, s) and 63 or 33) * FREQUENCY
                 if s.water <= 0 and s.height > g.sea_level and ((r >> 32) % 100) < chance then
                     local ore = outcrop_ores[((r >> 48) % #outcrop_ores) + 1]
                     visit(ore, x, s.height - 1, z, r, s.biome)
@@ -197,9 +209,9 @@ end
 tnx.on_generate({ stage = "ores", y_min = 3 }, function(g)
     if g.world_type == "base:flat" then return end
     local surface_at = surface_lookup(g)
-    for_outcrops(g, surface_at, 4, function(ore, x, surface_y, z, _, biome)
+    for_outcrops(g, surface_at, sized(4), function(ore, x, surface_y, z, _, biome)
         local depth = biome == "base:desert" and 13 or 6
-        paint(g, surface_at, function() return ore end, x, surface_y - depth, z, 4, 2, 3, 211)
+        paint(g, surface_at, function() return ore end, x, surface_y - depth, z, sized(4), sized(2), sized(3), 211)
     end)
     for _, layer in ipairs(deposits) do generate_deposits(g, surface_at, layer) end
 end)
@@ -235,6 +247,7 @@ require("crusher")
 require("washer")
 require("arc_furnace")
 require("casting")
+require("drill")
 require("power")
 require("prospect")
 require("oxidize")

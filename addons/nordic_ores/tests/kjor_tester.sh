@@ -21,6 +21,7 @@ obj/%.o: \$(SRC)/%.c
 	@mkdir -p \$(dir \$@); gcc -O1 -I\$(SRC)/lua -c \$< -o \$@
 MK
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
-g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/ores_test.cpp" "$LIB/libtnx.a" -o "$LIB/ores_test" -lpthread
-"$LIB/ores_test" "$CORE" "$REPO"
-
+for t in ${TEST:-ores_test drill_test}; do
+	g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/$t.cpp" "$LIB/libtnx.a" -o "$LIB/$t" -lpthread
+	"$LIB/$t" "$CORE" "$REPO"
+done

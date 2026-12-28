@@ -1,14 +1,16 @@
 -- Prospecting tools. They read the real ore blocks around the player (loaded chunks only) in small boxes, a few per tick.
 --   hammer   16 blocks: the nearest ore, nothing else
 --   detector 32 blocks: every ore type found, with amount and distance
---   scanner  64 blocks: also offset, depth range and amount
+--   scanner  64 blocks: also offset, depth range and amount, and the ore fields under the bedrock within 256 blocks (fields.lua)
 -- Every result also says where the nearest one is relative to where the player looks (ahead/behind, left/right, up/down).
 -- The key "O" (prospect_target) while holding a tool opens a window to search for one ore only.
 local catalog = require("catalog")
+local fields = require("fields")
 local PREFIX = "nordic_ores:"
 local MESSAGE = "nordic_ores.prospect"
 local BOX = 24
 local BOXES_PER_TICK = 4
+local FIELD_RADIUS, FIELDS_SHOWN = 256, 5
 local TOOLS = {
     [PREFIX .. "prospectors_hammer"] = { radius = 16, mode = "near" },
     [PREFIX .. "ore_detector"] = { radius = 32, mode = "list" },
@@ -82,6 +84,20 @@ local function boxes(px, py, pz, radius)
     return list
 end
 
+-- Straight down does not matter for a field: the direction is along the ground.
+local function tell_fields(job)
+    local list = fields.near(job.x, job.z, FIELD_RADIUS, job.target)
+    if #list == 0 then
+        tnx.players.message(job.player, MESSAGE .. ".no_field", { radius = FIELD_RADIUS })
+    end
+    for i = 1, math.min(#list, FIELDS_SHOWN) do
+        local d = list[i]
+        tnx.players.message(job.player, MESSAGE .. "_field." .. d.field.id, {
+            count = math.max(100, math.floor(d.remaining / 100 + 0.5) * 100), distance = math.floor(d.distance + 0.5) })
+        tell_direction(job, { dx = d.x - job.x, dy = 0, dz = d.z - job.z })
+    end
+end
+
 local function finish(job)
     local found = {}
     for id, e in pairs(job.ores) do found[#found + 1] = { id = id, e = e } end
@@ -111,6 +127,7 @@ local function finish(job)
     if job.unloaded > 0 then
         tnx.players.message(job.player, MESSAGE .. ".unloaded", { count = job.unloaded })
     end
+    if job.mode == "full" then tell_fields(job) end
 end
 
 local function absorb(job, r)
@@ -151,7 +168,7 @@ tnx.on("item_used", function(event)
             local target = targets[player.id]
             jobs[player.id] = {
                 player = player.id, x = x, y = y, z = z, radius = tool.radius, mode = tool.mode,
-                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, unloaded = 0, fx = fx, fz = fz,
+                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, unloaded = 0, fx = fx, fz = fz, target = target,
                 filter = target and target_blocks(target) or { ORE_TAG },
             }
             if target then

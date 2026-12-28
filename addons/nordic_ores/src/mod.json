@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_ores",
   "name": "Nordic Ores",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
   "category": "world",
   "api": "1.186",
@@ -18,6 +18,66 @@
     "world.edit",
     "players.items",
     "events.cancel",
-    "data.store"
+    "data.store",
+    "chunks.hold"
+  ],
+  "world_options": [
+    {
+      "id": "vein_frequency",
+      "type": "choice",
+      "default": "normal",
+      "options": [
+        {
+          "value": "rare"
+        },
+        {
+          "value": "normal"
+        },
+        {
+          "value": "often"
+        },
+        {
+          "value": "very_often"
+        }
+      ]
+    },
+    {
+      "id": "vein_size",
+      "type": "choice",
+      "default": "normal",
+      "options": [
+        {
+          "value": "small"
+        },
+        {
+          "value": "normal"
+        },
+        {
+          "value": "large"
+        },
+        {
+          "value": "huge"
+        }
+      ]
+    },
+    {
+      "id": "field_size",
+      "type": "choice",
+      "default": "normal",
+      "options": [
+        {
+          "value": "small"
+        },
+        {
+          "value": "normal"
+        },
+        {
+          "value": "large"
+        },
+        {
+          "value": "huge"
+        }
+      ]
+    }
   ]
 }

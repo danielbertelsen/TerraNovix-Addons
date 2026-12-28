@@ -1,7 +1,7 @@
 -- Shared multiblock machine registration, item hatches and controller window.
 local PREFIX = "nordic_ores:"
 local SHAFT = "tnx:shaft"
-local ITEMS = PREFIX .. "items"
+local ITEMS = "tnx:items" -- the shared item resource, so belts and pipes from Nordic Logistics connect to the hatches
 local WATER = "tnx:water"
 local INPUT_HATCH = PREFIX .. "item_input_hatch"
 local OUTPUT_HATCH = PREFIX .. "item_output_hatch"
@@ -11,12 +11,12 @@ local M = { machines = {}, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATC
 local sessions, filtered, inlets = {}, {}, {}
 local TEXT = "nordic_ores.machine."
 
--- Shared resources and hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output).
-tnx.register_resource({ id = ITEMS, kind = "item", unit = "1/s", typed = true })
+-- Hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output). In a net of belts or pipes
+-- the priorities decide: the input is filled from it and the output is emptied into it.
 tnx.register_grid_node({ block = INPUT_HATCH, resource = ITEMS, role = "storage", rate = 8, capacity = 32, slots = 8,
-    container = "in" })
+    container = "in", priority = 10 })
 tnx.register_grid_node({ block = OUTPUT_HATCH, resource = ITEMS, role = "storage", rate = 8, capacity = 64, slots = 8,
-    container = "out" })
+    container = "out", priority = -10 })
 
 
 local function key(x, y, z) return x .. "," .. y .. "," .. z end
@@ -141,8 +141,10 @@ local function render(player, force)
         widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", enabled = info.manual == "off" }
         widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", enabled = info.manual ~= "off" }
     end
-    widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = TEXT .. "inventory", color = "#a99d8d" }
-    widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
+    if def.input_tag then -- nothing to put into a drill
+        widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = TEXT .. "inventory", color = "#a99d8d" }
+        widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
+    end
     tnx.ui.open(player, def.window, { title = def.text .. "title", width = 520, widgets = widgets })
 end
 
@@ -210,7 +212,7 @@ local function run_hatches(def, x, y, z)
     end
 end
 
-M.slot = slot
+M.slot, M.meter = slot, meter
 
 function M.define(def)
     local buffers = def.buffers or {

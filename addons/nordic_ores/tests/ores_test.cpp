@@ -64,6 +64,9 @@ static ModFiles driver() {
 				tnx.log("info", "wi formed=" .. tostring(i.formed) .. " state=" .. tostring(i.state) .. " washed=" .. math.floor(b["nordic_ores:washed_iron"].amount) .. " water=" .. b["tnx:water"].amount)
 			elseif e.name == "ains" then
 				tnx.log("info", "ains " .. tostring(tnx.machines.insert(32, 31, 10, e.args[1], tonumber(e.args[2]))))
+			elseif e.name == "count" then
+				local c = tnx.transport.contents(tonumber(e.args[1]), tonumber(e.args[2]), tonumber(e.args[3]))
+				tnx.log("info", "count " .. math.floor(c and c.items and c.items[e.args[4]] or 0))
 			elseif e.name == "put" then
 				tnx.log("info", "put " .. tostring(tnx.transport.insert(tonumber(e.args[1]), tonumber(e.args[2]), tonumber(e.args[3]), e.args[4], tonumber(e.args[5]))))
 			elseif e.name == "ai" then
@@ -85,6 +88,16 @@ static ModFiles driver() {
 static bool yes(FEnv &e, const char *cmd, const std::string &id) {
 	return e.cmd(cmd, { id }, std::string(cmd) + " ").find("true") != std::string::npos;
 }
+// Every language key a window shows ("text", and the "name" argument of a row) must exist in the language file.
+static void check_keys(const ModValue &v, const std::string &lang, std::vector<std::string> &missing) {
+	for (const ModValue &x : v.items()) check_keys(x, lang, missing);
+	for (const auto &kv : v.entries()) {
+		const std::string &t = kv.second.as_string();
+		if ((kv.first == "text" || kv.first == "name") && t.rfind("nordic_ores", 0) == 0 && lang.find("\"" + t + "\":") == std::string::npos) missing.push_back(t);
+		check_keys(kv.second, lang, missing);
+	}
+}
+
 static void seconds(FEnv &e, double s) {
 	for (int i = 0; i < int(s * 10 + 0.5); i++) e.mm.tick(TICK_STEP);
 	for (const std::string &l : take_log(e.mm)) CHECK_MSG(l.find("error in") == std::string::npos, l);
@@ -228,6 +241,16 @@ int main(int argc, char **argv) {
 
 	e.mm.set_players({ { 1, 32.5, 31.0, 8.5, 0 } });
 	dispatch(e, "block_used", { { "player", I(1) }, { "block", S("nordic_ores:arc_controller") }, { "x", I(32) }, { "y", I(31) }, { "z", I(10) }, { "frame", I(0) }, { "item", S("") } });
+	const std::string lang = slurp(ROOT + "/addons/nordic_ores/src/lang/nb.json");
+	auto keys_ok = [&]() {
+		std::vector<std::string> missing;
+		int windows = 0;
+		for (const ModAction &x : e.mm.take_actions())
+			if (x.args.find("widgets")) windows++, check_keys(x.args, lang, missing);
+		CHECK_MSG(windows > 0 && missing.empty(), "vinduet: " + std::to_string(windows) + (missing.empty() ? "" : " mangler " + missing[0]));
+	};
+	seconds(e, 1);
+	keys_ok();
 	auto program = [&](const char *p) { dispatch(e, "ui_changed", { { "player", I(1) }, { "window", S("arc_furnace") }, { "field", S("program") }, { "value", S(p) } }); };
 	program("bronze");
 	ains("nordic_ores:crushed_copper", "27");
@@ -244,16 +267,38 @@ int main(int argc, char **argv) {
 
 	program("pure");
 	e.mm.take_actions();
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("cast_iron") } });
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 	ains("nordic_ores:crushed_iron", "9");
 	seconds(e, 15);
 	e.mm.take_actions();
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("cast_iron") } });
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 	int64_t given = 0;
 	for (const ModAction &x : e.mm.take_actions())
 		if (x.type == ModAction::Type::Game && x.key == "give" && x.args.get_string("item") == "base:iron_ingot") given += x.args.get_int("count");
 	CHECK_MSG(given == 9, std::to_string(given) + " / " + ai());
 
+	std::printf("støping til utgangsluka, og strømbrudd midt i eneste porsjon\n");
+	e.w.place(e.mm, 34, 31, 12, "nordic_ores:item_output_hatch");
+	ains("nordic_ores:crushed_tin", "9");
+	seconds(e, 8);
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
+	seconds(e, 3);
+	CHECK_MSG(e.cmd("count", { "34", "31", "12", "nordic_ores:tin_ingot" }, "count ") != "count 0", "autostøping");
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
+	keys_ok();
+	const std::string iron = ai();
+	ains("nordic_ores:crushed_iron", "9");
+	seconds(e, 2);
+	e.w.place(e.mm, 32, 31, 9, "base:air");
+	seconds(e, 10);
+	a1 = ai();
+	CHECK_MSG(a1.find("state=unpowered") != std::string::npos, "strømbrudd: " + a1);
+	e.w.place(e.mm, 32, 31, 9, "ores_test:supply");
+	seconds(e, 10);
+	a1 = ai();
+	CHECK_MSG(a1.find("iron=1 ") != std::string::npos, "etter strømbruddet: " + iron + " -> " + a1);
+
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 	std::printf("ventiler: ut til en tank, inn fra en tank\n");
 	e.w.place(e.mm, 34, 31, 14, "nordic_ores:metal_outlet_valve");
 	e.w.place(e.mm, 34, 31, 15, "ores_test:pipe");
@@ -270,6 +315,11 @@ int main(int argc, char **argv) {
 	seconds(e, 20);
 	a1 = ai();
 	CHECK_MSG(a1.find("tin=2 ") != std::string::npos, "inntaksventilen: " + a1);
+	// the tank is full of bronze, so the outlet still holds 1 m3 of steel: tearing it down gives it back
+	const std::string before = ai();
+	dispatch(e, "before_block_change", { { "player", I(1) }, { "x", I(34) }, { "y", I(31) }, { "z", I(14) }, { "old", S("nordic_ores:metal_outlet_valve") }, { "new", S("base:air") } });
+	a1 = ai();
+	CHECK_MSG(before.find("steel=0 ") != std::string::npos ? a1.find("steel=1 ") != std::string::npos : a1 != before, "riving: " + before + " -> " + a1);
 
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");

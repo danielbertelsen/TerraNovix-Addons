@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T12:02:09Z",
+  "generated": "2026-12-28T12:05:19Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -499,9 +499,9 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 2507407,
+      "size": 2507752,
       "url": "releases/nordic_ores/nordic_ores-0.11.0.zip",
-      "sha256": "9f04702e1e68daea869a79b922f1ca83dc7093dd290b887b8619d51a93b4f9bf",
+      "sha256": "d3c3df2e137fca868f809fa5bd3ea8ccbb78a751c86850d763da97aefa7cf381",
       "validated_api": "1.253",
       "versions": [
         "0.1.3",

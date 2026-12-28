@@ -176,7 +176,9 @@ local function run_hatches(def, x, y, z)
         local k = key(b.x, b.y, b.z)
         if def.water and block == def.water.hatch then draw_water(def, x, y, z, b) end
         local tag = block == INPUT_HATCH and def.input_tag or block == OUTPUT_HATCH and def.output_tag
-        local allow = tag and (block == INPUT_HATCH and def.input_filter or { tag })
+        local allow = tag
+            if block == INPUT_HATCH then allow = tag and (def.input_filter or { tag })
+            elseif tag then allow = def.output_filter or { tag } end
         if allow and filtered[k] ~= table.concat(allow, ",")
             and pcall(tnx.transport.set_filter, b.x, b.y, b.z, { allow = allow }) then
             filtered[k] = table.concat(allow, ",")

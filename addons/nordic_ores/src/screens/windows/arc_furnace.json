@@ -134,14 +134,25 @@
         ]
       },
       {
-        "type": "widget",
-        "widget": "power",
-        "align_h": "center"
+        "type": "hbox",
+        "gap": 16,
+        "pack": "center",
+        "children": [
+          {
+            "type": "widget",
+            "widget": "power",
+            "align_h": "center"
+          },
+          {
+            "type": "widget",
+            "widget": "tank",
+            "align_h": "center"
+          }
+        ]
       },
       {
         "type": "widget",
-        "widget": "tank",
-        "align_h": "center"
+        "widget": "metals"
       },
       {
         "type": "part",

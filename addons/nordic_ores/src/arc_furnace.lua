@@ -8,7 +8,7 @@ local ID = PREFIX .. "arc_furnace"
 local CTRL = PREFIX .. "arc_controller"
 local VALVE_IN, VALVE_OUT = PREFIX .. "metal_inlet_valve", PREFIX .. "metal_outlet_valve"
 local STATE = PREFIX .. "arc_settings"
-local TEXT = PREFIX .. "arc."
+local TEXT = "nordic_ores.arc."
 local GRAPHITE, COAL, MELT = PREFIX .. "graphite", "base:coal", PREFIX .. "melt"
 local CRUSHED, WASHED = "#" .. PREFIX .. "crushed_materials", "#" .. PREFIX .. "washed_materials"
 local TANK, BARS = 8, metals.BARS
@@ -24,9 +24,11 @@ local buffers = {
     [GRAPHITE] = { capacity = 64, port = "in" }, [COAL] = { capacity = 64, port = "in" },
 }
 local fluids = {}
+local ingots = {}
 for _, m in ipairs(metals.list) do
     buffers[m.fluid] = { capacity = TANK, group = MELT, port = "none" }
     fluids[#fluids + 1] = m.fluid
+    ingots[#ingots + 1] = m.ingot
 end
 
 -- A valve is a small tank of its own (1 m3) that the step empties into or fills from the furnace. The inlet's priority
@@ -74,7 +76,7 @@ for _, r in ipairs(recipes) do by_id[r.id] = r end
 
 -- A running cycle has already taken its inputs: count them as still there, or a mix would cancel itself.
 local function with_running(info)
-    local r = info.state == "working" and by_id[info.recipe or ""]
+    local r = by_id[info.recipe or ""]
     for id, n in pairs(r and r.inputs or {}) do
         for buffer, b in pairs(info.buffers) do
             if buffer == id then b.amount = b.amount + n end
@@ -126,6 +128,17 @@ local function piped(v)
 end
 
 -- Molten metal between the valves and the tank. An alloy keeps its parts in the furnace.
+local owner = {} -- outlet valve position -> its furnace, filled by run_valves (again after a restart)
+local function key(p) return p.x .. "," .. p.y .. "," .. p.z end
+tnx.on("before_block_change", function(e)
+    local c = e.old == VALVE_OUT and owner[key(e)]
+    if not c then return end
+    for id, n in pairs((tnx.transport.contents(e.x, e.y, e.z) or {}).items or {}) do
+        local put = tnx.machines.insert(c.x, c.y, c.z, id, n) or 0
+        if put > 0 then tnx.transport.extract(e.x, e.y, e.z, id, put) end
+    end
+end)
+
 local function run_valves(parts, x, y, z, program)
     for _, v in ipairs(parts[VALVE_IN] or {}) do
         for id, n in pairs((tnx.transport.contents(v.x, v.y, v.z) or {}).items or {}) do
@@ -135,6 +148,7 @@ local function run_valves(parts, x, y, z, program)
     end
     local keep = ALLOYS[program] and ALLOYS[program].parts or {}
     for _, v in ipairs(parts[VALVE_OUT] or {}) do
+        owner[key(v)] = { x = x, y = y, z = z }
         local info = tnx.machines.info(x, y, z)
         for _, m in ipairs(piped(v) and metals.list or {}) do
             local n = not keep[m.id] and amount(info, m.fluid) or 0
@@ -200,16 +214,17 @@ local function formed_widgets(widgets, s, info)
     end
     add({ type = "label", id = "power", text = TEXT .. "power", color = "#e7b36a",
         args = { kw = math.floor((info.drive and info.drive.power or 0) / 1000 + 0.5) } })
-    local total = 0
+    -- one scrolling list, so the window keeps its height however many metals are in the tank
+    local total, rows = 0, {}
     for _, m in ipairs(metals.list) do
         local bars = whole_bars(info, m)
         total = total + amount(info, m.fluid)
         if bars > 0 then
-            add({ type = "label", id = "metal_" .. m.id, text = TEXT .. "metal_row", color = m.color,
-                args = { name = PREFIX .. "metal." .. m.id, bars = bars } })
-            if m.ingot then add({ type = "button", id = "cast_" .. m.id, text = TEXT .. "take_bars" }) end
+            rows[#rows + 1] = { id = m.id, text = TEXT .. (m.ingot and "metal_row" or "metal_row_molten"),
+                args = { name = "nordic_ores.metal." .. m.id, bars = bars }, color = m.color, enabled = m.ingot ~= nil }
         end
     end
+    add({ type = "list", id = "metals", rows = rows, height = 100, press = true })
     add({ type = "label", id = "tank", text = TEXT .. "tank", color = "#a99d8d",
         args = { bars = math.floor(total * BARS + 1e-6), capacity = TANK * BARS } })
     add({ type = "button", id = "autocast", text = TEXT .. (set.cast and "autocast_on" or "autocast_off") })
@@ -219,7 +234,7 @@ local function set_state(s, values) tnx.components.set_block({ x = s.x, y = s.y,
 
 local function on_action(s, event, info)
     if event.button == "autocast" then set_state(s, { cast = not settings(s).cast }); return end
-    local m = metals.by_id[(event.button or ""):match("^cast_(.+)$") or ""]
+    local m = event.button == "metals" and metals.by_id[event.row or ""]
     if not m or not m.ingot then return end
     local n = math.min(whole_bars(info, m), 64)
     if n < 1 then return end
@@ -255,6 +270,7 @@ base.define({
     input_tag = CRUSHED,
     input_filter = { CRUSHED, WASHED, GRAPHITE, COAL },
     output_tag = MELT,
+    output_filter = ingots,
     recipes = recipes,
     step = step,
     signature = signature,

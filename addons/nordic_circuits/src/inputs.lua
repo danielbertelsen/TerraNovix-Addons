@@ -19,7 +19,7 @@ end
 
 -- knapp: stein holder 1 s, tre 1,5 s
 local BUTTON_TIME = { stone_button = 1.0, wood_button = 1.5 }
-for _, b in ipairs({ { "stone_button", "base:stone", "stone" }, { "wood_button", "base:oak_planks", "wood" } }) do
+for _, b in ipairs({ { "stone_button", "base:stone", "stone" }, { "wood_button", "base:planks_warm", "wood" } }) do
   for _, on in ipairs({ false, true }) do
     tnx.register_block({ id = M .. b[1] .. (on and "_on" or ""), shape = "boxes", rotates = true, up_down = true, hardness = 0.5, sound = b[3],
       boxes = { { 0.35, 0.4, 0, 0.65, 0.6, on and 0.0625 or 0.125 } }, category = C, interact = "mod", placeable = not on,
@@ -31,7 +31,7 @@ end
 -- trykkplater og snubletråd: hvem som utløser dem
 local PLATES = {
   stone_plate = { tex = "base:stone", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true } },
-  wood_plate = { tex = "base:oak_planks", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true, item = true } },
+  wood_plate = { tex = "base:planks_warm", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true, item = true } },
   tripwire = { tex = M .. "tripwire", kinds = { player = true, mob = true, npc = true, ent = true, vehicle = true } },
 }
 for id, p in U.sorted(PLATES) do

@@ -25,6 +25,7 @@
     "nordic_smithing.smelter.progress": "Progress {percent} %",
     "nordic_smithing.smelter.tank_empty": "The tank is empty",
     "nordic_smithing.smelter.tank_amount": "Tank {units} / {capacity}",
+    "nordic_smithing.smelter.metal_row": "{name}: {units}",
     "nordic_smithing.smelter.mark_melt": "melts",
     "nordic_smithing.smelter.mark_full": "full speed",
     "nordic_smithing.smelter.input": "In",

@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.16.4
+- Smelteverket: navn og mengde for hvert metall står på samme linje, så «Flytende aluminium» ikke går over tallet.
+
 ## 0.16.3
 - **Nye teksturer:** rustningen i bronse og stål har fått egne ikoner (før bare en farge).
 

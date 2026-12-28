@@ -77,9 +77,9 @@ local function drawing(contents, capacity, temp, fuels, fuel_cap)
             tip = TEXT .. (own and ("tip_" .. l.metal) or "tip_other"),
             tip_args = { units = units(l.units), percent = pct, name = m.name or l.metal } }
         local ty = 14 + (i - 1) * 18
+        -- navn og mengde i én tekst, så et langt navn aldri går over tallet
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = ty, size = 14, color = m.color or "#ff9040",
-            text = m.name or ("block.nordic_smithing.metal_" .. l.metal) }
-        shapes[#shapes + 1] = { kind = "text", x = TX + TW + 140, y = ty, size = 14, color = "#dbc6a9", text = units(l.units) }
+            text = TEXT .. "metal_row", args = { name = m.name or ("block.nordic_smithing.metal_" .. l.metal), units = units(l.units) } }
     end
     if #list == 0 then
         shapes[#shapes + 1] = { kind = "text", x = TX + TW + 10, y = 14, size = 14, color = "#a99d8d", text = TEXT .. "tank_empty" }

@@ -13,6 +13,7 @@ tnx.register_extension_point({ id = "nordic_recipes:machine_views",
   fields = { slots = "table", arrow = "table" } })
 
 local machine_block, known, views, eggs -- lest første gang de trengs
+local droppers -- alt som slipper noe: { kind, source, shown, drops } (å liste alle blokkene tar 30 ms, så bare én gang)
 local members = {} -- #merkelapp -> gjenstandene som er med og ikke er slått av (ett oppslag i spillet tar over 100 ms)
 
 local function load_lists()
@@ -159,15 +160,35 @@ local function drop_widget(source, drops)
   return { type = "recipe", layout = "flow", columns = 1, inputs = { { item = source } }, outputs = outs }
 end
 
-local function add_drops(list, item, mode, kind, source, shown, drops)
-  if type(drops) ~= "table" or #drops == 0 then return end
-  local hit = mode == "uses" and (source == item or shown == item) or mode == "makes" and has(drops, item)
-  if hit then list[#list + 1] = { key = kind .. ":" .. source, group = "nordic_recipes.drops", widget = drop_widget(shown, drops) } end
+local function add_drops(list, item, mode, d)
+  local hit = mode == "uses" and (d.source == item or d.shown == item) or mode == "makes" and has(d.drops, item)
+  if hit then list[#list + 1] = { key = d.kind .. ":" .. d.source, group = "nordic_recipes.drops", widget = drop_widget(d.shown, d.drops) } end
+end
+
+local function load_droppers()
+  if droppers then return end
+  droppers = {}
+  local function add(kind, source, shown, drops)
+    if type(drops) == "table" and #drops > 0 then droppers[#droppers + 1] = { kind = kind, source = source, shown = shown, drops = drops } end
+  end
+  for _, b in ipairs(tnx.blocks.list({ max = M.ALL })) do
+    add("b", b.id, b.id, b.drops)
+    add("h", b.id, b.id, b.harvest)
+  end
+  for _, m in ipairs(tnx.mobs.types()) do
+    if not m.disabled then add("a", m.id, eggs[m.id] or m.id, m.drops) end -- dyret vises som egget sitt
+  end
+end
+
+-- Leser listene én gang (90 ms med alle Nordic-addonene).
+function M.load()
+  load_lists()
+  load_droppers()
 end
 
 -- Alle oppføringene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn, maskiner, egne oppskrifter, drops.
 function M.find(item, mode)
-  load_lists()
+  M.load()
   local list = {}
   for _, r in ipairs(mode == "makes" and tnx.recipes.for_item(item) or tnx.recipes.uses(item)) do
     local grid = (r.type == "shaped" or r.type == "shapeless") and not (r.time and r.time > 0)
@@ -183,13 +204,7 @@ function M.find(item, mode)
         outputs = d.outputs, station = d.station, time = d.time, arrow = d.arrow } }
     end
   end
-  for _, b in ipairs(tnx.blocks.list({ max = M.ALL })) do
-    add_drops(list, item, mode, "b", b.id, b.id, b.drops)
-    add_drops(list, item, mode, "h", b.id, b.id, b.harvest)
-  end
-  for _, m in ipairs(tnx.mobs.types()) do
-    if not m.disabled then add_drops(list, item, mode, "a", m.id, eggs[m.id] or m.id, m.drops) end -- dyret vises som egget sitt
-  end
+  for _, d in ipairs(droppers) do add_drops(list, item, mode, d) end
   local out = {}
   for _, e in ipairs(list) do
     local station = e.widget.station

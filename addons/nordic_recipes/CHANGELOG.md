@@ -1,5 +1,8 @@
 # Nordic Recipes
 
+## 0.4.2
+- R og U svarer raskere: det som slipper gjenstander, leses én gang mens spilleren kommer inn, ikke ved hvert trykk. Med alle Nordic-addonene brukte hvert trykk 30–55 ms i serveren, nå ca. 3 ms (punkt 696).
+
 ## 0.4.1
 - Side i guideboka (punkt 624).
 

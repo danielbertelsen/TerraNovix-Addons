@@ -32,6 +32,7 @@ tnx.register_key({ id = "toggle", key = "I", text = "nordic_recipes.key.toggle" 
 tnx.on("player_joined", function(e)
   hidden[e.id] = nil
   show(e.id)
+  sources.load() -- listene leses mens spilleren kommer inn, ikke ved første R eller U (punkt 696)
 end)
 
 tnx.on("ui_closed", function(e)

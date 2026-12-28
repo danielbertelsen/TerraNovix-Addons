@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T15:59:06Z",
+  "generated": "2026-12-28T17:22:08Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -599,7 +599,7 @@
     {
       "id": "nordic_recipes",
       "name": "Nordic Recipes",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it, with drops from blocks and animals. Save favourites, and Shift-click a recipe to put its ingredients in the crafting grid.",
       "api": "1.232",
       "requires": [
@@ -623,9 +623,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 9344,
-      "url": "releases/nordic_recipes/nordic_recipes-0.4.1.zip",
-      "sha256": "15f9a5db9d9bf3c59afbf6ee067898d3a83248952d523b97dc740a298759acfe",
+      "size": 9538,
+      "url": "releases/nordic_recipes/nordic_recipes-0.4.2.zip",
+      "sha256": "237ad99f981536d427f5199fbe08aaa68c4ab2af0f29db817a5c9491dae999a6",
       "validated_api": "1.254",
       "versions": [
         "0.1.0",
@@ -633,7 +633,8 @@
         "0.3.0",
         "0.3.1",
         "0.4.0",
-        "0.4.1"
+        "0.4.1",
+        "0.4.2"
       ]
     },
     {

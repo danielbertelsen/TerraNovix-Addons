@@ -715,6 +715,24 @@
       "nordic_ores:cobalt_block",
       "nordic_ores:platinum_block",
       "nordic_ores:chromium_block"
+    ],
+    "nordic_ores:washed_materials": [
+      "nordic_ores:washed_copper",
+      "nordic_ores:washed_iron",
+      "nordic_ores:washed_tin",
+      "nordic_ores:washed_zinc",
+      "nordic_ores:washed_lead",
+      "nordic_ores:washed_silver",
+      "nordic_ores:washed_gold",
+      "nordic_ores:washed_aluminium",
+      "nordic_ores:washed_nickel",
+      "nordic_ores:washed_titanium",
+      "nordic_ores:washed_tungsten",
+      "nordic_ores:washed_uranium",
+      "nordic_ores:washed_lithium",
+      "nordic_ores:washed_cobalt",
+      "nordic_ores:washed_platinum",
+      "nordic_ores:washed_chromium"
     ]
   }
 }

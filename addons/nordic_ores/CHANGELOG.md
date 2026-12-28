@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.10.0
+- **Vaskeri:** ny 3×3×3 multiblokk på aksling. 2 knuste + 0,25 m³ vann gir 3 rensede, så 1 metallmalm blir 3 barrer. Vanninntaket henter fra vann inntil det (bruker det ikke opp) eller får det fra rør.
+- Akselinntaket heter nå bare «Akselinntak» og brukes av begge maskinene.
+
 ## 0.9.1
 - **Sider i guideboka** (tast P): å finne malm, dybdene, knuseren og lagringsblokkene, på norsk og engelsk.
 - **Rettet (punkt 585):** addonen slo av kobberet som stikker opp nær startstedet, så den første kobberhakka krevde graving.

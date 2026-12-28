@@ -1683,6 +1683,191 @@
         "count": 4
       },
       "_gen": true
+    },
+    {
+      "id": "nordic_ores:smelt_washed_copper",
+      "type": "smelting",
+      "input": "nordic_ores:washed_copper",
+      "time": 10,
+      "result": {
+        "item": "base:copper_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_iron",
+      "type": "smelting",
+      "input": "nordic_ores:washed_iron",
+      "time": 10,
+      "result": {
+        "item": "base:iron_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_tin",
+      "type": "smelting",
+      "input": "nordic_ores:washed_tin",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tin_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_zinc",
+      "type": "smelting",
+      "input": "nordic_ores:washed_zinc",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:zinc_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_lead",
+      "type": "smelting",
+      "input": "nordic_ores:washed_lead",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lead_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_silver",
+      "type": "smelting",
+      "input": "nordic_ores:washed_silver",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:silver_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_gold",
+      "type": "smelting",
+      "input": "nordic_ores:washed_gold",
+      "time": 10,
+      "result": {
+        "item": "base:gold_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_aluminium",
+      "type": "smelting",
+      "input": "nordic_ores:washed_aluminium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:aluminium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_nickel",
+      "type": "smelting",
+      "input": "nordic_ores:washed_nickel",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:nickel_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_titanium",
+      "type": "smelting",
+      "input": "nordic_ores:washed_titanium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:titanium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_tungsten",
+      "type": "smelting",
+      "input": "nordic_ores:washed_tungsten",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:tungsten_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_uranium",
+      "type": "smelting",
+      "input": "nordic_ores:washed_uranium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:uranium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_lithium",
+      "type": "smelting",
+      "input": "nordic_ores:washed_lithium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:lithium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_cobalt",
+      "type": "smelting",
+      "input": "nordic_ores:washed_cobalt",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:cobalt_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_platinum",
+      "type": "smelting",
+      "input": "nordic_ores:washed_platinum",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:platinum_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:smelt_washed_chromium",
+      "type": "smelting",
+      "input": "nordic_ores:washed_chromium",
+      "time": 10,
+      "result": {
+        "item": "nordic_ores:chromium_ingot",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_washer_controller",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:bucket",
+        "base:iron_ingot"
+      ],
+      "result": {
+        "item": "nordic_ores:washer_controller",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_water_inlet_hatch",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:bucket"
+      ],
+      "result": {
+        "item": "nordic_ores:water_inlet_hatch",
+        "count": 1
+      }
     }
   ]
 }

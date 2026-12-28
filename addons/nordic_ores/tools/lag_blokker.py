@@ -200,5 +200,7 @@ for i, st in enumerate(COPPER):
                 px[(cx + dx) % 64, cy] = (74, 170, 140, 255)
     save(st, im)
 
+_tb = ROOT / "tools" / "teksturbehov.json"  # merge: lag_vask.py's entries stay
+need = {**(json.loads(_tb.read_text(encoding="utf-8")) if _tb.exists() else {}), **need}
 (ROOT / "tools" / "teksturbehov.json").write_text(json.dumps(need, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print("ok", len(blocks), "blokker", len(recipes), "oppskrifter")

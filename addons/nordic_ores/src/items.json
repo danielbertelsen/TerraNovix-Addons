@@ -324,6 +324,102 @@
       "color": "#5a5f7a",
       "stack": 1,
       "texture": "nordic_ores:geological_scanner"
+    },
+    {
+      "id": "nordic_ores:washed_copper",
+      "color": "#bc7444",
+      "stack": 64,
+      "texture": "nordic_ores:washed_copper"
+    },
+    {
+      "id": "nordic_ores:washed_iron",
+      "color": "#9a8f88",
+      "stack": 64,
+      "texture": "nordic_ores:washed_iron"
+    },
+    {
+      "id": "nordic_ores:washed_tin",
+      "color": "#b6b8c2",
+      "stack": 64,
+      "texture": "nordic_ores:washed_tin"
+    },
+    {
+      "id": "nordic_ores:washed_zinc",
+      "color": "#8fa7a6",
+      "stack": 64,
+      "texture": "nordic_ores:washed_zinc"
+    },
+    {
+      "id": "nordic_ores:washed_lead",
+      "color": "#716d91",
+      "stack": 64,
+      "texture": "nordic_ores:washed_lead"
+    },
+    {
+      "id": "nordic_ores:washed_silver",
+      "color": "#c6d3dd",
+      "stack": 64,
+      "texture": "nordic_ores:washed_silver"
+    },
+    {
+      "id": "nordic_ores:washed_gold",
+      "color": "#e0b84a",
+      "stack": 64,
+      "texture": "nordic_ores:washed_gold"
+    },
+    {
+      "id": "nordic_ores:washed_aluminium",
+      "color": "#a78e82",
+      "stack": 64,
+      "texture": "nordic_ores:washed_aluminium"
+    },
+    {
+      "id": "nordic_ores:washed_nickel",
+      "color": "#a9a767",
+      "stack": 64,
+      "texture": "nordic_ores:washed_nickel"
+    },
+    {
+      "id": "nordic_ores:washed_titanium",
+      "color": "#a0a5b7",
+      "stack": 64,
+      "texture": "nordic_ores:washed_titanium"
+    },
+    {
+      "id": "nordic_ores:washed_tungsten",
+      "color": "#646675",
+      "stack": 64,
+      "texture": "nordic_ores:washed_tungsten"
+    },
+    {
+      "id": "nordic_ores:washed_uranium",
+      "color": "#9cab53",
+      "stack": 64,
+      "texture": "nordic_ores:washed_uranium"
+    },
+    {
+      "id": "nordic_ores:washed_lithium",
+      "color": "#b79ebc",
+      "stack": 64,
+      "texture": "nordic_ores:washed_lithium"
+    },
+    {
+      "id": "nordic_ores:washed_cobalt",
+      "color": "#5675a5",
+      "stack": 64,
+      "texture": "nordic_ores:washed_cobalt"
+    },
+    {
+      "id": "nordic_ores:washed_platinum",
+      "color": "#baccbf",
+      "stack": 64,
+      "texture": "nordic_ores:washed_platinum"
+    },
+    {
+      "id": "nordic_ores:washed_chromium",
+      "color": "#6d8c83",
+      "stack": 64,
+      "texture": "nordic_ores:washed_chromium"
     }
   ],
   "fuel": {

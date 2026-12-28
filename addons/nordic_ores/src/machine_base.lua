@@ -103,7 +103,7 @@ local function render(player, force)
     local torque = math.floor((drive.torque or 0) + 0.5)
     local progress = math.floor(math.max(0, math.min(info.progress or 0, 1)) * 100 + 0.5)
     local tank = def.water and info.buffers and info.buffers[WATER]
-    local water = tank and string.format("%.1f", tank.amount) or ""
+    local water = tank and math.floor(tank.amount * 1000 + 0.5) or ""
     local signature = table.concat({ state, tostring(info.formed), rpm, torque, progress, info.manual or "", water,
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0,
         s.orientation }, "/")
@@ -123,7 +123,7 @@ local function render(player, force)
     else
         if def.water then
             widgets[#widgets + 1] = { type = "label", id = "water", text = TEXT .. "water",
-                args = { amount = water, capacity = def.water.capacity }, color = "#7fb8e8" }
+                args = { amount = water, capacity = def.water.capacity * 1000 }, color = "#7fb8e8" }
         end
         widgets[#widgets + 1] = meter("rpm", rpm, def.shaft.rpm, "RPM", "#e7b36a")
         widgets[#widgets + 1] = { type = "label", id = "lab_in", text = TEXT .. "input", color = "#dbc6a9" }

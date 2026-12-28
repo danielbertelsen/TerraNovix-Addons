@@ -694,6 +694,6 @@
     "nordic_ores.washer.state.working": "Washing",
     "nordic_ores.washer.state.blocked": "Output full",
     "nordic_ores.washer.state.unpowered": "No shaft power. Connect a drive to the shaft inlet.",
-    "nordic_ores.machine.water": "Water: {amount} / {capacity} m³"
+    "nordic_ores.machine.water": "Water: {amount} / {capacity} litres"
   }
 }

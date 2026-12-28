@@ -694,6 +694,6 @@
     "nordic_ores.washer.state.working": "Vasker",
     "nordic_ores.washer.state.blocked": "Utgangen er full",
     "nordic_ores.washer.state.unpowered": "Mangler akseldrift. Koble til akselinntaket.",
-    "nordic_ores.machine.water": "Vann: {amount} / {capacity} m³"
+    "nordic_ores.machine.water": "Vann: {amount} / {capacity} liter"
   }
 }

@@ -266,6 +266,35 @@ static Built build(Rig &r, int tier, int x, int z, const std::string &motor = ""
 }
 static std::string pos(const Built &b) { return std::to_string(b.cx) + "," + std::to_string(b.cy) + "," + std::to_string(b.cz); }
 
+// A row in the scanner's window does not wrap: about 70 letters fit, whatever the ore and the numbers are.
+static void test_row_lengths() {
+	std::printf("skannervinduet: ingen linje er for lang\n");
+	for (const char *l : { "nb", "en" }) {
+		ModValue v;
+		std::string perr;
+		CHECK_MSG(parse_json(slurp(ROOT + "/addons/nordic_ores/src/lang/" + l + ".json"), v, perr), perr);
+		int rows = 0;
+		for (const auto &kv : v.find("strings")->entries()) {
+			const std::string &k = kv.first;
+			bool row = k.rfind("nordic_ores.prospect_", 0) == 0;
+			for (const char *p : { "dir.", "empty", "unloaded", "no_field", "field_left" }) row = row || k.rfind(std::string("nordic_ores.prospect.") + p, 0) == 0;
+			if (!row) continue;
+			rows++;
+			size_t letters = 0;
+			bool arg = false;
+			std::string name;
+			for (const char c : kv.second.as_string()) {
+				if (c == '{') arg = true, name.clear();
+				else if (c == '}') arg = false, letters += name == "count" ? 5 : 3;
+				else if (arg) name += c;
+				else letters += (c & 0xC0) != 0x80; // UTF-8: count letters, not bytes
+			}
+			CHECK_MSG(letters <= 70, k + ": " + std::to_string(letters) + " tegn");
+		}
+		CHECK_MSG(rows > 80, std::to_string(rows));
+	}
+}
+
 static void test_rigs() {
 	std::printf("boretårn\n");
 	Rig r("small");
@@ -304,7 +333,8 @@ static void test_rigs() {
 			for (size_t i = 0; i < lines; i++) keys += rows->items()[i].get_string("text") + " ";
 		}
 		CHECK_MSG(lists == 1 && messages == 1 && lines >= 3, std::to_string(lists) + " vinduer, " + std::to_string(messages) + " meldinger, " + std::to_string(lines) + " linjer");
-		CHECK_MSG(has(keys, "nordic_ores.prospect_field.copper") && has(keys, "prospect.dir."), keys);
+		CHECK_MSG(keys.rfind("nordic_ores.prospect_field.", 0) == 0, "feltene står ikke øverst: " + keys);
+		CHECK_MSG(has(keys, "nordic_ores.prospect_field.copper nordic_ores.prospect.field_left nordic_ores.prospect.dir."), keys);
 		std::printf("  skanneren: ett vindu med %zu linjer\n", lines);
 	}
 
@@ -482,6 +512,7 @@ int main(int argc, char **argv) {
 	if (argc < 3) return std::printf("bruk: drill_test <terranovix-checkout> <addon-repo>\n"), 2;
 	CORE = argv[1], ROOT = argv[2];
 	std::printf("== drill_test ==\n");
+	test_row_lengths();
 	test_rigs();
 	if (!std::getenv("RIGS")) test_veins();
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");

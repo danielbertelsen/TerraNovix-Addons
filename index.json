@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T15:23:22Z",
+  "generated": "2026-12-28T15:59:06Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -502,9 +502,9 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2591946,
+      "size": 2592012,
       "url": "releases/nordic_ores/nordic_ores-0.12.0.zip",
-      "sha256": "2cacb3aff1ac28ddd34b7e51afd551b68ae05b9c9cd0edde1cfb096184994bb3",
+      "sha256": "61f68ce16964d5df16d521f75e1b05903c382046133012d6353587671e7e7a8a",
       "validated_api": "1.254",
       "versions": [
         "0.1.3",

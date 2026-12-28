@@ -53,7 +53,8 @@ local function relative(job, dx, dy, dz)
     return MESSAGE .. ".dir." .. f .. "_" .. s .. "_" .. v, { ahead = fn, side = sn, height = vn }
 end
 
--- The result is a list: the game shows only one message at a time.
+-- The result is a list: the game shows only one message at a time. A row does not wrap and has room for about 786 px,
+-- so the texts are short; drill_test checks them.
 local function tell(job, text, args, color)
     local rows = job.rows
     rows[#rows + 1] = { id = "row_" .. #rows + 1, text = text, args = args, color = color }
@@ -107,8 +108,9 @@ local function tell_fields(job)
     end
     for i = 1, math.min(#list, FIELDS_SHOWN) do
         local d = list[i]
-        tell(job, MESSAGE .. "_field." .. d.field.id, {
-            count = math.max(100, math.floor(d.remaining / 100 + 0.5) * 100), distance = math.floor(d.distance + 0.5) }, "#e7b36a")
+        tell(job, MESSAGE .. "_field." .. d.field.id, nil, "#e7b36a")
+        tell(job, MESSAGE .. ".field_left", {
+            count = math.max(100, math.floor(d.remaining / 100 + 0.5) * 100), distance = math.floor(d.distance + 0.5) })
         tell_direction(job, { dx = d.x - job.x, dy = 0, dz = d.z - job.z })
     end
 end
@@ -117,6 +119,7 @@ local function finish(job)
     local found = {}
     for id, e in pairs(job.ores) do found[#found + 1] = { id = id, e = e } end
     table.sort(found, function(a, b) return a.e.distance < b.e.distance end)
+    if job.mode == "full" then tell_fields(job) end -- first: up to 26 ores would push them out of sight
     if #found == 0 then
         tell(job, MESSAGE .. ".empty", { radius = job.radius })
     elseif job.mode == "near" then
@@ -142,7 +145,6 @@ local function finish(job)
     if job.unloaded > 0 then
         tell(job, MESSAGE .. ".unloaded", { count = job.unloaded })
     end
-    if job.mode == "full" then tell_fields(job) end
     show(job)
 end
 

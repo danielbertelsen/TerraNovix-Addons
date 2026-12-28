@@ -61,6 +61,8 @@ func _steps(steps: Array) -> void:
 				await wait(0.2)
 			"state":
 				print("BENCH_STATE %s %s %s" % [step[1], world.block_name(maxi(world.get_block(v3i(step[1])), 0)), world.get_block_state(v3i(step[1]))])
+			"level":
+				await _level(int(step[1]), int(step[2]), int(step[3]), int(step[4]), int(step[5]))
 			"chest":
 				_chest(v3i(step[1]), step[2], int(step[3]))
 			"stand":
@@ -200,6 +202,34 @@ func _blocks(list: Array) -> void:
 	if not cells.is_empty():
 		world.sys_set_blocks(cells, 0)
 	say("satte %d blokker" % list.size())
+
+
+## Flat tomt i en generert verden: fra `y` og opp tømmes, under fylles det til fast grunn, med gress øverst.
+func _level(x0: int, z0: int, x1: int, z1: int, y: int) -> void:
+	stand(Vector3((x0 + x1) / 2.0, y + 30, (z0 + z1) / 2.0))
+	await quiet()
+	var cells := PackedInt32Array()
+	var air: int = 0
+	var missing := 0
+	for x in range(x0, x1 + 1):
+		for z in range(z0, z1 + 1):
+			if world.get_block(Vector3i(x, y - 1, z)) < 0:
+				missing += 1
+				continue
+			for cy in range(y, y + 40):
+				if world.get_block(Vector3i(x, cy, z)) > air:
+					cells.append_array([x, cy, z, air])
+			cells.append_array([x, y - 1, z, _block("base:grass")])
+			for cy in range(y - 2, y - 14, -1):
+				var id: int = world.get_block(Vector3i(x, cy, z))
+				if id > air and not world.block_name(id).begins_with("base:water"):
+					break
+				cells.append_array([x, cy, z, _block("base:dirt")])
+	if missing > 0:
+		say("FEIL: %d kolonner var ikke lastet i level %d,%d" % [missing, x0, z0])
+	if not cells.is_empty():
+		world.sys_set_blocks(cells, 0)
+	await process_frame
 
 
 func _chest(cell: Vector3i, item: String, count: int) -> void:

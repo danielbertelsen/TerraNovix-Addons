@@ -31,7 +31,7 @@ def find_godot(given):
 class Home:
     """En midlertidig brukermappe for Godot med addonene i."""
 
-    def __init__(self, core, mods):
+    def __init__(self, core, mods, edits=()):
         self.dir = Path(tempfile.mkdtemp(prefix="tnx_bench_"))
         name = next(l.split('"')[1] for l in (core / "game" / "project.godot").read_text(encoding="utf-8").splitlines() if l.startswith("config/name="))
         # TNX_ADDON_DOCS: en tom mappe i stedet for Dokumenter/TerraNovix/Addons, ellers blir spillerens addons med
@@ -49,6 +49,12 @@ class Home:
             src = HERE / m if (HERE / m).is_dir() else ADDONS / m / "src"
             shutil.copytree(src, self.user / "mods" / m)
             todo += [d for d in json.loads((src / "mod.json").read_text(encoding="utf-8")).get("depends", []) if d != "base"]
+        for mod, name, old, new in edits:  # scenens egne endringer i KOPIEN av en addon (scener.py)
+            f = self.user / "mods" / mod / name
+            text = f.read_text(encoding="utf-8")
+            if old not in text:
+                sys.exit("%s/%s er endret siden scenen ble skrevet: finner ikke «%s» (rett scener.py)" % (mod, name, old))
+            f.write_text(text.replace(old, new), encoding="utf-8")
 
     def close(self):
         if os.environ.get("KEEP"):
@@ -92,7 +98,7 @@ def check(log, proc, what):
 
 
 def build(a, scene):
-    home = Home(a.core, scene["mods"])
+    home = Home(a.core, scene["mods"], scene.get("edits", ()))
     spec = {k: scene[k] for k in ("mods", "world", "stand", "steps")}
     spec["name"] = "bench_" + a.scene
     (home.dir / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
@@ -114,7 +120,7 @@ def build(a, scene):
         if not measure["villages"]:
             sys.exit("Ingen landsbyer funnet, se %s" % log)
     shutil.make_archive(str(a.out / a.scene), "zip", folder)
-    (a.out / (a.scene + ".json")).write_text(json.dumps({"mods": scene["mods"], "measure": measure}, indent=1), encoding="utf-8")
+    (a.out / (a.scene + ".json")).write_text(json.dumps({"mods": scene["mods"], "edits": scene.get("edits", []), "measure": measure}, indent=1), encoding="utf-8")
     home.close()
     print("Bygget:", a.out / (a.scene + ".zip"))
 
@@ -124,7 +130,7 @@ def run(a):
     measure = manifest["measure"]
     if a.seconds:
         measure["seconds"], measure["settle"] = a.seconds, min(a.seconds, measure["settle"])
-    home = Home(a.core, manifest["mods"])
+    home = Home(a.core, manifest["mods"], manifest.get("edits", ()))
     shutil.unpack_archive(a.out / (a.scene + ".zip"), home.user / "worlds" / measure["world"])
     stamp = time.strftime("%Y%m%d-%H%M%S")
     out = a.out / ("%s-%s.json" % (a.scene, stamp))
@@ -207,7 +213,7 @@ def main():
     ap.add_argument("--godot")
     ap.add_argument("--out", type=Path, default=HERE / "ut", help="hvor verdener og resultater legges")
     ap.add_argument("--headless", action="store_true", help="uten tegning (skyen): bare simuleringen")
-    ap.add_argument("--innbyggere", type=int, default=100, help="scenen «by»")
+    ap.add_argument("--innbyggere", type=int, default=100, help="scenene «by» og «levendeby»")
     ap.add_argument("--villages", "--landsbyer", type=int, default=3, help="scenene «server» og «mp»: en spiller i hver")
     ap.add_argument("--seconds", "--sek", type=float, default=0, help="kortere målinger (prøvekjøring)")
     ap.add_argument("--timeout", type=float, default=1800)
@@ -216,7 +222,8 @@ def main():
     a.godot = find_godot(a.godot)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.action == "bygg":
-        build(a, scener.by(a.innbyggere) if a.scene == "by" else scener.SCENES[a.scene]())
+        town = {"by": scener.by, "levendeby": scener.levende_by}.get(a.scene)
+        build(a, town(a.innbyggere) if town else scener.SCENES[a.scene]())
     else:
         run(a)
 

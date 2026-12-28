@@ -1920,6 +1920,8 @@
         "item": "nordic_ores:metal_outlet_valve",
         "count": 1
       }
-    }
+    },
+    {"id": "nordic_ores:craft_metal_faucet", "type": "shapeless", "ingredients": ["base:iron_ingot", "base:iron_ingot", "base:stone"], "result": {"item": "nordic_ores:metal_faucet", "count": 1}},
+    {"id": "nordic_ores:craft_ingot_mould_basin", "type": "shapeless", "ingredients": ["base:stone", "base:stone", "base:stone", "base:clay", "base:clay"], "result": {"item": "nordic_ores:ingot_mould_basin", "count": 1}}
   ]
 }

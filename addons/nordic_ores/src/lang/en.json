@@ -739,10 +739,13 @@
     "nordic_ores.arc.graphite": "Graphite",
     "nordic_ores.arc.coal": "Coal (steel)",
     "nordic_ores.arc.power": "Power: {kw} kW",
-    "nordic_ores.arc.metal_row": "{name}: {bars} ingots (click to cast)",
-    "nordic_ores.arc.metal_row_molten": "{name}: {bars} ingots (molten only)",
+    "nordic_ores.arc.metal_row": "{name}: {bars} ingots",
     "nordic_ores.arc.tank": "Tank: {bars} of {capacity} ingots",
-    "nordic_ores.arc.autocast_on": "Casting into output hatch: on",
-    "nordic_ores.arc.autocast_off": "Casting into output hatch: off"
+    "block.nordic_ores.metal_faucet": "Tapping faucet",
+    "block.nordic_ores.ingot_mould_basin": "Bar mould",
+    "nordic_ores.casting.no_basin": "Put a bar mould right below the faucet.",
+    "nordic_ores.casting.busy": "Take the bar out of the mould first (empty hand).",
+    "nordic_ores.casting.no_furnace": "The faucet must be next to the outlet valve of a formed arc furnace.",
+    "nordic_ores.casting.need_metal": "The furnace does not hold enough metal for one bar."
   }
 }

@@ -2,7 +2,8 @@
 
 ## 0.11.0
 - **Lysbueovn:** ny 5×4×5 multiblokk på 200 kW / 22 kV (strøm fra Nordic Power). 9 knuste eller rensede + 1 grafitt gir 1 m³ flytende metall. Bronse, messing, stål og rustfritt stål.
-- Barrer fra vinduet eller automatisk til utgangsluken. Inntaks- og uttaksventil kobler til rør og tanker, også fra Nordic Smithing.
+- Ovnen har bare flytende metall. **Tappekran og barrestøpeform:** kranen mot uttaksventilen, formen under, én barre om gangen.
+- Inntaks- og uttaksventil kobler til rør og tanker, også fra Nordic Smithing.
 - Ny barre: rustfritt stål.
 
 ## 0.10.0

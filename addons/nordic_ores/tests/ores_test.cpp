@@ -67,6 +67,8 @@ static ModFiles driver() {
 			elseif e.name == "count" then
 				local c = tnx.transport.contents(tonumber(e.args[1]), tonumber(e.args[2]), tonumber(e.args[3]))
 				tnx.log("info", "count " .. math.floor(c and c.items and c.items[e.args[4]] or 0))
+			elseif e.name == "drain" then
+				tnx.log("info", "drain " .. tostring(tnx.machines.extract(32, 31, 10, "metal:iron", 8)))
 			elseif e.name == "put" then
 				tnx.log("info", "put " .. tostring(tnx.transport.insert(tonumber(e.args[1]), tonumber(e.args[2]), tonumber(e.args[3]), e.args[4], tonumber(e.args[5]))))
 			elseif e.name == "ai" then
@@ -266,26 +268,30 @@ int main(int argc, char **argv) {
 	CHECK_MSG(a1.find("steel=2 ") != std::string::npos && a1.find("iron=0 ") != std::string::npos, a1);
 
 	program("pure");
-	e.mm.take_actions();
+	std::printf("støping: kran inntil uttaksventilen, barrestøpeform under\n");
+	e.w.place(e.mm, 34, 31, 14, "nordic_ores:metal_outlet_valve");
+	seconds(e, 2);
+	e.w.place(e.mm, 35, 30, 14, "nordic_ores:ingot_mould_basin");
+	e.w.place(e.mm, 35, 31, 14, "nordic_ores:metal_faucet");
+	auto use = [&](int x, int y, int z, const char *block) { dispatch(e, "block_used", { { "player", I(1) }, { "block", S(block) }, { "x", I(x) }, { "y", I(y) }, { "z", I(z) }, { "frame", I(0) }, { "item", S("") } }); };
+	auto given = [&](const char *item) {
+		int64_t n = 0;
+		for (const ModAction &x : e.mm.take_actions())
+			if (x.type == ModAction::Type::Game && x.key == "give" && x.args.get_string("item") == item) n += x.args.get_int("count");
+		return n;
+	};
 	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 	ains("nordic_ores:crushed_iron", "9");
-	seconds(e, 15);
-	e.mm.take_actions();
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
-	int64_t given = 0;
-	for (const ModAction &x : e.mm.take_actions())
-		if (x.type == ModAction::Type::Game && x.key == "give" && x.args.get_string("item") == "base:iron_ingot") given += x.args.get_int("count");
-	CHECK_MSG(given == 9, std::to_string(given) + " / " + ai());
-
-	std::printf("støping til utgangsluka, og strømbrudd midt i eneste porsjon\n");
-	e.w.place(e.mm, 34, 31, 12, "nordic_ores:item_output_hatch");
-	ains("nordic_ores:crushed_tin", "9");
 	seconds(e, 8);
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
-	seconds(e, 3);
-	CHECK_MSG(e.cmd("count", { "34", "31", "12", "nordic_ores:tin_ingot" }, "count ") != "count 0", "autostøping");
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
 	keys_ok();
+	use(35, 31, 14, "nordic_ores:metal_faucet");
+	use(35, 30, 14, "nordic_ores:ingot_mould_basin");
+	CHECK_MSG(given("base:iron_ingot") == 0, "barren er ikke kald ennå");
+	seconds(e, 8);
+	use(35, 30, 14, "nordic_ores:ingot_mould_basin");
+	CHECK_MSG(given("base:iron_ingot") == 1, "barren fra formen / " + ai());
+
+	std::printf("strømbrudd midt i eneste porsjon\n");
 	const std::string iron = ai();
 	ains("nordic_ores:crushed_iron", "9");
 	seconds(e, 2);
@@ -296,11 +302,10 @@ int main(int argc, char **argv) {
 	e.w.place(e.mm, 32, 31, 9, "ores_test:supply");
 	seconds(e, 10);
 	a1 = ai();
-	CHECK_MSG(a1.find("iron=1 ") != std::string::npos, "etter strømbruddet: " + iron + " -> " + a1);
+	CHECK_MSG(a1.find("iron=1.88889") != std::string::npos, "etter strømbruddet (én bar er tappet): " + iron + " -> " + a1);
 
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 	std::printf("ventiler: ut til en tank, inn fra en tank\n");
-	e.w.place(e.mm, 34, 31, 14, "nordic_ores:metal_outlet_valve");
+	e.cmd("drain", {}, "drain ");
 	e.w.place(e.mm, 34, 31, 15, "ores_test:pipe");
 	e.w.place(e.mm, 34, 31, 16, "ores_test:drum");
 	seconds(e, 20);
@@ -321,25 +326,6 @@ int main(int argc, char **argv) {
 	a1 = ai();
 	CHECK_MSG(before.find("steel=0 ") != std::string::npos ? a1.find("steel=1 ") != std::string::npos : a1 != before, "riving: " + before + " -> " + a1);
 
-	e.w.place(e.mm, 34, 31, 14, F);
-	e.w.place(e.mm, 30, 31, 14, F);
-	seconds(e, 3);
-	// with automatic casting on, an alloy still gets its parts: the alloy is cast, not the parts
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
-	program("stainless_steel");
-	ains("nordic_ores:crushed_chromium", "9");
-	ains("nordic_ores:crushed_nickel", "9");
-	ains("nordic_ores:graphite", "20");
-	seconds(e, 15); // the ore buffer holds 64 in all
-	ains("nordic_ores:crushed_iron", "54");
-	seconds(e, 60);
-	const std::string bars = e.cmd("count", { "34", "31", "12", "nordic_ores:stainless_steel_ingot" }, "count ");
-	// all 72 bars are stainless: in the hatch (it holds 64 things) or still molten
-	a1 = ai();
-	const int cast = std::atoi(bars.c_str() + 6), molten = int(std::atof(a1.c_str() + a1.find("stainless=") + 10) + 0.5);
-	CHECK_MSG(cast > 0 && cast + molten == 72, "legering med autostøping: " + bars + " / " + a1);
-	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
-	program("pure");
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");
 	return failures == 0 ? 0 : 1;

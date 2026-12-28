@@ -1,6 +1,6 @@
 -- The arc furnace: industrial melting on 200 kW at 22 kV. 9 crushed or washed ore and one graphite electrode give 1 m3
--- of molten metal (9 ingots), and alloys are mixed from the tank. Metal comes in and goes out through valves (pipes,
--- also to and from Nordic Smithing), or is cast into bars from the window or into the item output hatch.
+-- of molten metal (9 ingots), and alloys are mixed from the tank. The furnace only holds it molten: it comes in and goes
+-- out through valves (pipes, also to and from Nordic Smithing) and is cast into bars in a casting basin (casting.lua).
 local base = require("machine_base")
 local metals = require("metals")
 local PREFIX = "nordic_ores:"
@@ -15,7 +15,7 @@ local TANK, BARS = 8, metals.BARS
 
 tnx.register_component_type({ id = STATE, fields = {
     program = { type = "enum", values = { "pure", "bronze", "brass", "steel", "stainless_steel" }, default = "pure" },
-    cast = { type = "boolean", default = false },
+    pour = { type = "string", default = "" }, -- the metal picked for the faucet
 } })
 tnx.set_components(CTRL, { components = { [STATE] = {} } })
 
@@ -24,11 +24,9 @@ local buffers = {
     [GRAPHITE] = { capacity = 64, port = "in" }, [COAL] = { capacity = 64, port = "in" },
 }
 local fluids = {}
-local ingots = {}
 for _, m in ipairs(metals.list) do
     buffers[m.fluid] = { capacity = TANK, group = MELT, port = "none" }
     fluids[#fluids + 1] = m.fluid
-    ingots[#ingots + 1] = m.ingot
 end
 
 -- A valve is a small tank of its own (1 m3) that the step empties into or fills from the furnace. The inlet's priority
@@ -165,18 +163,6 @@ end
 
 local function whole_bars(info, m) return math.floor(amount(info, m.fluid) * BARS + 1e-6) end
 
-local function cast_to_hatch(hatch, x, y, z, program)
-    local keep = parts_kept(program)
-    local info = tnx.machines.info(x, y, z)
-    for _, m in ipairs(metals.list) do
-        local n = m.ingot and not keep[m.id] and math.min(whole_bars(info, m), 16) or 0
-        if n > 0 then
-            local put = tnx.transport.insert(hatch.x, hatch.y, hatch.z, m.ingot, n) or 0
-            if put > 0 then tnx.machines.extract(x, y, z, m.fluid, put / BARS) end
-        end
-    end
-end
-
 local function step(_, x, y, z)
     local info = tnx.machines.info(x, y, z)
     local set = tnx.components.get_block({ x = x, y = y, z = z }, STATE)
@@ -187,15 +173,13 @@ local function step(_, x, y, z)
     if info.selected ~= recipe then tnx.machines.configure(x, y, z, { recipe = recipe }) end
     local parts = parts_of(x, y, z)
     run_valves(parts, x, y, z, set.program)
-    local hatch = set.cast and (parts[base.OUTPUT_HATCH] or {})[1]
-    if hatch then cast_to_hatch(hatch, x, y, z, set.program) end
 end
 
 local function settings(s) return tnx.components.get_block({ x = s.x, y = s.y, z = s.z }, STATE) or {} end
 
 local function signature(s, info)
     local set = settings(s)
-    local parts = { set.program or "", tostring(set.cast), math.floor((info.drive and info.drive.power or 0) / 1000) }
+    local parts = { set.program or "", set.pour or "", math.floor((info.drive and info.drive.power or 0) / 1000) }
     for id, b in pairs(info.buffers) do
         if id:match("^metal:") and b.amount > 0 then parts[#parts + 1] = id .. "=" .. math.floor(b.amount * BARS + 1e-6) end
     end
@@ -219,32 +203,27 @@ local function formed_widgets(widgets, s, info)
     add({ type = "label", id = "power", text = TEXT .. "power", color = "#e7b36a",
         args = { kw = math.floor((info.drive and info.drive.power or 0) / 1000 + 0.5) } })
     -- one scrolling list, so the window keeps its height however many metals are in the tank
-    local total, rows = 0, {}
+    local total, rows, picked = 0, {}, nil
     for _, m in ipairs(metals.list) do
         local bars = whole_bars(info, m)
         total = total + amount(info, m.fluid)
         if bars > 0 then
-            rows[#rows + 1] = { id = m.id, text = TEXT .. (m.ingot and "metal_row" or "metal_row_molten"),
-                args = { name = "nordic_ores.metal." .. m.id, bars = bars }, color = m.color, enabled = m.ingot ~= nil }
+            if set.pour == m.id then picked = m.id end
+            rows[#rows + 1] = { id = m.id, text = TEXT .. "metal_row",
+                args = { name = "nordic_ores.metal." .. m.id, bars = bars }, color = m.color }
         end
     end
-    add({ type = "list", id = "metals", rows = rows, height = 100, press = true })
+    add({ type = "list", id = "metals", rows = rows, height = 100, press = true,
+        value = picked })
     add({ type = "label", id = "tank", text = TEXT .. "tank", color = "#a99d8d",
         args = { bars = math.floor(total * BARS + 1e-6), capacity = TANK * BARS } })
-    add({ type = "button", id = "autocast", text = TEXT .. (set.cast and "autocast_on" or "autocast_off") })
 end
 
 local function set_state(s, values) tnx.components.set_block({ x = s.x, y = s.y, z = s.z }, STATE, values) end
 
-local function on_action(s, event, info)
-    if event.button == "autocast" then set_state(s, { cast = not settings(s).cast }); return end
-    local m = event.button == "metals" and metals.by_id[event.row or ""]
-    if not m or not m.ingot then return end
-    local n = math.min(whole_bars(info, m), 64)
-    if n < 1 then return end
-    local took = tnx.machines.extract(s.x, s.y, s.z, m.fluid, n / BARS) or 0
-    local bars = math.floor(took * BARS + 1e-6)
-    if bars > 0 then tnx.inventory.give(event.player, m.ingot, bars) end
+-- A click on a metal in the list picks what the faucet pours.
+local function on_action(s, event)
+    if event.button == "metals" and metals.by_id[event.row or ""] then set_state(s, { pour = event.row }) end
 end
 
 local function on_change(s, event)
@@ -267,14 +246,12 @@ base.define({
     },
     key = {
         C = CTRL, E = PREFIX .. "electrode_holder",
-        F = { frame, base.INPUT_HATCH, base.OUTPUT_HATCH, VALVE_IN, VALVE_OUT },
+        F = { frame, base.INPUT_HATCH, VALVE_IN, VALVE_OUT },
     },
     buffers = buffers,
     groups = { [MELT] = TANK },
     input_tag = CRUSHED,
     input_filter = { CRUSHED, WASHED, GRAPHITE, COAL },
-    output_tag = MELT,
-    output_filter = ingots,
     recipes = recipes,
     step = step,
     signature = signature,
@@ -289,3 +266,12 @@ base.define({
     end,
     fx = { working = { effect = "sparks", amount = 8, color = "#ffd27a", lifetime = 0.5, offset = { y = 3.6 } } },
 })
+
+return {
+    -- the controller of the furnace whose outlet valve is here, or nil (known after the furnace's first step)
+    source = function(x, y, z)
+        if tnx.world.get_block(x, y, z) ~= VALVE_OUT then return nil end
+        return owner[x .. "," .. y .. "," .. z]
+    end,
+    picked = function(c) return settings(c).pour end,
+}

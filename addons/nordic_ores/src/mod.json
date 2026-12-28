@@ -17,6 +17,7 @@
   "permissions": [
     "world.edit",
     "players.items",
-    "events.cancel"
+    "events.cancel",
+    "data.store"
   ]
 }

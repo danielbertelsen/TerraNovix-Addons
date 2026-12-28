@@ -165,11 +165,6 @@
         "children": [
           {
             "type": "widget",
-            "widget": "autocast",
-            "align_h": "center"
-          },
-          {
-            "type": "widget",
             "widget": "auto",
             "align_h": "center"
           },

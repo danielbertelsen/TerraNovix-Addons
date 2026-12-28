@@ -6,7 +6,7 @@ order: 28
 Lysbueovnen smelter knust eller renset malm til flytende metall og blander legeringer. 9 malm og 1 grafitt (elektroden) gir 1 m³ metall, som er 9 barrer.
 
 ## Bygging
-Den er 5 × 4 × 5: kontrollen foran i andre lag, hul inni, og tre elektrodeholdere på rad midt i taket. Resten er maskinrammer. Luker og metallventiler kan stå i stedet for rammer.
+Den er 5 × 4 × 5: kontrollen foran i andre lag, hul inni, og tre elektrodeholdere på rad midt i taket. Resten er maskinrammer. Inntaksluker og metallventiler kan stå i stedet for rammer.
 
 {recipe nordic_ores:arc_controller}
 {recipe nordic_ores:electrode_holder}
@@ -22,6 +22,9 @@ Ovnen trekker ca. 200 kW på 22 kV. Koble kraftnettet fra Nordic Power inntil ko
 - **Stål:** 1 m³ jern og 4 kull. **Rustfritt stål:** 6 deler jern, 1 del krom og 1 del nikkel.
 
 ## Ut av ovnen
-Støp barrer fra vinduet, eller slå på automatisk støping til utgangsluken. Bronse, messing og stål finnes bare flytende og støpes i Nordic Smithing.
+Ovnen har bare flytende metall. Barrer støper du i en barrestøpeform: sett en tappekran inntil uttaksventilen og støpeformen rett under. Velg metall i ovnsvinduet, høyreklikk kranen, vent til barren er kald, og ta den med tom hånd. Bronse, messing og stål har bare barrer når Nordic Smithing er med.
 
-Uttaksventilen fyller rør og tanker, og inntaksventilen henter flytende metall fra dem, også fra Nordic Smithing. En tank tar ett metall om gangen.
+{recipe nordic_ores:metal_faucet}
+{recipe nordic_ores:ingot_mould_basin}
+
+Uttaksventilen fyller også rør og tanker, og inntaksventilen henter flytende metall fra dem, også fra Nordic Smithing. En tank tar ett metall om gangen.

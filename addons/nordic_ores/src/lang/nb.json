@@ -739,10 +739,13 @@
     "nordic_ores.arc.graphite": "Grafitt",
     "nordic_ores.arc.coal": "Kull (stål)",
     "nordic_ores.arc.power": "Effekt: {kw} kW",
-    "nordic_ores.arc.metal_row": "{name}: {bars} barrer (trykk for å støpe)",
-    "nordic_ores.arc.metal_row_molten": "{name}: {bars} barrer (bare flytende)",
+    "nordic_ores.arc.metal_row": "{name}: {bars} barrer",
     "nordic_ores.arc.tank": "Tank: {bars} av {capacity} barrer",
-    "nordic_ores.arc.autocast_on": "Støp i utgangsluka: på",
-    "nordic_ores.arc.autocast_off": "Støp i utgangsluka: av"
+    "block.nordic_ores.metal_faucet": "Tappekran",
+    "block.nordic_ores.ingot_mould_basin": "Barrestøpeform",
+    "nordic_ores.casting.no_basin": "Sett en barrestøpeform rett under kranen.",
+    "nordic_ores.casting.busy": "Ta barren ut av støpeformen først (tom hånd).",
+    "nordic_ores.casting.no_furnace": "Kranen må stå inntil uttaksventilen på en ferdig lysbueovn.",
+    "nordic_ores.casting.need_metal": "Ovnen har ikke nok metall til en barre."
   }
 }

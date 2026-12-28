@@ -19,6 +19,10 @@ static ModFiles driver() {
 	std::string deps = WITH_ORES ? R"(["nordic_smithing","nordic_ores"])" : R"(["nordic_smithing"])";
 	d.files.push_back({ "mod.json", R"({"id":"smith_test","api":"1.168","main":"main.lua","depends":)" + deps + R"(,"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
+		tnx.register_block({ id = "smith_test:pipe", shape = "cube" })
+		tnx.register_block({ id = "smith_test:drum", shape = "cube" })
+		tnx.register_grid_node({ block = "smith_test:pipe", resource = "tnx:fluid", role = "conductor", rate = 4 })
+		tnx.register_grid_node({ block = "smith_test:drum", resource = "tnx:fluid", role = "storage", rate = 4, capacity = 20 })
 		tnx.on("command", function(e)
 			local a = {}
 			for i, v in ipairs(e.args) do a[i] = tonumber(v) or v end
@@ -44,6 +48,9 @@ static ModFiles driver() {
 				tnx.log("info", "ins " .. tostring(tnx.machines.insert(a[1], a[2], a[3], a[4], a[5])))
 			elseif e.name == "take" then
 				tnx.log("info", "take " .. tostring(tnx.machines.extract(a[1], a[2], a[3], a[4], a[5])))
+			elseif e.name == "drum" then
+				local c = tnx.transport.contents(a[1], a[2], a[3])
+				tnx.log("info", "drum " .. string.format("%g", c and c.items["metal:iron"] or 0))
 			elseif e.name == "nbuf" then
 				local n = 0
 				for _ in pairs(tnx.machines.info(a[1], a[2], a[3]).buffers) do n = n + 1 end
@@ -82,6 +89,14 @@ static void build(Env &e, int x0, int y0, int z0, int sx, int sy, int sz, bool g
 				e.w.place(e.mm, x, y, z, id);
 			}
 }
+
+static void dispatch(Env &e, const char *ev, const std::vector<std::pair<std::string, ModValue>> &fields) {
+	ModValue a = ModValue::map();
+	for (const auto &f : fields) a.set(f.first, f.second);
+	e.mm.dispatch(ev, a);
+}
+static ModValue S(const std::string &s) { return ModValue::string(s); }
+static ModValue I(int i) { return ModValue::integer(i); }
 
 int main(int argc, char **argv) {
 	if (argc < 3) {
@@ -365,6 +380,37 @@ int main(int argc, char **argv) {
 		CHECK_MSG(units(X, Y + 1, Z + 1, "tin") == 6, std::to_string(units(X, Y + 1, Z + 1, "tin")));
 		s = e.cmd("fluid", { "metal:tin" }, "fluid ");
 		CHECK_MSG(has(s, "fluid true"), s);
+	}
+
+	{ // 0.16.5: metal through a fluid hatch and pipes counts like a bucket (1 m3 = 9 ingots), both ways
+		std::printf("væskeluke: 9 enheter jern ut i rør er 1 m3, og tilbake igjen\n");
+		const double before = units(X, Y + 1, Z + 1, "iron");
+		const int HX = X + 2, HY = Y + 1, HZ = Z + 4; // south wall, the face points away from the box
+		e.w.place(e.mm, HX, HY, HZ, "nordic_smithing:configurable_fluid_hatch");
+		e.mm.set_players({ { 1, HX + 0.5, double(HY), HZ + 1.5, 0 } });
+		auto setting = [&](const char *field, const char *value) {
+			dispatch(e, "ui_changed", { { "player", I(1) }, { "window", S("configure_hatch") }, { "field", S(field) }, { "value", S(value) } });
+			seconds(e, 0.5);
+		};
+		seconds(e, 3);
+		dispatch(e, "block_used", { { "player", I(1) }, { "block", S("nordic_smithing:configurable_fluid_hatch") }, { "x", I(HX) }, { "y", I(HY) }, { "z", I(HZ) }, { "frame", I(0) }, { "item", S("") } });
+		setting("target", "metal");
+		setting("direction", "out");
+		e.w.place(e.mm, HX, HY, HZ + 1, "smith_test:pipe");
+		e.w.place(e.mm, HX, HY, HZ + 2, "smith_test:drum");
+		seconds(e, 40);
+		const std::string at_x = std::to_string(HX), at_y = std::to_string(HY), at_z = std::to_string(HZ + 2);
+		s = e.cmd("drum", { at_x, at_y, at_z }, "drum ");
+		const double left = units(X, Y + 1, Z + 1, "iron");
+		const double m3 = std::atof(s.c_str() + 5);
+		CHECK_MSG(m3 > 0 && std::fabs(before - left - m3 * 9) < 0.5, s + " tank " + std::to_string(before) + " -> " + std::to_string(left));
+		setting("direction", "in");
+		seconds(e, 40);
+		CHECK_MSG(std::fabs(units(X, Y + 1, Z + 1, "iron") - before) < 0.01, std::to_string(before) + " -> " + std::to_string(units(X, Y + 1, Z + 1, "iron")));
+		e.w.place(e.mm, HX, HY, HZ + 1, "base:air");
+		e.w.place(e.mm, HX, HY, HZ + 2, "base:air");
+		e.w.place(e.mm, HX, HY, HZ, "nordic_smithing:smelter_bricks");
+		seconds(e, 3);
 	}
 
 	{ // 0.5.0: a drain in the east wall (where the glass is), a faucet outside it, a casting basin right below the faucet

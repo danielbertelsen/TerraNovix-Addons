@@ -1901,6 +1901,7 @@
       "ingredients": [
         "nordic_ores:machine_frame",
         "base:iron_ingot",
+        "base:iron_ingot",
         "base:bucket"
       ],
       "result": {

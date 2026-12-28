@@ -148,6 +148,27 @@ int main(int argc, char **argv) {
 	take_log(e.mm);
 
 	std::printf("data: blokker og merkelapper\n");
+	{ // two recipes with the same ingredients: the grid only ever gives the first
+		ModValue v;
+		std::string perr, dup;
+		CHECK_MSG(parse_json(slurp(ROOT + "/addons/nordic_ores/src/recipes.json"), v, perr), perr);
+		const ModValue *list = v.find("recipes") ? v.find("recipes") : &v;
+		std::map<std::string, std::string> seen;
+		for (const ModValue &r : list->items()) {
+			const std::string type = r.find("type") ? r.find("type")->as_string() : "";
+			std::vector<std::string> parts;
+			if (const ModValue *in = r.find("ingredients"); in && type == "shapeless")
+				for (const ModValue &x : in->items()) parts.push_back(x.as_string());
+			if (parts.empty()) continue;
+			std::sort(parts.begin(), parts.end());
+			std::string key;
+			for (const std::string &x : parts) key += x + " ";
+			const std::string id = r.find("id")->as_string();
+			if (seen.count(key)) dup += id + " = " + seen[key] + "; ";
+			seen[key] = id;
+		}
+		CHECK_MSG(seen.size() > 5 && dup.empty(), "like oppskrifter: " + dup);
+	}
 	for (const char *b : { "iron_block", "tin_block", "chromium_block", "raw_iron_block", "raw_platinum_block", "coal_block", "sulfur_block", "quartz_block",
 	                       "diamond_block", "fluorite_block", "quartz_bricks", "copper_block", "copper_block_exposed", "copper_block_weathered", "copper_block_oxidized" })
 		CHECK_MSG(yes(e, "bx", std::string("nordic_ores:") + b), b);
@@ -290,6 +311,15 @@ int main(int argc, char **argv) {
 	seconds(e, 8);
 	use(35, 30, 14, "nordic_ores:ingot_mould_basin");
 	CHECK_MSG(given("base:iron_ingot") == 1, "barren fra formen / " + ai());
+	// bronze has no bar without Nordic Smithing: the faucet pours nothing else in its place
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("bronze") } });
+	const std::string unpoured = ai();
+	e.mm.take_actions();
+	use(35, 31, 14, "nordic_ores:metal_faucet");
+	seconds(e, 8);
+	use(35, 30, 14, "nordic_ores:ingot_mould_basin");
+	CHECK_MSG(given("base:iron_ingot") == 0 && ai() == unpoured, "bronse uten smia: " + unpoured + " -> " + ai());
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("metals") }, { "row", S("iron") } });
 
 	std::printf("strømbrudd midt i eneste porsjon\n");
 	const std::string iron = ai();

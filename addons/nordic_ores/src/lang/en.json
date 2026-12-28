@@ -746,6 +746,7 @@
     "nordic_ores.casting.no_basin": "Put a bar mould right below the faucet.",
     "nordic_ores.casting.busy": "Take the bar out of the mould first (empty hand).",
     "nordic_ores.casting.no_furnace": "The faucet must be next to the outlet valve of a formed arc furnace.",
+    "nordic_ores.casting.no_bar": "This metal cannot be cast into bars here. It takes Nordic Smithing.",
     "nordic_ores.casting.need_metal": "The furnace does not hold enough metal for one bar."
   }
 }

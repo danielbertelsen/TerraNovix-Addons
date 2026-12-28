@@ -67,14 +67,22 @@ function C.pour(x, y, z, turn)
     if not c then return "no_furnace" end
     local info = tnx.machines.info(c.x, c.y, c.z)
     local function bars(m) return info.buffers[m.fluid].amount * metals.BARS end
-    local picked = metals.by_id[furnace.picked(c) or ""]
-    local best = picked and bars(picked) >= 1 - 1e-6 and bar(picked) and picked or nil
-    if not best then
+    -- A picked metal is the only one poured; without a pick, the one there is most of that has a bar.
+    local function enough(m) return bars(m) >= 1 - 1e-6 end
+    local best = metals.by_id[furnace.picked(c) or ""]
+    if best then
+        if not enough(best) then return "need_metal" end
+        if not bar(best) then return "no_bar" end
+    else
+        local molten
         for _, m in ipairs(metals.list) do
-            if bar(m) and bars(m) >= 1 - 1e-6 and (not best or bars(m) > bars(best)) then best = m end
+            if enough(m) then
+                molten = true
+                if bar(m) and (not best or bars(m) > bars(best)) then best = m end
+            end
         end
+        if not best then return molten and "no_bar" or "need_metal" end
     end
-    if not best then return "need_metal" end
     if (tnx.machines.extract(c.x, c.y, c.z, best.fluid, 1 / metals.BARS) or 0) <= 0 then return "need_metal" end
     all()[key(x, y - 1, z)] = { metal = best.id, item = bar(best), left = POUR + COOL, turn = turn }
     save()

@@ -746,6 +746,7 @@
     "nordic_ores.casting.no_basin": "Sett en barrestøpeform rett under kranen.",
     "nordic_ores.casting.busy": "Ta barren ut av støpeformen først (tom hånd).",
     "nordic_ores.casting.no_furnace": "Kranen må stå inntil uttaksventilen på en ferdig lysbueovn.",
+    "nordic_ores.casting.no_bar": "Metallet kan ikke støpes i barrer her. Det trengs Nordic Smithing.",
     "nordic_ores.casting.need_metal": "Ovnen har ikke nok metall til en barre."
   }
 }

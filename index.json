@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T10:21:05Z",
+  "generated": "2026-12-28T10:28:41Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -200,7 +200,7 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.217",
       "requires": [
@@ -244,9 +244,9 @@
         "players.items",
         "data.store"
       ],
-      "size": 332261,
-      "url": "releases/nordic_circuits/nordic_circuits-0.7.2.zip",
-      "sha256": "0168acfa8f7f977dde1fef2a157df5f7ff2b0286c4c8aad38e288991293ac910",
+      "size": 332545,
+      "url": "releases/nordic_circuits/nordic_circuits-0.7.3.zip",
+      "sha256": "9fcffa40cdb1fd3afdd1bc001627d02caa9c5c6e738a85f36adfcd2fc427a9e3",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -259,7 +259,8 @@
         "0.6.0",
         "0.7.0",
         "0.7.1",
-        "0.7.2"
+        "0.7.2",
+        "0.7.3"
       ]
     },
     {
@@ -632,7 +633,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores and Nordic Machines.",
       "api": "1.170",
       "requires": [],
@@ -650,9 +651,9 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 249706,
-      "url": "releases/nordic_smithing/nordic_smithing-0.16.3.zip",
-      "sha256": "52f3160c93e3200c40b2bac5498e027b4080886ddad876b6922bd81392516fa9",
+      "size": 249781,
+      "url": "releases/nordic_smithing/nordic_smithing-0.16.4.zip",
+      "sha256": "51866e3204ce9d6bd46c3ba074adc66124621dbdb7ad4422224a66e70b39ff7b",
       "validated_api": "1.253",
       "versions": [
         "0.1.0",
@@ -674,7 +675,8 @@
         "0.16.0",
         "0.16.1",
         "0.16.2",
-        "0.16.3"
+        "0.16.3",
+        "0.16.4"
       ]
     },
     {

@@ -1868,6 +1868,58 @@
         "item": "nordic_ores:water_inlet_hatch",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_ores:craft_arc_controller",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot",
+        "nordic_ores:graphite"
+      ],
+      "result": {
+        "item": "nordic_ores:arc_controller",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_electrode_holder",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "nordic_ores:graphite",
+        "nordic_ores:graphite"
+      ],
+      "result": {
+        "item": "nordic_ores:electrode_holder",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_metal_inlet_valve",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:iron_ingot",
+        "base:bucket"
+      ],
+      "result": {
+        "item": "nordic_ores:metal_inlet_valve",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_metal_outlet_valve",
+      "type": "shapeless",
+      "ingredients": [
+        "nordic_ores:machine_frame",
+        "base:copper_ingot",
+        "base:bucket"
+      ],
+      "result": {
+        "item": "nordic_ores:metal_outlet_valve",
+        "count": 1
+      }
     }
   ]
 }

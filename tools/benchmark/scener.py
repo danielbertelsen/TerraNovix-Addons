@@ -15,16 +15,16 @@ def flat(seed=1):
         {"block": "base:grass", "count": 1}, {"block": "base:dirt", "count": 3}, {"block": "base:stone", "count": Y - 4}]}}
 
 
-def structure(name, ax, az):
-    """Blokkene i et kolonibygg med ankeret i (ax, Y, az), og sengene (fotenden) og kistene for seg."""
+def structure(name, ax, az, ground=Y):
+    """Blokkene i et kolonibygg med ankeret i (ax, ground, az), og sengene (fotenden) og kistene for seg."""
     s = json.loads((ADDONS / "nordic_colonies" / "structures" / (name + ".json")).read_text(encoding="utf-8"))["structures"][0]
     x0, y0, z0 = s["anchor"]
     blocks, beds, chests = [], [], []
     for y, layer in enumerate(s["layers"]):
         for z, row in enumerate(layer):
             for x, ch in enumerate(row):
-                at = [ax + x - x0, Y + y - y0, az + z - z0]
-                if ch == " " or (ch == "." and at[1] >= Y):
+                at = [ax + x - x0, ground + y - y0, az + z - z0]
+                if ch == " " or (ch == "." and at[1] >= ground):
                     continue
                 block = "base:air" if ch == "." else s["palette"][ch]
                 if block == "base:bed":
@@ -36,8 +36,9 @@ def structure(name, ax, az):
     return blocks, beds, chests
 
 
-def by(citizens=100):
-    """En travel by: en koloni med arbeidsbygg innenfor landet, boliger rundt, `citizens` innbyggere."""
+def by(citizens=100, ground=Y):
+    """En travel by: en koloni med arbeidsbygg innenfor landet, boliger rundt, `citizens` innbyggere.
+    `ground` er første luftcelle over bakken (den flate verdenen, eller planert i en generert: se levende_by)."""
     work = [("farm_3", -26, -28), ("farm_3", 17, -28), ("warehouse_2", -24, -12), ("warehouse_2", 24, -12),
             ("mine_3", -24, 4), ("forester_3", 24, 4), ("builder_3", -24, 20), ("watchtower_3", 24, 20),
             ("watchtower_3", 0, -28), ("watchtower_3", 0, 18)]
@@ -46,15 +47,15 @@ def by(citizens=100):
     buildings = [("townhall_3", 0, 0)] + work + [("residence_3", x, z) for x, z in homes]
     blocks, beds, chests, records = [], [], [], []
     for name, x, z in buildings:
-        b, bed, chest = structure(name, x, z)
+        b, bed, chest = structure(name, x, z, ground)
         blocks += b
         beds += bed
         chests += chest
         kind, level = name.rsplit("_", 1)
         if kind not in ("townhall", "residence"):
-            records.append({"kind": kind, "level": int(level), "x": x, "y": Y, "z": z, "rot": 0})
-    blocks = [b for b in blocks if b[:3] != [0, Y, 0]]  # der rådhusblokka står: skrives noe annet der, legges kolonien ned
-    steps = [["place", [0, Y, 0], "nordic_colonies:townhall"], ["wait", 3], ["blocks", blocks]]
+            records.append({"kind": kind, "level": int(level), "x": x, "y": ground, "z": z, "rot": 0})
+    blocks = [b for b in blocks if b[:3] != [0, ground, 0]]  # der rådhusblokka står: skrives noe annet der, legges kolonien ned
+    steps = [["place", [0, ground, 0], "nordic_colonies:townhall"], ["wait", 3], ["blocks", blocks]]
     steps += [["place", p, "base:bed"] for p in beds]
     steps += [["place", c[:3], c[3]] for c in chests]
     steps += [["wait", 3]]
@@ -72,9 +73,68 @@ def by(citizens=100):
 
     return {
         "mods": ["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies"],
-        "world": flat(), "stand": [0, Y + 14, -30], "steps": steps, "patch": patch,
-        "measure": {"stand": [0.5, Y + 14, -30.5], "circle": 30, "seconds": 60, "settle": 60},
+        "world": flat(), "stand": [0, ground + 14, -30], "steps": steps, "patch": patch,
+        "measure": {"stand": [0.5, ground + 14, -30.5], "circle": 30, "seconds": 60, "settle": 60},
     }
+
+
+SEED = 5  # den genererte verdenen i «levendeby» og «spill»: slette med trær og vann, 18 grader
+# Første luftcelle på stedet byen og basen legges (målt i seed 3). Bygger ikke verdenen likt lenger, planeres det uansett hit.
+GROUND = 136
+NEW_SITES = [(-12, -10), (12, -10), (-12, 6), (12, 6)]  # husene byggmestrene reiser under målingen (ankrene)
+BUILD_WITH = ["nordic_building_blocks:cobblestone", "base:spruce_planks", "base:spruce_log", "base:grass", "base:gravel",
+              "base:dirt", "base:stone", "base:bed", "base:chest", "base:furnace", "nordic_villages:table", "nordic_villages:stool",
+              "nordic_villages:lantern", "nordic_villages:window", "nordic_building_blocks:door_oak",
+              "nordic_villages:turf_stair", "base:spruce_planks_stair"]
+
+
+def level(boxes, ground):
+    """Planerer [x0, z0, x1, z1] til `ground` (fyller under og rydder over); resten av terrenget og trærne står."""
+    return [["level", x0, z0, x1, z1, ground] for x0, z0, x1, z1 in boxes]
+
+
+def generated():
+    return {"seed": SEED, "type": "base:regions", "rules": RULES}
+
+
+def levende_by(citizens=100, ground=None):
+    """«by» i en generert verden med trær, og byen lever: innbyggerne er spredt i gatene, fire hus bygges mens det
+    måles, og noen er sultne og går til kistene etter mat (nye blir sultne hele veien)."""
+    g = GROUND if ground is None else ground
+    town = by(citizens, g)
+    # tomtene: alle bygg som står, de nye husene og gatene mellom
+    homes = [s[1] for s in town["steps"] if s[0] == "place" and s[2] == "base:bed"]
+    boxes = [[-34, -34, 34, 34]] + sorted({(16 * round(x / 16) - 9, 16 * round(z / 16) - 4, 16 * round(x / 16) + 9, 16 * round(z / 16) + 12)
+                                            for x, _, z in homes if abs(x) > 32 or abs(z) > 32})
+    steps = [["stand", [0, g + 40, 0]], ["wait", 20]] + level(boxes, g) + town["steps"]
+    for x, z in NEW_SITES:  # byggeplassen står ved døra, 6 blokker foran ankeret; et lager ute i det fri ved hver
+        for n, dx in enumerate((-2, 2)):
+            steps += [["place", [x + dx, g, z + 9], "base:chest"], ["wait", 1]]
+            steps += [["chest", [x + dx, g, z + 9], item, 64] for item in BUILD_WITH[n::2] * 2]
+        steps += [["place", [x, g, z + 6], "nordic_colonies:site"], ["wait", 1], ["use", [x, g, z + 6]],
+                  ["answer", {"window": "nordic_colonies:site", "button": "kind", "row": "residence"}], ["wait", 1], ["close"]]
+    # gatene innbyggerne rusler i (annet enn rådhustrappa, der alle ellers havner oppå hverandre)
+    streets = [(x, z) for x in (-40, -8, 8, 40) for z in (-40, -20, 0, 14, 40)] + [(-56, -8), (56, -8), (-8, 56), (8, -56)]
+    old = town["patch"]
+
+    def patch(data, cars):
+        colony = data["addons"]["nordic_colonies"]["data"]["colony:1"]
+        ordered = [b for b in colony.get("buildings", []) if b.get("job")]  # de fire husene som bestilles i stegene over
+        old(data, cars)
+        colony["buildings"] += ordered
+        colony["parts"] = 0  # folkene står i `people`; lagrede deler fra byggingen ville doblet dem
+        colony["stroll"] = [{"x": x + 0.5, "y": g, "z": z + 0.5} for x, z in streets]
+        for i, who in enumerate(colony["people"]):  # under 30 er sulten: noen nå, flere hele veien (0,06 i sekundet)
+            who["needs"] = dict({"nordic_colonies:" + n: 100 for n in ("rest", "cold", "heat", "wet")},
+                                **{"nordic_colonies:hunger": 28 + (i % 40) * 0.5})
+
+    town.update(world=generated(), stand=[0, g + 40, 0], steps=steps, patch=patch, edits=[
+        # Colonies samler alle ved rådhuset; i benchmarken har hver sitt sted i gatene. Bare kopien benchmarken kjører.
+        ["nordic_colonies", "citizens.lua", "tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })",
+         "tnx.memory.remember(ref, AROUND, c.stroll and c.stroll[who.n % #c.stroll + 1] or { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })"],
+        ["nordic_colonies", "citizens.lua", "or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }",
+         "or c.stroll and c.stroll[who.n % #c.stroll + 1] or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }"]])
+    return town
 
 
 def server():
@@ -220,4 +280,32 @@ def mp():
     }
 
 
-SCENES = {"by": by, "server": server, "sp": sp, "mp": mp}
+def spill():
+    """Vanlig spill: en liten base i en generert verden, noen maskiner, dyr rundt og litt kjøring (ett tog og en båt)."""
+    g = GROUND
+    blocks, beds, chests = [], [], []
+    for name, x, z in [("residence_2", 0, 0), ("warehouse_1", 16, 0), ("farm_2", -24, 0)]:
+        b, bed, chest = structure(name, x, z, g)
+        blocks += b
+        beds += bed
+        chests += chest
+    ships, patch = boats(g, 60, 1)
+    steps = [["stand", [0, g + 30, 0]], ["wait", 20]]
+    steps += level([[-32, -8, 30, 16], [-64, -52, 0, -12], [-64, 18, 64, 34], [-82, 48, -10, 72]], g)
+    steps += [["blocks", blocks]] + [["place", p, "base:bed"] for p in beds] + [["place", c[:3], c[3]] for c in chests]
+    steps += [["chest", c[:3], "base:bread", 32] for c in chests]
+    steps += waterwheels(g, -50, -44, 1) + grid(g, -50, -30, 3, 12) + plcs(g, -30, -16, 2)
+    steps += trains(g, 26, 1) + ships
+    animals = ["base:cow", "base:sheep", "base:pig", "base:chicken", "nordic_animals:goat", "nordic_animals:dog"]
+    steps += [["stand", [0, g + 30, 0]], ["wait", 3]]  # dyr langt fra en spiller forsvinner: stå midt i basen når de kommer og lagres
+    steps += [["cmd", "summon %s %d %d %d" % (animals[i % len(animals)], -28 + 7 * (i % 9), g, 20 - 3 * (i % 2) if i < 9 else -8)]
+              for i in range(18)]
+    steps += [["cmd", "time set 11"], ["cmd", "weather clear 1000000"], ["wait", 5]]
+    return {
+        "mods": ["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nordic_boats", "nordic_animals"] + INDUSTRY,
+        "world": dict(generated(), rules=dict(RULES, mobs_passive=True)), "stand": [0, g + 30, 0], "steps": steps, "patch": patch,
+        "measure": {"stand": [0.5, g + 6, -6.5], "circle": 24, "seconds": 60, "settle": 60},
+    }
+
+
+SCENES = {"by": by, "levendeby": levende_by, "spill": spill, "server": server, "sp": sp, "mp": mp}

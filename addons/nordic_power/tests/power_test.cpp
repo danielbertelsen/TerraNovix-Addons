@@ -19,6 +19,7 @@ static ModFiles driver() {
 	d.folder = "drv";
 	d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.182","main":"main.lua","depends":["nordic_power"]})" });
 	d.files.push_back({ "main.lua", R"(
+		tnx.register_grid_node({ block = "base:stone", resource = "tnx:shaft", role = "consumer", torque = 900 })
 		tnx.on("command", function(e)
 			local a = e.args or {}
 			local x, y, z = tonumber(a[1]), tonumber(a[2]), tonumber(a[3])
@@ -405,6 +406,95 @@ static void test_generator() {
 	no_errors(e);
 }
 
+// The texts of the station window a click opens, with their numbers: "nordic_power.drive.rpm value=60;...".
+static std::string window(Env &e, int x, int y, int z, const std::string &block) {
+	player_at(e, x + 2.5, y, z + 0.5);
+	e.mm.take_actions();
+	ModValue ev = ModValue::map();
+	ev.set("player", ModValue::integer(1)), ev.set("x", ModValue::number(x)), ev.set("y", ModValue::number(y)), ev.set("z", ModValue::number(z));
+	ev.set("frame", ModValue::number(0)), ev.set("block", ModValue::string(block)), ev.set("item", ModValue::string(""));
+	e.mm.dispatch("block_used", ev);
+	std::string out;
+	for (const ModAction &a : e.mm.take_actions()) {
+		if (a.type != ModAction::Type::Ui || a.key != "ui_open" || !a.args.find("widgets")) continue;
+		for (const ModValue &w : a.args.find("widgets")->items()) {
+			out += w.get_string("text");
+			if (const ModValue *args = w.find("args"))
+				for (const auto &kv : args->entries()) out += " " + kv.first + "=" + (kv.second.is_string() ? kv.second.as_string() : std::to_string(kv.second.as_number()));
+			out += ";";
+		}
+	}
+	return out;
+}
+
+static void test_motors() {
+	std::printf("elmotorer: strøm inn, 60 omdr/min på akslingen, og vinduene viser turtallet\n");
+	Env e;
+	load(e);
+	e.w.place(e.mm, 0, 10, 0, "nordic_power:electric_generator");
+	e.cmd("x_set", { "0", "10", "0", "voltage", "230" }, "set ");
+	e.w.place(e.mm, 1, 10, 0, "nordic_power:test_cable");
+	e.w.place(e.mm, 2, 10, 0, "nordic_power:motor_rn"); // cable side towards the generator
+	e.w.place(e.mm, 3, 10, 0, "nordic_power:test_shaft");
+	e.w.place(e.mm, 4, 10, 0, "nordic_power:mechanical_consumer");
+	e.run(30);
+	CHECK_MSG(info(e, 3, 10, 0).find(" 60.0 ") != std::string::npos, "230 V: " + info(e, 3, 10, 0));
+	CHECK_MSG(near(e.w.flow(4, 10, 0), 60 * K * 5, 0.5), "60 rpm x 5 Nm: " + std::to_string(e.w.flow(4, 10, 0)));
+	const std::string small = window(e, 2, 10, 0, "nordic_power:motor_rn");
+	CHECK_MSG(small.find("drive.volts value=230;") != std::string::npos && small.find("drive.rpm value=60;") != std::string::npos, small);
+
+	CHECK(build(e, "nordic_power:motor_1000", 0, 20, 0) == 12);
+	e.w.place(e.mm, -2, 20, -1, "nordic_power:test_shaft");
+	e.w.place(e.mm, 2, 20, -1, "nordic_power:electric_generator");
+	e.cmd("x_set", { "2", "20", "-1", "voltage", "230" }, "set ");
+	e.run(30); // too little voltage: it turns slowly
+	CHECK_MSG(info(e, -2, 20, -1).find(" 13.8 ") != std::string::npos, "230 V på 1 kV-motor: " + info(e, -2, 20, -1));
+	e.w.place(e.mm, 2, 20, -1, "base:air");
+	CHECK(build(e, "nordic_power:generator_1000", 20, 20, 0) == 12);
+	e.w.place(e.mm, 18, 20, -1, "nordic_power:mechanical_generator");
+	e.cmd("x_set", { "18", "20", "-1", "rpm", "600" }, "set ");
+	for (int x = 2; x <= 22; x++) e.w.place(e.mm, x, 20, -3, "nordic_power:test_cable");
+	for (int z = -2; z <= -1; z++) e.w.place(e.mm, 2, 20, z, "nordic_power:test_cable"), e.w.place(e.mm, 22, 20, z, "nordic_power:test_cable");
+	e.run(40);
+	CHECK_MSG(info(e, -2, 20, -1).find(" 60.0 ") != std::string::npos, "1 kV: " + info(e, -2, 20, -1));
+	const std::string big = window(e, 0, 20, 0, "nordic_power:motor_1000");
+	CHECK_MSG(big.find("drive.rpm value=60;") != std::string::npos, big);
+	const std::string gen = window(e, 20, 20, 0, "nordic_power:generator_1000");
+	CHECK_MSG(gen.find("drive.rpm value=600;") != std::string::npos, "generatorvinduet: " + gen);
+	// Too high a voltage stops it (and says so), the right one starts it again, and too much load slows it.
+	Env h;
+	load(h);
+	CHECK(build(h, "nordic_power:generator_1000", 0, 20, 0) == 12);
+	h.w.place(h.mm, -2, 20, -1, "nordic_power:mechanical_generator");
+	h.cmd("x_set", { "-2", "20", "-1", "rpm", "600" }, "set ");
+	h.w.place(h.mm, 2, 20, -1, "nordic_power:test_cable");
+	h.w.place(h.mm, 3, 20, -1, "nordic_power:motor_rn");
+	h.w.place(h.mm, 4, 20, -1, "nordic_power:test_shaft");
+	h.w.place(h.mm, 5, 20, -1, "nordic_power:mechanical_consumer");
+	h.run(40);
+	CHECK_MSG(number_after(info(h, 4, 20, -1), 4) < 1, "1 kV på 230 V-motoren: " + info(h, 4, 20, -1));
+	const std::string high = window(h, 3, 20, -1, "nordic_power:motor_rn");
+	CHECK_MSG(high.find("drive.too_high max=276") != std::string::npos && high.find("drive.rpm value=0;") != std::string::npos, high);
+	// No supply at all with a load on the shaft: without power, not overloaded.
+	Env n;
+	load(n);
+	CHECK(build(n, "nordic_power:motor_1000", 0, 20, 0) == 12);
+	n.w.place(n.mm, -2, 20, -1, "base:stone"); // 900 Nm on the slow socket's shaft side
+	n.run(40);
+	const std::string dead = window(n, 0, 20, 0, "nordic_power:motor_1000");
+	CHECK_MSG(dead.find("drive.volts value=0;") != std::string::npos && dead.find("drive.overloaded") == std::string::npos, "uten strøm: " + dead);
+	h.w.place(h.mm, 2, 20, -1, "base:air");
+	h.w.place(h.mm, 2, 20, -1, "nordic_power:electric_generator");
+	h.cmd("x_set", { "2", "20", "-1", "voltage", "230" }, "set ");
+	h.run(40);
+	CHECK_MSG(info(h, 4, 20, -1).find(" 60.0 ") != std::string::npos, "230 V igjen: " + info(h, 4, 20, -1));
+	h.w.place(h.mm, 5, 20, -1, "base:stone"); // the driver's heavy load: 900 Nm
+	h.run(40);
+	const std::string slow = window(h, 3, 20, -1, "nordic_power:motor_rn");
+	CHECK_MSG(slow.find("drive.overloaded") != std::string::npos && slow.find("drive.rpm value=60;") == std::string::npos, "overlast: " + slow);
+	no_errors(h);
+}
+
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
 // player who walks away must get the shafts at the new place.
 static void test_unannounced() {
@@ -509,6 +599,7 @@ int main(int argc, char **argv) {
 	test_gearbox_battery();
 	test_hydro();
 	test_generator();
+	test_motors();
 	test_order();
 	test_recipes();
 	if (failures) {

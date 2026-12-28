@@ -149,6 +149,11 @@ def textures():
         paint(p, 6 + i * 7, 6, 12 + i * 7, 12, COLORS["light"])
         disc(p, 8 + i * 8, 22, 3, COLORS[c])
     png(out / "generator_control.png", p)
+    p = tile("blue")
+    paint(p, 4, 4, 28, 14, COLORS["black"])
+    disc(p, 10, 22, 4, COLORS["copper"])
+    disc(p, 22, 22, 4, COLORS["yellow"])
+    png(out / "motor_control.png", p)
     p = tile("iron")
     for x in (0, 16):
         paint(p, x, 0, x + 2, 32, COLORS["darkiron"])
@@ -353,26 +358,31 @@ def water_turbine():
     save("water_turbine", [t, w], 1, 1, 0)
 
 
-def generators():
+def generator_1000(name, body):
     g = Part()
     g.box(-1.46, 0, -1.46, .46, .12, .46, "darkiron")
     g.box(.46, 0, -.5, 1.46, .12, .46, "darkiron")
-    g.drum("x", -1.1, .42, 1.0, -.55, .82, "casing", 16, "darkiron")
+    g.drum("x", -1.1, .42, 1.0, -.55, .82, body, 16, "darkiron")
     for x in (-1.14, -.35, .36):
         g.drum("x", x, x + .08, 1.0, -.55, .87, "iron", 16)
     for x in (-.95, -.05):
         g.box(x, .1, -1.2, x + .25, .5, .1, "darkiron")
-    g.box(-1.3, .12, -1.35, -1.1, .9, -.65, "casing")
+    g.box(-1.3, .12, -1.35, -1.1, .9, -.65, body)
     g.drum("x", -1.5, -1.1, AX, -1, .075, "steel", 8)
     g.drum("x", -1.36, -1.28, AX, -1, .24, "iron", 12, "darkiron")
-    g.box(-.42, .12, .1, .42, .92, .48, "casing")
+    g.box(-.42, .12, .1, .42, .92, .48, body)
     g.box(-.3, .5, .48, .3, .8, .49, "black")
     for i in range(3):
         g.box(-.26 + i * .19, .54, .485, -.12 + i * .19, .76, .5, "light")
-    g.box(.5, .12, -.45, 1.4, 1.5, .4, "casing")
+    g.box(.5, .12, -.45, 1.4, 1.5, .4, body)
     g.box(.6, 1.5, -.35, 1.3, 1.62, .3, "darkiron")
     g.box(.86, .7, -.9, .98, .82, -.45, "copper")
-    save("generator_1000", [g])
+    save(name, [g])
+
+
+def generators():
+    generator_1000("generator_1000", "casing")
+    generator_1000("motor_1000", "blue")
     g = Part()
     g.box(-2.46, 0, -2.46, 2.46, .16, .46, "stone")
     g.drum("x", -1.5, 1.3, 1.2, -1, 1.05, "casing", 20, "darkiron")
@@ -436,17 +446,8 @@ def blocks():
     m.drum("x", -.5, .5, .5, 0, .16, "darkwood", 8)
     m.drum("z", -.5, .5, .5, 0, .16, "darkwood", 8)
     save("windmill_hub", [m])
-    d = Part()
-    d.box(-.38, 0, -.34, .38, .1, .34, "darkiron")
-    d.box(-.28, .1, -.24, .28, .3, .24, "casing")
-    d.drum("x", -.34, .34, AX + .05, 0, .34, "casing", 14, "darkiron")
-    for x in (-.36, -.03, .3):
-        d.drum("x", x, x + .06, AX + .05, 0, .37, "iron", 14)
-    d.drum("x", -.5, -.34, AX, 0, .07, "steel", 8)
-    d.drum("x", -.42, -.34, AX, 0, .14, "iron", 10)
-    d.box(.34, 0, -.14, .5, .34, .14, "copper")
-    d.box(-.14, .84, -.12, .14, .96, .12, "brass")
-    save("dynamo", [d])
+    converter("dynamo", "casing")
+    converter("motor", "blue")
     for name, r in (("gear_socket_slow", .36), ("gear_socket_fast", .22)):
         g = Part()
         g.box(-.44, 0, -.44, .44, .96, .44, "casing")
@@ -454,6 +455,20 @@ def blocks():
             g.drum(axis, -.48, .48, AX, 0, r, "iron", 12, "darkiron")
             g.drum(axis, -.5, .5, AX, 0, .07, "steel", 8)
         save(name, [g])
+
+
+def converter(name, body):
+    d = Part()
+    d.box(-.38, 0, -.34, .38, .1, .34, "darkiron")
+    d.box(-.28, .1, -.24, .28, .3, .24, body)
+    d.drum("x", -.34, .34, AX + .05, 0, .34, body, 14, "darkiron")
+    for x in (-.36, -.03, .3):
+        d.drum("x", x, x + .06, AX + .05, 0, .37, "iron", 14)
+    d.drum("x", -.5, -.34, AX, 0, .07, "steel", 8)
+    d.drum("x", -.42, -.34, AX, 0, .14, "iron", 10)
+    d.box(.34, 0, -.14, .5, .34, .14, "copper")
+    d.box(-.14, .84, -.12, .14, .96, .12, "brass")
+    save(name, [d])
 
 
 textures()

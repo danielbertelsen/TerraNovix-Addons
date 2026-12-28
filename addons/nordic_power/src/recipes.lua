@@ -43,6 +43,10 @@ for i, volts in ipairs({ 1000, 22000 }) do
   r("generator_" .. volts, { { M .. "machine_casing_t1", 1 }, { M .. "magnet", 4 * i }, { M .. "circuit_board_t1", i }, { M .. "pressure_gauge", 1 } })
 end
 
+-- Electric motors
+r("motor", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 }, { M .. "magnet", 2 }, { M .. "gear_steel", 1 } })
+r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 4 }, { M .. "magnet", 4 }, { M .. "circuit_board_t1", 1 } })
+
 -- Transformers
 r("transformer_230_1", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 } })
 r("transformer_frame", { { M .. "machine_casing_t1", 1 }, { M .. "plate_iron", 1 } }, 2)

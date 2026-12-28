@@ -53,6 +53,7 @@ local function track_variant(entry, blocks)
 end
 
 local function rotor_models(mask, rpm)
+  rpm = math.max(-600, math.min(600, rpm))  -- the fx limit; an overdriven shaft just looks as fast as it can
   local x, y, z = mask & 3, (mask >> 2) & 3, (mask >> 4) & 3
   local turning = (x ~= 0 and (y ~= 0 or z ~= 0)) or (y ~= 0 and z ~= 0)
   local count = 0

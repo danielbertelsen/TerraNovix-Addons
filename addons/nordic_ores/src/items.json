@@ -420,6 +420,12 @@
       "color": "#6d8c83",
       "stack": 64,
       "texture": "nordic_ores:washed_chromium"
+    },
+    {
+      "id": "nordic_ores:stainless_steel_ingot",
+      "color": "#dfe6ee",
+      "stack": 64,
+      "texture": "nordic_ores:stainless_steel_ingot"
     }
   ],
   "fuel": {

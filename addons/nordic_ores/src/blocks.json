@@ -7037,6 +7037,72 @@
       "textures": {
         "all": "nordic_ores:water_inlet_hatch"
       }
-    }
+    },
+    {
+      "id": "nordic_ores:arc_controller",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#60534a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:arc_controller"
+      }
+    },
+    {
+      "id": "nordic_ores:electrode_holder",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#4a4a52",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:electrode_holder"
+      }
+    },
+    {
+      "id": "nordic_ores:metal_inlet_valve",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#c8794a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:metal_inlet_valve"
+      }
+    },
+    {
+      "id": "nordic_ores:metal_outlet_valve",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#e2a24a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:metal_outlet_valve"
+      }
+    },
+    {"id": "nordic_ores:metal_faucet", "interact": "mod", "shape": "model", "model": "faucet", "rotates": true, "place": "face_player", "hardness": 2.0, "tool": "pickaxe", "tier": 0, "category": "building", "sound": "stone", "color": "#6e7076", "textures": {"all": "nordic_ores:metal_faucet"}, "collision": [[0.3, 0.3, 0, 0.7, 0.76, 0.6]], "hit": [[0.3, 0.3, 0, 0.7, 0.76, 0.6]]},
+    {"id": "nordic_ores:ingot_mould_basin", "interact": "mod", "shape": "model", "model": "casting_basin", "hardness": 2.0, "tool": "pickaxe", "tier": 0, "category": "building", "sound": "stone", "color": "#7a6a5a", "textures": {"top": "nordic_ores:ingot_mould_basin_top", "bottom": "nordic_ores:machine_frame", "side": "nordic_ores:ingot_mould_basin"}, "collision": [[0, 0, 0, 1, 0.75, 1], [0, 0.75, 0, 1, 1, 0.1], [0, 0.75, 0.9, 1, 1, 1], [0, 0.75, 0.1, 0.1, 1, 0.9], [0.9, 0.75, 0.1, 1, 1, 0.9]], "hit": [[0, 0, 0, 1, 1, 1]]}
   ]
 }

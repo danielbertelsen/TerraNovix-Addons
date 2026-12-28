@@ -22,6 +22,33 @@ local function orientation_for(x, z)
   return x < 0 and 1 or 3
 end
 
+-- Window rows of a converter. rows = { { label, side } }: a shaft side gives rpm, a cable side voltage. A shaft shows what it
+-- really turns at (an overloaded one is slower than the converter would drive it).
+function M.converter_status(rows, through)
+  return function(pos)
+    local c = tnx.grid.converter(pos) or {}
+    local text = "nordic_power.drive."
+    local function number(v) return string.format("%.0f", math.abs(v or 0)) end
+    local widgets, slowed = {}, c.overloaded
+    for _, row in ipairs(rows) do
+      local side = c[row[2]] or {}
+      local value = side.rpm or side.voltage
+      if side.rpm and side.at then
+        local info = tnx.grid.info(side.at) or {}
+        value = info.rpm or value
+        slowed = slowed or (info.network and (info.network.satisfaction or 1) < .99)
+      end
+      widgets[#widgets + 1] = { type = "label", text = text .. row[1], args = { value = number(value) } }
+    end
+    -- Without anything going in it is not overloaded, only without power.
+    if slowed and (c.input or 0) > .5 then widgets[#widgets + 1] = { type = "label", text = text .. "overloaded" } end
+    local input, output = c.input or 0, c.output or 0
+    local function amount(v) return through == "through_kw" and string.format("%.1f", v / 1000) or number(v) end
+    widgets[#widgets + 1] = { type = "label", text = text .. (through or "through"), args = { input = amount(input), output = amount(output) } }
+    return widgets
+  end
+end
+
 local function open(player, pos, spec, x, z)
   local info = tnx.multiblock.info(pos)
   local formed = #spec.plans == 0 or (info and info.formed)

@@ -1,5 +1,10 @@
 # Nordic Power: endringer
 
+## 0.6.0 (punkt 710)
+- **Elmotorer:** strøm inn, aksling ut i 60 o/min, for maskiner som går på aksling (knuseren og vaskeriet i Nordic Ores). **230 V, 3 kW** er én blokk, **1 kV, 20 kW** er en multiblokk (3×2×2). Turtallet følger spenningen; over 20 % for høy spenning stopper motoren, og vinduet sier fra (også ved overlast). Akselanimasjonen tåler turtall over 600. Oppskrifter og side i guideboka. Modeller og kontrollerteksturen er plassholdere.
+- **Rettet:** vinduene til generatorene, dynamoen og girkassa viste «0 omdr/min» på akslingen selv om den gikk.
+- Tester: `tests/power_test.cpp` (begge motorene, turtall ved feil spenning, tallene i vinduene).
+
 ## 0.5.2
 - **Nye teksturer:** maskinarket, vannhjul, vindmølle, batterier, inntak, rør, turbin og generator har fått ferdige teksturer.
 

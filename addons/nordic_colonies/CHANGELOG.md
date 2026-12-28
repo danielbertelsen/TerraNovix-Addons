@@ -1,8 +1,5 @@
 # Endringer
 
-## 0.9.6
-- Store byer gir jevnere server (punkt 669): innbyggerne gjennomgås noen få om gangen, fem ganger i løpet av hvert andre sekund, og byggene får arbeid ett om gangen, i stedet for alt på én gang hvert andre sekund. Hver innbygger gjennomgås like ofte som før.
-
 ## 0.9.5
 - **Nye teksturer:** røveren, bueskytteren og trollet har fått egne drakter i stedet for jegerens, handelsmannens og smedens.
 

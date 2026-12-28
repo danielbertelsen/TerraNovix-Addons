@@ -66,11 +66,12 @@ function N.storm()
   return on or warned
 end
 
--- One tick (`dt` seconds) of weather and sleep for a figure. `in_bed`: at the bed at night. `f`: what they feel (climate.felt,
--- asked by the caller): the air where they stand (also in a room), the wind, how wet they are, their clothes.
-function N.step(ref, dt, in_bed, f)
+-- One tick (`dt` seconds) of weather and sleep for a figure. `in_bed`: at the bed at night. `wearing`: the clothes they have on.
+-- The game knows what they feel (climate.felt): the air where they stand (also in a room), the wind, how wet they are, their clothes.
+function N.step(ref, dt, in_bed, wearing)
   if in_bed then tnx.needs.add(ref, N.REST, 0.5 * dt) end
   if not N.climate() then return end
+  local f = tnx.climate.felt(ref, { wearing = wearing })
   if not f then return end
   local t = f.temperature
   tnx.needs.set(ref, N.WET, 100 - 100 * (f.wetness or 0))

@@ -11,6 +11,13 @@ struct TW : FakeWorld {
 		blocks[{ bp.x, bp.y, bp.z }] = id;
 		return true;
 	}
+	bool fluid_info(const std::string &b, WorldFluidCell &out) override { // the server reads this from the block registry
+		if (b != "base:water") return false;
+		out.fluid = "tnx:water";
+		out.family = b;
+		out.level = FLUID_LEVELS;
+		return true;
+	}
 };
 struct FEnv {
 	ModManager mm;
@@ -43,6 +50,12 @@ static ModFiles driver() {
 				tnx.log("info", "tag " .. tostring(tnx.world.has_tag(e.args[1], e.args[2])))
 			elseif e.name == "ins" then
 				tnx.log("info", "ins " .. tostring(tnx.machines.insert(10, 30, 10, e.args[1], 4)))
+			elseif e.name == "wins" then
+				tnx.log("info", "wins " .. tostring(tnx.machines.insert(20, 30, 10, e.args[1], 8)))
+			elseif e.name == "wi" then
+				local i = tnx.machines.info(20, 30, 10)
+				local b = i.buffers
+				tnx.log("info", "wi formed=" .. tostring(i.formed) .. " state=" .. tostring(i.state) .. " washed=" .. math.floor(b["nordic_ores:washed_iron"].amount) .. " water=" .. b["tnx:water"].amount)
 			elseif e.name == "mi" then
 				local i = tnx.machines.info(10, 30, 10)
 				local out = 0
@@ -155,6 +168,26 @@ int main(int argc, char **argv) {
 	seconds(e, 30);
 	const std::string mi = e.cmd("mi", {}, "mi ");
 	CHECK_MSG(mi.find("formed=true") != std::string::npos && mi.find("crushed=0") == std::string::npos, ins + " / " + mi);
+
+	std::printf("vaskeri: vann inntil inntaket, 2 knuste + 0,25 m3 -> 3 rensede\n");
+	for (int y = 29; y <= 31; y++) for (int z = 10; z <= 12; z++) for (int x = 19; x <= 21; x++) {
+		std::string b = F;
+		if (x == 20 && y == 29 && z == 10) b = "nordic_ores:crusher_shaft_inlet";
+		if (x == 20 && y == 30 && z == 10) b = "nordic_ores:washer_controller";
+		if (x == 21 && y == 30 && z == 11) b = "nordic_ores:water_inlet_hatch";
+		if (x == 20 && y == 31 && z == 11) continue; // the open basin
+		e.w.place(e.mm, x, y, z, b);
+	}
+	e.w.place(e.mm, 20, 28, 10, "nordic_ores:creative_motor");
+	seconds(e, 3);
+	const std::string wins = e.cmd("wins", { "nordic_ores:crushed_iron" }, "wins ");
+	seconds(e, 10);
+	const std::string dry = e.cmd("wi", {}, "wi ");
+	CHECK_MSG(dry.find("formed=true") != std::string::npos && dry.find("washed=0") != std::string::npos, wins + " / " + dry);
+	e.w.place(e.mm, 22, 30, 11, "base:water");
+	seconds(e, 40);
+	const std::string wet = e.cmd("wi", {}, "wi ");
+	CHECK_MSG(wet.find("washed=12 ") != std::string::npos, wet);
 
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");

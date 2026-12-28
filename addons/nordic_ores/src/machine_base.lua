@@ -2,12 +2,13 @@
 local PREFIX = "nordic_ores:"
 local SHAFT = "tnx:shaft"
 local ITEMS = PREFIX .. "items"
+local WATER = "tnx:water"
 local INPUT_HATCH = PREFIX .. "item_input_hatch"
 local OUTPUT_HATCH = PREFIX .. "item_output_hatch"
 local REACH2 = 36
 
 local M = { machines = {}, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATCH }
-local sessions, filtered = {}, {}
+local sessions, filtered, inlets = {}, {}, {}
 local TEXT = "nordic_ores.machine."
 
 -- Shared resources and hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output).
@@ -101,7 +102,9 @@ local function render(player, force)
     local rpm = math.floor((drive.rpm or 0) + 0.5)
     local torque = math.floor((drive.torque or 0) + 0.5)
     local progress = math.floor(math.max(0, math.min(info.progress or 0, 1)) * 100 + 0.5)
-    local signature = table.concat({ state, tostring(info.formed), rpm, torque, progress, info.manual or "",
+    local tank = def.water and info.buffers and info.buffers[WATER]
+    local water = tank and string.format("%.1f", tank.amount) or ""
+    local signature = table.concat({ state, tostring(info.formed), rpm, torque, progress, info.manual or "", water,
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0,
         s.orientation }, "/")
     if not force and signature == s.signature then return end
@@ -118,6 +121,10 @@ local function render(player, force)
         widgets[#widgets + 1] = { type = "button", id = "preview", text = TEXT .. "preview" }
         widgets[#widgets + 1] = { type = "button", id = "rotate", text = TEXT .. "rotate" }
     else
+        if def.water then
+            widgets[#widgets + 1] = { type = "label", id = "water", text = TEXT .. "water",
+                args = { amount = water, capacity = def.water.capacity }, color = "#7fb8e8" }
+        end
         widgets[#widgets + 1] = meter("rpm", rpm, def.shaft.rpm, "RPM", "#e7b36a")
         widgets[#widgets + 1] = { type = "label", id = "lab_in", text = TEXT .. "input", color = "#dbc6a9" }
         widgets[#widgets + 1] = slot(s, "input", def.input_tag, true)
@@ -137,6 +144,23 @@ local function is_role(buffer, role)
     return buffer.role == role or buffer.role == "both"
 end
 
+-- The water inlet draws from water that touches it (a river, the sea, a bucket poured next to it). Like Nordic Power's
+-- water wheel it does not use the water up. Pipes fill the same tank through the hatch (core).
+local SIDES = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } }
+
+local function draw_water(def, x, y, z, inlet)
+    for _, d in ipairs(SIDES) do
+        local fluid = tnx.fluids.at(inlet.x + d[1], inlet.y + d[2], inlet.z + d[3])
+        if fluid and fluid.fluid == WATER then
+            local info = tnx.machines.info(x, y, z)
+            local tank = info and info.buffers and info.buffers[WATER]
+            local room = tank and math.min(def.water.intake, tank.capacity - tank.amount) or 0
+            if room > 0 then tnx.machines.insert(x, y, z, WATER, room) end
+            return
+        end
+    end
+end
+
 -- Items between hatches and the machine, every half second.
 local function run_hatches(def, x, y, z)
     local structure = tnx.multiblock.info(x, y, z)
@@ -144,6 +168,7 @@ local function run_hatches(def, x, y, z)
     for _, b in ipairs(structure.blocks) do
         local block = tnx.world.get_block(b)
         local k = key(b.x, b.y, b.z)
+        if def.water and block == def.water.hatch then draw_water(def, x, y, z, b) end
         local tag = block == INPUT_HATCH and def.input_tag or block == OUTPUT_HATCH and def.output_tag
         if tag and filtered[k] ~= tag and pcall(tnx.transport.set_filter, b.x, b.y, b.z, { allow = { tag } }) then
             filtered[k] = tag
@@ -177,19 +202,28 @@ local function run_hatches(def, x, y, z)
 end
 
 function M.define(def)
+    local buffers = {
+        [def.input_tag] = { capacity = 64, port = "in" },
+        [def.output_tag] = { capacity = 64, port = "out" },
+    }
+    local hatches
+    if def.water then
+        buffers[WATER] = { capacity = def.water.capacity, port = "in" }
+        hatches = { { block = def.water.hatch, buffers = { WATER }, mode = "in" } }
+    end
     tnx.register_multiblock({ id = def.id, controller = def.controller, pattern = def.pattern, key = def.key,
-        rotate = true, mirror = false, formed_model = def.formed_model })
+        rotate = true, mirror = false, formed_model = def.formed_model, hatches = hatches })
 
     -- The controller's only network connection is downwards, through the required shaft inlet.
-    tnx.register_grid_node({ block = def.shaft_inlet, resource = SHAFT, role = "conductor", max_torque = 1000 })
+    if not inlets[def.shaft_inlet] then -- the machines share one shaft inlet block
+        inlets[def.shaft_inlet] = true
+        tnx.register_grid_node({ block = def.shaft_inlet, resource = SHAFT, role = "conductor", max_torque = 1000 })
+    end
     tnx.register_grid_node({ block = def.controller, resource = SHAFT, role = "consumer",
         torque = def.shaft.torque, ports = { down = "both" } })
     tnx.register_machine({
         id = def.id, block = def.controller, multiblock = def.id, fx = def.fx, screen = false,
-        buffers = {
-            [def.input_tag] = { capacity = 64, port = "in" },
-            [def.output_tag] = { capacity = 64, port = "out" },
-        },
+        buffers = buffers,
         drives = { { id = "shaft", kind = "shaft", rpm = def.shaft.rpm,
             torque = def.shaft.torque, min_rpm = def.shaft.min_rpm } },
     })
@@ -266,7 +300,9 @@ tnx.on("before_machine_remove", function(event)
         if def.id == event.machine then
             local drained = tnx.machines.drain(event.x, event.y, event.z)
             for item, amount in pairs(drained.items) do
-                tnx.items.drop(item, amount, event.x + 0.5, event.y + 0.5, event.z + 0.5)
+                if item ~= WATER then -- the water just runs out
+                    tnx.items.drop(item, amount, event.x + 0.5, event.y + 0.5, event.z + 0.5)
+                end
             end
             return
         end

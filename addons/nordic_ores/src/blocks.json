@@ -7007,6 +7007,36 @@
       },
       "_gen": true,
       "tint": "#ebe6dc"
+    },
+    {
+      "id": "nordic_ores:washer_controller",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#60534a",
+      "textures": {
+        "top": "nordic_ores:machine_frame",
+        "bottom": "nordic_ores:machine_frame",
+        "side": "nordic_ores:washer_controller"
+      }
+    },
+    {
+      "id": "nordic_ores:water_inlet_hatch",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "inventory": "creative",
+      "color": "#3c82c8",
+      "textures": {
+        "all": "nordic_ores:water_inlet_hatch"
+      }
     }
   ]
 }

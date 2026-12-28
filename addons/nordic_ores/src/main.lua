@@ -232,6 +232,7 @@ end)
 
 
 require("crusher")
+require("washer")
 require("power")
 require("prospect")
 require("oxidize")

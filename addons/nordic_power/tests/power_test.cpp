@@ -475,6 +475,14 @@ static void test_motors() {
 	CHECK_MSG(number_after(info(h, 4, 20, -1), 4) < 1, "1 kV på 230 V-motoren: " + info(h, 4, 20, -1));
 	const std::string high = window(h, 3, 20, -1, "nordic_power:motor_rn");
 	CHECK_MSG(high.find("drive.too_high max=276") != std::string::npos && high.find("drive.rpm value=0;") != std::string::npos, high);
+	// No supply at all with a load on the shaft: without power, not overloaded.
+	Env n;
+	load(n);
+	CHECK(build(n, "nordic_power:motor_1000", 0, 20, 0) == 12);
+	n.w.place(n.mm, -2, 20, -1, "base:stone"); // 900 Nm on the slow socket's shaft side
+	n.run(40);
+	const std::string dead = window(n, 0, 20, 0, "nordic_power:motor_1000");
+	CHECK_MSG(dead.find("drive.volts value=0;") != std::string::npos && dead.find("drive.overloaded") == std::string::npos, "uten strøm: " + dead);
 	h.w.place(h.mm, 2, 20, -1, "base:air");
 	h.w.place(h.mm, 2, 20, -1, "nordic_power:electric_generator");
 	h.cmd("x_set", { "2", "20", "-1", "voltage", "230" }, "set ");

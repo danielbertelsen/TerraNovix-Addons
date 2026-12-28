@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T13:44:27Z",
+  "generated": "2026-12-28T14:00:19Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -572,9 +572,9 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1701746,
+      "size": 1701786,
       "url": "releases/nordic_power/nordic_power-0.6.0.zip",
-      "sha256": "1709cb72d66942c4e8d0205b84ae03b23c83bfdd7b06a9859f1d99f5f7547458",
+      "sha256": "7c1ffbc6815965750b4040cf9ca85748fdbf587f82838219530d908626e584ed",
       "validated_api": "1.253",
       "versions": [
         "0.2.4",

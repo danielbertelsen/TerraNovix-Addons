@@ -40,7 +40,8 @@ function M.converter_status(rows, through)
       end
       widgets[#widgets + 1] = { type = "label", text = text .. row[1], args = { value = number(value) } }
     end
-    if slowed then widgets[#widgets + 1] = { type = "label", text = text .. "overloaded" } end
+    -- Without anything going in it is not overloaded, only without power.
+    if slowed and (c.input or 0) > .5 then widgets[#widgets + 1] = { type = "label", text = text .. "overloaded" } end
     local input, output = c.input or 0, c.output or 0
     local function amount(v) return through == "through_kw" and string.format("%.1f", v / 1000) or number(v) end
     widgets[#widgets + 1] = { type = "label", text = text .. (through or "through"), args = { input = amount(input), output = amount(output) } }

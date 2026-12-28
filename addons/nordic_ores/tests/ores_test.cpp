@@ -72,7 +72,7 @@ static ModFiles driver() {
 			elseif e.name == "ai" then
 				local i = tnx.machines.info(32, 31, 10)
 				local function a(id) return i.buffers["metal:" .. id].amount end
-				tnx.log("info", string.format("ai formed=%s state=%s reason=%s iron=%g copper=%g tin=%g bronze=%g steel=%g drum=%g", tostring(i.formed), tostring(i.state), tostring(i.reason),
+				tnx.log("info", string.format("ai stainless=%g formed=%s state=%s reason=%s iron=%g copper=%g tin=%g bronze=%g steel=%g drum=%g", i.buffers["metal:stainless_steel"].amount * 9, tostring(i.formed), tostring(i.state), tostring(i.reason),
 					a("iron"), a("copper"), a("tin"), a("bronze"), a("steel"), (tnx.transport.contents(34, 31, 16) or { total = -1 }).total))
 			elseif e.name == "mi" then
 				local i = tnx.machines.info(10, 30, 10)
@@ -321,6 +321,25 @@ int main(int argc, char **argv) {
 	a1 = ai();
 	CHECK_MSG(before.find("steel=0 ") != std::string::npos ? a1.find("steel=1 ") != std::string::npos : a1 != before, "riving: " + before + " -> " + a1);
 
+	e.w.place(e.mm, 34, 31, 14, F);
+	e.w.place(e.mm, 30, 31, 14, F);
+	seconds(e, 3);
+	// with automatic casting on, an alloy still gets its parts: the alloy is cast, not the parts
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
+	program("stainless_steel");
+	ains("nordic_ores:crushed_chromium", "9");
+	ains("nordic_ores:crushed_nickel", "9");
+	ains("nordic_ores:graphite", "20");
+	seconds(e, 15); // the ore buffer holds 64 in all
+	ains("nordic_ores:crushed_iron", "54");
+	seconds(e, 60);
+	const std::string bars = e.cmd("count", { "34", "31", "12", "nordic_ores:stainless_steel_ingot" }, "count ");
+	// all 72 bars are stainless: in the hatch (it holds 64 things) or still molten
+	a1 = ai();
+	const int cast = std::atoi(bars.c_str() + 6), molten = int(std::atof(a1.c_str() + a1.find("stainless=") + 10) + 0.5);
+	CHECK_MSG(cast > 0 && cast + molten == 72, "legering med autostøping: " + bars + " / " + a1);
+	dispatch(e, "ui_action", { { "player", I(1) }, { "window", S("arc_furnace") }, { "button", S("autocast") } });
+	program("pure");
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2), l.text);
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");
 	return failures == 0 ? 0 : 1;

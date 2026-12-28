@@ -139,6 +139,9 @@ tnx.on("before_block_change", function(e)
     end
 end)
 
+-- An alloy keeps its parts in the furnace: neither the valves nor the automatic casting take them.
+local function parts_kept(program) return ALLOYS[program] and ALLOYS[program].parts or {} end
+
 local function run_valves(parts, x, y, z, program)
     for _, v in ipairs(parts[VALVE_IN] or {}) do
         for id, n in pairs((tnx.transport.contents(v.x, v.y, v.z) or {}).items or {}) do
@@ -146,7 +149,7 @@ local function run_valves(parts, x, y, z, program)
             if put > 0 then tnx.transport.extract(v.x, v.y, v.z, id, put) end
         end
     end
-    local keep = ALLOYS[program] and ALLOYS[program].parts or {}
+    local keep = parts_kept(program)
     for _, v in ipairs(parts[VALVE_OUT] or {}) do
         owner[key(v)] = { x = x, y = y, z = z }
         local info = tnx.machines.info(x, y, z)
@@ -162,10 +165,11 @@ end
 
 local function whole_bars(info, m) return math.floor(amount(info, m.fluid) * BARS + 1e-6) end
 
-local function cast_to_hatch(hatch, x, y, z)
+local function cast_to_hatch(hatch, x, y, z, program)
+    local keep = parts_kept(program)
     local info = tnx.machines.info(x, y, z)
     for _, m in ipairs(metals.list) do
-        local n = m.ingot and math.min(whole_bars(info, m), 16) or 0
+        local n = m.ingot and not keep[m.id] and math.min(whole_bars(info, m), 16) or 0
         if n > 0 then
             local put = tnx.transport.insert(hatch.x, hatch.y, hatch.z, m.ingot, n) or 0
             if put > 0 then tnx.machines.extract(x, y, z, m.fluid, put / BARS) end
@@ -184,7 +188,7 @@ local function step(_, x, y, z)
     local parts = parts_of(x, y, z)
     run_valves(parts, x, y, z, set.program)
     local hatch = set.cast and (parts[base.OUTPUT_HATCH] or {})[1]
-    if hatch then cast_to_hatch(hatch, x, y, z) end
+    if hatch then cast_to_hatch(hatch, x, y, z, set.program) end
 end
 
 local function settings(s) return tnx.components.get_block({ x = s.x, y = s.y, z = s.z }, STATE) or {} end

@@ -81,6 +81,13 @@ func _open() -> void:
 	npcs = main._host.game.entities.npcs
 
 
+## The builder's sack changes at once, the block in the world first in the next tick: the server stands still while the last
+## change gets into the world, so that both are counted (and saved) as one.
+func _still() -> void:
+	main._host.game.process_mode = Node.PROCESS_MODE_DISABLED
+	await _until(func() -> bool: return false, 1.0)
+
+
 ## Everything round `o`, by kind (variants of a block count as one): blocks in the world, sacks, chests and what lies on the ground.
 func _count(o: Vector3i) -> Dictionary:
 	var q = main._host.game.game_query
@@ -182,6 +189,7 @@ func _start() -> void:
 	for id in npcs.npcs: # into the sack in the very frame of the save: the colony's own copy of the sack has not seen it
 		if String(id).begins_with(P):
 			npcs.give(id, "base:apple", 2)
+	await _still()
 	var a := _count(o)
 	print("  lagrer med %d celler igjen av nivå 2" % left2.call())
 	main.queue_free() # as when the player leaves the world: it is saved
@@ -204,6 +212,7 @@ func _start() -> void:
 	var sacks := func(c: Dictionary) -> int: return c.values().reduce(func(n: int, v: Dictionary) -> int: return n + v["sekk"], 0)
 	await _until(func() -> bool: return sacks.call(_count(o)) == sacks.call(a), 40.0) # the colony takes the saved figures away and makes its own
 	await _until(func() -> bool: return false, 12.0) # and nothing is doubled a little later
+	await _still()
 	var b := _count(o)
 	var diff := []
 	for key in a.keys() + b.keys().filter(func(k) -> bool: return not a.has(k)):

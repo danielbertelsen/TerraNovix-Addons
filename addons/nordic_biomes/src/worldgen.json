@@ -5887,15 +5887,15 @@
       "plants": [
         {
           "block": "nordic_biomes:oxeye_daisy",
-          "per256": 22
+          "per256": 11
         },
         {
           "block": "nordic_biomes:harebell",
-          "per256": 14
+          "per256": 7
         },
         {
           "block": "nordic_biomes:red_clover",
-          "per256": 24
+          "per256": 12
         },
         {
           "block": "base:tall_grass",
@@ -5907,23 +5907,23 @@
         },
         {
           "block": "nordic_biomes:dandelion",
-          "per256": 14
+          "per256": 7
         },
         {
           "block": "nordic_biomes:buttercup",
-          "per256": 12
+          "per256": 6
         },
         {
           "block": "nordic_biomes:cornflower",
-          "per256": 10
+          "per256": 5
         },
         {
           "block": "nordic_biomes:yarrow",
-          "per256": 8
+          "per256": 4
         },
         {
           "block": "nordic_biomes:thistle",
-          "per256": 3
+          "per256": 2
         }
       ],
       "priority": 20,

@@ -597,7 +597,7 @@ wj["structures"] = [s for s in wj["structures"] if s["id"] not in gen_struct_ids
 NEW_PLANT_BLOCKS = {M + f[0] for f in FLOWERS} | {M + m[0] for m in MUSH}
 NEW_TREE_PREFIXES = tuple(f"{M}{t[0]}_" for t in TREES)
 PLANTS = {
-    "hay_meadow": [("dandelion", 14), ("buttercup", 12), ("cornflower", 10), ("yarrow", 8), ("thistle", 3)],
+    "hay_meadow": [("dandelion", 7), ("buttercup", 6), ("cornflower", 5), ("yarrow", 4), ("thistle", 2)],
     "hill_pasture": [("dandelion", 5), ("buttercup", 6), ("yarrow", 6), ("thistle", 4)],
     "mountain_plateau": [("thistle", 2), ("yarrow", 2)],
     "birch_hillside": [("wood_anemone", 18), ("rosebay_willowherb", 6), ("lily_of_the_valley", 5), ("chanterelle", 3), ("orange_bolete", 4), ("fly_agaric", 2)],

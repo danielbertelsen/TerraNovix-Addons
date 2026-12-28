@@ -113,8 +113,9 @@ def levende_by(citizens=100, ground=None):
             steps += [["chest", [x + dx, g, z + 9], item, 64] for item in BUILD_WITH[n::2] * 2]
         steps += [["place", [x, g, z + 6], "nordic_colonies:site"], ["wait", 1], ["use", [x, g, z + 6]],
                   ["answer", {"window": "nordic_colonies:site", "button": "kind", "row": "residence"}], ["wait", 1], ["close"]]
-    # gatene innbyggerne rusler i (annet enn rådhustrappa, der alle ellers havner oppå hverandre)
-    streets = [(x, z) for x in (-40, -8, 8, 40) for z in (-40, -20, 0, 14, 40)] + [(-56, -8), (56, -8), (-8, 56), (8, -56)]
+    # gatene innbyggerne rusler i (annet enn rådhustrappa, der alle ellers havner oppå hverandre). Alle ligger på den planerte
+    # koloniflata og nær ruta som måles: utenfor er terrenget ujevnt (vann, og folk i dvale blir hengende i lufta)
+    streets = [(x, z) for x in (-30, -8, 8, 30) for z in (-30, -16, 0, 10, 20)]
     old = town["patch"]
 
     def patch(data, cars):
@@ -124,6 +125,8 @@ def levende_by(citizens=100, ground=None):
         colony["buildings"] += ordered
         colony["parts"] = 0  # folkene står i `people`; lagrede deler fra byggingen ville doblet dem
         colony["stroll"] = [{"x": x + 0.5, "y": g, "z": z + 0.5} for x, z in streets]
+        for who in colony["people"][:len(NEW_SITES)]:  # en byggmester per tomt, så alle husene reises samtidig
+            who["job"] = "builder"
         for i, who in enumerate(colony["people"]):  # under 30 er sulten: noen nå, flere hele veien (0,06 i sekundet)
             who["needs"] = dict({"nordic_colonies:" + n: 100 for n in ("rest", "cold", "heat", "wet")},
                                 **{"nordic_colonies:hunger": 28 + (i % 40) * 0.5})

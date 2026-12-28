@@ -19,7 +19,7 @@ Bygg verdenen på nytt når core eller addonene har endret seg mye; skal to core
 | Scene | Hva | Valg |
 |---|---|---|
 | `by` | En koloni med 100 innbyggere på flat mark: 10 arbeidsbygg, boliger rundt, vakter, bønder, bud, gruvearbeidere | `--innbyggere` (bygg) |
-| `levendeby` | Samme by i en generert verden (seed 5, slette med trær): innbyggerne spredt i gatene, fire hus bygges under målingen, noen er sultne og går til kistene, og nye blir sultne hele veien | `--innbyggere` (bygg) |
+| `levendeby` | Samme by i en generert verden (seed 5, slette med trær): innbyggerne spredt i gatene, fire hus bygges samtidig (ferdige etter ca. to minutter, så slutten av målingen er uten bygging), noen er sultne og går til kistene, og nye blir sultne hele veien | `--innbyggere` (bygg) |
 | `spill` | Vanlig spill i samme verden: tre hus, vannhjul, et lite strømnett, 2 PLS-er, ett tog, én motorbåt og 30–35 dyr | |
 | `server` | Naturlig verden (seed 3), dedikert server, en spiller i hver av landsbyene (én tegner og måler, resten er uten tegning) | `--landsbyer` (kjør) |
 | `sp` | Byen med 60 innbyggere, 3 tog mellom stasjoner, strømnett med 160 forbrukere, 2 vannhjul, 4 PLS-er | |

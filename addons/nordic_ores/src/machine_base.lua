@@ -1,7 +1,7 @@
 -- Shared multiblock machine registration, item hatches and controller window.
 local PREFIX = "nordic_ores:"
 local SHAFT = "tnx:shaft"
-local ITEMS = PREFIX .. "items"
+local ITEMS = "tnx:items" -- the shared item resource, so belts and pipes from Nordic Logistics connect to the hatches
 local WATER = "tnx:water"
 local INPUT_HATCH = PREFIX .. "item_input_hatch"
 local OUTPUT_HATCH = PREFIX .. "item_output_hatch"
@@ -9,14 +9,16 @@ local REACH2 = 36
 
 local M = { machines = {}, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATCH }
 local sessions, filtered, inlets = {}, {}, {}
+local previews = {} -- player -> { def, x, y, z, orientation }: the one hologram a player has up
 local TEXT = "nordic_ores.machine."
+local PREVIEW = "machine"
 
--- Shared resources and hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output).
-tnx.register_resource({ id = ITEMS, kind = "item", unit = "1/s", typed = true })
+-- Hatches. A hatch is a small item store; next to a chest it pulls (input) or pushes (output). In a net of belts or pipes
+-- the priorities decide: the input is filled from it and the output is emptied into it.
 tnx.register_grid_node({ block = INPUT_HATCH, resource = ITEMS, role = "storage", rate = 8, capacity = 32, slots = 8,
-    container = "in" })
+    container = "in", priority = 10 })
 tnx.register_grid_node({ block = OUTPUT_HATCH, resource = ITEMS, role = "storage", rate = 8, capacity = 64, slots = 8,
-    container = "out" })
+    container = "out", priority = -10 })
 
 
 local function key(x, y, z) return x .. "," .. y .. "," .. z end
@@ -40,7 +42,41 @@ local function close(player)
     if not s then return end
     sessions[player] = nil
     tnx.ui.close(player, s.def.window)
-    tnx.build.clear_preview(player, s.def.window)
+end
+
+-- The hologram outlives the window: it stays until the machine is built, the controller is gone or the player hides it.
+local function hide_preview(player)
+    if previews[player] then tnx.build.clear_preview(player, PREVIEW) end
+    previews[player] = nil
+end
+
+local function preview_of(player, s)
+    local p = previews[player]
+    return p and p.x == s.x and p.y == s.y and p.z == s.z and p or nil
+end
+
+-- Sent again while the player builds; the game drops a picture that is the same.
+local function show_preview(player, p)
+    local plan = tnx.multiblock.plan(p.def.id, p.x, p.y, p.z, { orientation = p.orientation })
+    if not plan then return end
+    local cells = {}
+    for i, c in ipairs(plan.cells) do -- a hatch that stands where a frame is drawn is right, not in the way
+        cells[i] = { x = c.x, y = c.y, z = c.z, optional = c.optional, block = c.state == "ok" and c.found or c.block }
+    end
+    tnx.build.preview(player, PREVIEW, cells, { seconds = 0 })
+    previews[player] = { def = p.def, x = p.x, y = p.y, z = p.z, orientation = p.orientation }
+end
+
+local function check_previews()
+    for player, p in pairs(previews) do
+        local block = tnx.world.get_block({ x = p.x, y = p.y, z = p.z })
+        local info = block == p.def.controller and tnx.machines.info(p.x, p.y, p.z)
+        if info and not info.formed then
+            show_preview(player, p)
+        elseif block and (info or block ~= p.def.controller) then
+            hide_preview(player)
+        end
+    end
 end
 
 local function panel(width, height)
@@ -95,10 +131,8 @@ local function render(player, force)
     local plan
     if not info.formed then
         plan = tnx.multiblock.plan(def.id, s.x, s.y, s.z, { orientation = s.orientation })
-    elseif s.preview then
-        tnx.build.clear_preview(player, def.window)
-        s.preview = nil
     end
+    local shown = preview_of(player, s) ~= nil
 
     local drive = info.drive or {}
     local rpm = math.floor((drive.rpm or 0) + 0.5)
@@ -108,19 +142,22 @@ local function render(player, force)
     local water = tank and math.floor(tank.amount * 1000 + 0.5) or ""
     local signature = table.concat({ state, tostring(info.formed), rpm, torque, progress, info.manual or "", water,
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0,
-        s.orientation, def.signature and def.signature(s, info) or "" }, "/")
+        s.orientation, tostring(shown), def.signature and def.signature(s, info) or "" }, "/")
     if not force and signature == s.signature then return end
     s.signature = signature
 
     local tone = state == "working" and "#e7b36a"
         or (state == "blocked" or state == "unpowered") and "#ec957d" or "#dbc6a9"
-    local widgets = { { type = "label", id = "state", text = def.text .. "state." .. state, color = tone, size = 18 } }
+    -- a shaft that turns below min_rpm gives nothing: say how fast it must go
+    local slow = def.shaft and state == "unpowered" and rpm > 0 and rpm < def.shaft.min_rpm
+    local widgets = { { type = "label", id = "state", text = slow and TEXT .. "slow" or def.text .. "state." .. state,
+        args = slow and { rpm = rpm, min = def.shaft.min_rpm, full = def.shaft.rpm } or nil, color = tone, size = 18 } }
     if not info.formed then
         if plan then
             widgets[#widgets + 1] = { type = "label", id = "missing", text = TEXT .. "missing",
                 args = { missing = plan.missing, wrong = plan.wrong, unloaded = plan.unloaded } }
         end
-        widgets[#widgets + 1] = { type = "button", id = "preview", text = TEXT .. "preview" }
+        widgets[#widgets + 1] = { type = "button", id = "preview", text = TEXT .. (shown and "hide_preview" or "preview") }
         widgets[#widgets + 1] = { type = "button", id = "rotate", text = TEXT .. "rotate" }
     elseif def.formed_widgets then
         def.formed_widgets(widgets, s, info)
@@ -141,8 +178,10 @@ local function render(player, force)
         widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", enabled = info.manual == "off" }
         widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", enabled = info.manual ~= "off" }
     end
-    widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = TEXT .. "inventory", color = "#a99d8d" }
-    widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
+    if def.input_tag then -- nothing to put into a drill
+        widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = TEXT .. "inventory", color = "#a99d8d" }
+        widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
+    end
     tnx.ui.open(player, def.window, { title = def.text .. "title", width = 520, widgets = widgets })
 end
 
@@ -210,7 +249,7 @@ local function run_hatches(def, x, y, z)
     end
 end
 
-M.slot = slot
+M.slot, M.meter = slot, meter
 
 function M.define(def)
     local buffers = def.buffers or {
@@ -262,7 +301,8 @@ tnx.on("block_used", function(event)
             local checked = structure and structure.formed and structure
                 or tnx.multiblock.plan(def.id, pos.x, pos.y, pos.z)
             pos.def = def
-            pos.orientation = checked and checked.orientation or 0
+            local up = preview_of(event.player, pos)
+            pos.orientation = up and up.orientation or checked and checked.orientation or 0
             sessions[event.player] = pos
             render(event.player, true)
             return
@@ -279,11 +319,13 @@ tnx.on("ui_action", function(event)
     if info.formed and (event.button == "off" or event.button == "auto") then
         tnx.machines.configure(s.x, s.y, s.z, { manual = event.button })
     elseif not info.formed and (event.button == "preview" or event.button == "rotate") then
-        if event.button == "rotate" then s.orientation = (s.orientation + 1) % 4 end
-        local plan = tnx.multiblock.plan(s.def.id, s.x, s.y, s.z, { orientation = s.orientation })
-        if plan then
-            tnx.build.preview(event.player, s.def.window, plan.cells, { seconds = 45 })
-            s.preview = true
+        if event.button == "rotate" then
+            s.orientation = (s.orientation + 1) % 4
+            show_preview(event.player, s)
+        elseif preview_of(event.player, s) then
+            hide_preview(event.player)
+        else
+            show_preview(event.player, s)
         end
     elseif info.formed and s.def.on_action then
         s.def.on_action(s, event, info)
@@ -310,6 +352,7 @@ tnx.on("tick", function(event)
             if def.step then def.step(def, m.x, m.y, m.z) end
         end
     end
+    check_previews()
     for player, s in pairs(sessions) do
         if can_use(s.def, player, s) then render(player) else close(player) end
     end
@@ -318,12 +361,11 @@ end)
 tnx.on("ui_closed", function(event)
     local s = sessions[event.player]
     if s and event.window == s.def.window then
-        tnx.build.clear_preview(event.player, s.def.window)
         sessions[event.player] = nil
     end
 end)
-tnx.on("player_left", function(event) sessions[event.id] = nil end)
-tnx.on("world_stopping", function() sessions, filtered, elapsed = {}, {}, 0 end)
+tnx.on("player_left", function(event) sessions[event.id], previews[event.id] = nil, nil end)
+tnx.on("world_stopping", function() sessions, previews, filtered, elapsed = {}, {}, {}, 0 end)
 
 tnx.on("before_machine_remove", function(event)
     for _, def in ipairs(M.machines) do

@@ -8,19 +8,6 @@ local CAPACITY = 18e6  -- J (5 kWh)
 
 local function number(v) return string.format("%.0f", math.abs(v or 0)) end
 
-local function converter_status(rows)
-  return function(pos)
-    local c = tnx.grid.converter(pos) or {}
-    local widgets = {}
-    for _, row in ipairs(rows) do
-      local side = c[row[2]] or {}
-      widgets[#widgets + 1] = { type = "label", text = text .. row[1], args = { value = number(side.voltage) } }
-    end
-    widgets[#widgets + 1] = { type = "label", text = text .. "through", args = { input = number(c.input), output = number(c.output) } }
-    return widgets
-  end
-end
-
 return function(blocks, block)
   -- Shaft in on one side, cable out on the opposite one. The index is a direction in shaft.lua and cable.lua.
   block(DYNAMO, { model = "dynamo", visible = true, rotates = true, interact = "mod" })
@@ -29,7 +16,7 @@ return function(blocks, block)
   for _, turn in ipairs({ { "", 2, 1 }, { "_rw", 6, 5 }, { "_rn", 1, 2 }, { "_re", 5, 6 } }) do
     blocks[DYNAMO .. turn[1]] = { shaft_ports = { [turn[2]] = true }, cable_ports = { [turn[3]] = true } }
     station.add(DYNAMO .. turn[1], { title = "block.nordic_power.dynamo", plans = {},
-      status = converter_status({ { "rpm", "a" }, { "volts", "b" } }) })
+      status = station.converter_status({ { "rpm", "a" }, { "volts", "b" } }) })
   end
 
   for _, id in ipairs({ SLOW, FAST }) do
@@ -45,7 +32,7 @@ return function(blocks, block)
   tnx.register_grid_node({ id = GEARBOX, multiblock = GEARBOX, role = "converter", resource = "tnx:shaft", rate = 250000, efficiency = .97, ratio = 10,
     a = { block = SLOW }, b = { block = FAST } })
   station.add(GEARBOX, { title = "block.nordic_power.gearbox", plans = { { id = GEARBOX } },
-    status = converter_status({ { "slow", "a" }, { "fast", "b" } }) })
+    status = station.converter_status({ { "slow", "a" }, { "fast", "b" } }) })
 
   block(prefix .. "battery_cell", { texture = "battery_cell", visible = true })
   block(BATTERY, { texture = "battery_bank", visible = true })

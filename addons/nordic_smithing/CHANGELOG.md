@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.16.5
+- **Rettet:** væskelukene regnet 1 m³ metall som 1 barre, mens bøtta regner 9. Metall sendt ut i rør kunne bli nidoblet. Nå er 1 m³ = 9 barrer begge veier.
+
 ## 0.16.4
 - Smelteverket: navn og mengde for hvert metall står på samme linje, så «Flytende aluminium» ikke går over tallet.
 

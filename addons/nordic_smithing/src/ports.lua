@@ -85,11 +85,13 @@ local function item_allowed(info, settings, id)
     return buffer.group == smelter.IN
 end
 
+-- The network counts metal in m3, the tank in units (one ingot's worth): 1 m3 = tank.BUCKET units, as for buckets.
 local function input_amount(ctrl, settings, id, amount)
     if settings.target == "metal" then
         local metal = metal_for(id)
         if not metal then return 0 end
-        return math.max(0, math.min(amount, smelter.capacity(ctrl.x, ctrl.y, ctrl.z) - tank.total(ctrl.x, ctrl.y, ctrl.z)))
+        local free = smelter.capacity(ctrl.x, ctrl.y, ctrl.z) - tank.total(ctrl.x, ctrl.y, ctrl.z)
+        return math.max(0, math.min(amount, free / tank.BUCKET))
     end
     local info = tnx.machines.info(ctrl.x, ctrl.y, ctrl.z)
     if not info then return 0 end
@@ -109,7 +111,7 @@ end
 
 local function accept(ctrl, settings, id, amount)
     if settings.target == "metal" then
-        tank.add(ctrl.x, ctrl.y, ctrl.z, metal_for(id), amount)
+        tank.add(ctrl.x, ctrl.y, ctrl.z, metal_for(id), amount * tank.BUCKET)
         return amount
     end
     if settings.target == "liquid_fuel" then return liquid.add(ctrl.x, ctrl.y, ctrl.z, id, amount) end
@@ -142,7 +144,7 @@ local function output_stock(ctrl, settings)
         local fluids = {}
         for metal, amount in pairs(tank.get(ctrl.x, ctrl.y, ctrl.z)) do
             local id = "metal:" .. metal
-            if tnx.fluids.get(id) then fluids[id] = amount end
+            if tnx.fluids.get(id) then fluids[id] = amount / tank.BUCKET end
         end
         return fluids
     end
@@ -156,7 +158,9 @@ local function output_stock(ctrl, settings)
 end
 
 local function withdraw(ctrl, settings, id, amount)
-    if settings.target == "metal" then return tank.take_fluid(ctrl.x, ctrl.y, ctrl.z, metal_for(id), amount) end
+    if settings.target == "metal" then
+        return tank.take_fluid(ctrl.x, ctrl.y, ctrl.z, metal_for(id), amount * tank.BUCKET) / tank.BUCKET
+    end
     if settings.target == "liquid_fuel" then return liquid.take(ctrl.x, ctrl.y, ctrl.z, id, amount) end
     return tnx.transport.extract(ctrl.x, ctrl.y, ctrl.z, id, amount)
 end

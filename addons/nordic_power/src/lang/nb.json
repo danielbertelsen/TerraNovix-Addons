@@ -442,6 +442,8 @@
     "nordic_power.drive.charging": "Lader med {watts} W",
     "nordic_power.drive.draining": "Gir {watts} W",
     "nordic_power.drive.resting": "Lader ikke og gir ikke",
+    "nordic_power.drive.overloaded": "Overlastet: mer last enn den orker",
+    "nordic_power.drive.too_high": "For høy spenning, motoren står. Høyst {max} V",
     "block.nordic_power.dynamo_rw": "Dynamo 230 V",
     "block.nordic_power.dynamo_rn": "Dynamo 230 V",
     "block.nordic_power.dynamo_re": "Dynamo 230 V",

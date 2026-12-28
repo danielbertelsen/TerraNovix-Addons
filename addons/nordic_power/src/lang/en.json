@@ -442,6 +442,8 @@
     "nordic_power.drive.charging": "Charging with {watts} W",
     "nordic_power.drive.draining": "Giving {watts} W",
     "nordic_power.drive.resting": "Neither charging nor giving",
+    "nordic_power.drive.overloaded": "Overloaded: too much load",
+    "nordic_power.drive.too_high": "Voltage too high, stopped. At most {max} V",
     "block.nordic_power.dynamo_rw": "Dynamo 230 V",
     "block.nordic_power.dynamo_rn": "Dynamo 230 V",
     "block.nordic_power.dynamo_re": "Dynamo 230 V",

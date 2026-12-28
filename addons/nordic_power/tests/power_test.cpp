@@ -19,6 +19,7 @@ static ModFiles driver() {
 	d.folder = "drv";
 	d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.182","main":"main.lua","depends":["nordic_power"]})" });
 	d.files.push_back({ "main.lua", R"(
+		tnx.register_grid_node({ block = "base:stone", resource = "tnx:shaft", role = "consumer", torque = 900 })
 		tnx.on("command", function(e)
 			local a = e.args or {}
 			local x, y, z = tonumber(a[1]), tonumber(a[2]), tonumber(a[3])
@@ -460,7 +461,30 @@ static void test_motors() {
 	CHECK_MSG(big.find("drive.rpm value=60;") != std::string::npos, big);
 	const std::string gen = window(e, 20, 20, 0, "nordic_power:generator_1000");
 	CHECK_MSG(gen.find("drive.rpm value=600;") != std::string::npos, "generatorvinduet: " + gen);
-	no_errors(e);
+	// Too high a voltage stops it (and says so), the right one starts it again, and too much load slows it.
+	Env h;
+	load(h);
+	CHECK(build(h, "nordic_power:generator_1000", 0, 20, 0) == 12);
+	h.w.place(h.mm, -2, 20, -1, "nordic_power:mechanical_generator");
+	h.cmd("x_set", { "-2", "20", "-1", "rpm", "600" }, "set ");
+	h.w.place(h.mm, 2, 20, -1, "nordic_power:test_cable");
+	h.w.place(h.mm, 3, 20, -1, "nordic_power:motor_rn");
+	h.w.place(h.mm, 4, 20, -1, "nordic_power:test_shaft");
+	h.w.place(h.mm, 5, 20, -1, "nordic_power:mechanical_consumer");
+	h.run(40);
+	CHECK_MSG(number_after(info(h, 4, 20, -1), 4) < 1, "1 kV på 230 V-motoren: " + info(h, 4, 20, -1));
+	const std::string high = window(h, 3, 20, -1, "nordic_power:motor_rn");
+	CHECK_MSG(high.find("drive.too_high max=276") != std::string::npos && high.find("drive.rpm value=0;") != std::string::npos, high);
+	h.w.place(h.mm, 2, 20, -1, "base:air");
+	h.w.place(h.mm, 2, 20, -1, "nordic_power:electric_generator");
+	h.cmd("x_set", { "2", "20", "-1", "voltage", "230" }, "set ");
+	h.run(40);
+	CHECK_MSG(info(h, 4, 20, -1).find(" 60.0 ") != std::string::npos, "230 V igjen: " + info(h, 4, 20, -1));
+	h.w.place(h.mm, 5, 20, -1, "base:stone"); // the driver's heavy load: 900 Nm
+	h.run(40);
+	const std::string slow = window(h, 3, 20, -1, "nordic_power:motor_rn");
+	CHECK_MSG(slow.find("drive.overloaded") != std::string::npos && slow.find("drive.rpm value=60;") == std::string::npos, "overlast: " + slow);
+	no_errors(h);
 }
 
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a

@@ -13,4 +13,4 @@ One block. The cable connects on one side and the shaft on the opposite one.
 3 × 2 × 2 blocks, built from the motor's control block, with a terminal for the cable and a slow shaft socket for the shaft.
 {recipe nordic_power:motor_1000}
 
-The speed follows the voltage: with too little the motor turns slower, and a 1 kV motor on 230 V is too slow to drive anything. Press {key:place} on the motor to see voltage and speed.
+The speed follows the voltage: with too little the motor turns slower, and a 1 kV motor on 230 V is too slow to drive anything. More than 20 % above its rating stops it. When overloaded the shaft turns slower. Press {key:place} on the motor to see voltage and speed.

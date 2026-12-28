@@ -75,14 +75,15 @@ static void test_veins() {
 	std::printf("vanlige årer: hvor ofte og hvor store\n");
 	const Veins normal = veins({}), often = veins({ { "vein_frequency", "often" } }), rare = veins({ { "vein_frequency", "rare" } }),
 				large = veins({ { "vein_size", "large" } }), small = veins({ { "vein_size", "small" } }),
-				most = veins({ { "vein_frequency", "very_often" }, { "vein_size", "huge" } });
-	for (const auto &v : { std::make_pair("normal", normal), { "sjelden", rare }, { "ofte", often }, { "små", small }, { "store", large }, { "mest", most } })
+				huge = veins({ { "vein_size", "huge" } }), most = veins({ { "vein_frequency", "very_often" }, { "vein_size", "huge" } });
+	for (const auto &v : { std::make_pair("normal", normal), { "sjelden", rare }, { "ofte", often }, { "små", small }, { "store", large }, { "svært store", huge }, { "mest", most } })
 		std::printf("  %-8s %7zu malm (%.2f x), %.2f ms per chunk\n", v.first, v.second.ore, double(v.second.ore) / double(normal.ore), v.second.ms);
 	const auto times = [&](const Veins &v) { return double(v.ore) / double(normal.ore); };
 	CHECK(times(rare) > 0.3 && times(rare) < 0.75);
 	CHECK(times(often) > 1.5 && times(often) < 2.6);
 	CHECK(times(small) > 0.25 && times(small) < 0.8);
 	CHECK(times(large) > 1.4 && times(large) < 2.6);
+	CHECK(times(huge) > 3.4 && times(huge) < 4.6);
 	CHECK(times(most) > 6);
 }
 
@@ -241,9 +242,9 @@ static Shape shape_of(int tier) {
 
 // Builds a rig with its first hole block at x, z and its bottom layer on the grass. The output hatch is on the left of the bottom layer.
 struct Built {
-	int cx, cy, cz, hx, hy, hz;
+	int cx, cy, cz, hx, hy, hz, sx;
 };
-static Built build(Rig &r, int tier, int x, int z, bool hatch = true) {
+static Built build(Rig &r, int tier, int x, int z, const std::string &motor = "") {
 	const Shape s = shape_of(tier);
 	const std::string n = std::to_string(tier), F = "nordic_ores:machine_frame";
 	const int ox = x - 1, oz = z - 1, oy = 77;
@@ -256,8 +257,9 @@ static Built build(Rig &r, int tier, int x, int z, bool hatch = true) {
 				const int px = ox + int(col), py = oy + int(y), pz = oz + int(row);
 				std::string id = c == 'S' ? "nordic_ores:crusher_shaft_inlet" : c == 'H' ? "nordic_ores:drill_head_" + n : c == 'C' ? "nordic_ores:drill_controller_" + n : F;
 				if (c == 'C') b.cx = px, b.cy = py, b.cz = pz;
-				if (c == 'S') r.put(px, py, pz - 1, tier == 3 ? "drill_test:fast" : "drill_test:slow");
-				if (hatch && y == 0 && col == 0 && row == 1) id = "nordic_ores:item_output_hatch", b.hx = px, b.hy = py, b.hz = pz;
+				if (c == 'S') r.put(px, py, pz - 1, !motor.empty() ? motor : tier == 3 ? "drill_test:fast" : "drill_test:slow");
+				if (tier == 2 && y == 0 && row == 1 && col + 1 == s.layers[y][row].size()) id = "nordic_ores:stone_hatch", b.sx = px;
+				if (y == 0 && col == 0 && row == 1) id = "nordic_ores:item_output_hatch", b.hx = px, b.hy = py, b.hz = pz;
 				r.put(px, py, pz, id);
 			}
 	return b;
@@ -289,9 +291,21 @@ static void test_rigs() {
 		r.mm.take_actions();
 		r.mm.dispatch("item_used", e);
 		r.seconds(30);
+		// one window with every line: the game shows only one message at a time
+		size_t lists = 0, messages = 0, lines = 0; // the one message says that the search has started
 		std::string keys;
-		for (const ModAction &a : r.mm.take_actions()) keys += a.args.get_string("text") + a.args.get_string("key") + a.key + " ";
-		CHECK_MSG(has(keys, "nordic_ores.prospect_field.copper"), keys);
+		for (const ModAction &a : r.mm.take_actions()) {
+			messages += a.type == ModAction::Type::Message;
+			const ModValue *w = a.args.find("widgets");
+			if (!w) continue;
+			lists++;
+			const ModValue *rows = w->items()[0].find("rows");
+			lines = rows ? rows->items().size() : 0;
+			for (size_t i = 0; i < lines; i++) keys += rows->items()[i].get_string("text") + " ";
+		}
+		CHECK_MSG(lists == 1 && messages == 1 && lines >= 3, std::to_string(lists) + " vinduer, " + std::to_string(messages) + " meldinger, " + std::to_string(lines) + " linjer");
+		CHECK_MSG(has(keys, "nordic_ores.prospect_field.copper") && has(keys, "prospect.dir."), keys);
+		std::printf("  skanneren: ett vindu med %zu linjer\n", lines);
 	}
 
 	for (int tier = 1; tier <= 3; tier++) {
@@ -312,18 +326,27 @@ static void test_rigs() {
 		// the hatch is emptied all the time, as a chest next to it does
 		double t = 0;
 		int stone = 0;
-		const auto empty = [&](std::map<std::string, int> &got) {
-			const std::string items = r.run("local o = '' for k, n in pairs(tnx.transport.contents(" + std::to_string(b.hx) + "," + std::to_string(b.hy) + "," + std::to_string(b.hz) + ").items) do tnx.transport.extract(" + std::to_string(b.hx) + "," + std::to_string(b.hy) + "," + std::to_string(b.hz) + ", k, n) o = o .. k .. ' ' .. math.floor(n) .. ' ' end return o");
+		const auto empty_at = [&](std::map<std::string, int> &got, int hx) {
+			const std::string items = r.run("local o = '' for k, n in pairs(tnx.transport.contents(" + std::to_string(hx) + "," + std::to_string(b.hy) + "," + std::to_string(b.hz) + ").items) do tnx.transport.extract(" + std::to_string(hx) + "," + std::to_string(b.hy) + "," + std::to_string(b.hz) + ", k, n) o = o .. k .. ' ' .. math.floor(n) .. ' ' end return o");
 			std::istringstream in(items.substr(3));
 			std::string k;
 			int n;
 			while (in >> k >> n) got[k] += n;
 		};
-		std::map<std::string, int> dug, ore;
+		std::map<std::string, int> dug, ore, rocks;
+		const auto empty = [&](std::map<std::string, int> &got) {
+			empty_at(got, b.hx);
+			if (tier == 2) empty_at(rocks, b.sx);
+		};
 		const std::string ARRIVED = "return tnx.components.get_block({ x = " + std::to_string(b.cx) + ", y = " + std::to_string(b.cy) + ", z = " + std::to_string(b.cz) + " }, 'nordic_ores:drill_state').arrived";
 		while (t < 900 && !has(r.run(ARRIVED), "true")) r.seconds(2), t += 2, empty(dug);
 		r.seconds(2);
 		empty(dug);
+		if (tier == 2) { // with a stone hatch only metal ore reaches the output hatch
+			for (const auto &d : dug) CHECK_MSG(d.first == "base:copper_ore" || d.first == "base:iron_ore" || d.first == "base:gold_ore" || has(d.first, ":raw_"), "i utgangsluka: " + d.first);
+			for (const auto &d : rocks) dug[d.first] += d.second;
+			CHECK(!rocks.empty() && !rocks.count("base:copper_ore"));
+		}
 		for (const auto &d : dug) stone += d.first.rfind("base:", 0) == 0 && d.first != "base:copper_ore" ? d.second : 0;
 		CHECK(r.server->held_chunks() == 0); // it let go of the deep chunks
 		std::printf("  tier %d: 76 blokker ned på %.0f s, %d blokker opp\n", tier, t, stone);
@@ -395,6 +418,64 @@ static void test_rigs() {
 	for (const ModAction &a : r.mm.take_actions())
 		if (a.args.find("widgets")) windows++, keys(a.args);
 	CHECK_MSG(windows == 1 && has(shown, "drill.reason.empty"), shown);
+
+	std::printf("  for sakte aksel, og hologrammet blir stående\n");
+	const Built c = build(r, 3, fx - 16, fz, "drill_test:slow"); // 60 rpm, and tier 3 needs 200
+	r.seconds(5);
+	const auto open = [&](const Built &m, const std::string &block) {
+		r.mm.set_players({ ModPlayer{ 1, m.cx + 0.5, double(m.cy), m.cz - 1.5 } });
+		ModValue u = ModValue::map();
+		for (const auto &f : { std::make_pair("x", m.cx), { "y", m.cy }, { "z", m.cz }, { "player", 1 }, { "frame", 0 } }) u.set(f.first, I(f.second));
+		u.set("block", S(block));
+		u.set("item", S(""));
+		r.mm.dispatch("block_used", u);
+	};
+	int up = 0; // 1 = a hologram is shown
+	const auto look_at_ui = [&]() {
+		shown.clear();
+		for (const ModAction &a : r.mm.take_actions()) {
+			if (a.args.find("widgets")) keys(a.args);
+			const std::string kind = a.args.get_string("type") + a.key;
+			if (has(kind, "ghost_set")) up = 1;
+			if (has(kind, "ghost_remove")) up = 0;
+		}
+	};
+	r.mm.take_actions();
+	open(c, "nordic_ores:drill_controller_3");
+	look_at_ui();
+	CHECK_MSG(has(shown, "machine.slow") && !has(shown, "state.unpowered"), shown);
+
+	const auto ui = [&](const char *event, const char *button) {
+		ModValue u = ModValue::map();
+		u.set("player", I(1));
+		u.set("window", S("drill"));
+		u.set("button", S(button));
+		u.set("values", ModValue::map());
+		r.mm.dispatch(event, u);
+	};
+	r.put(c.cx - 2, c.cy + 4, c.cz, "air"); // a frame of the top is missing
+	r.seconds(1);
+	open(c, "nordic_ores:drill_controller_3");
+	ui("ui_action", "preview");
+	look_at_ui();
+	CHECK_MSG(up == 1 && has(shown, "machine.hide_preview"), shown);
+	ui("ui_closed", "");
+	r.seconds(60);
+	look_at_ui();
+	CHECK_MSG(up == 1, "hologrammet forsvant med vinduet");
+	r.put(c.cx - 2, c.cy + 4, c.cz, "nordic_ores:machine_frame");
+	r.seconds(2);
+	look_at_ui();
+	CHECK_MSG(up == 0, "hologrammet står etter at tårnet er bygd");
+	r.put(c.cx - 2, c.cy + 4, c.cz, "air");
+	r.seconds(1);
+	open(c, "nordic_ores:drill_controller_3");
+	ui("ui_action", "preview");
+	look_at_ui();
+	CHECK(up == 1);
+	ui("ui_action", "preview"); // the same button hides it
+	look_at_ui();
+	CHECK_MSG(up == 0 && !has(shown, "hide_preview"), shown);
 }
 
 int main(int argc, char **argv) {

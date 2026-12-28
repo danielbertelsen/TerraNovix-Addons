@@ -127,10 +127,12 @@ local function paint(g, surface_at, ore_in, x, y, z, rx, ry, rz, salt)
     end
 end
 
--- The world's own choice (Create world): how many veins, and how large (a radius: 1.26 is twice the ore, 1.6 four times).
+-- The world's own choice (Create world): how many veins, and how large (a radius: 1.26 is twice the ore, 1.55 four times).
 local FREQUENCY = ({ rare = 0.5, normal = 1, often = 2, very_often = 3 })[tnx.settings.get("vein_frequency")] or 1
-local SIZE = ({ small = 0.75, normal = 1, large = 1.26, huge = 1.6 })[tnx.settings.get("vein_size")] or 1
-local function sized(radius) return math.max(1, math.floor(radius * SIZE + 0.5)) end
+local SIZE = ({ small = 0.75, normal = 1, large = 1.26, huge = 1.55 })[tnx.settings.get("vein_size")] or 1
+-- Radii are whole blocks: r (0 to 1, from the vein's own hash) decides which way each vein rounds, so the average is right.
+-- Outcrops use 0.5: the plain nearest number.
+local function sized(radius, r) return math.max(1, math.floor(radius * SIZE + (r or 0.5))) end
 
 local deposits = {
     { cell = 24, tries = 3, chance = 54, extra = 29, reach = 3, x = 2, y = 1, z = 2, variation = 2, salt = 13 },
@@ -167,11 +169,12 @@ local function generate_deposits(g, surface_at, layer)
                             local rx = layer.x + ((detail >> 16) % layer.variation)
                             local ry = layer.y + ((detail >> 29) % math.max(1, layer.variation // 2))
                             local rz = layer.z + ((detail >> 42) % layer.variation)
+                            local up = ((detail >> 50) & 63) / 64
                             local found = {}
                             paint(g, surface_at, function(rock)
                                 if found[rock] == nil then found[rock] = choose_ore(surface, y, detail & 0xffff, rock) or false end
                                 return found[rock]
-                            end, x, y, z, sized(rx), sized(ry), sized(rz), salt)
+                            end, x, y, z, sized(rx, up), sized(ry, up), sized(rz, up), salt)
                         end
                     end
                 end

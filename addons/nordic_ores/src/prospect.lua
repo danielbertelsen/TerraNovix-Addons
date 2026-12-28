@@ -21,7 +21,7 @@ local known = {}
 for _, ore in ipairs(catalog.ores) do known[ore.id] = true end
 
 local HOSTS = { "stone", "deepstone", "granite", "slate", "basalt" }
-local WINDOW = "prospect_target"
+local WINDOW, RESULT = "prospect_target", "prospect_result"
 local KEY = "prospect_target"
 
 local jobs = {}
@@ -53,9 +53,24 @@ local function relative(job, dx, dy, dz)
     return MESSAGE .. ".dir." .. f .. "_" .. s .. "_" .. v, { ahead = fn, side = sn, height = vn }
 end
 
+-- The result is a list: the game shows only one message at a time.
+local function tell(job, text, args, color)
+    local rows = job.rows
+    rows[#rows + 1] = { id = "row_" .. #rows + 1, text = text, args = args, color = color }
+end
+
 local function tell_direction(job, e)
     local key, args = relative(job, e.dx, e.dy, e.dz)
-    tnx.players.message(job.player, key, args)
+    tell(job, key, args, "#a99d8d")
+end
+
+local function show(job)
+    if #job.rows == 1 then
+        tnx.players.message(job.player, job.rows[1].text, job.rows[1].args)
+        return
+    end
+    tnx.ui.open(job.player, RESULT, { title = MESSAGE .. ".result_title", width = 860, widgets = {
+        { type = "list", id = "result", rows = job.rows, height = math.max(80, math.min(480, #job.rows * 40)) } } })
 end
 
 local function ore_of(block)
@@ -88,12 +103,12 @@ end
 local function tell_fields(job)
     local list = fields.near(job.x, job.z, FIELD_RADIUS, job.target)
     if #list == 0 then
-        tnx.players.message(job.player, MESSAGE .. ".no_field", { radius = FIELD_RADIUS })
+        tell(job, MESSAGE .. ".no_field", { radius = FIELD_RADIUS })
     end
     for i = 1, math.min(#list, FIELDS_SHOWN) do
         local d = list[i]
-        tnx.players.message(job.player, MESSAGE .. "_field." .. d.field.id, {
-            count = math.max(100, math.floor(d.remaining / 100 + 0.5) * 100), distance = math.floor(d.distance + 0.5) })
+        tell(job, MESSAGE .. "_field." .. d.field.id, {
+            count = math.max(100, math.floor(d.remaining / 100 + 0.5) * 100), distance = math.floor(d.distance + 0.5) }, "#e7b36a")
         tell_direction(job, { dx = d.x - job.x, dy = 0, dz = d.z - job.z })
     end
 end
@@ -103,31 +118,32 @@ local function finish(job)
     for id, e in pairs(job.ores) do found[#found + 1] = { id = id, e = e } end
     table.sort(found, function(a, b) return a.e.distance < b.e.distance end)
     if #found == 0 then
-        tnx.players.message(job.player, MESSAGE .. ".empty", { radius = job.radius })
+        tell(job, MESSAGE .. ".empty", { radius = job.radius })
     elseif job.mode == "near" then
         local f = found[1]
-        tnx.players.message(job.player, MESSAGE .. "_near." .. f.id, {
+        tell(job, MESSAGE .. "_near." .. f.id, {
             distance = string.format("%.0f", f.e.distance), dx = f.e.dx, dy = f.e.dy, dz = f.e.dz })
         tell_direction(job, f.e)
     else
         for _, f in ipairs(found) do
             local e = f.e
             if job.mode == "list" then
-                tnx.players.message(job.player, MESSAGE .. "_list." .. f.id, {
+                tell(job, MESSAGE .. "_list." .. f.id, {
                     count = e.count, distance = string.format("%.0f", e.distance) })
                 tell_direction(job, e)
             else
-                tnx.players.message(job.player, MESSAGE .. "_full." .. f.id, {
+                tell(job, MESSAGE .. "_full." .. f.id, {
                     count = e.count, distance = string.format("%.0f", e.distance),
-                    dx = e.dx, dy = e.dy, dz = e.dz, ymin = e.ymin, ymax = e.ymax })
+                    ymin = e.ymin, ymax = e.ymax })
                 tell_direction(job, e)
             end
         end
     end
     if job.unloaded > 0 then
-        tnx.players.message(job.player, MESSAGE .. ".unloaded", { count = job.unloaded })
+        tell(job, MESSAGE .. ".unloaded", { count = job.unloaded })
     end
     if job.mode == "full" then tell_fields(job) end
+    show(job)
 end
 
 local function absorb(job, r)
@@ -168,7 +184,7 @@ tnx.on("item_used", function(event)
             local target = targets[player.id]
             jobs[player.id] = {
                 player = player.id, x = x, y = y, z = z, radius = tool.radius, mode = tool.mode,
-                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, unloaded = 0, fx = fx, fz = fz, target = target,
+                boxes = boxes(x, y, z, tool.radius), index = 1, ores = {}, rows = {}, unloaded = 0, fx = fx, fz = fz, target = target,
                 filter = target and target_blocks(target) or { ORE_TAG },
             }
             if target then

@@ -7,14 +7,19 @@ local fields = require("fields")
 local PREFIX = "nordic_ores:"
 local FRAME, INLET = PREFIX .. "machine_frame", PREFIX .. "crusher_shaft_inlet"
 local PIPE, BEDROCK = PREFIX .. "drill_pipe", "base:core_bedrock"
+local STONE_HATCH = PREFIX .. "stone_hatch"
 local STROKE = PREFIX .. "drill_stroke"
 local STATE = PREFIX .. "drill_state"
 local TEXT = "nordic_ores.drill."
 local TAG = "nordic_ores:drill"
 local HOLD = "drill:"
 
-local raw = {}
-for _, ore in ipairs(require("catalog").ores) do raw[ore.id] = ore.raw end
+-- What the crusher cannot take (stone and minerals) goes here when the rig has one, so a belt to a crusher never stops.
+tnx.register_grid_node({ block = STONE_HATCH, resource = "tnx:items", role = "storage", rate = 8, capacity = 64, slots = 8,
+    container = "out", priority = -10 })
+
+local raw, metal = {}, {}
+for _, ore in ipairs(require("catalog").ores) do raw[ore.id], metal[ore.id] = ore.raw, ore.kind == "metal" end
 
 -- y is the lowest layer that is paid for (-1 = not started), owner the player who placed the controller.
 tnx.register_component_type({ id = STATE, fields = {
@@ -51,15 +56,16 @@ local function release(k)
     end
 end
 
--- The hole's columns and the output hatches.
+-- The hole's columns, the output hatches and the stone hatches.
 local function parts_of(tier, x, y, z)
     local s = tnx.multiblock.info(x, y, z)
-    local heads, outs = {}, {}
+    local heads, outs, stones = {}, {}, {}
     for _, b in ipairs(s and s.formed and s.blocks or {}) do
         local id = tnx.world.get_block(b)
-        if id == tier.head then heads[#heads + 1] = b elseif id == base.OUTPUT_HATCH then outs[#outs + 1] = b end
+        local list = id == tier.head and heads or id == base.OUTPUT_HATCH and outs or id == STONE_HATCH and stones
+        if list then list[#list + 1] = b end
     end
-    return heads, outs
+    return heads, outs, #stones > 0 and stones or nil
 end
 
 -- What stops the rig from boring into layer y: nil = nothing, "bedrock" = the bottom is reached.
@@ -72,8 +78,13 @@ local function look_below(heads, y)
     end
 end
 
+-- Where an ore (nil = stone) goes: metal to the output hatches, the rest to the stone hatches if there are any.
+local function hatches_for(ore, outs, stones)
+    return stones and not metal[ore or ""] and stones or outs
+end
+
 -- Digs what is left of layer y and lines it with pipe. True when the whole layer is pipe, else false and why.
-local function clear_layer(heads, outs, y, owner)
+local function clear_layer(heads, outs, stones, y, owner)
     local done, why = true, nil
     local as = owner > 0 and "player:" .. owner or nil
     for _, h in ipairs(heads) do
@@ -84,15 +95,16 @@ local function clear_layer(heads, outs, y, owner)
             if not block then return false, "unloaded" end
             if block == "air" or block == "base:air" or tnx.fluids.at(pos.x, pos.y, pos.z) then
                 if not as or tnx.areas.can(as, "break", pos).allowed then tnx.world.set_block(pos, PIPE) else why = "protected" end
-            elseif #outs == 0 then
-                return false, "no_hatch"
             else
-                local r
-                for _, out in ipairs(outs) do
+                local into, r = hatches_for(block:match("^nordic_ores:(%a+)_ore_"), outs, stones), nil
+                if #into == 0 then return false, "no_hatch" end
+                for _, out in ipairs(into) do
                     r = tnx.world.dig(pos, { into = { x = out.x, y = out.y, z = out.z }, as = as, tag = TAG })
                     if r.ok or r.reason ~= "no_room" then break end
                 end
-                if not r.ok and r.reason ~= "busy" then why = r.reason end
+                if not r.ok and r.reason ~= "busy" then
+                    why = r.reason ~= "no_room" and r.reason or into == stones and "stone_full" or stones and "no_room" or "no_room_mixed"
+                end
             end
         end
     end
@@ -117,18 +129,19 @@ local function field_below(heads)
     return nil, why
 end
 
-local function lift_ore(tier, d, outs)
-    if #outs == 0 then return false, "no_hatch" end
+local function lift_ore(tier, d, outs, stones)
     local field = fields.by_type[d.type]
     local n = math.floor(d.remaining) % 20 -- counting down gives an even mix without a random number
     local ore = n < tier.rare and field.rare or n < tier.rare + tier.side and field.side or field.main
-    for _, out in ipairs(outs) do
+    local into = hatches_for(ore, outs, stones)
+    if #into == 0 then return false, "no_hatch" end
+    for _, out in ipairs(into) do
         if (tnx.transport.insert(out.x, out.y, out.z, raw[ore], 1) or 0) >= 1 then
             tnx.deposits.extract(d.id, 1)
             return true
         end
     end
-    return false, "no_room"
+    return false, into == stones and "stone_full" or "no_room"
 end
 
 -- One stroke from the machine. The rig spins up: at half speed every other stroke counts. True when there is work to do.
@@ -148,11 +161,11 @@ local function take_stroke(tier, rig, info, x, y, z)
     return rig.credit >= 1
 end
 
-local function bore(tier, rig, info, state, heads, outs, pos)
+local function bore(tier, rig, info, state, heads, outs, stones, pos)
     local bottom = heads[1].y
     local y = state.y >= 0 and math.min(state.y, bottom) or bottom
     if y < bottom then
-        local done, why = clear_layer(heads, outs, y, state.owner)
+        local done, why = clear_layer(heads, outs, stones, y, state.owner)
         if not done then return why end
     end
     local below = look_below(heads, y - 1)
@@ -165,7 +178,7 @@ local function bore(tier, rig, info, state, heads, outs, pos)
     if not take_stroke(tier, rig, info, pos.x, pos.y, pos.z) then return end
     rig.credit = rig.credit - 1
     tnx.components.set_block(pos, STATE, { y = y - 1 })
-    local _, why = clear_layer(heads, outs, y - 1, state.owner)
+    local _, why = clear_layer(heads, outs, stones, y - 1, state.owner)
     return why
 end
 
@@ -176,10 +189,10 @@ local function step(def, x, y, z)
     local info = tnx.machines.info(x, y, z)
     local state = tnx.components.get_block(pos, STATE)
     if not info or not info.formed or not state then return end
-    local heads, outs = parts_of(tier, x, y, z)
+    local heads, outs, stones = parts_of(tier, x, y, z)
     if #heads == 0 then return end
     if not state.arrived then
-        rig.reason = bore(tier, rig, info, state, heads, outs, pos)
+        rig.reason = bore(tier, rig, info, state, heads, outs, stones, pos)
         if rig.reason == "unloaded" then -- the hole goes deeper than what is loaded around a player
             local a, b = heads[1], heads[#heads]
             local depth = math.max(0, (state.y >= 0 and state.y or a.y) - 1)
@@ -194,7 +207,7 @@ local function step(def, x, y, z)
     rig.reason, rig.field, rig.left = why, d and fields.by_type[d.type].id, d and d.remaining
     if not d then return end
     if take_stroke(tier, rig, info, x, y, z) then
-        local ok, stop = lift_ore(tier, d, outs)
+        local ok, stop = lift_ore(tier, d, outs, stones)
         rig.reason = stop
         if ok then rig.credit = rig.credit - 1 end
     end
@@ -237,7 +250,7 @@ for i, tier in ipairs(TIERS) do
         controller = controller,
         shaft_inlet = INLET,
         pattern = tier.pattern,
-        key = { C = controller, S = INLET, H = tier.head, R = FRAME, F = { FRAME, base.OUTPUT_HATCH } },
+        key = { C = controller, S = INLET, H = tier.head, R = FRAME, F = { FRAME, base.OUTPUT_HATCH, STONE_HATCH } },
         buffers = { [STROKE] = { capacity = 2, port = "none" } },
         recipes = { { id = PREFIX .. "drill_stroke_" .. i, time = tier.time, outputs = { [STROKE] = 1 } } },
         shaft = tier.shaft,

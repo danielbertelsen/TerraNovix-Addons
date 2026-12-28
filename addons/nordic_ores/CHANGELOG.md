@@ -4,6 +4,10 @@
 - **Malmfelt under grunnfjellet:** ni slags felt med 1 000 til 10 000 malm, hver med hovedmalm, bimalm og sjelden malm. Gull- og wolframfelt (med diamant, titan, uran og platina) ligger bare under fjell. Feltene blir tomme. Den geologiske skanneren viser felt innen 256 blokker.
 - **Boretårn i tre tiers** på aksling: borer 1 × 1, 2 × 2 eller 3 × 3 ned til grunnfjellet, setter borerør i hullet og henter så malm fra feltet. Tier 1 gir 1 malm per 4 s, tier 2 per 2 s og tier 3 per sekund.
 - **Tre valg i Opprett verden:** hvor ofte det er vanlige malmårer, hvor store de er, og størrelsen på malmfeltene. «Normal» gir samme malm som før.
+- **Luke for stein og mineraler:** settes i boretårnet ved siden av utgangsluka. Da går bare metallmalm i utgangsluka, og et bånd derfra til knuseren stopper ikke på stein eller kull.
+- **Søkeverktøyene viser hele svaret i et vindu.** Før kom hver linje som egen melding, og bare den siste ble synlig.
+- **Byggehologrammet blir stående** når vinduet lukkes, til maskinen er bygd eller spilleren skjuler det. Gjelder alle maskinene.
+- Maskiner på aksling sier fra når akselen går for sakte, og hvor fort den må gå.
 - Inn- og utgangslukene bruker den felles vareressursen `tnx:items`, så bånd og rør fra Nordic Logistics kan kobles rett til. Før måtte det stå en kiste imellom.
 - Krever grunnfjell i core (punkt 714) for å stoppe på grunnfjellet; uten det stopper boret nederst i verdenen.
 

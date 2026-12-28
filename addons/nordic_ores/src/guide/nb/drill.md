@@ -13,7 +13,7 @@ Et boretårn borer et hull ned til grunnfjellet og henter så malm fra [malmfelt
 Tårnet trenger tid for å komme opp i fart: ett minutt for tier 1, 20 sekunder for tier 2 og 5 sekunder for tier 3.
 
 ## Bygging
-Høyreklikk kontrollen og velg **Vis byggehologram**. Borehodene ligger nederst i midten, akselinntaket rett under kontrollen, og resten er maskinrammer. Bytt minst én ytre ramme med en utgangsluke.
+Høyreklikk kontrollen og velg **Vis byggehologram**. Borehodene ligger nederst i midten, akselinntaket rett under kontrollen, og resten er maskinrammer. Hologrammet blir stående når du lukker vinduet, helt til tårnet er bygd eller du velger **Skjul byggehologram**. Bytt minst én ytre ramme med en utgangsluke, og gjerne én med en luke for stein og mineraler.
 
 {recipe nordic_ores:drill_controller_1}
 {recipe nordic_ores:drill_head_1}
@@ -23,8 +23,14 @@ Høyreklikk kontrollen og velg **Vis byggehologram**. Borehodene ligger nederst 
 {recipe nordic_ores:drill_head_3}
 {recipe nordic_ores:crusher_shaft_inlet}
 {recipe nordic_ores:item_output_hatch}
+{recipe nordic_ores:stone_hatch}
 
 ## I drift
-Stein og malm på veien ned går også i utgangsluka. Sett en kiste inntil den, eller led et bånd eller rør derfra til knuseren. Er luka full, venter tårnet. Hullet fylles med borerør, så vann og lava ikke renner inn.
+På veien ned kommer det opp mye stein. Hvor den havner, avhenger av lukene:
+
+- **Bare utgangsluke:** alt går i den. Sett en kiste inntil. Et bånd til knuseren stopper her, for knuseren tar ikke stein.
+- **Også en luke for stein og mineraler:** metallmalm går i utgangsluka, og stein, kull, kvarts og andre mineraler i den andre. Da kan du lede et bånd eller rør fra utgangsluka rett til knuseren. Sett en kiste inntil steinluka.
+
+Er en luke full, venter tårnet. Hullet fylles med borerør, så vann og lava ikke renner inn.
 
 Tårnet står stille når ingen er i nærheten.

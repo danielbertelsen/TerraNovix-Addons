@@ -29,6 +29,13 @@ for tier, metal in enumerate(METAL, 1):
     for i in range(-1, 5):  # slanted cutting edges
         d.polygon([(0, (i * 16 + 14) * s), (64 * s, (i * 16 - 2) * s), (64 * s, (i * 16 + 6) * s), (0, (i * 16 + 22) * s)], fill=metal)
     save(f"drill_head_{tier}", im)
+im = Image.open(TEX / "item_output_hatch.png").convert("RGBA")
+s = im.width / 64
+d = ImageDraw.Draw(im)
+for x, y, c in ((23, 25, 150), (33, 22, 120), (28, 34, 135), (38, 33, 165)):  # stones in the opening
+    d.ellipse([x * s, y * s, (x + 9) * s, (y + 8) * s], fill=(c, c, c, 255), outline=DARK)
+save("stone_hatch", im)
+s = base.width / 64
 im = Image.new("RGBA", base.size, (112, 116, 122, 255))
 d = ImageDraw.Draw(im)
 for x, c in ((0, (70, 73, 78, 255)), (14, (150, 154, 160, 255)), (54, (70, 73, 78, 255))):

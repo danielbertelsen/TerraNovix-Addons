@@ -6324,6 +6324,19 @@
       }
     },
     {
+      "id": "nordic_ores:stone_hatch",
+      "shape": "cube",
+      "hardness": 3.2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "building",
+      "sound": "stone",
+      "color": "#60534a",
+      "textures": {
+        "all": "nordic_ores:stone_hatch"
+      }
+    },
+    {
       "id": "nordic_ores:iron_block",
       "shape": "cube",
       "hardness": 5.0,

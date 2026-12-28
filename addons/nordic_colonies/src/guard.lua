@@ -80,7 +80,7 @@ function G.raid(c)
 end
 
 -- One look (every other second). `people`: the live citizens of the colony as { id, x, y, z, guard, l }.
-function G.tick(c, people, now)
+function G.tick(c, people, now, pace) -- pace: the looks of two seconds since the last one
   local how = tnx.settings.get("raids") or "rare"
   if EVERY[how] and #c.people >= 4 and tnx.rules.get("mobs_hostile") ~= false then -- a world without enemies has no raids
     c.raid_day = c.raid_day or now.day + EVERY[how]
@@ -105,12 +105,12 @@ function G.tick(c, people, now)
       if raid or wild or angry[m.uid] then threats[#threats + 1] = m end
     end
   end
-  for uid, left in pairs(angry) do angry[uid] = left > 1 and left - 1 or nil end
+  for uid, left in pairs(angry) do angry[uid] = left > pace and left - pace or nil end
   -- the raiders go for the nearest citizen, or the owner when nobody is out; with the day they are gone
   for _, m in ipairs(raiders) do
     if now.hour >= 6 and now.hour < 21 then
       tnx.mobs.kill(m.uid)
-    elseif (c.looks or 0) % 10 == 0 then
+    elseif (c.looks or 0) % 10 < pace then
       kinds = kinds or enemies()
       local best, at = nil, REACH
       for _, p in ipairs(people) do
@@ -123,7 +123,7 @@ function G.tick(c, people, now)
       end
     end
   end
-  c.looks = (c.looks or 0) + 1
+  c.looks = (c.looks or 0) + pace
   -- each guard takes the threat nearest to them
   for _, p in ipairs(people) do
     if p.guard then
@@ -131,7 +131,7 @@ function G.tick(c, people, now)
       for _, m in ipairs(threats) do
         if far(m, p) < at then best, at = m, far(m, p) end
       end
-      if best and (p.l.target ~= best.uid or c.looks % 10 == 0) then
+      if best and (p.l.target ~= best.uid or c.looks % 10 < pace) then
         tnx.mobs.attack("npc:" .. p.id, "mob:" .. best.uid, { damage = 5, range = 1.6, cooldown = 1.0, chase = REACH, give_up = 40 })
       end
       p.l.target = best and best.uid or nil

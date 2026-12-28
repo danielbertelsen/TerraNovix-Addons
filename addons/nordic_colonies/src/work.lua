@@ -175,13 +175,11 @@ colony.is_machine = function(block) return type(block) == "string" and W.workpla
 
 local DO = { forester = forester, farm = farmer, mine = miner, warehouse = courier }
 
--- Looks over the buildings of the colony and gives out what is to be done. Called now and then, not every tick.
-function W.tick(c)
-  for _, b in ipairs(c.buildings) do
-    if b.level > 0 and DO[b.kind] then
-      b.jobs = b.jobs or {}
-      DO[b.kind](c, b)
-    end
+-- Looks over one building of a colony and gives out what is to be done. Called now and then, not every tick.
+function W.building(c, b)
+  if b.level > 0 and DO[b.kind] then
+    b.jobs = b.jobs or {}
+    DO[b.kind](c, b)
   end
 end
 

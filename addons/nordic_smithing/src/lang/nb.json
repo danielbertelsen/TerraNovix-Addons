@@ -25,6 +25,7 @@
     "nordic_smithing.smelter.progress": "Fremdrift {percent} %",
     "nordic_smithing.smelter.tank_empty": "Tanken er tom",
     "nordic_smithing.smelter.tank_amount": "Tank {units} / {capacity}",
+    "nordic_smithing.smelter.metal_row": "{name}: {units}",
     "nordic_smithing.smelter.mark_melt": "smelter",
     "nordic_smithing.smelter.mark_full": "full fart",
     "nordic_smithing.smelter.input": "Inn",

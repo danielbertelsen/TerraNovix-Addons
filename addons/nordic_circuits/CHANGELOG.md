@@ -1,5 +1,10 @@
 # Nordic Circuits: endringer
 
+## 0.7.3
+- Tegnet på OG-, ELLER- og IKKE-portene peker nå mot utgangen.
+- RS-låsen: S og R står på riktig side.
+- Treknapp og treplate har tretekstur (var hvite og grå).
+
 ## 0.7.2
 - Sider i guideboka (punkt 624).
 

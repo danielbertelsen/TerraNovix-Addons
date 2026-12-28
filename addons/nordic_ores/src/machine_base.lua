@@ -21,7 +21,9 @@ tnx.register_grid_node({ block = OUTPUT_HATCH, resource = ITEMS, role = "storage
 
 local function key(x, y, z) return x .. "," .. y .. "," .. z end
 
-local function can_use(def, player, pos)
+local function can_use(def, player, at)
+    -- a plain position: a session also carries its def, and functions cannot be given to the game
+    local pos = { x = at.x, y = at.y, z = at.z }
     for _, p in ipairs(tnx.players.list()) do
         if p.id == player and (p.frame or 0) == 0 then
             local dx, dy, dz = p.x - pos.x - 0.5, p.y - pos.y - 0.5, p.z - pos.z - 0.5
@@ -106,7 +108,7 @@ local function render(player, force)
     local water = tank and math.floor(tank.amount * 1000 + 0.5) or ""
     local signature = table.concat({ state, tostring(info.formed), rpm, torque, progress, info.manual or "", water,
         plan and plan.missing or 0, plan and plan.wrong or 0, plan and plan.unloaded or 0,
-        s.orientation }, "/")
+        s.orientation, def.signature and def.signature(s, info) or "" }, "/")
     if not force and signature == s.signature then return end
     s.signature = signature
 
@@ -120,6 +122,8 @@ local function render(player, force)
         end
         widgets[#widgets + 1] = { type = "button", id = "preview", text = TEXT .. "preview" }
         widgets[#widgets + 1] = { type = "button", id = "rotate", text = TEXT .. "rotate" }
+    elseif def.formed_widgets then
+        def.formed_widgets(widgets, s, info)
     else
         if def.water then
             widgets[#widgets + 1] = { type = "label", id = "water", text = TEXT .. "water",
@@ -132,6 +136,8 @@ local function render(player, force)
         widgets[#widgets + 1] = { type = "label", id = "lab_out", text = TEXT .. "output", color = "#dbc6a9" }
         widgets[#widgets + 1] = slot(s, "output", def.output_tag, false)
         widgets[#widgets + 1] = meter("torque", torque, def.shaft.torque, "Nm", "#e28755")
+    end
+    if info.formed then
         widgets[#widgets + 1] = { type = "button", id = "auto", text = TEXT .. "auto", enabled = info.manual == "off" }
         widgets[#widgets + 1] = { type = "button", id = "off", text = TEXT .. "off", enabled = info.manual ~= "off" }
     end
@@ -170,8 +176,10 @@ local function run_hatches(def, x, y, z)
         local k = key(b.x, b.y, b.z)
         if def.water and block == def.water.hatch then draw_water(def, x, y, z, b) end
         local tag = block == INPUT_HATCH and def.input_tag or block == OUTPUT_HATCH and def.output_tag
-        if tag and filtered[k] ~= tag and pcall(tnx.transport.set_filter, b.x, b.y, b.z, { allow = { tag } }) then
-            filtered[k] = tag
+        local allow = tag and (block == INPUT_HATCH and def.input_filter or { tag })
+        if allow and filtered[k] ~= table.concat(allow, ",")
+            and pcall(tnx.transport.set_filter, b.x, b.y, b.z, { allow = allow }) then
+            filtered[k] = table.concat(allow, ",")
         end
         if block == INPUT_HATCH then
             local contents = tnx.transport.contents(b.x, b.y, b.z)
@@ -189,7 +197,8 @@ local function run_hatches(def, x, y, z)
         elseif block == OUTPUT_HATCH then
             local info = tnx.machines.info(x, y, z)
             for item, buffer in pairs(info and info.buffers or {}) do
-                if is_role(buffer, "output") and buffer.amount >= 1 then
+                -- molten metal leaves through the outlet valve, never as items
+                if is_role(buffer, "output") and buffer.amount >= 1 and not item:match("^metal:") then
                     local took = tnx.machines.extract(x, y, z, item, math.floor(buffer.amount)) or 0
                     if took > 0 then
                         local put = tnx.transport.insert(b.x, b.y, b.z, item, took) or 0
@@ -201,12 +210,14 @@ local function run_hatches(def, x, y, z)
     end
 end
 
+M.slot = slot
+
 function M.define(def)
-    local buffers = {
+    local buffers = def.buffers or {
         [def.input_tag] = { capacity = 64, port = "in" },
         [def.output_tag] = { capacity = 64, port = "out" },
     }
-    local hatches
+    local hatches = def.hatches
     if def.water then
         buffers[WATER] = { capacity = def.water.capacity, port = "in" }
         hatches = { { block = def.water.hatch, buffers = { WATER }, mode = "in" } }
@@ -214,18 +225,24 @@ function M.define(def)
     tnx.register_multiblock({ id = def.id, controller = def.controller, pattern = def.pattern, key = def.key,
         rotate = true, mirror = false, formed_model = def.formed_model, hatches = hatches })
 
-    -- The controller's only network connection is downwards, through the required shaft inlet.
-    if not inlets[def.shaft_inlet] then -- the machines share one shaft inlet block
+    -- A shaft machine's only network connection is downwards, through the required shaft inlet.
+    if not def.shaft then -- electric: the controller is the consumer, a cable or a line terminal touches it
+        tnx.register_grid_node({ block = def.controller, resource = "tnx:power", role = "consumer",
+            rate = def.power.watts, accepts = def.power.accepts })
+    elseif not inlets[def.shaft_inlet] then -- the machines share one shaft inlet block
         inlets[def.shaft_inlet] = true
         tnx.register_grid_node({ block = def.shaft_inlet, resource = SHAFT, role = "conductor", max_torque = 1000 })
     end
-    tnx.register_grid_node({ block = def.controller, resource = SHAFT, role = "consumer",
-        torque = def.shaft.torque, ports = { down = "both" } })
+    if def.shaft then
+        tnx.register_grid_node({ block = def.controller, resource = SHAFT, role = "consumer",
+            torque = def.shaft.torque, ports = { down = "both" } })
+    end
     tnx.register_machine({
         id = def.id, block = def.controller, multiblock = def.id, fx = def.fx, screen = false,
-        buffers = buffers,
-        drives = { { id = "shaft", kind = "shaft", rpm = def.shaft.rpm,
-            torque = def.shaft.torque, min_rpm = def.shaft.min_rpm } },
+        buffers = buffers, groups = def.groups,
+        power = def.power and { resource = "tnx:power" } or nil,
+        drives = def.shaft and { { id = "shaft", kind = "shaft", rpm = def.shaft.rpm,
+            torque = def.shaft.torque, min_rpm = def.shaft.min_rpm } } or nil,
     })
     for _, recipe in ipairs(def.recipes) do
         tnx.register_machine_recipe({ id = recipe.id, machine = def.id, time = recipe.time,
@@ -268,7 +285,17 @@ tnx.on("ui_action", function(event)
             tnx.build.preview(event.player, s.def.window, plan.cells, { seconds = 45 })
             s.preview = true
         end
+    elseif info.formed and s.def.on_action then
+        s.def.on_action(s, event, info)
     end
+    render(event.player, true)
+end)
+
+tnx.on("ui_changed", function(event)
+    local s = sessions[event.player]
+    if not s or event.window ~= s.def.window or not s.def.on_change then return end
+    if not can_use(s.def, event.player, s) then close(event.player); return end
+    s.def.on_change(s, event)
     render(event.player, true)
 end)
 
@@ -278,7 +305,10 @@ tnx.on("tick", function(event)
     if elapsed < 0.5 then return end
     elapsed = 0
     for _, def in ipairs(M.machines) do
-        for _, m in ipairs(tnx.machines.list(def.id)) do run_hatches(def, m.x, m.y, m.z) end
+        for _, m in ipairs(tnx.machines.list(def.id)) do
+            run_hatches(def, m.x, m.y, m.z)
+            if def.step then def.step(def, m.x, m.y, m.z) end
+        end
     end
     for player, s in pairs(sessions) do
         if can_use(s.def, player, s) then render(player) else close(player) end
@@ -300,8 +330,10 @@ tnx.on("before_machine_remove", function(event)
         if def.id == event.machine then
             local drained = tnx.machines.drain(event.x, event.y, event.z)
             for item, amount in pairs(drained.items) do
-                if item ~= WATER then -- the water just runs out
-                    tnx.items.drop(item, amount, event.x + 0.5, event.y + 0.5, event.z + 0.5)
+                local what, n = item, amount
+                if def.drop_as then what, n = def.drop_as(item, amount) end
+                if what and what ~= WATER and n >= 1 then -- water and molten metal without a bar just run out
+                    tnx.items.drop(what, n, event.x + 0.5, event.y + 0.5, event.z + 0.5)
                 end
             end
             return

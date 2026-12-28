@@ -1,5 +1,11 @@
 # Nordic Ores: endringer
 
+## 0.11.0
+- **Lysbueovn:** ny 5×4×5 multiblokk på 200 kW / 22 kV (strøm fra Nordic Power). 9 knuste eller rensede + 1 grafitt gir 1 m³ flytende metall. Bronse, messing, stål og rustfritt stål.
+- Ovnen har bare flytende metall. **Tappekran og barrestøpeform:** kranen mot uttaksventilen, formen under, én barre om gangen.
+- Inntaks- og uttaksventil kobler til rør og tanker, også fra Nordic Smithing.
+- Ny barre: rustfritt stål.
+
 ## 0.10.0
 - **Vaskeri:** ny 3×3×3 multiblokk på aksling. 2 knuste + 0,25 m³ vann gir 3 rensede, så 1 metallmalm blir 3 barrer. Vanninntaket henter fra vann inntil det (bruker det ikke opp) eller får det fra rør.
 - Akselinntaket heter nå bare «Akselinntak» og brukes av begge maskinene.

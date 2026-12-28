@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-28T11:22:13Z",
+  "generated": "2026-12-28T12:49:03Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -484,8 +484,8 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.10.0",
-      "description": "Ore deposits, hand mining, furnace smelting and shaft-driven multiblock crusher and washer.",
+      "version": "0.11.0",
+      "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
       "depends": [
@@ -497,11 +497,12 @@
       "permissions": [
         "world.edit",
         "players.items",
-        "events.cancel"
+        "events.cancel",
+        "data.store"
       ],
-      "size": 2478124,
-      "url": "releases/nordic_ores/nordic_ores-0.10.0.zip",
-      "sha256": "d3914ec30acbcb4be48e49983730e66712c8da170f0392c24a664eb6f63d3ae5",
+      "size": 2557354,
+      "url": "releases/nordic_ores/nordic_ores-0.11.0.zip",
+      "sha256": "93d668977e33d83c2fdd52d379441ea889fde985cb86ffdc5f4faad7c652ff6e",
       "validated_api": "1.253",
       "versions": [
         "0.1.3",
@@ -515,7 +516,8 @@
         "0.8.0",
         "0.9.0",
         "0.9.1",
-        "0.10.0"
+        "0.10.0",
+        "0.11.0"
       ]
     },
     {

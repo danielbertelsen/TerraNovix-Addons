@@ -1,7 +1,7 @@
 name: Publiser addons
 
-# Etter merge til main: bygg zip-er for nye versjoner i releases/, regenerer index.json,
-# commit tilbake og sett tagg <id>-<versjon>.
+# Etter merge til main: bygg zip-er for nye versjoner, legg dem i GitHub Releases (tagg <id>-<versjon>),
+# regenerer index.json og commit den tilbake. Zip-ene legges ikke i git.
 on:
   push:
     branches: [main]
@@ -33,25 +33,23 @@ jobs:
         run: python tools/bygg_indeks.py sjekk
       - name: Bygg zip og indeks
         run: python tools/bygg_indeks.py bygg
-      - name: Commit og tagg
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases index.json
-          if git diff --cached --quiet; then echo "Ingenting nytt."; exit 0; fi
-          nye=$(git diff --cached --name-only --diff-filter=A -- 'releases/*.zip' | sed -E 's#releases/[^/]+/(.*)\.zip#\1#')
-          git commit -m "Publiser: ${nye:-oppdatert indeks} [skip ci]"
-          for t in $nye; do git tag "$t"; done
-          git pull --rebase origin main
-          git push origin HEAD:main --tags
-
-      # Nyeste zip av hver addon som GitHub Release (tagg <id>-<versjon>). Hopper over dem som finnes,
-      # så en kjøring som feilet rettes av neste.
+      # Før indeksen: den skal aldri peke på en zip som ikke er lastet opp. Releasen lager taggen.
       - name: GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -c "import json; [print(a['id'] + '-' + a['version'], a['url']) for a in json.load(open('index.json'))['addons']]" |
-          while read -r tag zip; do
-            gh release view "$tag" >/dev/null 2>&1 </dev/null || gh release create "$tag" "$zip" --title "$tag" --notes "" --latest=false </dev/null
+          shopt -s nullglob
+          for zip in releases/*/*.zip; do
+            tag=$(basename "$zip" .zip)
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" "$zip" --title "$tag" --notes "" --latest=false --target "$(git rev-parse HEAD)"
           done
+      - name: Commit indeksen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          nye=$(find releases -name '*.zip' -printf '%f ' 2>/dev/null | sed 's/\.zip//g')
+          git add index.json
+          if git diff --cached --quiet; then echo "Ingenting nytt."; exit 0; fi
+          git commit -m "Publiser: ${nye:-oppdatert indeks} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

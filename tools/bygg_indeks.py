@@ -2,14 +2,14 @@
 """Sjekker addoner, bygger zip-er og genererer index.json.
 
   python tools/bygg_indeks.py sjekk [id ...]   validerer (alle, eller de som er nevnt) og sjekker versjonsreglene
-  python tools/bygg_indeks.py bygg             bygger manglende zip-er i releases/ og skriver index.json
+  python tools/bygg_indeks.py bygg             bygger zip-er for nye versjoner i releases/ (ikke i git) og skriver index.json
   python tools/bygg_indeks.py endret <base>    skriver id-ene til addoner som er endret siden git-referansen <base>
 
 Regler (markedsplanen ligger i spillrepoet):
 - addons/<id>/src/mod.json er sannheten. Mappenavnet må være lik `id`, `version` må være semver,
   og `permissions` må stå i mod.json (en offisiell addon skal si hva den trenger).
-- En utgitt versjon (releases/<id>/<id>-<versjon>.zip) endres aldri. Endres src uten at `version`
-  er økt, feiler sjekken.
+- En utgitt versjon (taggen <id>-<versjon>, zip-en ligger i GitHub Releases) endres aldri. Endres src
+  uten at `version` er økt, feiler sjekken.
 - Zip-ene er deterministiske (sortert, fast tid), så innholdet kan sammenlignes.
 """
 import hashlib
@@ -68,11 +68,6 @@ def bygg_zip(id_, ut):
             z.writestr(info, p.read_bytes())
 
 
-def zip_innhold(sti):
-    with zipfile.ZipFile(sti) as z:
-        return {i.filename: i.CRC for i in z.infolist()} | {"__antall__": len(z.infolist())}
-
-
 def sha256(sti):
     return hashlib.sha256(Path(sti).read_bytes()).hexdigest()
 
@@ -123,31 +118,33 @@ def valider(ider, feil):
             feil.append(f"{id_}: validatoren feilet med kode {r.returncode}")
 
 
+def forrige():
+    """Oppføringene i index.json: det som alt er utgitt."""
+    if not INDEX.exists():
+        return {}
+    return {a["id"]: a for a in json.loads(INDEX.read_text(encoding="utf-8"))["addons"]}
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT)
+
+
 def sjekk_versjon(id_, mod, feil):
-    """Utgitt versjon er uforanderlig: finnes zip-en, må kilden gi samme innhold."""
-    sti = release_sti(id_, mod["version"])
-    if not sti.exists():
-        gamle = [v for v in versjoner(id_) if semver_nokkel(v) >= semver_nokkel(mod["version"])]
+    """Utgitt versjon er uforanderlig: finnes taggen, må kilden være lik den som ble tagget."""
+    tag = f"{id_}-{mod['version']}"
+    if git("rev-parse", "-q", "--verify", f"refs/tags/{tag}").returncode:
+        gamle = [v for v in forrige().get(id_, {}).get("versions", []) if semver_nokkel(v) >= semver_nokkel(mod["version"])]
         if gamle:
-            feil.append(f"{id_}: versjon {mod['version']} er ikke høyere enn utgitt versjon {max(gamle, key=semver_nokkel)}")
+            feil.append(f"{id_}: versjon {mod['version']} er ikke høyere enn utgitt versjon {max(gamle, key=semver_nokkel)} (mangler du tagger? git fetch --tags)")
         return
-    with tempfile.TemporaryDirectory() as d:
-        ny = Path(d) / "ny.zip"
-        bygg_zip(id_, ny)
-        if zip_innhold(ny) != zip_innhold(sti):
-            feil.append(f"{id_}: innholdet er endret, men version {mod['version']} er allerede utgitt. Øk version i mod.json")
-
-
-def versjoner(id_):
-    mappe = RELEASES / id_
-    if not mappe.is_dir():
-        return []
-    ut = []
-    for p in mappe.glob(f"{id_}-*.zip"):
-        v = p.name[len(id_) + 1:-4]
-        if SEMVER.match(v):
-            ut.append(v)
-    return sorted(ut, key=semver_nokkel)
+    utgitt = {}
+    for linje in git("ls-tree", "-r", "-z", tag, "--", f"addons/{id_}/src").stdout.split("\0"):
+        if linje:
+            info, sti = linje.split("\t", 1)
+            utgitt[sti] = info.split()[2]
+    filer = [p.relative_to(ROOT).as_posix() for p in kildefiler(id_)]
+    if utgitt != dict(zip(filer, git("hash-object", "--", *filer).stdout.split())):
+        feil.append(f"{id_}: innholdet er endret, men version {mod['version']} er allerede utgitt. Øk version i mod.json")
 
 
 def cmd_sjekk(args):
@@ -179,15 +176,21 @@ def cmd_bygg(_args):
         a = json.loads(API_JSON.read_text(encoding="utf-8")).get("api", {})
         api = f"{a.get('major', 1)}.{a.get('minor', 0)}" if isinstance(a, dict) else str(a)
     nye = []
+    gamle = forrige()
     for id_ in alle_ider():
         antall = len(feil)
         mod = sjekk_mod(id_, feil)
         if not mod or len(feil) > antall:
             continue
         sti = release_sti(id_, mod["version"])
-        if not sti.exists():
+        utgitt = gamle.get(id_, {})
+        if utgitt.get("version") == mod["version"]:
+            # alt utgitt: hash og størrelse hører til fila i Releases, ikke bygg på nytt
+            size, sha = utgitt["size"], utgitt["sha256"]
+        else:
             sti.parent.mkdir(parents=True, exist_ok=True)
             bygg_zip(id_, sti)
+            size, sha = sti.stat().st_size, sha256(sti)
             nye.append(f"{id_}-{mod['version']}")
         poster.append({
             "id": id_,
@@ -199,12 +202,12 @@ def cmd_bygg(_args):
             "depends": mod.get("depends", []),
             "optional_depends": mod.get("optional_depends", []),
             "permissions": mod.get("permissions", []),
-            "size": sti.stat().st_size,
-            "url": sti.relative_to(ROOT).as_posix(),  # eldre utgaver av spillet henter herfra
+            "size": size,
+            "url": sti.relative_to(ROOT).as_posix(),  # spillet krever feltet; filen ligger bare i Releases
             "download": f"{RELEASE_URL}/{id_}-{mod['version']}/{sti.name}",
-            "sha256": sha256(sti),
+            "sha256": sha,
             "validated_api": api,
-            "versions": versjoner(id_),
+            "versions": sorted({*utgitt.get("versions", []), mod["version"]}, key=semver_nokkel),
         })
     if feil:
         print("Kunne ikke bygge indeksen:")

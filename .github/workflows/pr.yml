@@ -17,10 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: PR-en skal ikke røre index.json eller releases/ (publish.yml lager dem etter merge)
+      - name: PR-en skal ikke røre index.json eller legge zip-er i releases/ (publish.yml ordner det etter merge)
         if: github.event_name == 'pull_request'
         run: |
-          filer=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- index.json releases)
+          filer=$(git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- index.json releases)
           if [ -n "$filer" ]; then echo "Ta disse ut av PR-en (se README):"; echo "$filer"; exit 1; fi
       - name: Finn endrede addons
         id: endret

@@ -31,6 +31,7 @@ API_JSON = ROOT / "tools" / "validator" / "tools" / "addon_api.json"
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$")
 ZIP_TID = (1980, 1, 1, 0, 0, 0)
 INDEX_FORMAT = 1
+RELEASE_URL = "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download"  # publish.yml legger zip-ene dit
 
 
 def semver_nokkel(v):
@@ -199,7 +200,8 @@ def cmd_bygg(_args):
             "optional_depends": mod.get("optional_depends", []),
             "permissions": mod.get("permissions", []),
             "size": sti.stat().st_size,
-            "url": sti.relative_to(ROOT).as_posix(),
+            "url": sti.relative_to(ROOT).as_posix(),  # eldre utgaver av spillet henter herfra
+            "download": f"{RELEASE_URL}/{id_}-{mod['version']}/{sti.name}",
             "sha256": sha256(sti),
             "validated_api": api,
             "versions": versjoner(id_),

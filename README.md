@@ -1,6 +1,6 @@
 # TerraNovix official addons
 
-Marked for TerraNovix-addons. Repoet inneholder bare struktur, verktøy og CI. Spillet henter `index.json` herfra (senere steg, ikke bygget ennå). Lisens: se [LICENSE.md](LICENSE.md), kilder: [KREDITT.md](KREDITT.md).
+Marked for TerraNovix-addons. Repoet inneholder bare struktur, verktøy og CI. Spillet henter `index.json` herfra («Hent addons»). Nye utgaver henter zip-ene fra Releases (`download`), eldre fra `releases/` (`url`). Lisens: se [LICENSE.md](LICENSE.md), kilder: [KREDITT.md](KREDITT.md).
 
 ```
 index.json                       generert av CI etter merge, aldri i en PR
@@ -20,7 +20,7 @@ tools/validator/                 kopi av validate_addon.py med det den trenger
 3. Endrer du en addon som allerede er utgitt, må `version` økes. En utgitt versjon endres aldri.
 4. Åpne en PR **uten `index.json` og uten noe i `releases/`**. To PR-er som begge endrer `index.json` får konflikt, så sjekken i CI feiler hvis de er med. Har du kjørt `bygg` lokalt: `git checkout origin/main -- index.json releases && git clean -fd releases`.
 5. CI kjører `validate_addon.py --streng` på hver endret addon og sjekker versjonsreglene.
-6. Etter merge til `main` bygger `publish.yml` `releases/<id>/<id>-<versjon>.zip`, regenererer `index.json`, committer det og setter taggen `<id>-<versjon>`. Feiler den (rød kjøring på `main`), blir ingenting utgitt før det er rettet, for eksempel når to PR-er har brukt samme versjonsnummer: øk `version` i en ny PR.
+6. Etter merge til `main` bygger `publish.yml` `releases/<id>/<id>-<versjon>.zip`, regenererer `index.json`, committer det, setter taggen `<id>-<versjon>` og legger zip-en i en GitHub Release med samme navn (feltet `download` i indeksen). Feiler den (rød kjøring på `main`), blir ingenting utgitt før det er rettet, for eksempel når to PR-er har brukt samme versjonsnummer: øk `version` i en ny PR.
 
 Lokalt: `python tools/bygg_indeks.py sjekk [id]` og `python tools/bygg_indeks.py bygg`. Trenger bare Python 3.
 
@@ -32,4 +32,4 @@ python tools/sync_validator.py /sti/til/terranovix
 og commit `tools/validator/` og `docs/api/` (commit-id-en står i `tools/validator/SPILL_COMMIT`). `--motor` (ekte mod-motor) kjøres ikke i CI ennå.
 
 ## `index.json`
-Format 1, se punkt 2 i planen. Feltene `url`, `sha256`, `size`, `validated_api` og `versions` fylles av CI; resten kopieres fra `mod.json`.
+Format 1, se punkt 2 i planen. Feltene `url`, `download`, `sha256`, `size`, `validated_api` og `versions` fylles av CI; resten kopieres fra `mod.json`.

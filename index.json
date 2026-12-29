@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-29T10:55:36Z",
+  "generated": "2026-12-29T11:06:18Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -490,7 +490,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
@@ -507,9 +507,9 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2592007,
-      "url": "releases/nordic_ores/nordic_ores-0.12.1.zip",
-      "sha256": "255bd09a97579e8ec8b43a2200bde212edc89b8a8fc2de2283c443007c97ee30",
+      "size": 2723746,
+      "url": "releases/nordic_ores/nordic_ores-0.12.2.zip",
+      "sha256": "17b312c09d449667484af2622cb3cb6a441f7c792dfe190a8ac8c52e8cf12cc8",
       "validated_api": "1.255",
       "versions": [
         "0.1.3",
@@ -526,13 +526,14 @@
         "0.10.0",
         "0.11.0",
         "0.12.0",
-        "0.12.1"
+        "0.12.1",
+        "0.12.2"
       ]
     },
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Water wheels, windmills, hydro power, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
@@ -583,9 +584,9 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1701786,
-      "url": "releases/nordic_power/nordic_power-0.6.0.zip",
-      "sha256": "7c1ffbc6815965750b4040cf9ca85748fdbf587f82838219530d908626e584ed",
+      "size": 1709017,
+      "url": "releases/nordic_power/nordic_power-0.6.1.zip",
+      "sha256": "a778f08185a596a17d04d5fb66d108826cc9b41e98c9df08665da37b63edec8f",
       "validated_api": "1.255",
       "versions": [
         "0.2.4",
@@ -599,7 +600,8 @@
         "0.5.0",
         "0.5.1",
         "0.5.2",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {

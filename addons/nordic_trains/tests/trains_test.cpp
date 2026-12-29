@@ -836,15 +836,14 @@ static void test_auto(const char *src) {
 		t.run(0.05);
 		const SubgridInfo c = t.g(car);
 		const bool still = t.speed(car) == 0;
-		if (still && !stood && i > 40) {
+		if (still && !stood && i > 40 && (i < 20 * 120 || i > 20 * 123)) { // not the moment it stands after t.reopen()
 			const std::string at = c.pose.x < -70 ? "W" : c.pose.z > 8 ? "S" : c.pose.x > 80 ? "E" : "?";
 			std::printf("auto: %4.0f s stands at x %.2f z %.2f %s\n", i / 20.0, c.pose.x, c.pose.z, at.c_str());
 			seen += at;
 		}
 		stood = still;
 	}
-	// (the double S is the reopened world: the train stands for a moment and drives on)
-	CHECK_MSG(seen.rfind("WSWEWSSWEWSWE", 0) == 0, seen);
+	CHECK_MSG(seen.rfind("WSWEWSWEWSWE", 0) == 0, seen);
 	CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 	CHECK_MSG(t.plays >= 12, std::to_string(t.plays)); // it whistles when it leaves

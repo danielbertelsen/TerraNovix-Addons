@@ -57,7 +57,9 @@ func _start() -> void:
 			made.append(m)
 		var tall := 1.0 if i == 0 else (1.3 if i == 1 else 2.6)
 		var back := 6.0 if i == 0 else (6.0 if i == 1 else 9.0)
-		for f in 30:
+		# by time, not frames: on a fast machine 30 frames are over before the client has been sent the animals
+		var end := Time.get_ticks_msec() + 2000
+		while Time.get_ticks_msec() < end:
 			for n in made.size():
 				made[n].yaw = PI * 0.78
 				made[n].body.vel = Vector3.ZERO

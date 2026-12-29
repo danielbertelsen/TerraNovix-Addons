@@ -84,6 +84,6 @@ int main(int argc, char **argv) {
 		const std::string id = s.ts.templates[size_t(s.ts.structures[f].tmpl)].id;
 		if (id.rfind("nordic_ruins:", 0) == 0) std::printf("  %-28s %d\n", id.c_str(), count[id]);
 	}
-	CHECK(placed == 20 && total > 20 && count.size() >= 12);
+	CHECK(placed == 66 && total > 30 && count.size() >= 30);
 	return failures ? 1 : 0;
 }

@@ -11,17 +11,18 @@ local function first_loaded(blocks)
   end
 end
 
--- kind = { spacing, chance per variant, biomes, max slope under it }. The world is split in squares of `spacing` blocks;
--- each square gets the variant with `chance` percent. Raise the chance for more ruins.
+-- kind = { chance per variant, biomes, max slope under it }. For every variant the world is split in squares of SPACING
+-- blocks, and a square gets it with `chance` percent. Raise the chance for more ruins.
+local SPACING = 384
+local TEMPERATE, COLD = { "#temperate" }, { "#forest", "#cold", "#wet" }
 local PLACES = {
-  cabin = { 256, 10, { "#forest", "#cold", "#wet" }, 4 },
-  camp = { 256, 8, nil, 4 },
-  tower = { 256, 6, nil, 4 },
-  burned = { 256, 6, { "#temperate", "#forest" }, 4 },
-  farm = { 256, 7, { "#temperate" }, 3 },
-  longhouse = { 256, 5, { "#temperate", "#cold" }, 3 },
-  mill = { 256, 5, { "#grassland", "#cold" }, 3 },
-  church = { 256, 4, { "#temperate", "#cold" }, 3 },
+  cabin = { 9, COLD, 4 }, camp = { 7, nil, 4 }, tower = { 6, nil, 4 }, burned = { 5, { "#temperate", "#forest" }, 4 },
+  farm = { 6, TEMPERATE, 4 }, longhouse = { 5, { "#temperate", "#cold" }, 3 }, mill = { 5, { "#grassland", "#cold" }, 3 },
+  church = { 4, { "#temperate", "#cold" }, 3 }, stones = { 5, nil, 3 }, mound = { 5, { "#temperate", "#cold" }, 3 },
+  boathouse = { 14, { "#coast", "#freshwater", "#wet" }, 3 }, smithy = { 12, TEMPERATE, 5 }, inn = { 7, TEMPERATE, 4 },
+  minemouth = { 8, { "#mountain", "#cold", "#forest" }, 5 }, kiln = { 7, { "#forest" }, 4 }, stand = { 5, { "#forest", "#grassland" }, 4 },
+  fort = { 3, nil, 3 }, gamme = { 5, { "#cold", "#forest" }, 4 }, chapel = { 5, { "#temperate", "#cold" }, 3 },
+  hayloft = { 6, { "#grassland", "#temperate" }, 4 }, manor = { 7, TEMPERATE, 5 }, runestone = { 5, nil, 4 },
 }
 
 for _, h in ipairs(require("ruins")) do
@@ -31,7 +32,7 @@ for _, h in ipairs(require("ruins")) do
     turn_blocks = true }
   local place = PLACES[h.id:match("^(%a+)_%d")]
   if place then
-    def.placement = { spacing = place[1], chance = place[2], biomes = place[3], max_slope = place[4], check_footprint = true }
+    def.placement = { spacing = SPACING, chance = place[1], biomes = place[2], max_slope = place[3], check_footprint = true }
     if h.id:match("^farm_") then -- the farm has its outbuildings around the house
       def.placement.children = {
         { structure = P .. "barn", count = { 1, 1 }, radius = { 14, 20 } },

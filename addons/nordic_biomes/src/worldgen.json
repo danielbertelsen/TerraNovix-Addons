@@ -6617,15 +6617,15 @@
         },
         {
           "block": "nordic_biomes:marsh_marigold",
-          "per256": 14
+          "per256": 7
         },
         {
           "block": "nordic_biomes:cotton_grass",
-          "per256": 22
+          "per256": 11
         },
         {
           "block": "nordic_biomes:rosebay_willowherb",
-          "per256": 3
+          "per256": 2
         }
       ],
       "trees": [

@@ -1,5 +1,8 @@
 # Nordic Biomes: endringer
 
+## 0.15.6
+- Myra har halvparten så mange blomster (punkt 730): soleihov, myrull og geitrams. Siv og gress er som før. Gjelder land som lages etter oppdateringen.
+
 ## 0.15.5
 - Slåtteenga har halvparten så mange blomster (punkt 690). Gresset er som før. Gjelder land som lages etter oppdateringen.
 

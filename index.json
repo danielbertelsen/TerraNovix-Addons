@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-29T08:14:01Z",
+  "generated": "2026-12-29T10:11:28Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -46,7 +46,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.5",
+      "version": "0.15.6",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -71,8 +71,8 @@
         "world.edit"
       ],
       "size": 1058212,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.5.zip",
-      "sha256": "8b9885a676f23e0a6d9e49d6abb5ef0b628bbd813b1661384ba414c1e0bf00d0",
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.6.zip",
+      "sha256": "341f5043d133ca29e59cc80bf35ffe909e554f58d30b3db28daf698d01539852",
       "validated_api": "1.254",
       "versions": [
         "0.3.7",
@@ -97,7 +97,8 @@
         "0.15.2",
         "0.15.3",
         "0.15.4",
-        "0.15.5"
+        "0.15.5",
+        "0.15.6"
       ]
     },
     {

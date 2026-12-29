@@ -22,4 +22,6 @@ obj/%.o: \$(SRC)/%.c
 MK
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
 g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/ruins_test.cpp" "$LIB/libtnx.a" -o "$LIB/ruins_test" -lpthread
-for s in 878579719 1 4242; do "$LIB/ruins_test" "$REPO" $s; done
+pids=()
+for s in 878579719 1 4242; do "$LIB/ruins_test" "$REPO" $s & pids+=($!); done
+for p in "${pids[@]}"; do wait "$p"; done

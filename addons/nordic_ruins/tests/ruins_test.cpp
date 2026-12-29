@@ -46,7 +46,7 @@ int main(int argc, char **argv) {
 		if (w.find("nordic_ruins") != std::string::npos) CHECK_MSG(false, w);
 
 	const BlockId chest = s.id("base:chest");
-	const int half = 1536; // 3 x 3 km
+	const int half = 3072; // 6 x 6 km
 	std::map<std::string, int> count;
 	size_t total = 0, placed = 0;
 	std::vector<TerrainGenerator::Piece> pieces;
@@ -63,15 +63,15 @@ int main(int argc, char **argv) {
 				if (count[id]++) continue;
 				// The first of its kind: make the chunks and look for its chests.
 				const TerrainGenerator::Piece &p = pieces[0];
-				const Region r = make_region(*s.gen, floor_div(p.x - 26, CHUNK_SIZE), floor_div(p.z - 26, CHUNK_SIZE), 4, 4, 24, 0, true);
+				const Region r = make_region(*s.gen, floor_div(p.x - 48, CHUNK_SIZE), floor_div(p.z - 48, CHUNK_SIZE), 7, 7, 24, 0, true);
 				size_t want = 0;
 				for (const auto &l : s.ts.templates[size_t(p.tmpl)].loot) (void)l, want++;
 				CHECK_MSG(count_block(r, chest) >= want && want > 0, id);
 				if (dump.empty()) continue;
 				std::ofstream out(dump + "/" + id.substr(id.find(':') + 1) + ".txt");
-				for (int y = p.y - 2; y < p.y + 20; y++)
-					for (int z = p.z - 22; z <= p.z + 22; z++)
-						for (int x = p.x - 22; x <= p.x + 22; x++) {
+				for (int y = p.y - 2; y < p.y + 46; y++)
+					for (int z = p.z - 48; z <= p.z + 48; z++)
+						for (int x = p.x - 48; x <= p.x + 48; x++) {
 							const BlockId b = region_get(r, x, y, z);
 							if (b != AIR && b != KEEP) out << x - p.x << ' ' << y - p.y << ' ' << z - p.z << ' ' << s.registry.get(b).id << '\n';
 						}
@@ -84,6 +84,6 @@ int main(int argc, char **argv) {
 		const std::string id = s.ts.templates[size_t(s.ts.structures[f].tmpl)].id;
 		if (id.rfind("nordic_ruins:", 0) == 0) std::printf("  %-28s %d\n", id.c_str(), count[id]);
 	}
-	CHECK(placed == 66 && total > 30 && count.size() >= 30);
+	CHECK(placed == 72 && total > 120 && count.size() >= 40);
 	return failures ? 1 : 0;
 }

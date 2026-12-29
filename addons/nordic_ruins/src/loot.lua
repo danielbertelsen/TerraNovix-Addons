@@ -31,3 +31,12 @@ loot("tower", { { 3, 5 }, "iron_ingot 7 1-4, copper_ingot 6 2-6, coal 5 2-8, tor
 loot("church", { { 2, 4 }, "gold_ingot 5 1-3, copper_ingot 5 2-5, wool 3 1-3, torch 4 2-6, nordic_ores:silver_ingot 6 1-4" })
 loot("hidden", { { 3, 5 }, "gold_ingot 8 2-5, iron_ingot 5 2-6, diamond 2 1-2, nordic_ores:silver_ingot 6 2-6" },
   { { 1, 1 }, "diamond_sword 1, diamond_pickaxe 1, iron_sword 4, iron_axe 3", chance = 50 })
+-- The mansions, the castles and the abbey.
+loot("noble", { { 3, 5 }, "gold_ingot 6 1-3, wool 5 2-5, leather 4 1-4, copper_ingot 4 2-6, coal 3 2-6, nordic_ores:silver_ingot 7 1-5" },
+  { { 1, 1 }, "diamond 2, gold_ingot 5 2-4, iron_sword 3", chance = 35 })
+loot("study", { { 3, 5 }, "feather 7 2-6, leather 6 2-5, torch 5 2-6, stick 3 2-6, copper_ingot 4 1-4, gold_ingot 2 1-2" },
+  { { 1, 1 }, "diamond 1, gold_ingot 3 1-2", chance = 25 })
+loot("armoury", { { 2, 3 }, "iron_sword 5, iron_axe 4, iron_pickaxe 3, iron_shovel 3" },
+  { { 2, 4 }, "iron_ingot 6 2-6, coal 4 3-8, leather 5 2-5, stick 4 2-6, nordic_smithing:steel_ingot 4 1-3, nordic_smithing:bronze_ingot 5 2-5" })
+loot("treasure", { { 4, 6 }, "gold_ingot 9 3-8, diamond 4 1-3, iron_ingot 4 3-8, nordic_ores:silver_ingot 8 4-9, nordic_ores:platinum_ingot 2 1-2" },
+  { { 1, 1 }, "diamond_sword 3, diamond_pickaxe 3, diamond_axe 2", chance = 60 })

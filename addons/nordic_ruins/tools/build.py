@@ -1,97 +1,15 @@
 #!/usr/bin/env python3
 """Draws the abandoned buildings and writes src/ruins.lua. Run after editing: python3 tools/build.py
-The drawing kit (House: walls, roofs, stairs, chests, the Lua writer) is the one of Nordic Villages, tools only.
+kit.py is the drawing kit, big.py the castles, mansions and the abbey, this file everything smaller.
 x across the front, y up (0 = the floor, in place of the top block of the land), z forward: the front is the last row."""
 import random
 import re
-import sys
 from pathlib import Path
 
+import big
+from kit import AIR, House, decay, door, holes_in, lair, lua, stair, tidy
+
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "nordic_villages" / "tools"))
-import houses as hk  # noqa: E402
-from houses import AIR, BB, ND, House, stair  # noqa: E402
-
-# Short names of blocks from other addons and what stands there without them (none of them may be a block of Nordic Villages).
-hk.FANCY.update({
-    "cobble": (BB + "cobblestone", "base:stone"), "mossy": (BB + "mossy_cobblestone", "base:moss"),
-    "mbrick": (BB + "mossy_stone_bricks", "base:moss"), "cbrick": (BB + "cracked_stone_bricks", "base:stone"),
-    "web": (ND + "cobweb", AIR), "rubble": (ND + "rubble", "base:pebbles"), "bones": (ND + "bones", "base:pebbles"),
-})
-AGED = {"stone_bricks": ("mbrick", "cbrick"), "cobble": ("mossy",)}
-PLANTS = ("fern", "tall_grass", "short_grass", "twig")
-
-
-def decay(h, seed, holes, age=0.25, keep=()):
-    """Time: holes are knocked into what stands (the higher, the more), stones turn mossy and cracked, what hangs free falls,
-    rubble lies where it fell, plants grow in and cobwebs hang in the corners. Chests and the cells in `keep` stay."""
-    r = random.Random(seed)
-    safe = set(keep) | set(h.contents) | {(x, y - 1, z) for x, y, z in h.contents}
-    solid = lambda p: h.c.get(p, AIR) != AIR
-    top = max(y for _, y, _ in h.c)
-    fallen = []
-    high = sorted(p for p in h.c if p[1] >= 2 and solid(p))
-    for _ in range(holes):
-        if not high:
-            break
-        cx, cy, cz = max(r.sample(high, min(3, len(high))), key=lambda p: p[1])
-        rad = r.uniform(1.2, 2.8)
-        for p in high:
-            if (p[0] - cx) ** 2 + (p[1] - cy) ** 2 + (p[2] - cz) ** 2 <= rad * rad and p not in safe and solid(p) and r.random() < .85:
-                h.c[p] = AIR
-                fallen.append(p)
-    for p in high:  # loose blocks near the top
-        if p not in safe and solid(p) and r.random() < .12 * p[1] / top:
-            h.c[p] = AIR
-    # what no longer hangs on to the ground falls too
-    seen = {p for p in h.c if p[1] == 0 and solid(p)}
-    todo = list(seen)
-    while todo:
-        x, y, z = todo.pop()
-        for q in ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1)):
-            if q not in seen and solid(q):
-                seen.add(q)
-                todo.append(q)
-    for p in [p for p in h.c if solid(p) and p not in seen]:
-        h.c[p] = AIR
-    for p, b in list(h.c.items()):
-        if b in AGED and r.random() < age:
-            h.c[p] = r.choice(AGED[b])
-        elif p[1] == 0 and b.endswith("_planks") and p not in safe and r.random() < age:
-            h.c[p] = r.choice(("dirt", "moss", "dirt"))
-    free = lambda p: h.c.get(p) == AIR and p not in safe
-    floor = sorted((x, 1, z) for x, y, z in h.c if y == 0 and free((x, 1, z)) and solid((x, 0, z)))
-    under = sorted({(x, z) for x, _, z in fallen})
-    for p in floor:
-        k = r.random()
-        if k < (.22 if (p[0], p[2]) in under else .02):
-            h.c[p] = "rubble"
-        elif k < .14 and h.c[(p[0], 0, p[2])] in ("dirt", "moss", "grass"):
-            h.c[p] = r.choice(PLANTS)
-    for x, y, z in sorted(h.c):
-        if y >= 2 and free((x, y, z)) and solid((x, y + 1, z)) and (solid((x - 1, y, z)) or solid((x + 1, y, z))) \
-                and (solid((x, y, z - 1)) or solid((x, y, z + 1))) and r.random() < .3:
-            h.c[(x, y, z)] = "web"
-    return h
-
-
-def lair(h, x, y, z):
-    """The place a later enemy addon may use: a free cell with a floor."""
-    h.put(x, y, z, AIR)
-    if h.c.get((x, y - 1, z), AIR) == AIR:
-        h.put(x, y - 1, z, "dirt")
-    h.put(x, y + 1, z, AIR)
-    h.markers.append(("lair", "lair", (x, y, z)))
-    return {(x, y, z), (x, y + 1, z), (x, y - 1, z)}
-
-
-def door(h, x, z):
-    h.put(x, 1, z, AIR), h.put(x, 2, z, AIR)
-
-
-def holes_in(h, cells):
-    for x, y, z in cells:
-        h.put(x, y, z, AIR)
 
 
 def cabin(i):  # a hunter's cabin
@@ -229,7 +147,6 @@ def storehouse():  # stabbur on stone feet
     h.put(0, 0, 2, "cobble"), h.put(0, 1, 2, "stone_brick_wall")
     h.room(-2, 2, 0, 4, 3, 3, "oak_log", "oak_log", floor="oak_planks", base="oak_planks")
     h.gable(-2, 2, 0, 4, 6, "z", "spruce_planks", "oak_planks", "oak_log")
-    door(h, 0, 4)
     h.put(0, 3, 4, AIR), h.put(0, 4, 4, AIR)
     h.put(0, 1, 5, stair("oak_planks", "n")), h.put(0, 0, 5, "cobble"), h.put(0, 0, 6, "cobble"), h.put(0, 1, 6, AIR)
     h.chest(-1, 3, 1, "farm")
@@ -327,21 +244,6 @@ def church(i):  # a stave church that fell into ruin, with its graves
     return decay(h, 1000 + i, 6 + i, age=0.3, keep=keep)
 
 
-FOOT = 3  # layers under the floor, so a building on a slope stands on something
-EARTH = ("dirt", "grass", "moss", "gravel", "deepstone", "farmland", "water")
-
-
-def lua(h):
-    """The House as Lua, with its own footing. (The core's `foundation` also fills under the eaves: stone pillars.)"""
-    for (x, y, z), b in [(p, b) for p, b in h.c.items() if p[1] == 0 and b != AIR]:
-        for k in range(1, FOOT + 1):
-            h.c[(x, -k, z)] = "dirt" if b in EARTH else "cobble"
-    h.c = {(x, y + FOOT, z): b for (x, y, z), b in h.c.items()}
-    h.contents = {(x, y + FOOT, z): t for (x, y, z), t in h.contents.items()}
-    h.markers = [(k, n, (x, y + FOOT, z)) for k, n, (x, y, z) in h.markers]
-    return re.sub(r"(anchor = \{\d+,)1,", lambda m: m.group(1) + "%d," % (FOOT + 1), h.lua(), count=1)
-
-
 # --- more kinds --------------------------------------------------------------------------------------------------------------------
 
 def disc(h, radius, y, block, r=None, chance=1.0):
@@ -383,7 +285,6 @@ def mound(i):  # a burial mound with a chamber
         h.put(0, 1, z, AIR), h.put(0, 2, z, AIR)
         for x in (-1, 1):
             h.put(x, 1, z, "cobble")
-    h.put(0, 2, rad - 1, "cobble")
     h.chest(0, 1, -1, "hidden"), h.put(-1, 1, -1, "bones"), h.put(1, 1, 0, "bones")
     if i == 2:
         h.chest(1, 1, -1, "church")
@@ -627,11 +528,11 @@ def runestone(i):  # a rune stone with an offering buried by it
 def all_ruins():
     many = ((cabin, 5), (camp, 5), (tower, 5), (burned, 5), (farm, 4), (longhouse, 3), (mill, 3), (church, 3), (stones, 3), (mound, 3), (boathouse, 2),
             (smithy, 2), (inn, 2), (mine_mouth, 2), (kiln, 2), (stand, 3), (fort, 2), (gamme, 3), (chapel, 2), (hayloft, 2), (manor, 2), (runestone, 3))
-    return [f(i) for f, n in many for i in range(n)] + [barn(), storehouse(), well()]
+    return [f(i) for f, n in many for i in range(n)] + [barn(), storehouse(), well()] + big.all_big()
 
 
 def main():
-    hs = all_ruins()
+    hs = [tidy(h) for h in all_ruins()]
     text = ("-- Written by tools/build.py: change a building there. A palette entry is `block|block|...`: the first one whose addon is loaded.\n"
             "return {\n" + "\n".join(lua(h) for h in hs) + "\n}\n").replace('table = "nordic_villages:', 'table = "nordic_ruins:')
     assert "nordic_villages" not in text

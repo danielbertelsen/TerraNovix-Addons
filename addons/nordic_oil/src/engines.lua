@@ -1,0 +1,89 @@
+-- Petrol and diesel engines. They give shaft power only (a Nordic Power generator makes electricity of it) and burn fuel
+-- by the load on the shaft: what the net drew in the last step, never less than the idle share.
+local base = require("base")
+local P = "nordic_oil:"
+local CASING = P .. "engine_casing"
+local TEXT = "nordic_oil.engine."
+local IDLE = 0.05
+
+local ENGINES = {
+    -- joules per m3 of fuel; the speeds the window switches between
+    { id = "petrol_engine", fuel = P .. "petrol", watts = 25000, joules = 4e7, tank = 4, speeds = { 600, 60 },
+        pattern = { { "HCO" } } },
+    { id = "diesel_engine", fuel = P .. "diesel", watts = 250000, joules = 6e7, tank = 16, speeds = { 600 },
+        pattern = { { "HFF", "FFF", "FFF" }, { "FCO", "FFF", "FFF" } } },
+}
+
+local function max_torque(watts, rpm) return math.floor(watts / (rpm * 2 * math.pi / 60)) end
+
+local running = {} -- controller -> { out, flow, rpm }
+local function key(x, y, z) return x .. "," .. y .. "," .. z end
+
+local function step(def, x, y, z, dt)
+    local k = key(x, y, z)
+    local e = running[k] or {}
+    running[k] = e
+    local info = tnx.machines.info(x, y, z)
+    local out = info and info.formed and (base.parts(x, y, z)[def.out] or {})[1]
+    if not out then
+        if e.out then tnx.grid.set(e.out, { enabled = false }) end
+        running[k] = nil
+        return
+    end
+    e.out = out
+    local grid = tnx.grid.info(out.x, out.y, out.z) or {}
+    local rpm = grid.values and grid.values.rpm or def.speeds[1]
+    local tank = info.buffers[def.fuel]
+    local on = info.manual ~= "off" and tank.amount > 1e-6
+    if e.on ~= on or e.rpm ~= rpm then -- also the first time after a restart
+        tnx.grid.set(out, { enabled = on, max_torque = max_torque(def.watts, rpm) })
+    end
+    e.flow, e.rpm, e.on = 0, rpm, on
+    if on then
+        e.flow = grid.enabled ~= false and math.abs(grid.flow or 0) or 0
+        local burnt = math.max(e.flow, def.watts * IDLE) * dt / def.joules
+        tnx.machines.extract(x, y, z, def.fuel, math.min(tank.amount, burnt))
+    end
+end
+
+local function status(add, s, info)
+    local e = running[key(s.x, s.y, s.z)] or {}
+    add({ type = "label", id = "state", text = TEXT .. (info.manual == "off" and "off" or e.on and "running" or "no_fuel"), size = 18,
+        color = e.on and "#8fc27a" or "#ec957d" })
+    add({ type = "label", id = "load", text = TEXT .. "load", args = { kw = math.floor((e.flow or 0) / 100 + 0.5) / 10,
+        max = s.def.watts / 1000, rpm = e.rpm or s.def.speeds[1] } })
+    base.tank(add, info, s.def.fuel)
+    if #s.def.speeds > 1 then add({ type = "button", id = "speed", text = TEXT .. "speed" }) end
+end
+
+local function on_action(s, event)
+    local e = running[key(s.x, s.y, s.z)]
+    if event.button ~= "speed" or not e or not e.out then return end
+    local rpm = e.rpm == s.def.speeds[1] and s.def.speeds[2] or s.def.speeds[1]
+    tnx.grid.set(e.out, { rpm = rpm, max_torque = max_torque(s.def.watts, rpm) })
+    e.rpm = rpm
+end
+
+for _, def in ipairs(ENGINES) do
+    local controller, out, hatch = P .. def.id .. "_controller", P .. def.id .. "_shaft", P .. def.id .. "_hatch"
+    tnx.register_grid_node({ block = out, resource = "tnx:shaft", role = "source", rpm = def.speeds[1], max_torque = 1,
+        ranges = { rpm = def.speeds, max_torque = { min = 1, max = max_torque(def.watts, def.speeds[#def.speeds]) } } })
+    base.define({
+        id = P .. def.id, controller = controller, out = out, fuel = def.fuel, watts = def.watts, joules = def.joules, speeds = def.speeds,
+        pattern = def.pattern, key = { C = controller, H = hatch, O = out, F = CASING },
+        buffers = { [def.fuel] = { capacity = def.tank, port = "in" } },
+        hatches = { { block = hatch, buffers = { def.fuel }, mode = "in" } },
+        step = step, status = status, on_action = on_action,
+    })
+    -- a shaft block on its own gives nothing
+    tnx.on("block_changed", function(e)
+        if e.new == out and e.old ~= out then tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = false }) end
+    end)
+end
+
+tnx.on("multiblock_broken", function(e)
+    local r = running[key(e.x, e.y, e.z)]
+    if r and r.out then tnx.grid.set(r.out, { enabled = false }) end
+    running[key(e.x, e.y, e.z)] = nil
+end)
+tnx.on("world_stopping", function() running = {} end)

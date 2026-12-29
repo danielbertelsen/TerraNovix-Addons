@@ -1,0 +1,395 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_oil:derrick_frame",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#7e5238",
+      "textures": {
+        "all": "nordic_oil:derrick_frame"
+      }
+    },
+    {
+      "id": "nordic_oil:oil_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#7e5238",
+      "textures": {
+        "all": "nordic_oil:oil_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:shaft_inlet",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#70747a",
+      "textures": {
+        "all": "nordic_oil:shaft_inlet"
+      }
+    },
+    {
+      "id": "nordic_oil:well_pipe",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#70747a",
+      "textures": {
+        "all": "nordic_oil:well_pipe"
+      },
+      "placeable": false,
+      "inventory": "none",
+      "drops": []
+    },
+    {
+      "id": "nordic_oil:pumpjack_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#2c2c30",
+      "textures": {
+        "all": "nordic_oil:pumpjack_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:rig_small_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#2c2c30",
+      "textures": {
+        "all": "nordic_oil:rig_small_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:rig_large_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#2c2c30",
+      "textures": {
+        "all": "nordic_oil:rig_large_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:pump_head",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#70747a",
+      "textures": {
+        "all": "nordic_oil:pump_head"
+      }
+    },
+    {
+      "id": "nordic_oil:drill_head",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#70747a",
+      "textures": {
+        "all": "nordic_oil:drill_head"
+      }
+    },
+    {
+      "id": "nordic_oil:refinery_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#2c2c30",
+      "textures": {
+        "all": "nordic_oil:refinery_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:refinery_casing",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#7e5238",
+      "textures": {
+        "all": "nordic_oil:refinery_casing"
+      }
+    },
+    {
+      "id": "nordic_oil:tower_casing",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#a8aaae",
+      "textures": {
+        "all": "nordic_oil:tower_casing"
+      }
+    },
+    {
+      "id": "nordic_oil:crude_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#1e1a16",
+      "textures": {
+        "all": "nordic_oil:crude_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:heavy_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a2e1a",
+      "textures": {
+        "all": "nordic_oil:heavy_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:diesel_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#c9a03c",
+      "textures": {
+        "all": "nordic_oil:diesel_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:petrol_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#e0d064",
+      "textures": {
+        "all": "nordic_oil:petrol_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:engine_casing",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a6054",
+      "textures": {
+        "all": "nordic_oil:engine_casing"
+      }
+    },
+    {
+      "id": "nordic_oil:petrol_engine_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a6054",
+      "textures": {
+        "all": "nordic_oil:petrol_engine_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:petrol_engine_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#e0d064",
+      "textures": {
+        "all": "nordic_oil:petrol_engine_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:petrol_engine_shaft",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a6054",
+      "textures": {
+        "all": "nordic_oil:petrol_engine_shaft"
+      }
+    },
+    {
+      "id": "nordic_oil:diesel_engine_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a6054",
+      "textures": {
+        "all": "nordic_oil:diesel_engine_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:diesel_engine_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#c9a03c",
+      "textures": {
+        "all": "nordic_oil:diesel_engine_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:diesel_engine_shaft",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#4a6054",
+      "textures": {
+        "all": "nordic_oil:diesel_engine_shaft"
+      }
+    },
+    {
+      "id": "nordic_oil:steel_deck",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#70747a",
+      "textures": {
+        "all": "nordic_oil:steel_deck"
+      }
+    },
+    {
+      "id": "nordic_oil:truss",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#7e5238",
+      "textures": {
+        "all": "nordic_oil:truss"
+      },
+      "transparent": "cutout"
+    },
+    {
+      "id": "nordic_oil:railing",
+      "shape": "boxes",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#ceac3e",
+      "textures": {
+        "all": "nordic_oil:railing"
+      },
+      "transparent": "cutout",
+      "boxes": [
+        [
+          0,
+          0.9,
+          0,
+          1,
+          1,
+          0.1
+        ],
+        [
+          0,
+          0.45,
+          0,
+          1,
+          0.53,
+          0.1
+        ],
+        [
+          0,
+          0,
+          0,
+          0.1,
+          0.9,
+          0.1
+        ],
+        [
+          0.9,
+          0,
+          0,
+          1,
+          0.9,
+          0.1
+        ]
+      ],
+      "rotates": true
+    }
+  ]
+}

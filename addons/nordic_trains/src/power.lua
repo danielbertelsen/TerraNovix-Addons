@@ -10,8 +10,16 @@ local GRAVITY, DRAG = 9.81, 0.02
 local IDLE = 5                  -- kW en elmotor bruker så lenge den har pådrag
 local BURN = 0.5                -- sekunder ovnsbrensel per sekund, per trinn og drivboggi: en kull går 320 blokker med to drivboggier i toppfart
 local FUEL = { { "base:coal", 80 }, { "#base:logs", 15 }, { "#base:planks", 15 }, { "base:stick", 5 } } -- som i ovnen
--- shortcut: det som er igjen av biten som brenner, huskes ikke når verden lukkes (høyst én kull). Lagre det i tnx.data hvis noen merker det.
-local fire = {}                 -- vogn med kasse -> sekunder igjen
+-- Fulle jerrykanner fra Nordic Oil: { vare, sekunder, tom kanne }. Én kanne varer lenger enn en full stabel kull.
+if tnx.mods.is_loaded("nordic_oil") then
+  local can = "nordic_oil:jerry_can"
+  FUEL[#FUEL + 1] = { can .. "_nordic_oil_diesel", 7200, can }
+  FUEL[#FUEL + 1] = { can .. "_nordic_oil_petrol", 5400, can }
+end
+local fire = {}                 -- vogn med kasse (tekst) -> sekunder igjen. Lagres når en kanne åpnes og når verden lukkes
+local function save() tnx.data.set("fire", fire) end
+tnx.on("world_started", function() fire = tnx.data.get("fire") or {} end)
+tnx.on("world_stopping", save)
 
 -- Leses når toget starter eller kobles om: { cars, mass, brake, boxes, electric }.
 function P.weigh(train)
@@ -49,7 +57,7 @@ end
 function P.fuel(w)
   local sum = 0
   for _, box in ipairs(w.boxes) do
-    sum = sum + (fire[box.frame] or 0)
+    sum = sum + (fire[tostring(box.frame)] or 0)
     for _, f in ipairs(FUEL) do sum = sum + f[2] * (tnx.containers.count(box, f[1]).count or 0) end
   end
   return sum
@@ -62,15 +70,21 @@ function P.minutes(w, drives, top) return math.floor(P.fuel(w) / (BURN * top * m
 function P.burn(w, drives, notch, seconds)
   local need = BURN * drives * notch * seconds
   for _, box in ipairs(w.boxes) do
-    local left = fire[box.frame] or 0
+    local key = tostring(box.frame)
+    local left, opened = fire[key] or 0, false
     for _, f in ipairs(FUEL) do
       while left < need do
         local r = tnx.containers.extract(box, f[1], 1)
         if not r.ok or (r.moved or 0) < 1 then break end
         left = left + f[2]
+        if f[3] then
+          tnx.containers.insert(box, f[3], 1)
+          opened = true
+        end
       end
     end
-    fire[box.frame] = math.max(0, left - need)
+    fire[key] = left > need and left - need or nil
+    if opened then save() end
     if left >= need then return true end
     need = need - left
   end

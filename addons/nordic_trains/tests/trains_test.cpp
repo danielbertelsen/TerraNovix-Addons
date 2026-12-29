@@ -38,6 +38,11 @@ struct Game {
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
 		pkg.mods[0].folder = "nordic_trains";
+		ModFiles oil; // only its name: the fuel box takes its jerry cans when it is there
+		oil.folder = "nordic_oil";
+		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":1,"main":"main.lua"})" });
+		oil.files.push_back({ "main.lua", "" });
+		pkg.mods.push_back(oil);
 		if (logistics) {
 			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
 				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
@@ -94,6 +99,7 @@ struct Game {
 			int &have = box[item];
 			a.set("ok", ModValue::boolean(true));
 			if (op == "containers_count") return a.set("count", ModValue::integer(have)), a;
+			if (op == "containers_insert") return have += int(q.get_number("count")), a.set("moved", ModValue::integer(q.get_int("count"))), a;
 			const int n = std::min(have, int(q.get_number("count")));
 			have -= n;
 			return a.set("moved", ModValue::integer(n)), a;
@@ -612,6 +618,12 @@ static void test_load(const char *src) {
 		t.run(40);
 	}
 	CHECK_MSG(t.box["base:coal"] == 0 && note() == "nordic_trains.hud.no_fuel", std::to_string(t.box["base:coal"]) + " " + note() + " " + std::to_string(t.g(loco).pose.x));
+	// A jerry can from Nordic Oil, and the empty one stays in the box.
+	t.box["nordic_oil:jerry_can_nordic_oil_diesel"] = 1;
+	t.run(0.2);
+	t.press(1);
+	t.run(5);
+	CHECK_MSG(t.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0 && t.box["nordic_oil:jerry_can"] == 1, note());
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 

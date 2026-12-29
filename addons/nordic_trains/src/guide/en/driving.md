@@ -16,7 +16,7 @@ The train brakes by itself for the end of the track, for wagons ahead and for a 
 {recipe nordic_trains:driver_seat}
 
 ## Fuel
-The engine takes coal, logs, planks or sticks from the fuel box. One coal lasts about 320 blocks at top speed with two drive bogies. No fuel is needed in creative.
+The engine takes coal, logs, planks or sticks from the fuel box. One coal lasts about 320 blocks at top speed with two drive bogies. With Nordic Oil, a jerry can of diesel lasts as long as 90 coal. No fuel is needed in creative.
 {recipe nordic_trains:fuel_box}
 
 ## Weight and pulling power

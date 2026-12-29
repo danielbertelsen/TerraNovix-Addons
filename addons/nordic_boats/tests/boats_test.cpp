@@ -491,6 +491,28 @@ static void tow(const std::string &src, bool barge_first) {
 	w.done("slep");
 }
 
+// The rest of a jerry can is still in the engine when the world is opened again: the boat drives with an empty box.
+static void can_saved(const std::string &src) {
+	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_can").string();
+	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+	int f = 0;
+	{
+		Game w(src, 0.05, dir);
+		f = w.launch("motorboat", -60, -1.5708);
+		w.mode = "survival", w.look(0, 0), w.box["nordic_oil:jerry_can_nordic_oil_diesel"] = 1;
+		w.aboard = f, w.click(f, 5, 1, 2), w.notch(2), w.run(4);
+		CHECK(w.speed(f) > 2 && w.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0);
+		w.keys(0, 0, true), w.run(10);
+	}
+	Game w(src, 0.05, dir, false, true);
+	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
+	w.mode = "survival", w.look(0, 0), w.run(3);
+	w.aboard = f, w.click(f, 5, 1, 2), w.notch(2), w.run(4);
+	std::printf("kanna etter ny start: %.1f blokker/s\n", w.speed(f));
+	CHECK_MSG(w.speed(f) > 2, w.hud["state"].get_string("text"));
+	w.done("kanna huskes");
+}
+
 // Out of the world and in again: moored and towing as before.
 static void reload(const std::string &src) {
 	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_reload").string();
@@ -795,7 +817,7 @@ int main(int argc, char **argv) {
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
 	// 0.005: many server steps between two ticks of the addon, as in the game at a high frame rate.
 	if (part == 1 || !part) rowboat(src, 0.05), rowboat(src, 0.005), shore(src);
-	if (part == 2 || !part) motorboat(src);
+	if (part == 2 || !part) motorboat(src), can_saved(src);
 	if (part == 3 || !part) hole(src), water(src);
 	if (part == 4 || !part) hulls(src);
 	if (part == 5 || !part) moor(src), tow(src, false), tow(src, true);

@@ -193,16 +193,24 @@ tnx.on("ui_action", function(e)
     render(e.player, true)
 end)
 
-local elapsed = 0
+-- Every machine takes one step per half second. They are spread over the ticks in it, so many rigs do not all work in one.
+local PERIOD = 0.5
+local elapsed, span = 0, PERIOD
+local queue, at = {}, 0
+local function run_steps(upto)
+    while at < upto do
+        at = at + 1
+        local q = queue[at]
+        q.def.step(q.def, q.x, q.y, q.z, span)
+    end
+end
 tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
-    if elapsed < 0.5 then return end
-    local dt = elapsed
-    elapsed = 0
+    if elapsed < PERIOD then return run_steps(math.min(#queue, math.ceil(#queue * elapsed / PERIOD))) end
+    run_steps(#queue)
+    queue, at, span, elapsed = {}, 0, elapsed, 0
     for _, def in ipairs(M.list) do
-        for _, m in ipairs(tnx.machines.list(def.id)) do
-            if def.step then def.step(def, m.x, m.y, m.z, dt) end
-        end
+        for _, m in ipairs(tnx.machines.list(def.id)) do queue[#queue + 1] = { def = def, x = m.x, y = m.y, z = m.z } end
     end
     for player, p in pairs(previews) do
         local info = tnx.world.get_block({ x = p.x, y = p.y, z = p.z }) == p.def.controller and tnx.machines.info(p.x, p.y, p.z)
@@ -215,6 +223,6 @@ end)
 
 tnx.on("ui_closed", function(e) if e.window == WINDOW then sessions[e.player] = nil end end)
 tnx.on("player_left", function(e) sessions[e.id], previews[e.id] = nil, nil end)
-tnx.on("world_stopping", function() sessions, previews, parts, elapsed = {}, {}, {}, 0 end)
+tnx.on("world_stopping", function() sessions, previews, parts, elapsed, queue, at = {}, {}, {}, 0, {}, 0 end)
 
 return M

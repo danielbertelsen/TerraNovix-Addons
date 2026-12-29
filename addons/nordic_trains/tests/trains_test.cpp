@@ -1,6 +1,7 @@
 // Nordic Trains in the real mod engine (no Godot): track, wagons, driving over joints and a switch, coupling, pick-up.
 // Run: bash tests/kjor_tester.sh <terranovix-checkout>
 #include "subgrid_util.h"
+#include "core/mod/base/addon_data.h"
 
 #include "core/mod/world/worldgen_resolve.h"
 
@@ -624,6 +625,13 @@ static void test_load(const char *src) {
 	t.press(1);
 	t.run(5);
 	CHECK_MSG(t.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0 && t.box["nordic_oil:jerry_can"] == 1, note());
+	// The rest of the can is still there when the world is opened again, and is saved once more.
+	for (int i = 0; i < 2; i++) {
+		t.mm.stop_world(), t.mm.open_addon_data(t.saved);
+		const ModValue burning = t.mm.addon_data().get("nordic_trains", "fire");
+		CHECK_MSG(burning.entries().size() == 1 && burning.entries()[0].second.as_number() > 6000, std::to_string(burning.entries().size()));
+		t.mm.start_world(4, t.access.get()), t.set->set_listener(&t.mm), t.run(1);
+	}
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 

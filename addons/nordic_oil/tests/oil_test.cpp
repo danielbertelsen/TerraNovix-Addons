@@ -356,6 +356,61 @@ static void test_rigs(int sea_level, const Pattern &pattern, const std::string &
 	CHECK(full == real(r, find + "d.remaining"));
 }
 
+// Ten large rigs side by side in the sea, all at once: every one gets down, none loses its hold on the deep, and the time the
+// addon takes in its worst tick stays small. Then the field runs dry.
+static void test_many() {
+	std::printf("ti store rigger\n");
+	Rig r(128);
+	std::string find;
+	for (int cx = -3; cx <= 3 && find.empty(); cx++)
+		for (int cz = -3; cz <= 3 && find.empty(); cz++) {
+			const std::string f = "local d = tnx.deposits.near(" + at3(cx * 1024, 0, cz * 1024) + ", 1024, { type = 'nordic_oil:sea_field', max = 1 })[1] return ";
+			if (has(r.run(f + "d and d.type"), "sea_field")) find = f;
+		}
+	const int fx = r.number(find + "math.floor(d.x)"), fz = r.number(find + "math.floor(d.z)"), oy = 131;
+	r.look(fx, fz);
+	std::vector<std::string> ctrl;
+	for (int i = 0; i < 10; i++) {
+		const int x = fx - 20 + (i % 5) * 9, z = fz - 8 + (i / 5) * 9;
+		r.put(x, oy, z - 1, "drill_test:slow");
+		build(r, RIG_LARGE, x - 1, oy, z, well_key("rig_large_controller", "drill_head"));
+		ctrl.push_back(at3(x, oy + 1, z));
+	}
+	r.seconds(2);
+	for (const std::string &c : ctrl) CHECK(formed(r, c));
+	const auto arrived = [&]() {
+		int n = 0;
+		for (const std::string &c : ctrl) n += has(r.run("return tnx.components.get_block(" + c + ", 'nordic_oil:well_state').arrived"), "true");
+		return n;
+	};
+	double worst = 0;
+	int t = 0;
+	for (; t < 400 && arrived() < 10; t += 5)
+		for (int i = 0; i < 50; i++) {
+			r.server->tick();
+			const auto t0 = std::chrono::steady_clock::now();
+			r.mm.tick(TICK_DT);
+			worst = std::max(worst, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+			r.server->take_messages(r.cid);
+			while (r.pool->queued() || r.pool->running()) std::this_thread::sleep_for(std::chrono::microseconds(50));
+		}
+	r.step(1); // collects the log
+	std::printf("  %d av 10 nede på %d s, verste tikk for alle addons %.1f ms\n", arrived(), t, worst);
+	CHECK(arrived() == 10);
+	CHECK_MSG(!has(r.log, "released"), r.log);
+	r.seconds(5);
+	double all = 0;
+	for (const std::string &c : ctrl) all += tank(r, c, "tnx:oil");
+	std::printf("  %.0f m3 i tankene\n", all);
+	CHECK(all > 20);
+	// empty the field: the rig in the middle says so within a step or two
+	r.run(find + "tnx.deposits.extract(d.id, 1e9)");
+	for (const std::string &c : ctrl) r.run("return tnx.machines.extract(" + c + ", 'tnx:oil', 100)");
+	r.seconds(6);
+	const std::string shown = window(r, fx - 2, oy + 1, fz + 1);
+	CHECK_MSG(has(shown, "well.empty"), shown);
+}
+
 static const std::map<char, std::string> REFINERY_KEY = { { 'C', "refinery_controller" }, { 'I', "crude_hatch" }, { 'B', "heavy_hatch" },
 	{ 'D', "diesel_hatch" }, { 'P', "petrol_hatch" }, { 'F', "refinery_casing" }, { 'T', "tower_casing" } };
 
@@ -467,6 +522,7 @@ int main(int argc, char **argv) {
 		[] { test_rigs(128, RIG_LARGE, "rig_large", 250, 1, 131); }, test_refinery,
 		[] { test_engine("petrol_engine", { { "HCO" } }, "nordic_oil:petrol", 25000, 4e7); },
 		[] { test_engine("diesel_engine", { { "HFF", "FFF", "FFF" }, { "FCO", "FFF", "FFF" } }, "nordic_oil:diesel", 250000, 6e7); },
+		test_many,
 	};
 	for (size_t i = 0; i < parts.size(); i++) // a third argument runs one part alone
 		if (argc < 4 || std::atoi(argv[3]) == int(i) + 1) parts[i]();

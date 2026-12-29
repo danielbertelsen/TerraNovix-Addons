@@ -27,10 +27,19 @@ local WELLS = {
             { "F  F", " RR ", " RR ", "F  F" }, { "F  F", "    ", "    ", "F  F" }, { "FFFF", "FFFF", "FFFF", "FFFF" } } },
 }
 
-local wells = {}  -- controller -> { reason, field, left, pool }: what need not be saved
+local wells = {}  -- controller -> { reason, field, left, pool, state }: what need not be saved, and a copy of the component
 local holds = {}
 local key = base.key
 local function well_at(k) wells[k] = wells[k] or {} return wells[k] end
+-- Reading a component costs about 0.2 ms, so it is read once and the copy follows what is written here.
+local function state_of(well, pos)
+    well.state = well.state or tnx.components.get_block(pos, STATE)
+    return well.state
+end
+local function set_state(well, pos, values)
+    if not state_of(well, pos) or not tnx.components.set_block(pos, STATE, values) then return end
+    for name, v in pairs(values) do well.state[name] = v end
+end
 local function release(k)
     if holds[k] then
         holds[k] = nil
@@ -89,13 +98,15 @@ local function draw_pool(well, heads, y)
     return 0, "dry"
 end
 
+-- The field under the rig: its id and what is left, or nil and why. Not deposits.at: that works out every kind of deposit
+-- of every addon within 1024 blocks (45 ms the first time), while this looks at the oil next to the hole.
 local function field_below(heads)
     local x, z = 0, 0
     for _, h in ipairs(heads) do x, z = x + h.x / #heads, z + h.z / #heads end
     local why = "no_field"
-    for _, d in ipairs(tnx.deposits.at(math.floor(x + 0.5), 0, math.floor(z + 0.5))) do
-        if d.kind == "oil" then
-            if d.remaining >= 1 then return d end
+    for _, d in ipairs(tnx.deposits.near(math.floor(x + 0.5), 0, math.floor(z + 0.5), 256, { kind = "oil", depleted = true })) do
+        if d.distance < d.radius then
+            if d.remaining >= 1 then return d.id, math.floor(d.remaining) end
             why = "empty"
         end
     end
@@ -118,7 +129,7 @@ local function step(def, x, y, z)
     local k = key(pos)
     local well = well_at(k)
     local info = tnx.machines.info(x, y, z)
-    local state = tnx.components.get_block(pos, STATE)
+    local state = state_of(well, pos)
     if not info or not info.formed or not state then release(k) return end
     local heads = base.parts(x, y, z)[def.head] or {}
     if #heads == 0 then return end
@@ -131,7 +142,7 @@ local function step(def, x, y, z)
         local at = state.y >= 0 and math.min(state.y, bottom) or bottom
         local below = look_below(def, heads, at - 1)
         if below == "bedrock" or below == "oil" then
-            tnx.components.set_block(pos, STATE, { arrived = true, y = at })
+            set_state(well, pos, { arrived = true, y = at })
             well.reason = nil
         elseif below == "unloaded" then
             well.reason = hold_deep(k, heads, state)
@@ -140,7 +151,7 @@ local function step(def, x, y, z)
             well.reason = why
             if ok then
                 spend()
-                tnx.components.set_block(pos, STATE, { y = at - 1 })
+                set_state(well, pos, { y = at - 1 })
             end
         end
         return
@@ -150,10 +161,20 @@ local function step(def, x, y, z)
     local room = tank and tank.capacity - tank.amount >= def.barrel
     if not room then well.reason = "tank_full" return end
     if def.field then
-        local d, why = field_below(heads)
-        well.reason, well.left = why, d and math.floor(d.remaining)
-        if d and stroke then
-            local r = tnx.deposits.extract(d.id, def.barrel)
+        if not well.field or well.left < 1 then -- look again every half minute when there is nothing
+            well.retry = (well.retry or 1) - 1
+            if well.retry > 0 then well.reason = well.none return end
+            local id, left = field_below(heads)
+            if not id then
+                well.field, well.left, well.none, well.reason, well.retry = nil, nil, left, left, 60
+                return
+            end
+            well.field, well.left, well.retry = id, left, nil
+        end
+        well.reason = nil
+        if stroke then
+            local r = tnx.deposits.extract(well.field, def.barrel)
+            well.left = r.ok and math.floor(r.remaining) or 0
             if r.ok and r.taken > 0 then
                 tnx.machines.insert(x, y, z, OIL, r.taken)
                 spend()
@@ -183,7 +204,8 @@ local function step(def, x, y, z)
 end
 
 local function status(add, s, info)
-    local well, state = well_at(key(s)), tnx.components.get_block({ x = s.x, y = s.y, z = s.z }, STATE) or {}
+    local well = well_at(key(s))
+    local state = state_of(well, { x = s.x, y = s.y, z = s.z }) or {}
     local drive = info.drive or {}
     local rpm = math.floor((drive.rpm or 0) + 0.5)
     local reason = well.reason
@@ -220,7 +242,8 @@ end
 tnx.on("block_changed", function(e)
     if (e.player or 0) > 0 and (e.frame or 0) == 0 and (e.new or ""):match("^nordic_oil:[a-z_]+_controller$") and e.new ~= e.old then
         local pos = { x = e.x, y = e.y, z = e.z }
-        if tnx.components.get_block(pos, STATE) then tnx.components.set_block(pos, STATE, { owner = e.player }) end
+        wells[key(pos)] = nil
+        set_state(well_at(key(pos)), pos, { owner = e.player })
     end
 end)
 

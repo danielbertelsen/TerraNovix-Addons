@@ -21,6 +21,7 @@ local STARVE_APART = 30      -- ticks between two who leave because they starve 
 local SHOO = 60                -- looks someone who stood in the builder's way keeps away from the bed (two minutes)
 local UNHAPPY = 150           -- ticks under 25 in happiness before someone leaves (five minutes)
 local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
+local LOST = 600              -- seconds stuck (in water, or never getting to the bed or the chest) before they are set in bed
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Ragnar", "Sigurd", "Steinar", "Torstein", "Trygve" },
   f = { "Alma", "Astrid", "Aud", "Dagny", "Embla", "Frida", "Gerd", "Gudrun", "Hedda", "Hilde", "Ingrid", "Kari", "Liv", "Ragnhild", "Randi", "Sigrid", "Solveig", "Tora", "Turid", "Unni" },
@@ -230,6 +231,20 @@ local function look(r, k, who, i)
         if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
         if who.job then
           if state == "work" then tnx.memory.remember(ref, WORK .. who.job, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK .. who.job) end
+        end
+      end
+      -- Stuck: in water, or on the way somewhere without ever getting there. Only getting there starts the count again, so a
+      -- night that is shorter than LOST still counts.
+      local goal = state == "home" and bed or food and food.at
+      local wet = tnx.fluids.at(math.floor(n.x), math.floor(n.y), math.floor(n.z))
+      if goal and (n.x - goal.x) ^ 2 + (n.z - goal.z) ^ 2 < 9 and math.abs(n.y - goal.y) < 3 then
+        l.stuck = nil
+      elseif goal or wet then
+        l.stuck = (l.stuck or 0) + TICK * pace
+        local home = l.stuck >= LOST and not shooed[id] and bed_of(c, i)
+        if home then
+          l.stuck = nil
+          tnx.entities.teleport({ npc = id }, home.x, home.y + 0.6, home.z)
         end
       end
       -- over the head: the name, and what plagues them or what they do

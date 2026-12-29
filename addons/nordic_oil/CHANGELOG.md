@@ -1,5 +1,8 @@
 # Nordic Oil: endringer
 
+## 0.1.1
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.1.0 (punkt 750)
 - **Olje i verden:** dammer på flatt land og lommer i berget, av ekte oljeblokker. Store felt under grunnfjellet, flest og størst under havet, med verdensvalg for størrelsen.
 - **Oljeskanner:** felt innen 256 blokker, med retning, avstand og mengde.

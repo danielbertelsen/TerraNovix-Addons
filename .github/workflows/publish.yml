@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main # nyeste main, ikke commiten som startet kjøringen (flere merger tett på)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,4 +40,5 @@ jobs:
           nye=$(git diff --cached --name-only --diff-filter=A -- 'releases/*.zip' | sed -E 's#releases/[^/]+/(.*)\.zip#\1#')
           git commit -m "Publiser: ${nye:-oppdatert indeks} [skip ci]"
           for t in $nye; do git tag "$t"; done
+          git pull --rebase origin main
           git push origin HEAD:main --tags

@@ -3,7 +3,7 @@
 Marked for TerraNovix-addons. Repoet inneholder bare struktur, verktøy og CI. Spillet henter `index.json` herfra (senere steg, ikke bygget ennå). Lisens: se [LICENSE.md](LICENSE.md), kilder: [KREDITT.md](KREDITT.md).
 
 ```
-index.json                       generert av CI, aldri for hånd
+index.json                       generert av CI etter merge, aldri i en PR
 addons/<id>/src/                 addonens filer (mod.json øverst)
 addons/<id>/CHANGELOG.md         valgfritt
 releases/<id>/<id>-<versjon>.zip ferdige zip-er, bygges av CI, fjernes aldri
@@ -18,9 +18,9 @@ tools/validator/                 kopi av validate_addon.py med det den trenger
 1. Legg filene i `addons/<id>/src/` (`mod.json` øverst, mappenavn = `id`).
 2. `mod.json` må ha `version` (semver) og en eksplisitt `permissions`-liste (kan være tom).
 3. Endrer du en addon som allerede er utgitt, må `version` økes. En utgitt versjon endres aldri.
-4. Åpne en PR. CI kjører `validate_addon.py --streng` på hver endret addon og sjekker versjonsreglene.
-5. Etter merge til `main` bygger CI `releases/<id>/<id>-<versjon>.zip`, regenererer `index.json`, committer det og setter taggen `<id>-<versjon>`.
-6. Så lenge GitHub Actions-minuttene er brukt opp (til januar 2027), kjører ikke CI. Da kjører hver addon-PR selv `python tools/bygg_indeks.py bygg` og legger ved den nye zip-en i `releases/` og den oppdaterte `index.json`. Krasjer `index.json` med en annen PR, kjør `bygg` på nytt etter at du har slått sammen med `main`. Når CI går igjen, finner `publish.yml` ingenting nytt og hopper over.
+4. Åpne en PR **uten `index.json` og uten noe i `releases/`**. To PR-er som begge endrer `index.json` får konflikt, så sjekken i CI feiler hvis de er med. Har du kjørt `bygg` lokalt: `git checkout origin/main -- index.json releases && git clean -fd releases`.
+5. CI kjører `validate_addon.py --streng` på hver endret addon og sjekker versjonsreglene.
+6. Etter merge til `main` bygger `publish.yml` `releases/<id>/<id>-<versjon>.zip`, regenererer `index.json`, committer det og setter taggen `<id>-<versjon>`. Feiler den (rød kjøring på `main`), blir ingenting utgitt før det er rettet, for eksempel når to PR-er har brukt samme versjonsnummer: øk `version` i en ny PR.
 
 Lokalt: `python tools/bygg_indeks.py sjekk [id]` og `python tools/bygg_indeks.py bygg`. Trenger bare Python 3.
 

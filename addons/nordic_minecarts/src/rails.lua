@@ -3,6 +3,7 @@
 local M = "nordic_minecarts:"
 local C = M .. "rails"
 local RAIL = "#9aa0a8"
+local R = {}
 local TIE = "#5e4630"
 
 tnx.register_curve_profile({
@@ -42,7 +43,9 @@ tnx.on("item_used", function(e)
   if not id then return end
   local c = tnx.curves.get(id)
   tnx.curves.remove(id)
+  if R.changed then R.changed() end
   if c and c.length then tnx.inventory.give(e.player, M .. "rail", math.ceil(c.length * 0.5)) end
 end)
 
-return { nearest_rail = nearest_rail }
+R.nearest_rail = nearest_rail
+return R

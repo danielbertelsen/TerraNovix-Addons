@@ -182,6 +182,10 @@ int main(int argc, char **argv) {
 		dispatch(e, "block_update", { { "x", I(x) }, { "y", I(y) }, { "z", I(z) }, { "frame", I(0) }, { "block", S(b) }, { "dt", ModValue::number(1e6) }, { "reason", S("wake") } });
 		seconds(e, 0.5);
 	};
+	ModValue rain = ModValue::map(); // as the game publishes it: the precipitation is a name, not an amount
+	rain.set("type", S("base:precipitation"));
+	rain.set("precipitation", S("rain"));
+	e.mm.set_weather_state(rain);
 	update(0, 20, 0, "nordic_ores:copper_block");
 	CHECK_MSG(at(e, 0, 20, 0) == "nordic_ores:copper_block_exposed", at(e, 0, 20, 0));
 	update(0, 20, 0, "nordic_ores:copper_block_exposed");

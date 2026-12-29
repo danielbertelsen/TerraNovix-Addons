@@ -22,7 +22,6 @@ tnx.register_item({ id = M .. "track_layer", stack = 1, category = C, color = RA
   curve_tool = { profile = R.PROFILE, max_length = 128, center = true, split = true, sneak_use = true,
     radius = { min = 24, max = 160, default = 32 }, cost = { item = M .. "track", per_block = 0.5 } } })
 tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
-tnx.register_item({ id = M .. "wrench", stack = 1, category = C, color = "#b08a50", texture = M .. "wrench" })
 
 -- Boksen rundt hvert spor, så `near` slipper å måle mot alle. Et spor som deles, beholder id-en og blir bare kortere: boksen dekker det ennå.
 local boxes = {}

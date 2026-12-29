@@ -226,7 +226,7 @@ func _start() -> void:
 	await _use(M + "frame_15", Vector3i(-30, Y - 1, 0))
 	var there: Array = world.get_subgrids().filter(func(g: Dictionary) -> bool: return absf(g["position"].x + 29.5) < 0.3 and absf(g["position"].z) < 6.0)
 	check("15 lang vogn og boggier står på sporet nord-sør", there.size() == 3)
-	await _use(M + "wrench", Vector3i(-30, Y - 1, 0))
+	await _use(M + "track_layer", Vector3i(-30, Y - 1, 0))
 	var left := 0
 	for x in range(-33, -26):
 		for y in range(Y, Y + 8):

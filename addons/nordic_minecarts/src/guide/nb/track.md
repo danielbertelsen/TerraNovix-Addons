@@ -15,8 +15,7 @@ order: 10
 - Ett trekk kan være høyst 48 blokker og koster 1 skinne per 2 blokker.
 
 ## Fjerne skinner
-Hold skinneleggeren, snik ({key:sneak}) og trykk {key:place} på skinnen. Skinnenøkkelen virker også. Du får skinnene tilbake.
-{recipe nordic_minecarts:wrench}
+Hold skinneleggeren, snik ({key:sneak}) og trykk {key:place} på skinnen. Du får skinnene tilbake.
 
 ## Sporveksel
 Start eller slutt et nytt spor **midt på** en skinne du alt har, så får du en sporveksel. Trykk {key:place} ved vekselen med sporvekselnøkkelen for å bytte mellom rett fram og avgrening.

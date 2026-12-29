@@ -4,7 +4,7 @@
 
 | Fil | Gjør |
 |---|---|
-| `src/rails.lua` | Kurveprofil `nordic_minecarts:rail` (1 blokk bred: to skinner, sviller hver 0,5 blokk, `keep_up`, `ride` 0,16), skinnelegger `rail_tool` (`curve_tool` med `path = true`, 1 skinne per 2 blokker), skinnenøkkel `wrench` (tar nærmeste skinne bort og gir tilbake skinner). |
+| `src/rails.lua` | Kurveprofil `nordic_minecarts:rail` (1 blokk bred: to skinner, sviller hver 0,5 blokk, `keep_up`, `ride` 0,16), skinnelegger `rail_tool` (`curve_tool` med `path = true`, 1 skinne per 2 blokker), snik + høyreklikk med den tar nærmeste skinne bort og gir tilbake skinner. |
 | `src/cart.lua` | Vognblokka, strukturen `nordic_minecarts:cart` og høyreklikk med `minecart` på en skinne: `subgrids.spawn`, spilleren settes i setet, `seat_input` (W/S) starter/stopper `subgrids.follow` på banen. |
 | `src/recipes.lua` | Arbeidsbenk. |
 | `tests/nm_godot_test.gd` | Ekte verden i Godot: skinne, vogn settes ut, kjører. `bash tests/kjor_godot_test.sh <terranovix>`. |

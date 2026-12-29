@@ -1,0 +1,2 @@
+{ "format": 1, "id": "ne_hook", "name": "NE test hook", "version": "1.0.0", "api": "1.213", "runtime": "lua", "main": "main.lua",
+  "depends": [ "base" ], "optional_depends": [ "nordic_ruins", "nordic_enemies" ], "permissions": [ "players.move" ] }

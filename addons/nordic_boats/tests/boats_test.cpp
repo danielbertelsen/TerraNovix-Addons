@@ -37,6 +37,11 @@ struct Game {
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);
 		pkg.mods[0].folder = "nordic_boats";
+		ModFiles oil; // only its name: the fuel box takes its jerry cans when it is there
+		oil.folder = "nordic_oil";
+		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":1,"main":"main.lua"})" });
+		oil.files.push_back({ "main.lua", "" });
+		pkg.mods.push_back(oil);
 		if (logistics) {
 			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
 				CHECK_MSG(pkg.add_directory(src + "/../../" + id + "/src", err), err);
@@ -112,6 +117,7 @@ struct Game {
 			}
 			int &have = box[item];
 			if (op == "containers_count") return a.set("count", ModValue::integer(have)), a;
+			if (op == "containers_insert") return have += int(q.get_number("count")), a.set("moved", ModValue::integer(q.get_int("count"))), a;
 			const int n = std::min(have, int(q.get_number("count")));
 			have -= n;
 			return a.set("moved", ModValue::integer(n)), a;
@@ -269,6 +275,11 @@ static void motorboat(const std::string &src) {
 	w.box["base:coal"] = 2;
 	w.notch(-2), w.run(4);
 	CHECK(w.speed(f) > 2 && w.box["base:coal"] == 1);
+	// A jerry can from Nordic Oil: used when the coal is burnt, and the empty one stays in the box.
+	w.box["base:coal"] = 0, w.box["nordic_oil:jerry_can_nordic_oil_diesel"] = 1;
+	w.run(200);
+	CHECK(w.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0 && w.box["nordic_oil:jerry_can"] == 1);
+	w.box["nordic_oil:jerry_can"] = 0, w.box["base:coal"] = 1;
 	w.keys(0, 0, true), w.run(10);
 	w.keys(0, 0, false, true), w.run(0.5);
 	// Not taken up with coal aboard, nor when something is built on it.
@@ -478,6 +489,28 @@ static void tow(const std::string &src, bool barge_first) {
 	w.click(barge, 12, 2, 3, ROPE), w.click(barge, 12, 2, 3, ROPE);
 	CHECK(w.told("rope.loose"));
 	w.done("slep");
+}
+
+// The rest of a jerry can is still in the engine when the world is opened again: the boat drives with an empty box.
+static void can_saved(const std::string &src) {
+	const std::string dir = (std::filesystem::temp_directory_path() / "nordic_boats_can").string();
+	std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+	int f = 0;
+	{
+		Game w(src, 0.05, dir);
+		f = w.launch("motorboat", -60, -1.5708);
+		w.mode = "survival", w.look(0, 0), w.box["nordic_oil:jerry_can_nordic_oil_diesel"] = 1;
+		w.aboard = f, w.click(f, 5, 1, 2), w.notch(2), w.run(4);
+		CHECK(w.speed(f) > 2 && w.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0);
+		w.keys(0, 0, true), w.run(10);
+	}
+	Game w(src, 0.05, dir, false, true);
+	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
+	w.mode = "survival", w.look(0, 0), w.run(3);
+	w.aboard = f, w.click(f, 5, 1, 2), w.notch(2), w.run(4);
+	std::printf("kanna etter ny start: %.1f blokker/s\n", w.speed(f));
+	CHECK_MSG(w.speed(f) > 2, w.hud["state"].get_string("text"));
+	w.done("kanna huskes");
 }
 
 // Out of the world and in again: moored and towing as before.
@@ -784,7 +817,7 @@ int main(int argc, char **argv) {
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
 	// 0.005: many server steps between two ticks of the addon, as in the game at a high frame rate.
 	if (part == 1 || !part) rowboat(src, 0.05), rowboat(src, 0.005), shore(src);
-	if (part == 2 || !part) motorboat(src);
+	if (part == 2 || !part) motorboat(src), can_saved(src);
 	if (part == 3 || !part) hole(src), water(src);
 	if (part == 4 || !part) hulls(src);
 	if (part == 5 || !part) moor(src), tow(src, false), tow(src, true);

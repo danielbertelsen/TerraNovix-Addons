@@ -19,7 +19,7 @@ order: 1
 
 {recipe nordic_boats:motorboat}
 
-Legg kull, stokker, planker eller pinner i brenselkassa. Ett kull varer 80 sekunder på fullt pådrag. I kreativ trengs ikke brensel.
+Legg kull, stokker, planker eller pinner i brenselkassa. Ett kull varer 80 sekunder på fullt pådrag. Har du Nordic Oil, varer en jerrykanne diesel i to timer. I kreativ trengs ikke brensel.
 
 ## Større båter
 

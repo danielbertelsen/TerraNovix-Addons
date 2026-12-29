@@ -9,7 +9,7 @@
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
-  "optional_depends": [ "nordic_logistics" ],
+  "optional_depends": [ "nordic_logistics", "nordic_oil" ],
   "requires": [ "subgrids", "subgrid_body", "physics_env", "seats", "vehicle_blocks", "containers", "timers", "hud", "fx", "fx_models", "vehicle_fx", "raycast", "dry_rooms", "vehicle_shapes", "hull_flooding", "world_scan", "subgrid_couple", "hanging_load", "curves", "addon_data", "steady_push", "water_current", "connected_hull", "grid_storage", "components", "chunk_holds", "ui_windows" ],
   "permissions": [ "data.store", "world.edit", "players.items", "players.move", "chunks.hold" ]
 }

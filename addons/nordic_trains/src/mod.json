@@ -9,7 +9,7 @@
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
-  "optional_depends": [ "nordic_logistics", "nordic_power" ],
+  "optional_depends": [ "nordic_logistics", "nordic_power", "nordic_oil" ],
   "requires": [ "curves", "curve_tool", "curve_tool_sneak_use", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "vehicle_clearance", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "world_scan", "hud", "fx", "fx_models", "vehicle_fx", "chunk_holds", "ui_windows", "addon_keys", "grid_storage", "multiblocks", "build_aid", "components" ],
   "permissions": [ "world.edit", "players.items", "players.move", "data.store", "events.cancel", "chunks.hold" ]
 }

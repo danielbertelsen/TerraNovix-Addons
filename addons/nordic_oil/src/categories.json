@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_oil:oil",
+      "icon": "nordic_oil:pumpjack_controller",
+      "order": 65
+    }
+  ]
+}

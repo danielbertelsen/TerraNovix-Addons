@@ -19,7 +19,7 @@ order: 1
 
 {recipe nordic_boats:motorboat}
 
-Put coal, logs, planks or sticks in the fuel box. One coal lasts 80 seconds at full throttle. No fuel is needed in creative.
+Put coal, logs, planks or sticks in the fuel box. One coal lasts 80 seconds at full throttle. With Nordic Oil, a jerry can of diesel lasts two hours. No fuel is needed in creative.
 
 ## Bigger boats
 

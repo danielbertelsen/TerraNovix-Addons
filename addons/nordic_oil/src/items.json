@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "nordic_oil:jerry_can",
+      "color": "#5a6e46",
+      "texture": "nordic_oil:jerry_can",
+      "category": "nordic_oil:oil",
+      "stack": 16,
+      "container": {
+        "amount": 1
+      }
+    },
+    {
+      "id": "nordic_oil:oil_scanner",
+      "color": "#3c7896",
+      "texture": "nordic_oil:oil_scanner",
+      "category": "nordic_oil:oil",
+      "stack": 1
+    },
+    {
+      "id": "nordic_oil:burner_charge",
+      "color": "#c86e28",
+      "texture": "nordic_oil:burner_charge",
+      "category": "nordic_oil:oil",
+      "stack": 1,
+      "inventory": "none"
+    }
+  ]
+}

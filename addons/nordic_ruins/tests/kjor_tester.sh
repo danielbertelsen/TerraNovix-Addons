@@ -20,6 +20,7 @@ obj/%.o: \$(SRC)/%.cpp
 obj/%.o: \$(SRC)/%.c
 	@mkdir -p \$(dir \$@); gcc -O1 -I\$(SRC)/lua -c \$< -o \$@
 MK
+python3 "$HERE/workshop_test.py"
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
 g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/ruins_test.cpp" "$LIB/libtnx.a" -o "$LIB/ruins_test" -lpthread
 pids=()

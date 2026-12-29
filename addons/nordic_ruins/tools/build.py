@@ -531,8 +531,14 @@ def all_ruins():
     return [f(i) for f, n in many for i in range(n)] + [barn(), storehouse(), well()] + big.all_big()
 
 
+def finished():
+    """Every building as it stands: drawn here, or as it was changed in the workshop (edited/)."""
+    import workshop
+    return [tidy(workshop.edited(h)) for h in all_ruins()]
+
+
 def main():
-    hs = [tidy(h) for h in all_ruins()]
+    hs = finished()
     text = ("-- Written by tools/build.py: change a building there. A palette entry is `block|block|...`: the first one whose addon is loaded.\n"
             "return {\n" + "\n".join(lua(h) for h in hs) + "\n}\n").replace('table = "nordic_villages:', 'table = "nordic_ruins:')
     assert "nordic_villages" not in text

@@ -17,7 +17,7 @@ hk.FANCY.update({
     "web": (ND + "cobweb", AIR), "rubble": (ND + "rubble", "base:pebbles"), "bones": (ND + "bones", "base:pebbles"),
     # furniture that is left out without the addon
     "books": (BB + "bookshelf", "base:oak_planks"), "candle": (BB + "candle", AIR), "chain": (BB + "chain", AIR), "iron_bars": (BB + "iron_bars", AIR),
-    "table": (BB + "table", "base:oak_planks_slab"), "bench": (BB + "bench", "base:spruce_planks_slab"), "shelf": (BB + "shelf", AIR), "hay": (BB + "hay_bale", AIR),
+    "table": (BB + "table_oak", "base:oak_planks_slab"), "bench": (BB + "bench_spruce", "base:spruce_planks_slab"), "shelf": (BB + "shelf_oak", AIR), "hay": (BB + "hay_bale", AIR),
     "red_cloth": (BB + "wool_red", AIR), "red_carpet": (BB + "carpet_red", AIR), "blue_carpet": (BB + "carpet_blue", AIR), "lectern": (BB + "lectern", "base:crafting_table"),
     "urn": (ND + "urn", AIR), "tomb": (ND + "tomb", "base:stone_slab"), "skull": (ND + "skull", AIR), "gold": (ND + "gold_heap", AIR), "pot": (ND + "cauldron", AIR),
     "gblock": (BB + "granite_bricks", "base:granite"), "chiseled": (BB + "chiseled_stone_bricks", "base:stone_bricks"), "stained": (BB + "glass_blue", "base:glass"),
@@ -111,11 +111,18 @@ def lua(h):
     for (x, y, z), b in [(p, b) for p, b in h.c.items() if p[1] == 0 and b != AIR]:
         for k in range(1, FOOT + 1):
             h.c.setdefault((x, -k, z), "dirt" if b in EARTH else "cobble")
-    up = -min(y for _, y, _ in h.c)
+    up = h.up = -min(y for _, y, _ in h.c)
+    items = {(x, y + up, z): i for (x, y, z), i in getattr(h, "items", {}).items()}
     h.c = {(x, y + up, z): b for (x, y, z), b in h.c.items()}
     h.contents = {(x, y + up, z): t for (x, y, z), t in h.contents.items()}
     h.markers = [(k, n, (x, y + up, z)) for k, n, (x, y, z) in h.markers]
-    return re.sub(r"(anchor = \{\d+,)1,", lambda m: m.group(1) + "%d," % (up + 1), h.lua(), count=1)
+    text = re.sub(r"(anchor = \{\d+,)1,", lambda m: m.group(1) + "%d," % (up + 1), h.lua(), count=1)
+    x0, z0 = min(p[0] for p in h.c), min(p[2] for p in h.c)
+    for (x, y, z), its in items.items():  # a chest filled by hand in the workshop
+        a = "at = {%d,%d,%d}, " % (x - x0, y, z - z0)
+        inner = ", ".join('{ item = "%s", count = %d }' % (i["item"], i.get("count", 1)) for i in its)
+        text = re.sub(re.escape(a) + r'table = "[^"]*"', lambda m: a + "items = { %s }" % inner, text, count=1)
+    return text
 
 
 # --- big buildings -----------------------------------------------------------------------------------------------------------------

@@ -4,11 +4,19 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.255 (2026-12-29, Snakkeboble over NPC-er (punkt 732))
+## 1.257 (2026-12-29, Snakkeboble over NPC-er (punkt 732))
 - **`mobs.say(target, text, args)`** viser en kort replikk i en boble over hodet (`mobs.control`).
 - Ny pakke `S_MOB_SAY` fra server til klient: `{ uid, text, args }`.
 - Test: `game/tools/test_mob_labels.gd`, `native/bench/mob_look_test.cpp`.
 - Egenskaper: `mob_say`.
+
+## 1.256 (2026-12-29, Snik + høyreklikk på et kurveverktøy (punkt 733))
+- **`curve_tool.sneak_use = true`**: snik + høyreklikk sender `item_used` i stedet for å legge en kurve, så ett verktøy kan både legge og fjerne (skinneleggeren i Nordic Trains).
+- Egenskaper: `curve_tool_sneak_use`.
+
+## 1.255 (2026-12-29, Høyt siv og fakkel på vegg (punkt 731 og 734))
+- Plante med `stacked` får egne bilder for alene (`side`), øverst (`top`) og nederst (`bottom`) i en søyle. Basens siv bruker det.
+- `cross`-blokk med `wall_mount` kan henge på en vegg og faller ned når veggen forsvinner. Basens fakkel bruker det.
 
 ## 1.254 (2026-12-28, Automatisk radius for skinner og rød forhåndsvisning (punkt 691))
 - Verktøy med `curve_tool.radius = { min, max }`: radiusen følger det spilleren sikter på, og en ny skinne går ut i tangenten til den den bygger videre på. **Brudd:** `default` og C_MOD_UI { curve_place = { radius } } brukes ikke, og musehjulet endrer ikke radiusen.

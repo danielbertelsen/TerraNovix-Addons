@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-29T10:14:25Z",
+  "generated": "2026-12-29T11:08:22Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -23,7 +23,7 @@
       "size": 367650,
       "url": "releases/nordic_animals/nordic_animals-0.9.4.zip",
       "sha256": "af4b3697d9fcfc201e1498839c63b799ace6e93aa3ffcfbd15833908a0df18d6",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -46,7 +46,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.5",
+      "version": "0.15.6",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -71,9 +71,9 @@
         "world.edit"
       ],
       "size": 1058212,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.5.zip",
-      "sha256": "8b9885a676f23e0a6d9e49d6abb5ef0b628bbd813b1661384ba414c1e0bf00d0",
-      "validated_api": "1.255",
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.6.zip",
+      "sha256": "341f5043d133ca29e59cc80bf35ffe909e554f58d30b3db28daf698d01539852",
+      "validated_api": "1.257",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -97,7 +97,8 @@
         "0.15.2",
         "0.15.3",
         "0.15.4",
-        "0.15.5"
+        "0.15.5",
+        "0.15.6"
       ]
     },
     {
@@ -151,7 +152,7 @@
       "size": 231275,
       "url": "releases/nordic_boats/nordic_boats-0.5.3.zip",
       "sha256": "759e4b56c6e30986d6ea85fa96b5fd335db30c6b1725b7a417ef5e0d9f1bfaf2",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -185,7 +186,7 @@
       "size": 100883,
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.4.zip",
       "sha256": "1a65201cefe404cdafe5ece5605e69ff670ccdde7fe28d875023197c6fa015ae",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -247,7 +248,7 @@
       "size": 332545,
       "url": "releases/nordic_circuits/nordic_circuits-0.7.3.zip",
       "sha256": "9fcffa40cdb1fd3afdd1bc001627d02caa9c5c6e738a85f36adfcd2fc427a9e3",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -300,7 +301,7 @@
       "size": 145299,
       "url": "releases/nordic_colonies/nordic_colonies-0.9.8.zip",
       "sha256": "0aa701bbf105270aeae2fd44c3440c7ca6c98666bfe53f1d8061a671e49966a5",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -342,7 +343,7 @@
       "size": 102743,
       "url": "releases/nordic_depths/nordic_depths-0.1.2.zip",
       "sha256": "228fc2f68ef5252e77d27caa7ddc76b54a3ba16bb256feb382abaaa0d04d00ab",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -379,7 +380,7 @@
       "size": 565211,
       "url": "releases/nordic_farming/nordic_farming-0.2.6.zip",
       "sha256": "e302f64a6732d7aef20f28581c64ff5c11a0eeb9ad7d722c27503c80454ced8a",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -412,7 +413,7 @@
       "size": 26026,
       "url": "releases/nordic_logistics/nordic_logistics-0.6.2.zip",
       "sha256": "c0bf058bc4a17102816dc86fcda7f82af97d459ac1497e477dd99b29cd8f785e",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -440,7 +441,7 @@
       "size": 51822,
       "url": "releases/nordic_machines/nordic_machines-0.2.1.zip",
       "sha256": "bd95bf7a919371c39a2a7b9edf40a1bc702cea952a550aed1b314dc99744e737",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -450,15 +451,17 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
-      "api": "1.193",
+      "api": "1.206",
       "requires": [
         "curves",
         "curve_tool",
+        "curve_tool_sneak_use",
         "curve_ride",
         "subgrids",
         "subgrid_paths",
+        "path_keep_facing",
         "seats"
       ],
       "depends": [
@@ -471,23 +474,25 @@
         "players.move",
         "data.store"
       ],
-      "size": 46235,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.2.3.zip",
-      "sha256": "32dbb59625eada2065bc125240c806cf65a7d42872afd85ce4ca680c104d6ea0",
-      "validated_api": "1.255",
+      "size": 49877,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.3.0.zip",
+      "sha256": "ee0ccfa6a86452bf33a85324477e8979d4b11804a0838ad4c79840bb36268519",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.1.1",
         "0.2.0",
         "0.2.1",
         "0.2.2",
-        "0.2.3"
+        "0.2.3",
+        "0.2.4",
+        "0.3.0"
       ]
     },
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
@@ -504,10 +509,10 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2592007,
-      "url": "releases/nordic_ores/nordic_ores-0.12.1.zip",
-      "sha256": "255bd09a97579e8ec8b43a2200bde212edc89b8a8fc2de2283c443007c97ee30",
-      "validated_api": "1.255",
+      "size": 2723746,
+      "url": "releases/nordic_ores/nordic_ores-0.12.2.zip",
+      "sha256": "17b312c09d449667484af2622cb3cb6a441f7c792dfe190a8ac8c52e8cf12cc8",
+      "validated_api": "1.257",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -523,13 +528,14 @@
         "0.10.0",
         "0.11.0",
         "0.12.0",
-        "0.12.1"
+        "0.12.1",
+        "0.12.2"
       ]
     },
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Water wheels, windmills, hydro power, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.182",
       "requires": [
@@ -580,10 +586,10 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1701786,
-      "url": "releases/nordic_power/nordic_power-0.6.0.zip",
-      "sha256": "7c1ffbc6815965750b4040cf9ca85748fdbf587f82838219530d908626e584ed",
-      "validated_api": "1.255",
+      "size": 1709017,
+      "url": "releases/nordic_power/nordic_power-0.6.1.zip",
+      "sha256": "a778f08185a596a17d04d5fb66d108826cc9b41e98c9df08665da37b63edec8f",
+      "validated_api": "1.257",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -596,7 +602,8 @@
         "0.5.0",
         "0.5.1",
         "0.5.2",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {
@@ -629,7 +636,7 @@
       "size": 9538,
       "url": "releases/nordic_recipes/nordic_recipes-0.4.2.zip",
       "sha256": "237ad99f981536d427f5199fbe08aaa68c4ab2af0f29db817a5c9491dae999a6",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -664,7 +671,7 @@
       "size": 249955,
       "url": "releases/nordic_smithing/nordic_smithing-0.16.5.zip",
       "sha256": "712ef5d3d1ae305d37c3c04cc5cf7a09d52fcec1ece0367485c6730a93d92907",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -728,7 +735,7 @@
       "size": 154213,
       "url": "releases/nordic_survival/nordic_survival-0.3.2.zip",
       "sha256": "976862dcd2b2e41776142c2721c4d6ba0452663bfab275de059be5a58ef3e508",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -740,12 +747,13 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.10.2",
+      "version": "0.11.0",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
         "curves",
         "curve_tool",
+        "curve_tool_sneak_use",
         "curve_ride",
         "subgrids",
         "subgrid_paths",
@@ -784,10 +792,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 279722,
-      "url": "releases/nordic_trains/nordic_trains-0.10.2.zip",
-      "sha256": "e52151aca31977ce83777a16873c672723c3d72cd0b9e899fc1eccaa731e017b",
-      "validated_api": "1.255",
+      "size": 279924,
+      "url": "releases/nordic_trains/nordic_trains-0.11.0.zip",
+      "sha256": "7c31af8e35c095ea7ed94ae52b0d8700e1cd1547778968ea19ef78a72173ef82",
+      "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -806,7 +814,8 @@
         "0.9.5",
         "0.10.0",
         "0.10.1",
-        "0.10.2"
+        "0.10.2",
+        "0.11.0"
       ]
     },
     {
@@ -839,7 +848,7 @@
       "size": 126934,
       "url": "releases/nordic_villages/nordic_villages-0.7.5.zip",
       "sha256": "ddcec1652ffa3c9ab80cd0b9ee92fa45f64c20f25d9ff08b8e48c231304d9d05",
-      "validated_api": "1.255",
+      "validated_api": "1.257",
       "versions": [
         "0.1.7",
         "0.2.0",

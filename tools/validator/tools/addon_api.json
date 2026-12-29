@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 255
+  "minor": 257
  },
  "functions": {
   "register_animation": {
@@ -3806,6 +3806,7 @@
   "climate_wind",
   "clothing",
   "connected_hull",
+  "curve_tool_sneak_use",
   "effective_temperature",
   "formed_clip_states",
   "fx_screen_shapes",

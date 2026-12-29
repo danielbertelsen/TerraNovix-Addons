@@ -319,6 +319,7 @@ for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
 
 tnx.on("item_used", function(e)
   if not e.has_target then return end
+  local lift = e.item == M .. "track_layer" -- kommer bare ved snik + høyreklikk (`sneak_use` i rails.lua): fjern sporet
   local g = tnx.subgrids.get(e.frame or 0)
   if g then -- et klikk om bord har kjøretøyets egne celler: regn om til blokka under vogna i verdenen
     if g.mod ~= "nordic_trains" then return end
@@ -333,6 +334,8 @@ tnx.on("item_used", function(e)
     local car = C.near(x, y, z, 1.5)
     if car then return pick_up(e.player, car) end
     lift_track(e.player, x, y, z)
+  elseif lift then
+    lift_track(e.player, e.x + 0.5, e.y + 1, e.z + 0.5)
   end
 end)
 

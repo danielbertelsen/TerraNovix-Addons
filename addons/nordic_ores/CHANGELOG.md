@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.12.2
+
+- Ferdige teksturer i stedet for plassholderne.
+
 ## 0.12.1
 - Retter en feil i loggen fra kobberoksidasjonen. Regn og sludd gjør nå at kobberblokker oksiderer raskere, slik det var ment.
 

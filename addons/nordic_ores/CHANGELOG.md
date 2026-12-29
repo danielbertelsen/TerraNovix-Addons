@@ -1,5 +1,8 @@
 # Nordic Ores: endringer
 
+## 0.12.1
+- Retter en feil i loggen fra kobberoksidasjonen. Regn og sludd gjør nå at kobberblokker oksiderer raskere, slik det var ment.
+
 ## 0.12.0
 - **Malmfelt under grunnfjellet:** ni slags felt med 1 000 til 10 000 malm, hver med hovedmalm, bimalm og sjelden malm. Gull- og wolframfelt (med diamant, titan, uran og platina) ligger bare under fjell. Feltene blir tomme. Den geologiske skanneren viser felt innen 256 blokker.
 - **Boretårn i tre tiers** på aksling: borer 1 × 1, 2 × 2 eller 3 × 3 ned til grunnfjellet, setter borerør i hullet og henter så malm fra feltet. Tier 1 gir 1 malm per 4 s, tier 2 per 2 s og tier 3 per sekund.

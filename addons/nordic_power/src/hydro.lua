@@ -164,7 +164,7 @@ return function(blocks, block)
     -- A pipe that only changes its shape (penstock_cn ...) is still the same pipe.
     if ours(e.new) ~= ours(e.old) then for _, t in pairs(turbines) do t.ports = nil end end
     if e.new == SHAFT and e.old ~= SHAFT then tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = false }) end
-  end)
+  end, { blocks = { "nordic_power:*" } })
   tnx.on("multiblock_formed", function(e)
     if e.multiblock == TURBINE then tnx.machines.set_state(e.x, e.y, e.z, "still") end
   end)

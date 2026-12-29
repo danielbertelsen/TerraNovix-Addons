@@ -188,7 +188,7 @@ return function(blocks, block)
       set[key(e)] = nil
       tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = false })
     end
-  end)
+  end, { blocks = { "nordic_power:*" } })
   tnx.on("multiblock_formed", function(e)
     if ours[e.multiblock] then update({ x = e.x, y = e.y, z = e.z, frame = e.frame }, e.multiblock, e.orientation) end
   end)

@@ -76,7 +76,7 @@ tnx.on("block_changed", function(e)
   if not GATES[base] or suf ~= "" or (e.player or 0) <= 0 or GATES[U.split(e.old or "")] then return end
   local want = toward_player(e)
   if want and want ~= "" then tnx.world.set_block(e.x, e.y, e.z, base .. want) end
-end)
+end, { blocks = { "nordic_circuits:*" } })
 
 -- høyreklikk på forsinkeren: neste tid (0,2 0,4 0,6 0,8 1,0 s)
 tnx.on("block_used", function(e)

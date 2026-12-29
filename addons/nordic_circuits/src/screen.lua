@@ -121,7 +121,7 @@ tnx.on("block_changed", function(e)
     tnx.fx.remove(fx_id(key_of(e)))
     save()
   end
-end)
+end, { blocks = { "nordic_circuits:*" } })
 
 tnx.on("component_changed", function(e)
   local s = e.type == SCREEN and screens[key_of(e)]

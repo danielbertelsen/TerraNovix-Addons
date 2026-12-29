@@ -56,7 +56,7 @@ return function(blocks, block)
   end
 
   local function enable(e, on) tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = on }) end
-  tnx.on("block_changed", function(e) if e.new == BATTERY and e.old ~= BATTERY then enable(e, false) end end)
+  tnx.on("block_changed", function(e) if e.new == BATTERY and e.old ~= BATTERY then enable(e, false) end end, { blocks = { "nordic_power:*" } })
   tnx.on("multiblock_formed", function(e) if e.multiblock == BATTERY then enable(e, true) end end)
   tnx.on("multiblock_broken", function(e) if e.multiblock == BATTERY and e.reason == "changed" then enable(e, false) end end)
 end

@@ -1,5 +1,8 @@
 # Nordic Ores: endringer
 
+## 0.12.3
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.12.2
 
 - Ferdige teksturer i stedet for plassholderne.

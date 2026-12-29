@@ -130,7 +130,7 @@ tnx.on("block_changed", function(e)
   H.all[k] = { x = e.x, y = e.y, z = e.z, frame = e.frame or 0, name = "Havn " .. n }
   save()
   if (e.player or 0) > 0 then window(e.player, k) end
-end)
+end, { blocks = { "nordic_boats:*" } })
 
 tnx.on("block_used", function(e)
   local k = B.turned(e.block) == B.HARBOR and key(e)

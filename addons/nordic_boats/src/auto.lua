@@ -299,7 +299,7 @@ tnx.on("block_changed", function(e)
   plans[e.frame] = nil
   tnx.data.remove("auto:" .. e.frame)
   H.forget(e.frame)
-end)
+end, { blocks = { "nordic_boats:*" } })
 
 tnx.on("world_started", function()
   local n = 0

@@ -99,4 +99,4 @@ tnx.on("block_changed", function(e)
   if math.random() >= CHANCE or sky.winter() then return end
   tnx.items.drop(SWARM, 1, e.x + 0.5, e.y + 0.3, e.z + 0.5)
   tnx.players.message(e.player, TEXT .. "swarm_found")
-end)
+end, { player = true })

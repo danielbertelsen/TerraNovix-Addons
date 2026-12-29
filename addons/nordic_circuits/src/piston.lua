@@ -63,4 +63,4 @@ end)
 tnx.on("block_changed", function(e)
   local f, _, suf = U.facing(e.old or "", BASES)
   if f and not BASES[U.split(e.new or "")] then retract(e.x, e.y, e.z, f, suf) end
-end)
+end, { blocks = { "nordic_circuits:*" } })

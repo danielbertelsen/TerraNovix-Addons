@@ -118,7 +118,7 @@ tnx.on("block_changed", function(e)
     show(e.x, e.y, e.z)
     if (e.player or 0) > 0 then tnx.inventory.give(e.player, b.item, 1)
     else tnx.items.drop(b.item, 1, e.x + 0.5, e.y + 0.5, e.z + 0.5) end
-end)
+end, { blocks = { "nordic_ores:*" } })
 
 local elapsed, first = 0, true
 tnx.on("tick", function(e)

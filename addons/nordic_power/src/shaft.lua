@@ -119,12 +119,26 @@ local function scan_cell(cell)
   cell.scanned = scan.unloaded > 0 and now - rescan_after + 4 or now
 end
 
+-- Is there any track in the cells that the 5 x 5 x 5 box around the position touches?
+local function tracks_near(frame, x, y, z)
+  for cx = math.floor((x - 2) / cell_size), math.floor((x + 2) / cell_size) do
+    for cy = math.floor((y - 2) / cell_size), math.floor((y + 2) / cell_size) do
+      for cz = math.floor((z - 2) / cell_size), math.floor((z + 2) / cell_size) do
+        local cell = cells[cell_key(frame, cx, cy, cz)]
+        if cell and next(cell.tracks) then return true end
+      end
+    end
+  end
+  return false
+end
+
 local function note_block_change(e)
   local frame = e.frame or 0
   local cell = cells[cell_key(frame, math.floor(e.x / cell_size), math.floor(e.y / cell_size), math.floor(e.z / cell_size))]
   if not cell then return end
   local pos = { x = e.x, y = e.y, z = e.z, frame = frame, block = e.new }
   cell.tracks[key(pos)] = is_track(e.new) and pos or nil
+  if not tracks_near(frame, e.x, e.y, e.z) then return end -- an explosion comes here for every block it removes
   -- The shafts next to it have to look at their connections again.
   -- Cables look two blocks away (corners, rises), so everything within two steps is looked at again.
   for dx = -2, 2 do

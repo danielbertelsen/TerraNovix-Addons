@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.5.5
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.5.3
 - Sider i guideboka (punkt 624).
 

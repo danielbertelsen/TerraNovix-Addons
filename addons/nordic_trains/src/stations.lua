@@ -46,7 +46,7 @@ tnx.on("block_changed", function(e)
   if e.player == 0 then return end
   if not T.track(k) then C.say(e.player, "signal.none") end
   window(e.player, k)
-end)
+end, { blocks = { "nordic_trains:*" } })
 
 tnx.on("block_used", function(e)
   local k = e.block == B.STATION and (e.frame or 0) == 0 and key(e)

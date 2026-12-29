@@ -136,7 +136,7 @@ tnx.on("block_changed", function(e)
   docks[k] = KINDS[e.new] and { x = e.x, y = e.y, z = e.z, frame = e.frame or 0, block = e.new } or nil
   tnx.data.set(k, docks[k] and e.new or nil)
   start()
-end)
+end, { blocks = { "nordic_boats:*" } })
 
 tnx.on("world_started", function()
   for _, k in ipairs(tnx.data.keys()) do

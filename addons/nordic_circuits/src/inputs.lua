@@ -84,7 +84,7 @@ tnx.on("block_changed", function(e)
     tnx.signal.set(e.x, e.y, e.z, 15)
     tnx.timers.after(BUTTON_TIME[base:sub(#M + 1, -4)], "nc_button", { x = e.x, y = e.y, z = e.z })
   end
-end)
+end, { blocks = { "nordic_circuits:*" } })
 
 tnx.on("timer", function(e)
   if e.name ~= "nc_button" then return end

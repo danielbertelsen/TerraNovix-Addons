@@ -127,7 +127,7 @@ tnx.on("block_changed", function(event)
         pending[key(pos)] = pos
         tnx.data.set(journalKey, pending)
     end
-end)
+end, { blocks = { "nordic_building_blocks:*" } })
 
 local function unavailable(player, reason)
     tnx.players.message(player, "nordic_building_blocks.gate." .. reason)

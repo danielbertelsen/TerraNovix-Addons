@@ -14,7 +14,7 @@ Smale skinner med ekte kurver, og en gruvevogn du sitter i.
 2. Høyreklikk der sporet skal starte.
 3. Sikt, og høyreklikk der det skal slutte.
 
-Musehjulet endrer buradiusen. Slutter du midt på en skinne, får du en sporveksel. Skinnenøkkelen tar bort skinner.
+Musehjulet endrer buradiusen. Slutter du midt på en skinne, får du en sporveksel. Snik ({key:sneak}) og høyreklikk med skinneleggeren på en skinne for å ta den bort. Skinnenøkkelen virker også.
 
 {recipe nordic_minecarts:wrench}
 

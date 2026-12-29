@@ -14,7 +14,7 @@ Narrow rails with real curves, and a minecart you sit in.
 2. Right-click where the track starts.
 3. Aim, and right-click where it ends.
 
-The mouse wheel changes the radius. If you end in the middle of a rail, you get a switch. The rail wrench removes rails.
+The mouse wheel changes the radius. If you end in the middle of a rail, you get a switch. Sneak ({key:sneak}) and right-click a rail with the rail tool to remove it. The rail wrench works too.
 
 {recipe nordic_minecarts:wrench}
 

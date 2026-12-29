@@ -245,12 +245,25 @@ static void test_two_and_switch(const char *src) {
 	}
 }
 
+// Sneak + right click with the rail tool lifts the rail (`sneak_use`): the game then sends item_used for it.
+static void test_lift(const char *src) {
+	Game t(src);
+	CHECK(t.lay(0.5, 0.5, 20.5, 0.5));
+	CHECK(t.set->curve_ids().size() == 1);
+	ModValue e = xyz(10, 10, 0);
+	e.set("player", ModValue::integer(1)), e.set("item", ModValue::string("nordic_minecarts:rail_tool")), e.set("has_target", ModValue::boolean(true));
+	t.mm.dispatch("item_used", e);
+	t.run(0.2);
+	CHECK(t.set->curve_ids().empty() && t.errors.empty());
+}
+
 int main(int argc, char **argv) {
 	const char *src = argc > 1 ? argv[1] : "../src";
 	test_straight(src);
 	test_loop(src);
 	test_slope(src);
 	test_two_and_switch(src);
+	test_lift(src);
 	std::printf("minecarts_test: %s\n", failures ? "FEIL" : "ALT OK");
 	return failures ? 1 : 0;
 }

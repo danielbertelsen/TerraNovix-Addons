@@ -59,6 +59,7 @@
     },
     "mod": {
       "nordic_villages": {
+        "job": {"chief": "Chieftain", "priest": "Priest", "trader": "Trader", "farmer": "Farmer", "villager": "Villager", "miller": "Miller", "hunter": "Hunter", "weaver": "Weaver", "innkeeper": "Innkeeper", "smith": "Smith", "carpenter": "Carpenter", "baker": "Baker", "guard": "Guard"},
         "talk": {
           "chief": "Welcome to our village. The hall is open to anyone who comes in peace.",
           "priest": "Peace be with you, traveller. Do you need a light for the road?",
@@ -72,12 +73,12 @@
           "carpenter": "Straight timber and a sharp saw, that is all you need.",
           "baker": "Fresh from the oven! Careful, it is hot.",
           "sleeping": "{name} is fast asleep.",
-          "villager_0": "{name}: Fine weather for a walk round the square.",
-          "villager_1": "{name}: Our well has never run dry.",
-          "villager_2": "{name}: Follow the gravel road and you will reach the next village.",
-          "guard_0": "{name}: All is quiet. That is how I like it.",
-          "guard_1": "{name}: From the tower I can see the road both ways.",
-          "guard_2": "{name}: Stay near the light when it gets dark."
+          "villager_0": "Fine weather for a walk round the square.",
+          "villager_1": "Our well has never run dry.",
+          "villager_2": "Follow the gravel road and you will reach the next village.",
+          "guard_0": "All is quiet. That is how I like it.",
+          "guard_1": "From the tower I can see the road both ways.",
+          "guard_2": "Stay near the light when it gets dark."
         },
         "trade": {
           "sells": "Buy",

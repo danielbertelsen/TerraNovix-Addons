@@ -59,6 +59,7 @@
     },
     "mod": {
       "nordic_villages": {
+        "job": {"chief": "Høvding", "priest": "Prest", "trader": "Handelsmann", "farmer": "Bonde", "villager": "Bygdefolk", "miller": "Møller", "hunter": "Jeger", "weaver": "Vever", "innkeeper": "Vertshusholder", "smith": "Smed", "carpenter": "Snekker", "baker": "Baker", "guard": "Vakt"},
         "talk": {
           "chief": "Velkommen til bygda. Hallen står åpen for den som kommer i fred.",
           "priest": "Fred være med deg, reisende. Trenger du lys på veien?",
@@ -72,12 +73,12 @@
           "carpenter": "Rett ved og skarp sag, mer trengs ikke.",
           "baker": "Rett fra ovnen! Forsiktig, det er varmt.",
           "sleeping": "{name} sover tungt.",
-          "villager_0": "{name}: Fint vær til å gå en tur rundt torget.",
-          "villager_1": "{name}: Brønnen vår har aldri gått tørr.",
-          "villager_2": "{name}: Følg grusveien, så kommer du til neste landsby.",
-          "guard_0": "{name}: Alt er rolig. Slik liker jeg det.",
-          "guard_1": "{name}: Fra tårnet ser jeg veien i begge retninger.",
-          "guard_2": "{name}: Hold deg til lyset når det blir mørkt."
+          "villager_0": "Fint vær til å gå en tur rundt torget.",
+          "villager_1": "Brønnen vår har aldri gått tørr.",
+          "villager_2": "Følg grusveien, så kommer du til neste landsby.",
+          "guard_0": "Alt er rolig. Slik liker jeg det.",
+          "guard_1": "Fra tårnet ser jeg veien i begge retninger.",
+          "guard_2": "Hold deg til lyset når det blir mørkt."
         },
         "trade": {
           "sells": "Kjøp",

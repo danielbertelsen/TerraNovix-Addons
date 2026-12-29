@@ -21,6 +21,7 @@ local STARVE_APART = 30      -- ticks between two who leave because they starve 
 local SHOO = 60                -- looks someone who stood in the builder's way keeps away from the bed (two minutes)
 local UNHAPPY = 150           -- ticks under 25 in happiness before someone leaves (five minutes)
 local EAT_ANYWAY = 30         -- ticks on the way to a chest before they eat from where they stand
+local QUIET = 60               -- looks between two lines from someone a player stands by (two minutes)
 local LOST = 600              -- seconds stuck (in water, or never getting to the bed or the chest) before they are set in bed
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Ragnar", "Sigurd", "Steinar", "Torstein", "Trygve" },
@@ -145,6 +146,11 @@ local function drop(id)
   live[id] = nil
 end
 
+-- What a citizen says: what plagues them, what they miss, or a word for the time of day.
+local function line(l, worst)
+  return M .. (worst and "talk_" .. worst or l.lacking and "talk_missing" or l.state == "home" and "talk_night" or "talk_day")
+end
+
 -- One look at one citizen (`i`: where they stand in the list of the colony). `r` is the round, `k` what it knows of the colony.
 local function look(r, k, who, i)
   local c, night, away, orders, lacking = k.c, r.night, k.away, k.orders, k.lacking
@@ -254,6 +260,18 @@ local function look(r, k, who, i)
         l.label = text
         tnx.mobs.set_label(ref, { name = who.name, status = text ~= "" and M .. text or nil, color = worst and "#ff9a70" or nil })
       end
+      l.lacking = who.job == "builder" and lacking
+      -- a line in a bubble when a player comes close, and again now and then while something plagues them
+      local near = false
+      for _, p in ipairs(r.players) do
+        near = near or ((p.x - n.x) ^ 2 + (p.z - n.z) ^ 2 < 25 and math.abs(p.y - n.y) < 3)
+      end
+      l.quiet = math.max((l.quiet or 0) - pace, 0)
+      if tnx.mobs.say and near and not in_bed and l.quiet == 0 and (not l.near or worst or l.lacking) then
+        l.quiet = QUIET
+        tnx.mobs.say(ref, line(l, worst), { name = who.name })
+      end
+      l.near = near
     end
   end
 end
@@ -289,6 +307,7 @@ local function round()
   for _, p in ipairs(tnx.players.list()) do
     if (p.frame or 0) == 0 and p.x then players[#players + 1] = p end
   end
+  r.players = players
   for _, c in pairs(colony.all()) do
     local function step(f) -- a colony that is gone before its turn is left alone
       steps[#steps + 1] = function()
@@ -423,7 +442,11 @@ tnx.on("npc_used", function(e)
   for _, who in ipairs(c and c.people or {}) do
     if who.n == l.n then worst = needs.worst(who) end
   end
-  tnx.players.message(e.player, M .. (worst and "talk_" .. worst or l.state == "home" and "talk_night" or "talk_day"), { name = e.name })
+  if tnx.mobs.say then
+    tnx.mobs.say("npc:" .. e.id, line(l, worst), { name = e.name })
+  else
+    tnx.players.message(e.player, line(l, worst), { name = e.name })
+  end
 end)
 
 return Z

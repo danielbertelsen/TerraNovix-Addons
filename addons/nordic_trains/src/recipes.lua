@@ -7,7 +7,6 @@ local function r(id, ing, count)
 end
 r("track", { { "base:iron_ingot", 3 }, { "#base:planks", 2 }, { "base:gravel", 2 } }, 16)
 r("track_layer", { { "base:iron_ingot", 4 }, { M .. "track", 4 } })
-r("wrench", { { "base:iron_ingot", 4 }, { "base:stick", 1 } })
 r("switch_key", { { "base:iron_ingot", 2 }, { "base:stick", 2 } })
 r("frame_7", { { "base:iron_ingot", 12 }, { "#base:planks", 8 } })
 r("frame_11", { { "base:iron_ingot", 16 }, { "#base:planks", 12 } })

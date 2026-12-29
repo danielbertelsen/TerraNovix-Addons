@@ -24,7 +24,7 @@ The switch key picks straight ahead or the branch: press {key:place} by the swit
 {recipe nordic_trains:switch_key}
 
 ## Picking up track
-Hold the track layer, sneak ({key:sneak}) and press {key:place} on the track. The railway wrench works too. You get the rails back. Not while a wagon stands on it.
+Hold the track layer, sneak ({key:sneak}) and press {key:place} on the track. You get the rails back. Not while a wagon stands on it.
 
 ## Snow
 The train ploughs snow layers and snow blocks out of its way. Snow blocks you have built with close to the track disappear too.

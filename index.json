@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-29T11:08:17Z",
+  "generated": "2026-12-29T11:41:01Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -46,7 +46,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.15.6",
+      "version": "0.15.7",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -70,9 +70,9 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 1058212,
-      "url": "releases/nordic_biomes/nordic_biomes-0.15.6.zip",
-      "sha256": "341f5043d133ca29e59cc80bf35ffe909e554f58d30b3db28daf698d01539852",
+      "size": 1058206,
+      "url": "releases/nordic_biomes/nordic_biomes-0.15.7.zip",
+      "sha256": "fb651adbc8101d6740ec8e522f9fbbbc6a3514c86ddcb21654f7d8a87ff0665a",
       "validated_api": "1.255",
       "versions": [
         "0.3.7",
@@ -98,7 +98,8 @@
         "0.15.3",
         "0.15.4",
         "0.15.5",
-        "0.15.6"
+        "0.15.6",
+        "0.15.7"
       ]
     },
     {
@@ -267,7 +268,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.9.7",
+      "version": "0.9.6",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests, sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -298,9 +299,9 @@
         "data.store",
         "world.edit"
       ],
-      "size": 145014,
-      "url": "releases/nordic_colonies/nordic_colonies-0.9.7.zip",
-      "sha256": "39b219fd5e821950f1c4b72e514b704e5c13ffacf4c02b38c8c4e6dd88cd54ec",
+      "size": 144746,
+      "url": "releases/nordic_colonies/nordic_colonies-0.9.6.zip",
+      "sha256": "fc0bcbe467cd3e5feb6e417e3a9d5e51dc96d961fa9c379f7881a1615b1365ea",
       "validated_api": "1.255",
       "versions": [
         "0.1.0",
@@ -317,8 +318,7 @@
         "0.9.3",
         "0.9.4",
         "0.9.5",
-        "0.9.6",
-        "0.9.7"
+        "0.9.6"
       ]
     },
     {
@@ -450,7 +450,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
       "api": "1.206",
       "requires": [
@@ -473,9 +473,9 @@
         "players.move",
         "data.store"
       ],
-      "size": 49877,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.3.0.zip",
-      "sha256": "ee0ccfa6a86452bf33a85324477e8979d4b11804a0838ad4c79840bb36268519",
+      "size": 45138,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.4.0.zip",
+      "sha256": "28c65b412ebd288c0733c08f429e21e6da25f5312b3a9ea967f88649b96c08d1",
       "validated_api": "1.255",
       "versions": [
         "0.1.0",
@@ -485,7 +485,8 @@
         "0.2.2",
         "0.2.3",
         "0.2.4",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {
@@ -746,7 +747,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -791,9 +792,9 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 279924,
-      "url": "releases/nordic_trains/nordic_trains-0.11.0.zip",
-      "sha256": "7c31af8e35c095ea7ed94ae52b0d8700e1cd1547778968ea19ef78a72173ef82",
+      "size": 274525,
+      "url": "releases/nordic_trains/nordic_trains-0.12.0.zip",
+      "sha256": "df9db55172f65b43f1e46aa0035867c3ff5f6303a52c66d5d42a91302c61f93c",
       "validated_api": "1.255",
       "versions": [
         "0.1.0",
@@ -814,7 +815,8 @@
         "0.10.0",
         "0.10.1",
         "0.10.2",
-        "0.11.0"
+        "0.11.0",
+        "0.12.0"
       ]
     },
     {

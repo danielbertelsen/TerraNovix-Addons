@@ -15,8 +15,7 @@ order: 10
 - One stretch is at most 48 blocks and costs 1 rail per 2 blocks.
 
 ## Removing rails
-Hold the rail tool, sneak ({key:sneak}) and press {key:place} on the rail. The rail wrench works too. You get the rails back.
-{recipe nordic_minecarts:wrench}
+Hold the rail tool, sneak ({key:sneak}) and press {key:place} on the rail. You get the rails back.
 
 ## Switches
 Start or end a new track **in the middle of** a rail you already have, and you get a switch. Press {key:place} at the switch with the switch key to choose between straight and branch.

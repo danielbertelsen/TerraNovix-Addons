@@ -24,9 +24,8 @@ tnx.register_item({ id = M .. "rail_tool", stack = 1, category = C, color = RAIL
     radius = { min = 3, max = 32, default = 8 }, cost = { item = M .. "rail", per_block = 0.5 } } })
 -- Sporvekselnøkkel: bytter hvilken gren vogna tar i en sporveksel (se cart.lua).
 tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
--- Skrunøkkel: høyreklikk nær en skinne tar den bort og gir skinner tilbake. Skinneleggeren gjør det samme ved snik + høyreklikk
--- (`sneak_use`: bare da sender spillet item_used for den).
-tnx.register_item({ id = M .. "wrench", stack = 1, category = C, color = "#b08a50", texture = M .. "wrench" })
+-- Skinneleggeren fjerner også: snik + høyreklikk nær en skinne tar den bort og gir skinner tilbake (`sneak_use`: bare da sender
+-- spillet item_used for den).
 
 local function nearest_rail(x, y, z, range)
   local best, bd
@@ -39,7 +38,7 @@ local function nearest_rail(x, y, z, range)
 end
 
 tnx.on("item_used", function(e)
-  if (e.item ~= M .. "wrench" and e.item ~= M .. "rail_tool") or not e.has_target then return end
+  if e.item ~= M .. "rail_tool" or not e.has_target then return end
   local id = nearest_rail(e.x + 0.5, e.y + 1, e.z + 0.5, 2.5)
   if not id then return end
   local c = tnx.curves.get(id)

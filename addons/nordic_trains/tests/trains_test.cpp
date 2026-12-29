@@ -642,7 +642,7 @@ static void test_signals(const char *src) {
 	CHECK(t.speed(a) == 0 && near(t.g(a).pose.x + 5.5, 39.5, 0.4));
 	CHECK(t.hud["speed"].get_string("text") == "nordic_trains.hud.red" && lamp(-40, true) == std::string("red"));
 	t.stand(80, 11, 3);
-	t.use("wrench", 80, 0);
+	t.use("track_layer", 80, 0);
 	t.run(1);
 	for (int x = 70; x < 95; x++) for (int y = 11; y < 18; y++) for (int z = -3; z < 4; z++) {
 		std::string left;
@@ -940,17 +940,17 @@ static void test_drive(const char *src) {
 	CHECK(t.speed(loco) == 0);
 	t.click(wagon, 6, 1, 2, "coupler");
 	CHECK(t.told("nordic_trains.couple.off"));
-	t.click(wagon, 3, 1, 1, "deck", "wrench");
+	t.click(wagon, 3, 1, 1, "deck", "track_layer");
 	t.access->set_block({ 5, 2, 2, loco }, "base:stone");
 	t.run(1);
 	CHECK_MSG(t.cars().size() == 1 && t.set->subgrid_frames().size() == 3, std::to_string(t.set->subgrid_frames().size()) + all(t.said));
-	t.use("wrench", int(std::floor(t.g(loco).pose.x)), int(std::floor(t.g(loco).pose.z)));
+	t.use("track_layer", int(std::floor(t.g(loco).pose.x)), int(std::floor(t.g(loco).pose.z)));
 	CHECK(t.told("nordic_trains.car.not_empty"));
 	// A bogie that lost its wagon can be picked up.
 	t.set->decouple(loco, "nordic_trains", "b2");
-	t.click(loco, 5, 2, 2, "stone", "wrench");
+	t.click(loco, 5, 2, 2, "stone", "track_layer");
 	const size_t before = t.set->subgrid_frames().size();
-	t.click(bogies[1], 0, 0, 0, "bogie_wheel_l", "wrench");
+	t.click(bogies[1], 0, 0, 0, "bogie_wheel_l", "track_layer");
 	t.run(1);
 	CHECK_MSG(!t.fx.count("w" + std::to_string(bogies[1])), "effect of a bogie that is gone");
 	CHECK_MSG(before == 3 && t.set->subgrid_frames().size() == 2, std::to_string(before) + " " + std::to_string(t.set->subgrid_frames().size()));

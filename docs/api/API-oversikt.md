@@ -614,6 +614,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.mobs.steer(uid, x, z [, run [, seconds]])` (mobs.control)
 - `tnx.mobs.stand(uid [, seconds])` (mobs.control)
 - `tnx.mobs.kill(uid)` (mobs.control), og for ett dyr (API 1.105, «Dyr fra addons» i [[docs/Mobs|Mobs]]):
+- `tnx.mobs.say(target, text, args)` (mobs.control), kort replikk i en snakkeboble over hodet, punkt 732 ([[docs/Utseende-og-bygging|Utseende og bygging]])
 - `tnx.mobs.set_label(target, label)` (mobs.control), navn og status over hodet, punkt 607 ([[docs/Utseende-og-bygging|Utseende og bygging]])
 - `tnx.mobs.set_scale(uid, scale)`
 - `tnx.mobs.set_data(uid, key, value)`

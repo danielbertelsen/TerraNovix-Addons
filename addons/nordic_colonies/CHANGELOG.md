@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.8
+- **Snakkebobler (punkt 732):** en innbygger sier noe i en boble over hodet når du kommer nær eller høyreklikker: en hilsen, hva som plager dem, eller at materialer mangler. Krever en core med `mobs.say`; ellers kommer replikken i chatten ved høyreklikk.
+
 ## 0.9.7
 - **Innbyggere som står fast (punkt 724):** har noen stått i vann, eller vært på vei til senga eller en kiste uten å komme fram, i ti minutter til sammen, settes de i senga si.
 

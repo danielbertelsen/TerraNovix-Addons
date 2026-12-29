@@ -1,5 +1,9 @@
 # Nordic Villages: endringer
 
+## 0.7.5
+- **Navn over hodet (punkt 732):** beboerne viser navn og yrke.
+- **Snakkebobler:** de hilser i en boble når du kommer nær, og svarer i en boble når du høyreklikker. Krever en core med `mobs.say`; ellers kommer replikken i chatten.
+
 ## 0.7.4
 - Sider i guideboka (punkt 624).
 

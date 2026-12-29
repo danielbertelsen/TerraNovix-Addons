@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 255
+  "minor": 257
  },
  "functions": {
   "register_animation": {
@@ -2055,6 +2055,11 @@
    "run": true,
    "signature": "mobs.set_label(target, label)"
   },
+  "mobs.say": {
+   "register": false,
+   "run": true,
+   "signature": "mobs.say(target, text, args)"
+  },
   "register_loot_table": {
    "register": true,
    "run": false,
@@ -3812,6 +3817,7 @@
   "job_machine_stores",
   "key_item_context",
   "mob_labels",
+  "mob_say",
   "modify_block_heat",
   "nav_prefer",
   "nav_request",
@@ -3983,6 +3989,7 @@
   "mobs.push": "mobs.control",
   "mobs.set_look": "mobs.control",
   "mobs.set_label": "mobs.control",
+  "mobs.say": "mobs.control",
   "mobs.set_life": "mobs.control",
   "mobs.play_clip": "mobs.control",
   "mobs.stop_clip": "mobs.control",

@@ -8,6 +8,7 @@ local NEAR, FAR = 72, 104   -- blocks from a player: made within, taken away out
 local PER_VILLAGE, IN_WORLD = 24, 56
 local LOOK = 160            -- how far villages are looked for
 local BACK = 3              -- days before someone new moves in after a death
+local QUIET = 60            -- ticks of 2 seconds between two greetings from the same one
 
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Per", "Ragnar", "Sigurd", "Sindre", "Steinar", "Torstein", "Trygve", "Ulf", "Vidar" },
@@ -94,15 +95,47 @@ local function remember(ref, key, value, seconds)
   if value then tnx.memory.remember(ref, key, value, seconds) else tnx.memory.forget(ref, key) end
 end
 
+-- A line in a bubble over the head; in the chat on a game without bubbles.
+local function say(id, key, name, player)
+  if tnx.mobs.say then
+    tnx.mobs.say("npc:" .. id, key, { name = name })
+  elseif player then
+    tnx.players.message(player, key, { name = name })
+  end
+end
+
+local function greeting(id, job)
+  if trade.has(job) then return "mod.nordic_villages.talk." .. job end
+  return "mod.nordic_villages.talk." .. job .. "_" .. hash(id .. tnx.calendar.get().day) % 3
+end
+
+local function asleep(l) return l.state == "asleep" or l.state == "in_bed" or l.state == "turning" end
+
+-- A greeting when a player comes close to one who is up, at most every other minute.
+local function greet(id, l, n, players)
+  local near = false
+  for _, p in ipairs(players) do
+    near = near or ((p.x - n.x) ^ 2 + (p.z - n.z) ^ 2 < 16 and math.abs(p.y - n.y) < 3)
+  end
+  l.quiet = math.max((l.quiet or 0) - 1, 0)
+  if near and not l.near and l.quiet == 0 and not asleep(l) then
+    l.quiet = QUIET
+    say(id, greeting(id, l.who.job), l.name)
+  end
+  l.near = near
+end
+
 -- One who is there: sent where the hour says.
-local function step(id, l, hour, day)
+local function step(id, l, hour, day, players)
   local w, ref = l.who, "npc:" .. id
   local n = tnx.npcs.get(id)
   if not n or not n.alive or n.uid < 0 then return end
   if not l.ready then
     l.ready = true
     tnx.goals.assign(ref, P .. "life")
+    if tnx.mobs.set_label then tnx.mobs.set_label(ref, { name = l.name, status = "mod.nordic_villages.job." .. l.who.job }) end
   end
+  greet(id, l, n, players)
   local state, at, around = plan(w, hour, day)
   if state == "sleep" and not w.bed then state, around = "stroll", w.home end
   if state ~= "sleep" and (l.state == "asleep" or l.state == "in_bed" or l.state == "turning") then
@@ -187,7 +220,7 @@ local function tick()
       live[id] = nil
     else
       count = count + 1
-      step(id, l, now.hour + (now.minute or 0) / 60, now.day)
+      step(id, l, now.hour + (now.minute or 0) / 60, now.day, players)
     end
   end
   for _, p in ipairs(players) do
@@ -218,16 +251,15 @@ end)
 tnx.on("npc_used", function(e)
   local l = live[e.id]
   if not l then return end
-  if l.state == "asleep" or l.state == "in_bed" or l.state == "turning" then
+  if asleep(l) then
     tnx.players.message(e.player, "mod.nordic_villages.talk.sleeping", { name = l.name })
     return
   end
   tnx.memory.remember("npc:" .. e.id, STILL, true, 8)
   tnx.mobs.play_clip(e.uid, "wave")
   local job = l.who.job
-  if trade.has(job) then
-    trade.open(e.player, e.id, l.name, job, "mod.nordic_villages.talk." .. job)
-  else
-    tnx.players.message(e.player, "mod.nordic_villages.talk." .. job .. "_" .. hash(e.id .. tnx.calendar.get().day) % 3, { name = l.name })
-  end
+  local key = greeting(e.id, job)
+  l.quiet = QUIET
+  say(e.id, key, l.name, not trade.has(job) and e.player or nil)
+  if trade.has(job) then trade.open(e.player, e.id, l.name, job, key) end
 end)

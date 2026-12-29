@@ -1,5 +1,8 @@
 # Nordic Minecarts
 
+## 0.4.0
+- **Skinnenøkkelen er fjernet.** Ta bort skinner med snik + høyreklikk med skinneleggeren.
+
 ## 0.3.0
 - **Guideboka** (tast P): egne sider om skinner, sporveksler og kjøring, på norsk og engelsk.
 - **Skinneleggeren fjerner også skinner:** snik + høyreklikk på skinnen, og du får skinnene tilbake. Skinnenøkkelen virker som før.

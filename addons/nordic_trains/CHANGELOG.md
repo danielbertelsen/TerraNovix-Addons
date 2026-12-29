@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.12.0
+- **Jernbanenøkkelen er fjernet.** Skinneleggeren gjør alt den gjorde: snik + høyreklikk tar opp spor, tomme vogner og løse boggier.
+
 ## 0.11.0
 - **Guideboka** (tast P): oppdatert for skinneleggeren og kurvene, på norsk og engelsk.
 - **Skinneleggeren fjerner også spor:** snik + høyreklikk på sporet, og du får skinnene tilbake. Jernbanenøkkelen virker som før.

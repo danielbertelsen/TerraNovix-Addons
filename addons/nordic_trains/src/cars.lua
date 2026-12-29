@@ -319,23 +319,22 @@ for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
 
 tnx.on("item_used", function(e)
   if not e.has_target then return end
-  local lift = e.item == M .. "track_layer" -- kommer bare ved snik + høyreklikk (`sneak_use` i rails.lua): fjern sporet
+  -- Skinneleggeren tar opp: fra bakken kommer item_used bare ved snik + høyreklikk (`sneak_use` i rails.lua), om bord ved hvert klikk.
+  local lift = e.item == M .. "track_layer"
   local g = tnx.subgrids.get(e.frame or 0)
   if g then -- et klikk om bord har kjøretøyets egne celler: regn om til blokka under vogna i verdenen
     if g.mod ~= "nordic_trains" then return end
-    if g.tag == BOGIE and e.item == M .. "wrench" and not C.links(e.frame).top.other then return remove_grid(e.frame) end -- en løs boggi
+    if g.tag == BOGIE and lift and not C.links(e.frame).top.other then return remove_grid(e.frame) end -- en løs boggi
     local p = tnx.subgrids.to_world(e.frame, e.x + 0.5, e.y, e.z + 0.5)
     e.x, e.y, e.z = p.x - 0.5, p.y - 1, p.z - 0.5
   end
   if LENGTH_OF[e.item] then return place_car(e, LENGTH_OF[e.item]) end
   if e.item == M .. "drive_bogie" then return fit_drive(e) end
-  if e.item == M .. "wrench" then
+  if lift then
     local x, y, z = e.x + 0.5, e.y + 1, e.z + 0.5
     local car = C.near(x, y, z, 1.5)
     if car then return pick_up(e.player, car) end
     lift_track(e.player, x, y, z)
-  elseif lift then
-    lift_track(e.player, e.x + 0.5, e.y + 1, e.z + 0.5)
   end
 end)
 

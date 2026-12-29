@@ -24,7 +24,7 @@ Med sporvekselnøkkelen velger du rett fram eller avgrening: trykk {key:place} v
 {recipe nordic_trains:switch_key}
 
 ## Ta opp spor
-Trykk {key:place} på sporet med jernbanenøkkelen. Du får skinnene tilbake. Det går ikke mens en vogn står på sporet.
+Hold skinneleggeren, snik ({key:sneak}) og trykk {key:place} på sporet. Jernbanenøkkelen virker også. Du får skinnene tilbake. Det går ikke mens en vogn står på sporet.
 
 ## Snø
 Toget brøyter selv bort snølag og snøblokker foran seg. Snøblokker du har bygd med nær sporet, forsvinner også.

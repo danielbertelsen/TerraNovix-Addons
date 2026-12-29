@@ -245,6 +245,11 @@ static void test_loop(const char *src) {
 	CHECK(t.lay(50.5, 64.5, 0.5, 64.5));
 	CHECK(t.lay(0.5, 64.5, 0.5, 0.5));
 	CHECK_MSG(t.set->curve_ids().size() == 4, all(t.said));
+	// Sneak + right click with the track layer lifts the track (`sneak_use`): the game then sends item_used for it.
+	CHECK(t.lay(0.5, 30.5, 40.5, 30.5));
+	t.stand(20, 11, 30);
+	t.use("track_layer", 20, 30);
+	CHECK_MSG(t.set->curve_ids().size() == 4, std::to_string(t.set->curve_ids().size()) + all(t.said));
 	t.stand(40, 11, 3);
 	t.use("frame_15", 45, 1);
 	t.use("frame_15", 29, 1);

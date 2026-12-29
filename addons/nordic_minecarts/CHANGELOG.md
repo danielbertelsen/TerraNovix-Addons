@@ -1,6 +1,7 @@
 # Nordic Minecarts
 
 ## 0.3.0
+- **Guideboka** (tast P): egne sider om skinner, sporveksler og kjøring, på norsk og engelsk.
 - **Skinneleggeren fjerner også skinner:** snik + høyreklikk på skinnen, og du får skinnene tilbake. Skinnenøkkelen virker som før.
 - Krever en ny core (`curve_tool_sneak_use`).
 

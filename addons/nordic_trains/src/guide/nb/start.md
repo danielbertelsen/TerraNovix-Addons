@@ -21,5 +21,5 @@ Du trenger et stykke spor, et understell, en drivboggi, et førersete og brensel
 8. **Kjør.** Trykk {key:place} på førersetet. {key:move_forward} gir mer pådrag, {key:move_back} mindre, {key:jump} bremser og {key:sneak} reiser deg.
 
 ## Nyttig å ha
-Med jernbanenøkkelen tar du opp spor og tomme vogner.
+Spor tar du opp med skinneleggeren: snik ({key:sneak}) og trykk {key:place} på sporet. Med jernbanenøkkelen tar du opp spor og tomme vogner.
 {recipe nordic_trains:wrench}

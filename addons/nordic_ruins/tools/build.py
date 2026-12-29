@@ -372,13 +372,13 @@ def mound(i):  # a burial mound with a chamber
     rad = (5, 6, 7)[i]
     h = House("mound_%d" % i)
     for y in range(0, 5):
-        disc(h, rad - y - (y > 0), y, "dirt" if y < 2 else "moss")
+        disc(h, rad - (0, 0, 1, 2, 3)[y], y, "dirt" if y < 2 else "moss")
     for x in range(-2, 3):
         for z in range(-2, 2):
             edge = abs(x) == 2 or z == -2
             for y in (1, 2):
                 h.put(x, y, z, "cobble" if edge else AIR)
-            h.put(x, 0, z, "cobble"), h.put(x, 3, z, "stone_bricks")
+            h.put(x, 0, z, "cobble"), h.put(x, 3, z, "moss")
     for z in range(1, rad + 1):  # the way in, half fallen
         h.put(0, 1, z, AIR), h.put(0, 2, z, AIR)
         for x in (-1, 1):

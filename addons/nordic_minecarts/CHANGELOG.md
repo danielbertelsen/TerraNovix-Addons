@@ -1,5 +1,14 @@
 # Nordic Minecarts
 
+## 0.3.0
+- **Guideboka** (tast P): egne sider om skinner, sporveksler og kjøring, på norsk og engelsk.
+- **Skinneleggeren fjerner også skinner:** snik + høyreklikk på skinnen, og du får skinnene tilbake. Skinnenøkkelen virker som før.
+- Krever en ny core (`curve_tool_sneak_use`).
+
+## 0.2.4
+- Vogna går jevnt over skinneskjøtene (punkt 735). Før bremset den nesten til stopp i hver skjøt, fordi hver skinne var en egen bane. Nå settes skinnene foran sammen til én rute, og vogna bremser bare der sporet tar slutt.
+- Vogna snur ikke lenger om der to skinner er lagt hver sin vei.
+
 ## 0.2.3
 - **Ny tekstur:** ikonet for sporvekselnøkkelen.
 

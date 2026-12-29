@@ -1,5 +1,10 @@
 # Nordic Trains
 
+## 0.11.0
+- **Guideboka** (tast P): oppdatert for skinneleggeren og kurvene, på norsk og engelsk.
+- **Skinneleggeren fjerner også spor:** snik + høyreklikk på sporet, og du får skinnene tilbake. Jernbanenøkkelen virker som før.
+- Krever en ny core (`curve_tool_sneak_use`).
+
 ## 0.10.2
 - **Ny tekstur:** baksiden av lyssignalet.
 

@@ -3,6 +3,7 @@
 local M = "nordic_minecarts:"
 local C = M .. "rails"
 local RAIL = "#9aa0a8"
+local R = {}
 local TIE = "#5e4630"
 
 tnx.register_curve_profile({
@@ -19,11 +20,12 @@ tnx.register_item({ id = M .. "rail", stack = 64, category = C, color = RAIL, te
 -- Skinnelegger: høyreklikk start, sikt, høyreklikk slutt; endene legges midt i blokka, musehjulet endrer buradius, og en
 -- ende på midten av en skinne lager en sporveksel (core 0.81, punkt 523). 1 skinne per 2 blokker. Banen (path) følger med til vogna.
 tnx.register_item({ id = M .. "rail_tool", stack = 1, category = C, color = RAIL, texture = M .. "rail_tool",
-  curve_tool = { profile = M .. "rail", max_length = 48, path = true, center = true, split = true,
+  curve_tool = { profile = M .. "rail", max_length = 48, path = true, center = true, split = true, sneak_use = true,
     radius = { min = 3, max = 32, default = 8 }, cost = { item = M .. "rail", per_block = 0.5 } } })
 -- Sporvekselnøkkel: bytter hvilken gren vogna tar i en sporveksel (se cart.lua).
 tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
--- Skrunøkkel: høyreklikk nær en skinne tar den bort og gir skinner tilbake.
+-- Skrunøkkel: høyreklikk nær en skinne tar den bort og gir skinner tilbake. Skinneleggeren gjør det samme ved snik + høyreklikk
+-- (`sneak_use`: bare da sender spillet item_used for den).
 tnx.register_item({ id = M .. "wrench", stack = 1, category = C, color = "#b08a50", texture = M .. "wrench" })
 
 local function nearest_rail(x, y, z, range)
@@ -37,12 +39,14 @@ local function nearest_rail(x, y, z, range)
 end
 
 tnx.on("item_used", function(e)
-  if e.item ~= M .. "wrench" or not e.has_target then return end
+  if (e.item ~= M .. "wrench" and e.item ~= M .. "rail_tool") or not e.has_target then return end
   local id = nearest_rail(e.x + 0.5, e.y + 1, e.z + 0.5, 2.5)
   if not id then return end
   local c = tnx.curves.get(id)
   tnx.curves.remove(id)
+  if R.changed then R.changed() end
   if c and c.length then tnx.inventory.give(e.player, M .. "rail", math.ceil(c.length * 0.5)) end
 end)
 
-return { nearest_rail = nearest_rail }
+R.nearest_rail = nearest_rail
+return R

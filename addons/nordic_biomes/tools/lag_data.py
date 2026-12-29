@@ -604,7 +604,7 @@ PLANTS = {
     "oak_grove": [("wood_anemone", 16), ("lily_of_the_valley", 6), ("porcini", 3), ("chanterelle", 3), ("fly_agaric", 1)],
     "pine_heath": [("chanterelle", 4), ("porcini", 4), ("fly_agaric", 2), ("thistle", 1)],
     "bilberry_spruce_forest": [("chanterelle", 5), ("porcini", 4), ("fly_agaric", 3), ("lily_of_the_valley", 3), ("wood_anemone", 6)],
-    "bog": [("marsh_marigold", 14), ("cotton_grass", 22), ("rosebay_willowherb", 3)],
+    "bog": [("marsh_marigold", 7), ("cotton_grass", 11), ("rosebay_willowherb", 2)],
     "vidda": [("cotton_grass", 3), ("yarrow", 2)],
 }
 TREEUSE = {

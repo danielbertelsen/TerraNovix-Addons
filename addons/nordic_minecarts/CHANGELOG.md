@@ -1,5 +1,9 @@
 # Nordic Minecarts
 
+## 0.2.4
+- Vogna går jevnt over skinneskjøtene (punkt 735). Før bremset den nesten til stopp i hver skjøt, fordi hver skinne var en egen bane. Nå settes skinnene foran sammen til én rute, og vogna bremser bare der sporet tar slutt.
+- Vogna snur ikke lenger om der to skinner er lagt hver sin vei.
+
 ## 0.2.3
 - **Ny tekstur:** ikonet for sporvekselnøkkelen.
 

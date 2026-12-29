@@ -7,10 +7,10 @@ Sporet er 3 blokker bredt. Vognene er 5 brede og trenger 6 blokker i høyden, s�
 
 ## Legge spor
 - Trykk {key:place} der sporet starter, sikt, og trykk {key:place} igjen. Forhåndsvisningen viser lengde og pris.
-- **Rull musehjulet** mens du sikter for å endre radiusen i svingen (24 til 160, vanligvis 32).
+- Svingen følger det du sikter på (radius 24 til 160 blokker).
 - Start på enden av et spor for å fortsette det.
 - **Rød forhåndsvisning** betyr at noe står i veien, at sporet er for langt, at svingen ikke får plass, eller at du mangler skinner.
-- {key:sneak} + {key:place} avbryter.
+- {key:sneak} + {key:place} avbryter (sikter du på et spor, fjernes det også, se «Ta opp spor»).
 - Ett trekk kan være høyst 128 blokker og koster 1 skinne per 2 blokker.
 - Sporet kan stige høyst 1 blokk per 10.
 
@@ -24,7 +24,7 @@ Med sporvekselnøkkelen velger du rett fram eller avgrening: trykk {key:place} v
 {recipe nordic_trains:switch_key}
 
 ## Ta opp spor
-Trykk {key:place} på sporet med jernbanenøkkelen. Du får skinnene tilbake. Det går ikke mens en vogn står på sporet.
+Hold skinneleggeren, snik ({key:sneak}) og trykk {key:place} på sporet. Jernbanenøkkelen virker også. Du får skinnene tilbake. Det går ikke mens en vogn står på sporet.
 
 ## Snø
 Toget brøyter selv bort snølag og snøblokker foran seg. Snøblokker du har bygd med nær sporet, forsvinner også.

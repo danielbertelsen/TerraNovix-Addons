@@ -21,5 +21,5 @@ You need a piece of track, a wagon frame, a drive bogie, a driver's seat and fue
 8. **Drive.** Press {key:place} on the driver's seat. {key:move_forward} gives more throttle, {key:move_back} less, {key:jump} brakes and {key:sneak} stands up.
 
 ## Good to have
-The railway wrench picks up track and empty wagons.
+To pick up track with the track layer, sneak ({key:sneak}) and press {key:place} on it. The railway wrench picks up track and empty wagons.
 {recipe nordic_trains:wrench}

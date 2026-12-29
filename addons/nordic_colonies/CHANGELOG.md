@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.9.7
+- **Innbyggere som står fast (punkt 724):** har noen stått i vann, eller vært på vei til senga eller en kiste uten å komme fram, i ti minutter til sammen, settes de i senga si.
+
 ## 0.9.6
 - **Jevnere server i store byer (punkt 669):** innbyggerne gjennomgås noen få om gangen i stedet for alle på én gang.
 - Har koloniene til sammen over 50 innbyggere, ses hver innbygger på hvert fjerde sekund i stedet for hvert annet. Behov, sult og vakter går like fort som før, men det kan gå et par sekunder lenger før en innbygger reagerer.

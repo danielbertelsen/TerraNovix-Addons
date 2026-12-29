@@ -44,7 +44,6 @@ tex("blocks", "driver_seat", (60, 74, 92, 255), lambda d: d.rectangle([3, 3, 12,
 tex("items", "track", KLAR, lambda d: ([d.rectangle([1, y, 14, y + 1], fill=TRE) for y in (2, 7, 12)], d.rectangle([3, 0, 4, 15], fill=STAAL), d.rectangle([11, 0, 12, 15], fill=STAAL)))
 tex("items", "track_layer", KLAR, lambda d: (d.rectangle([2, 6, 13, 9], fill=STAAL), d.rectangle([3, 10, 4, 14], fill=TRE), d.rectangle([11, 10, 12, 14], fill=TRE), d.rectangle([6, 2, 9, 5], fill=GUL)))
 tex("items", "switch_key", KLAR, lambda d: (d.rectangle([7, 4, 8, 14], fill=GUL), d.ellipse([4, 0, 11, 6], outline=GUL)))
-tex("items", "wrench", KLAR, lambda d: (d.line([4, 14, 10, 5], fill=STAAL, width=3), d.arc([7, 0, 14, 7], 20, 280, fill=STAAL, width=2)))
 tex("items", "frame_7", KLAR, vogn((3, 9)))
 tex("items", "frame_11", KLAR, vogn((1, 11)))
 tex("items", "frame_15", KLAR, vogn((0, 4, 8, 12)))

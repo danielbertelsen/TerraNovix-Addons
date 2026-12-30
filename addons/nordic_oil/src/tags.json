@@ -1,5 +1,8 @@
 {
   "tags": {
+    "tnx:road": [
+      "nordic_oil:asphalt"
+    ],
     "nordic_machines:rubber": [
       "nordic_oil:rubber"
     ],

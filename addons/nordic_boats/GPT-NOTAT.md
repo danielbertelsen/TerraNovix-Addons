@@ -45,7 +45,7 @@
 - `S.docked[id]` er en båt computeren har lagt til kai: `S.moored` i `ropes.lua` svarer ja, så den holdes stille og slås av som kropp.
 - Kjernen lar en båt stå til alle chunkene boksen er i, er lastet (punkt 650). `hold` i `auto.lua` må derfor dekke hele båten.
 - `SIDE` i `auto.lua` er sterk med vilje: med 0,8 kom ikke en motorbåt med seks steinblokker fra kai i strøm.
-- En addon har 256 nøkler i `tnx.data`: hver vei og hver kaiblokk bruker én.
+- En addon har 4096 nøkler og 1 MiB i `tnx.data`: hver vei og hver kaiblokk bruker én.
 - Språkfilene har tekstene under `strings`. En nøkkel utenfor vises som nøkkel uten at noe feiler.
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
 

@@ -4,7 +4,7 @@
   "mobs": [
     {
       "id": "base:chicken",
-      "model": {"id": "base:chicken", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
+      "model": {"id": "base:chicken", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "death": "Death"}},
       "type": "passive",
       "health": 4,
       "width": 0.4,
@@ -55,7 +55,7 @@
     },
     {
       "id": "base:cow",
-      "model": {"id": "base:cow", "scale": 1, "walk_speed": 1.6, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
+      "model": {"id": "base:cow", "scale": 1, "walk_speed": 1.6, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "death": "Death"}},
       "type": "passive",
       "color_variation": {"value": 0.14, "hue": 0.015},
       "health": 10,
@@ -117,7 +117,7 @@
     },
     {
       "id": "base:pig",
-      "model": {"id": "base:pig", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
+      "model": {"id": "base:pig", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "death": "Death"}},
       "type": "passive",
       "health": 10,
       "width": 0.9,
@@ -168,7 +168,7 @@
     },
     {
       "id": "base:sheep",
-      "model": {"id": "base:sheep", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit"}},
+      "model": {"id": "base:sheep", "scale": 1, "walk_speed": 1.5, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "death": "Death"}},
       "type": "passive",
       "color_variation": {"value": 0.14, "hue": 0.015},
       "health": 8,
@@ -230,7 +230,7 @@
     },
     {
       "id": "base:bear",
-      "model": {"id": "base:bear", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Swipe"}},
+      "model": {"id": "base:bear", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Attack", "death": "Death"}},
       "type": "hostile",
       "health": 30,
       "width": 1.1,
@@ -296,7 +296,7 @@
     },
     {
       "id": "base:shark",
-      "model": {"id": "base:shark", "scale": 1, "walk_speed": 2.2, "animations": {"idle": "Idle", "swim": "Swim", "walk": "Swim", "run": "Swim", "hurt": "Hit", "attack": "Bite"}},
+      "model": {"id": "base:shark", "scale": 1, "walk_speed": 2.2, "animations": {"idle": "Idle", "swim": "Swim", "walk": "Swim", "run": "Swim", "hurt": "Hit", "attack": "Attack", "death": "Death"}},
       "type": "hostile",
       "water": true,
       "health": 24,
@@ -358,7 +358,7 @@
     },
     {
       "id": "base:badger",
-      "model": {"id": "base:badger", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Bite"}},
+      "model": {"id": "base:badger", "scale": 1, "walk_speed": 1.8, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Attack", "death": "Death"}},
       "type": "hostile",
       "health": 12,
       "width": 0.6,
@@ -414,7 +414,7 @@
     },
     {
       "id": "base:moose",
-      "model": {"id": "base:moose", "scale": 1, "walk_speed": 1.9, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Charge"}},
+      "model": {"id": "base:moose", "scale": 1, "walk_speed": 1.9, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Attack", "death": "Death"}},
       "type": "hostile",
       "health": 28,
       "width": 1.1,

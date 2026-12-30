@@ -1002,7 +1002,8 @@ static void test_order(const char *src) {
 	for (int i = 0; i < 8; i++) CHECK(ids() == first); // Lua seeds pairs() anew for every load
 }
 
-// Three trains with two exhaust pipes per wagon fill all 32 effects. Changing which train runs must not go over the limit: a
+// Three trains with two exhaust pipes per wagon: all 24 bogies and the pipes of both running trains get effects, past the old 32
+// (core 819). Changing which train runs must not go over the limit (128): a
 // refused fx.set is a Lua error, and after 25 of them the whole addon is switched off (no more wagons can be set out).
 static void test_effect_limit(const char *src) {
 	Game t(src);
@@ -1029,7 +1030,7 @@ static void test_effect_limit(const char *src) {
 		t.leave(heads[round], 8);
 		t.run(1);
 	}
-	// Two drivers: the second train may come first in the addon's list, so the pipes that smoke change while all 32 are used.
+	// Two drivers: the second train may come first in the addon's list, so the pipes that smoke change while the bogies keep theirs.
 	for (auto [first, second] : { std::pair{ 2, 0 }, { 0, 1 }, { 1, 2 }, { 0, 2 } }) {
 		t.who = 1, t.seat(heads[first], 8);
 		t.run(1.5);
@@ -1039,7 +1040,7 @@ static void test_effect_limit(const char *src) {
 		t.leave(heads[first], 8), t.leave(heads[second], 8);
 		t.run(1);
 	}
-	CHECK_MSG(most == 32, std::to_string(most));
+	CHECK_MSG(most == 40, std::to_string(most));
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 

@@ -20,6 +20,7 @@ Bygg verdenen på nytt når core eller addonene har endret seg mye; skal to core
 |---|---|---|
 | `by` | En koloni med 100 innbyggere på flat mark: 10 arbeidsbygg, boliger rundt, vakter, bønder, bud, gruvearbeidere | `--innbyggere` (bygg) |
 | `levendeby` | Samme by i en generert verden (seed 5, slette med trær): innbyggerne spredt i gatene, fire hus bygges samtidig (ferdige etter ca. to minutter, så slutten av målingen er uten bygging), noen er sultne og går til kistene, og nye blir sultne hele veien | `--innbyggere` (bygg) |
+| `alt` | Alle addons samtidig med mye last (punkt 771): `levendeby` med `--innbyggere 200`, og rundt den 4 tog, 4 båter, strømnett med 360 forbrukere, 4 vannhjul, 8 PLS-er og 40 dyr. Måles med `deler.py` | `--innbyggere` (bygg) |
 | `spill` | Vanlig spill i samme verden: tre hus, vannhjul, et lite strømnett, 2 PLS-er, ett tog, én motorbåt og 30–35 dyr | |
 | `server` | Naturlig verden (seed 3), dedikert server, en spiller i hver av landsbyene (én tegner og måler, resten er uten tegning) | `--landsbyer` (kjør) |
 | `sp` | Byen med 60 innbyggere, 3 tog mellom stasjoner, strømnett med 160 forbrukere, 2 vannhjul, 4 PLS-er | |
@@ -28,6 +29,20 @@ Bygg verdenen på nytt når core eller addonene har endret seg mye; skal to core
 Hver kjøring venter til lasting er ferdig (60 s til), snur seg i ett minutt og flyr en sirkel i ett minutt. `ut/<scene>-<tid>.json` har:
 FPS, 1 % lav, p99, verste bilde, core/GDScript/Lua per bilde (klient og server), hakkloggen, `/simstats` fra serveren og
 feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en rask prøve.
+
+## Hva bildetiden går til (`deler.py`)
+
+`bench.py` sier hvor rask scenen er, `deler.py` sier hvorfor. Den kjører `alt` i deler (navnene: `--vis`), hver til sin mappe med `resultat.json`, bilder og logger:
+
+- **A** hver effekt av for seg fra faste kameraer (A1 byen, A2 innsjø, A3 land og synsvidde, A4 nivået Lav på det svake skjermkortet)
+- **B** tid per tegnepass på skjermkortet og i tegningen på CPU-en (`pass_gpu_ms`, `pass_cpu_ms`)
+- **C** stå i byen og fly ut av den: én linje per bilde i en CSV (hovedtråden delt i core, GDScript og Lua, tegning, nye skjermkortprogrammer). `_skript` har tid per skript og er litt tregere. C4 er flyturen der punkt 758 hakket
+- **D** hver figur vist for første og andre gang, og store eksplosjoner
+
+```
+python tools/benchmark/bench.py bygg alt --innbyggere 200 --core C:\TerraNovix
+python tools/benchmark/deler.py --core C:\TerraNovix --ut C:\maalt --bare A1 B1
+```
 
 `by` er den gamle scenen på flat mark og er uendret, så tallene under kan sammenlignes. `levendeby` har sine egne tall og kan
 ikke sammenlignes med `by`: terrenget er et annet, folk er spredt og det bygges. Colonies samler alle ved rådhuset, så

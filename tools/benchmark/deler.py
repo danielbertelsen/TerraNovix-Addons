@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Hva bildetiden går til (punkt 771): scenen «alt» (alle addons, mye last), hver effekt av for seg, tegnepassene og flyturer.
+    python tools/benchmark/bench.py bygg alt --innbyggere 200 --core <TerraNovix>
+    python tools/benchmark/deler.py --core <TerraNovix> --ut <mappe> [--bare A1 C1] [--vis]
+Verdenen er den samme når hver del starter. En del som har resultat.json fra før, hoppes over, så kjøringen kan fortsettes."""
+import argparse
+import json
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+import bench
+import scener
+
+HD, FULL_HD, UHD = [1600, 900], [1920, 1080], [3840, 2160]
+AMD = ["--gpu-index", "1"]
+G = scener.GROUND
+
+SHADER = {"soft_clouds": True, "mountain_shadows": True, "sun_rays": True, "water_land_reflections": True}  # av som standard
+OFF = {"shadows": 0, "ssao": False, "glow": False, "color_grading": False, "antialiasing": 0, "sun_rays": False, "mountain_shadows": False,
+       "water_reflections": False, "water_land_reflections": False, "water_quality": 0, "soft_clouds": False, "clouds": False,
+       "normal_maps": False, "foliage_sway": False}
+EFFECTS = [{"name": "grunn"}] + [{"name": "uten_" + k, "set": {k: v}} for k, v in OFF.items()] + [
+    {"name": "vann_normal", "set": {"water_quality": 1}}, {"name": "skygge_lav", "set": {"shadow_quality": 0}},
+    {"name": "skygge_hoy", "set": {"shadow_quality": 2}}, {"name": "skala_75", "set": {"render_scale": 75}},
+    {"name": "standard", "set": {k: False for k in SHADER}}, {"name": "alt_av", "set": OFF}, {"name": "uten_3d", "no_3d": True}]
+# Endrer hva som er lastet eller meshet, så hver av dem venter på ro
+LAND = [{"name": n, "set": s, "reload": True} for n, s in [
+    ("grunn", {}), ("syn_8", {"view_distance": 8}), ("syn_24", {"view_distance": 24}), ("uten_fjernland", {"far_land": 0}),
+    ("fjernland_lav", {"far_detail": -1}), ("fjernland_hoy", {"far_detail": 1}), ("uten_gress", {"grass_detail": 0}),
+    ("gress_langt", {"grass_detail": 2}), ("uten_busker_i_lov", {"leaves": 0}), ("uten_ao", {"ambient_occlusion": False}),
+    ("uten_avrunding", {"rounded": False}), ("uten_sammenslaing", {"lod_merge": False}), ("figurer_lav", {"mob_detail": 0})]]
+# Lav (AMD): én ting PÅ om gangen, så vi ser hva Lav har råd til
+LOW = [{"name": "lav"}] + [{"name": "med_" + k, "set": {k: v}} for k, v in {
+    "shadows": 1, "ssao": True, "glow": True, "antialiasing": 1, "clouds": True, "water_quality": 1, "water_reflections": True, "render_scale": 100}.items()] + [
+    {"name": "uten_3d", "no_3d": True}]
+
+SHOTS = [{"tag": "gate", "from": [8.5, G + 2, -31], "at": [2, G + 3, 0]},
+         {"tag": "by", "from": [-45, G + 26, -60], "at": [5, G, 10]},
+         {"tag": "havn", "from": [-84, G + 5, 150], "at": [0, G, 165]},
+         {"tag": "utsikt", "from": [0, G + 45, 60], "at": [600, G + 10, 500]}]
+LAKE = {"create": {"seed": 373866636, "rules": scener.RULES}, "stand": [264, 137.5, -1412]}
+LAKE_SHOTS = [{"tag": "innsjo", "from": [264, 137.5, -1412], "at": [264, 134, -1500]}]
+WILD = {"create": {"seed": 878579719, "rules": dict(scener.RULES, mobs_passive=True)}}  # der hakket på nesten ett sekund ble funnet (758)
+CENTER = [0.5, G + 40, -20.5]
+VIEW = {"view_distance": 16, "show_fps": False}
+MOBS = [m["id"] for f in sorted(scener.ADDONS.glob("*/src/mobs.json")) for d in [json.loads(f.read_text(encoding="utf-8"))]
+        for m in (d["mobs"] if isinstance(d, dict) else d) if m.get("id", "").startswith("nordic_")]
+
+
+def flights(**more):
+    """Stå i byen, og fly ut av den to veier over land som ikke er lastet."""
+    return [dict({"tag": "by_snu", "from": CENTER, "turn": True, "seconds": 40}, **more),
+            dict({"tag": "ost", "from": CENTER, "dir": [1, 0, 0], "speed": 60, "seconds": 20}, **more),
+            dict({"tag": "nord", "from": CENTER, "dir": [0, 0, -1], "speed": 60, "seconds": 20}, **more)]
+
+
+def plan():
+    """del -> (spec, argumenter til Godot). Uten «create» er det verdenen «alt»."""
+    shader, low = dict(VIEW, **SHADER), dict(low_settings(), **dict(VIEW, view_distance=8))
+    p = {}
+    for size, tag in ((FULL_HD, "_1080p"), (UHD, "_4k")):
+        p["A1" + tag] = ({"size": size, "settings": shader, "shots": SHOTS, "variants": EFFECTS}, [])
+        p["A2" + tag] = (dict(LAKE, size=size, settings=shader, shots=LAKE_SHOTS, variants=EFFECTS), [])
+        p["A3" + tag] = ({"size": size, "settings": shader, "shots": SHOTS[1:2], "variants": LAND}, [])
+        short = {"size": size, "settings": shader, "passes": True, "rounds": 1, "seconds": 6, "variants": [EFFECTS[0], next(v for v in EFFECTS if v["name"] == "standard")]}
+        p["B1" + tag] = (dict(short, shots=SHOTS), [])
+        p["B2" + tag] = (dict(short, shots=LAKE_SHOTS, **LAKE), [])
+    p["A4_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW}, AMD)
+    p["B4_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1], "passes": True, "rounds": 1, "seconds": 6}, AMD)
+    p["C1_standard"] = ({"size": FULL_HD, "settings": VIEW, "flights": flights(rounds=2)}, [])
+    p["C1_shader"] = ({"size": FULL_HD, "settings": shader, "flights": flights(rounds=2)}, [])
+    p["C2_skript"] = ({"size": FULL_HD, "settings": shader, "flights": flights(probe=True)}, [])
+    p["C3_amd"] = ({"size": HD, "settings": low, "flights": flights(rounds=2)}, AMD)
+    p["C3_amd_uten_fjernland"] = ({"size": HD, "settings": dict(low, far_land=0), "flights": flights()[1:]}, AMD)
+    # Første tur lager landet, den andre leser det fra disk
+    long = {"tag": "lang", "dir": [1, 0, 0], "speed": 60, "seconds": 90}
+    p["C4_lang"] = (dict(WILD, size=FULL_HD, settings=shader, flights=[dict(long, rounds=2)]), [])
+    p["C4_lang_skript"] = (dict(WILD, size=FULL_HD, settings=shader, flights=[dict(long, probe=True)]), [])
+    p["C5_lang_amd"] = (dict(WILD, size=HD, settings=low, flights=[long]), AMD)
+    show = [[2 + 1.5 * i, "summon %s {foran}" % m] for i, m in enumerate(MOBS)]
+    figures = {"tag": "figurer", "from": [0.5, G + 3, -45], "seconds": 5 + 1.5 * len(show), "rounds": 2, "commands": show}  # i runde 2 er alle vist før
+    booms = {"tag": "smell", "from": [150, G + 40, 0], "dir": [1, 0, 0], "speed": 12, "seconds": 125, "pitch": -60,
+             "commands": [[3 + 15 * i, "boom 64 4000"] for i in range(8)]}
+    for tag, size, settings, extra in (("", FULL_HD, shader, []), ("_amd", HD, low, AMD)):
+        p["D1_figurer" + tag] = ({"size": size, "settings": settings, "flights": [figures]}, extra)
+        p["D2_smell" + tag] = ({"size": size, "settings": settings, "flights": [booms]}, extra)
+    return p
+
+
+CORE = Path()
+
+
+def debugger():
+    """Godot gir tid per tegnepass bare når en feilsøker lytter. Denne tar imot og kaster alt."""
+    s = socket.create_server(("127.0.0.1", 0))
+
+    def listen():
+        c = s.accept()[0]
+        while c.recv(1 << 16):
+            pass
+    threading.Thread(target=listen, daemon=True).start()
+    return ["--remote-debug", "tcp://127.0.0.1:%d" % s.getsockname()[1]]
+
+
+def low_settings():
+    """Nivået Lav: «low» i game/data/settings.json."""
+    out, todo = {}, [json.loads((CORE / "game" / "data" / "settings.json").read_text(encoding="utf-8"))]
+    while todo:
+        x = todo.pop()
+        if isinstance(x, dict) and "id" in x and "low" in x:
+            out[x["id"]] = x["low"]
+        todo += list(x.values()) if isinstance(x, dict) else x if isinstance(x, list) else []
+    return out
+
+
+def main():
+    global CORE
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--core", type=Path, required=True)
+    ap.add_argument("--ut", type=Path, required=True)
+    ap.add_argument("--verden", type=Path, default=bench.HERE / "ut", help="der bench.py la alt.zip og alt.json")
+    ap.add_argument("--godot")
+    ap.add_argument("--bare", nargs="*", help="bare delene som begynner slik")
+    ap.add_argument("--sek", type=float, help="kort prøve: så mange sekunder per måling")
+    ap.add_argument("--liten", action="store_true", help="kort prøve: vindu på 640x360 og synsvidde 5")
+    ap.add_argument("--vis", action="store_true", help="skriv bare navnene på delene")
+    a = ap.parse_args()
+    CORE, a.ut = a.core.resolve(), a.ut.resolve()
+    parts = {k: v for k, v in plan().items() if not a.bare or any(k.startswith(b) for b in a.bare)}
+    if a.vis:
+        sys.exit(print("\n".join(parts)))
+    manifest = json.loads((a.verden / "alt.json").read_text(encoding="utf-8"))
+    world = manifest["measure"]["world"]
+    # Én brukermappe for alle delene: Godots lager av skjermkortprogrammer er kaldt i den første og varmt etterpå, som hos en spiller
+    home = bench.Home(CORE, manifest["mods"], manifest.get("edits", ()))
+    for key, (spec, extra) in parts.items():
+        out = a.ut / key
+        if (out / "resultat.json").exists():
+            print(key, "finnes")
+            continue
+        out.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(home.user / "worlds", ignore_errors=True)
+        shutil.unpack_archive(a.verden / "alt.zip", home.user / "worlds" / world)
+        spec = dict(spec, name=key) if "create" in spec else dict({"world": world, "stand": CENTER}, name=key, **spec)
+        if a.liten:
+            spec.update(size=[640, 360], settings=dict(spec["settings"], view_distance=5))
+        if a.sek:
+            spec["seconds"] = a.sek
+            spec["flights"] = [dict(f, seconds=a.sek) for f in spec.get("flights", [])]
+        if spec.get("passes"):
+            extra = extra + debugger()
+        (out / "spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+        start, log = time.time(), out / "logg.txt"
+        with open(log, "w", encoding="utf-8") as f:
+            try:
+                code = subprocess.run([bench.find_godot(a.godot), "--path", str(CORE / "game"), *extra, "--script", str(bench.HERE / "maal_deler.gd"), "--",
+                                       "--spec", str(out / "spec.json"), "--ut", str(out), "--innstillingsfil", "user://bench.cfg"],
+                                      env=home.env, stdout=f, stderr=subprocess.STDOUT, timeout=3600).returncode
+            except subprocess.TimeoutExpired:
+                code = -1
+        server_log = home.user / "logs" / "serverprosess.log"
+        if server_log.exists():
+            shutil.copy(server_log, out / "serverprosess.log")
+        bad = [l for f in (log, out / "serverprosess.log") if f.exists() for l in bench.problems(f)]
+        print("%s: %.0f min, %s%s" % (key, (time.time() - start) / 60, "ferdig" if (out / "resultat.json").exists() else "INGEN RESULTATER, kode %d" % code,
+                                      "".join("\n  " + l for l in bad[:5])), flush=True)
+    home.close()
+
+
+if __name__ == "__main__":
+    main()

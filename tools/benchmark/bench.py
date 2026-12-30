@@ -213,7 +213,7 @@ def main():
     ap.add_argument("--godot")
     ap.add_argument("--out", type=Path, default=HERE / "ut", help="hvor verdener og resultater legges")
     ap.add_argument("--headless", action="store_true", help="uten tegning (skyen): bare simuleringen")
-    ap.add_argument("--innbyggere", type=int, default=100, help="scenene «by» og «levendeby»")
+    ap.add_argument("--innbyggere", type=int, default=100, help="scenene «by», «levendeby» og «alt»")
     ap.add_argument("--villages", "--landsbyer", type=int, default=3, help="scenene «server» og «mp»: en spiller i hver")
     ap.add_argument("--seconds", "--sek", type=float, default=0, help="kortere målinger (prøvekjøring)")
     ap.add_argument("--timeout", type=float, default=1800)
@@ -222,7 +222,7 @@ def main():
     a.godot = find_godot(a.godot)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.action == "bygg":
-        town = {"by": scener.by, "levendeby": scener.levende_by}.get(a.scene)
+        town = {"by": scener.by, "levendeby": scener.levende_by, "alt": scener.alt}.get(a.scene)
         build(a, town(a.innbyggere) if town else scener.SCENES[a.scene]())
     else:
         run(a)

@@ -91,7 +91,7 @@
     "nordic_oil.scanner.here.se": "Under deg: {amount} m³",
     "nordic_oil.scanner.here.sw": "Under deg: {amount} m³",
     "nordic_oil.scanner.here.w": "Under deg: {amount} m³",
-    "nordic_oil.scanner.nothing": "Ingen oljefelt innen 256 blokker.",
+    "nordic_oil.scanner.nothing": "Ingen oljefelt innen 1024 blokker.",
     "nordic_oil.scanner.title": "Oljefelt i nærheten",
     "nordic_oil.well.boring": "Borer",
     "nordic_oil.well.depth": "Boret til høyde {y}",

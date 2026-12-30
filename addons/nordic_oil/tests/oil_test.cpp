@@ -551,7 +551,7 @@ static void test_pools() {
 	size_t oil = 0;
 	for (const BlockId x : a.blocks) oil += x == crude;
 	std::printf("  %zu oljeblokker på 256 x 256\n", oil);
-	CHECK(oil > 100);
+	CHECK(oil > 300);
 	for (const ModLogEntry &l : s.mm.take_log()) CHECK_MSG(l.level < 2, l.text);
 }
 

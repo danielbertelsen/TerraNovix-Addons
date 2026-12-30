@@ -3,7 +3,7 @@
 local OIL = "nordic_oil:crude"
 local NO_POND = { ["base:ocean"] = true, ["base:coast"] = true, ["base:peaks"] = true, ["base:volcano"] = true }
 local ROCK = { ["base:stone"] = true, ["base:deepstone"] = true, ["base:granite"] = true, ["base:slate"] = true, ["base:basalt"] = true }
-local POND_CELL, POCKET_CELL = 160, 112
+local POND_CELL, POCKET_CELL = 96, 112
 
 local function hash(seed, x, z, salt)
     local n = seed ~ (x * 0x632be5ab) ~ (z * 0x9e3779b9) ~ (salt * 0x68e31da4)
@@ -28,12 +28,13 @@ end
 
 -- A pond: one or two blocks deep, only where the whole rim is at the same height or higher (oil does not run downhill).
 local function pond(g, x, z, r)
-    if r % 100 >= 35 then return end
-    local radius = 2 + (r >> 8) % 3
+    if r % 100 >= 50 then return end
+    local radius = 3 + (r >> 8) % 4
     if x + radius + 1 < g.x0 or x - radius - 1 >= g.x0 + g.size or z + radius + 1 < g.z0 or z - radius - 1 >= g.z0 + g.size then return end
     local mid = g.surface(x, z)
     if NO_POND[mid.biome] or mid.water > 0 then return end
     local h = mid.height
+    if h - 2 >= g.y0 + g.size then return end -- wholly under the pond: spare the rim check
     local cells = {}
     for dx = -radius - 1, radius + 1 do
         for dz = -radius - 1, radius + 1 do
@@ -78,6 +79,6 @@ end
 -- before the trees, so none stands in a pond
 tnx.on_generate({ stage = "ores" }, function(g)
     if g.world_type == "base:flat" then return end
-    anchors(g, POND_CELL, 6, 7301, function(x, z, r) pond(g, x, z, r) end)
+    anchors(g, POND_CELL, 8, 7301, function(x, z, r) pond(g, x, z, r) end)
     anchors(g, POCKET_CELL, 10, 7302, function(x, z, r) pocket(g, x, z, r) end)
 end)

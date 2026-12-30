@@ -366,7 +366,18 @@
         "tame": {
           "chance": 0.5
         },
-        "crowd": 7
+        "crowd": 7,
+        "products": [
+          {
+            "id": "saddle",
+            "seconds": 1000000000000,
+            "empty_look": {
+              "textures": {
+                "2": "nordic_animals:saddle_red_deer"
+              }
+            }
+          }
+        ]
       }
     },
     {
@@ -919,6 +930,15 @@
             ],
             "take_tool": true,
             "seconds": 900
+          },
+          {
+            "id": "saddle",
+            "seconds": 1000000000000,
+            "empty_look": {
+              "textures": {
+                "2": "nordic_animals:saddle_reindeer"
+              }
+            }
           }
         ]
       }

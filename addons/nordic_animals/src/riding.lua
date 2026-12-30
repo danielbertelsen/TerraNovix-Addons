@@ -1,10 +1,19 @@
 -- Sal og tøyler: eieren setter en sal på en tam villrein, hjort eller elg (høyreklikk med salen) og rir den med tøylene i hånden.
 -- Alt er vanlig API: mob_used, seats.sit (drive) og key_pressed. Salen lagres på dyret (mobs.set_data).
--- Høyden på ryggen, der rytteren står (uten den havner rytteren oppå hodet).
-local rideable = { ["nordic_animals:reindeer"] = 1.03, ["nordic_animals:red_deer"] = 1.17, ["base:moose"] = 1.73 }
+-- Salen synes: modellene har den gjennomsiktig (verktoy/pattedyr.py), og dyret har et "produkt" `saddle` i `life` som bytter
+-- inn teksturen når det står tomt (mobs.json og main.lua). 0 = sal på, 1 = uten.
+-- Høyden på setet, der rytteren sitter (uten den havner rytteren oppå hodet).
+local rideable = { ["nordic_animals:reindeer"] = 1.08, ["nordic_animals:red_deer"] = 1.22, ["base:moose"] = 1.77 }
 local saddle, reins = "nordic_animals:saddle", "nordic_animals:reins"
 
 local function say(player, key) pcall(tnx.players.message, player, key, {}) end
+
+local function show_saddle(uid, on) tnx.mobs.set_life(uid, { products = { saddle = on and 0 or 1 } }) end
+
+-- En unge begynner uten "produkter", så den ville hatt sal på når den ble voksen.
+tnx.on("mob_grown", function(e)
+    if rideable[e.id] then show_saddle(e.uid, e.data ~= nil and e.data.nordic_animals_saddle == true) end
+end)
 
 local function owned_by(uid, player)
     local ok, owner = pcall(tnx.entities.owner, "mob:" .. uid)
@@ -26,6 +35,7 @@ tnx.on("mob_used", function(e)
     if e.item == saddle then
         if saddled then return end
         tnx.mobs.set_data(e.uid, "nordic_animals_saddle", true)
+        show_saddle(e.uid, true)
         tnx.inventory.take(e.player, saddle, 1)
         say(e.player, "mod.nordic_animals.saddled")
     elseif not saddled then

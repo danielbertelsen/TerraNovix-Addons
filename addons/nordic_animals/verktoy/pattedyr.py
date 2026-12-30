@@ -127,6 +127,24 @@ def neck_clips(m, down):
                 m.clips[i] = (n, secs, f, keys)
 
 
+def saddle(m, y, w, h, z=0.02):
+    """Salen: dekken, sete med salknapp og bakkant, bukgjord og stigbøyler. `y`, `w`, `h` er kroppens midte, bredde og høyde.
+    Gjennomsiktig i modellen (kind "gear"); spillet bytter inn teksturen når dyret har sal."""
+    cloth, seat, strap, iron = "#8c2f25", "#5a3416", "#2e1c0e", "#b9b6ae"
+    def part(rings, color, cut=0.28):
+        m.tube("Body", rings, color, "gear", cut, bend=BACK)
+    top = y + h / 2
+    part([(0, y + h * 0.21, z + 0.2, w + 0.04, h * 0.66), (0, y + h * 0.21, z - 0.2, w + 0.04, h * 0.66)], cloth)
+    part([(0, y, z + 0.03, w + 0.03, h + 0.03), (0, y, z - 0.03, w + 0.03, h + 0.03)], strap)
+    part([(0, top + 0.035, z + 0.15, w * 0.62, 0.07), (0, top + 0.02, z, w * 0.55, 0.06), (0, top + 0.035, z - 0.15, w * 0.45, 0.07)], seat)
+    part([(0, top + 0.09, z + 0.18, w * 0.5, 0.09), (0, top + 0.09, z + 0.13, w * 0.5, 0.09)], seat)  # bakkanten
+    part([(0, top + 0.1, z - 0.14, 0.07, 0.11), (0, top + 0.1, z - 0.19, 0.06, 0.09)], strap)  # salknappen
+    for s, _ in SIDES:
+        x = s * (w / 2 + 0.035)
+        part([(x, y + h * 0.15, z, 0.02, 0.05), (x, y - h * 0.5, z, 0.02, 0.05)], strap, 0)
+        part([(x, y - h * 0.5, z, 0.035, 0.03), (x, y - h * 0.58, z, 0.035, 0.09)], iron, 0)
+
+
 def red_deer(m):
     def antlers(s, y, z):
         y, z = y + 0.12, z - 0.02
@@ -136,6 +154,7 @@ def red_deer(m):
         yield [(s * 0.245, y + 0.42, z + 0.08, 0.028, 0.028), (s * 0.34, y + 0.54, z + 0.12, 0.007, 0.007)]
     ears = deer(m, "#9a5836", "#7d4227", "#d2b18e", "#6b3d28", 0.72, (0, 1.36, -0.66), "#80472c", antlers=antlers)
     m.spike("Neck", (0, 1.05, -0.5), (0, 0.8, -0.56), 0.16, 0.14, "#5f3420")
+    saddle(m, 0.97, 0.36, 0.385)
     clips4(m, 1.8, 5.0, 0.18, butt(m, 0.35, -50), 40, 62, 8, 1.0, 1.0)
     neck_clips(m, 0.95), more(m, "Idle", ears)
 
@@ -148,10 +167,38 @@ def reindeer(m):
         yield [(s * 0.265, y + 0.36, z + 0.18, 0.026, 0.04), (s * 0.34, y + 0.42, z + 0.27, 0.006, 0.006)]
         yield [(s * 0.055, y + 0.02, z - 0.01, 0.03, 0.03), (s * 0.05, y + 0.08, z - 0.16, 0.026, 0.07), (s * 0.05, y + 0.15, z - 0.25, 0.012, 0.1)]
     ears = deer(m, "#75675a", "#57493e", "#c9bba3", "#4a3e35", 0.62, (0, 1.12, -0.7), "#d8cdb8", "#efe8d8", "#b49a72", antlers, 1.12)
+    saddle(m, 0.84, 0.396, 0.385)
     for i in range(3):
         m.spike("Neck", (0, 0.92 + i * 0.05, -0.46 - i * 0.07), (0, 0.66 + i * 0.07, -0.5 - i * 0.07), 0.15, 0.1, "#efe8d8")
     clips4(m, 1.65, 4.7, 0.2, butt(m, 0.35, -46), 34, 52, 6, 0.9, 1.2)
     neck_clips(m, 0.95), more(m, "Idle", ears)
+
+
+def moose(m):
+    """Basens elg (tools/basedyr.py i TerraNovix) med sal; main.lua gir base:moose denne modellen."""
+    fur, back, dark, leg, horn = "#4b3426", "#5f4430", "#33231a", "#b6a78d", "#cdb891"
+    legs4(m, 0.2, -0.48, 0.5, 1.05, 0.15, dark, leg, "#1c1714", paw=False, thick=1.6)
+    m.tube("Body", [(0, 1.42, 0.74, 0.32, 0.4), (0, 1.42, 0.52, 0.5, 0.56), (0, 1.38, 0.08, 0.56, 0.62), (0, 1.44, -0.36, 0.54, 0.72), (0, 1.5, -0.62, 0.36, 0.54)], fur, belly=dark, back=back, bend=BACK)
+    m.tube("Chest", [(0, 1.6, 0.14, 0.26, 0.12), (0, 1.78, -0.34, 0.32, 0.2), (0, 1.7, -0.7, 0.22, 0.16)], back)  # pukkelen
+    m.joint("Neck", "Chest", (0, 1.68, -0.5)), m.joint("Head", "Neck", (0, 1.84, -0.9)), m.joint("Jaw", "Head", (0, 1.74, -1.06)), m.joint("Tail", "Body", (0, 1.54, 0.74))
+    m.tube("Neck", [(0, 1.5, -0.44, 0.36, 0.56), (0, 1.67, -0.72, 0.28, 0.4), (0, 1.84, -0.92, 0.22, 0.28)], fur, belly=dark, back=back)
+    m.tube("Head", [(0, 1.86, -0.82, 0.22, 0.26), (0, 1.88, -1.02, 0.26, 0.28), (0, 1.78, -1.22, 0.19, 0.22), (0, 1.66, -1.4, 0.2, 0.25), (0, 1.6, -1.5, 0.15, 0.17)], fur, belly=dark, back=back)
+    m.tube("Head", [(0, 1.655, -1.4, 0.21, 0.24), (0, 1.585, -1.52, 0.155, 0.16)], "#86705a")  # den lange mulen
+    m.tube("Jaw", [(0, 1.73, -1.02, 0.15, 0.08), (0, 1.555, -1.32, 0.12, 0.07)], dark)
+    m.spike("Jaw", (0, 1.72, -1.04), (0, 1.3, -1.02), 0.12, 0.14, dark)
+    for s, n in SIDES:
+        m.box("Head", (s * 0.05, 1.61, -1.525), (0.04, 0.05, 0.02), NOSE)
+        m.tube("Head", [(s * 0.06, 1.98, -0.9, 0.07, 0.07), (s * 0.3, 2.04, -0.86, 0.09, 0.07), (s * 0.48, 2.11, -0.83, 0.32, 0.055), (s * 0.68, 2.2, -0.79, 0.46, 0.045), (s * 0.8, 2.25, -0.77, 0.32, 0.03)], horn, "horn", 0.2)  # skovlene
+        for a, b in (((0.36, 2.06, -0.92), (0.42, 2.2, -1.2)), ((0.54, 2.13, -0.98), (0.6, 2.32, -1.2)), ((0.7, 2.2, -0.98), (0.84, 2.42, -1.12)), ((0.79, 2.25, -0.85), (0.99, 2.45, -0.9)), ((0.79, 2.25, -0.7), (0.98, 2.42, -0.66)), ((0.68, 2.2, -0.6), (0.8, 2.36, -0.46))):
+            m.spike("Head", (s * a[0], *a[1:]), (s * b[0], *b[1:]), 0.07, 0.07, horn, "horn")
+        at, mid, tip = (0.1, 1.96, -0.86, 0.06, 0.08), (0.24, 2.02, -0.8, 0.05, 0.13), (0.36, 2.04, -0.76, 0.02, 0.03)  # ørene
+        m.joint("Ear" + n, "Head", (s * at[0], *at[1:3]))
+        m.tube("Ear" + n, [(s * p[0], *p[1:]) for p in (at, mid, tip)], back)
+    eyes(m, 0.112, 1.91, -1.1, 0.038, "#241710", "#080504")
+    m.tube("Tail", [(0, 1.54, 0.72, 0.12, 0.08), (0, 1.4, 0.8, 0.06, 0.05)], dark)
+    saddle(m, 1.4, 0.56, 0.62, 0.08)
+    clips4(m, 1.9, 4.8, 0.28, butt(m, 0.5, -52), 34, 50, 6, 0.7, 0.9)
+    neck_clips(m, 0.95), more(m, "Idle", lambda t: {"EarL": (0, 22 * max(0, S(t * 5)), 0), "EarR": (0, -26 * max(0, S(t * 4 + 0.3)), 0)})
 
 
 def goat(m):
@@ -283,7 +330,9 @@ def sleeping_bear(m):
     m.tube("Head", [(0, 0.16, -0.88, 0.24, 0.17), (0, 0.15, -1.05, 0.19, 0.15)], light), m.box("Head", (0, 0.215, -1.055), (0.1, 0.06, 0.04), "#17120f")
     for s, _ in SIDES:
         m.tube("Head", [(s * 0.19, 0.44, -0.6, 0.15, 0.08), (s * 0.21, 0.54, -0.59, 0.1, 0.05)], fur)
-        m.box("Head", (s * 0.125, 0.3, -0.835), (0.07, 0.012, 0.02), "#1d120b")  # lukkede øyne
+        # lukkede øyne: et lyst øyelokk med en mørk strek under, utenpå pelsen så de synes
+        m.box("Head", (s * 0.135, 0.366, -0.815), (0.075, 0.042, 0.055), "#96704c")
+        m.box("Head", (s * 0.143, 0.342, -0.822), (0.08, 0.016, 0.06), "#140c07")
         m.tube("Body", [(s * 0.36, 0.2, -0.3, 0.24, 0.36), (s * 0.34, 0.11, -0.62, 0.22, 0.2), (s * 0.24, 0.09, -1.02, 0.23, 0.15)], fur)
         m.tube("Body", [(s * 0.42, 0.26, 0.66, 0.3, 0.5), (s * 0.5, 0.18, 0.4, 0.26, 0.34), (s * 0.5, 0.08, 0.16, 0.22, 0.15)], fur)
         for x in (-0.07, 0, 0.07):

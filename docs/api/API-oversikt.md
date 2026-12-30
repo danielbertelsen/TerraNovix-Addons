@@ -203,6 +203,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.register_block(definition)`
 - `tnx.world.dig(x, y, z, options)` (world.edit)
 - `tnx.world.can_dig(x, y, z, options)`
+- `tnx.world.explode(x, y, z, radius [, options])` (world.explode)
 - `tnx.world.block_exists(id)`
 - `tnx.world.has_tag(id, tag)`
 - `tnx.world.get_block(x, y, z)`

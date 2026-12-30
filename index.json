@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T16:01:06Z",
+  "generated": "2026-12-30T17:06:13Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -770,7 +770,7 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [
@@ -788,13 +788,14 @@
         "nordic_smithing"
       ],
       "permissions": [],
-      "size": 52220,
-      "url": "releases/nordic_ruins/nordic_ruins-0.1.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.1.0/nordic_ruins-0.1.0.zip",
-      "sha256": "eb00949f2617ec6a1f968aff38e122f1a02f6818e6b8251c905461c8f6947e4a",
+      "size": 55727,
+      "url": "releases/nordic_ruins/nordic_ruins-0.2.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.2.0/nordic_ruins-0.2.0.zip",
+      "sha256": "f65b6a346ec13bfcd4f9618635e1cdec1bdf6ffbe22b1e0edc55d67bc81523fa",
       "validated_api": "1.260",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
       ]
     },
     {

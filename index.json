@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-29T20:07:00Z",
+  "generated": "2026-12-30T07:32:06Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -107,7 +107,7 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.223",
       "requires": [
@@ -143,7 +143,8 @@
         "base"
       ],
       "optional_depends": [
-        "nordic_logistics"
+        "nordic_logistics",
+        "nordic_oil"
       ],
       "permissions": [
         "data.store",
@@ -152,10 +153,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 231275,
-      "url": "releases/nordic_boats/nordic_boats-0.5.3.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.5.3/nordic_boats-0.5.3.zip",
-      "sha256": "759e4b56c6e30986d6ea85fa96b5fd335db30c6b1725b7a417ef5e0d9f1bfaf2",
+      "size": 231594,
+      "url": "releases/nordic_boats/nordic_boats-0.5.4.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.5.4/nordic_boats-0.5.4.zip",
+      "sha256": "7cfc44cbf310f637aeeda4cfb065e2881b86af64739de4c0f3f3b7f9ad03b5bb",
       "validated_api": "1.257",
       "versions": [
         "0.1.0",
@@ -166,7 +167,8 @@
         "0.5.0",
         "0.5.1",
         "0.5.2",
-        "0.5.3"
+        "0.5.3",
+        "0.5.4"
       ]
     },
     {
@@ -359,6 +361,43 @@
       ]
     },
     {
+      "id": "nordic_enemies",
+      "name": "Nordic Enemies",
+      "version": "0.1.0",
+      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, and the draug by the water. Robbers and trolls can be turned off for each world.",
+      "api": "1.213",
+      "requires": [
+        "mob_attack",
+        "projectiles",
+        "damage_effects",
+        "mob_models",
+        "structure_find"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [
+        "nordic_animals",
+        "nordic_ruins",
+        "nordic_colonies"
+      ],
+      "permissions": [
+        "mobs.control",
+        "players.affect",
+        "players.items",
+        "events.cancel",
+        "data.store"
+      ],
+      "size": 108879,
+      "url": "releases/nordic_enemies/nordic_enemies-0.1.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.1.0/nordic_enemies-0.1.0.zip",
+      "sha256": "7d9e411210ef3aae0a5033cc74e5f38b011d035bc30d13963843fdaf9eaa2b21",
+      "validated_api": "1.257",
+      "versions": [
+        "0.1.0"
+      ]
+    },
+    {
       "id": "nordic_farming",
       "name": "Nordic Farming",
       "version": "0.2.6",
@@ -500,6 +539,35 @@
         "0.2.4",
         "0.3.0",
         "0.4.0"
+      ]
+    },
+    {
+      "id": "nordic_oil",
+      "name": "Nordic Oil",
+      "version": "0.1.0",
+      "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, and petrol and diesel engines.",
+      "api": "1.206",
+      "requires": [],
+      "depends": [
+        "base",
+        "nordic_machines",
+        "nordic_logistics",
+        "nordic_power"
+      ],
+      "optional_depends": [],
+      "permissions": [
+        "world.edit",
+        "players.items",
+        "events.cancel",
+        "chunks.hold"
+      ],
+      "size": 43118,
+      "url": "releases/nordic_oil/nordic_oil-0.1.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.1.0/nordic_oil-0.1.0.zip",
+      "sha256": "7f81460e97a086f8c583dc6af690d71527fa7d33e61a7671cf71e948975b3b03",
+      "validated_api": "1.257",
+      "versions": [
+        "0.1.0"
       ]
     },
     {
@@ -795,7 +863,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.206",
       "requires": [
@@ -830,7 +898,8 @@
       ],
       "optional_depends": [
         "nordic_logistics",
-        "nordic_power"
+        "nordic_power",
+        "nordic_oil"
       ],
       "permissions": [
         "world.edit",
@@ -840,10 +909,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 274525,
-      "url": "releases/nordic_trains/nordic_trains-0.12.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.12.0/nordic_trains-0.12.0.zip",
-      "sha256": "df9db55172f65b43f1e46aa0035867c3ff5f6303a52c66d5d42a91302c61f93c",
+      "size": 274841,
+      "url": "releases/nordic_trains/nordic_trains-0.12.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.12.1/nordic_trains-0.12.1.zip",
+      "sha256": "4610f80ce55f67faa838e15961ce37237d89c1af39d7397177f07a33712b57a9",
       "validated_api": "1.257",
       "versions": [
         "0.1.0",
@@ -865,7 +934,8 @@
         "0.10.1",
         "0.10.2",
         "0.11.0",
-        "0.12.0"
+        "0.12.0",
+        "0.12.1"
       ]
     },
     {

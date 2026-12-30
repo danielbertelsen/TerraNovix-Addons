@@ -7,5 +7,7 @@ Nordiske skoger, myrer, fjell, seterbeiter og blomsterenger.
 - Hvert biom har sitt eget klima. Vidda og høyfjellet er kalde og vindfulle, granskogen gir le.
 - Løvtrærne står med bare kvister om vinteren.
 - Plukket blåbærlyng blir moden igjen.
+- Ville bærbusker vokser på enger og i lauvskog og furumo.
+- Du hører naturen rundt deg: fugler, gresshopper, ugler, vind og drypp i hulene.
 
 Se [alle biomene](list:biomes).

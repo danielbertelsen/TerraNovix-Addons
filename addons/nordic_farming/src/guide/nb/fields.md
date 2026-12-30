@@ -5,7 +5,7 @@ order: 1
 ---
 ## Komme i gang
 
-1. Slå ned høyt gress og bregner. Av og til får du et frø eller en rot.
+1. Slå ned høyt gress og bregner. Av og til får du et frø eller en rot. Med Nordic Biomes vokser det også ville urter og korn i naturen.
 2. Høyreklikk på gress eller jord med en hakke. Da blir det åker. Spaden virker også.
 3. Sett frøet eller roten på åkeren.
 4. Vent til planten er moden, og høst den.

@@ -18,6 +18,8 @@ Dyrelydene i `addons/nordic_animals/src/sounds/` kommer fra samme kilder som bas
 
 Hvilken enkeltfil som kommer fra hvilket opptak (geit, ulv, småfugl m.fl.) er ikke ført per fil ennå; listen er hentet fra hovedprosjektets kildeliste.
 
+Naturlydene i `addons/nordic_biomes/src/sounds/` er CC0 fra [Freesound](https://freesound.org); kildene står i `addons/nordic_biomes/Inspirasjon.md`.
+
 ## Teksturer og modeller
 Laget av Daniel Bertelsen for prosjektet, med bildegenerator (ChatGPT) og egne skript i `addons/*/tools/`. Ingen tredjeparts tekstur eller modell er kopiert.
 

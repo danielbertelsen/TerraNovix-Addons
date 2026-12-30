@@ -5,7 +5,7 @@ order: 1
 ---
 ## Getting started
 
-1. Break tall grass and ferns. Now and then you get a seed or a root.
+1. Break tall grass and ferns. Now and then you get a seed or a root. With Nordic Biomes, wild herbs and grain also grow in nature.
 2. Right-click grass or dirt with a hoe. It becomes farmland. A shovel works too.
 3. Plant the seed or root on the farmland.
 4. Wait until the plant is ripe, then harvest it.

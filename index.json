@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T19:21:47Z",
+  "generated": "2026-12-30T20:09:24Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -112,9 +112,9 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
-      "api": "1.223",
+      "api": "1.266",
       "requires": [
         "subgrids",
         "subgrid_body",
@@ -159,10 +159,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 238471,
-      "url": "releases/nordic_boats/nordic_boats-0.6.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.0/nordic_boats-0.6.0.zip",
-      "sha256": "1db72d5eb556d0c6205b05068ccd1e3db0d314adb74ba83e3133156c589abc3f",
+      "size": 238486,
+      "url": "releases/nordic_boats/nordic_boats-0.6.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.1/nordic_boats-0.6.1.zip",
+      "sha256": "6c2773edcc1ebf20f150e2070285e68ec84240a0826e2019759c73e221c052a5",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
@@ -176,7 +176,8 @@
         "0.5.3",
         "0.5.4",
         "0.5.5",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {
@@ -584,7 +585,7 @@
     {
       "id": "nordic_oil",
       "name": "Nordic Oil",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
       "api": "1.206",
       "requires": [],
@@ -603,15 +604,16 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 51879,
-      "url": "releases/nordic_oil/nordic_oil-0.2.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.2.0/nordic_oil-0.2.0.zip",
-      "sha256": "478d89bb3774eebb1231b114b84ef03ff6e17482815b710a3658571ea49557a0",
+      "size": 51900,
+      "url": "releases/nordic_oil/nordic_oil-0.2.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.2.1/nordic_oil-0.2.1.zip",
+      "sha256": "c1c1ce337519e80127fca96ad006361244db71319f7a0427d2ff2ebd543da2ee",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
         "0.1.1",
-        "0.2.0"
+        "0.2.0",
+        "0.2.1"
       ]
     },
     {
@@ -922,9 +924,9 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.12.3",
+      "version": "0.12.4",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
-      "api": "1.206",
+      "api": "1.266",
       "requires": [
         "curves",
         "curve_tool",
@@ -968,10 +970,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 275665,
-      "url": "releases/nordic_trains/nordic_trains-0.12.3.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.12.3/nordic_trains-0.12.3.zip",
-      "sha256": "6aa72d9428cc8fe03a6d85e0606abba798b23c8c8570e7b0b923e0ab9607a0ea",
+      "size": 275675,
+      "url": "releases/nordic_trains/nordic_trains-0.12.4.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.12.4/nordic_trains-0.12.4.zip",
+      "sha256": "544850f44030479657a9b1c2457704c5287fbaf1cb0a7a2ca1d1dda96d8395b8",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
@@ -996,7 +998,8 @@
         "0.12.0",
         "0.12.1",
         "0.12.2",
-        "0.12.3"
+        "0.12.3",
+        "0.12.4"
       ]
     },
     {

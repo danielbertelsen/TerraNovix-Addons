@@ -622,7 +622,7 @@ static void test_load(const char *src) {
 	// A jerry can from Nordic Oil, and the empty one stays in the box.
 	t.box["nordic_oil:jerry_can_nordic_oil_diesel"] = 1;
 	t.run(0.2);
-	t.press(1);
+	t.press(-1); // the train stands at the end of the track: the other way
 	t.run(5);
 	CHECK_MSG(t.box["nordic_oil:jerry_can_nordic_oil_diesel"] == 0 && t.box["nordic_oil:jerry_can"] == 1, note());
 	// The rest of the can is still there when the world is opened again, and is saved once more.

@@ -4,9 +4,11 @@
 
 #include "core/mod/world/worldgen_resolve.h"
 
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <functional>
+#include <thread>
 
 static const std::string NB = "nordic_boats:";
 static const std::string RIVER = "base:water_current_s_8"; // runs south, +z
@@ -32,6 +34,10 @@ struct Game {
 	int aboard = 0; // the player rides along with this boat
 
 	std::string dir; // where the world is saved, empty: nowhere
+	// The chunks load on a thread of their own: give it real time too, or a busy machine gets here before the boat.
+	void wait_loaded() {
+		for (int i = 0; i < 1000 && set->stats().loading; i++) run(0.1), std::this_thread::sleep_for(std::chrono::milliseconds(5));
+	}
 	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false, bool again = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
@@ -521,7 +527,7 @@ static void can_saved(const std::string &src) {
 		w.keys(0, 0, true), w.run(10);
 	}
 	Game w(src, 0.05, dir, false, true);
-	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
+	w.wait_loaded();
 	w.mode = "survival", w.look(0, 0), w.run(3);
 	w.aboard = f, w.click(f, 5, 1, 2), w.notch(2), w.run(4);
 	std::printf("kanna etter ny start: %.1f blokker/s\n", w.speed(f));
@@ -557,7 +563,7 @@ static void reload(const std::string &src) {
 		CHECK(lamps == 1);
 	}
 	Game w(src, 0.05, dir, false, true);
-	for (int i = 0; i < 100 && w.set->stats().loading; i++) w.run(0.1);
+	w.wait_loaded();
 	w.run(6);
 	CHECK(w.fx.count("l" + std::to_string(tug)) == lamps);
 	CHECK(w.set->subgrid(moored) && w.set->subgrid(tug) && w.set->subgrid(barge));
@@ -817,7 +823,7 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	first.reset();
 	Game again(src, 0.05, dir, false, true);
 	CHECK_MSG(near(again.g(f).pose.y, y, 0.3), std::to_string(again.g(f).pose.y - y));
-	for (int i = 0; i < 100 && again.set->stats().loading; i++) again.run(0.1);
+	again.wait_loaded();
 	again.run(2);
 	std::printf("åpnet igjen: %.0f kg mot %.0f, dybde %.2f mot %.2f\n", again.g(f).body.mass, kg, again.draft(f), 10 - y);
 	CHECK(near(again.g(f).body.mass, kg, 1) && near(again.g(f).pose.y, y, 0.3));

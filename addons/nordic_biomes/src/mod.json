@@ -3,7 +3,7 @@
   "id": "nordic_biomes",
   "name": "Nordic Biomes",
   "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
-  "version": "0.15.7",
+  "version": "0.16.0",
   "api": "1.202",
   "main": "main.lua",
   "world_options": [
@@ -126,7 +126,8 @@
     "biome_priority",
     "loot_tables",
     "update_profiles",
-    "update_intervals"
+    "update_intervals",
+    "music"
   ],
   "optional_depends": [
     "nordic_building_blocks"

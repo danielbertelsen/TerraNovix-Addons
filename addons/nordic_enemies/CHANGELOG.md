@@ -1,5 +1,13 @@
 # Nordic Enemies
 
+## 0.4.0
+- **Råvarer** (punkt 777): trollene slipper trollskinn i stedet for lær, og draugen slipper draugjern i stedet for jernbarrer. Nordic Smithing 0.17.0 lager våpen og rustning av dem.
+- **Røvere angriper landsbyer** (punkt 778, med Nordic Villages 0.8.0): tidlig på natta, mens en spiller er i landsbyen. Følger verdensvalget Røvere: Sjelden (15 % per landsby og natt), Ofte (50 %) eller Av. Tre til sju røvere, flere jo eldre verdenen er, og høvdingen er med fra dag 8.
+- Regelen om lys gjelder også her: røverne samler seg aldri innen 30 blokker fra en fakkel. De samler seg i mørket utenfor og går inn. Fakler hele veien rundt landsbyen holder dem borte.
+- Røverne går bare etter dem som er ute. Ved daggry drar de. Ingen horde mens en landsby angripes.
+- Register for andre addons med landsbyer: `nordic_enemies:raid` `{ structure, people }` (strukturen midt i landsbyen, og hva id-ene til NPC-ene starter med).
+- `/enemy raid` prøver et angrep med en gang.
+
 ## 0.3.0
 - Lys holder fiendene unna: ingen dukker opp innen 30 blokker fra en fakkel (8 over eller under), eller der en annen lampe eller et bål lyser opp stedet. Dagslys teller ikke, så ville dyr finnes fortsatt ute om dagen. Gjelder ville dyr, natteslag, røverbander, fiender fra andre addons og horder (hordene kommer utenfor lyset og går inn). De som bor i leirer, ruiner og trollhaller kommer som før, og `/enemy` virker overalt.
 

@@ -64,6 +64,19 @@ for cid, en, nb, seeds, cols, sec, (ymin, ymax), _ in CROPS:
         items.append({"id": ci + "_seeds", "category": M + "farming", "color": "#c9b45a", "texture": ci + "_seeds", "stack": 64, "block": f"{ci}_1"})
         tr(f"item.nordic_farming.{cid}_seeds", f"{en} seeds", f"{nb}frø" if cid not in ("oats", "pea") else ("Oat seeds" if False else f"{nb}frø"))
 
+# Ville planter (punkt 783): settes ut av generatoren i Nordic Biomes (src/wild_world.lua). Samme tekstur som moden åker.
+WILD = [("onion", "Wild onion", "Villøk"), ("turnip", "Wild turnip", "Villnepe"), ("cabbage", "Wild cabbage", "Villkål"),
+        ("pea", "Wild peas", "Villerter"), ("barley", "Wild barley", "Villbygg"), ("oats", "Wild oats", "Villhavre"),
+        ("flax", "Wild flax", "Villin"), ("woad", "Wild woad", "Vill vaid"), ("madder", "Wild madder", "Vill krapp"),
+        ("weld", "Wild weld", "Vill vau")]
+for cid, en, nb in WILD:
+    c = next(c for c in CROPS if c[0] == cid)
+    drops = [{"item": M + cid, "min": 1, "max": 2}]
+    if c[3]: drops.append({"item": M + cid + "_seeds", "min": 1, "max": 2})
+    blocks.append({"id": M + "wild_" + cid, "shape": "cross", "transparent": "cutout", "sound": "grass", "placeable": False,
+                   "hardness": 0.0, "color": c[4][2], "category": M + "farming", "textures": {"all": M + cid + "_3"}, "drops": drops})
+    tr("block.nordic_farming.wild_" + cid, en, nb)
+
 NAMES_FIX = {"item.nordic_farming.oats_seeds": ("Oat seeds", "Havrefrø"), "item.nordic_farming.pea_seeds": ("Pea seeds", "Erterfrø"),
              "item.nordic_farming.flax_seeds": ("Flax seeds", "Linfrø"), "item.nordic_farming.madder_seeds": ("Madder seeds", "Krappfrø"),
              "item.nordic_farming.weld_seeds": ("Weld seeds", "Resedafrø"), "item.nordic_farming.woad_seeds": ("Woad seeds", "Vaidfrø"),
@@ -171,6 +184,7 @@ for c, (a, b) in MIX.items():
 # ---- bier: bikube, voks, honning. Selve kuba er en maskin (src/bees.lua).
 FLOWERS = [M + c + "_" + str(n) for c in ("pea", "flax", "woad", "madder", "weld", "potato", "cabbage") for n in (2, 3)]
 tags["nordic_farming:bee_flowers"] = FLOWERS + ["base:berry_bush_bloom"]  # Nordic Biomes sine blomster legges til i bees.lua
+tags["nordic_farming:bee_flowers"] += [M + "wild_" + c for c in ("pea", "flax", "woad", "madder", "weld")]
 item("bee_swarm", "Bee swarm", "Bisverm", stack=16, color="#d8a020")
 item("honeycomb", "Honeycomb", "Vokskake", color="#e0a030")
 item("honey", "Honey", "Honning", category="food", food=3, color="#e8a020")

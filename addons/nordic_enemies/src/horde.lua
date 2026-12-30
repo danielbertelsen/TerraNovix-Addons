@@ -1,5 +1,5 @@
 -- Hordes: every Nth day. A warning at dusk, three waves in the night from the same side, 40 to 55 blocks away, going for the
--- players; gone at daybreak. They walk round walls (no breaking). No horde the night a colony is raided.
+-- players; gone at daybreak. They walk round walls (no breaking). No horde while a colony or a village is raided.
 local S = require("spawn")
 local R = require("registry")
 local P = "nordic_enemies:"
@@ -30,7 +30,7 @@ end
 
 local function raided(g, mobs)
   for _, m in ipairs(mobs) do
-    if m.data and m.data.raid and (m.x - g[1].x) ^ 2 + (m.z - g[1].z) ^ 2 < 128 * 128 then return true end
+    if m.data and (m.data.raid or m.data.nordic_enemies_raid) and (m.x - g[1].x) ^ 2 + (m.z - g[1].z) ^ 2 < 128 * 128 then return true end
   end
   return false
 end

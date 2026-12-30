@@ -22,10 +22,10 @@ local BUYS = {
   trader = { { "leather", 4, 1 }, { "coal", 10, 1 }, { "feather", 10, 1 }, { "nordic_farming:honey", 3, 2 } },
   farmer = { { "bucket", 1, 2 }, { "shears", 1, 2 } },
   miller = { { "wheat", 16, 1 }, { "nordic_farming:rye", 16, 1 }, { "nordic_farming:barley", 16, 1 } },
-  hunter = { { "raw_meat", 8, 1 }, { "feather", 10, 1 }, { "nordic_animals:sinew", 6, 1 } },
+  hunter = { { "raw_meat", 8, 1 }, { "feather", 10, 1 }, { "nordic_animals:sinew", 6, 1 }, { "nordic_enemies:troll_hide", 1, 3 } },
   weaver = { { "wool", 8, 1 }, { "nordic_farming:flax", 10, 1 } },
   innkeeper = { { "wheat", 16, 1 }, { "berries", 16, 1 }, { "raw_meat", 8, 1 }, { "nordic_farming:potato", 12, 1 } },
-  smith = { { "coal", 8, 1 }, { "iron_ingot", 2, 2 }, { "nordic_ores:tin_ingot", 2, 2 } },
+  smith = { { "coal", 8, 1 }, { "iron_ingot", 2, 2 }, { "nordic_ores:tin_ingot", 2, 2 }, { "nordic_enemies:draug_iron", 1, 4 } },
   carpenter = { { "oak_log", 16, 1 }, { "spruce_log", 16, 1 } },
   baker = { { "egg", 12, 1 }, { "wheat", 16, 1 }, { "nordic_farming:wheat_flour", 12, 1 } },
 }

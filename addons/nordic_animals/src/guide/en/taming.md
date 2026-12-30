@@ -5,6 +5,8 @@ order: 1
 ---
 Give a wild adult animal food that it likes. It does not always work the first time.
 
+Red deer and reindeer are afraid of people. Hold wheat or an apple and **sneak** up on them, and they let you come close. Walk upright or hold something else and they flee.
+
 - Goat, reindeer, red deer and moose: wheat or apple.
 - Dog and cat: raw or cooked meat.
 

@@ -224,6 +224,10 @@ def drop(item, lo, hi, chance=1.0):
     return {"item": "base:" + item, "chance": chance, "min": lo, "max": hi}
 
 
+def ours(item, lo, hi, chance=1.0):
+    return {"item": P + item, "chance": chance, "min": lo, "max": hi}
+
+
 def wander(idle, radius):
     return [{"do": "wander", "idle": idle, "radius": radius}]
 
@@ -243,12 +247,12 @@ def mobs():
         mob("viper", viper(), 4, (0.4, 0.25), 0.8, 2.2, hunter(4, 1, 0.9, 2.5, 3) + wander([6, 16], 4), [],
             {"biomes": ["#swamp", "#grassland", "#wet"], "group": [1, 1], "weight": 0.4, "time": "day"}),
         mob("forest_troll", troll(1.15, "#7d8660", "#5c6446", "#4f7a2a", "#3f3020", "#8a8a62"), 80, (1.3, 2.7), 1.3, 3.6,
-            hunter(80, 8, 2.0, 2.2, 14) + wander([3, 9], 10), [drop("leather", 2, 4), drop("gold_ingot", 1, 3), drop("diamond", 1, 1, 0.15)], sound="bear"),
+            hunter(80, 8, 2.0, 2.2, 14) + wander([3, 9], 10), [ours("troll_hide", 2, 4), drop("gold_ingot", 1, 3), drop("diamond", 1, 1, 0.15)], sound="bear"),
         mob("mountain_troll", troll(1.6, "#8a8d8a", "#62666a", "#7e8a5a", "#c8c4b8", "#9a9490"), 160, (1.8, 3.8), 1.2, 3.4,
             [{"do": P + "shoot", "kind": "boulder"}] + hunter(160, 12, 2.6, 2.6, 16) + wander([4, 12], 8),
-            [drop("gold_ingot", 3, 6), drop("diamond", 1, 3, 0.7), drop("iron_ingot", 2, 5)], sound="bear"),
+            [ours("troll_hide", 4, 7), drop("gold_ingot", 3, 6), drop("diamond", 1, 3, 0.7), drop("iron_ingot", 2, 5)], sound="bear"),
         mob("draug", draug(), 34, (0.7, 1.9), 1.4, 3.8, hunter(34, 5, 1.6, 1.6, 16) + wander([2, 6], 10),
-            [drop("gold_ingot", 1, 2, 0.6), drop("iron_ingot", 1, 3)], color_variation={"value": 0.08}),
+            [drop("gold_ingot", 1, 2, 0.6), ours("draug_iron", 1, 3)], color_variation={"value": 0.08}),
     ]
 
 

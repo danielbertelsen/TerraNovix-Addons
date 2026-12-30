@@ -4,6 +4,9 @@ local materials = {
     { name = "bronze", ingredient = P .. "bronze_ingot" },
     { name = "steel", ingredient = "#" .. P .. "steel_ingots" },
 }
+if tnx.mods.is_loaded("nordic_enemies") then
+    materials[#materials + 1] = { name = "draug_iron", ingredient = "nordic_enemies:draug_iron" }
+end
 local tools = {
     { name = "pickaxe", pattern = { "MMM", " S ", " S " } },
     { name = "axe", pattern = { "MM", "MS", " S" } },

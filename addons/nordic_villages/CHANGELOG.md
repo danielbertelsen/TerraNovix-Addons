@@ -1,5 +1,9 @@
 # Nordic Villages: endringer
 
+## 0.8.0
+- **Røverangrep** (punkt 778, med Nordic Enemies 0.4.0): beboerne roper, løper hjem og holder seg inne til røverne er borte. Vaktene slåss. Hver spiller som felte røvere, får 3 kobberbarrer per røver og 10 for høvdingen når landsbyen er trygg, og beboerne takker til og med neste dag.
+- Jegeren kjøper trollskinn, og smeden kjøper draugjern.
+
 ## 0.7.5
 - **Navn over hodet (punkt 732):** beboerne viser navn og yrke.
 - **Snakkebobler:** de hilser i en boble når du kommer nær, og svarer i en boble når du høyreklikker. Krever en core med `mobs.say`; ellers kommer replikken i chatten.

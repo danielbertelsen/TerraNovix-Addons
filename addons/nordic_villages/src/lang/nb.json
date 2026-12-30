@@ -80,6 +80,11 @@
           "guard_1": "Fra tårnet ser jeg veien i begge retninger.",
           "guard_2": "Hold deg til lyset når det blir mørkt."
         },
+        "raid": {
+          "thanks": "Der er du! Takk for at du tok røverne. Bygda glemmer det ikke.",
+          "talk": "Røvere! Kom deg inn!",
+          "paid": "Landsbyen er trygg igjen. Du får {n} kobberbarrer i takk."
+        },
         "trade": {
           "sells": "Kjøp",
           "buys": "Selg",

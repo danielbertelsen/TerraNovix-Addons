@@ -484,7 +484,7 @@
     "nordic_power.station.size_x": "Inside width (east-west)",
     "nordic_power.station.size_y": "Inside height",
     "nordic_power.station.size_z": "Inside depth (north-south)",
-    "nordic_power.steam.size": "Each block of room inside gives 25 kW of heat. The steam engine needs 60 kW, the turbines 300 and 750 kW.",
+    "nordic_power.steam.size": "Place the control one block above the ground, because the boiler has a floor. Each block of room inside gives 25 kW of heat. The steam engine needs 60 kW, the turbines 300 and 750 kW.",
     "nordic_power.steam.boiler.working": "Making steam",
     "nordic_power.steam.boiler.output_full": "Full of steam, waiting for someone to use it",
     "nordic_power.steam.boiler.no_input": "Out of water or fuel",

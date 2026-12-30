@@ -8,7 +8,7 @@ En kjel brenner kull, stokker eller flytende brensel og koker vann til damp. Dam
 Rørene er fra Nordic Logistics: gassrør til dampen, væskerør til vannet.
 
 ## Kjelen
-Kjelen er en boks i den størrelsen du vil ha. Sett ned styringen, velg størrelsen i vinduet og bygg. Hver blokk plass inni gir 25 kW varme. Den trenger en brenselluke, en vannkobling og en dampkobling i veggene.
+Kjelen er en boks i den størrelsen du vil ha. Sett styringen én blokk over bakken (kjelen har gulv), velg størrelsen i vinduet og bygg. Hver blokk plass inni gir 25 kW varme. Den trenger en brenselluke, en vannkobling og en dampkobling i veggene.
 {recipe nordic_power:boiler}
 {recipe nordic_power:boiler_wall}
 {recipe nordic_power:fuel_port}

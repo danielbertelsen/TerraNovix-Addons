@@ -8,7 +8,7 @@ A boiler burns coal, logs or liquid fuel and turns water into steam. The steam g
 The pipes are from Nordic Logistics: gas pipes for the steam, fluid pipes for the water.
 
 ## The boiler
-The boiler is a box of the size you want. Place the control, choose the size in the window and build. Each block of room inside gives 25 kW of heat. It needs a fuel port, a water port and a steam port in its walls.
+The boiler is a box of the size you want. Place the control one block above the ground (the boiler has a floor), choose the size in the window and build. Each block of room inside gives 25 kW of heat. It needs a fuel port, a water port and a steam port in its walls.
 {recipe nordic_power:boiler}
 {recipe nordic_power:boiler_wall}
 {recipe nordic_power:fuel_port}

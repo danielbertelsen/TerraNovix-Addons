@@ -484,7 +484,7 @@
     "nordic_power.station.size_x": "Bredde inni (øst-vest)",
     "nordic_power.station.size_y": "Høyde inni",
     "nordic_power.station.size_z": "Dybde inni (nord-sør)",
-    "nordic_power.steam.size": "Hver blokk plass inni gir 25 kW varme. Dampmaskinen trenger 60 kW, turbinene 300 og 750 kW.",
+    "nordic_power.steam.size": "Sett styringen én blokk over bakken, for kjelen har gulv. Hver blokk plass inni gir 25 kW varme. Dampmaskinen trenger 60 kW, turbinene 300 og 750 kW.",
     "nordic_power.steam.boiler.working": "Lager damp",
     "nordic_power.steam.boiler.output_full": "Full av damp, venter på at noen bruker den",
     "nordic_power.steam.boiler.no_input": "Mangler vann eller brensel",

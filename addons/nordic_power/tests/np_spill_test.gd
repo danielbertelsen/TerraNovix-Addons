@@ -169,19 +169,20 @@ func _pipe(id: String, points: Array) -> void:
 
 # En kjel fra vinduet (standardstørrelsen, 300 kW), fylt for hånd, som driver turbinen på 100 kW og den store generatoren.
 func _steam(at: Vector3i) -> void:
-	_put(P + "boiler", at)
+	var kettle := at + Vector3i.UP # gulvet i kjelen ligger under styringen
+	_put(P + "boiler", kettle)
 	await _stand(Vector3(at) + Vector3(0.5, 0.1, 3.5))
-	await _press(at, "build1")
-	check("kjelen er bygget fra vinduet", await _formed(at))
-	var fuel := at + Vector3i(-1, 0, 0)
-	var water := at + Vector3i(1, 0, 0)
+	await _press(kettle, "build1")
+	check("kjelen er bygget fra vinduet", await _formed(kettle))
+	var fuel := kettle + Vector3i(-1, 0, 0)
+	var water := kettle + Vector3i(1, 0, 0)
 	var steam := at
 	for x in range(-2, 3):
-		if world.get_block(at + Vector3i(x, 3, -1)) == world.find_block(P + "steam_port"):
-			steam = at + Vector3i(x, 3, -1)
+		if world.get_block(kettle + Vector3i(x, 3, -1)) == world.find_block(P + "steam_port"):
+			steam = kettle + Vector3i(x, 3, -1)
 	for x in range(-2, 3):
-		if world.get_block(at + Vector3i(x, 3, -2)) == world.find_block(P + "steam_port"):
-			steam = at + Vector3i(x, 3, -2)
+		if world.get_block(kettle + Vector3i(x, 3, -2)) == world.find_block(P + "steam_port"):
+			steam = kettle + Vector3i(x, 3, -2)
 	check("lukene ble med", steam != at and world.get_block(fuel) == world.find_block(P + "fuel_port") and world.get_block(water) == world.find_block(P + "water_port"))
 	var turbine := at + Vector3i(9, 0, 0)
 	_put(P + "steam_turbine", turbine)
@@ -197,7 +198,7 @@ func _steam(at: Vector3i) -> void:
 	var f := "nordic_logistics:fluid_pipe"
 	var up := steam + Vector3i.UP
 	_pipe(g, [up, Vector3i(up.x, up.y, at.z - 2), Vector3i(at.x + 6, up.y, at.z - 2), Vector3i(at.x + 6, at.y, at.z - 2)])
-	_pipe(f, [turbine + Vector3i(1, 0, -3), turbine + Vector3i(1, 0, -5), at + Vector3i(4, 0, -5), at + Vector3i(4, 0, 0), at + Vector3i(4, 0, 1), at + Vector3i(1, 0, 1)])
+	_pipe(f, [turbine + Vector3i(1, 0, -3), turbine + Vector3i(1, 0, -5), at + Vector3i(4, 0, -5), at + Vector3i(4, 0, 0), at + Vector3i(4, 0, 1), at + Vector3i(4, 1, 1), at + Vector3i(1, 1, 1)])
 	await _stand(Vector3(at) + Vector3(0.5, 0.1, 3.5))
 	for i in 2:
 		await _hold("base:bucket_water", 1)
@@ -206,7 +207,8 @@ func _steam(at: Vector3i) -> void:
 	await _hold("base:coal", 40)
 	await _press(fuel, "")
 	await _close()
-	check("fylt for hånd: kjelen lager damp", await _until(func() -> bool: return _state(at, "tnx:machine").get("state") == "working", 8.0))
+	check("fylt for hånd: kjelen lager damp", await _until(func() -> bool: return _state(kettle, "tnx:machine").get("state") == "working", 8.0))
+	check("rørene står", world.get_block(up) == world.find_block(g) or world.block_name(maxi(world.get_block(up), 0)).begins_with(g))
 	check("dampen når turbinen, og den holder generatoren i gang", await _until(func() -> bool: return bool(_state(turbine, "tnx:grid_node").get("enabled", false)), 40.0))
 	var v := Vector3(at)
 	await _shot("13_dampkraftverk", v + Vector3(6, 8, 16), v + Vector3(6, 1, 0))
@@ -227,7 +229,11 @@ func _steam(at: Vector3i) -> void:
 	await _shot("17_stor_dampturbin", Vector3(large) + Vector3(3, 3.4, 6), Vector3(large) + Vector3(0, 1, 0))
 	if out != "":
 		await _stand(v + Vector3(0.5, 0.1, 3.5))
-		await _press(at, "")
+		player.target = { "hit": true, "block": kettle, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(kettle) + Vector3(0.5, 0.5, 1.0) }
+		var action: StringName = root.get_node("Controls").action("place")
+		Input.action_press(action)
+		player._use_held()
+		Input.action_release(action)
 		await _wait(1.0)
 		root.get_texture().get_image().save_png(out.path_join("18_kjelvindu.png"))
 		await _close()

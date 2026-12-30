@@ -91,7 +91,7 @@
     "nordic_oil.scanner.here.se": "Under you: {amount} m³",
     "nordic_oil.scanner.here.sw": "Under you: {amount} m³",
     "nordic_oil.scanner.here.w": "Under you: {amount} m³",
-    "nordic_oil.scanner.nothing": "No oil field within 256 blocks.",
+    "nordic_oil.scanner.nothing": "No oil field within 1024 blocks.",
     "nordic_oil.scanner.title": "Oil fields nearby",
     "nordic_oil.well.boring": "Boring",
     "nordic_oil.well.depth": "Bored down to height {y}",

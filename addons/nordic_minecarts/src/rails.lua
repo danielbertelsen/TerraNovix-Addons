@@ -17,35 +17,61 @@ tnx.register_curve_profile({
 })
 
 tnx.register_item({ id = M .. "rail", stack = 64, category = C, color = RAIL, texture = M .. "rail" })
--- Skinnelegger: høyreklikk start, sikt, høyreklikk slutt; endene legges midt i blokka, musehjulet endrer buradius, og en
--- ende på midten av en skinne lager en sporveksel (core 0.81, punkt 523). 1 skinne per 2 blokker. Banen (path) følger med til vogna.
+-- Skinnetang: høyreklikk start, sikt, høyreklikk slutt; endene legges midt i blokka, buen følger det du sikter på, og en ende på
+-- midten av en skinne lager en sporveksel. 1 skinne per 2 blokker. Snik + høyreklikk (`sneak_use`: da sender spillet item_used) tar
+-- opp en skinne eller en vogn, se cart.lua.
 tnx.register_item({ id = M .. "rail_tool", stack = 1, category = C, color = RAIL, texture = M .. "rail_tool",
   curve_tool = { profile = M .. "rail", max_length = 48, path = true, center = true, split = true, sneak_use = true,
-    radius = { min = 3, max = 32, default = 8 }, cost = { item = M .. "rail", per_block = 0.5 } } })
--- Sporvekselnøkkel: bytter hvilken gren vogna tar i en sporveksel (se cart.lua).
+    radius = { min = 3, max = 32 }, cost = { item = M .. "rail", per_block = 0.5 } } })
+-- Sporvekselnøkkel: bytter hvilken gren vogna tar i en sporveksel.
 tnx.register_item({ id = M .. "switch_key", stack = 1, category = C, color = "#c0a040", texture = M .. "switch_key" })
--- Skinneleggeren fjerner også: snik + høyreklikk nær en skinne tar den bort og gir skinner tilbake (`sneak_use`: bare da sender
--- spillet item_used for den).
 
-local function nearest_rail(x, y, z, range)
-  local best, bd
+function R.changed() end -- train.lua: vognene som kjører, må få ny rute
+
+-- Skinnene innen `range` blokker fra punktet: { id, off, distance }, nærmeste først.
+function R.near(x, y, z, range)
+  local out = {}
   for _, id in ipairs(tnx.curves.list()) do
     local c = tnx.curves.get(id)
     local n = c and c.profile == M .. "rail" and tnx.curves.nearest(id, x, y, z)
-    if n and n.off <= range and (not bd or n.off < bd) then best, bd = id, n.off end
+    if n and n.off <= range then out[#out + 1] = { id = id, off = n.off, distance = n.distance } end
   end
-  return best, bd
+  table.sort(out, function(a, b) return a.off < b.off end)
+  return out
 end
 
-tnx.on("item_used", function(e)
-  if e.item ~= M .. "rail_tool" or not e.has_target then return end
-  local id = nearest_rail(e.x + 0.5, e.y + 1, e.z + 0.5, 2.5)
-  if not id then return end
-  local c = tnx.curves.get(id)
-  tnx.curves.remove(id)
-  if R.changed then R.changed() end
-  if c and c.length then tnx.inventory.give(e.player, M .. "rail", math.ceil(c.length * 0.5)) end
-end)
+function R.nearest_rail(x, y, z, range)
+  local c = R.near(x, y, z, range)[1]
+  if c then return c.id, c.off end
+end
 
-R.nearest_rail = nearest_rail
+function R.lift(player, x, y, z)
+  local id = R.nearest_rail(x, y, z, 2.5)
+  local c = id and tnx.curves.get(id)
+  if not c then return end
+  tnx.curves.remove(id)
+  R.changed()
+  tnx.inventory.give(player, M .. "rail", math.ceil(c.length * 0.5))
+end
+
+function R.junction_key(x, y, z) return string.format("sw:%d:%d:%d", math.floor(x), math.floor(y), math.floor(z)) end
+
+-- Bytter hvilken gren vogna tar (rett fram eller avgrening) der den nærmeste skinna deler seg.
+function R.switch(player, x, y, z)
+  local id = R.nearest_rail(x, y, z, 3)
+  local cur = id and tnx.curves.get(id)
+  if not (cur and cur.points) then return end
+  local bp, bd
+  for _, p in ipairs({ cur.points[1], cur.points[#cur.points] }) do
+    local d = (p.x - x) ^ 2 + (p.z - z) ^ 2
+    if #(tnx.curves.at_point(p.x, p.y, p.z) or {}) > 2 and (not bd or d < bd) then bp, bd = p, d end
+  end
+  if not bp then return end
+  local key = R.junction_key(bp.x, bp.y, bp.z)
+  local to_branch = tnx.data.get(key) ~= "branch"
+  tnx.data.set(key, to_branch and "branch" or "straight")
+  tnx.players.message(player, to_branch and "nordic_minecarts.switch.branch" or "nordic_minecarts.switch.straight")
+  R.changed()
+end
+
 return R

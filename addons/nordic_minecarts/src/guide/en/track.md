@@ -4,7 +4,7 @@ icon: nordic_minecarts:rail_tool
 order: 10
 ---
 ## Laying rails
-1. Have rails in your inventory and hold the rail tool.
+1. Have rails in your inventory and hold the rail tongs.
 2. Press {key:place} where the track starts.
 3. Aim, and press {key:place} where it ends. The preview shows length and cost.
 
@@ -15,7 +15,7 @@ order: 10
 - One stretch is at most 48 blocks and costs 1 rail per 2 blocks.
 
 ## Removing rails
-Hold the rail tool, sneak ({key:sneak}) and press {key:place} on the rail. You get the rails back.
+Hold the rail tongs, sneak ({key:sneak}) and press {key:place} on the rail. You get the rails back.
 
 ## Switches
 Start or end a new track **in the middle of** a rail you already have, and you get a switch. Press {key:place} at the switch with the switch key to choose between straight and branch.

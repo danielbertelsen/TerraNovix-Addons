@@ -1,7 +1,12 @@
 -- Who comes out, where and when. Every few seconds, for every player in the main world:
 --   * at night, once: a roll for a troll, a draug (near water) and a band of robbers (world options `trolls`, `robbers`)
---   * the ruins of Nordic Ruins nearby may hold a camp of robbers (or a troll in a mine mouth, the draug in a mound)
+--   * places nearby may be lived in (camps.lua), wild ones from other addons may turn up, and hordes come (horde.lua)
 --   * with the day the trolls turn to stone, the draug is gone, and the roaming bands move on
+local S = require("spawn")
+local R = require("registry")
+local camps = require("camps")
+local horde = require("horde")
+local ground, around, spawn = S.ground, S.around, S.spawn
 local P = "nordic_enemies:"
 local M = "mod.nordic_enemies."
 local EVERY = 4
@@ -10,30 +15,6 @@ local TROLLS = { [P .. "forest_troll"] = true, [P .. "mountain_troll"] = true }
 local NIGHT_ONLY = { [P .. "forest_troll"] = true, [P .. "mountain_troll"] = true, [P .. "draug"] = true }
 
 local function flat(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2) end
-
-local AIR = { ["base:air"] = true, [""] = true }
--- A free place on the ground at (x, z), looked for round height y, or nil (not loaded, water, leaves, a roof).
-local function ground(x, z, y)
-  x, z, y = math.floor(x), math.floor(z), math.floor(y)
-  for at = y + 16, y - 16, -1 do
-    local b = tnx.world.get_block(x, at, z)
-    if b and not AIR[b] then
-      if b:find("water") or b:find("lava") or b:find("leaves") then return nil end
-      for up = 1, 3 do
-        if not AIR[tnx.world.get_block(x, at + up, z) or "?"] then return nil end
-      end
-      return { x = x + 0.5, y = at + 1, z = z + 0.5 }
-    end
-  end
-end
-
-local function around(p, near, far)
-  for _ = 1, 6 do
-    local a, d = math.random() * 2 * math.pi, near + math.random() * (far - near)
-    local at = ground(p.x + math.cos(a) * d, p.z + math.sin(a) * d, p.y)
-    if at then return at end
-  end
-end
 
 local function biome(at)
   local c = tnx.climate.at(at.x, at.y, at.z)
@@ -54,23 +35,6 @@ local function by_water(at)
   end
   return false
 end
-
--- A band is put out one by one (STEP seconds apart), so the game does not have to make them all in the same frame.
-local STEP = 0.25
-local queue, wait = {}, 0
-local function spawn(id, at, data)
-  if not at then return false end
-  queue[#queue + 1] = { id = id, at = at, data = data }
-  return true
-end
-tnx.on("tick", function(e)
-  wait = wait - e.dt
-  local q = wait <= 0 and table.remove(queue, 1)
-  if q then
-    wait = STEP
-    tnx.mobs.spawn(q.id, q.at.x, q.at.y, q.at.z, { data = q.data })
-  end
-end)
 
 local function count(mobs, p, ids, within)
   local n = 0
@@ -115,73 +79,50 @@ local function night_roll(p, c, mobs, robbers, trolls)
   end
 end
 
--- Camps in the ruins: what may live in which kind of building (the id is <kind>_<variant>).
-local LAIRS = { camp = "robbers", fort = "robbers", tower = "robbers", burned = "robbers", farm = "robbers", inn = "robbers",
-  kiln = "robbers", stand = "robbers", smithy = "robbers", castle = "robbers", mansion = "robbers",
-  minemouth = "troll", stones = "troll", mound = "draug", boathouse = "draug" }
-local BACK = 6 -- days before a cleared place is taken again
-local found = {} -- player id -> { x, z, list }: the ruins round where the player stood when we last looked
-
-local function ruins(p)
-  local f = found[p.id]
-  if not f or flat(f, p) > 32 then
-    f = { x = p.x, z = p.z, list = tnx.structures.find(p.x, p.z, 128, { mod = "nordic_ruins" }) }
-    found[p.id] = f
-  end
-  return f.list
-end
-
-local function camps(p, c, mobs, robbers, trolls, taken) -- taken: the camps another player just woke
-  if not tnx.mods.is_loaded("nordic_ruins") then return end
-  for _, s in ipairs(ruins(p)) do
-    local who = LAIRS[s.id:match(":(%a+)_") or ""]
-    local lair
-    for _, m in ipairs(s.markers or {}) do
-      if m.type == "lair" then lair = m break end
+-- The wild ones other addons added (nordic_enemies:wild): now and then one near a player, at most three of each at a time.
+local function wild(p, c, mobs)
+  if math.random(100) > 3 then return end
+  local weather, season = tnx.weather.get(), c.season
+  local here, pool, total = tnx.climate.at(p.x, p.y + 1, p.z), {}, 0
+  for _, e in ipairs(R.wild()) do
+    local ok = (not e.time or e.time == "any" or (e.time == "night") == c.night)
+      and (not e.min_distance or math.sqrt(p.x * p.x + p.z * p.z) >= e.min_distance)
+      and (not e.weather or (weather and weather.type == e.weather)) and (not e.season or e.season == season)
+      and (not e.underground or (here and here.underground))
+      and count(mobs, p, { [e.mob] = true }, 96) < 3
+    if ok and e.biomes then
+      local b, fits = here and here.biome or "", false
+      for _, want in ipairs(e.biomes) do fits = fits or b == want end
+      ok = fits
     end
-    -- the same places are lived in every time: two in five
-    if who and lair and (math.floor(lair.x) * 31 + math.floor(lair.z) * 17) % 5 < 2 then
-      local d = flat(lair, p)
-      local key = math.floor(lair.x) .. ":" .. math.floor(lair.z)
-      local cleared = tnx.data.get("cleared:" .. key)
-      local lives = taken[key]
-      for _, m in ipairs(mobs) do
-        lives = lives or (m.data and m.data.nordic_enemies_camp == key)
+    if ok then
+      pool[#pool + 1] = e
+      total = total + (e.weight or 1)
+    end
+  end
+  if #pool == 0 then return end
+  local r = math.random() * total
+  for _, e in ipairs(pool) do
+    r = r - (e.weight or 1)
+    if r <= 0 then
+      local at
+      if e.underground then -- on a floor near the player's own height
+        at = S.ground(p.x + math.random(-20, 20), p.z + math.random(-20, 20), p.y, 3)
+      else
+        at = S.around(p, 28, 44)
       end
-      local block = d > 24 and d < 72 and tnx.world.get_block(math.floor(lair.x), math.floor(lair.y), math.floor(lair.z))
-      if block and AIR[block] and not lives and not (cleared and c.day - cleared < BACK) then
-        local at = { x = math.floor(lair.x) + 0.5, y = lair.y, z = math.floor(lair.z) + 0.5 }
-        local data = { nordic_enemies_camp = key }
-        taken[key] = true
-        if who == "robbers" and robbers ~= "off" then
-          band(at, data, (s.id:find(":castle_") or s.id:find(":fort_")) and 1 or 0.15)
-        elseif who == "troll" and trolls and c.night then
-          spawn(troll_for(at), at, data)
-        elseif who == "draug" and trolls and c.night then
-          spawn(P .. "draug", at, data)
-        end
-      end
+      spawn(e.mob, at, {})
+      return
     end
   end
 end
-
--- A camp is cleared when the last of them is killed; it stays empty for some days.
-tnx.on("mob_killed", function(e)
-  local key = e.data and e.data.nordic_enemies_camp
-  if not key then return end
-  for _, m in ipairs(tnx.mobs.list()) do
-    if m.uid ~= e.uid and m.data and m.data.nordic_enemies_camp == key then return end
-  end
-  local c = tnx.calendar.get()
-  if c then tnx.data.set("cleared:" .. key, c.day) end
-end)
 
 -- Daylight.
 local function dawn(players, mobs)
   for _, m in ipairs(mobs) do
     if NIGHT_ONLY[m.id] then
       local air = tnx.climate.at(m.x, m.y + 1, m.z)
-      if air and not air.sheltered then
+      if air and not air.sheltered and not air.underground then
         tnx.fx.play({ x = m.x, y = m.y + 1.5, z = m.z }, { effect = "dust", amount = 30, size = 0.3, color = "#8a8a84" })
         if TROLLS[m.id] then tnx.items.drop("base:pebble", math.random(3, 6), m.x, m.y + 0.5, m.z) end
         tnx.mobs.remove(m.uid)
@@ -206,9 +147,11 @@ local function look()
   local taken = {}
   local robbers = tnx.settings.get("robbers") or "rare"
   local trolls = tnx.settings.get("trolls") ~= false
+  local ctx = { c = c, robbers = robbers, trolls = trolls, troll_for = troll_for, band = band }
   for _, p in ipairs(players) do
     if c.night then night_roll(p, c, mobs, robbers, trolls) end
-    camps(p, c, mobs, robbers, trolls, taken)
+    camps.look(p, mobs, ctx, taken)
+    wild(p, c, mobs)
     -- the roaming bands come for their player
     for _, m in ipairs(mobs) do
       if m.data and m.data.nordic_enemies_band == p.id and m.id ~= P .. "archer" and flat(m, p) > 12 then
@@ -216,6 +159,7 @@ local function look()
       end
     end
   end
+  horde.look(c, players, mobs)
 end
 
 local started = false
@@ -230,10 +174,10 @@ tnx.on("timer", function(e)
 end)
 
 -- For trying it out (a world with cheats): /enemy <name> puts one in front of you, /enemy band a band of robbers.
-tnx.register_command({ name = "enemy", usage = "<boar|wolverine|lynx|muskox|viper|forest_troll|mountain_troll|draug|robber|archer|chief|band>",
+tnx.register_command({ name = "enemy", usage = "<horde|boar|wolverine|lynx|muskox|viper|forest_troll|mountain_troll|draug|robber|archer|chief|band>",
   description = M .. "command" })
 local NAMES = { boar = true, wolverine = true, lynx = true, muskox = true, viper = true, forest_troll = true, mountain_troll = true,
-  draug = true, robber = true, archer = true, chief = true, band = true }
+  draug = true, robber = true, archer = true, chief = true, band = true, horde = true }
 tnx.on("command", function(e)
   if e.name ~= "enemy" then return end
   local what = e.args[1]
@@ -243,7 +187,14 @@ tnx.on("command", function(e)
       local lx, lz = p.look and p.look.x or 1, p.look and p.look.z or 0
       local len = math.max(0.1, math.sqrt(lx * lx + lz * lz))
       local at = ground(p.x + lx / len * 12, p.z + lz / len * 12, p.y) or { x = p.x + lx / len * 8, y = p.y, z = p.z + lz / len * 8 }
-      if what == "band" then band(at, { nordic_enemies_band = p.id }, 1) else spawn(P .. what, at, {}) end
+      if what == "band" then
+        band(at, { nordic_enemies_band = p.id }, 1)
+      elseif what == "horde" then
+        local c = tnx.calendar.get()
+        horde.test(p, c and c.day or 1, tnx.mobs.list())
+      else
+        spawn(P .. what, at, {}, true)
+      end
     end
   end
 end)

@@ -116,6 +116,7 @@ func _effects() -> void:
 		for k in v.get("set", {}): base[k] = S.get_value(k)
 	for s in spec["shots"]:
 		if s.get("forest", false) and not await _forest(s): continue
+		if s.has("lake") and not _lake(s): continue
 		await go_to(v3(s["from"])); cmd("time set %s" % s.get("hour", 13)); await wait(1.0); await quiet()
 		var cam := Camera3D.new(); root.add_child(cam)
 		cam.far = player.camera.far; cam.near = player.camera.near; cam.fov = float(s.get("fov", 75))
@@ -139,7 +140,9 @@ func _effects() -> void:
 				for c in v.get("code", []): _change_code(c)
 				for line in v.get("run", []): _run(line)
 				await wait(1.5)
-				if v.get("reload", false): await quiet()
+				if v.get("reload", false):
+					await quiet()
+					await wait(1.0) # quiet() slår 3D av. Uten ventingen blir bildet tomt
 				if v.get("no_3d", false): root.disable_3d = true
 				if round_no == 0: # også et bilde per variant, så vi ser at effekten virkelig ble slått av
 					root.get_texture().get_image().save_jpg(out.path_join("%s_%s.jpg" % [s["tag"], v["name"]]), 0.85)
@@ -155,6 +158,27 @@ func _effects() -> void:
 		_restore_code()
 		for k in base: S.set_value(k, base[k], false)
 		cam.queue_free(); player.camera.make_current()
+
+
+## Finner åpent og dypt vann nærmest «stand» og setter kameraet s["lake"] blokker over (eller under) flata.
+func _lake(s: Dictionary) -> bool:
+	var from := v3(spec["stand"])
+	for radius in range(0, 8000, 50):
+		for i in 24:
+			var dir := Vector3(1, 0, 0).rotated(Vector3.UP, TAU * i / 24.0)
+			var at := from + dir * radius
+			var level := int(world.get_terrain_info(int(at.x), int(at.z))["water"])
+			var ok := true
+			for n in 7: # 90 blokker vann foran kameraet, i samme høyde
+				var t: Dictionary = world.get_terrain_info(int(at.x + dir.x * 15 * n), int(at.z + dir.z * 15 * n))
+				ok = ok and int(t["water"]) == level and level - int(t["height"]) >= (6 if n < 3 else 1)
+			if not ok: continue
+			s["from"] = [at.x, level + float(s["lake"]), at.z]
+			s["at"] = [at.x + dir.x * 80, level + (0.0 if s["lake"] > 0 else -4.0), at.z + dir.z * 80]
+			say("vann ved %s" % [s["from"]])
+			return true
+	say("FEIL: fant ikke vann")
+	return false
 
 
 ## Finner tett skog nærmest «stand», og setter kameraet lavt mellom trærne.

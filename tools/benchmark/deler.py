@@ -53,14 +53,25 @@ LOW = [{"name": "lav"}] + [{"name": "med_" + k, "set": {k: v}} for k, v in {
     "shadows": 1, "ssao": True, "glow": True, "antialiasing": 1, "clouds": True, "water_quality": 1, "water_reflections": True, "render_scale": 100}.items()] + [
     {"name": "uten_3d", "no_3d": True}]
 
+# Resten av grafikkmenyen, for å se hvilke valg som er verdt en plass der. Bare tall i en shader (fog, normal_strength, edge_radius) er ikke med
+REST = {"shadow_distance": 1, "particles": 0, "fx_lights": 8, "rounded_distance": 6, "edge_style": 1, "biome_colors": False, "season_colors": 0,
+        "block_animations": False, "detail_distance": 0, "lod_fade": False, "greedy": False, "mob_distance": 192}
+# Det Lav har på i dag, av, og det Lav ikke tilbys, på
+REST_LOW = dict(REST, particles=0, color_grading=False, normal_maps=False, foliage_sway=False, ambient_occlusion=False, rounded=False, leaves=0,
+                lod_merge=False, far_land=0, grass_detail=1, mountain_shadows=True, sun_rays=True, underwater=2)
+
+
+def each(values):
+    return [{"name": "grunn"}] + [{"name": k + "_" + str(v).lower(), "set": {k: v}, "reload": True} for k, v in values.items()]
+
+
 SHOTS = [{"tag": "gate", "from": [8.5, G + 2, -31], "at": [2, G + 3, 0]},
          {"tag": "by", "from": [-45, G + 26, -60], "at": [5, G, 10]},
          {"tag": "havn", "from": [-84, G + 5, 150], "at": [0, G, 165]},
          {"tag": "utsikt", "from": [0, G + 45, 60], "at": [600, G + 10, 500]},
          {"tag": "skog", "forest": True}]  # lavt mellom trær: løv og gress oppå hverandre
 LAKE = {"create": {"seed": 373866636, "rules": scener.RULES}, "stand": [264, 137.5, -1412]}
-LAKE_SHOTS = [{"tag": "innsjo", "from": [264, 137.5, -1412], "at": [264, 134, -1500]},
-              {"tag": "under_vann", "from": [264, 134, -1412], "at": [264, 133, -1500]}]
+LAKE_SHOTS = [{"tag": "innsjo", "lake": 3.5}, {"tag": "under_vann", "lake": -2.5}]  # skriptet finner vannet
 WILD = {"create": {"seed": 878579719, "rules": dict(scener.RULES, mobs_passive=True)}}  # der hakket på nesten ett sekund ble funnet (758)
 CENTER = [0.5, G + 40, -20.5]
 VIEW = {"view_distance": 16, "show_fps": False}
@@ -106,6 +117,10 @@ def plan():
     for tag, size, settings, extra in (("", FULL_HD, shader, []), ("_amd", HD, low, AMD)):
         p["D1_figurer" + tag] = ({"size": size, "settings": settings, "flights": [figures]}, extra)
         p["D2_smell" + tag] = ({"size": size, "settings": settings, "flights": [booms]}, extra)
+    few = [SHOTS[0], SHOTS[1], SHOTS[4]]
+    p["E1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": each(REST)}, [])
+    p["E2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS, variants=each({"underwater": 0})), [])
+    p["E3_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": each(REST_LOW)}, AMD)
     return p
 
 

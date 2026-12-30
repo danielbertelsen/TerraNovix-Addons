@@ -39,6 +39,7 @@ feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en ras
 - **C** stå i byen og fly ut av den: én linje per bilde i en CSV (hovedtråden delt i core, GDScript og Lua, tegning, nye skjermkortprogrammer). `_skript` har tid per skript og er litt tregere. C4 er flyturen der punkt 758 hakket
 - **D** hver figur vist for første og andre gang, og store eksplosjoner
 - **E** resten av grafikkmenyen, ett valg av gangen, for å se hvilke innstillinger som er verdt en plass der (E1 og E2 på RTX i 4K, E3 nivået Lav på det svake skjermkortet)
+- **F** hva blokkshaderen og dybdepasset koster, bit for bit (F1 på RTX i 4K, F2 nivået Lav på det svake skjermkortet)
 
 ```
 python tools/benchmark/bench.py bygg alt --innbyggere 200 --core C:\TerraNovix

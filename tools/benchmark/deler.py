@@ -60,6 +60,15 @@ REST = {"shadow_distance": 1, "particles": 0, "fx_lights": 8, "rounded_distance"
 REST_LOW = dict(REST, particles=0, color_grading=False, normal_maps=False, foliage_sway=False, ambient_occlusion=False, rounded=False, leaves=0,
                 lod_merge=False, far_land=0, grass_detail=1, mountain_shadows=True, sun_rays=True, underwater=2)
 
+# Hva blokkshaderen koster, bit for bit. Uten dybdepass faller SSAO bort, så den er bare med der SSAO er av (Lav)
+LAND_CODE = [{"name": n, "code": [[m, old, new] for m in ("block", "solid")]} for n, old, new in [
+    ("uten_anisotropi", "sampler2DArray blocks : source_color, filter_linear_mipmap_anisotropic", "sampler2DArray blocks : source_color, filter_linear_mipmap"),
+    ("uten_korn", "land_grain(ALBEDO, floor(v_world - v_wn * 0.02), v_world, gx, gy, 1.0 - v_emit)", "ALBEDO"),
+    ("uten_dis", "if (mist_density > 0.0)", "if (false)"),
+    ("enkelt_lys", "shader_type spatial;", "shader_type spatial;\nrender_mode diffuse_lambert, specular_disabled;")]]
+DEPTH = "PS.set_setting('rendering/driver/depth_prepass/enable', %s)"
+NO_DEPTH = {"name": "uten_dybdepass", "run": [DEPTH % "false"], "undo": [DEPTH % "true"]}
+
 
 def each(values):
     return [{"name": "grunn"}] + [{"name": k + "_" + str(v).lower(), "set": {k: v}, "reload": True} for k, v in values.items()]
@@ -121,6 +130,8 @@ def plan():
     p["E1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": each(REST)}, [])
     p["E2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS, variants=each({"underwater": 0})), [])
     p["E3_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": each(REST_LOW)}, AMD)
+    p["F1_4k"] = ({"size": UHD, "settings": shader, "shots": SHOTS, "variants": EFFECTS[:1] + LAND_CODE}, [])
+    p["F2_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1] + [NO_DEPTH] + LAND_CODE}, AMD)
     return p
 
 

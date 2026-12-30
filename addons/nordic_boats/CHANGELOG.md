@@ -1,5 +1,9 @@
 # Nordic Boats
 
+## 0.6.2 (punkt 833)
+- **Penere skum bak båtene:** flate, hvite flekker i vannflata som sprer seg og blir borte, i stedet for røykskyer litt under vann.
+- **Båt på rute stopper helt framme** også når en annen båt ligger tett forbi plassen.
+
 ## 0.6.1
 - **Flere båter med lys, lyd og kjølvann samtidig:** 40 (før 10, og 12 med lanterner). Krever en ny core (punkt 819).
 

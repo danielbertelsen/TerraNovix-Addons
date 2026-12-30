@@ -1,5 +1,10 @@
 # Nordic Animals: endringer
 
+## 0.11.1 (punkt 832)
+- **Salen synes:** rein, hjort og elg får sal med dekken, sete og stigbøyler på ryggen når du legger den på. En unge har ikke sal før den er voksen.
+- **Bjørnen i hi har lukkede øyne** som synes (før lå de skjult inni hodet).
+- Elgen har fått sin egen kopi av basens modell, med sal (`src/models/moose.glb`).
+
 ## 0.11.0 (punkt 837)
 - **Nye modeller:** alle 17 dyrene og bjørnen i hi er formede figurer med ledd i stedet for bokser, i samme stil som fiendene i Nordic Enemies.
 - **Nye animasjoner:** alle har egne bevegelser for å stå, gå, løpe, bli skadet og dø. Føttene står fast på bakken, haren og ekornet hopper, hjort, rein og geit beiter, hunden logrer, måken seiler mellom vingeslagene, fuglene folder vingene når de lander, blekkspruten skyter seg fram og hvalen slår med halen.

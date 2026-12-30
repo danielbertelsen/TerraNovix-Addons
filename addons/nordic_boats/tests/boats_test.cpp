@@ -781,6 +781,14 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	};
 	w.click(f, computer.x, computer.y, computer.z), press("add", a), press("add", b), press("go");
 	CHECK_MSG(w.errors.empty() && w.said.empty(), all(w.errors) + all(w.said));
+	if (!river && !big) { // another boat lies just past the quay: it still sails all the way in
+		w.aboard = 0, w.other = f;
+		const int moored = w.launch(name, 30, -1.5708);
+		const double len = w.g(f).sx - 0.8, r = byaw * 3.14159265 / 180;
+		std::printf("ved plassen %.1f %.1f, %.0f grader, annen båt %.1f foran\n", bx, bz, byaw, len);
+		w.set->teleport_subgrid(moored, "", tnx::SubgridPose{ 0, bx + std::cos(r) * len, w.g(moored).pose.y, bz - std::sin(r) * len, byaw });
+		w.run(3);
+	}
 	w.aboard = 0, w.stand(bx, 12, bz + 20);
 	const auto load = [&](int from, int to) {
 		for (int i = from; i < to; i++) w.access->set_block({ 2 + i % 3, 1 + i / 9, 1 + i / 3 % 3, f }, "base:stone");

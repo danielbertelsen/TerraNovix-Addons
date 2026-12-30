@@ -1,6 +1,7 @@
 """Shapes, joints and clips to .glb. A shape is a tube through rings (x, y, z, width, height), so bodies, limbs, horns and tufts are
 all made the same way. The figure is one mesh on a skeleton with one material: one draw call, however many joints it has. Only the
-kind "wool" gets a texture of its own (number 2), so the game can change it when the animal is shorn.
+kind "wool" gets a texture of its own (number 2), so the game can change it when the animal is shorn. The kind "gear" does
+too, but the model carries it see-through (a saddle): `save` leaves the real picture in `self.gear`, for the game to swap in.
 x right, y up, -z forward, 1 unit = 1 block. Rotations in degrees round x, y, z; positive x lifts a head and swings a leg forward.
 Feet are placed, not swung: a pose may give "feet", and the hip and knee are worked out from where the foot is (see `solve`)."""
 import io, json, math, random, struct
@@ -85,7 +86,7 @@ class Model:
                 [(-w + c, -h), (w - c, -h), (w, -h + c), (w, h - c), (w - c, h), (-w + c, h), (-w, h - c), (-w, -h + c)]
             loops.append([add(r[:3], add(mul(u, a), mul(v, b))) for a, b in pts])
         m = len(loops[0])
-        if not bend:
+        if not bend and kind != "gear":  # gear may be see-through, so it never hides what is under it
             self.solids += [(joint, len(self.faces), a, b) for a, b in zip(loops, loops[1:])]
         for a, b in zip(loops, loops[1:]):
             for i in range(m):
@@ -202,7 +203,7 @@ class Model:
         for n, (color, kind) in enumerate(tiles):
             rng = random.Random("%s%s" % (color, kind))
             base = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
-            shade = [[rng.uniform(-1, 1) * {"fur": 0.05, "skin": 0.035, "stone": 0.07, "cloth": 0.05, "horn": 0.05, "scale": 0.04, "wool": 0.03, "glow": 0}[kind] for _ in range(TILE)] for _ in range(TILE)]
+            shade = [[rng.uniform(-1, 1) * {"fur": 0.05, "skin": 0.035, "stone": 0.07, "cloth": 0.05, "horn": 0.05, "scale": 0.04, "wool": 0.03, "gear": 0.035, "glow": 0}[kind] for _ in range(TILE)] for _ in range(TILE)]
             def mark(x, y, v):
                 shade[y % TILE][x % TILE] += v
             if kind == "fur":
@@ -257,9 +258,10 @@ class Model:
     # --- the file ----------------------------------------------------------------------------------------------------------------
     def save(self, path):
         self.cull()
-        parts = [p for p in ([t for t in self.tiles if t[1] != "wool"], [t for t in self.tiles if t[1] == "wool"]) if p]
+        own = ("wool", "gear")  # a texture of its own
+        parts = [p for p in ([t for t in self.tiles if t[1] not in own], [t for t in self.tiles if t[1] in own]) if p]
         maps = [self.atlas(p) for p in parts]
-        self.faces.sort(key=lambda f: self.tiles[f[3]][1] == "wool")
+        self.faces.sort(key=lambda f: self.tiles[f[3]][1] in own)
         data, views, accs = bytearray(), [], []
 
         def put(raw):
@@ -338,6 +340,8 @@ class Model:
             anims.append({"name": cname, "channels": ch, "samplers": sa})
         mats = []
         for part, (img, cols, _) in zip(parts, maps):
+            if part[0][1] == "gear":
+                self.gear, img = img, Image.new("RGBA", img.size)
             mat = {"name": self.name, "pbrMetallicRoughness": {"baseColorTexture": picture(img), "metallicFactor": 0, "roughnessFactor": 0.95}}
             if any(kind == "glow" for _, kind in part):
                 dark = Image.new("RGB", img.size)
@@ -346,6 +350,8 @@ class Model:
                         box = (n % cols * TILE, n // cols * TILE, (n % cols + 1) * TILE, (n // cols + 1) * TILE)
                         dark.paste(img.crop(box), box[:2])
                 mat.update({"emissiveTexture": picture(dark), "emissiveFactor": [1, 1, 1]})
+            if part[0][1] == "gear":
+                mat["alphaMode"] = "MASK"
             mats.append(mat)
         doc = {"asset": {"version": "2.0", "generator": "TerraNovix sculpt.py"}, "scene": 0, "scenes": [{"nodes": [len(nodes) - 1]}], "nodes": nodes,
                "meshes": [{"primitives": prims}], "skins": [skin], "materials": mats, "accessors": accs, "bufferViews": views,

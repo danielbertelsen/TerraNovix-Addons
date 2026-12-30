@@ -206,6 +206,7 @@ function S.pilot(id, t, g, kind, k, afloat)
   if rem < 2 then want = math.min(want, d * 0.6) end
   if t.ticks % 5 == 0 then
     local far = (careful and not (c.narrow and open_water) and 1.5 or FRONT + v * v / (2 * BRAKE)) + (t.blocked and 1 or 0) -- litt mer når den venter, så den ikke lister seg fram
+    far = math.min(far, math.max(rem, d)) -- aldri forbi kaiplassen: en båt som ligger der framme, er ikke i veien
     t.blocked = rem > 1 and d > 0.1 and blocked(g, careful and ux or cx, careful and uz or cz, far, kind.draft, (not careful or c.narrow and open_water) and math.abs(off) < 30 and c or nil, t.s)
   end
   if t.blocked then want = 0 end

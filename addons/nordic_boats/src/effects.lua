@@ -4,6 +4,9 @@ local E = {}
 local BOATS = 40 -- en addon har 128 effekter (core 819): to per båt her, og lights.lua bruker 40
 local shown = {} -- båt -> true
 local count = 0
+-- Skummet: flate, hvite flekker som sprer seg bortover vannflata, synker litt og blir borte (baugen har kjørt fra dem).
+tnx.register_particle({ id = M .. "wake", amount = 8, lifetime = 1.6, speed = 0.45, spread = 90, gravity = -0.15, size = 0.22, grow = 2.4,
+  alpha = 0.7, area = 0.5, drag = 0.8, color = "#ffffff", end_color = "#d8ecf7" })
 
 function E.show(id, t, v, g, kind)
   if not shown[id] then
@@ -25,7 +28,8 @@ function E.show(id, t, v, g, kind)
   end
   if part > 0.1 then
     local c, s, x, z = math.cos(math.rad(kind.heading or 0)), math.sin(math.rad(kind.heading or 0)), g.size.x / 2, g.size.z / 2 -- midt på hekken
-    tnx.fx.set("b" .. id, { x = math.floor(x - c * (x - 0.5)), y = math.floor(kind.draft), z = math.floor(z + s * (z - 0.5)), frame = id }, { range = 80, effect = "foam", rate = 2 + 6 * part, amount = 4 + math.floor(10 * part), offset = { x = -c, y = -0.1, z = s } })
+    tnx.fx.set("b" .. id, { x = math.floor(x - c * (x - 0.5)), y = math.floor(kind.draft), z = math.floor(z + s * (z - 0.5)), frame = id }, { range = 80, effect = M .. "wake", rate = 3 + 7 * part, amount = 3 + math.floor(9 * part),
+      offset = { x = -c, y = kind.draft + 0.05 - math.floor(kind.draft) - 0.5, z = s } }) -- i vannflata (y er midten av ruta)
   else
     tnx.fx.remove("b" .. id)
   end

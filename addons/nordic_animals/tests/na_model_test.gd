@@ -32,6 +32,17 @@ func _clip(m) -> String:
 	return String(main.player.mobs._views.get(m.uid, {}).get("clip", "ingen modell"))
 
 
+## Tegnes salen? Dyret har da en byttet tekstur på modellens andre flate (salen er gjennomsiktig uten).
+func _saddled(m) -> bool:
+	var v: Dictionary = main.player.mobs._views.get(m.uid, {})
+	if v.is_empty():
+		return false
+	for mi in (v["root"] as Node).find_children("*", "MeshInstance3D", true, false):
+		if (mi as MeshInstance3D).get_surface_override_material_count() > 1 and (mi as MeshInstance3D).get_surface_override_material(1) != null:
+			return true
+	return false
+
+
 ## Alle klippene de viser i løpet av `secs`.
 func _seen(made: Dictionary, secs: float) -> Dictionary:
 	var out := {}
@@ -94,6 +105,22 @@ func _start() -> void:
 	check("og har en modell: " + _clip(hare), moves)
 	main._host.game.weather.day_count += 1
 	check("den blir brun igjen om våren", await _until(func() -> bool: return hare.type == P + "hare", 8.0))
+	# salen: den synes først når dyret har fått den, og en unge som vokser opp får ikke sal av seg selv
+	for id in [P + "reindeer", P + "red_deer", "base:moose"]:
+		var m = sim.spawn(id, main.player.body.pos + Vector3(5, 0.3, 0))
+		await _until(func() -> bool: return sim.life.has(m.uid) and main.player.mobs._views.has(m.uid), 5.0)
+		check(id + " uten sal fra starten", not _saddled(m))
+		preload("res://scripts/mob_tame.gd").tame(sim, m, 1, main._host.game.mods)
+		main._host.game.mod_bridge.mob_used(1, m, P + "saddle", 1)
+		check(id + " får synlig sal", await _until(func() -> bool: return _saddled(m), 5.0))
+		sim._remove(sim.mobs.find(m))
+	var calf = sim.spawn(P + "reindeer", main.player.body.pos + Vector3(5, 0.3, 0))
+	await _until(func() -> bool: return sim.life.has(calf.uid), 5.0)
+	life.set_life(sim, calf, { "baby": true, "grow": 0.99 })
+	check("kalven vokser opp", await _until(func() -> bool: return not life.is_baby(sim, calf), 60.0))
+	await _until(func() -> bool: return false, 2.0)
+	check("og har ikke sal", not _saddled(calf) and life.value(sim, calf, "p_saddle") == 1.0)
+	sim._remove(sim.mobs.find(calf))
 	var server = main._host.game.containers_net.world
 	var y := floori(main.player.body.pos.y + 0.1)
 	var x := floori(main.player.body.pos.x)

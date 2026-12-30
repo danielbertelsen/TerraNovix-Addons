@@ -17,9 +17,13 @@ static const char *SHAFT = "nordic_power:test_shaft";
 static ModFiles driver() {
 	ModFiles d;
 	d.folder = "drv";
-	d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.182","main":"main.lua","depends":["nordic_power"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.182","main":"main.lua","depends":["nordic_power"],"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.register_grid_node({ block = "base:stone", resource = "tnx:shaft", role = "consumer", torque = 900 })
+		tnx.add_to_tag("base:logs", { "base:oak_log" }) -- the base tags are not in this test
+		-- another addon's steam (a reactor): 2 m3/s
+		tnx.register_block({ id = "drv:reactor", color = "#ffffff", shape = "cube" })
+		tnx.register_grid_node({ block = "drv:reactor", resource = "tnx:gas", role = "source", rate = 2, item = "tnx:steam" })
 		tnx.on("command", function(e)
 			local a = e.args or {}
 			local x, y, z = tonumber(a[1]), tonumber(a[2]), tonumber(a[3])
@@ -32,6 +36,16 @@ static ModFiles driver() {
 			elseif e.name == "x_plan" then
 				local p = tnx.multiblock.plan(a[4], x, y, z, { orientation = tonumber(a[5] or 0) })
 				for _, c in ipairs(p.cells) do tnx.log("info", "cell " .. c.x .. " " .. c.y .. " " .. c.z .. " " .. c.block) end
+			elseif e.name == "x_frame" then
+				local p = tnx.multiblock.plan("nordic_power:boiler", x, y, z, { size = { x = tonumber(a[4]), y = tonumber(a[5]), z = tonumber(a[6]) } })
+				for _, c in ipairs(p.cells) do tnx.log("info", "cell " .. c.x .. " " .. c.y .. " " .. c.z .. " " .. c.block) end
+			elseif e.name == "x_put" then
+				tnx.log("info", "put " .. tnx.machines.insert(x, y, z, a[4], tonumber(a[5])))
+			elseif e.name == "x_tank" then
+				local m = tnx.machines.info(x, y, z)
+				local function n(id) return m.buffers[id] and m.buffers[id].amount or 0 end
+				tnx.log("info", ("tank %s %s steam=%.3f water=%.4f coal=%.3f speed=%.3f flow=%.0f cycles=%d"):format(m.state, tostring(m.reason), n("tnx:steam"),
+					n("tnx:water"), n("base:coal"), m.speed, m.generates and m.generates.flow or 0, m.cycles))
 			elseif e.name == "x_info" then
 				local g, m = tnx.grid.info(x, y, z) or {}, tnx.machines.info(x, y, z) or {}
 				local v = g.values or {}
@@ -42,7 +56,7 @@ static ModFiles driver() {
 	return d;
 }
 
-static void load(Env &e) {
+static void load(Env &e, bool pipes = false) {
 	ModValue v;
 	std::string perr;
 	CHECK_MSG(parse_json(slurp(std::string(getenv("TNX_CORE")) + "/game/mods/base/blocks.json"), v, perr), perr);
@@ -52,7 +66,9 @@ static void load(Env &e) {
 	e.mm.set_base_blocks(ids);
 	ModPackage pkg;
 	std::string err;
-	for (const char *id : { "nordic_machines", "nordic_power" }) {
+	std::vector<const char *> addons = { "nordic_machines", "nordic_power" };
+	if (pipes) addons.push_back("nordic_logistics");
+	for (const char *id : addons) {
 		CHECK_MSG(pkg.add_directory(ROOT + "/addons/" + id + "/src", err), err);
 		pkg.mods.back().folder = id;
 	}
@@ -495,6 +511,156 @@ static void test_motors() {
 	no_errors(h);
 }
 
+static double value(const std::string &s, const std::string &key) { // "... steam=1.2 ..."
+	const size_t at = s.find(" " + key + "=");
+	return at == std::string::npos ? -1 : std::atof(s.c_str() + at + key.size() + 2);
+}
+static std::string tank(Env &e, int x, int y, int z) {
+	return e.cmd("x_tank", { std::to_string(x), std::to_string(y), std::to_string(z) }, "tank ");
+}
+static void put(Env &e, int x, int y, int z, const char *what, double n) {
+	e.cmd("x_put", { std::to_string(x), std::to_string(y), std::to_string(z), what, std::to_string(n) }, "put ");
+}
+// Straight pieces of pipe from point to point.
+static void pipe(Env &e, const char *id, std::vector<BlockPos> points) {
+	const auto toward = [](int a, int b) { return a < b ? 1 : a > b ? -1 : 0; };
+	BlockPos p = points[0];
+	e.w.place(e.mm, p.x, p.y, p.z, id);
+	for (const BlockPos &to : points)
+		while (p.x != to.x || p.y != to.y || p.z != to.z) {
+			p.x += toward(p.x, to.x), p.y += toward(p.y, to.y), p.z += toward(p.z, to.z);
+			e.w.place(e.mm, p.x, p.y, p.z, id);
+		}
+}
+// A boiler with the control at (0, 20, 0) and its room to the north; gives the top of the steam port.
+static BlockPos boiler(Env &e, int sx, int sy, int sz) {
+	e.log.clear();
+	e.cmd("x_frame", { "0", "20", "0", std::to_string(sx), std::to_string(sy), std::to_string(sz) }, "cell ");
+	const std::vector<std::string> cells = e.log;
+	int lowest = 99;
+	for (const std::string &l : cells) {
+		int x, y, z;
+		char block[96];
+		if (std::sscanf(l.c_str(), "cell %d %d %d %95s", &x, &y, &z, block) == 4) e.w.place(e.mm, x, y, z, block), lowest = std::min(lowest, x);
+	}
+	e.w.place(e.mm, -1, 20, 0, "nordic_power:fuel_port");
+	e.w.place(e.mm, 1, 20, 0, "nordic_power:water_port");
+	const BlockPos roof{ lowest + 1, 20 + sy, -1 };
+	e.w.place(e.mm, roof.x, roof.y, roof.z, "nordic_power:steam_port");
+	return { roof.x, roof.y + 1, roof.z };
+}
+
+static void test_steam() {
+	std::printf("damp: kjel, rør, turbin etter last, og vannet tilbake\n");
+	const char *gas = "nordic_logistics:gas_pipe", *water = "nordic_logistics:fluid_pipe";
+	Env e;
+	load(e, true);
+	const BlockPos top = boiler(e, 2, 3, 2); // 12 blocks of room: 300 kW, just enough for the 100 kW turbine
+	CHECK(build(e, "nordic_power:steam_turbine", 10, 20, 0) == 24);
+	pipe(e, gas, { top, { top.x, top.y, -3 }, { 7, top.y, -3 }, { 7, 20, -3 }, { 8, 20, -3 } });
+	pipe(e, water, { { 11, 20, -3 }, { 15, 20, -3 }, { 15, 20, 3 }, { 1, 20, 3 }, { 1, 20, 1 } });
+	e.run(30);
+	CHECK_MSG(tank(e, 0, 20, 0).find("tank idle no_input") == 0, "tom kjel: " + tank(e, 0, 20, 0));
+	CHECK_MSG(info(e, 10, 20, 0).find("info false") == 0, "turbin uten damp: " + info(e, 10, 20, 0));
+	put(e, 0, 20, 0, "tnx:water", 4);
+	put(e, 0, 20, 0, "base:coal", 64);
+	e.run(20); // 10 s: still nearly cold
+	CHECK_MSG(value(tank(e, 0, 20, 0), "speed") < 12 * .4, "kald kjel: " + tank(e, 0, 20, 0));
+	e.run(1200);
+	std::string b = tank(e, 0, 20, 0), t = tank(e, 10, 20, 0);
+	CHECK_MSG(b.find("tank blocked output_full") == 0 && near(value(b, "speed"), 12, .01), "uten last blir kjelen full og holder varmen: " + b);
+	CHECK_MSG(t.find("tank idle no_load") == 0 && value(t, "cycles") == 0 && value(t, "flow") == 0, "uten last brukes ingen damp: " + t);
+	const double coal = value(b, "coal");
+	e.run(300);
+	CHECK_MSG(value(tank(e, 0, 20, 0), "coal") == coal, "ingen last, ikke noe kull: " + tank(e, 0, 20, 0));
+
+	e.w.place(e.mm, 12, 20, 0, SHAFT);
+	e.w.place(e.mm, 13, 20, 0, "base:stone"); // 900 Nm at 600 rpm: 56.5 kW
+	e.run(600);
+	const double coal0 = value(tank(e, 0, 20, 0), "coal");
+	const auto all_water = [&] { // the pipes hold nothing; a cycle under way may hold some
+		const std::string k = tank(e, 0, 20, 0), m = tank(e, 10, 20, 0);
+		return value(k, "water") + value(m, "water") + (value(k, "steam") + value(m, "steam")) / 100;
+	};
+	CHECK_MSG(near(all_water(), 4, .03), "vannet går i ring: " + std::to_string(all_water()));
+	e.run(1200);
+	b = tank(e, 0, 20, 0), t = tank(e, 10, 20, 0);
+	CHECK_MSG(near(e.w.flow(13, 20, 0), 900 * 600 * K, 60), "56,5 kW: " + std::to_string(e.w.flow(13, 20, 0)));
+	CHECK_MSG(near(info(e, 12, 20, 0).empty() ? 0 : number_after(info(e, 12, 20, 0), 4), 600, 1), "600 omdr/min: " + info(e, 12, 20, 0));
+	const double burnt = coal0 - value(b, "coal"), due = 900 * 600 * K * 3 * 600 / 5e6; // 10 minutes
+	CHECK_MSG(near(burnt, due, .5), "kull etter last: " + std::to_string(burnt) + " mot " + std::to_string(due));
+	CHECK_MSG(near(all_water(), 4, .03), "ikke noe vann borte: " + std::to_string(all_water()));
+	const std::string win = window(e, 10, 20, 0, "nordic_power:steam_turbine");
+	CHECK_MSG(win.find("steam.turbine.working") != std::string::npos && win.find("used=56.5") != std::string::npos && win.find("rpm value=600") != std::string::npos, win);
+	const std::string kettle = window(e, 0, 20, 0, "nordic_power:boiler");
+	CHECK_MSG(kettle.find("percent=100") != std::string::npos && kettle.find("no_") == std::string::npos, kettle);
+
+	// the water does not come back: the turbine fills up and stops
+	e.w.place(e.mm, 15, 20, 0, "base:air");
+	e.run(1500);
+	t = tank(e, 10, 20, 0);
+	CHECK_MSG(t.find("tank blocked output_full") == 0 && value(t, "flow") == 0, "uten vannretur: " + t);
+	e.w.place(e.mm, 15, 20, 0, water);
+	e.run(100);
+	CHECK_MSG(tank(e, 10, 20, 0).find("tank working") == 0, "rør på plass igjen: " + tank(e, 10, 20, 0));
+	// a hole in the boiler stops it; mended it goes on, and is still warm
+	e.w.place(e.mm, 0, 21, 0, "base:air");
+	e.run(20);
+	CHECK_MSG(tank(e, 0, 20, 0).find("tank unformed") == 0, "hull i kjelen: " + tank(e, 0, 20, 0));
+	e.w.place(e.mm, 0, 21, 0, "nordic_power:boiler_wall");
+	e.run(60);
+	CHECK_MSG(value(tank(e, 0, 20, 0), "speed") > 11, "varm etter reparasjon: " + tank(e, 0, 20, 0));
+	no_errors(e);
+
+	std::printf("damp: for liten kjel gir jevn, svakere kraft\n");
+	Env s;
+	load(s, true);
+	const BlockPos up = boiler(s, 1, 2, 1); // 50 kW of heat, a sixth of what the turbine can use
+	CHECK(build(s, "nordic_power:steam_turbine", 10, 20, 0) == 24);
+	pipe(s, gas, { up, { up.x, up.y, -3 }, { 7, up.y, -3 }, { 7, 20, -3 }, { 8, 20, -3 } });
+	pipe(s, water, { { 11, 20, -3 }, { 15, 20, -3 }, { 15, 20, 3 }, { 1, 20, 3 }, { 1, 20, 1 } });
+	put(s, 0, 20, 0, "tnx:water", 4);
+	put(s, 0, 20, 0, "base:oak_log", 64);
+	s.w.place(s.mm, 12, 20, 0, SHAFT);
+	s.w.place(s.mm, 13, 20, 0, "base:stone");
+	s.run(800);
+	double low = 1e9, high = 0, sum = 0;
+	for (int i = 0; i < 60; i++) {
+		s.run(5);
+		const double w = s.w.flow(13, 20, 0);
+		low = std::min(low, w), high = std::max(high, w), sum += w / 60;
+	}
+	std::printf("  %.1f til %.1f kW, snitt %.1f\n", low / 1000, high / 1000, sum / 1000);
+	CHECK_MSG(near(sum, 50000.0 / 3, 1200) && low > sum * .5, "jevn kraft med ved: " + tank(s, 0, 20, 0) + " / " + tank(s, 10, 20, 0));
+	no_errors(s);
+
+	std::printf("damp: dampmaskinen, den store turbinen og damp fra en annen addon\n");
+	Env r;
+	load(r, true);
+	r.w.place(r.mm, -4, 20, -2, "drv:reactor");
+	r.w.place(r.mm, -5, 20, -2, gas);
+	CHECK(build(r, "nordic_power:steam_turbine_large", 0, 20, 0) == 39);
+	r.w.place(r.mm, 1, 20, -3, water);
+	r.w.place(r.mm, 1, 20, -4, "nordic_logistics:tank");
+	r.w.place(r.mm, 2, 20, 0, SHAFT);
+	for (int y = 19; y <= 21; y += 2) r.w.place(r.mm, 2, y, 0, "base:stone");
+	for (int z = -1; z <= 1; z += 2) r.w.place(r.mm, 2, 20, z, "base:stone");
+	r.w.place(r.mm, 3, 20, 0, "base:stone"); // 5 x 900 Nm: more than the shaft and the turbine can give
+	// the reactor's pipe goes round the corner to the turbine's steam port (-3, 20, -2)
+	r.w.place(r.mm, -4, 20, -2, gas);
+	r.w.place(r.mm, -5, 20, -2, "drv:reactor");
+	r.run(600);
+	t = tank(r, 0, 20, 0);
+	CHECK_MSG(near(value(t, "flow"), 250000, 500), "250 kW: " + t);
+	CHECK_MSG(value(t, "water") < .1, "vannet ut i en tank: " + t);
+	CHECK(build(r, "nordic_power:steam_engine", 0, 40, 0) == 12);
+	r.w.place(r.mm, -2, 40, -1, "drv:reactor"); // right against the steam port, without a pipe
+	r.w.place(r.mm, 2, 40, 0, "base:stone"); // 900 Nm at 60 rpm
+	r.run(300);
+	CHECK_MSG(near(r.w.flow(2, 40, 0), 900 * 60 * K, 10), "dampmaskin: " + tank(r, 0, 40, 0));
+	no_errors(r);
+}
+
 // Blocks that appear without a block_changed (a chunk that loads, a subgrid that arrives) must be found within a few seconds, and a
 // player who walks away must get the shafts at the new place.
 static void test_unannounced() {
@@ -600,6 +766,7 @@ int main(int argc, char **argv) {
 	test_hydro();
 	test_generator();
 	test_motors();
+	test_steam();
 	test_order();
 	test_recipes();
 	if (failures) {

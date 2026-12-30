@@ -7,6 +7,7 @@ CORE=$(cd "${1:?gi stien til TerraNovix}" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
 LIB=/tmp/tnxlib
+python3 "$CORE/tools/versjon.py" --skriv > /dev/null  # version.gen.h and api_version.gen.h
 mkdir -p "$LIB"
 cat > "$LIB/Makefile" <<MK
 SRC=$CORE/native

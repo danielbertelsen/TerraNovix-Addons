@@ -1,5 +1,14 @@
 # Nordic Power: endringer
 
+## 0.8.0 (punkt 751, krever API 1.267)
+Dampkraft: kjel, damp i rør, turbin og vannet tilbake. Rørene er fra Nordic Logistics (gassrør og væskerør).
+- **Dampkjel** i fri størrelse, fra 1×2×1 til 4×5×4 inni. 25 kW varme per blokk inni, altså 50 til 2000 kW. Velg størrelsen i vinduet, så bygges boksen med brenselluke, vannkobling og dampkobling. Brenner kull, stokker og flytende brensel (`#tnx:fuel`, som diesel fra Nordic Oil). Fylles for hånd, med bånd eller med rør. Bruker et minutt på å bli varm, og brenner bare det dampen koster.
+- **Dampmaskin** (12 kW, 60 o/min), **dampturbin** (100 kW, 600 o/min) og **stor dampturbin** (250 kW, 600 o/min). De gir bare mekanisk kraft, og bruker damp etter lasten på akselen. Med for lite damp går de jevnt med mindre kraft.
+- **Vannet** kommer ut av turbinen og går i rør tilbake til kjelen. Ingenting forsvinner. Uten rør tilbake stopper turbinen når den er full.
+- **For andre addons:** dampen er `tnx:steam` i et vanlig `tnx:gas`-nett, så en reaktor kan mate de samme turbinene. 1 m³ damp er 500 kJ varme, og 100 m³ damp er 1 m³ vann.
+- Oppskrifter og side i guideboka. Modeller og sju teksturer er plassholdere.
+- Tester: `tests/power_test.cpp` (forbruk etter last, vannet i ring, for liten kjel, damp fra en annen addon) og et dampkraftverk i `tests/np_spill_test.gd`.
+
 ## 0.7.0 (punkt 772)
 - **Store maskiner av maskindeler:** med Nordic Ores trenger 22 kV-generatoren, 1 kV-motoren, battericellene og trafostasjonene 22/132 og 132/420 kV deler fra trinn III til V. Uten Nordic Ores er oppskriftene som før.
 

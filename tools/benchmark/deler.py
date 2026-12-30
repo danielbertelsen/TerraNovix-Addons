@@ -67,6 +67,11 @@ LAND_CODE = [{"name": n, "code": [[m, old, new] for m in ("block", "solid")]} fo
     ("uten_dis", "if (mist_density > 0.0)", "if (false)"),
     ("enkelt_lys", "shader_type spatial;", "shader_type spatial;\nrender_mode diffuse_lambert, specular_disabled;")]]
 
+# Hvorfor skogen er dyrest: uten hull (skjermkortet kan hoppe over skjulte piksler igjen), og få piksler (resten er trekanter)
+HOLES = [["block", "discard;", ";"], ["block", "ALPHA = t.a;\n\t\tALPHA_SCISSOR_THRESHOLD = alpha_cut;", ""]]
+FOREST = [{"name": "uten_hull", "code": HOLES}, {"name": "skala_50", "set": {"render_scale": 50}},
+          {"name": "uten_hull_skala_50", "code": HOLES, "set": {"render_scale": 50}}]
+
 
 def each(values):
     return [{"name": "grunn"}] + [{"name": k + "_" + str(v).lower(), "set": {k: v}, "reload": True} for k, v in values.items()]
@@ -132,6 +137,8 @@ def plan():
     p["F2_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1] + LAND_CODE}, AMD)
     # Uten dybdepass faller SSAO bort, så den måles bare på Lav. Godot leser valget når programmene lages, så det må stå fra start
     p["F3_amd_uten_dybdepass"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1], "project": "[rendering]\ndriver/depth_prepass/enable=false\n"}, AMD)
+    p["G1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": EFFECTS[:1] + FOREST, "passes": True}, [])
+    p["G2_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": LOW[:1] + FOREST, "passes": True}, AMD)
     return p
 
 

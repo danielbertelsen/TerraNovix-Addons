@@ -40,6 +40,7 @@ feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en ras
 - **D** hver figur vist for første og andre gang, og store eksplosjoner
 - **E** resten av grafikkmenyen, ett valg av gangen, for å se hvilke innstillinger som er verdt en plass der (E1 og E2 på RTX i 4K, E3 nivået Lav på det svake skjermkortet)
 - **F** hva blokkshaderen og dybdepasset koster, bit for bit (F1 på RTX i 4K, F2 nivået Lav på det svake skjermkortet)
+- **G** hvorfor skogen er dyrest: løv uten hull, og halv oppløsning (G1 på RTX i 4K, G2 nivået Lav på det svake skjermkortet)
 
 ```
 python tools/benchmark/bench.py bygg alt --innbyggere 200 --core C:\TerraNovix

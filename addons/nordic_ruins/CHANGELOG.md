@@ -1,5 +1,11 @@
 # Nordic Ruins
 
+## 0.2.0
+- Egne sider i guideboka (`P`): hvor ruinene ligger, og om kister og gjemmesteder.
+- Vindmøllene har spiss hette og tydelige vinger.
+- Gruveåpningene ligger i en ujevn, grodd steinrøys i stedet for en trappepyramide.
+- Husene har mer igjen inni: senger, bord og benker, høy i løene, lys ved alteret og ved utenfor jaktbuene.
+
 ## 0.1.0
 - Forlatte bygninger rundt i verdenen, 25 slag i 72 varianter: jaktbuer, leirplasser, vakttårn, nedbrente hus, gårder med låve, stabbur og brønn, langhus, vindmøller, stavkirkeruiner, steinringer, gravhauger, naust, smier, skysstasjoner, gruveåpninger, kullmiler, jaktstiger, borgruiner, gammer, kapeller, høyløer, herregårder og runesteiner.
 - To herskapshus, tre slott og en klosterruin: flere etasjer, tårn, kjellere, fangehull og gjenmurte skattkamre. De er sjeldne, og tomta jevnes så porten alltid kan nås.

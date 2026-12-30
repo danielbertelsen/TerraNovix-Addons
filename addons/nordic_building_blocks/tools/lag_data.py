@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genererer steindeler, tredeler, fargede blokker, møbler og yrkesblokker for Nordic Building Blocks (0.3.0 og 0.4.0).
+"""Genererer steindeler, tredeler, fargede blokker, møbler og yrkesblokker for Nordic Building Blocks (0.3.0, 0.4.0 og 0.5.0).
 Kjør fra addons/nordic_building_blocks:  python3 tools/lag_data.py
 Skriptet fjerner først alt det selv har laget (felt `_gen`) fra blocks.json, recipes.json, categories.json og lang/*.json,
 og legger det til på nytt. Håndskrevne oppføringer røres ikke. Plassholdertekstur tegnes i kode (gråtoner + `tint`)."""
@@ -118,7 +118,10 @@ def pattern(kind):
 def pat(name, kind, why):
     d = SRC / "textures" / "nordic_building_blocks" / ("items" if kind == "brick_item" else "blocks")
     d.mkdir(parents=True, exist_ok=True)
-    pattern(kind).save(d / (name + ".png"))
+    png = d / (name + ".png")
+    im = pattern(kind)  # alltid, så mønstrene etter blir like
+    if not png.exists():  # ekte teksturer ligger her nå: aldri skriv over dem
+        im.save(png)
     need.append((name, "items" if kind == "brick_item" else "blocks", why))
 
 # ------------------------------------------------------------------ 398: stein
@@ -238,7 +241,7 @@ for kid, ken, knb, kpat, form, hard, tool, snd, alpha in KINDS:
         elif form == "carpet":
             kw.update(shape="boxes", boxes=[[0, 0, 0, 1, 0.0625, 1]], collision=[[0, 0, 0, 1, 0.0625, 1]], flammable=30)
         elif form == "pane":
-            kw.update(transparent="blend", connects={"to": ["self", "solid", "#nordic_building_blocks:glass"],
+            kw.update(seal="full", transparent="blend", connects={"to": ["self", "solid", "#nordic_building_blocks:glass"],
                                                      "post": [0.4375, 0, 0.4375, 0.5625, 1, 0.5625], "arm": [0.4375, 0, 0, 0.5625, 1, 0.4375]})
         blk(bid, f"{den} {ken}", f"{dnb} {knb}", **kw)
         tags["nordic_building_blocks:" + kid].append(M + bid)
@@ -341,6 +344,45 @@ for sid in ("polished_stone", "polished_granite", "polished_slate", "polished_ba
     rcp("cut_" + sid, type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S(src)], result=S(M + sid))
 rcp("cut_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S(M + "bricks"))
 rcp("cut_stone_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S("base:stone_bricks"))
+
+# ------------------------------------------------------------------ 792: senger, bannere og lykter
+NEUTER = {"red": "Rødt", "orange": "Oransje", "yellow": "Gult", "lime": "Lime", "green": "Grønt", "cyan": "Turkis", "light_blue": "Lyseblått",
+          "blue": "Blått", "purple": "Lilla", "magenta": "Magenta", "pink": "Rosa", "brown": "Brunt", "black": "Svart", "gray": "Grått",
+          "light_gray": "Lysegrått", "white": "Hvitt"}
+WOOD = {"transparent": "none", "textures": {"all": "base:planks_warm"}, "tint": "#ffffff"}
+CLOTH = dict(category=CAT_COLOR, sound="grass", tool="axe", flammable=30, shape="boxes", shape_full="base:oak_planks")
+for did, den, dnb, col in DYES:
+    wool = M + "wool_" + did
+    # to-delt seng med retning (som basens): madrassen i ullfargen, ramme i tre, hvit pute (boks 3, bare i hodeenden)
+    blk("bed_" + did, den + " bed", dnb + " seng", category=CAT_COLOR, sound="wood", hardness=0.6, tool="axe", flammable=30,
+        interact="bed", firm=True, bed={}, color=col, tint=col, textures={"all": M + "wool"},
+        box_looks=[None, WOOD, {"transparent": "none", "tint": "#f2f2f2"}])
+    rcp("bed_" + did, type="shaped", station=WB, pattern=["WWW", "PPP"], key={"W": wool, "P": "#base:planks"}, result=S(M + "bed_" + did))
+    # banner: stående på stang, eller flatt mot veggen (baksiden mot nord, dreies etter spilleren)
+    rod = {"transparent": "none", "textures": {"all": "base:planks_warm"}, "tint": "#ffffff"}
+    blk("banner_" + did, den + " banner", NEUTER[did] + " banner", hardness=0.8, rotates=True, tint=col, textures={"all": M + "wool"},
+        boxes=BX((0.46875, 0, 0.4375, 0.53125, 1, 0.5), (0.1875, 0.875, 0.5, 0.8125, 0.9375, 0.5625),
+                 (0.1875, 0.375, 0.5, 0.8125, 0.875, 0.53125), (0.1875, 0.25, 0.5, 0.4375, 0.375, 0.53125), (0.5625, 0.25, 0.5, 0.8125, 0.375, 0.53125)),
+        box_looks=[rod, rod, None, None, None], **CLOTH)
+    blk("wall_banner_" + did, den + " wall banner", NEUTER[did] + " veggbanner", hardness=0.8, rotates=True, tint=col, textures={"all": M + "wool"},
+        boxes=BX((0.0625, 0.875, 0, 0.9375, 0.9375, 0.125), (0.125, 0.25, 0.03125, 0.875, 0.875, 0.09375),
+                 (0.125, 0.0625, 0.03125, 0.375, 0.25, 0.09375), (0.625, 0.0625, 0.03125, 0.875, 0.25, 0.09375)),
+        box_looks=[rod, None, None, None], **CLOTH)
+    rcp("banner_" + did, type="shaped", station=WB, pattern=["WWW", "WWW", " S "], key={"W": wool, "S": "base:stick"}, result=S(M + "banner_" + did))
+    rcp("wall_banner_" + did, type="process", station=WB, ingredients=[S(M + "banner_" + did)], result=S(M + "wall_banner_" + did))
+    rcp("banner_" + did + "_back", type="process", station=WB, ingredients=[S(M + "wall_banner_" + did)], result=S(M + "banner_" + did))
+
+GLOW = {"transparent": "none", "textures": {"all": M + "wax"}, "tint": "#ffc45a"}
+LAMP = dict(category=CAT_STONE, sound="stone", hardness=0.6, tool="pickaxe", tint="#4f535c", light=14, emissive=2,
+            shape="boxes", shape_full="base:stone", textures={"all": M + "iron"})
+blk("lantern", "Lantern", "Lykt", box_looks=[None, GLOW, None, None],
+    boxes=BX((0.3125, 0, 0.3125, 0.6875, 0.0625, 0.6875), (0.34375, 0.0625, 0.34375, 0.65625, 0.375, 0.65625),
+             (0.3125, 0.375, 0.3125, 0.6875, 0.4375, 0.6875), (0.4375, 0.4375, 0.4375, 0.5625, 0.5, 0.5625)), **LAMP)
+blk("hanging_lantern", "Hanging lantern", "Hengende lykt", box_looks=[None, GLOW, None, None],
+    boxes=BX((0.3125, 0.1875, 0.3125, 0.6875, 0.25, 0.6875), (0.34375, 0.25, 0.34375, 0.65625, 0.5625, 0.65625),
+             (0.3125, 0.5625, 0.3125, 0.6875, 0.625, 0.6875), (0.46875, 0.625, 0.46875, 0.53125, 1, 0.53125)), **LAMP)
+rcp("lantern", type="shaped", station=WB, pattern=["I", "T", "I"], key={"I": "base:iron_ingot", "T": "base:torch"}, result=S(M + "lantern", 2))
+rcp("hanging_lantern", type="shaped", station=WB, pattern=["C", "L"], key={"C": M + "chain", "L": M + "lantern"}, result=S(M + "hanging_lantern"))
 
 # ------------------------------------------------------------------ skriv ut
 blocks_doc["blocks"] += blocks

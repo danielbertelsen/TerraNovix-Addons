@@ -1,6 +1,7 @@
 -- Alt som lager eller bruker en gjenstand, som oppføringer panelet kan vise (Nordic Recipes 0.3):
 -- { key = fast navn (til favoritter), recipe = id for rutenettet (kan legges inn), widget = elementet «recipe»,
---   group = tekstnøkkelen til fanen (benken, ovnen, maskinen, drops), shapeless = true uten fast mønster }.
+--   group = tekstnøkkelen til fanen (benken, ovnen, maskinen, drops), shapeless = true uten fast mønster,
+--   needs = blokk-id-en når oppføringen er drops fra en blokk (for verktøykravet) }.
 -- Kilder: håndverk og ovn (recipes.*), maskiner (production.recipes), det blokker og dyr slipper (blocks.list, mobs.types)
 -- og oppskrifter andre addons har lagt i registeret `nordic_recipes:recipes`. Avslåtte gjenstander vises aldri.
 local M = { ALL = 65536 } -- ALL: så mange listene kan ha (standard er 1000, og alle Nordic-addonene har rundt 8000 gjenstander)
@@ -14,6 +15,7 @@ tnx.register_extension_point({ id = "nordic_recipes:machine_views",
 
 local machine_block, known, views, eggs -- lest første gang de trengs
 local droppers -- alt som slipper noe: { kind, source, shown, drops } (å liste alle blokkene tar 30 ms, så bare én gang)
+local needs -- blokk -> { tool, tier }: blokka slipper ingenting uten det verktøyet
 local members = {} -- #merkelapp -> gjenstandene som er med og ikke er slått av (ett oppslag i spillet tar over 100 ms)
 
 local function load_lists()
@@ -162,16 +164,20 @@ end
 
 local function add_drops(list, item, mode, d)
   local hit = mode == "uses" and (d.source == item or d.shown == item) or mode == "makes" and has(d.drops, item)
-  if hit then list[#list + 1] = { key = d.kind .. ":" .. d.source, group = "nordic_recipes.drops", widget = drop_widget(d.shown, d.drops) } end
+  if hit then
+    list[#list + 1] = { key = d.kind .. ":" .. d.source, group = "nordic_recipes.drops", widget = drop_widget(d.shown, d.drops),
+      needs = d.kind == "b" and d.source or nil } -- å høste med høyreklikk krever ikke verktøy
+  end
 end
 
 local function load_droppers()
   if droppers then return end
-  droppers = {}
+  droppers, needs = {}, {}
   local function add(kind, source, shown, drops)
     if type(drops) == "table" and #drops > 0 then droppers[#droppers + 1] = { kind = kind, source = source, shown = shown, drops = drops } end
   end
   for _, b in ipairs(tnx.blocks.list({ max = M.ALL })) do
+    if (b.tier or -1) >= 0 and (b.tool or "") ~= "" then needs[b.id] = { tool = b.tool, tier = b.tier } end
     add("b", b.id, b.id, b.drops)
     add("h", b.id, b.id, b.harvest)
   end
@@ -184,6 +190,19 @@ end
 function M.load()
   load_lists()
   load_droppers()
+end
+
+-- Teksten om verktøyet blokka krever for å slippe noe («Krever hakke av jern eller bedre»), eller nil uten krav. Nivåene
+-- er spillets: 1 stein, 2 kobber, 3 jern, 4 diamant.
+local LEVELS = { "stone", "copper", "iron", "diamond" }
+function M.need_label(block)
+  M.load()
+  local n = needs[block]
+  if not n then return nil end
+  local level = LEVELS[n.tier]
+  local text = n.tier == 0 and "needs_tool" or level and "needs_level" or "needs_tier"
+  return { type = "label", text = "nordic_recipes." .. text, size = 13, color = "#e0b060",
+    args = { tool = "tool." .. n.tool, level = level and "nordic_recipes.level_" .. level or n.tier } }
 end
 
 -- Alle oppføringene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn, maskiner, egne oppskrifter, drops.

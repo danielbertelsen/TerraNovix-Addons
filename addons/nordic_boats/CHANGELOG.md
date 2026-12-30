@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.6.1
+- **Flere båter med lys, lyd og kjølvann samtidig:** 40 (før 10, og 12 med lanterner). Krever en ny core (punkt 819).
+
 ## 0.6.0
 - **Seilbåt** (punkt 801): samme skrog som motorbåten, men uten motor og brensel. W og S heiser og firer seilene, mellomrom firer og bremser. Seilene stiller seg etter vinden selv.
 - **Seil** kan settes på egne skrog. Vinden og hvor den kommer fra vises på skjermen. Rett mot vinden får du ingen fart, fra siden får du mest.

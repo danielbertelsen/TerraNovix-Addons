@@ -1,7 +1,7 @@
 -- Årene, motorlyden, røyken og kjølvannet. Høyst to `fx.set` per båt, bare for båter noen styrer. Lanternene står i lights.lua.
 local M = "nordic_boats:"
 local E = {}
-local BOATS = 10 -- en addon har 32 effekter, og lights.lua bruker 12
+local BOATS = 40 -- en addon har 128 effekter (core 819): to per båt her, og lights.lua bruker 40
 local shown = {} -- båt -> true
 local count = 0
 

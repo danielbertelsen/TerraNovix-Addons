@@ -1,5 +1,8 @@
 # Nordic Oil: endringer
 
+## 0.2.1
+- **Asfalt er vei** for kjøretøy som følger vei (merkelappen `tnx:road`, punkt 824).
+
 ## 0.2.0 (punkt 772 og 774)
 - **Kjemianlegg** (3 × 3 × 3, 10 kW): bensin og kull blir gummi, bensin alene blir plast, tungolje og grus blir asfalt. Luker for væske og varer, og plasser i vinduet.
 - **Gummi og plast** går inn i delene i Nordic Machines i stedet for lær og glass.

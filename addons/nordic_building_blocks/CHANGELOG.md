@@ -1,5 +1,11 @@
 # Nordic Building Blocks: endringer
 
+## 0.5.0 (punkt 792)
+- **Senger i 16 farger:** to-delt seng med retning, som basens. Lages av 3 ullblokker i fargen og 3 planker. Du sover i dem og starter der, som i basens seng.
+- **Bannere i 16 farger:** stående på stang (6 ullblokker og en kvist) og veggbanner som henger flatt mot veggen (lages 1 til 1 av det stående, og tilbake). Uten bilde eller tekst: det trenger core.
+- **Lykt og hengende lykt** (lys 14): lykta av to jernbarrer og en fakkel (gir to), den hengende av en kjetting og en lykt.
+- Ingen nye teksturer: ullen, treet, jernet og voksen fra før.
+
 ## 0.4.5
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

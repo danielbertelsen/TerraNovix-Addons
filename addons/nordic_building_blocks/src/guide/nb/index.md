@@ -18,4 +18,7 @@ Sett dem inntil 4 blokker fra arbeidsbenken.
 
 - Høyreklikk en stokk med øks for å fjerne barken.
 - Tak og vinduer er tette, så rom under dem holder på varmen.
+- Senger (3 ull i samme farge og 3 planker) virker som vanlige senger.
+- Et banner står på stang, eller henger på veggen når du gjør det om til veggbanner.
+- Lykta lages av jern og fakkel, og den hengende av en kjetting og en lykt.
 - Karmvinduer vender etter hvor du står. En kvist gir sprosser, en halvblokk gir vannbrett.

@@ -1362,6 +1362,1147 @@
         "item": "base:stone_bricks",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_building_blocks:bed_red",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_red",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_red",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_red",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_red",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_red",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_red",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_red",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_red",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_red_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_red",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_red",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_orange",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_orange",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_orange",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_orange",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_orange",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_orange",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_orange",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_orange",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_orange",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_orange_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_orange",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_orange",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_yellow",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_yellow",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_yellow",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_yellow",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_yellow",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_yellow",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_yellow",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_yellow",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_yellow",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_yellow_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_yellow",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_yellow",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_lime",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_lime",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_lime",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_lime",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_lime",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_lime",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_lime",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_lime",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_lime",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_lime_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_lime",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_lime",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_green",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_green",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_green",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_green",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_green",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_green",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_green",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_green",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_green",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_green_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_green",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_green",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_cyan",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_cyan",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_cyan",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_cyan",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_cyan",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_cyan",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_cyan",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_cyan",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_cyan",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_cyan_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_cyan",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_cyan",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_light_blue",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_light_blue",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_light_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_blue",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_light_blue",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_light_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_light_blue",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_light_blue",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_light_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_blue_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_light_blue",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_light_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_blue",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_blue",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_blue",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_blue",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_blue",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_blue",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_blue_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_blue",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_blue",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_purple",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_purple",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_purple",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_purple",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_purple",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_purple",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_purple",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_purple",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_purple",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_purple_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_purple",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_purple",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_magenta",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_magenta",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_magenta",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_magenta",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_magenta",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_magenta",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_magenta",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_magenta",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_magenta",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_magenta_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_magenta",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_magenta",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_pink",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_pink",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_pink",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_pink",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_pink",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_pink",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_pink",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_pink",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_pink",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_pink_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_pink",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_pink",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_brown",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_brown",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_brown",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_brown",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_brown",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_brown",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_brown",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_brown",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_brown",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_brown_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_brown",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_brown",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_black",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_black",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_black",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_black",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_black",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_black",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_black",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_black",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_black",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_black_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_black",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_black",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_gray",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_gray",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_gray",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_gray",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_gray",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_gray",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_gray_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_gray",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_light_gray",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_light_gray",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_light_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_gray",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_light_gray",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_light_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_light_gray",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_light_gray",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_light_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_gray_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_light_gray",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_light_gray",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:bed_white",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "PPP"
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_white",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:bed_white",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_white",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "WWW",
+        "WWW",
+        " S "
+      ],
+      "key": {
+        "W": "nordic_building_blocks:wool_white",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:banner_white",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:banner_white",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wall_banner_white",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:banner_white_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wall_banner_white",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:banner_white",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lantern",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "I",
+        "T",
+        "I"
+      ],
+      "key": {
+        "I": "base:iron_ingot",
+        "T": "base:torch"
+      },
+      "result": {
+        "item": "nordic_building_blocks:lantern",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hanging_lantern",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "C",
+        "L"
+      ],
+      "key": {
+        "C": "nordic_building_blocks:chain",
+        "L": "nordic_building_blocks:lantern"
+      },
+      "result": {
+        "item": "nordic_building_blocks:hanging_lantern",
+        "count": 1
+      }
     }
   ]
 }

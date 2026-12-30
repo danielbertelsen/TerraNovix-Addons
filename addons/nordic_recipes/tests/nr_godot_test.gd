@@ -51,7 +51,7 @@ func _main() -> void:
 	book.stations = load("res://scripts/stations.gd").load_base()
 	host.set_recipe_book(book.to_book()) # basens oppskrifter, som i spillet
 	var cat: Dictionary = load("res://scripts/game_catalog.gd").build(items, bi, null)
-	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
+	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "tool": "pickaxe", "tier": 3, "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
 	for i in 5000:
 		cat["items"].append({ "id": "aa:filler_%04d" % i, "mod": "aa", "block": false, "stack": 64, "category": "", "tags": [], "disabled": false })
 	cat["mobs"] = [{ "id": "base:cow", "mod": "base", "type": "passive", "tags": [], "disabled": false, "drops": [{ "item": "base:leather", "chance": 1.0, "min": 1, "max": 2 }] }]
@@ -95,6 +95,10 @@ func _main() -> void:
 	check("valgene er der også med over 5000 gjenstander i spillet", _recipes()[0]["inputs"][0]["items"].size() >= 2)
 	# 0.3: drops, favoritter og legg inn.
 	check("R over kull viser malmen som slipper det", host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:coal" }) and _recipes().any(func(w): return w["inputs"][0]["item"] == "test:ore" and w["outputs"][0]["item"] == "base:coal" and is_equal_approx(w["outputs"][0]["chance"], 0.5)))
+	check("drops fra malmen sier hvilket verktøy den krever", _opened.back()["widgets"].any(func(w): return w.get("text") == "nordic_recipes.needs_level" and w["args"]["tool"] == "tool.pickaxe" and w["args"]["level"] == "nordic_recipes.level_iron"))
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:stone" })
+	check("en blokk som krever verktøy, sier det øverst", _recipes().size() >= 0 and _opened.back()["widgets"].any(func(w): return w.get("text") == "nordic_recipes.needs_tool" and w["args"]["tool"] == "tool.pickaxe"))
+	check("Tilbake går til kullet igjen", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "back", "values": {} }) and _recipes().any(func(w): return w["outputs"][0]["item"] == "base:coal"))
 	check("R over lær viser dyret som slipper det", host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:leather" }) and _recipes().any(func(w): return String(w["inputs"][0]["item"]).begins_with("base:cow")))
 	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" })
 	var chest: Array = _opened.back()["widgets"] if _recipes().size() > 0 else []

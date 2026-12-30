@@ -38,8 +38,16 @@ def look(t, far, down):
             ease(t, (0, 0), (0.1, 0), (0.17, far), (0.34, far), (0.42, -far * 0.8), (0.58, -far * 0.8), (0.68, 0), (1, 0)), ease(t, (0, 0), (0.17, 4), (0.34, 4), (0.42, -3), (0.58, -3), (0.68, 0), (1, 0)))
 
 
-def clips4(m, speed, side, bite, far=30, down=24, tail=8, spring=1.0, sway=1.0):
-    """`speed`: blocks a second in mobs.json. `side`: half the width, for lying down. `spring`: how much the back works in a gallop."""
+def pace(m, speed, period, most):
+    """How far a foot goes on the ground and the share of the stride it stands there, for a stride of `period` seconds at `speed`. A short
+    leg cannot reach that far: then it stands for less of the time and the animal floats between the steps, as in a trot."""
+    stride = speed * period / m.k
+    sweep = min(most * m.hip, 0.6 * stride)
+    return sweep, max(0.2, sweep / stride)
+
+
+def clips4(m, speed, chase, side, bite, far=30, down=24, tail=8, spring=1.0, sway=1.0, hop=False):
+    """`speed`, `chase`: blocks a second in mobs.json (speed and chase_speed). `hop`: goes in small leaps like a hare. `side`: half the width, for lying down. `spring`: how much the back works in a gallop."""
     h = m.hip
     def idle(t):
         breath = S(t * 3)
@@ -48,23 +56,28 @@ def clips4(m, speed, side, bite, far=30, down=24, tail=8, spring=1.0, sway=1.0):
                 "Jaw": (-3 * max(0, S(t * 3)), 0, 0), "Tail": (4 * S(t * 2), tail * (S(t * 3) + 0.6 * S(t * 7)), 0), "feet": {}}
     m.clip("Idle", 6.0, idle, 61)
 
-    sweep, duty = h * 0.8, 0.6
+    size = math.sqrt(h * m.k)  # long legs swing slowly
+    sweep, duty = pace(m, speed, 0.75 * size, 0.95)
     secs = seconds(m, speed, sweep, duty)
-    amble = secs > 0.65  # a big animal puts the feet down one by one, a small one trots
+    amble = duty > 0.5  # a big animal puts the feet down one by one, a small one trots
     ph = {"HindL": 0, "FrontL": 0.24, "HindR": 0.5, "FrontR": 0.74} if amble else {"HindL": 0, "FrontR": 0.05, "HindR": 0.5, "FrontL": 0.55}
     def walk(t):
         dip = C(2 * (t - 0.3))
         return {"at": (0, -h * 0.05 - h * 0.025 * dip, 0), "Body": (0.8 * C(2 * t), 1.5 * S(t), 1.6 * sway * C(t - 0.3)), "Chest": (1.2 * C(2 * (t - 0.4)), -3 * S(t), -2.6 * sway * C(t - 0.3)),
                 "Head": (-3 * C(2 * (t - 0.36)) - 2, 2 * S(t), 0.9 * sway * C(t - 0.3)), "Tail": (3 * dip, tail * S(t - 0.1), 0), "feet": {n: step(t - p, sweep, duty, h * 0.2) for n, p in ph.items()}}
-    m.clip("Walk", secs, walk, 25)
 
-    sweep2, duty2 = h * 1.05, 0.32
-    gallop = {"HindL": 0, "HindR": 0.1, "FrontL": 0.42, "FrontR": 0.54}
-    def run(t):
+    gallop = {"HindL": 0, "HindR": 0.02, "FrontL": 0.46, "FrontR": 0.54} if hop else {"HindL": 0, "HindR": 0.1, "FrontL": 0.42, "FrontR": 0.54}
+    def run(t, sweep2, duty2):
         pitch, bow = 5 * spring * C(t - 0.2), 9 * spring * C(t - 0.4)
         return {"at": (0, -h * 0.05 + h * 0.13 * spring * C(t - 0.92), 0), "Body": (pitch, 0, 1.5 * S(t)), "Chest": (bow, 0, -1.5 * S(t)), "Head": (-0.8 * (pitch + bow) - 4, 0, 0),
                 "Jaw": (-6 - 4 * C(t), 0, 0), "Tail": (18 - 8 * C(t - 0.3), tail * 0.5 * S(t), 0), "feet": {n: step(t - p, sweep2, duty2, h * 0.36, 40) for n, p in gallop.items()}}
-    m.clip("Run", seconds(m, speed, sweep2, duty2), run, 25)
+    fast = pace(m, chase, 0.21 + 0.36 * size, 1.25)
+    m.clip("Run", seconds(m, speed, *fast), lambda t: run(t, *fast), 25)
+    if hop:
+        slow = pace(m, speed, 0.24 + 0.4 * size, 1.1)
+        m.clip("Walk", seconds(m, speed, *slow), lambda t: run(t, *slow), 25)
+    else:
+        m.clip("Walk", secs, walk, 25)
     m.clip("Attack", 0.5, blow(bite), 17)
     def hit(t):
         k = ease(t, (0, 0), (0.25, 1), (1, 0))
@@ -113,7 +126,7 @@ def boar(m):
         k = lambda a, b: ease(t, (0, 0), (0.4, a), (0.58, b), (0.7, b), (1, 0))
         return {"at": (0, k(-0.07, 0.03), k(0.08, -0.3)), "Body": (k(-2, 3), 0, 0), "Chest": (k(-8, 7), 0, 0), "Head": (k(-24, 34), k(-8, 10), k(0, -12)), "Jaw": (k(0, -12), 0, 0), "Tail": (k(0, 40), 0, 0),
                 "feet": {"FrontR": (k(0, -0.2), 0.08 * S(line(t, (0, 0), (0.3, 0), (0.58, 0.5), (1, 0.5))), 0)}}
-    clips4(m, 1.6, 0.27, gore, 18, 26, 10, 0.8)
+    clips4(m, 1.6, 4.6, 0.27, gore, 18, 26, 10, 0.8)
 
 
 def wolverine(m):
@@ -139,7 +152,7 @@ def wolverine(m):
                 m.spike(j, (s * 0.17 + x, 0.035, z + 0.02), (s * 0.17 + x, 0.0, z - 0.07), 0.028, 0.03, "#e6dcc0", "horn")
     eyes(m, 0.085, 0.555, -0.6, 0.036, "#d9962c")
     m.tube("Tail", [(0, 0.5, 0.48, 0.12, 0.12), (0, 0.44, 0.64, 0.2, 0.2), (0, 0.34, 0.8, 0.17, 0.17), (0, 0.24, 0.92, 0.04, 0.04)], dark, back=mid)
-    clips4(m, 1.7, 0.22, snap(m, 0.26), 34, 18, 8, 1.2, 2.2)
+    clips4(m, 1.7, 4.4, 0.22, snap(m, 0.26), 34, 18, 8, 1.2, 2.2)
 
 
 def lynx(m):
@@ -166,7 +179,7 @@ def lynx(m):
         k = lambda a, b: ease(t, (0, 0), (0.4, a), (0.58, b), (0.7, b), (1, 0))
         return {"at": (0, k(-0.13, 0.02), k(0.12, -0.34)), "Body": (k(-3, 16), 0, 0), "Chest": (k(6, 4), 0, 0), "Head": (k(8, -22), 0, 0), "Jaw": (k(-10, -38), 0, 0), "Tail": (k(20, -20), k(16, -16), 0),
                 "feet": {"FrontL": (k(0, -0.42), k(0, 0.62), k(0, 40)), "FrontR": (k(0, -0.3), k(0, 0.48), k(0, 40))}}
-    clips4(m, 1.8, 0.17, pounce, 42, 14, 14, 1.4, 1.4)
+    clips4(m, 1.8, 5.4, 0.17, pounce, 42, 14, 14, 1.4, 1.4)
 
 
 def muskox(m):
@@ -195,7 +208,7 @@ def muskox(m):
         k = lambda a, b: ease(t, (0, 0), (0.4, a), (0.58, b), (0.7, b), (1, 0))
         return {"at": (0, k(-0.05, -0.02), k(0.16, -0.42)), "Body": (k(2, -3), 0, 0), "Chest": (k(-4, -4), 0, 0), "Head": (k(-34, 10), 0, k(0, 7)), "Tail": (k(0, 20), 0, 0),
                 "feet": {"FrontL": (k(0, -0.3), 0.1 * S(line(t, (0, 0), (0.3, 0), (0.58, 0.5), (1, 0.5))), 0), "HindR": (k(0, -0.16), 0, k(0, -10))}}
-    clips4(m, 1.2, 0.46, charge, 14, 16, 5, 0.6, 1.2)
+    clips4(m, 1.2, 4.8, 0.46, charge, 14, 16, 5, 0.6, 1.2)
 
 
 def viper(m):

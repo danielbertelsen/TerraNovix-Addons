@@ -147,6 +147,19 @@ def plan():
     p["H2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS[:1], variants=full + up((65, 50)), moving=True), [])
     p["H3_1080p"] = ({"size": FULL_HD, "settings": shader, "shots": few, "variants": full + up((65,)), "moving": True}, [])
     p["H4_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": full + up((75, 50)), "moving": True}, AMD)
+    # Runde 2: små gevinster, så alle variantene måles fem ganger om hverandre, med tid per tegnepass
+    prio = lambda n: "world.solid_material.set_render_priority(%d)" % n
+    glow = "RS.environment_glow_set_use_bicubic_upscale(%s)"
+    small = [EFFECTS[0], {"name": "glod_linear", "run": [glow % "false"], "undo": [glow % "true"]}, {"name": "hele_forst", "run": [prio(-1)], "undo": [prio(0)]},
+             {"name": "hele_sist", "run": [prio(2)], "undo": [prio(0)]}]  # den siste er feil vei med vilje: er den lik grunn, er rekkefølgen slik i dag
+    many = {"size": UHD, "settings": shader, "passes": True, "rounds": 5, "all_rounds": True, "seconds": 6}
+    p["I1_4k"] = (dict(many, shots=SHOTS, variants=small), [])
+    p["I2_4k"] = (dict(many, **LAKE, shots=LAKE_SHOTS, variants=small), [])
+    p["I3_4k_natt"] = ({"size": UHD, "settings": shader, "shots": [dict(SHOTS[0], tag="gate_natt", hour=23)], "variants": small[:2], "moving": True, "passes": True}, [])
+    for turn in "ab":  # terskelen leses ved start
+        for v in ("0.05", "0.1"):
+            p["I4_4k_kant_%s_%s" % (v, turn)] = (dict(many, rounds=2, shots=few, variants=EFFECTS[:1], moving=True,
+                                                      project="[rendering]\nanti_aliasing/quality/smaa_edge_detection_threshold=%s\n" % v), [])
     return p
 
 

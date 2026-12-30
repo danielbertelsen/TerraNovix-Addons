@@ -127,7 +127,7 @@ func _effects() -> void:
 			var order: Array = spec["variants"].duplicate()
 			if round_no % 2 == 1: # motsatt vei, og bare det som skilte seg fra grunnoppsettet. Resten er støy
 				order.reverse()
-				order = order.filter(func(v): return absf(first[v["name"]] / maxf(first[spec["variants"][0]["name"]], 0.001) - 1.0) > 0.02 or v == spec["variants"][0])
+				if not spec.get("all_rounds", false): order = order.filter(func(v): return absf(first[v["name"]] / maxf(first[spec["variants"][0]["name"]], 0.001) - 1.0) > 0.02 or v == spec["variants"][0])
 			for v in order:
 				_restore_code()
 				var sky := String(v.get("weather", "clear"))

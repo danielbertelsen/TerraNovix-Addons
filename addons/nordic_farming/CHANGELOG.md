@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.4.0
+- **Ville planter i Nordic Biomes (punkt 783):** små klynger med villøk, villnepe, villkål, villerter, villbygg, villhavre, villin, vaid, krapp og vau i naturen. Plukk dem for å få avlingen og frø. Gjelder land som lages etter oppdateringen. Uten Biomes er alt som før.
+
 ## 0.3.0
 - **Mat og vekster til kolonien (punkt 773):** har du også Nordic Colonies (0.10.0), spiser innbyggerne all maten herfra, og bonden dyrker de 13 vekstene. Virker som før uten Colonies.
 - To registre andre addons kan lese: `nordic_farming:food` (`item`, `food`, `leftover`) og `nordic_farming:crop` (`seed`, `plant`, `ripe`).

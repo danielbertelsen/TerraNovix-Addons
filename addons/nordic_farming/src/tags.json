@@ -77,7 +77,12 @@
       "nordic_farming:potato_3",
       "nordic_farming:cabbage_2",
       "nordic_farming:cabbage_3",
-      "base:berry_bush_bloom"
+      "base:berry_bush_bloom",
+      "nordic_farming:wild_pea",
+      "nordic_farming:wild_flax",
+      "nordic_farming:wild_woad",
+      "nordic_farming:wild_madder",
+      "nordic_farming:wild_weld"
     ],
     "nordic_farming:beeswax": [
       "nordic_farming:beeswax"

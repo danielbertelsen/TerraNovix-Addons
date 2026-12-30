@@ -5924,6 +5924,10 @@
         {
           "block": "nordic_biomes:thistle",
           "per256": 2
+        },
+        {
+          "block": "base:berry_bush_ripe",
+          "per256": 1
         }
       ],
       "priority": 20,
@@ -6004,6 +6008,10 @@
         {
           "block": "nordic_biomes:thistle",
           "per256": 4
+        },
+        {
+          "block": "base:berry_bush_ripe",
+          "per256": 1
         }
       ],
       "trees": [
@@ -6162,6 +6170,10 @@
         {
           "block": "nordic_biomes:fly_agaric",
           "per256": 2
+        },
+        {
+          "block": "base:berry_bush_ripe",
+          "per256": 1
         }
       ],
       "trees": [
@@ -6261,6 +6273,10 @@
         {
           "block": "nordic_biomes:fly_agaric",
           "per256": 1
+        },
+        {
+          "block": "base:berry_bush_ripe",
+          "per256": 1
         }
       ],
       "trees": [
@@ -6358,6 +6374,10 @@
         },
         {
           "block": "nordic_biomes:thistle",
+          "per256": 1
+        },
+        {
+          "block": "base:berry_bush_ripe",
           "per256": 1
         }
       ],

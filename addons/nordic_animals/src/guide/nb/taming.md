@@ -5,6 +5,8 @@ order: 1
 ---
 Gi et vilt, voksent dyr maten det liker. Det er ikke sikkert det lykkes første gang.
 
+Hjort og villrein er redde for folk. Hold hvete eller eple i hånden og **snik** deg innpå, så lar de deg komme nær. Går du oppreist eller med noe annet i hånden, flykter de.
+
 - Geit, villrein, hjort og elg: hvete eller eple.
 - Hund og katt: rått eller stekt kjøtt.
 

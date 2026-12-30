@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-30T16:01:06Z",
+  "generated": "2026-12-30T17:07:23Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
@@ -20,10 +20,10 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 388330,
-      "url": "releases/nordic_animals/nordic_animals-0.10.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.10.0/nordic_animals-0.10.0.zip",
-      "sha256": "ba7d52c7fc73e97015722b4f97394b5d07149d48305f65c91dbf0707a63296b5",
+      "size": 388531,
+      "url": "releases/nordic_animals/nordic_animals-0.10.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.10.1/nordic_animals-0.10.1.zip",
+      "sha256": "fe04987bfaf8454acdc410a605c15b44a78c3c3eb3cd6fb25e38291026a319af",
       "validated_api": "1.260",
       "versions": [
         "0.2.7",
@@ -42,7 +42,8 @@
         "0.9.2",
         "0.9.3",
         "0.9.4",
-        "0.10.0"
+        "0.10.0",
+        "0.10.1"
       ]
     },
     {
@@ -770,7 +771,7 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [
@@ -788,13 +789,14 @@
         "nordic_smithing"
       ],
       "permissions": [],
-      "size": 52220,
-      "url": "releases/nordic_ruins/nordic_ruins-0.1.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.1.0/nordic_ruins-0.1.0.zip",
-      "sha256": "eb00949f2617ec6a1f968aff38e122f1a02f6818e6b8251c905461c8f6947e4a",
+      "size": 55727,
+      "url": "releases/nordic_ruins/nordic_ruins-0.2.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.2.0/nordic_ruins-0.2.0.zip",
+      "sha256": "f65b6a346ec13bfcd4f9618635e1cdec1bdf6ffbe22b1e0edc55d67bc81523fa",
       "validated_api": "1.260",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
       ]
     },
     {

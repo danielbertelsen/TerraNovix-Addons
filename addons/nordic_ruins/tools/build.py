@@ -20,7 +20,10 @@ def cabin(i):  # a hunter's cabin
     h.gable(-w, w, 0, d, 4, "z", "spruce_planks", "spruce_planks", wall)
     door(h, 0, d)
     holes_in(h, [(-w, 2, 3), (w, 2, 2)])
-    h.chest(-w + 1, 1, 1, "home"), h.put(w - 1, 1, 1, "furnace"), h.put(w - 1, 1, 2, "crafting_table"), h.put(-w + 1, 1, d - 1, "oak_planks_slab")
+    h.chest(-w + 1, 1, 1, "home"), h.put(w - 1, 1, 1, "furnace"), h.put(w - 1, 1, 2, "crafting_table")
+    h.bed(-w + 1, 1, 3, "s"), h.put(w - 1, 1, d - 1, "table"), h.put(w - 1, 1, d - 2, "bench")
+    for z, high in ((2, 2), (3, 2), (4, 1)):  # the wood pile
+        h.put(w + 1, 0, z, "dirt"), h.box(w + 1, w + 1, 1, high, z, z, "spruce_log")
     for y in range(1, 7):
         h.put(w - 1, y, 0, "cobble")
     keep = lair(h, 0, 1, 2)
@@ -120,7 +123,10 @@ def farm(i):  # the farmhouse; barn, storehouse and well stand around it
     door(h, 0, 7)
     holes_in(h, [(x, 2, z) for x in (-3, 3) for z in (0, 7)] + [(-w, 2, 3), (w, 2, 4)])
     h.chest(-w + 1, 1, 1, "home"), h.chest(w - 1, 1, 1, "farm")
-    h.put(w - 1, 1, 4, "furnace"), h.put(w - 1, 1, 5, "crafting_table"), h.put(2, 1, 3, "oak_planks_slab"), h.put(2, 1, 4, "oak_planks_slab")
+    h.put(w - 1, 1, 4, "furnace"), h.put(w - 1, 1, 5, "crafting_table")
+    for z in (3, 4):
+        h.put(1, 1, z, "table"), h.put(0, 1, z, "bench") if z == 4 else h.put(2, 1, z, "bench")
+    h.bed(-w + 1, 1, 3, "s"), h.put(-w + 1, 1, 6, "shelf")
     for y in range(1, 9):
         h.put(w - 1, y, 3, "cobble")
     keep = lair(h, 0, 1, 3)
@@ -136,6 +142,7 @@ def barn():
         for x in (-2, 2):
             h.box(x, x, 1, 1, z, z, "oak_log")
     h.chest(-3, 1, 1, "farm"), h.put(3, 1, 1, "crafting_table"), h.put(3, 1, 3, "bones")
+    h.box(-3, -3, 1, 2, 7, 9, "hay"), h.box(3, 3, 1, 1, 8, 9, "hay")
     return decay(h, 700, 4)
 
 
@@ -190,8 +197,8 @@ def longhouse(i):
 def mill(i):  # an old windmill with broken sails
     height = (8, 10, 7)[i]
     h = House("mill_%d" % i)
-    for y in range(0, height + 3):
-        r = 3 if y <= height else 3 - (y - height)
+    for y in range(0, height + 5):
+        r = 3 if y <= height else 4 - (y - height)
         for x in range(-r, r + 1):
             for z in range(-r, r + 1):
                 if abs(x) + abs(z) > r + (r + 1) // 2:
@@ -205,16 +212,20 @@ def mill(i):  # an old windmill with broken sails
                     h.put(x, y, z, ("cobble" if y <= 3 else "oak_planks") if shell else "oak_planks" if y == 4 else AIR)
     door(h, 0, 3)
     holes_in(h, [(-3, 2, 0), (3, 6, 0)])
-    hub = height
-    h.put(0, hub, 3, "oak_log"), h.put(0, hub, 4, "oak_log")
-    for dx, dy, long in ((1, 1, 4), (-1, 1, 2 + i), (-1, -1, 4), (1, -1, 1)):
+    hub, sails = height - 1, set()
+    h.put(0, hub, 3, "spruce_log"), h.put(0, hub, 4, "spruce_log")
+    for dx, dy, long in ((1, 1, 5), (-1, 1, 5 - i), (-1, -1, 5), (1, -1, 1 + i)):  # sails left, and broken ones
         for k in range(1, long + 1):
-            h.put(dx * k, hub + dy * k, 4, "oak_planks"), h.put(dx * k, hub + dy * (k - 1), 4, "oak_planks")
+            h.put(dx * k, hub + dy * k, 4, "spruce_log")
+            sails.add((dx * k, hub + dy * k, 4))
+            if k > 1:  # the lattice, on one side of the spar
+                h.put(dx * k, hub + dy * (k - 1), 4, "pine_planks")
+                sails.add((dx * k, hub + dy * (k - 1), 4))
     for y in range(1, 5):
         h.put(0, y, -2, "ladder")
     h.chest(2, 1, 0, "farm"), h.chest(-1, 5, 0, "home"), h.put(-2, 1, -1, "cobble")
-    keep = lair(h, 0, 1, 0) | {(0, y, -2) for y in range(1, 5)} | {(0, y, -3) for y in range(1, 5)} | {(0, hub, 3), (0, hub, 4)}
-    return decay(h, 900 + i, 2, keep=keep)
+    keep = lair(h, 0, 1, 0) | {(0, y, -2) for y in range(1, 5)} | {(0, y, -3) for y in range(1, 5)} | {(0, hub, 3), (0, hub, 4)} | sails
+    return decay(h, 900 + i, 1, keep=keep)
 
 
 def church(i):  # a stave church that fell into ruin, with its graves
@@ -334,7 +345,9 @@ def inn(i):  # a two floor roadside inn
     door(h, 0, 8)
     holes_in(h, [(x, y, z) for x in (-3, 3) for y in (2, 6) for z in (0, 8)])
     for x in (-3, -2, 2, 3):
-        h.put(x, 1, 4, "oak_planks_slab")
+        h.put(x, 1, 4, "table"), h.put(x, 1, 3, "bench"), h.put(x, 1, 5, "bench")
+    for x in (-2, 1, 3):
+        h.bed(x, 5, 2, "n")
     for y in range(1, 6):
         h.put(w - 1, y, 1, "ladder")
     h.chest(1 - w, 1, 1, "home"), h.chest(1 - w, 5, 7, "home"), h.chest(w - 1, 5, 6, "church")
@@ -346,10 +359,18 @@ def inn(i):  # a two floor roadside inn
 def mine_mouth(i):  # the timbered mouth of an old mine, in a heap of rock
     h = House("minemouth_%d" % i)
     depth = (6, 9)[i]
-    for y in range(0, 6):
-        for x in range(-4 + y // 2, 5 - y // 2):
-            for z in range(0, depth - y):
-                h.put(x, y, z, "stone" if (x + y + z) % 5 else "cobble")
+    r = random.Random(90 + i)
+    for x in range(-6, 7):
+        for z in range(0, depth):
+            high = 7 - max(0, abs(x) - 1) - max(0, 2 - z) - r.choice((0, 0, 1))
+            if z == depth - 1 and abs(x) > 2:
+                high -= r.choice((1, 2))
+            for y in range(0, high):
+                top = y == high - 1 and y > 0
+                h.put(x, y, z, r.choice(("moss", "moss", "dirt", "stone")) if top else r.choice(("stone",) * 5 + ("cobble", "granite")))
+    for _ in range(14):  # fallen rock before the mouth
+        x, z = r.choice((-5, -4, -3, -2, 2, 3, 4, 5)), depth + r.choice((0, 0, 1))
+        h.put(x, 0, z, "gravel"), h.put(x, 1, z, r.choice(("rubble", "pebbles", "cobble")))
     for z in range(2, depth + 3):
         for y in (1, 2, 3):
             holes_in(h, [(x, y, z) for x in (-1, 0, 1)])
@@ -453,7 +474,7 @@ def gamme(i):  # a turf hut dug low
     for x in (-w - 1, w + 1):
         h.box(x, x, 0, 1, 0, d, "dirt")
     door(h, 0, d)
-    h.put(0, 0, 2, "deepstone"), h.put(1 - w, 1, 1, "spruce_planks_slab")
+    h.put(0, 0, 2, "deepstone"), h.bed(1 - w, 1, 2, "n")
     h.chest(w - 1, 1, 1, "home")
     lair(h, 0, 1, 1)
     return h
@@ -467,6 +488,7 @@ def chapel(i):  # a small stone chapel
     door(h, 0, d)
     holes_in(h, [(x, y, z) for x in (-3, 3) for y in (2, 3) for z in (2, d - 2)] + [(0, 3, 0), (0, 4, 0)])
     h.put(0, 1, 1, "stone_bricks"), h.put(0, 2, 1, "stone_brick_wall")
+    h.put(-1, 1, 1, "candle"), h.put(1, 1, 1, "candle")
     for z in range(4, d - 1, 2):
         for x in (-2, -1, 1, 2):
             h.put(x, 1, z, stair("oak_planks", "s"))
@@ -485,7 +507,7 @@ def hayloft(i):  # an open hay barn
         if x % 2:
             holes_in(h, [(x, 2, 0)])
     for x in range(1 - w, 0):
-        h.put(x, 1, 1, "farmland"), h.put(x, 1, 2, "farmland" if x % 2 else AIR)
+        h.box(x, x, 1, 1 + x % 2, 1, 1, "hay"), h.put(x, 1, 2, "hay" if x % 2 else AIR)
     h.chest(w - 1, 1, 1, "farm")
     keep = lair(h, 0, 1, 3)
     return decay(h, 1900 + i, 3, age=0.15, keep=keep)

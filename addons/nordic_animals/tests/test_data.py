@@ -24,6 +24,7 @@ for n in ("reindeer", "red_deer", "goat"):
     check(f"{n}: flokken gir alarm", h and h.get("alarm", 0) > 0)
     check(f"{n}: ulv er en trussel", "nordic_animals:wolf" in f["from"])
 check("rein og hjort er redde for spillere, geita ikke", all("player" in beh(n, "flee")["from"] for n in ("reindeer", "red_deer")) and "player" not in beh("goat", "flee")["from"])
+check("rein og hjort lar en snikende spiller med mat komme nær", all(beh(n, "flee")["sneak_food"] == mobs[n]["life"]["food"] for n in ("reindeer", "red_deer")))
 check("ekornet flykter til et tre", beh("squirrel", "flee")["to"] == "tree" and "climb" in mobs["squirrel"])
 w = beh("wolf", "hunt")
 check("ulven jakter i flokk og velger unge og svake", w["pack"] > 0 and w["prefer"] == ["young", "weak"])

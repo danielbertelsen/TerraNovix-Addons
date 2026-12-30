@@ -60,14 +60,12 @@ REST = {"shadow_distance": 1, "particles": 0, "fx_lights": 8, "rounded_distance"
 REST_LOW = dict(REST, particles=0, color_grading=False, normal_maps=False, foliage_sway=False, ambient_occlusion=False, rounded=False, leaves=0,
                 lod_merge=False, far_land=0, grass_detail=1, mountain_shadows=True, sun_rays=True, underwater=2)
 
-# Hva blokkshaderen koster, bit for bit. Uten dybdepass faller SSAO bort, så den er bare med der SSAO er av (Lav)
+# Hva blokkshaderen koster, bit for bit
 LAND_CODE = [{"name": n, "code": [[m, old, new] for m in ("block", "solid")]} for n, old, new in [
     ("uten_anisotropi", "sampler2DArray blocks : source_color, filter_linear_mipmap_anisotropic", "sampler2DArray blocks : source_color, filter_linear_mipmap"),
     ("uten_korn", "land_grain(ALBEDO, floor(v_world - v_wn * 0.02), v_world, gx, gy, 1.0 - v_emit)", "ALBEDO"),
     ("uten_dis", "if (mist_density > 0.0)", "if (false)"),
     ("enkelt_lys", "shader_type spatial;", "shader_type spatial;\nrender_mode diffuse_lambert, specular_disabled;")]]
-DEPTH = "PS.set_setting('rendering/driver/depth_prepass/enable', %s)"
-NO_DEPTH = {"name": "uten_dybdepass", "run": [DEPTH % "false"], "undo": [DEPTH % "true"]}
 
 
 def each(values):
@@ -131,7 +129,9 @@ def plan():
     p["E2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS, variants=each({"underwater": 0})), [])
     p["E3_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": each(REST_LOW)}, AMD)
     p["F1_4k"] = ({"size": UHD, "settings": shader, "shots": SHOTS, "variants": EFFECTS[:1] + LAND_CODE}, [])
-    p["F2_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1] + [NO_DEPTH] + LAND_CODE}, AMD)
+    p["F2_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1] + LAND_CODE}, AMD)
+    # Uten dybdepass faller SSAO bort, så den måles bare på Lav. Godot leser valget når programmene lages, så det må stå fra start
+    p["F3_amd_uten_dybdepass"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1], "project": "[rendering]\ndriver/depth_prepass/enable=false\n"}, AMD)
     return p
 
 
@@ -199,6 +199,10 @@ def main():
             extra = extra + debugger()
         (out / "spec.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
         start, log = time.time(), out / "logg.txt"
+        override = CORE / "game/override.cfg"  # Godot leser den ved start
+        if spec.get("project"):
+            with open(override, "x", encoding="utf-8") as f:  # «x»: aldri over en som finnes
+                f.write(spec["project"])
         with open(log, "w", encoding="utf-8") as f:
             try:
                 code = subprocess.run([bench.find_godot(a.godot), "--path", str(CORE / "game"), *extra, "--script", str(bench.HERE / "maal_deler.gd"), "--",
@@ -206,6 +210,9 @@ def main():
                                       env=home.env, stdout=f, stderr=subprocess.STDOUT, timeout=3600).returncode
             except subprocess.TimeoutExpired:
                 code = -1
+            finally:
+                if spec.get("project"):
+                    override.unlink()
         server_log = home.user / "logs" / "serverprosess.log"
         if server_log.exists():
             shutil.copy(server_log, out / "serverprosess.log")

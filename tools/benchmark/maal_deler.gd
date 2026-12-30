@@ -262,8 +262,8 @@ func _tell_world() -> void:
 ## Et uttrykk mot main.gd, for eksempel "RS.directional_shadow_atlas_set_size(1024, true)".
 func _run(line: String) -> void:
 	var ex := Expression.new()
-	if ex.parse(line, ["RS", "PS"]) != OK: say("FEIL i uttrykk: " + line); return
-	ex.execute([RenderingServer, ProjectSettings], main)
+	if ex.parse(line, ["RS"]) != OK: say("FEIL i uttrykk: " + line); return
+	ex.execute([RenderingServer], main)
 	if ex.has_execute_failed(): say("FEIL i uttrykk: " + line)
 
 

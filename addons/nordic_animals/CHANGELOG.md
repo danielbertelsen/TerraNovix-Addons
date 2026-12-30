@@ -1,5 +1,9 @@
 # Nordic Animals: endringer
 
+## 0.10.1 (punkt 831)
+- **Snik med mat:** hjort og villrein lar deg komme nær når du sniker med hvete eller eple i hånden. Uten mat eller uten sniking flykter de som før. Elgen flyktet aldri fra spillere og er uendret.
+- Krever et spillbygg med punkt 831; på eldre bygg flykter de som før.
+
 ## 0.10.0 (punkt 787)
 Vinter og ridning. Ingenting i core eller base er endret.
 - **Bjørnen sover om vinteren:** brunbjørnen ligger flatt i hi til våren. Slår du den, våkner den og går til angrep, og sovner ikke igjen før etter to minutter.

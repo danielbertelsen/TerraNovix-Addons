@@ -55,11 +55,22 @@ local function by_water(at)
   return false
 end
 
+-- A band is put out one by one (STEP seconds apart), so the game does not have to make them all in the same frame.
+local STEP = 0.25
+local queue, wait = {}, 0
 local function spawn(id, at, data)
   if not at then return false end
-  tnx.mobs.spawn(id, at.x, at.y, at.z, { data = data })
+  queue[#queue + 1] = { id = id, at = at, data = data }
   return true
 end
+tnx.on("tick", function(e)
+  wait = wait - e.dt
+  local q = wait <= 0 and table.remove(queue, 1)
+  if q then
+    wait = STEP
+    tnx.mobs.spawn(q.id, q.at.x, q.at.y, q.at.z, { data = q.data })
+  end
+end)
 
 local function count(mobs, p, ids, within)
   local n = 0

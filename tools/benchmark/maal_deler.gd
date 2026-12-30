@@ -146,6 +146,7 @@ func _effects() -> void:
 				if v.get("no_3d", false): root.disable_3d = true
 				if round_no == 0: # også et bilde per variant, så vi ser at effekten virkelig ble slått av
 					root.get_texture().get_image().save_jpg(out.path_join("%s_%s.jpg" % [s["tag"], v["name"]]), 0.85)
+					if spec.get("moving", false): await _moving(cam, out.path_join("%s_%s_bevegelse.png" % [s["tag"], v["name"]]))
 				await wait(0.3)
 				var row := await _still(float(spec.get("seconds", 4.0)))
 				root.disable_3d = false
@@ -266,6 +267,19 @@ func _run(line: String) -> void:
 	if ex.parse(line, ["RS"]) != OK: say("FEIL i uttrykk: " + line); return
 	ex.execute([RenderingServer], main)
 	if ex.has_execute_failed(): say("FEIL i uttrykk: " + line)
+
+
+## Et bilde midt i en bevegelse, som når man går sidelengs og ser seg rundt: her synes spor etter oppskalering som husker bildene før.
+func _moving(cam: Camera3D, path: String) -> void:
+	var start := cam.global_transform
+	for f in 60:
+		cam.global_position += start.basis.x * (4.0 / 60.0)
+		cam.rotate_y(deg_to_rad(0.25))
+		await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(path)
+	cam.global_transform = start
+	await wait(1.0)
 
 
 func _still(secs: float) -> Dictionary:

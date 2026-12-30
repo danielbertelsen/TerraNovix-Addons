@@ -41,6 +41,7 @@ feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en ras
 - **E** resten av grafikkmenyen, ett valg av gangen, for å se hvilke innstillinger som er verdt en plass der (E1 og E2 på RTX i 4K, E3 nivået Lav på det svake skjermkortet)
 - **F** hva blokkshaderen og dybdepasset koster, bit for bit (F1 på RTX i 4K, F2 nivået Lav på det svake skjermkortet)
 - **G** hvorfor skogen er dyrest: løv uten hull, og halv oppløsning (G1 på RTX i 4K, G2 nivået Lav på det svake skjermkortet)
+- **H** oppskalering (`upscaling`): enkel, FSR 1 og FSR 2 ved lavere oppløsning i 3D, med et bilde midt i en bevegelse (`_bevegelse.png`) per variant (H1 byen og skog i 4K, H2 innsjø i 4K, H3 1080p, H4 det svake skjermkortet)
 
 ```
 python tools/benchmark/bench.py bygg alt --innbyggere 200 --core C:\TerraNovix

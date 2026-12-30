@@ -140,6 +140,12 @@ def plan():
     p["F3_amd_uten_dybdepass"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1], "project": "[rendering]\ndriver/depth_prepass/enable=false\n"}, AMD)
     p["G1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": EFFECTS[:1] + FOREST, "passes": True}, [])
     p["G2_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": LOW[:1] + FOREST, "passes": True}, AMD)
+    up = lambda scales: [{"name": f"{n}_{s}", "set": {"render_scale": s, "upscaling": k}} for s in scales for k, n in enumerate(("enkel", "fsr1", "fsr2"))]
+    full = [{"name": "full", "set": {"render_scale": 100}}]
+    p["H1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": full + up((65, 50)), "moving": True}, [])
+    p["H2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS[:1], variants=full + up((65, 50)), moving=True), [])
+    p["H3_1080p"] = ({"size": FULL_HD, "settings": shader, "shots": few, "variants": full + up((65,)), "moving": True}, [])
+    p["H4_amd"] = ({"size": HD, "settings": low, "shots": few, "variants": full + up((75, 50)), "moving": True}, AMD)
     return p
 
 

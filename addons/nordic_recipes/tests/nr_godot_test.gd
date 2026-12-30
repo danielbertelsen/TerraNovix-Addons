@@ -34,6 +34,11 @@ func _recipes() -> Array:
 	return _opened.back()["widgets"].filter(func(w) -> bool: return w["type"] == "recipe")
 
 
+## Det «Låst: krever …»-linjene i panelet nevner.
+func _needs() -> Array:
+	return _opened.back()["widgets"].filter(func(w) -> bool: return w.get("text") == "nordic_recipes.locked_needs").map(func(w): return w["args"]["what"])
+
+
 func _main() -> void:
 	var world = ClassDB.instantiate("VoxelWorld")
 	root.add_child(world)
@@ -43,12 +48,13 @@ func _main() -> void:
 	var bi = load("res://tools/tnx_test_support.gd").setup_base(world, ids)
 	host = ClassDB.instantiate("ModHost")
 	var info: Dictionary = host.load_mods(PackedStringArray([OS.get_cmdline_user_args()[0]]), PackedStringArray(), PackedStringArray(ids.keys()))
-	check("lastes uten feil: %s" % str(info), info.get("errors", []).size() == 0 and int(info.get("failed", 1)) == 0 and int(info.get("loaded", 0)) == 1)
+	check("lastes uten feil: %s" % str(info), info.get("errors", []).size() == 0 and int(info.get("failed", 1)) == 0 and int(info.get("loaded", 0)) == 2)
 	load("res://scripts/mod_blocks.gd").register(host, bi, world)
 	var items = load("res://scripts/items.gd").load_base()
 	items.add_blocks(bi) # blokkene er gjenstander også (kista, plankene)
 	var book = load("res://scripts/recipes.gd").load_base(items)
 	book.stations = load("res://scripts/stations.gd").load_base()
+	book.add_mod_data(host.get_data()) # låsene fra tests/nr_lock
 	host.set_recipe_book(book.to_book()) # basens oppskrifter, som i spillet
 	var cat: Dictionary = load("res://scripts/game_catalog.gd").build(items, bi, null)
 	cat["blocks"].append({ "id": "test:ore", "mod": "test", "tags": [], "tool": "pickaxe", "tier": 3, "drops": [{ "item": "base:coal", "chance": 0.5, "min": 1, "max": 3 }] })
@@ -73,6 +79,17 @@ func _main() -> void:
 	check("og viser det igjen", host.ui_answer(1, { "key": "nordic_recipes:toggle" }) and _took("ui_open").size() == 1)
 	check("krysset skjuler panelet", host.ui_answer(1, { "window": "nordic_recipes:items", "button": "", "values": {} }))
 	check("og tasten viser det igjen", host.ui_answer(1, { "key": "nordic_recipes:toggle" }) and _took("ui_open").size() == 1)
+	# 0.6: låste oppskrifter (tests/nr_lock låser kista og glasset).
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" })
+	check("en låst oppskrift sier hva den krever", _recipes().size() >= 1 and _needs() == ["mod.nr_lock.carpentry"])
+	check("og har ikke Legg inn", not _opened.back()["widgets"].any(func(w): return w["id"] == "p1"))
+	check("Shift-klikk legger ikke inn en låst oppskrift", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "r1", "item": "base:chest", "shift": true, "right": false, "values": {} }) and not host.take_actions().any(func(a): return a.get("type") == "ui_fill_recipe"))
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:glass" })
+	check("ovnen også, med id-en når opplåsingen ikke er registrert", _recipes().size() >= 1 and _needs() == ["nr_lock:not_registered"])
+	host.ui_answer(1, { "key": "nr_lock:unlock" })
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" })
+	check("etter opplåsingen er linja borte", _recipes().size() >= 1 and _needs().is_empty())
+	host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "", "values": {} }) # lukk: spillet åpner ikke et likt vindu på nytt
 	# 0.2: oppskriftene i panelet til venstre.
 	host.take_actions()
 	check("R over en gjenstand godtas", host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" }))

@@ -1,0 +1,1 @@
+{ "format": 1, "id": "nr_lock", "name": "Lock", "version": "0.1.0", "api": "1.268", "runtime": "lua", "main": "main.lua", "depends": [ "base" ], "requires": [ "recipe_locks", "addon_keys" ] }

@@ -1,5 +1,9 @@
 # Nordic Recipes
 
+## 0.6.0
+- En låst oppskrift (arbeidsbenken, ovnen eller en maskin) viser «Låst: krever …» i panelet, og har ikke «Legg inn» (punkt 816).
+- Trenger core med punkt 816 (mod-API 1.268).
+
 ## 0.5.0
 - «Tilbake» øverst i oppskriftspanelet går til forrige visning, på samme fane og side (punkt 793).
 - Krever en blokk et verktøy for å slippe noe, står det i panelet: under gjenstanden du slår opp, og under drops fra blokka (for eksempel «Krever hakke av jern eller bedre»).

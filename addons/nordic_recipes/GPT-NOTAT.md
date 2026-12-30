@@ -24,4 +24,4 @@ tnx.extend("nordic_recipes:machine_views", "mymod:crusher", { arrow = { x = 2, y
   slots = { ["#mymod:ore"] = { x = 0, y = 0 }, ["mymod:dust"] = { x = 4, y = 0 }, ["base:gravel"] = { x = 4, y = 1 } } })
 ```
 
-**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn. Opplåsinger (`requires_unlock`) vises ikke. Nordic Ores trenger ikke eget maskinoppsett (én plass inn, én ut). Nordic Smithing legger inn smelting, legering og støping som egne oppskrifter (`recipe_views.lua`). Dyr vises som egget sitt. Nivånavnene i verktøykravet er basens materialer (stein, kobber, jern, diamant); et verktøymateriale fra en annen addon nevnes ikke.
+**Ikke gjort:** at lista er skjult huskes ikke til neste gang spilleren kommer inn. Panelet tegnes ikke på nytt når noe låses opp mens det står åpent; neste klikk eller åpning viser det. Nordic Ores trenger ikke eget maskinoppsett (én plass inn, én ut). Nordic Smithing legger inn smelting, legering og støping som egne oppskrifter (`recipe_views.lua`). Dyr vises som egget sitt. Nivånavnene i verktøykravet er basens materialer (stein, kobber, jern, diamant); et verktøymateriale fra en annen addon nevnes ikke.

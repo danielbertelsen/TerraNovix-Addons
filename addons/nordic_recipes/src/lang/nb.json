@@ -12,6 +12,8 @@
   "nordic_recipes.level_diamond": "diamant",
   "nordic_recipes.level_iron": "jern",
   "nordic_recipes.level_stone": "stein",
+  "nordic_recipes.locked": "Låst",
+  "nordic_recipes.locked_needs": "Låst: krever {what}",
   "nordic_recipes.makes": "Lages",
   "nordic_recipes.needs_level": "Krever {tool} av {level} eller bedre",
   "nordic_recipes.needs_tier": "Krever {tool}, nivå {level}",

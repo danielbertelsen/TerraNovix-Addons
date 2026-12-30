@@ -4,6 +4,27 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.268 (2026-12-30, Låste oppskrifter i ovnen og maskinene (punkt 816))
+- **`requires_unlock`** virker nå også for `smelting` og i `register_machine_recipe`. Ovnen og maskinene går etter det spillerne i verdenen har låst opp til sammen; håndverk går som før etter spilleren selv. En maskin som bare har råvarer til låste oppskrifter, står i `idle` med grunnen `locked`.
+- **`lock_recipe(id, unlock)`** låser en oppskrift som finnes, også fra basen eller en annen addon (håndverk, ovn eller maskin).
+- **`recipes.locked(player, id)`** gir opplåsingene som mangler, eller `nil`. `production.recipes` viser `requires_unlock`.
+- `ui.fill_recipe` legger ikke inn en låst oppskrift. Ovnens skjerm og guideboka skriver hva som kreves.
+- **Brudd:** `locked = true` på en `smelting`-oppskrift stopper nå også ovnen.
+- Pakkene: `S_UNLOCKS` har fått `world`, opplåsingene alle spillerne har til sammen.
+- Test: `native/bench/recipe_lock_test.cpp`, `game/tools/test_crafting.gd`, `game/tools/test_crafting_world.gd`.
+- Egenskaper: `recipe_locks`.
+
+## 1.267 (2026-12-30, Maskiner som gir kraft etter last, og byggehjelp for bokser i fri størrelse (punkt 814 og 817))
+- **Maskin som gir kraft (814):** `generates = { resource = "tnx:shaft" }` i `register_machine` gjør maskina til kilde i nettet. Syklusen går så fort som nettet trekker: halv last bruker halvt så mye brensel, og uten last bruker den ingenting (`idle` med grunnen `no_load`). `machines.info` har `generates = { resource, rate, flow, load }`. Se `docs/Maskiner-og-produksjon.md`, «Maskiner som gir kraft».
+- **Byggehjelp for `frame` (817):** `multiblock.plan` virker nå for bokser i fri størrelse, med `size` og `side` eller `min`. `build.preview` og `build.place` tar cellene som før, og noe som står i veien inni boksen vises rødt. Se `docs/Byggehjelp.md`.
+- Test: `native/bench/machine_output_test.cpp`, `native/bench/build_test.cpp`.
+- Egenskaper: `machine_generates`, `frame_plan`.
+
+## 1.266 (2026-12-30, Høyere grenser for addons (punkt 819))
+- **Lagrede data** (`data.*`): 4096 nøkler (før 256) og 1 MiB (før 256 KiB) per addon. Alle addons til sammen har fortsatt 8 MiB per verden. Autolagringen bygger tabellen uten å søke gjennom nøklene, så mange nøkler gir ikke hakk.
+- **Effekter** (`fx.set`): 128 per addon (før 32). Skjermen holder 384 effekter fra alle addons til sammen (før 96); grensene for lys, lydløkker og modelldeler er de samme.
+- Test: `native/bench/addon_data_test.cpp`, `native/bench/fx_test.cpp`.
+
 ## 1.265 (2026-12-30, Åkerplanter som data fra addons (punkt 815))
 - **`crops.json`** og **`tnx.register_crop({ stages, seconds, soil, rain, stop_seasons })`**: addonen beskriver planten, og motoren (C++) lar den vokse trinn for trinn, også for tiden chunken var ulastet eller natta ble sovet bort. Ingen Lua per plante. Se `docs/Dyrking.md`.
 - `register_update` på et trinn i din egen plante avvises.

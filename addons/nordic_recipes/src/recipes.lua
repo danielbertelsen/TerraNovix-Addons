@@ -91,9 +91,11 @@ local function show(player)
     local e = s.list[i]
     e.widget.id = "r" .. i
     widgets[#widgets + 1] = e.widget
+    local locked = sources.locked_labels(player, e)
+    for _, label in ipairs(locked or {}) do widgets[#widgets + 1] = label end
     if e.needs then widgets[#widgets + 1] = sources.need_label(e.needs) end
     widgets[#widgets + 1] = { type = "button", id = "f" .. i, text = favorite_index(favs, e) and "nordic_recipes.favorite_remove" or "nordic_recipes.favorite_add" }
-    if e.recipe then
+    if e.recipe and not locked then
       widgets[#widgets + 1] = { type = "button", id = "p" .. i, text = "nordic_recipes.fill", inline = true }
     end
     if e.shapeless then
@@ -167,7 +169,10 @@ tnx.on("ui_action", function(e)
   if e.window ~= "recipes" or not s then return end
   local kind, n = e.button:match("^([rfp])(%d+)$")
   local entry = n and s.list[tonumber(n)]
-  if entry and (kind == "p" or kind == "r" and e.shift and entry.recipe) then
+  local fill = entry and (kind == "p" or kind == "r" and e.shift and entry.recipe)
+  if fill and sources.locked_labels(e.player, entry) then
+    show(e.player) -- låst: ingenting legges inn, og panelet viser hva som mangler
+  elseif fill then
     tnx.ui.fill_recipe(e.player, entry.recipe) -- Shift-klikk eller «Legg inn»: ingrediensene inn i rutenettet
   elseif entry and kind == "f" then
     toggle_favorite(e.player, s, entry)

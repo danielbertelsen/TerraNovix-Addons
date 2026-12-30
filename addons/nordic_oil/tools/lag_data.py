@@ -30,6 +30,11 @@ BLOCKS = {
     "heavy_hatch": ("Tungoljeluke", "Heavy oil hatch", (74, 46, 26), "drop", [(P + "refinery_casing", 1), (M + "valve", 1), (M + "seal", 1)], 1, {"interact": "mod"}),
     "diesel_hatch": ("Dieselluke", "Diesel hatch", (201, 160, 60), "drop", [(P + "tower_casing", 1), (M + "valve", 1)], 1, {"interact": "mod"}),
     "petrol_hatch": ("Bensinluke", "Petrol hatch", (224, 208, 100), "drop", [(P + "tower_casing", 1), (M + "valve", 1), (M + "seal", 1)], 1, {"interact": "mod"}),
+    "chemical_controller": ("Kjemianlegg", "Chemical plant", DARK, "drop", [(P + "refinery_casing", 1), (M + "heating_element", 2), (M + "pump_impeller", 1), (M + "pressure_gauge", 1)], 1, {"interact": "mod"}),
+    "chemical_hatch": ("Væskeluke til kjemianlegg", "Chemical plant fluid hatch", (120, 96, 60), "drop", [(P + "refinery_casing", 1), (M + "valve", 1)], 1, {"interact": "mod"}),
+    "item_input_hatch": ("Vareluke inn", "Item input hatch", (92, 128, 88), "head", [(P + "refinery_casing", 1), ("base:copper_ingot", 2)], 1, {}),
+    "item_output_hatch": ("Vareluke ut", "Item output hatch", (150, 104, 60), "head", [(P + "refinery_casing", 1), ("base:iron_ingot", 2)], 1, {}),
+    "asphalt": ("Asfalt", "Asphalt", (50, 50, 54), "gravel", None, 1, {"sound": "stone"}),
     "engine_casing": ("Motorblokk", "Engine block", ENGINE, "frame", [("base:iron_ingot", 2), (M + "piston", 1)], 4, {}),
     "petrol_engine_controller": ("Bensinmotor", "Petrol engine", ENGINE, "one", [(P + "engine_casing", 2), (M + "piston", 2)], 1, {"interact": "mod"}),
     "petrol_engine_hatch": ("Bensintank til motor", "Petrol engine tank", (224, 208, 100), "drop", [(P + "engine_casing", 1), (M + "valve", 1)], 1, {"interact": "mod"}),
@@ -45,6 +50,8 @@ BLOCKS = {
 ITEMS = {
     "jerry_can": ("Jerrykanne", "Jerry can", (90, 110, 70), [(M + "plate_iron", 2)], 2, {"stack": 16, "container": {"amount": 1}}),
     "oil_scanner": ("Oljeskanner", "Oil scanner", (60, 120, 150), [(M + "sensor", 1), ("base:iron_ingot", 2), ("base:copper_ingot", 2)], 1, {"stack": 1}),
+    "rubber": ("Gummi", "Rubber", (52, 50, 52), None, 1, {}),
+    "plastic": ("Plast", "Plastic", (222, 226, 230), None, 1, {}),
     "burner_charge": ("Fyring", "Burner charge", (200, 110, 40), None, 1, {"stack": 1, "inventory": "none"}),
 }
 
@@ -80,6 +87,14 @@ TEXT = {
     "nordic_oil.refinery.state.off": ("Av", "Off"),
     "nordic_oil.refinery.state.unformed": ("Ikke bygd ferdig", "Not built yet"),
     "nordic_oil.refinery.burner": ("Fyrer med egen tungolje", "Heating with its own heavy oil"),
+    "nordic_oil.chemical.state.working": ("Arbeider", "Working"),
+    "nordic_oil.chemical.state.idle": ("Venter på råvarer", "Waiting for materials"),
+    "nordic_oil.chemical.state.blocked": ("Utgangen er full", "The output is full"),
+    "nordic_oil.chemical.state.unpowered": ("Uten strøm (10 kW, 200 til 1100 V)", "No power (10 kW, 200 to 1100 V)"),
+    "nordic_oil.chemical.state.off": ("Av", "Off"),
+    "nordic_oil.chemical.state.unformed": ("Ikke bygd ferdig", "Not built yet"),
+    "nordic_oil.chemical.input": ("Kull til gummi, grus til asfalt", "Coal for rubber, gravel for asphalt"),
+    "nordic_oil.chemical.output": ("Ut", "Output"),
     "nordic_oil.engine.running": ("Går", "Running"),
     "nordic_oil.engine.no_fuel": ("Tom tank", "Out of fuel"),
     "nordic_oil.engine.off": ("Av", "Off"),
@@ -157,6 +172,11 @@ def draw(name, color, mark, folder):
                 d.polygon([(0, i * 16 + 14), (64, i * 16 - 2), (64, i * 16 + 6), (0, i * 16 + 22)], fill=light)
         elif mark == "band":
             d.rectangle([0, 28, 63, 35], fill=dark)
+        elif mark == "gravel":
+            d.rectangle([0, 0, 63, 63], fill=color)
+            for i in range(260):
+                x, y = i * 37 % 64, i * 53 % 61 + i % 4
+                d.point([x, y], fill=light if i % 3 else dark)
         elif mark == "plate":
             for x in range(8, 64, 16):
                 for y in range(8, 64, 16):
@@ -197,6 +217,8 @@ for iid, (nb, en, color, parts, count, extra) in ITEMS.items():
 dump("blocks.json", {"blocks": blocks})
 dump("items.json", {"items": items})
 dump("recipes.json", {"recipes": recipes})
+# rubber and plastic go into the parts of Nordic Machines
+dump("tags.json", {"tags": {M + "rubber": [P + "rubber"], M + "plastic": [P + "plastic"]}})
 dump("categories.json", {"categories": [{"id": CAT, "icon": P + "pumpjack_controller", "order": 65}]})
 for i, code in enumerate(("nb", "en")):
     dump("lang/%s.json" % code, {"strings": {k: v[i] for k, v in sorted(lang.items())}})

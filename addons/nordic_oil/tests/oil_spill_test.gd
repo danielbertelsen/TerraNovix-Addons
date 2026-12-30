@@ -96,6 +96,18 @@ func _shot(name: String, from: Vector3, at: Vector3) -> void:
 	player.camera.make_current()
 
 
+func _window(name: String, cell: Vector3i) -> void:
+	_close()
+	await _stand(Vector3(cell) + Vector3(0.5, 0.1, 3.5))
+	player.target = { "hit": true, "block": cell, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(cell) + Vector3(0.5, 0.5, 1.0) }
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(1.0)
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+
+
 func _formed(cell: Vector3i) -> bool:
 	return await _until(func() -> bool: return bool(_state(cell, "tnx:multiblock").get("formed", false)), 5.0)
 
@@ -113,7 +125,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_logistics", "nordic_power", "nordic_oil"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_ores", "nordic_machines", "nordic_logistics", "nordic_power", "nordic_oil"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -156,8 +168,14 @@ func _start() -> void:
 	_build(Vector3i(3, Y, 8), [["HFF", "FFF", "FFF"], ["FCO", "FFF", "FFF"]],
 		{ "H": "diesel_engine_hatch", "F": "engine_casing", "C": "diesel_engine_controller", "O": "diesel_engine_shaft" })
 	check("dieselmotoren er bygget", await _formed(Vector3i(4, Y + 1, 8)))
+	_build(Vector3i(-15, Y, -1), [["FLF", "IFO", "FCF"], ["FFF", "F F", "FFF"], ["TTT", "TTT", "TTT"]],
+		{ "F": "refinery_casing", "T": "tower_casing", "L": "chemical_hatch", "I": "item_input_hatch", "O": "item_output_hatch", "C": "chemical_controller" })
+	var plant := Vector3i(-14, Y, 1)
+	check("kjemianlegget er bygget", await _formed(plant))
+	await _stand(Vector3(-13.5, Y + 0.1, 4.5))
+	await _press(plant, "")
 	var i := 0
-	for b: String in ["steel_deck", "truss", "railing", "crude", "well_pipe"]:
+	for b: String in ["steel_deck", "truss", "railing", "crude", "well_pipe", "asphalt"]:
 		_put(P + b, Vector3i(-4 + i * 2, Y, 13))
 		i += 1
 	await _wait(1.5)
@@ -165,14 +183,8 @@ func _start() -> void:
 	await _shot("2_pumpe", Vector3(5, Y + 3, -6), Vector3(0.5, Y + 1, 0.5))
 	await _shot("3_platformdeler", Vector3(0, Y + 3, 18), Vector3(0, Y + 0.5, 13))
 	if out != "":
-		await _stand(Vector3(-6.5, Y + 0.1, 4.5))
-		player.target = { "hit": true, "block": tower, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(tower) + Vector3(0.5, 0.5, 1.0) }
-		var action: StringName = root.get_node("Controls").action("place")
-		Input.action_press(action)
-		player._use_held()
-		Input.action_release(action)
-		await _wait(1.0)
-		root.get_texture().get_image().save_png(out.path_join("4_vindu.png"))
+		await _window("4_vindu", tower)
+		await _window("5_kjemianlegg", plant)
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""

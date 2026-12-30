@@ -1,0 +1,10 @@
+{
+  "tags": {
+    "nordic_machines:rubber": [
+      "nordic_oil:rubber"
+    ],
+    "nordic_machines:plastic": [
+      "nordic_oil:plastic"
+    ]
+  }
+}

@@ -11,6 +11,7 @@
 | `src/cargo.lua` | Lasting ved kai: kaiblokker, luker, og timeren `cargo` hvert sekund. Kaiblokkene lagres i `tnx.data` under `dock:<frame>:<x>:<y>:<z>`; er det ingen, går ikke timeren. |
 | `src/harbors.lua` | Havneskiltene (`H.all`, lagret samlet under `harbors`) og veiene mellom dem. `S.track` tar opp turen mens en spiller kjører en båt med styrecomputer; veien lagres som tekst under `leg:<båt>:<fra>><til>`. |
 | `src/auto.lua` | Styrecomputeren: vinduet, ruta (`auto:<båt>`) og `S.pilot`, som styrer båten hver tick. Tallene som skal balanseres, står øverst. |
+| `src/sails.lua` | Seilene: vinden sett fra båten, kraften etter kurs (`POLAR`) og hvilke blokker som vises (oppe, nede, på hvilken side). Tallene som skal balanseres, står øverst. |
 | `src/fuel.lua` | Brenselet i kassene. |
 | `src/effects.lua` | Årene, motorlyd, røyk og skum: høyst to `fx.set` per båt, 10 båter samtidig. |
 | `src/lights.lua` | Lanternene: `_off`-blokker, og ett `fx.set`-lys per båt (høyst 12; med effects.lua blir det 32, grensen for en addon). |
@@ -48,6 +49,11 @@
 - Språkfilene har tekstene under `strings`. En nøkkel utenfor vises som nøkkel uten at noe feiler.
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
 
-**Ikke laget ennå:** seil, årer på egne skrog, vekt av det som ligger i kister.
+- Seil: `drive.lua` teller dem i `D.engines` og gir kraften videre. Å heise bytter blokker (`sail`, `sail_roll`, `sail_line`); et slikt bytte skal ikke veie båten på nytt. Seilene fires når føreren går fra rattet, og styrecomputeren bruker bare motor.
+- Kjernen regner en kanalvegg ved siden av en båt som ligger på skrå, som grunn (`WorldSet::on_ground` bruker boksen rundt den dreide båten) og bremser den. Derfor er friksjonen i `body()` nesten null (`SLIP` i `boats.lua`).
+- Rute der det ikke er plass til å snu, lagres med `;trang` bak veien (`harbors.lua`). Da holder båten retningen den ble kjørt i, også bakover.
+- Slep på rute: båten må ha lært veien begge veier, for den kan ikke snu med slep. I elv kan lekteren drive sidelengs og ta borti noe nedstrøms for ruta.
+
+**Ikke laget ennå:** årer på egne skrog, vekt av det som ligger i kister.
 
 **Teksturer:** plassholdere, 16x16, `textures/nordic_boats/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures». `tools/lag_effekter.py <terranovix>` lager årene (`oars.glb` med animasjonen `row`) og motorlyden med kode.

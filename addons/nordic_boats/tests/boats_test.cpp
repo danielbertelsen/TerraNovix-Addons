@@ -4,7 +4,9 @@
 
 #include "core/mod/world/worldgen_resolve.h"
 
+#include <cmath>
 #include <filesystem>
+#include <functional>
 
 static const std::string NB = "nordic_boats:";
 static const std::string RIVER = "base:water_current_s_8"; // runs south, +z
@@ -159,6 +161,20 @@ struct Game {
 		if (!yes) std::printf("  sagt: %s\n", all(said).c_str());
 		said.clear();
 		return yes;
+	}
+	void wind(double x, double z, double speed) { // blows towards (x, z)
+		ModValue s = ModValue::map(), w = ModValue::map(), speeds = ModValue::map();
+		speeds.set("0", ModValue::number(speed));
+		w.set("x", ModValue::number(x)), w.set("z", ModValue::number(z)), w.set("speeds", speeds), s.set("env_wind", w);
+		mm.set_weather_state(s);
+	}
+	int count(int f, const std::string &id) { // blocks aboard
+		int n = 0;
+		std::string b;
+		for (int x = 0; x < g(f).sx; x++)
+			for (int y = 0; y < g(f).sy; y++)
+				for (int z = 0; z < g(f).sz; z++) n += access->get_block({ x, y, z, f }, b) && b == NB + id;
+		return n;
 	}
 	void run(double seconds) {
 		for (int i = 0; i < int(seconds / step + 0.5); i++) {
@@ -812,6 +828,232 @@ static void routes(const std::string &src, bool river, const std::string &name =
 	again.done("rute");
 }
 
+// Sails: the pull at each angle to the wind, the list, the cloth on the lee side, up and down, and together with an engine.
+static void sails(const std::string &src) {
+	{
+		Game w(src);
+		w.wind(0, 1, 8);
+		const int f = w.launch("sailboat", -62, -1.5708); // eastwards
+		if (!f) return;
+		CHECK(near(w.draft(f), 1.15, 0.15) && std::fabs(w.g(f).pose.pitch) < 3 && std::fabs(w.g(f).pose.roll) < 2);
+		CHECK(w.count(f, "sail") == 27);
+		const auto at = [&](double x, double yaw) { w.set->teleport_subgrid(f, "", { 0, x, w.g(f).pose.y, 0, yaw }); };
+		w.aboard = f, w.click(f, 2, 1, 2), w.keys(0, 0, true), w.run(1), w.keys(0, 0);
+		std::printf("nede: %d ruller, %d fall\n", w.count(f, "sail_roll"), w.count(f, "sail_line"));
+		CHECK(w.count(f, "sail") == 0 && w.count(f, "sail_roll") == 7 && w.count(f, "sail_line") == 20 && w.speed(f) < 0.3);
+		w.notch(4), w.run(9);
+		std::printf("seil, vind inn fra siden: %.1f blokker/s, krenger %.1f, stiger %.1f, drift %.1f\n", w.speed(f), w.g(f).pose.roll, w.g(f).pose.pitch, w.g(f).pose.z);
+		CHECK(w.speed(f) > 4 && w.speed(f) < 9 && w.count(f, "sail") == 27 && std::fabs(w.g(f).pose.roll) > 1 && std::fabs(w.g(f).pose.roll) < 12);
+		CHECK(w.hud["wind"].get_string("text") == "nordic_boats.hud.wind" && w.hud["wind"].find("args")->get_string("from") == "nordic_boats.wind.port");
+		const double roll = w.g(f).pose.roll;
+		at(-50, 0), w.wind(0, -1, 8), w.run(5);
+		CHECK(w.count(f, "sail_rn") == 27 && w.g(f).pose.roll * roll < 0); // over on the other side
+		at(-50, 0), w.wind(-1, 0, 8), w.run(12);
+		std::printf("rett mot vinden: %.1f blokker/s\n", w.speed(f));
+		CHECK(w.speed(f) < 0.8 && w.hud["wind"].get_string("text") == "nordic_boats.hud.irons");
+		at(-50, 0);
+		const double yaw = w.g(f).pose.yaw;
+		w.keys(0, -1), w.run(7), w.keys(0, 0), w.run(6); // it can still turn out of it, and sails
+		std::printf("ut av vindøyet: svingte %.0f grader, %.1f blokker/s\n", std::remainder(w.g(f).pose.yaw - yaw, 360), w.speed(f));
+		CHECK(std::remainder(w.g(f).pose.yaw - yaw, 360) > 45 && w.speed(f) > 2);
+		w.keys(0, 0, true), w.run(12);
+		CHECK(w.count(f, "sail") + w.count(f, "sail_rn") == 0 && w.speed(f) < 0.4);
+		w.keys(0, 0);
+		at(0, 0);
+		w.notch(-1), w.run(4);
+		std::printf("staker bakover: %.2f blokker/s\n", w.speed(f));
+		CHECK(w.g(f).pose.x < -0.5 && w.speed(f) > 0.3 && w.speed(f) < 2);
+		at(-60, 0), w.notch(1), w.said.clear(), w.wind(0, 1, 30), w.notch(4), w.run(8); // a storm
+		std::printf("storm: %.1f blokker/s, krenger %.1f, %.2f dypt\n", w.speed(f), w.g(f).pose.roll, w.draft(f));
+		CHECK(w.speed(f) < 9.5 && std::fabs(w.g(f).pose.roll) < 16 && !has(w.said, "warn.flood") && !has(w.said, "warn.low"));
+		w.keys(0, 0, false, true), w.run(1); // nobody at the helm: they come down
+		CHECK(w.count(f, "sail") == 0 && !w.hud.count("wind"));
+		w.wind(0, 1, 0), w.run(15);
+		w.aboard = 0, w.stand(0, 12, 0), w.said.clear();
+		w.click(f, 4, 4, 2), w.run(0.5);
+		CHECK(w.count(f, "sail") == 27);
+		w.use(NB + "boat_hook", f, 1, 1, 0), w.run(1);
+		CHECK_MSG(!w.boat(), all(w.said));
+		w.done("seilbåt");
+	}
+	{ // a sail on a motorboat with an empty fuel box
+		Game w(src);
+		w.wind(1, 0, 10);
+		const int f = w.launch("motorboat", -60, -1.5708);
+		for (int y = 3; y <= 5; y++)
+			for (int z = 1; z <= 3; z++) w.access->set_block({ 5, y, z, f }, NB + "sail_roll_re");
+		w.mode = "survival", w.look(0, 0), w.run(0.5);
+		w.aboard = f, w.click(f, 5, 1, 2), w.run(1);
+		CHECK_MSG(!w.hud.count("wind"), w.hud["wind"].get_string("text"));
+		w.click(f, 5, 4, 1), w.run(8);
+		std::printf("motorbåt med ni seil: %.1f blokker/s uten brensel\n", w.speed(f));
+		CHECK(w.speed(f) > 1.5 && w.count(f, "sail_re") == 9 && w.hud.count("wind"));
+		w.keys(0, 0, true), w.run(8);
+		CHECK(w.speed(f) < 0.4);
+		w.done("motor og seil");
+	}
+	// Own hulls with the bow in local -z and +z: the wind takes them forwards and lays them over to leeward.
+	for (const int way : { -1, 1 }) {
+		Game w(src);
+		for (int x = -2; x <= 2; x++)
+			for (int z = -4; z <= 4; z++) {
+				w.access->set_block({ x, 8, z, 0 }, NB + "hull");
+				const bool side = std::abs(x) == 2 || std::abs(z) == 4;
+				for (int y = 9; y <= 10; y++) w.access->set_block({ x, y, z, 0 }, side ? NB + "hull" : "base:air");
+			}
+		w.access->set_block({ 0, 9, -2 * way, 0 }, NB + (way < 0 ? "helm_rn" : "helm"));
+		for (int y = 9; y <= 14; y++) w.access->set_block({ 0, y, 0, 0 }, NB + "mast");
+		for (int y = 12; y <= 14; y++)
+			for (int z = 1; z <= 3; z++) w.access->set_block({ 0, y, z, 0 }, NB + "sail_re"), w.access->set_block({ 0, y, -z, 0 }, NB + "sail_re");
+		w.run(0.5), w.click(0, 0, 9, -2 * way), w.click(0, 0, 9, -2 * way), w.run(4);
+		const int f = w.boat();
+		CHECK_MSG(f, all(w.said));
+		if (!f) return;
+		w.wind(-1, 0, 8);
+		w.aboard = f, w.click(f, 2, 1, 4 - 2 * way), w.run(0.3);
+		const double z0 = w.g(f).pose.z;
+		w.notch(4), w.run(2);
+		double side[3], mid[3];
+		w.g(f).to_parent_at(w.g(f).pose, 0, 1, 4.5, side), w.g(f).to_parent_at(w.g(f).pose, 5, 1, 4.5, mid);
+		std::printf("eget skrog med seil (%d): %.1f blokker fram, %.1f blokker/s, lav side %.2f\n", way, (w.g(f).pose.z - z0) * way, w.speed(f), mid[1] - side[1]);
+		CHECK((w.g(f).pose.z - z0) * way > 6 && w.count(f, "sail_rw") == 18 && mid[1] - side[1] > 0.05);
+		w.done("eget skrog med seil");
+	}
+}
+
+struct Way { double x, z, yaw; };
+// Straight pieces with quarter turns between them, a point for every second block.
+static std::vector<Way> way_of(const std::vector<std::pair<double, double>> &corners, double radius) {
+	std::vector<Way> out;
+	double x = corners[0].first, z = corners[0].second;
+	for (size_t i = 1; i < corners.size(); i++) {
+		const bool last = i + 1 == corners.size();
+		const double dx = corners[i].first - x, dz = corners[i].second - z, d = std::hypot(dx, dz) - (last ? 0 : radius), l = std::hypot(dx, dz), yaw = std::atan2(-dz, dx);
+		for (double s = 0; s < d; s += 2) out.push_back({ x + dx / l * s, z + dz / l * s, yaw * 180 / M_PI });
+		x += dx / l * d, z += dz / l * d;
+		if (last) { out.push_back({ x, z, yaw * 180 / M_PI }); break; }
+		const double turn = std::remainder(std::atan2(-(corners[i + 1].second - corners[i].second), corners[i + 1].first - corners[i].first) - yaw, 2 * M_PI), side = turn > 0 ? 1 : -1;
+		const double cx = x - side * std::sin(yaw) * radius, cz = z - side * std::cos(yaw) * radius;
+		const int n = int(std::ceil(std::fabs(turn) * radius / 2));
+		for (int k = 1; k <= n; k++) {
+			const double h = yaw + turn * k / n;
+			if (k < n) out.push_back({ cx + side * std::sin(h) * radius, cz + side * std::cos(h) * radius, h * 180 / M_PI });
+			else x = cx + side * std::sin(h) * radius, z = cz + side * std::cos(h) * radius;
+		}
+	}
+	return out;
+}
+
+// The computer learns the ways (the boat is led along them with the player at the helm) and sails between the two harbours.
+static bool teach(Game &w, int f, const std::vector<std::vector<Way>> &ways, BlockPos helm, BlockPos computer) {
+	const std::vector<Way> &way = ways[0];
+	const auto lay = [&](const Way &p, double speed = 0) {
+		w.set->teleport_subgrid(f, "", { 0, p.x, w.g(f).pose.y, p.z, p.yaw });
+		const double v[3] = { speed * std::cos(p.yaw / 180 * M_PI), 0, -speed * std::sin(p.yaw / 180 * M_PI) }, spin[3] = {};
+		w.set->set_velocity(f, "", v, spin);
+	};
+	w.access->set_block({ computer.x, computer.y, computer.z, f }, NB + "steering_computer");
+	std::string keys[2];
+	for (int i = 0; i < 2; i++) {
+		const Way &p = i ? way.back() : way.front();
+		const BlockPos at{ int(std::floor(p.x)), 12, int(std::floor(p.z)) - 6, 0 }; // upstream, so a tow does not drift onto it
+		w.access->set_block({ at.x, 11, at.z, 0 }, "base:stone"), w.access->set_block(at, NB + "harbor_sign");
+		keys[i] = "0/" + std::to_string(at.x) + "/12/" + std::to_string(at.z);
+	}
+	lay(way.front()), w.run(2);
+	w.aboard = f, w.click(f, helm.x, helm.y, helm.z), w.run(1.2);
+	w.said.clear();
+	for (const auto &leg : ways) {
+		for (const Way &p : leg) lay(p, 4), w.run(0.5);
+		lay(leg.back());
+		w.keys(0, 0, false, true), w.run(0.4), w.click(f, helm.x, helm.y, helm.z), w.run(1.2); // ashore and back: it lies at the quay
+	}
+	w.keys(0, 0, false, true), w.run(0.3);
+	CHECK(w.told("auto.learned"));
+	const auto press = [&](const char *button, const std::string &row = "") {
+		ModValue e = ModValue::map(), v = ModValue::map();
+		v.set("wait", ModValue::number(8));
+		e.set("player", ModValue::integer(1)), e.set("window", ModValue::string("auto")), e.set("button", ModValue::string(button)), e.set("values", v);
+		if (!row.empty()) e.set("row", ModValue::string(row));
+		w.mm.dispatch("ui_action", e), w.run(0.2);
+	};
+	w.said.clear(), w.click(f, computer.x, computer.y, computer.z), press("add", keys[0]), press("add", keys[1]), press("go");
+	CHECK_MSG(w.errors.empty() && w.said.empty(), all(w.errors) + all(w.said));
+	w.aboard = 0, w.stand(0, 30, 39);
+	return failures == 0;
+}
+
+// Sails until it has lain still at `stops` quays, or gives up.
+static int sail_on(Game &w, int f, const std::vector<Way> &quays, int stops, int seconds, const std::function<void(int)> &each = {}) {
+	int done = 0;
+	double still = 0;
+	for (int s = 0; s < seconds && done < stops; s++) {
+		w.run(1);
+		if (each) each(s);
+		const auto &p = w.g(f).pose;
+		if (std::getenv("SPOR")) std::printf("  %d: %.1f %.1f yaw %.0f fart %.1f\n", s, p.x, p.z, p.yaw, w.speed(f));
+		still = w.speed(f) < 0.05 && std::fabs(w.g(f).vyaw) < 0.5 ? still + 1 : 0;
+		const Way &q = quays[size_t(done) % 2];
+		const double off = std::hypot(p.x - q.x, p.z - q.z);
+		if (still < 4 || off > 1.2) continue;
+		done++;
+		std::printf("  stopp %d etter %d s, %.2f fra plassen, %.0f grader feil\n", done, s, off, std::fabs(std::remainder(p.yaw - q.yaw, 360)));
+	}
+	return done;
+}
+
+static void canal(const std::string &src, int half) {
+	Game w(src);
+	const std::vector<Way> way = way_of({ { -50, 10 }, { -10, 10 }, { -10, -25 }, { 30, -25 } }, 12);
+	const int f = w.launch("motorboat", -50, -1.5708);
+	if (!f) return;
+	w.stand(-50, 12, 0);
+	// Stone everywhere but the canal itself.
+	for (int x = -70; x <= 70; x++)
+		for (int z = -40; z <= 40; z++) {
+			double best = 1e9;
+			for (size_t i = 1; i < way.size(); i++) {
+				const double ax = way[i - 1].x, az = way[i - 1].z, dx = way[i].x - ax, dz = way[i].z - az, px = x + 0.5 - ax, pz = z + 0.5 - az;
+				const double t = std::clamp((px * dx + pz * dz) / (dx * dx + dz * dz), 0.0, 1.0);
+				best = std::min(best, std::hypot(px - dx * t, pz - dz * t));
+			}
+			const bool ends = best < 1e9 && (std::hypot(x + 0.5 + 50, z + 0.5 - 10) < 8 || std::hypot(x + 0.5 - 30, z + 0.5 + 25) < 8);
+			if (best > half + 0.01 && !ends) for (int y = 6; y <= 10; y++) w.access->set_block({ x, y, z, 0 }, "base:stone");
+		}
+	if (!teach(w, f, { way }, { 5, 1, 2, 0 }, { 5, 2, 0, 0 })) return;
+	const int n = sail_on(w, f, { way.front(), way.back() }, 3, 400);
+	std::printf("kanal %d bred: %d stopp\n", half * 2, n);
+	CHECK_MSG(n == 3, all(w.said));
+	w.done("kanal");
+}
+
+static void tow_route(const std::string &src, bool river) {
+	Game w(src);
+	if (river)
+		for (int x = -70; x <= 70; x++)
+			for (int z = -40; z <= 40; z++) w.access->set_block({ x, 9, z, 0 }, RIVER);
+	const int barge = w.launch("barge", -10, -1.5708);
+	w.other = barge;
+	const int f = w.launch("cutter", 20, -1.5708);
+	if (!f || !barge) return;
+	// A round trip, so it never has to back with the barge behind it.
+	const std::vector<Way> out = way_of({ { -35, 20 }, { 20, 20 }, { 20, -20 }, { -25, -20 } }, 14), home = way_of({ { -25, -20 }, { -58, -20 }, { -58, 20 }, { -35, 20 } }, 14);
+	if (!teach(w, f, { out, home }, { 4, 3, 3, 0 }, { 2, 3, 4, 0 })) return;
+	w.set->teleport_subgrid(barge, "", { 0, out.front().x - 17, w.g(barge).pose.y, out.front().z, 0 }); // behind it, on a rope
+	w.run(0.5), w.said.clear(), w.click(f, 0, 3, 3, ROPE), w.click(barge, 12, 2, 3, ROPE);
+	CHECK(w.told("rope.tow"));
+	double low = 99, high = 0, tilt = 0;
+	const int n = sail_on(w, f, { out.back(), out.front() }, 2, 260, [&](int) {
+		const auto &a = w.g(f).pose, &b = w.g(barge).pose;
+		const double gap = std::hypot(a.x - b.x, a.z - b.z);
+		low = std::min(low, gap), high = std::max(high, gap), tilt = std::max(tilt, std::fabs(b.roll));
+		if (std::getenv("SPOR")) std::printf("     lekter %.1f %.1f yaw %.0f avstand %.1f\n", b.x, b.z, b.yaw, gap);
+	});
+	std::printf("slep på rute%s: %d stopp, avstand %.1f-%.1f, lekteren krenger %.1f, fart ved kai %.2f\n", river ? " i elv" : "", n, low, high, tilt, w.speed(barge));
+	CHECK_MSG(n == 2 && low > 10 && high < 24 && tilt < 15 && w.speed(barge) < 0.1, all(w.said));
+	w.done("slep på rute");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -827,6 +1069,11 @@ int main(int argc, char **argv) {
 	if (part == 9 || !part) routes(src, false);
 	if (part == 10 || !part) routes(src, true);
 	if (part == 11 || !part) routes(src, false, "cutter");
+	if (part == 12 || !part) sails(src);
+	if (part == 13 || !part) canal(src, 5);
+	if (part == 14 || !part) canal(src, 4);
+	if (part == 15 || !part) tow_route(src, false);
+	if (part == 16 || !part) tow_route(src, true);
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

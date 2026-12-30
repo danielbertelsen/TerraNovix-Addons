@@ -7,10 +7,11 @@ local E = require("effects")
 local F = require("fuel")
 local H = require("harbors")
 local DT = 0.1
-local CRUISE, SLOW = 7, 1.5    -- blokker/s
+local CRUISE, SLOW, NARROW = 7, 1.5, 3 -- blokker/s. NARROW: i en kanal der den ikke kan snu. Da holder den retningen spilleren hadde, også bakover
 local BRAKE = 0.6              -- blokker/s² den regner med å klare når den skal stoppe
 local GAIN, SIDE = 4, 1.5       -- hvor hardt den holder farten; sidepropellene mot motoren framover, bare i sakte fart. Sterke: båten må fra kai med last i strøm
 local FRONT, HOME, SQUARE = 4, 0.35, 5 -- fri vei foran baugen; framme innen 0,35 blokker og 5 grader
+local LOOK, BEND = 6, 10         -- blokker per stråle langs ruta, og så langt fram den ser etter svinger
 local PATIENCE = 20            -- sekunder den prøver å komme helt på plass før den nøyer seg med det
 local STUCK = 30               -- sekunder uten å komme videre før den sier fra
 local MAX_STOPS = 32
@@ -23,19 +24,20 @@ local function clamp(v, top) return math.max(-top, math.min(top, v)) end
 -- Punktene med avstand fra start, og hvor det skal kjøres varsomt: ved endene, og der spilleren ikke kjørte med baugen først.
 local function course(id, plan, g)
   local points, back = H.leg(id, plan.from, plan.stops[plan.at])
-  if not points or #points < 2 then return end
-  local c, d = { length = 0 }, 0
+  if not points or #points < 2 then return nil, "no_leg" end
+  if back and S.towed(id)[1] then return nil, "tow" end -- med slep kan den ikke rygge ut og snu
+  local c, d = { length = 0, narrow = points.tight }, 0
   for i, p in ipairs(points) do
     local q = points[i - 1]
     if q then d = d + math.sqrt((p.x - q.x) ^ 2 + (p.z - q.z) ^ 2) end
     c[i] = { x = p.x, z = p.z, yaw = p.yaw, d = d }
   end
   c.length = d
-  local near = math.max(10, 1.5 * math.max(g.size.x, g.size.z)) -- plass til å snu utenfor kaia
+  local near = H.turning(g) -- plass til å snu utenfor kaia
   for i = 1, #c - 1 do
     local p, q = c[i], c[i + 1]
     local way = math.cos(math.rad(p.yaw) - math.atan(-(q.z - p.z), q.x - p.x)) * (back and -1 or 1)
-    p.careful = way < 0.5
+    p.careful = way < 0.5 or c.narrow
   end
   c.near = near
   return c
@@ -79,11 +81,42 @@ local function touches(g, o, dx, dz)
   return true
 end
 
--- Er noe i veien de neste `far` blokkene i retning (ux, uz)? Båter ser den alltid, land bare ute på ruta: kaia skal den jo inn til.
-local function blocked(g, ux, uz, far, land, draft)
+-- Retningen ruta går ved `s`, i radianer.
+local function heading(c, s)
+  local ax, az = at(c, math.min(s, c.length - 1))
+  local bx, bz = at(c, math.min(s, c.length - 1) + 1)
+  return math.atan(-(bz - az), bx - ax)
+end
+
+-- Er det land i ruta fra `s` og `far` blokker fram? Den følger svingene, for i en kanal er det alltid en vegg rett fram.
+local function land_ahead(g, c, s, far, wide, draft)
+  local x, z = at(c, s)
+  local to = math.min(s + far, c.length)
+  while s < to do
+    local step = math.min(LOOK, to - s)
+    s = s + step
+    local nx, nz = at(c, s)
+    local dx, dz = nx - x, nz - z
+    local d = math.sqrt(dx * dx + dz * dz)
+    if d > 0.1 then
+      for _, side in ipairs({ -0.9 * wide, 0, 0.9 * wide }) do
+        for _, h in ipairs({ 0.4, draft + 0.4 }) do
+          if tnx.world.raycast({ x = x - dz / d * side, y = g.y + h, z = z + dx / d * side, frame = g.frame }, { x = dx / d, y = 0, z = dz / d }, { max = d }) then return true end
+        end
+      end
+    end
+    x, z = nx, nz
+  end
+  return false
+end
+
+-- Er noe i veien de neste `far` blokkene i retning (ux, uz)? Båter ser den alltid, land bare ute på ruta (`c` og `s`): kaia skal den jo inn til.
+local function blocked(g, ux, uz, far, draft, c, s)
   local mine, wide = reach(g, ux, uz), reach(g, -uz, ux)
+  local tow = {}
+  for _, id in ipairs(S.towed(g.id)) do tow[id] = true end
   for _, o in ipairs(tnx.subgrids.list()) do
-    if o.id ~= g.id and (o.frame or 0) == (g.frame or 0) and math.abs(o.x - g.x) + math.abs(o.z - g.z) < 120 and math.abs(o.y - g.y) < 8 then
+    if o.id ~= g.id and not tow[o.id] and (o.frame or 0) == (g.frame or 0) and math.abs(o.x - g.x) + math.abs(o.z - g.z) < 120 and math.abs(o.y - g.y) < 8 then
       local dx, dz = o.x - g.x, o.z - g.z
       if dx * ux + dz * uz > 0 and not touches(g, o, dx, dz) then
         for i = 1, math.ceil(far / 2) do
@@ -98,21 +131,20 @@ local function blocked(g, ux, uz, far, land, draft)
     local ahead = dx * ux + dz * uz
     if (p.frame or 0) == (g.frame or 0) and ahead > mine and ahead < mine + far and math.abs(dz * ux - dx * uz) < wide and p.y > g.y - 2 and p.y < g.y + draft + 1 then return true end
   end
-  if not land then return false end
-  for _, side in ipairs({ -0.9, 0, 0.9 }) do
-    for _, h in ipairs({ 0.4, draft + 0.4 }) do
-      local from = { x = g.x + ux * (mine + 0.3) - uz * wide * side, y = g.y + h, z = g.z + uz * (mine + 0.3) + ux * wide * side, frame = g.frame }
-      if tnx.world.raycast(from, { x = ux, y = 0, z = uz }, { max = far }) then return true end
-    end
-  end
-  return false
+  return c ~= nil and land_ahead(g, c, s + math.max(g.size.x, g.size.z) / 2 + 0.3, far, math.min(g.size.x, g.size.z) / 2, draft)
 end
 
 local function hold(id, g, c, s)
   local x, z = at(c, s + 48)
-  local side = 10 + math.max(g.size.x, g.size.z) -- hele båten må ligge i lastet land, ellers venter kjernen med den
+  local side = (S.towed(id)[1] and 40 or 10) + math.max(g.size.x, g.size.z) -- hele båten må ligge i lastet land, ellers venter kjernen med den
   tnx.chunks.hold("boat" .. id, math.floor(math.min(g.x, x)) - side, math.floor(g.y) - 2, math.floor(math.min(g.z, z)) - side,
     math.floor(math.max(g.x, x)) + side, math.floor(g.y) + g.size.y + 4, math.floor(math.max(g.z, z)) + side)
+end
+
+-- Båten og det den sleper.
+local function weigh(id)
+  S.weigh(id)
+  for _, tow in ipairs(S.towed(id)) do S.weigh(tow) end
 end
 
 local function depart(id, t, plan)
@@ -120,7 +152,7 @@ local function depart(id, t, plan)
   plan.from, plan.at = plan.stops[plan.at], plan.at % #plan.stops + 1
   t.wait, t.course = nil, nil
   save(id)
-  S.weigh(id) -- en kropp igjen
+  weigh(id) -- en kropp igjen
 end
 
 -- Båten står: grunnen i vinduet, og en beskjed til dem om bord når den er ny.
@@ -140,8 +172,9 @@ function S.pilot(id, t, g, kind, k, afloat)
     return
   end
   if not t.course then
-    t.course = course(id, plan, g)
-    if not t.course then plan.note, t.notch = "no_leg", 0 return end
+    local why
+    t.course, why = course(id, plan, g)
+    if not t.course then t.notch = 0 return trouble(t, plan, g, why) end
     t.s, t.late, t.ix, t.iz = advance(t.course, g, 0, true), 0, 0, 0
     hold(id, g, t.course, t.s)
   end
@@ -156,20 +189,24 @@ function S.pilot(id, t, g, kind, k, afloat)
   local d = math.sqrt(dx * dx + dz * dz)
   local ux, uz = d > 0.01 and dx / d or 0, d > 0.01 and dz / d or 0
   if not careful then yaw = math.deg(math.atan(-dz, dx)) end
+  if c.narrow then _, _, yaw = at(c, t.s + 1.5 + v) end -- roret er tregt, så den begynner å svinge i tide
   local bow = S.bow(g)
   local off = H.apart(yaw, math.deg(bow))
   local cx, cz = math.cos(bow), -math.sin(bow)
 
-  local want = SLOW
+  local open_water = t.s > c.near and rem > c.near
+  local want = c.narrow and open_water and NARROW or SLOW
   if not careful then
     want = math.min(CRUISE, kind.top * 0.7, SLOW + math.sqrt(2 * BRAKE * math.max(0, rem - c.near))) * math.max(0, math.cos(math.rad(off))) ^ 3
+    local bend = math.abs(H.apart(math.deg(heading(c, t.s + BEND)), math.deg(heading(c, t.s))))
+    want = math.min(want, math.max(SLOW, kind.turn * 0.5 * BEND / math.max(1, bend))) -- ikke fortere enn roret klarer svingen
   elseif math.abs(off) > 30 and rem > 1 then
     want = 0.2 -- snu først
   end
   if rem < 2 then want = math.min(want, d * 0.6) end
   if t.ticks % 5 == 0 then
-    local far = (careful and 1.5 or FRONT + v * v / (2 * BRAKE)) + (t.blocked and 1 or 0) -- litt mer når den venter, så den ikke lister seg fram
-    t.blocked = rem > 1 and d > 0.1 and blocked(g, careful and ux or cx, careful and uz or cz, far, not careful and math.abs(off) < 30, kind.draft)
+    local far = (careful and not (c.narrow and open_water) and 1.5 or FRONT + v * v / (2 * BRAKE)) + (t.blocked and 1 or 0) -- litt mer når den venter, så den ikke lister seg fram
+    t.blocked = rem > 1 and d > 0.1 and blocked(g, careful and ux or cx, careful and uz or cz, far, kind.draft, (not careful or c.narrow and open_water) and math.abs(off) < 30 and c or nil, t.s)
   end
   if t.blocked then want = 0 end
   plan.note = t.blocked and "blocked" or "sailing"
@@ -182,7 +219,7 @@ function S.pilot(id, t, g, kind, k, afloat)
   local top = #t.engines * D.THRUST / mass
   local ahead = math.max(-top / 2, math.min(top, ax * cx + az * cz))
   local side = (careful or v < 3) and clamp(ax * -cz + az * cx, top * SIDE) or 0
-  local rate = clamp(off * 0.8, kind.turn * math.max(0.7, math.min(1, v / 4)))
+  local rate = clamp(off * (c.narrow and 2 or 0.8), kind.turn * math.max(0.7, math.min(1, v / 4)))
   local use = math.max(0.05, math.min(1, math.max(math.abs(ahead), math.abs(side)) / math.max(0.01, top)))
   t.notch = clamp(math.floor(ahead / math.max(0.01, top) * 4 + 0.5), 4)
   if t.blocked or math.abs(off) > 30 or math.abs(t.s - (t.mark or -1)) > 0.5 then t.mark, t.slow = t.s, 0 end
@@ -199,7 +236,7 @@ function S.pilot(id, t, g, kind, k, afloat)
   if not t.blocked then t.late = t.late + DT end
   if v < 0.2 and (miss < HOME and math.abs(H.apart(gyaw, math.deg(bow))) < SQUARE or t.late > PATIENCE) then
     S.docked[id], t.wait = true, plan.wait
-    S.weigh(id) -- strømmen slipper taket
+    weigh(id) -- strømmen slipper taket
   end
 end
 
@@ -215,7 +252,7 @@ local function off(id)
   D.driven[id], S.docked[id] = nil, nil
   E.stop(id)
   tnx.chunks.release("boat" .. id)
-  if S.get(id) then S.weigh(id) end
+  if S.get(id) then weigh(id) end
 end
 
 local function missing(id, plan, i)

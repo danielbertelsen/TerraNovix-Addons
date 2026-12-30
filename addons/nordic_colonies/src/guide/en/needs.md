@@ -5,7 +5,7 @@ order: 3
 ---
 Citizens get hungry and tired. If the world option **Climate affects citizens** is on, they can also freeze, get too hot and get wet.
 
-- Hungry citizens eat from the chests on the land. After ten minutes without food they leave the colony.
+- Hungry citizens eat from the chests on the land, the most filling food first. They also eat the food of Nordic Farming. After ten minutes without food they leave the colony.
 - They go home when they freeze, are too hot, or a storm is coming.
 - Put clothes in a chest, and they wear them when they need to.
 

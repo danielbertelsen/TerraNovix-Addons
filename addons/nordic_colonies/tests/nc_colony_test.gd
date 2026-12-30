@@ -40,7 +40,8 @@ func _window():
 
 func _start() -> void:
 	var ww = load("res://scripts/workshop_world.gd")
-	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"])
+	var farming := OS.get_cmdline_user_args().has("--farming")
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"] + (["nordic_farming"] if farming else []))
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -85,6 +86,15 @@ func _start() -> void:
 	check("sultne innbyggere spiser ett brød hver", await _until(func() -> bool: return bread.call() == 1, 120.0))
 	await _until(func() -> bool: return false, 8.0)
 	check("mette innbyggere spiser ikke mer", bread.call() == 1)
+	if farming: # the stew fills more than the bread, and the bowls are put back
+		var many := func(item: String) -> int: return int(q.handle({ "op": "containers_count", "x": chest.x, "y": chest.y, "z": chest.z, "item": item }).get("count", -1))
+		q.handle({ "op": "containers_insert", "x": chest.x, "y": chest.y, "z": chest.z, "item": "nordic_farming:vegetable_stew", "count": 2 })
+		check("gryta ligger i kista", many.call("nordic_farming:vegetable_stew") == 2)
+		world.set_block(o + Vector3i(0, 0, 6), 0)
+		await _until(func() -> bool: return false, 1.0)
+		world.set_block(o + Vector3i(0, 0, 6), world.find_block("base:glass"))
+		check("sultne innbyggere spiser gryta før brødet, og bollene kommer tilbake", await _until(func() -> bool:
+			return many.call("nordic_farming:vegetable_stew") == 0 and many.call("nordic_farming:bowl") == 2, 120.0) and bread.call() == 1)
 	var beds := [Vector3(o) + Vector3(3.5, 0, 0.5), Vector3(o) + Vector3(5.5, 0, 0.5)]
 	var home := func() -> bool:
 		return _people().all(func(n) -> bool: return beds.any(func(b: Vector3) -> bool: return n["mob"].body.pos.distance_to(b) < 3.0))

@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2026-12-30T21:01:04Z",
+  "generated": "2026-12-30T21:01:45Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
@@ -20,10 +20,10 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 1769863,
-      "url": "releases/nordic_animals/nordic_animals-0.11.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.11.0/nordic_animals-0.11.0.zip",
-      "sha256": "fd26fa49e5c5e14a3e47ad6875606973c5af3446a168823b505a65b523504b90",
+      "size": 1911933,
+      "url": "releases/nordic_animals/nordic_animals-0.11.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.11.1/nordic_animals-0.11.1.zip",
+      "sha256": "213a3023c0bdeeb431be801da15602bfe08900c9871b10b3f8d168c6a497e5ba",
       "validated_api": "1.268",
       "versions": [
         "0.2.7",
@@ -44,7 +44,8 @@
         "0.9.4",
         "0.10.0",
         "0.10.1",
-        "0.11.0"
+        "0.11.0",
+        "0.11.1"
       ]
     },
     {
@@ -112,7 +113,7 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.266",
       "requires": [
@@ -159,10 +160,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 238486,
-      "url": "releases/nordic_boats/nordic_boats-0.6.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.1/nordic_boats-0.6.1.zip",
-      "sha256": "6c2773edcc1ebf20f150e2070285e68ec84240a0826e2019759c73e221c052a5",
+      "size": 239582,
+      "url": "releases/nordic_boats/nordic_boats-0.6.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.2/nordic_boats-0.6.2.zip",
+      "sha256": "b1f4758bcfd5f72f6456baf5e44dfeb2a52bc4175f029b0d05bfc2dd49e73370",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
@@ -177,7 +178,8 @@
         "0.5.4",
         "0.5.5",
         "0.6.0",
-        "0.6.1"
+        "0.6.1",
+        "0.6.2"
       ]
     },
     {

@@ -13,6 +13,7 @@
     "mob.nordic_animals.reindeer": "Wild reindeer",
     "mob.nordic_animals.wolf": "Wolf",
     "mob.nordic_animals.polar_bear": "Polar bear",
+    "mob.nordic_animals.sleeping_bear": "Sleeping bear",
     "mob.nordic_animals.cod": "Atlantic cod",
     "mob.nordic_animals.squid": "Squid",
     "mob.nordic_animals.humpback": "Humpback whale",
@@ -29,10 +30,10 @@
     "item.nordic_animals.reins": "Reins",
     "item.nordic_animals.ptarmigan_egg": "Ptarmigan egg",
     "itemcat.nordic_animals.parts": "Animal parts",
-    "mod.nordic_animals.saddled": "The reindeer is saddled. Use the reins to ride it (sneak to get off).",
+    "mod.nordic_animals.saddled": "The animal is saddled. Use the reins to ride it (sneak to get off).",
     "mod.nordic_animals.not_owner": "Only the owner can saddle or ride this animal.",
     "mod.nordic_animals.not_saddled": "It needs a saddle first.",
-    "mod.nordic_animals.key_grunt": "Reindeer grunt (when riding)",
+    "mod.nordic_animals.key_grunt": "Mount grunts (while riding)",
     "mod.nordic_animals.cannot": "This animal cannot be saddled."
   }
 }

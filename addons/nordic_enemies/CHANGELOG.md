@@ -1,5 +1,8 @@
 # Nordic Enemies
 
+## 0.5.1
+- Jerven og gaupa jager også haren i vinterpels (punkt 837).
+
 ## 0.5.0
 - **Nye modeller** (punkt 788): alle dyrene, trollene og draugen er formede figurer med ledd i stedet for bokser, med egne bevegelser for å stå, gå, løpe, slå, bli skadet og dø. Føttene står fast på bakken når de går. Røverne har fått et hugg når de slår. Figurene lages av `tools/build.py` (`sculpt.py`, `beasts.py`, `folk.py`); hver er én mesh på et skjelett med ett materiale.
 - **Varulv**: i skogen når det er fullmåne (hver åttende natt).

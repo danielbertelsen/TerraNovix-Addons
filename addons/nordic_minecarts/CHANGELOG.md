@@ -1,5 +1,9 @@
 # Nordic Minecarts
 
+## 0.6.0
+- **Signaler styrer sporet** (punkt 776): med Nordic Circuits slår signal drivskinna på og slipper bremseskinna, og når signalet går, går de tilbake.
+- **Vekseldrev:** ny blokk ved en sporveksel. Signal gir avgrening, uten signal rett fram.
+
 ## 0.5.0
 - **Drivskinner, bremseskinner og signalskinner** (punkt 799): plater du setter midt mellom skinnene. Drivskinna sender vogna 64 blokker videre uten fører, bremseskinna stanser den, og signalskinna gir signal til Nordic Circuits mens en vogn er på den. Driv- og bremseskinner slås av og på med høyreklikk, og en vogn som står der, kjører videre.
 - **Koble vogner** med vognkroken. Kjør fra hvilken som helst vogn i rekka.

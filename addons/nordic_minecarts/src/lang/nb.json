@@ -15,6 +15,8 @@
   "block.nordic_minecarts.brake_rail": "Bremseskinne",
   "block.nordic_minecarts.brake_rail_off": "Bremseskinne (av)",
   "block.nordic_minecarts.detector_rail": "Signalskinne",
+  "block.nordic_minecarts.switch_motor": "Vekseldrev",
+  "nordic_minecarts.motor.no_switch": "Vekseldrevet må stå høyst 3 blokker fra en sporveksel.",
   "nordic_minecarts.power.on": "Drivskinna er på.",
   "nordic_minecarts.power.off": "Drivskinna er av.",
   "nordic_minecarts.brake.on": "Bremseskinna er på: vogner stanser her.",

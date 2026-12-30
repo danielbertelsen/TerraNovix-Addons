@@ -1,6 +1,7 @@
 -- Drivskinner, bremseskinner og signalskinner: flate plater som settes mellom skinnene, i samme blokk som sporet.
 -- Ruta (route.lua) finner driv- og bremseplatene den går over, og kjernen melder når vogna passerer dem. Signalplata er en
 -- kontaktblokk (C++) som gir signal mens en vogn står på den. Av/på er to blokker, så tilstanden lagres med verdenen.
+-- Driv- og bremseplatene og vekseldrevet er mottakere (punkt 776): signal = kjør (drivskinne på, brems av, avgrening).
 local M = "nordic_minecarts:"
 local P = {}
 local KIND = { -- blokk -> { kind, on, other = blokka den bytter til }
@@ -10,6 +11,7 @@ local KIND = { -- blokk -> { kind, on, other = blokka den bytter til }
   [M .. "brake_rail_off"] = { kind = "brake", on = false, other = M .. "brake_rail" },
 }
 local DETECTOR = M .. "detector_rail"
+local MOTOR = M .. "switch_motor"
 
 -- Fast rekkefølge: server og klient må registrere blokkene likt.
 local function plate(id, item, extra)
@@ -25,6 +27,10 @@ plate("brake_rail", "brake_rail")
 plate("brake_rail_off", "brake_rail")
 plate("detector_rail", "detector_rail", { contact = true })
 tnx.register_signal_node({ block = DETECTOR, role = "emitter", channel = "*", max = 15 })
+tnx.register_block({ id = MOTOR, hardness = 1.0, sound = "metal", color = "#6c7078", category = M .. "rails", textures = { all = MOTOR } })
+for _, id in ipairs({ "powered_rail", "powered_rail_off", "brake_rail", "brake_rail_off", "switch_motor" }) do
+  tnx.register_signal_node({ block = M .. id, role = "receiver", channel = "*", max = 15 })
+end
 
 function P.changed() end        -- train.lua: ruter må regnes på nytt
 function P.released(x, y, z) end -- train.lua: en drivskinne ble slått på, eller en bremseskinne av
@@ -44,6 +50,21 @@ function P.set_on(x, y, z, on)
   if k and k.on ~= on then tnx.world.set_block(x, y, z, k.other) end
 end
 
+-- Bare skiftene teller (av/på), så en plate uten signal kan fortsatt slås av og på med hånda.
+tnx.on("signal_changed", function(e)
+  local on = e.to > 0
+  if on == (e.from > 0) then return end
+  local id = tnx.world.get_block(e.x, e.y, e.z)
+  local k = KIND[id]
+  if id == MOTOR then
+    require("rails").set_switch(e.x + 0.5, e.y + 0.5, e.z + 0.5, on)
+  elseif k then
+    P.set_on(e.x, e.y, e.z, on == (k.kind == "power"))
+    -- Den nye blokka starter uten signal: var pulsen kortere enn et nettsteg, kommer det aldri noen «av».
+    if on then tnx.timers.after(0.5, "plate_signal", { x = e.x, y = e.y, z = e.z }) end
+  end
+end)
+
 tnx.on("block_used", function(e)
   local k = KIND[e.block]
   if not k or e.item ~= "" or (e.frame or 0) ~= 0 then return end
@@ -61,6 +82,8 @@ tnx.on("block_changed", function(e)
   if (new and not old or e.new == DETECTOR) and (e.player or 0) ~= 0 then
     local _, off = require("rails").nearest_rail(e.x + 0.5, e.y, e.z + 0.5, 1)
     if not off then tnx.players.message(e.player, "nordic_minecarts.plate.no_rail") end
+  elseif e.new == MOTOR and (e.player or 0) ~= 0 and not require("rails").junction(e.x + 0.5, e.y + 0.5, e.z + 0.5) then
+    tnx.players.message(e.player, "nordic_minecarts.motor.no_switch")
   end
 end, { blocks = { M .. "*" } })
 
@@ -89,6 +112,10 @@ tnx.on("block_left", function(e)
 end)
 tnx.on("timer", function(e)
   if e.name == "detector" and not inside[key(e.data)] then signal(e.data, 0) end
+  if e.name ~= "plate_signal" then return end
+  local d = e.data
+  local k, i = KIND[tnx.world.get_block(d.x, d.y, d.z)], tnx.signal.info(d.x, d.y, d.z)
+  if k and i and (i.input or 0) == 0 then P.set_on(d.x, d.y, d.z, k.kind ~= "power") end
 end)
 
 return P

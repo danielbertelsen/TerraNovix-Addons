@@ -19,3 +19,15 @@ Press {key:place} on the plate with an empty hand. A cart that stands there leav
 ## Detector rail
 Gives a signal while a cart stands on it or runs over it. With Nordic Circuits you can run a wire from it to a lamp, a door or a PLC.
 {recipe nordic_minecarts:detector_rail}
+
+## Control with signals
+Run wire (Nordic Circuits) up to the plate. **A signal means go:**
+- The powered rail switches on, and off again when the signal ends.
+- The brake rail lets go, and brakes again when the signal ends. That is a station: the cart waits until you press a button.
+- A plate without a signal is still switched by hand.
+
+A detector rail right next to a powered or brake plate controls it too.
+
+## Switch motor
+Place it at most 3 blocks from a switch. A signal picks the branch, no signal goes straight ahead. The switch key works until the signal next changes.
+{recipe nordic_minecarts:switch_motor}

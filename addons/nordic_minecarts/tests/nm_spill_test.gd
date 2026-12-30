@@ -210,11 +210,28 @@ func _start() -> void:
 	await _wait(8.0)
 	check("toget rullet til enden (%.1f)" % _x(front), _x(front) > 33.0)
 	check("kullet ligger i kista ennå", box.inv.count("base:coal") == 7)
+	# Punkt 776: en spak fra Nordic Circuits, med flateledning til plata. Signal slipper bremsa, uten signal bremser den igjen.
 	# Tanga tar ikke en vogn med noe i kista eller noen i setet, men de tomme.
 	for car: int in [chest, cart, front]:
 		player.item_used.emit(M + "rail_tool", 1, true, Vector3i.ZERO, car)
 		await _wait(1.2)
 	check("bare den tomme vogna er tatt opp", world.get_subgrids().size() == 2 and _x(front) == -999.0)
+	load("res://scripts/mod_ui.gd").answer(1, { "seat": { "forward": 0.0, "strafe": 0.0, "jump": false, "sneak": true, "sprint": false } })
+	await _wait(1.0)
+	await _stand(Vector3(-6, Y + 0.1, 4))
+	var brake := Vector3i(-6, Y, 0)
+	await _put(M + "brake_rail", brake)
+	await _put("nordic_circuits:wire", brake + Vector3i(0, 0, 1))
+	world.sys_set_block(brake + Vector3i(0, 0, 2), world.find_block("nordic_circuits:lever"))
+	await _wait(1.0)
+	_aim_block(brake + Vector3i(0, 0, 2))
+	player.inventory.set_stack(player.selected, null)
+	await _click()
+	check("spaken slipper bremsa: %s" % _name(brake), await _until(func() -> bool: return _name(brake) == M + "brake_rail_off", 5.0))
+	await _wait(1.0)
+	_aim_block(brake + Vector3i(0, 0, 2))
+	await _click()
+	check("uten signal bremser den igjen: %s" % _name(brake), await _until(func() -> bool: return _name(brake) == M + "brake_rail", 5.0))
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""

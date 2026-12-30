@@ -71,7 +71,7 @@ func _go() -> void:
 	for k in spec.get("settings", {}): S.set_value(k, spec["settings"][k], false)
 	var id := String(spec.get("world", ""))
 	if spec.has("create"):
-		var c: Dictionary = spec["create"]; var mods := {}
+		var c: Dictionary = spec["create"]; var mods := {"base": true} # base ligger i spillet, ikke i user://mods
 		for m in DirAccess.get_directories_at("user://mods"): mods[m] = true
 		id = worlds.create("Deler", str(int(c["seed"])), c["rules"], { "enabled_folders": mods, "world_type": "base:regions" })
 	if not await start_game(id): return
@@ -116,7 +116,7 @@ func _effects() -> void:
 		for k in v.get("set", {}): base[k] = S.get_value(k)
 	for s in spec["shots"]:
 		if s.get("forest", false) and not await _forest(s): continue
-		if s.has("lake") and not _lake(s): continue
+		if s.has("lake") and not await _lake(s): continue
 		await go_to(v3(s["from"])); cmd("time set %s" % s.get("hour", 13)); await wait(1.0); await quiet()
 		var cam := Camera3D.new(); root.add_child(cam)
 		cam.far = player.camera.far; cam.near = player.camera.near; cam.fov = float(s.get("fov", 75))
@@ -162,23 +162,39 @@ func _effects() -> void:
 
 ## Finner åpent og dypt vann nærmest «stand» og setter kameraet s["lake"] blokker over (eller under) flata.
 func _lake(s: Dictionary) -> bool:
-	var from := v3(spec["stand"])
+	for n in 24:
+		var hit := _find_lake(v3(spec["stand"]))
+		if hit.is_empty(): break
+		var at: Vector3 = hit["at"]; var dir: Vector3 = hit["dir"]
+		await go_to(at + Vector3(0, 20, 0)); await quiet()
+		# get_terrain_info på klienten kan ta feil, så se etter ekte vann: samme blokk i flata, 3 blokker ned og 40 blokker fram
+		var wet: int = world.get_block(Vector3i(at.floor()) - Vector3i(0, 1, 0)); var ahead := Vector3i((at + dir * 40.0).floor())
+		if wet > 0 and world.get_block(Vector3i(at.floor())) == 0 and world.get_block(Vector3i(at.floor()) - Vector3i(0, 4, 0)) == wet and world.get_block(ahead - Vector3i(0, 1, 0)) == wet:
+			s["from"] = [at.x, at.y + float(s["lake"]), at.z]
+			s["at"] = [at.x + dir.x * 80, at.y + (0.0 if s["lake"] > 0 else -4.0), at.z + dir.z * 80]
+			say("vann ved %s" % [s["from"]])
+			return true
+		say("ikke vann ved %s, leter videre" % at)
+		_dry.append(at)
+	say("FEIL: fant ikke vann")
+	return false
+
+
+var _dry := [] # innsjøer som finnes på kartet til klienten, men ikke i verdenen
+
+
+func _find_lake(from: Vector3) -> Dictionary:
 	for radius in range(0, 8000, 50):
 		for i in 24:
 			var dir := Vector3(1, 0, 0).rotated(Vector3.UP, TAU * i / 24.0)
-			var at := from + dir * radius
-			var level := int(world.get_terrain_info(int(at.x), int(at.z))["water"])
-			var ok := true
+			var at := (from + dir * radius).floor() + Vector3(0.5, 0, 0.5)
+			at.y = int(world.get_terrain_info(int(at.x), int(at.z))["water"])
+			var ok := at.y > 0 and not _dry.any(func(d): return at.distance_to(d) < 700.0)
 			for n in 7: # 90 blokker vann foran kameraet, i samme høyde
-				var t: Dictionary = world.get_terrain_info(int(at.x + dir.x * 15 * n), int(at.z + dir.z * 15 * n))
-				ok = ok and int(t["water"]) == level and level - int(t["height"]) >= (6 if n < 3 else 1)
-			if not ok: continue
-			s["from"] = [at.x, level + float(s["lake"]), at.z]
-			s["at"] = [at.x + dir.x * 80, level + (0.0 if s["lake"] > 0 else -4.0), at.z + dir.z * 80]
-			say("vann ved %s" % [s["from"]])
-			return true
-	say("FEIL: fant ikke vann")
-	return false
+				var t: Dictionary = world.get_terrain_info(floori(at.x + dir.x * 15 * n), floori(at.z + dir.z * 15 * n))
+				ok = ok and int(t["water"]) == int(at.y) and at.y - int(t["height"]) >= (6 if n < 3 else 1)
+			if ok: return {"at": at, "dir": dir}
+	return {}
 
 
 ## Finner tett skog nærmest «stand», og setter kameraet lavt mellom trærne.

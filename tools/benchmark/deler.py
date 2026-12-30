@@ -199,6 +199,8 @@ def main():
         if server_log.exists():
             shutil.copy(server_log, out / "serverprosess.log")
         bad = [l for f in (log, out / "serverprosess.log") if f.exists() for l in bench.problems(f)]
+        if server_log.exists(): # uten alle addonene er tallene for en annen verden
+            bad = [l for l in server_log.read_text(encoding="utf-8", errors="replace").splitlines() if "could not be loaded" in l] + bad
         print("%s: %.0f min, %s%s" % (key, (time.time() - start) / 60, "ferdig" if (out / "resultat.json").exists() else "INGEN RESULTATER, kode %d" % code,
                                       "".join("\n  " + l for l in bad[:5])), flush=True)
     home.close()

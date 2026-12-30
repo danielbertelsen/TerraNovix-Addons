@@ -28,6 +28,20 @@ EFFECTS = [{"name": "grunn"}] + [{"name": "uten_" + k, "set": {k: v}} for k, v i
     {"name": "vann_normal", "set": {"water_quality": 1}}, {"name": "skygge_lav", "set": {"shadow_quality": 0}},
     {"name": "skygge_hoy", "set": {"shadow_quality": 2}}, {"name": "skala_75", "set": {"render_scale": 75}},
     {"name": "standard", "set": {k: False for k in SHADER}}, {"name": "alt_av", "set": OFF}, {"name": "uten_3d", "no_3d": True}]
+# Det som ikke har en innstilling: [materiale, tekst i shaderen, ny tekst], og kall mot main.gd med det som setter det tilbake
+MIRROR = "mix(mirror_clouds(sky_col, high, world_pos.xz, high_spread), land.rgb, land.a)"
+LAND_OPEN = "v_form = away_from < 300.0 ? 1.0 :"
+INSIDE = [
+    {"name": "vann_uten_mipkjede", "code": [["water", "repeat_disable, filter_linear_mipmap;", "repeat_disable, filter_linear;"]]},
+    {"name": "vann_uten_skyspeil", "code": [["water", MIRROR, "mix(sky_col, land.rgb, land.a)"]]},
+    {"name": "vann_uten_brytning", "code": [["water", "#define REFRACT", ""]]},
+    {"name": "blokk_uten_landoppslag", "code": [[m, LAND_OPEN, "v_form = true ? 1.0 :"] for m in ("block", "solid")]},
+    {"name": "himmel_8_steg", "code": [["sky", "cloud_wind * cloud_time, 12,", "cloud_wind * cloud_time, 8,"]]},
+    {"name": "fjernland_uten_stoy", "code": [[m, "fine * (textureGrad", "0.0 * (textureGrad"] for m in ("far", "far_open")]
+     + [[m, "broad * (textureGrad", "0.0 * (textureGrad"] for m in ("far", "far_open")]},
+    {"name": "skyggekart_1024", "run": ["RS.directional_shadow_atlas_set_size(1024, true)"], "undo": ["RS.directional_shadow_atlas_set_size(2048, true)"]},
+    {"name": "skygge_ett_lag", "run": ["day_night._light.set('directional_shadow_mode', 0)"], "undo": ["day_night._light.set('directional_shadow_mode', 1)"]}]
+WEATHER = [{"name": "regn", "weather": "precipitation"}]
 # Endrer hva som er lastet eller meshet, så hver av dem venter på ro
 LAND = [{"name": n, "set": s, "reload": True} for n, s in [
     ("grunn", {}), ("syn_8", {"view_distance": 8}), ("syn_24", {"view_distance": 24}), ("uten_fjernland", {"far_land": 0}),
@@ -42,9 +56,11 @@ LOW = [{"name": "lav"}] + [{"name": "med_" + k, "set": {k: v}} for k, v in {
 SHOTS = [{"tag": "gate", "from": [8.5, G + 2, -31], "at": [2, G + 3, 0]},
          {"tag": "by", "from": [-45, G + 26, -60], "at": [5, G, 10]},
          {"tag": "havn", "from": [-84, G + 5, 150], "at": [0, G, 165]},
-         {"tag": "utsikt", "from": [0, G + 45, 60], "at": [600, G + 10, 500]}]
+         {"tag": "utsikt", "from": [0, G + 45, 60], "at": [600, G + 10, 500]},
+         {"tag": "skog", "forest": True}]  # lavt mellom trær: løv og gress oppå hverandre
 LAKE = {"create": {"seed": 373866636, "rules": scener.RULES}, "stand": [264, 137.5, -1412]}
-LAKE_SHOTS = [{"tag": "innsjo", "from": [264, 137.5, -1412], "at": [264, 134, -1500]}]
+LAKE_SHOTS = [{"tag": "innsjo", "from": [264, 137.5, -1412], "at": [264, 134, -1500]},
+              {"tag": "under_vann", "from": [264, 134, -1412], "at": [264, 133, -1500]}]
 WILD = {"create": {"seed": 878579719, "rules": dict(scener.RULES, mobs_passive=True)}}  # der hakket på nesten ett sekund ble funnet (758)
 CENTER = [0.5, G + 40, -20.5]
 VIEW = {"view_distance": 16, "show_fps": False}
@@ -63,13 +79,14 @@ def plan():
     """del -> (spec, argumenter til Godot). Uten «create» er det verdenen «alt»."""
     shader, low = dict(VIEW, **SHADER), dict(low_settings(), **dict(VIEW, view_distance=8))
     p = {}
+    # B først: den sier per kamera om det er CPU-en eller skjermkortet som bestemmer
     for size, tag in ((FULL_HD, "_1080p"), (UHD, "_4k")):
-        p["A1" + tag] = ({"size": size, "settings": shader, "shots": SHOTS, "variants": EFFECTS}, [])
-        p["A2" + tag] = (dict(LAKE, size=size, settings=shader, shots=LAKE_SHOTS, variants=EFFECTS), [])
-        p["A3" + tag] = ({"size": size, "settings": shader, "shots": SHOTS[1:2], "variants": LAND}, [])
         short = {"size": size, "settings": shader, "passes": True, "rounds": 1, "seconds": 6, "variants": [EFFECTS[0], next(v for v in EFFECTS if v["name"] == "standard")]}
         p["B1" + tag] = (dict(short, shots=SHOTS), [])
         p["B2" + tag] = (dict(short, shots=LAKE_SHOTS, **LAKE), [])
+    p["A1_4k"] = ({"size": UHD, "settings": shader, "shots": SHOTS, "variants": EFFECTS + INSIDE + WEATHER}, [])
+    p["A2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS, variants=EFFECTS + INSIDE), [])
+    p["A3_4k"] = ({"size": UHD, "settings": shader, "shots": [SHOTS[1], SHOTS[4]], "variants": LAND}, [])
     p["A4_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW}, AMD)
     p["B4_amd"] = ({"size": HD, "settings": low, "shots": SHOTS, "variants": LOW[:1], "passes": True, "rounds": 1, "seconds": 6}, AMD)
     p["C1_standard"] = ({"size": FULL_HD, "settings": VIEW, "flights": flights(rounds=2)}, [])
@@ -127,7 +144,7 @@ def main():
     ap.add_argument("--godot")
     ap.add_argument("--bare", nargs="*", help="bare delene som begynner slik")
     ap.add_argument("--sek", type=float, help="kort prøve: så mange sekunder per måling")
-    ap.add_argument("--liten", action="store_true", help="kort prøve: vindu på 640x360 og synsvidde 5")
+    ap.add_argument("--liten", action="store_true", help="kort prøve: vindu på 640x360, synsvidde 5 og uten fjernland")
     ap.add_argument("--vis", action="store_true", help="skriv bare navnene på delene")
     a = ap.parse_args()
     CORE, a.ut = a.core.resolve(), a.ut.resolve()
@@ -148,7 +165,7 @@ def main():
         shutil.unpack_archive(a.verden / "alt.zip", home.user / "worlds" / world)
         spec = dict(spec, name=key) if "create" in spec else dict({"world": world, "stand": CENTER}, name=key, **spec)
         if a.liten:
-            spec.update(size=[640, 360], settings=dict(spec["settings"], view_distance=5))
+            spec.update(size=[640, 360], settings=dict(spec["settings"], view_distance=5, far_land=0))
         if a.sek:
             spec["seconds"] = a.sek
             spec["flights"] = [dict(f, seconds=a.sek) for f in spec.get("flights", [])]

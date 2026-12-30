@@ -41,12 +41,21 @@ class Probe extends Node:
 	func _physics_process(_d: float) -> void: tool.mark(label)
 
 
-## Som i felles.gd, og venter også på det fjerne landet.
+## Venter til landet er lastet, også det fjerne. Tegner ikke imens: da laster det fortere.
 func quiet(secs := 120.0) -> void:
-	var still := Time.get_ticks_msec(); var end := still + int(secs * 1000.0)
+	root.disable_3d = true
+	await _still_world(secs)
+	root.disable_3d = false
+
+
+func _still_world(secs: float) -> void:
+	var still := Time.get_ticks_msec(); var end := still + int(secs * 1000.0); var had := -1
 	while Time.get_ticks_msec() < end:
 		await process_frame
-		if world.is_busy() or int(world.get_stats()["upload_queue"]) > 0 or int(world.get_far_stats()["waiting"]) > 0: still = Time.get_ticks_msec()
+		var w: Dictionary = world.get_stats()
+		# I en levende by meshes det alltid litt (dører, tog, maskiner), så is_busy blir aldri ferdig: se etter nytt land og kø
+		if int(w["client_chunks"]) != had or int(w["mesh_in_flight"]) > 8 or int(w["upload_queue"]) > 4 or int(world.get_far_stats()["waiting"]) > 0:
+			still = Time.get_ticks_msec(); had = int(w["client_chunks"])
 		elif Time.get_ticks_msec() - still > 3000: return
 	say("OBS: ikke i ro etter %d s" % secs)
 
@@ -77,7 +86,7 @@ func _go() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); Engine.max_fps = 0
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	result.merge({ "navn": spec.get("name", ""), "gpu": RenderingServer.get_video_adapter_name(), "cpu": OS.get_processor_name(), "godot": Engine.get_version_info()["string"],
-		"piksler": [root.size.x, root.size.y], "egen_server": "pid" in main._host and main._host.pid > 0, "addons": Array(DirAccess.get_directories_at("user://mods")), "innstillinger": spec.get("settings", {}) })
+		"piksler": [root.size.x, root.size.y], "egen_server": "pid" in main._host and main._host.pid > 0, "addons": Array(DirAccess.get_directories_at("user://mods")), "innstillinger": S.values.duplicate() })
 	say("vindu %s, %s" % [root.size, result["gpu"]])
 	if spec.has("stand"): await go_to(v3(spec["stand"]))
 	else: spec["stand"] = [player.body.pos.x, player.body.pos.y + 40.0, player.body.pos.z]; await go_to(v3(spec["stand"]))
@@ -106,17 +115,29 @@ func _effects() -> void:
 	for v in spec["variants"]:
 		for k in v.get("set", {}): base[k] = S.get_value(k)
 	for s in spec["shots"]:
+		if s.get("forest", false) and not await _forest(s): continue
 		await go_to(v3(s["from"])); cmd("time set %s" % s.get("hour", 13)); await wait(1.0); await quiet()
 		var cam := Camera3D.new(); root.add_child(cam)
 		cam.far = player.camera.far; cam.near = player.camera.near; cam.fov = float(s.get("fov", 75))
 		cam.look_at_from_position(v3(s["from"]), v3(s["at"])); cam.make_current()
+		await wait(5.0) # skjermkortprogrammene for dette bildet blir ferdige
+		var first := {}; var weather := "clear"
 		for round_no in int(spec.get("rounds", 2)):
 			var order: Array = spec["variants"].duplicate()
-			if round_no % 2 == 1: order.reverse()
+			if round_no % 2 == 1: # motsatt vei, og bare det som skilte seg fra grunnoppsettet. Resten er støy
+				order.reverse()
+				order = order.filter(func(v): return absf(first[v["name"]] / maxf(first[spec["variants"][0]["name"]], 0.001) - 1.0) > 0.02 or v == spec["variants"][0])
 			for v in order:
+				_restore_code()
+				var sky := String(v.get("weather", "clear"))
+				if sky != weather:
+					weather = sky; cmd("weather %s 1000000" % sky)
+					await wait(45.0) # været tones inn
 				for k in base: # alltid tilbake til grunnoppsettet først
 					var want = v.get("set", {}).get(k, base[k])
 					if S.get_value(k) != want: S.set_value(k, want, false)
+				for c in v.get("code", []): _change_code(c)
+				for line in v.get("run", []): _run(line)
 				await wait(1.5)
 				if v.get("reload", false): await quiet()
 				if v.get("no_3d", false): root.disable_3d = true
@@ -125,11 +146,85 @@ func _effects() -> void:
 				await wait(0.3)
 				var row := await _still(float(spec.get("seconds", 4.0)))
 				root.disable_3d = false
+				for line in v.get("undo", []): _run(line)
+				if round_no == 0: first[v["name"]] = row["gpu_p50"]
 				row.merge({ "sted": s["tag"], "variant": v["name"], "runde": round_no + 1 })
 				result["effekter"].append(row)
 				print("MAALT ", JSON.stringify(row))
+		cmd("weather clear 1000000")
+		_restore_code()
 		for k in base: S.set_value(k, base[k], false)
 		cam.queue_free(); player.camera.make_current()
+
+
+## Finner tett skog nærmest «stand», og setter kameraet lavt mellom trærne.
+func _forest(s: Dictionary) -> bool:
+	var from := v3(spec["stand"])
+	for radius in range(200, 6000, 50):
+		for i in 24:
+			var at := from + Vector3(radius, 0, 0).rotated(Vector3.UP, TAU * i / 24.0)
+			var ok := true
+			for d in [Vector2i.ZERO, Vector2i(60, 24), Vector2i(-40, 0), Vector2i(0, -40)]:
+				var t: Dictionary = world.get_terrain_info(int(at.x) + d.x, int(at.z) + d.y)
+				ok = ok and "forest" in String(t["biome"]) and int(t["water"]) <= int(t["height"])
+			if not ok: continue
+			await go_to(Vector3(at.x, float(world.get_terrain_info(int(at.x), int(at.z))["height"]) + 30.0, at.z)); await quiet()
+			for n in 200: # et sted med luft foran øynene
+				var x := int(at.x) + n % 20; var z := int(at.z) + n / 20
+				var h := int(world.get_terrain_info(x, z)["height"])
+				var open := true
+				for k in 6: open = open and world.get_block(Vector3i(x + k, h + 3, z + k / 3)) == 0
+				if not open: continue
+				s["from"] = [x + 0.5, h + 3.4, z + 0.5]; s["at"] = [x + 30.5, h + 5.0, z + 12.5]
+				say("skog ved %s" % [s["from"]])
+				return true
+	say("FEIL: fant ingen skog")
+	return false
+
+
+var _changed := {} # materiale -> shaderen det hadde
+
+
+func _material(target: String) -> ShaderMaterial:
+	return main.day_night._sky_mat if target == "sky" else world.get(target + "_material" if target != "block" else "material")
+
+
+## [materiale, gammel tekst, ny tekst]: samme shader med én ting tatt ut, også når teksten står i en fil den tar inn.
+func _change_code(c: Array) -> void:
+	var mat := _material(c[0])
+	var code: String = mat.shader.code
+	var at := code.find("#include \"")
+	while at >= 0:
+		var file := code.substr(at + 10, code.find("\"", at + 10) - at - 10)
+		code = code.replace("#include \"%s\"" % file, load(file).code)
+		at = code.find("#include \"")
+	if not code.contains(c[1]):
+		say("FEIL: fant ikke «%s» i shaderen %s" % [c[1], c[0]]); return
+	if not _changed.has(c[0]): _changed[c[0]] = mat.shader
+	var sh := Shader.new(); sh.code = code.replace(c[1], c[2])
+	mat.shader = sh
+	_tell_world()
+
+
+func _restore_code() -> void:
+	if _changed.is_empty(): return
+	for t in _changed: _material(t).shader = _changed[t]
+	_changed.clear()
+	_tell_world()
+
+
+## VoxelWorld lager kopier av disse (inntoning, fjernland) når de settes.
+func _tell_world() -> void:
+	world.solid_material = world.solid_material
+	world.far_material = world.far_material
+
+
+## Et uttrykk mot main.gd, for eksempel "RS.directional_shadow_atlas_set_size(1024, true)".
+func _run(line: String) -> void:
+	var ex := Expression.new()
+	if ex.parse(line, ["RS"]) != OK: say("FEIL i uttrykk: " + line); return
+	ex.execute([RenderingServer], main)
+	if ex.has_execute_failed(): say("FEIL i uttrykk: " + line)
 
 
 func _still(secs: float) -> Dictionary:
@@ -201,7 +296,7 @@ func _one_flight(f: Dictionary, turn: int) -> void:
 	if f.get("probe", false): _probe_all()
 	rows = PackedStringArray([HEAD]); times = []; probes = {}; probe_sum = {}; event = ""
 	cmd("simstats reset")
-	await wait(1.0)
+	await wait(3.0)
 	pipes_before = _pipes()
 	t0 = Time.get_ticks_usec(); last_us = t0; recording = true
 	var servers := []; var ask := 0; var last := t0

@@ -34,7 +34,7 @@ feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en ras
 
 `bench.py` sier hvor rask scenen er, `deler.py` sier hvorfor. Den kjører `alt` i deler (navnene: `--vis`), hver til sin mappe med `resultat.json`, bilder og logger:
 
-- **A** hver effekt av for seg fra faste kameraer (A1 byen, A2 innsjø, A3 land og synsvidde, A4 nivået Lav på det svake skjermkortet)
+- **A** hver effekt av for seg fra faste kameraer, også det som ikke har en innstilling (A1 byen og skog, A2 innsjø, A3 land og synsvidde, A4 nivået Lav på det svake skjermkortet). Runde to tar bare det som skilte seg mer enn 2 % fra grunnoppsettet
 - **B** tid per tegnepass på skjermkortet og i tegningen på CPU-en (`pass_gpu_ms`, `pass_cpu_ms`)
 - **C** stå i byen og fly ut av den: én linje per bilde i en CSV (hovedtråden delt i core, GDScript og Lua, tegning, nye skjermkortprogrammer). `_skript` har tid per skript og er litt tregere. C4 er flyturen der punkt 758 hakket
 - **D** hver figur vist for første og andre gang, og store eksplosjoner

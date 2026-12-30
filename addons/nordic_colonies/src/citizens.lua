@@ -57,6 +57,8 @@ end
 
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
+local SEED_KEPT = 8 -- so many potatoes and the like are left in a chest for the farmer to sow
+
 local function bed_of(c, i) return colony.place(c.beds[i]) end
 
 local function chests(c) -- where the chests of the colony stand, as whole blocks
@@ -68,16 +70,21 @@ local function chests(c) -- where the chests of the colony stand, as whole block
   return out
 end
 
--- The first chest on the land with something to eat: { at, x, y, z, item, food }, or nil.
+-- The first chest on the land with something to eat, and the most filling food in it: { at, x, y, z, item, food, leftover }, or nil.
 local function larder(c)
-  local food = needs.food()
+  local food, seed = needs.food(), work.seeds(c)
   for _, key in ipairs(c.chests) do
     local at = colony.place(key)
     local x, y, z = math.floor(at.x), at.y, math.floor(at.z)
     local got = tnx.containers.list(x, y, z)
-    for item in pairs(got and got.items or {}) do
-      if food[item] then return { at = at, x = x, y = y, z = z, item = item, food = food[item] } end
+    local best
+    for item, n in pairs(got and got.items or {}) do
+      local f = food[item]
+      if f and (not best or f.food > best.food) and not (seed[item] and n <= SEED_KEPT) then
+        best = { at = at, x = x, y = y, z = z, item = item, food = f.food, leftover = f.leftover }
+      end
     end
+    if best then return best end
   end
 end
 
@@ -212,6 +219,8 @@ local function look(r, k, who, i)
             local got = tnx.containers.extract(food.x, food.y, food.z, food.item, 1, { as = "player:" .. c.owner }) -- the land is guarded: they take as the owner
             if got and got.ok and got.moved == 1 then
               tnx.needs.add(ref, needs.HUNGER, food.food)
+              -- shortcut: a full chest has no room for the empty bowl, and it is gone
+              if food.leftover then tnx.containers.insert(food.x, food.y, food.z, food.leftover, 1, { as = "player:" .. c.owner }) end
             else
               k.food = nil -- that chest is out of it: the next one looks again (not after every bite: the food may lie in the last chest)
             end

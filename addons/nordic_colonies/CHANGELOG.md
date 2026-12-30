@@ -1,5 +1,11 @@
 # Endringer
 
+## 0.10.0
+- **Mat og vekster fra Nordic Farming (punkt 773):** med Farming (0.3.0) spiser innbyggerne maten derfra, og bonden dyrker potet, gulrot, rug og de andre vekstene. Bonden sår en blanding av de frøene og røttene som ligger i kistene.
+- Innbyggerne tar den mest mettende maten i kista først. Har kolonien en gård, lar de åtte av hver matvare som også kan sås, ligge igjen i kista til bonden.
+- Tomme boller og bøtter legges tilbake i kista når maten er spist.
+- Nytt valgfritt felt for andre addons: `leftover` i `nordic_colonies:food`.
+
 ## 0.9.8
 - **Snakkebobler (punkt 732):** en innbygger sier noe i en boble over hodet når du kommer nær eller høyreklikker: en hilsen, hva som plager dem, eller at materialer mangler. Krever en core med `mobs.say`; ellers kommer replikken i chatten ved høyreklikk.
 

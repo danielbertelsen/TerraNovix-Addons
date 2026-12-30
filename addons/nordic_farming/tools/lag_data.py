@@ -232,13 +232,17 @@ NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(enc
 (SRC / "lang" / "nb.json").write_text(json.dumps({"strings": NB}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lua = "-- Generert av tools/lag_data.py. Ikke rediger for hånd.\nreturn {\n  crops = {\n"
 for c in CROPS:
-    lua += '    { id = "%s", seconds = %d },\n' % (c[0], c[5])
+    lua += '    { id = "%s", seconds = %d, seed = "%s" },\n' % (c[0], c[5], M + c[0] + ("_seeds" if c[3] else ""))
 lua += "  },\n  fish = {\n"
 for f in FISH:
     lua += '    { id = "%s", weight = %d },\n' % (f[0], f[3])
 lua += "  },\n  wild = {\n"
 for w in tags["nordic_farming:wild_seeds"]:
     lua += '    "%s",\n' % w
+lua += "  },\n  food = {\n"
+for i in items:
+    if "food" in i:
+        lua += '    { id = "%s", food = %d%s },\n' % (i["id"], i["food"], ', leftover = "%s"' % i["leftover"] if "leftover" in i else "")
 lua += "  },\n  recipes = {\n"
 for r in machine_recipes:
     ing = [(i, 1) if isinstance(i, str) else (i["item"], i["count"]) for i in r["ingredients"]]

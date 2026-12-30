@@ -3,6 +3,7 @@ extends SceneTree
 ## The builder: a building site and a pick in its window give an order, a citizen becomes the
 ## builder, fetches what it lacks from a chest on the land (the test hook fills the chest) and builds the house, door at the site.
 ## Run: TEST=nc_farm_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>
+## With FARMING=1 Nordic Farming is there too: its potatoes and rye are sown and cut.
 const P := "nordic_colonies:"
 var failures := 0
 var main
@@ -69,8 +70,9 @@ func _wrong(def: Dictionary, o: Vector3i) -> Dictionary:
 func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	var def: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/farm_1.json"))["structures"][0]
+	var farming := args.has("--farming")
 	var ww = load("res://scripts/workshop_world.gd")
-	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"])
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"] + (["nordic_farming"] if farming else []))
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -121,21 +123,28 @@ func _start() -> void:
 	check("bakveggen står seks blokker bak byggeplassen", world.get_block(anchor) != wall)
 	# the trade: seed in a chest is sown on the bare farmland by the second citizen, and ripe wheat is cut
 	var q = main._host.game.game_query
-	q.handle({ "op": "containers_insert", "x": o.x - 3, "y": o.y, "z": o.z, "item": "base:wheat_seeds", "count": 16 })
+	var crops := { "base:wheat": "base:wheat_seeds" } # crop -> what is sown
+	if farming:
+		crops = { "nordic_farming:potato": "nordic_farming:potato", "nordic_farming:rye": "nordic_farming:rye_seeds" }
+	for c in crops:
+		var put = q.handle({ "op": "containers_insert", "x": o.x - 3, "y": o.y, "z": o.z, "item": crops[c], "count": 16 })
+		check("%s ligger i kista" % crops[c], int(put.get("moved", 0)) == 16)
 	print("  innbyggere: ", _people().size())
-	var wheat := func(stage: String) -> Array:
+	var plants := func(id: String) -> Array:
 		var out := []
 		for x in range(-20, 21):
 			for z in range(-20, 21):
 				var at := site + Vector3i(x, 0, z)
-				if world.block_name(world.get_block(at)) == "base:wheat_" + stage:
+				if world.block_name(world.get_block(at)) == id:
 					out.append(at)
 		return out
-	check("bonden sår", await _until(func() -> bool: return wheat.call("1").size() >= 1, 400.0))
-	var grown: Array = wheat.call("1")
-	if not grown.is_empty():
-		world.set_block(grown[0], world.find_block("base:wheat_3"))
-		check("bonden skjærer det modne kornet", await _until(func() -> bool: return world.block_name(world.get_block(grown[0])) != "base:wheat_3", 400.0))
+	for c in crops: # a mix is sown, so each comes in time
+		check("bonden sår " + c, await _until(func() -> bool: return plants.call(c + "_1").size() >= 1, 400.0))
+	for c in crops:
+		var grown: Array = plants.call(c + "_1")
+		if not grown.is_empty():
+			world.set_block(grown[0], world.find_block(c + "_3"))
+			check("bonden høster " + c, await _until(func() -> bool: return world.block_name(world.get_block(grown[0])) != c + "_3", 400.0))
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)

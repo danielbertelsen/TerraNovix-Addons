@@ -158,6 +158,38 @@ def textures():
     for x in (0, 16):
         paint(p, x, 0, x + 2, 32, COLORS["darkiron"])
     png(out / "penstock.png", p)
+    wall = tile("darkiron")
+    for y in (0, 15, 31):
+        paint(wall, 0, y, 32, y + 1, "#2c2f33")
+    for x in range(3, 32, 6):
+        for y in (4, 27):
+            disc(wall, x, y, 1.4, COLORS["steel"])
+    png(out / "boiler_wall.png", wall)
+    p = [row[:] for row in wall]
+    paint(p, 6, 14, 26, 28, COLORS["black"])
+    paint(p, 9, 17, 23, 25, "#e8842c")
+    disc(p, 16, 8, 5, COLORS["light"])
+    paint(p, 15, 4, 17, 9, COLORS["red"])
+    png(out / "boiler.png", p)
+    p = [row[:] for row in wall]
+    paint(p, 5, 7, 27, 25, COLORS["iron"])
+    paint(p, 8, 10, 24, 22, COLORS["black"])
+    paint(p, 10, 18, 22, 21, "#e8842c")
+    png(out / "fuel_port.png", p)
+    for name, c in (("water_port", "#3f8fd8"), ("steam_port", "#e8e8e8")):
+        p = tile("iron")
+        disc(p, 16, 16, 12, COLORS["darkiron"])
+        disc(p, 16, 16, 9, c)
+        disc(p, 16, 16, 6, COLORS["black"])
+        png(out / (name + ".png"), p)
+    for name, base in (("steam_engine", "darkiron"), ("steam_turbine", "blue")):
+        p = tile(base)
+        paint(p, 5, 18, 27, 28, COLORS["black"])
+        paint(p, 8, 21, 14, 25, "#6fce7a")
+        for x in (10, 22):
+            disc(p, x, 10, 5, COLORS["light"])
+            paint(p, x - 1, 6, x + 1, 11, COLORS["red"])
+        png(out / (name + ".png"), p)
 
 
 class Part:
@@ -407,6 +439,58 @@ def generators():
     save("generator_22000", [g])
 
 
+def control(m, body):
+    m.box(-.46, .12, .1, .46, .98, .48, body)
+    m.box(-.36, .5, .48, .36, .88, .49, "black")
+    for x in (-.3, .06):
+        m.box(x, .56, .485, x + .24, .82, .5, "light")
+
+
+def steam_engine():
+    m = Part()
+    m.box(-1.46, 0, -1.46, 1.46, .12, .46, "stone")
+    control(m, "darkiron")
+    for x in (-1.0, .1):                                                   # sylindrene
+        m.drum("x", x, x + .8, 1.35, -.95, .42, "casing", 16, "darkiron")
+        for at in (x, x + .72):
+            m.drum("x", at, at + .08, 1.35, -.95, .47, "iron", 16)
+        m.box(x + .2, .98, -1.2, x + .6, 1.0, -.7, "darkiron")
+    m.box(-1.0, .98, -1.4, 1.0, 1.06, -.5, "darkiron")
+    m.drum("x", -1.3, 1.3, 1.85, -.95, .08, "copper", 10)
+    m.box(-1.4, .12, -.3, -.6, .8, .4, "casing")
+    w = Part((0, AX, 0))
+    w.drum("x", .5, 1.5, 0, 0, .075, "steel", 8)
+    w.drum("x", .75, 1.05, 0, 0, .4, "darkiron", 18, "iron")               # svinghjulet
+    for i in range(4):
+        y, z = .26 * math.cos(math.pi * i / 2), .26 * math.sin(math.pi * i / 2)
+        w.box(.72, y - .05, z - .05, 1.08, y + .05, z + .05, "brass")
+    save("steam_engine", [m, w], 1, 1, 0)
+
+
+def steam_turbine(name, x0, x1, z0, sizes, cy, seconds):
+    """`x0..x1` og `z0..0,46` er sokkelen; `sizes` er radiene på trinnene fra damp til utløp."""
+    m = Part()
+    m.box(x0 + .04, 0, z0 + .04, x1 - .04, .14, .46, "stone")
+    control(m, "blue")
+    cz = (z0 - .5) / 2
+    a, step = x0 + .35, (x1 - x0 - .7) / len(sizes)
+    for r in sizes:
+        m.drum("x", a, a + step, cy, cz, r, "blue", 20, "darkiron")
+        m.drum("x", a + step - .1, a + step, cy, cz, r + .06, "iron", 20)
+        m.box(a + .1, .14, cz - r * .7, a + .35, cy, cz + r * .7, "darkiron")
+        a += step
+    m.drum("x", x0 + .1, x0 + .35, cy, cz, sizes[0] * .5, "darkiron", 14)
+    m.box(x1 - .4, .14, cz - .2, x1 - .15, cy + .2, .2, "casing")          # gir ned til akselen
+    w = Part((0, AX, 0))
+    w.drum("x", .5, 1.5, 0, 0, .075, "steel", 8)
+    for x in (.62, 1.3):
+        w.drum("x", x, x + .1, 0, 0, .25, "iron", 12, "darkiron")
+        for i in range(4):
+            y, z = .17 * math.cos(math.pi * i / 2), .17 * math.sin(math.pi * i / 2)
+            w.box(x - .04, y - .03, z - .03, x + .14, y + .03, z + .03, "brass")
+    save(name, [m, w], 1, seconds, 0)
+
+
 def blocks():
     r = Part()
     for x in (-.5, .4):
@@ -479,4 +563,7 @@ gearbox()
 battery_bank()
 water_turbine()
 generators()
+steam_engine()
+steam_turbine("steam_turbine", -2.5, 1.5, -2.5, (.55, .72, .9), 1.15, 1)
+steam_turbine("steam_turbine_large", -3.5, 1.5, -2.5, (.7, .9, 1.1, 1.25), 1.5, 1)
 blocks()

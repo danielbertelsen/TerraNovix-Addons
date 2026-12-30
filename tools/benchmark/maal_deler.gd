@@ -238,6 +238,7 @@ func _change_code(c: Array) -> void:
 		var file := code.substr(at + 10, code.find("\"", at + 10) - at - 10)
 		code = code.replace("#include \"%s\"" % file, load(file).code)
 		at = code.find("#include \"")
+	code = code.replace("\r\n", "\n") # git på Windows
 	if not code.contains(c[1]):
 		say("FEIL: fant ikke «%s» i shaderen %s" % [c[1], c[0]]); return
 	if not _changed.has(c[0]): _changed[c[0]] = mat.shader

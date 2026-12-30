@@ -2,7 +2,8 @@ extends SceneTree
 ## Pictures of the enemies standing in a row (for looking at the models). Needs xvfb:
 ##   xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan --path <core>/game --script tests/shot.gd -- --intern-server --ut <folder>
 const P := "nordic_enemies:"
-const ROWS := [["boar", "wolverine", "lynx", "muskox", "viper"], ["robber", "archer", "chief", "draug"], ["forest_troll", "mountain_troll", "robber"]]
+const ROWS := [["boar", "wolverine", "lynx", "muskox", "viper"], ["robber", "archer", "chief", "draug"], ["forest_troll", "mountain_troll", "robber"],
+	["werewolf", "barrow_dweller", "nokken"]]
 var main
 
 

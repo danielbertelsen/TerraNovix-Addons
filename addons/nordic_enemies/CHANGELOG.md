@@ -1,5 +1,12 @@
 # Nordic Enemies
 
+## 0.5.0
+- **Nye modeller** (punkt 788): alle dyrene, trollene og draugen er formede figurer med ledd i stedet for bokser, med egne bevegelser for å stå, gå, løpe, slå, bli skadet og dø. Føttene står fast på bakken når de går. Røverne har fått et hugg når de slår. Figurene lages av `tools/build.py` (`sculpt.py`, `beasts.py`, `folk.py`); hver er én mesh på et skjelett med ett materiale.
+- **Varulv**: i skogen når det er fullmåne (hver åttende natt).
+- **Nøkken**: i innsjøer og tjern om natta, med øynene over vannet. Drar deg uti og under når han får tak.
+- **Haugbonde**: i storkamrene i gravene fra Nordic Depths. Rolig til noen åpner en kiste der eller slår ham.
+- De tre følger verdensvalget for troll og draug, som nå heter Troll, draug og vetter. `/enemy werewolf`, `/enemy nokken` og `/enemy barrow_dweller` prøver dem.
+
 ## 0.4.0
 - **Råvarer** (punkt 777): trollene slipper trollskinn i stedet for lær, og draugen slipper draugjern i stedet for jernbarrer. Nordic Smithing 0.17.0 lager våpen og rustning av dem.
 - **Røvere angriper landsbyer** (punkt 778, med Nordic Villages 0.8.0): tidlig på natta, mens en spiller er i landsbyen. Følger verdensvalget Røvere: Sjelden (15 % per landsby og natt), Ofte (50 %) eller Av. Tre til sju røvere, flere jo eldre verdenen er, og høvdingen er med fra dag 8.

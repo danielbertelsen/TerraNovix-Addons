@@ -19,10 +19,14 @@ fi
 if [ "${TEST:-}" = ne_horde_test.gd ]; then
   cp -r "$HERE/ne_reg_hook" "$MODS/ne_reg_hook" # only for this test: another addon in the registers
 fi
+if [ "${TEST:-}" = ne_grave_test.gd ]; then
+  cp -r "$HERE/../../nordic_depths/src" "$MODS/nordic_depths"
+  cp -r "$HERE/ne_grave_hook" "$MODS/ne_grave_hook" # only for this test: moves the player to a grave
+fi
 LOG="${LOG:-$HOME/logg.txt}"
 ( while sleep 3; do if grep -q "SCRIPT ERROR" "$LOG" 2>/dev/null; then sleep 2; pkill -f -- "--script $HERE/${TEST:-ne_test.gd}" || true; break; fi; done ) &
 VAKT=$!
 trap 'kill $VAKT 2>/dev/null || true' EXIT
 timeout "${TID:-600}" "$GODOT" --headless --path "$CORE/game" --script "$HERE/${TEST:-ne_test.gd}" -- --intern-server --innstillingsfil user://ne.cfg 2>&1 |
-  tee "$LOG" | grep -E "^  (ok|FEIL)|ALT OK|FEIL$|SCRIPT ERROR|nordic_enemies|ne_hook" || true
+  tee "$LOG" | grep -E "^  (ok|FEIL)|ALT OK|FEIL$|SCRIPT ERROR|nordic_enemies|ne_hook|ne_grave_hook|nøkken|varulv" || true
 ! grep -qE "FEIL|SCRIPT ERROR|\[mod nordic_enemies.*(error|feil)" "$LOG" && grep -q "ALT OK" "$LOG"

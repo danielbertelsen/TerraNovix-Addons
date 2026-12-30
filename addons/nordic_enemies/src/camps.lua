@@ -11,6 +11,8 @@ local RUINS = { camp = "robbers", fort = "robbers", tower = "robbers", burned = 
   minemouth = "troll", stones = "troll", mound = "draug", boathouse = "draug" }
 -- Depths: the halls with fire (no lair marker: the spot is just inside one of the hall's doors).
 local HALLS = { hearth = true, feast = true, pillars = true, throne = true }
+-- and the graves of someone who mattered: he is still there.
+local GRAVES = { king = true, ship = true, throne = true }
 local BACK = 6 -- days before a cleared place is taken again
 
 -- The same places are lived in every time (chance in percent, in fifths).
@@ -18,9 +20,9 @@ local function lived(at, chance)
   return (math.floor(at.x) * 31 + math.floor(at.z) * 17) % 5 * 20 < chance
 end
 
-local function inside(s)
-  for _, m in ipairs(s.markers or {}) do
-    if m.type == "door" and m.name == "troll" then
+local function inside(markers, name)
+  for _, m in ipairs(markers or {}) do
+    if m.type == "door" and m.name == name then
       local step = ({ n = { 0, 3 }, s = { 0, -3 }, e = { -3, 0 }, w = { 3, 0 } })[m.dir] or { 0, 0 }
       return { x = m.x + step[1], y = m.y, z = m.z + step[2] }
     end
@@ -31,8 +33,13 @@ end
 local function lairs(s, places)
   local out = {}
   if s.mod == "nordic_depths" and HALLS[s.id:match("_(%a+)$") or ""] then
-    local at = inside(s)
+    local at = inside(s.markers, "troll")
     if at then out[1] = { at = at, who = "hall", chance = 60 } end
+  elseif s.mod == "nordic_depths" and s.id:find(":grave_") then
+    for _, piece in ipairs(s.pieces or {}) do -- s is the way in, the grave itself is one of the rooms
+      local at = GRAVES[piece.id:match("_(%a+)$") or ""] and inside(piece.markers)
+      if at then out[#out + 1] = { at = at, who = "barrow", chance = 80 } end
+    end
   end
   for _, m in ipairs(s.markers or {}) do
     if m.type == "lair" then
@@ -81,6 +88,8 @@ local function wake(l, s, data, ctx)
     S.spawn(P .. "draug", at, data)
   elseif l.who == "hall" and ctx.trolls then -- under the ground: day and night
     S.spawn(ctx.troll_for(at), at, data)
+  elseif l.who == "barrow" and ctx.trolls then
+    S.spawn(P .. "barrow_dweller", at, data)
   elseif l.who == "place" and (not l.place.night or ctx.c.night) and #l.place.enemies > 0 then
     local lo, hi = (l.place.count or {})[1] or 2, (l.place.count or {})[2] or 3
     for n = 1, math.random(lo, math.max(lo, hi)) do

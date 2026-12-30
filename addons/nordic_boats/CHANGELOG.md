@@ -1,5 +1,9 @@
 # Nordic Boats
 
+## 0.5.4
+- Brenselkassa tar **jerrykanner med diesel og bensin** fra Nordic Oil. Den tomme kanna blir liggende igjen i kassa.
+- Resten av brenselet som brenner, huskes når verden lukkes.
+
 ## 0.5.3
 - Sider i guideboka (punkt 624).
 

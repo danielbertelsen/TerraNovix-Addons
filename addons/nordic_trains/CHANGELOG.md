@@ -1,5 +1,9 @@
 # Nordic Trains
 
+## 0.12.1
+- Brenselkassa tar **jerrykanner med diesel og bensin** fra Nordic Oil. Den tomme kanna blir liggende igjen i kassa.
+- Resten av brenselet som brenner, huskes når verden lukkes.
+
 ## 0.12.0
 - **Jernbanenøkkelen er fjernet.** Skinneleggeren gjør alt den gjorde: snik + høyreklikk tar opp spor, tomme vogner og løse boggier.
 

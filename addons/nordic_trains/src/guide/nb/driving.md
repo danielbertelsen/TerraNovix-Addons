@@ -16,7 +16,7 @@ Toget bremser selv for enden av sporet, for vogner foran og for rødt signal.
 {recipe nordic_trains:driver_seat}
 
 ## Brensel
-Motoren tar kull, stokker, planker eller kvist fra brenselkassa. En kull går omtrent 320 blokker i toppfart med to drivboggier. I kreativ trengs ikke brensel.
+Motoren tar kull, stokker, planker eller kvist fra brenselkassa. En kull går omtrent 320 blokker i toppfart med to drivboggier. Har du Nordic Oil, varer en jerrykanne diesel like lenge som 90 kull. I kreativ trengs ikke brensel.
 {recipe nordic_trains:fuel_box}
 
 ## Vekt og trekkraft

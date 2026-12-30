@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T14:34:06Z",
+  "generated": "2026-12-30T16:01:06Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -372,15 +372,16 @@
     {
       "id": "nordic_enemies",
       "name": "Nordic Enemies",
-      "version": "0.2.0",
-      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the water, and hordes in the night (off unless turned on). Robbers and trolls can be turned off for each world.",
+      "version": "0.3.0",
+      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the water, and hordes in the night (off unless turned on). Torches keep them away. Robbers and trolls can be turned off for each world.",
       "api": "1.213",
       "requires": [
         "mob_attack",
         "projectiles",
         "damage_effects",
         "mob_models",
-        "structure_find"
+        "structure_find",
+        "world_scan"
       ],
       "depends": [
         "base"
@@ -398,14 +399,15 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 115543,
-      "url": "releases/nordic_enemies/nordic_enemies-0.2.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.2.0/nordic_enemies-0.2.0.zip",
-      "sha256": "1462695390da1c19a993b59efcc10bbfe6228b20e1f2ac806ef19fc280ca12aa",
+      "size": 116363,
+      "url": "releases/nordic_enemies/nordic_enemies-0.3.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.3.0/nordic_enemies-0.3.0.zip",
+      "sha256": "6cde3acff3d4cf0be74471f3abc224b8adb0bb08433923687242c6ff0d4333cb",
       "validated_api": "1.260",
       "versions": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     {

@@ -199,7 +199,7 @@ return function(block, register_head, register_head_part, line_specs)
     if old_part and e.old ~= e.new and not e.variant then take_down(old_part, e) end
     local foot = feet[e.new]
     if foot and e.player > 0 then place(foot, e, e.player) end
-  end)
+  end, { blocks = { "nordic_power:*" } })
 
   tnx.on("block_used", function(e)
     local part = parts[e.block]

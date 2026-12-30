@@ -316,7 +316,7 @@ tnx.on("block_changed", function(e)
     if (e.frame or 0) ~= 0 then return end
     if defs.kinds[e.old] then active[key(e)] = nil end
     if defs.kinds[e.new] then disable(e) end
-end)
+end, { blocks = { "nordic_smithing:*" } })
 
 tnx.on("before_block_change", function(e)
     if (e.frame or 0) ~= 0 or not defs.kinds[e.old] or e.old == e.new then return end

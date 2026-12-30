@@ -219,7 +219,7 @@ tnx.on("block_changed", function(e)
     plans[e.frame] = nil
     tnx.data.remove("auto:" .. e.frame)
   end
-end)
+end, { blocks = { "nordic_trains:*" } })
 
 -- Etter at drive.lua har stoppet togene som rullet da verden ble lukket.
 function A.resume()

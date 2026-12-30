@@ -78,7 +78,7 @@ for _, def in ipairs(ENGINES) do
     -- a shaft block on its own gives nothing
     tnx.on("block_changed", function(e)
         if e.new == out and e.old ~= out then tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = false }) end
-    end)
+    end, { blocks = { "nordic_oil:*" } })
 end
 
 tnx.on("multiblock_broken", function(e)

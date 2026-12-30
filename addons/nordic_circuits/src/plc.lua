@@ -52,6 +52,6 @@ tnx.on("block_changed", function(e)
   local n = (tnx.data.get(prefix) or 0) + 1
   tnx.data.set(prefix, n)
   tnx.bus.set_name(e.x, e.y, e.z, prefix .. n)
-end)
+end, { blocks = { "nordic_circuits:*" } })
 
 require("plc_window")

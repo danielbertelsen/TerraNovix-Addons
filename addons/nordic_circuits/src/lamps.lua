@@ -41,7 +41,7 @@ end)
 
 tnx.on("block_changed", function(e)
   if OFF[e.new or ""] or ON[e.new or ""] then tnx.timers.after(0.5, "nc_lamp", { x = e.x, y = e.y, z = e.z }) end
-end)
+end, { blocks = { "nordic_circuits:*" } })
 
 tnx.on("timer", function(e)
   if e.name == "nc_lamp" then check(e.data.x, e.data.y, e.data.z) end

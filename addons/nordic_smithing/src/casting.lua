@@ -346,7 +346,7 @@ tnx.on("block_changed", function(e)
     elseif C.faucet_turn(e.old) and not C.faucet_turn(e.new) then
         stream({ x = e.x, y = e.y, z = e.z }, nil, false)
     end
-end)
+end, { blocks = { "nordic_smithing:*" } })
 
 local elapsed = 0
 tnx.on("tick", function(e)

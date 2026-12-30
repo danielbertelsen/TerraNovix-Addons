@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.16.6
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.16.5
 - **Rettet:** væskelukene regnet 1 m³ metall som 1 barre, mens bøtta regner 9. Metall sendt ut i rør kunne bli nidoblet. Nå er 1 m³ = 9 barrer begge veier.
 

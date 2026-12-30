@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.6.2
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker, og akslene leter ikke etter naboer der det ikke finnes aksler eller kabler.
+
 ## 0.6.1
 
 - Ferdige teksturer i stedet for plassholderne.

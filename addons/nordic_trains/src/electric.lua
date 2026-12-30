@@ -112,7 +112,7 @@ tnx.on("block_changed", function(e)
   cabs[k] = { x = e.x, y = e.y, z = e.z, level = 0 }
   tnx.data.set(k, cabs[k])
   if e.player ~= 0 and not rails.near(e.x + 0.5, e.y, e.z + 0.5, NEAR)[1] then C.say(e.player, "signal.none") end
-end)
+end, { blocks = { "nordic_trains:*" } })
 
 -- Klikk på skapet: hvor mye strøm det har, eller en skygge av det som mangler.
 tnx.on("block_used", function(e)

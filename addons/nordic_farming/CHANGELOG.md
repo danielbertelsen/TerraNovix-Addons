@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.2.7
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om blokker en spiller endrer.
+
 ## 0.2.6
 - **Nye teksturer:** plassholderne for fargestoff, frø, fisk, mat, avlinger og de 13 vekstene i tre trinn er byttet med ferdige teksturer i 64×64.
 

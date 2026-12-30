@@ -267,7 +267,7 @@ tnx.on("block_changed", function(e)
     if (e.player or 0) > 0 and (e.frame or 0) == 0 and (e.new or ""):match("^nordic_ores:drill_controller_%d$") then
         tnx.components.set_block({ x = e.x, y = e.y, z = e.z }, STATE, { owner = e.player })
     end
-end)
+end, { blocks = { "nordic_ores:*" } })
 
 tnx.on("before_machine_remove", function(e)
     if not e.machine:match("^nordic_ores:drill_%d$") then return end

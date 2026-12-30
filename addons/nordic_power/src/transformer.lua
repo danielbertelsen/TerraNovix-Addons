@@ -153,7 +153,7 @@ return function(block)
         tnx.world.set_block(cell, cell.block)
       end
     end
-  end)
+  end, { blocks = { "nordic_power:*" } })
 
   local function show(player, pos, cabinet)
     local readings = tnx.grid.converter(pos)

@@ -77,7 +77,7 @@ tnx.on("block_changed", function(event)
         pendingCells[key] = nil
         tnx.inventory.take(pending.player, pending.item, 1)
     end
-end)
+end, { blocks = { "nordic_building_blocks:*" } })
 
 tnx.on("timer", function(event)
     if event.name == "window_upgrade" and pendingPlayers[event.data.player] == event.id then

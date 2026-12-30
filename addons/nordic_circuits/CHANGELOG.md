@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.7.4
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.7.3
 - Tegnet på OG-, ELLER- og IKKE-portene peker nå mot utgangen.
 - RS-låsen: S og R står på riktig side.

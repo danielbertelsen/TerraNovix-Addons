@@ -100,7 +100,7 @@ tnx.on("block_changed", function(e)
   ramps[k] = RAMPS[e.new] and { x = e.x, y = e.y, z = e.z, block = e.new } or nil
   tnx.data.set(k, ramps[k] and e.new or nil)
   start()
-end)
+end, { blocks = { "nordic_trains:*" } })
 
 tnx.on("world_started", function()
   for _, k in ipairs(tnx.data.keys()) do

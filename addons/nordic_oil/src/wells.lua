@@ -245,7 +245,7 @@ tnx.on("block_changed", function(e)
         wells[key(pos)] = nil
         set_state(well_at(key(pos)), pos, { owner = e.player })
     end
-end)
+end, { blocks = { "nordic_oil:*" } })
 
 tnx.on("before_machine_remove", function(e)
     if not e.machine:match("^nordic_oil:[a-z_]+$") then return end

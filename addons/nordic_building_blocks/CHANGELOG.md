@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.4.5
+- Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
+
 ## 0.4.4
 - Side i guideboka (punkt 624).
 

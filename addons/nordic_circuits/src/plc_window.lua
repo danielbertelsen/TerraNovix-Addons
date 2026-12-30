@@ -291,6 +291,6 @@ tnx.on("block_changed", function(e)
     tnx.data.remove(draft_key(e))
     tnx.data.remove(fbd_key(e))
   end
-end)
+end, { blocks = { "nordic_circuits:*" } })
 tnx.on("player_left", function(e) sessions[e.id] = nil end)
 tnx.on("world_stopping", function() sessions = {} end)

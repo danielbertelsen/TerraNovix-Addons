@@ -9,4 +9,4 @@ tnx.on("block_changed", function(e)
   if math.random() >= CHANCE then return end
   local id = data.wild[math.random(1, #data.wild)]
   tnx.items.drop(id, 1, e.x + 0.5, e.y + 0.3, e.z + 0.5)
-end)
+end, { player = true })

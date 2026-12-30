@@ -213,7 +213,7 @@ tnx.on("block_changed", function(e)
   tnx.data.set(k, turn)
   refresh()
   if turn and e.player ~= 0 then C.say(e.player, track(signals[k]) and "signal.on" or "signal.none") end
-end)
+end, { blocks = { "nordic_trains:*" } })
 
 tnx.on("world_started", function()
   for _, k in ipairs(tnx.data.keys()) do

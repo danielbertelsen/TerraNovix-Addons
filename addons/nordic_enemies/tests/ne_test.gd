@@ -2,7 +2,7 @@ extends SceneTree
 ## Nordic Enemies in the real game (flat world, survival): every mob can be put out, a boar hurts the player, the archer's
 ## arrows hit, a troll turns to stone by day, and the night brings something. Run: bash tests/kjor_godot_test.sh <core>
 const P := "nordic_enemies:"
-const ALL := ["boar", "wolverine", "lynx", "muskox", "viper", "forest_troll", "mountain_troll", "draug", "robber", "archer", "chief"]
+const ALL := ["boar", "wolverine", "lynx", "muskox", "viper", "forest_troll", "mountain_troll", "draug", "robber", "archer", "chief", "werewolf", "barrow_dweller"]
 var failures := 0
 var main
 var sim

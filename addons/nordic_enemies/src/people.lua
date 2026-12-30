@@ -16,5 +16,5 @@ for _, e in ipairs(OURS) do
   tnx.register_mob({ id = P .. e.name, type = "hostile", health = e.health, width = 0.6 * e.scale, height = 1.8 * e.scale, speed = e.speed, chase_speed = e.speed * 2,
     habitat = { biomes = {} }, drops = e.drops, pass_through = { "nordic_building_blocks:door_*" }, behaviors = behaviors,
     model = { id = P .. "outlaw", texture = P .. e.name, scale = e.scale, walk_speed = 4,
-      animations = { idle = "Idle", walk = "Walk", run = "Sprint", hurt = "Hit", death = "Death" } } })
+      animations = { idle = "Idle", walk = "Walk", run = "Sprint", attack = "Attack", hurt = "Hit", death = "Death" } } })
 end

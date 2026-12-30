@@ -28,6 +28,25 @@ function S.around(p, near, far)
   end
 end
 
+-- A place in still water near the player for something that lies with its eyes above the surface, `under` blocks of it below: the water
+-- must be three deep.
+function S.in_water(p, near, far, under)
+  for _ = 1, 10 do
+    local a, d = math.random() * 2 * math.pi, near + math.random() * (far - near)
+    local x, z = math.floor(p.x + math.cos(a) * d), math.floor(p.z + math.sin(a) * d)
+    for y = math.floor(p.y) + 8, math.floor(p.y) - 16, -1 do
+      local b = tnx.world.get_block(x, y, z)
+      if not b then break end
+      if not AIR[b] then
+        local deep = true
+        for n = 0, 2 do deep = deep and (tnx.world.get_block(x, y - n, z) or ""):find("^base:water") ~= nil end
+        if deep then return { x = x + 0.5, y = y + 0.9 - under, z = z + 0.5 } end
+        break
+      end
+    end
+  end
+end
+
 -- An area that guards `hostile_spawn` is a safe zone (see core docs/Omrader.md).
 function S.safe(at)
   for _, a in ipairs(tnx.areas.at(at)) do

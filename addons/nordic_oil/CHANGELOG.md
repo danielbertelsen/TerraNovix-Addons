@@ -1,5 +1,8 @@
 # Nordic Oil: endringer
 
+## 0.3.1 (punkt 846)
+- **Ingenting gror på oljedammene** lenger (blomster, gress, kvister). Gjelder land som ikke er laget ennå.
+
 ## 0.3.0 (punkt 769)
 - **Oljeskanneren** rekker 1024 blokker (før 256).
 - **Flere og større oljedammer:** omtrent tre til fire ganger så mange på flatt land, og 7 til 13 blokker brede (før 5 til 9). Nye dammer kommer bare i land som ikke er laget ennå.

@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.6.3 (punkt 844)
+- **Rørene synes igjen:** væskerøret og gassrøret var usynlige, fordi midten av teksturen var helt gjennomsiktig. De er nå farget glass, og innholdet synes fortsatt.
+
 ## 0.6.2
 - **Sider i guideboka** (tast P): flytte gjenstander, transportbånd, væske og gass, på norsk og engelsk.
 

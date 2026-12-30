@@ -27,7 +27,8 @@ local function inside(g, x, y, z)
 end
 
 -- A pond: one or two blocks deep, only where the whole rim is at the same height or higher (oil does not run downhill).
-local function pond(g, x, z, r)
+-- `bare`: only empty the air over the pond. The plants are placed after the oil and do not look at what is under them.
+local function pond(g, x, z, r, bare)
     if r % 100 >= 50 then return end
     local radius = 3 + (r >> 8) % 4
     if x + radius + 1 < g.x0 or x - radius - 1 >= g.x0 + g.size or z + radius + 1 < g.z0 or z - radius - 1 >= g.z0 + g.size then return end
@@ -48,10 +49,15 @@ local function pond(g, x, z, r)
     end
     for _, c in ipairs(cells) do
         local cx, cz, top, deep = c[1], c[2], c[3], c[4]
+        if bare then
+            for y = h, top + 1 do if inside(g, cx, y, cz) then g.set(cx, y, cz, "air") end end
+            goto continue
+        end
         -- height is the first free y: the ground is at height - 1
         for y = h, top do if inside(g, cx, y, cz) then g.set(cx, y, cz, "air") end end
         if inside(g, cx, h - 1, cz) then g.set(cx, h - 1, cz, OIL) end
         if deep and inside(g, cx, h - 2, cz) then g.set(cx, h - 2, cz, OIL) end
+        ::continue::
     end
 end
 
@@ -81,4 +87,9 @@ tnx.on_generate({ stage = "ores" }, function(g)
     if g.world_type == "base:flat" then return end
     anchors(g, POND_CELL, 8, 7301, function(x, z, r) pond(g, x, z, r) end)
     anchors(g, POCKET_CELL, 10, 7302, function(x, z, r) pocket(g, x, z, r) end)
+end)
+
+tnx.on_generate({ stage = "final" }, function(g)
+    if g.world_type == "base:flat" then return end
+    anchors(g, POND_CELL, 8, 7301, function(x, z, r) pond(g, x, z, r, true) end)
 end)

@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.8.1 (punkt 844)
+- **Bygg setter hele den store kjelen med ett trykk** (før høyst 64 blokker per trykk).
+
 ## 0.8.0 (punkt 751, krever API 1.267)
 Dampkraft: kjel, damp i rør, turbin og vannet tilbake. Rørene er fra Nordic Logistics (gassrør og væskerør).
 - **Dampkjel** i fri størrelse, fra 1×2×1 til 4×5×4 inni. 25 kW varme per blokk inni, altså 50 til 2000 kW. Velg størrelsen i vinduet, så bygges boksen med brenselluke, vannkobling og dampkobling. Brenner kull, stokker og flytende brensel (`#tnx:fuel`, som diesel fra Nordic Oil). Fylles for hånd, med bånd eller med rør. Bruker et minutt på å bli varm, og brenner bare det dampen koster.

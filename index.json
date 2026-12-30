@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T12:44:35Z",
+  "generated": "2026-12-30T12:45:07Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -175,8 +175,8 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.4.5",
-      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
+      "version": "0.5.0",
+      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, lanterns, beds and banners in 16 colours, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.196",
       "requires": [],
       "depends": [],
@@ -190,10 +190,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 100919,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.4.5.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.4.5/nordic_building_blocks-0.4.5.zip",
-      "sha256": "2c720eaecd605f3f83c959fbbe2b78d180a6039979d09feeddfca53b896f226d",
+      "size": 104037,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.5.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.5.0/nordic_building_blocks-0.5.0.zip",
+      "sha256": "38210bee6c7dcc3dee9f932ffec278cb36326c04afee6d53d8b76a78f28f4794",
       "validated_api": "1.257",
       "versions": [
         "0.1.9",
@@ -204,7 +204,8 @@
         "0.4.2",
         "0.4.3",
         "0.4.4",
-        "0.4.5"
+        "0.4.5",
+        "0.5.0"
       ]
     },
     {
@@ -710,7 +711,7 @@
     {
       "id": "nordic_recipes",
       "name": "Nordic Recipes",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "description": "An item list beside the inventory and every other menu: all items in the game with search by name, @addon and #tag. In creative mode a click gives you the item. R over an item shows how it is made and U what it is used in, drawn the way the bench, the furnace or the machine shows it, with drops from blocks and animals. Save favourites, and Shift-click a recipe to put its ingredients in the crafting grid.",
       "api": "1.232",
       "requires": [
@@ -734,10 +735,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 9538,
-      "url": "releases/nordic_recipes/nordic_recipes-0.4.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_recipes-0.4.2/nordic_recipes-0.4.2.zip",
-      "sha256": "237ad99f981536d427f5199fbe08aaa68c4ab2af0f29db817a5c9491dae999a6",
+      "size": 10684,
+      "url": "releases/nordic_recipes/nordic_recipes-0.5.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_recipes-0.5.0/nordic_recipes-0.5.0.zip",
+      "sha256": "8c26a1ac83d3100c7e07e4e35f43f8b62c682a74721ba8dab0c057311b17adcf",
       "validated_api": "1.257",
       "versions": [
         "0.1.0",
@@ -746,7 +747,8 @@
         "0.3.1",
         "0.4.0",
         "0.4.1",
-        "0.4.2"
+        "0.4.2",
+        "0.5.0"
       ]
     },
     {

@@ -1,9 +1,10 @@
 -- Everything a player can place is made at the workbench, mostly from Nordic Machines parts (naming them here orders them there).
 local P, M = "nordic_power:", "nordic_machines:"
+local register = tnx.register_recipe
 local function r(id, ingredients, count, time)
   local list = {}
   for _, i in ipairs(ingredients) do list[#list + 1] = { item = i[1], count = i[2] } end
-  tnx.register_recipe({ id = P .. id, type = "process", station = "base:workbench", time = time or 3, ingredients = list,
+  register({ id = P .. id, type = "process", station = "base:workbench", time = time or 3, ingredients = list,
     result = { item = P .. id, count = count or 1 } })
 end
 local planks = "#base:planks"
@@ -67,3 +68,15 @@ for i, kv in ipairs({ 22, 132, 420 }) do
   r("air_line_" .. kv, { { M .. "wire_copper", 8 * i }, { M .. "rod_steel", i } })
 end
 r("pylon_section", { { M .. "rod_iron", 4 }, { M .. "bolts", 1 } }, 2)
+
+-- With Nordic Ores the metals for tier 3 to 5 parts can be had, so the biggest machines need them. Without it the recipes above stand.
+if tnx.mods.is_loaded("nordic_ores") then
+  register = tnx.replace_recipe
+  r("battery_cell", { { M .. "battery_cell", 2 }, { M .. "plate_copper", 1 } })
+  r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "electric_motor_medium", 2 }, { M .. "circuit_board_t1", 1 } })
+  r("generator_22000", { { M .. "machine_casing_t3", 1 }, { M .. "magnet", 8 }, { M .. "circuit_board_t3", 1 }, { M .. "pressure_gauge", 1 } })
+  r("transformer_22_132_station_control", { { M .. "machine_casing_t4", 1 }, { M .. "circuit_board_t4", 1 },
+    { M .. "coil_block_gold", 1 }, { M .. "pressure_gauge", 2 } })
+  r("transformer_132_420_station_control", { { M .. "machine_casing_t5", 1 }, { M .. "circuit_board_t5", 1 },
+    { M .. "coil_block_aurora", 1 }, { M .. "display_panel", 1 }, { M .. "pressure_gauge", 3 } })
+end

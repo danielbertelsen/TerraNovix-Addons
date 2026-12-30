@@ -26,4 +26,4 @@ Ordinary blocks work, but the thin wagon blocks give you almost the full width i
 {recipe nordic_trains:wagon_roof}
 
 ## Picking up a wagon
-Hold the track layer, sneak ({key:sneak}) and press {key:place} on the wagon. It must stand still, be uncoupled, and everything you built on it must be removed.
+Hold the track tongs, sneak ({key:sneak}) and press {key:place} on the wagon. It must stand still, be uncoupled, and everything you built on it must be removed.

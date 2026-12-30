@@ -43,7 +43,7 @@ end
 
 tnx.on("world_started", function()
     local s = status()
-    tnx.log(string.format("nordic_machines: %d of %d parts ordered by %s", s.ordered, #catalog.parts,
+    tnx.log("info", string.format("nordic_machines: %d of %d parts ordered by %s", s.ordered, #catalog.parts,
         #s.mods > 0 and table.concat(s.mods, ", ") or "nobody"))
 end)
 

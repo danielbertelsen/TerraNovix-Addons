@@ -314,6 +314,90 @@
       }
     },
     {
+      "id": "nordic_oil:chemical_controller",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_oil:refinery_casing",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:heating_element",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:pump_impeller",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pressure_gauge",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_oil:chemical_controller",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_oil:chemical_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_oil:refinery_casing",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_oil:chemical_hatch",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_oil:item_input_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_oil:refinery_casing",
+          "count": 1
+        },
+        {
+          "item": "base:copper_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_oil:item_input_hatch",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_oil:item_output_hatch",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_oil:refinery_casing",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_oil:item_output_hatch",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_oil:engine_casing",
       "type": "process",
       "station": "base:workbench",

@@ -26,4 +26,4 @@ Vanlige blokker virker, men de tynne vognblokkene gir deg nesten hele bredden in
 {recipe nordic_trains:wagon_roof}
 
 ## Ta opp en vogn
-Hold skinneleggeren, snik ({key:sneak}) og trykk {key:place} på vogna. Den må stå stille, være koblet fra, og alt du har bygd på den må være fjernet.
+Hold skinnetanga, snik ({key:sneak}) og trykk {key:place} på vogna. Den må stå stille, være koblet fra, og alt du har bygd på den må være fjernet.

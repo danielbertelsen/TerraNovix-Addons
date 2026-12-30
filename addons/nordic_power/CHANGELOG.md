@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.7.0 (punkt 772)
+- **Store maskiner av maskindeler:** med Nordic Ores trenger 22 kV-generatoren, 1 kV-motoren, battericellene og trafostasjonene 22/132 og 132/420 kV deler fra trinn III til V. Uten Nordic Ores er oppskriftene som før.
+
 ## 0.6.2
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker, og akslene leter ikke etter naboer der det ikke finnes aksler eller kabler.
 

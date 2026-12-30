@@ -221,6 +221,73 @@
       "interact": "mod"
     },
     {
+      "id": "nordic_oil:chemical_controller",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#2c2c30",
+      "textures": {
+        "all": "nordic_oil:chemical_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:chemical_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#78603c",
+      "textures": {
+        "all": "nordic_oil:chemical_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_oil:item_input_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#5c8058",
+      "textures": {
+        "all": "nordic_oil:item_input_hatch"
+      }
+    },
+    {
+      "id": "nordic_oil:item_output_hatch",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "metal",
+      "color": "#96683c",
+      "textures": {
+        "all": "nordic_oil:item_output_hatch"
+      }
+    },
+    {
+      "id": "nordic_oil:asphalt",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_oil:oil",
+      "sound": "stone",
+      "color": "#323236",
+      "textures": {
+        "all": "nordic_oil:asphalt"
+      }
+    },
+    {
       "id": "nordic_oil:engine_casing",
       "shape": "cube",
       "hardness": 2.5,

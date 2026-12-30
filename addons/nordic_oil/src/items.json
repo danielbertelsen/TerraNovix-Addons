@@ -18,6 +18,18 @@
       "stack": 1
     },
     {
+      "id": "nordic_oil:rubber",
+      "color": "#343234",
+      "texture": "nordic_oil:rubber",
+      "category": "nordic_oil:oil"
+    },
+    {
+      "id": "nordic_oil:plastic",
+      "color": "#dee2e6",
+      "texture": "nordic_oil:plastic",
+      "category": "nordic_oil:oil"
+    },
+    {
       "id": "nordic_oil:burner_charge",
       "color": "#c86e28",
       "texture": "nordic_oil:burner_charge",

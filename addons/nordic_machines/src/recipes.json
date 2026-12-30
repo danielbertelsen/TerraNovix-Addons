@@ -669,6 +669,10 @@
         {
           "item": "nordic_machines:wire_copper",
           "count": 2
+        },
+        {
+          "item": "#nordic_machines:plastic",
+          "count": 1
         }
       ],
       "result": {
@@ -693,6 +697,10 @@
         {
           "item": "nordic_machines:wire_copper",
           "count": 2
+        },
+        {
+          "item": "#nordic_machines:plastic",
+          "count": 1
         }
       ],
       "result": {
@@ -763,7 +771,7 @@
       "time": 2,
       "ingredients": [
         {
-          "item": "base:glass",
+          "item": "#nordic_machines:plastic",
           "count": 1
         },
         {
@@ -1060,7 +1068,11 @@
       "ingredients": [
         {
           "item": "base:glass",
-          "count": 2
+          "count": 1
+        },
+        {
+          "item": "#nordic_machines:plastic",
+          "count": 1
         },
         {
           "item": "nordic_machines:circuit_board_t3",

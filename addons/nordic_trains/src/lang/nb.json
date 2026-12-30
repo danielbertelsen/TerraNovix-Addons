@@ -1,7 +1,7 @@
 { "format": 1, "locale": "nb", "strings": {
   "itemcat.nordic_trains.trains": "Tog",
   "item.nordic_trains.track": "Jernbaneskinne",
-  "item.nordic_trains.track_layer": "Skinnelegger for tog",
+  "item.nordic_trains.track_layer": "Skinnetang for tog",
   "item.nordic_trains.switch_key": "Sporvekselnøkkel for tog",
   "item.nordic_trains.frame_7": "Understell, 7 langt",
   "item.nordic_trains.frame_11": "Understell, 11 langt",

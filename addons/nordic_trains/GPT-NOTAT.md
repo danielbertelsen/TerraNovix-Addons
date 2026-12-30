@@ -4,7 +4,7 @@
 
 | Fil | Gjør |
 |---|---|
-| `src/rails.lua` | Kurveprofilen `nordic_trains:track`, skinnelegger, stigningsgrense, advarsel om trangt spor. |
+| `src/rails.lua` | Kurveprofilen `nordic_trains:track`, skinnetang (`track_layer`), stigningsgrense, advarsel om trangt spor. |
 | `src/blocks.lua` | Blokkene i understell og boggi, strukturmalene, førersetet. Nesa på en vogn er +x. |
 | `src/route.lua` | Ruta til et tog: én bane (`paths.create`) satt sammen av sporene, med vekselvalg. |
 | `src/cars.lua` | Sette ut vogn og boggier, drivboggi, ta opp vogn og spor, oversikt over et helt tog. |

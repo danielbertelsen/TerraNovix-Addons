@@ -2,6 +2,7 @@
 -- game, and follow its switch for hostile animals. The robbers, trolls and the draug come from the director (director.lua).
 require("people")
 require("ranged")
+require("registry")
 require("director")
 
 -- The adder's bite.

@@ -16,6 +16,9 @@ if [ "${TEST:-}" = ne_camp_test.gd ]; then
   cp -r "$HERE/../../nordic_ruins/src" "$MODS/nordic_ruins"
   cp -r "$HERE/ne_hook" "$MODS/ne_hook" # only for this test: moves the player to a camp
 fi
+if [ "${TEST:-}" = ne_horde_test.gd ]; then
+  cp -r "$HERE/ne_reg_hook" "$MODS/ne_reg_hook" # only for this test: another addon in the registers
+fi
 LOG="${LOG:-$HOME/logg.txt}"
 ( while sleep 3; do if grep -q "SCRIPT ERROR" "$LOG" 2>/dev/null; then sleep 2; pkill -f -- "--script $HERE/${TEST:-ne_test.gd}" || true; break; fi; done ) &
 VAKT=$!

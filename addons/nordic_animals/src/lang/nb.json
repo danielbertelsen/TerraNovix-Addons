@@ -13,6 +13,7 @@
     "mob.nordic_animals.reindeer": "Villrein",
     "mob.nordic_animals.wolf": "Ulv",
     "mob.nordic_animals.polar_bear": "Isbjørn",
+    "mob.nordic_animals.sleeping_bear": "Sovende bjørn",
     "mob.nordic_animals.cod": "Torsk",
     "mob.nordic_animals.squid": "Blekksprut",
     "mob.nordic_animals.humpback": "Knølhval",
@@ -29,10 +30,10 @@
     "item.nordic_animals.reins": "Tøyler",
     "item.nordic_animals.ptarmigan_egg": "Rypeegg",
     "itemcat.nordic_animals.parts": "Dyredeler",
-    "mod.nordic_animals.saddled": "Reinen har fått sal. Bruk tøylene for å ri (snik for å gå av).",
+    "mod.nordic_animals.saddled": "Dyret har fått sal. Bruk tøylene for å ri (snik for å gå av).",
     "mod.nordic_animals.not_owner": "Bare eieren kan sale eller ri dette dyret.",
     "mod.nordic_animals.not_saddled": "Det trenger en sal først.",
-    "mod.nordic_animals.key_grunt": "Rein grynter (når du rir)",
+    "mod.nordic_animals.key_grunt": "Ridedyret grynter (når du rir)",
     "mod.nordic_animals.cannot": "Dette dyret kan ikke saltes."
   }
 }

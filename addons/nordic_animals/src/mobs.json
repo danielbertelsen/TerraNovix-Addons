@@ -2147,6 +2147,14 @@
           1,
           1
         ],
+        "food": [
+          "base:wheat",
+          "base:apple"
+        ],
+        "love_seconds": 30,
+        "tame": {
+          "chance": 0.5
+        },
         "crowd": 7
       },
       "parts": [
@@ -19053,6 +19061,60 @@
             16,
             0
           ]
+        }
+      ]
+    },
+    {
+      "id": "nordic_animals:sleeping_bear",
+      "type": "passive",
+      "health": 30,
+      "width": 1.5,
+      "height": 0.9,
+      "speed": 0.1,
+      "chase_speed": 0.1,
+      "behaviors": [],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 1.0,
+          "min": 3,
+          "max": 5,
+          "size": true
+        },
+        {
+          "item": "base:leather",
+          "chance": 1.0,
+          "min": 2,
+          "max": 3,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:fur",
+          "chance": 1.0,
+          "min": 2,
+          "max": 3,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:bone",
+          "chance": 1.0,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:sinew",
+          "chance": 0.7,
+          "min": 1,
+          "max": 2,
+          "size": true
+        },
+        {
+          "item": "nordic_animals:tallow",
+          "chance": 0.8,
+          "min": 1,
+          "max": 2,
+          "size": true
         }
       ]
     }

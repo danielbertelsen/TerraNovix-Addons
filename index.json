@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "generated": "2026-12-30T12:51:59Z",
+  "generated": "2026-12-30T13:03:34Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.9.4",
-      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
+      "version": "0.10.0",
+      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
       "depends": [],
@@ -20,10 +20,10 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 367650,
-      "url": "releases/nordic_animals/nordic_animals-0.9.4.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.9.4/nordic_animals-0.9.4.zip",
-      "sha256": "af4b3697d9fcfc201e1498839c63b799ace6e93aa3ffcfbd15833908a0df18d6",
+      "size": 388330,
+      "url": "releases/nordic_animals/nordic_animals-0.10.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.10.0/nordic_animals-0.10.0.zip",
+      "sha256": "ba7d52c7fc73e97015722b4f97394b5d07149d48305f65c91dbf0707a63296b5",
       "validated_api": "1.257",
       "versions": [
         "0.2.7",
@@ -41,7 +41,8 @@
         "0.9.1",
         "0.9.2",
         "0.9.3",
-        "0.9.4"
+        "0.9.4",
+        "0.10.0"
       ]
     },
     {
@@ -843,7 +844,7 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, and houses that hold their heat. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.168",
       "requires": [
@@ -875,17 +876,18 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 154213,
-      "url": "releases/nordic_survival/nordic_survival-0.3.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.3.2/nordic_survival-0.3.2.zip",
-      "sha256": "976862dcd2b2e41776142c2721c4d6ba0452663bfab275de059be5a58ef3e508",
+      "size": 154314,
+      "url": "releases/nordic_survival/nordic_survival-0.3.3.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.3.3/nordic_survival-0.3.3.zip",
+      "sha256": "28bef7967cb052aa0e392a08e702d6f67a82661e08750861abf8a77a33d75bde",
       "validated_api": "1.257",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
         "0.3.1",
-        "0.3.2"
+        "0.3.2",
+        "0.3.3"
       ]
     },
     {

@@ -46,6 +46,15 @@ local function untie(r, player)
   save()
 end
 
+-- Båtene som henger i denne med slep.
+function S.towed(id)
+  local out = {}
+  for _, r in ipairs(ropes) do
+    if r.b and (r.a == id or r.b == id) then out[#out + 1] = r.a == id and r.b or r.a end
+  end
+  return out
+end
+
 function S.roped(id)
   for _, r in ipairs(ropes) do
     if r.a == id or r.b == id then return true end
@@ -105,7 +114,9 @@ function S.moored(id, g)
   local shore, tow = S.docked[id] or false, false -- eller ved kai med styrecomputeren
   for _, r in ipairs(ropes) do
     shore = shore or r.shore and r.a == id
-    tow = tow or r.b and (r.a == id or r.b == id)
+    if r.b and (r.a == id or r.b == id) then
+      tow, shore = true, shore or S.docked[r.a] or S.docked[r.b] or false -- slepet ligger stille sammen med båten
+    end
   end
   if not (shore and g) then return shore end
   if not g.body then return true end

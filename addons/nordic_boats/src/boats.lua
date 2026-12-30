@@ -7,6 +7,8 @@ local S = {}
 local SOAK = 3
 local SUNK = 1200              -- kg per blokk når ripa har vært under vann: treverket trekker vann, og båten går til bunns
 local KEEL, KEEL_ACROSS = { x = 0.3, y = 1, z = 3 }, { x = 3, y = 1, z = 0.3 } -- den andre når baugen er langs z
+-- Kjernen tar en kanalvegg ved siden av en båt på skrå for grunn under den, og bremset den til den sto. Motor og årer virker ikke på land uansett.
+local SLIP = { x = 0.02, z = 0.02 }
 local SCRAP = 0.2              -- sekunder til blokkene som ble satt til luft, er borte
 
 local setups = {}              -- subgrid-id -> { x, y, z, yaw } mens båten settes ut, eller true mens den tas bort
@@ -61,7 +63,7 @@ end
 -- Gjør båten til en kropp, eller gir den ny vekt. Strømmen i ei elv tar den med seg når den ikke er fortøyd.
 local function body(id, mass)
   local own = S.own[id]
-  return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, mass = mass, current = not S.moored(id) })
+  return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, friction = SLIP, mass = mass, current = not S.moored(id) })
 end
 
 -- Er blokkene i begge ender av båten lastet? Når verdenen åpnes, kommer de litt etter addonen.
@@ -169,7 +171,7 @@ end)
 -- Blokker om bord er satt eller tatt: vei på nytt, én gang for alle endringene i samme øyeblikk.
 tnx.on("block_changed", function(e)
   local k = known[e.frame or 0]
-  if not k or k.stale or setups[e.frame] then return end
+  if not k or k.stale or setups[e.frame] or B.sail(e.old or "") and B.sail(e.new or "") then return end -- et seil veier det samme oppe og nede
   k.stale = true
   tnx.timers.after(0.2, "weigh", { id = e.frame })
 end)
@@ -248,11 +250,12 @@ function S.sit() end -- drive.lua: true når klikket var på et sete
 function S.rope() end -- ropes.lua
 function S.helm() end -- own.lua
 function S.land() end -- own.lua
+function S.sail() end -- drive.lua: true når klikket var på et seil
 function S.lamp() end -- lights.lua: true når klikket var på en lanterne
 tnx.on("block_used", function(e)
   local g, kind = S.get(e.frame)
   if e.item == M .. "rope" then return S.rope(e, g) end
-  if S.lamp(e, g) then return end
+  if S.lamp(e, g) or S.sail(e, g) then return end
   if not g and B.turned(e.block) == B.HELM and (e.frame or 0) < 1000000 then return S.helm(e) end
   if not g then return end
   if e.block == B.PUMP then return bail(e.player, g) end

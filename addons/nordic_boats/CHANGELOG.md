@@ -1,5 +1,12 @@
 # Nordic Boats
 
+## 0.6.0
+- **Seilbåt** (punkt 801): samme skrog som motorbåten, men uten motor og brensel. W og S heiser og firer seilene, mellomrom firer og bremser. Seilene stiller seg etter vinden selv.
+- **Seil** kan settes på egne skrog. Vinden og hvor den kommer fra vises på skjermen. Rett mot vinden får du ingen fart, fra siden får du mest.
+- En båt med både motor og seil bruker begge. Klikk på et seil for å heise eller fire det.
+- **Styrecomputeren i trange kanaler:** båten følger veien slik du kjørte den, bremser før svingene, og snur ikke der det ikke er plass.
+- **Slep på rute:** en båt som seiler selv, kan ha lekteren på slep. Den snur ikke med slep, så kjør veien begge veier først. Slepet ligger stille mens båten er ved kai.
+
 ## 0.5.5
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

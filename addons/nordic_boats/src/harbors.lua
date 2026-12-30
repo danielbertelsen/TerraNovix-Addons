@@ -24,6 +24,33 @@ function H.sorted(frame)
   return out
 end
 
+-- Så langt fra kai snur en båt som skal motsatt vei av den spilleren kjørte.
+function H.turning(g) return math.max(10, 1.5 * math.max(g.size.x, g.size.z)) end
+
+-- Er det land innenfor sirkelen båten trenger for å snu rundt (x, z)?
+local function cramped(g, x, z)
+  local r = math.sqrt(g.size.x ^ 2 + g.size.z ^ 2) / 2 + 0.5
+  for i = 0, 15 do
+    local a = i * math.pi / 8
+    for _, h in ipairs({ 0.4, 1.6 }) do
+      if tnx.world.raycast({ x = x, y = g.y + h, z = z, frame = g.frame }, { x = math.cos(a), y = 0, z = math.sin(a) }, { max = r }) then return true end
+    end
+  end
+  return false
+end
+
+-- Kan båten ikke snu i en av endene, for eksempel i en kanal? Sjekkes mens spilleren kjører og landet er lastet.
+local function check_room(tr, g, last)
+  local far, i = 0, last and #tr.points or 1
+  local step = last and -1 or 1
+  while tr.points[i + step] and far < H.turning(g) do
+    local p, q = tr.points[i], tr.points[i + step]
+    far, i = far + math.sqrt((p.x - q.x) ^ 2 + (p.z - q.z) ^ 2), i + step
+  end
+  if far < H.turning(g) and not last then return end -- ikke kommet så langt ennå
+  tr.checked, tr.tight = true, tr.tight or cramped(g, tr.points[i].x, tr.points[i].z)
+end
+
 -- Nøkkelen til skiltet båten ligger ved, eller nil.
 function H.near(g)
   local best, bd = nil, NEAR ^ 2
@@ -45,6 +72,7 @@ function H.leg(id, from, to)
   if not back then return end
   local out = {}
   for i = #back, 1, -1 do out[#out + 1] = back[i] end
+  out.tight = back.tight
   return out, true
 end
 
@@ -58,7 +86,7 @@ end
 
 -- Et punkt sløyfes når alle fra det forrige beholdte til det neste ligger på linje.
 local function thin(points)
-  local out, last = { points[1] }, 1
+  local out, last = { points[1], tight = points.tight }, 1
   for i = 2, #points do
     local keep = i == #points
     for j = last + 1, i do keep = keep or not on_line(points[last], points[j], points[i + 1]) end
@@ -70,7 +98,7 @@ end
 local function write(id, from, to, points)
   local rows = {}
   for i, p in ipairs(points) do rows[i] = string.format("%.2f %.2f %.1f", p.x, p.z, p.yaw) end
-  return tnx.data.set("leg:" .. id .. ":" .. from .. ">" .. to, table.concat(rows, ";"))
+  return tnx.data.set("leg:" .. id .. ":" .. from .. ">" .. to, table.concat(rows, ";") .. (points.tight and ";trang" or ""))
 end
 
 -- Fra drive.lua to ganger i sekundet mens en spiller kjører en båt med styrecomputer. `ashore`: hen satte seg eller reiste seg nå. Da
@@ -81,15 +109,18 @@ function S.track(id, t, g, ashore)
   local yaw = math.deg(S.bow(g)) % 360
   local here = { x = g.x, z = g.z, yaw = yaw }
   local k = H.near(g)
-  if tr.next and k ~= tr.at then tr.from, tr.points, tr.next = tr.at, tr.next, nil end -- la fra kai
+  if tr.next and k ~= tr.at then tr.from, tr.points, tr.next, tr.checked, tr.tight = tr.at, tr.next, nil, nil, nil end -- la fra kai
   for _, list in ipairs({ tr.points, tr.next }) do
     local p = list[#list]
     if p and ((p.x - g.x) ^ 2 + (p.z - g.z) ^ 2 > STEP ^ 2 or math.abs(apart(p.yaw, yaw)) > TURN * 2) then list[#list + 1] = here end
   end
+  if tr.from and not tr.checked then check_room(tr, g) end
   if not k or not ashore and math.sqrt(g.velocity.x ^ 2 + g.velocity.z ^ 2) > STILL then return end
   if tr.from and tr.from ~= k and H.all[tr.from] then
     local points = { table.unpack(tr.points) }
     points[#points + 1] = here
+    check_room(tr, g, true)
+    points.tight = tr.tight
     points = thin(points)
     legs[id] = legs[id] or {}
     legs[id][tr.from .. ">" .. k] = points
@@ -151,7 +182,7 @@ tnx.on("world_started", function()
     local id, leg = k:match("^leg:(%d+):(.+)$")
     id = tonumber(id)
     if id and tnx.subgrids.get(id) then
-      local points = {}
+      local points = { tight = tnx.data.get(k):find(";trang$") ~= nil }
       for x, z, yaw in tnx.data.get(k):gmatch("([^; ]+) ([^; ]+) ([^; ]+)") do points[#points + 1] = { x = tonumber(x), z = tonumber(z), yaw = tonumber(yaw) } end
       legs[id] = legs[id] or {}
       legs[id][leg] = points

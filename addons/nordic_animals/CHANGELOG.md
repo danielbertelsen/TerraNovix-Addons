@@ -1,5 +1,13 @@
 # Nordic Animals: endringer
 
+## 0.10.0 (punkt 787)
+Vinter og ridning. Ingenting i core eller base er endret.
+- **Bjørnen sover om vinteren:** brunbjørnen ligger flatt i hi til våren. Slår du den, våkner den og går til angrep, og sovner ikke igjen før etter to minutter.
+- **Vinterpels:** fjellharen er hvit om vinteren.
+- **Ridning:** hjort og elg kan temmes (hvete eller eple) og ris som villreinen. Rytteren står nå på ryggen, ikke oppå hodet.
+- Årstidene følger kalenderen. I verdener uten årstider skjer det ingenting.
+- Elgen står fortsatt redd eller sint som før til den er temmet. Hjorten er redd for spillere, så den må lokkes forsiktig, som reinen.
+
 ## 0.9.4
 - Sider i guideboka (punkt 624).
 

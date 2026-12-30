@@ -1,10 +1,12 @@
 -- Oppskriftspanelet til venstre for inventaret (Nordic Recipes): oppskriftene til en gjenstand, eller favorittene.
 -- Spillet tegner hver oppskrift selv (elementet «recipe»); sources.lua finner dem. R over en gjenstand viser det som lager den,
--- U det den brukes i. Et klikk på en plass går videre til den gjenstanden, Shift-klikk legger oppskriften i rutenettet.
+-- U det den brukes i. Et klikk på en plass går videre til den gjenstanden («Tilbake» går tilbake), Shift-klikk legger
+-- oppskriften i rutenettet.
 local sources = require("sources")
 local PER_PAGE = 2 -- som i Not Enough Items: to under hverandre i et lite panel
 local MAX_FAVORITES = 40
-local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", group, page, list = { oppføring, ... } }
+local MAX_HISTORY = 20
+local state = {}  -- spiller -> { item, mode = "makes"/"uses"/"favorites", group, page, list = { oppføring, ... }, history }
 
 -- Favorittene til spilleren i denne verdenen: liste av { key, item, mode }.
 local function favorites(player)
@@ -66,12 +68,16 @@ local function show(player)
   s.pages = math.max(1, math.ceil(#group.at / PER_PAGE))
   s.page = math.max(1, math.min(s.page, s.pages))
   local widgets = {}
+  if #s.history > 0 then widgets[#widgets + 1] = { type = "button", id = "back", text = "nordic_recipes.back" } end
   if s.item then
     local other = s.mode == "makes" and "uses" or "makes"
     widgets[#widgets + 1] = { type = "item", id = "what", item = s.item, enabled = false }
     widgets[#widgets + 1] = { type = "button", id = other, text = "nordic_recipes." .. other, inline = true }
   end
   widgets[#widgets + 1] = { type = "button", id = "favorites", text = "nordic_recipes.favorites", inline = s.item ~= nil, enabled = s.mode ~= "favorites" }
+  if s.item and s.mode ~= "favorites" then
+    widgets[#widgets + 1] = sources.need_label(s.item) -- blokka selv krever et verktøy (nil: ingen linje)
+  end
   if #s.groups > 1 then
     add_pager(widgets, "prev_group", "next_group", group.text)
   elseif group.text and s.mode ~= "favorites" then
@@ -85,6 +91,7 @@ local function show(player)
     local e = s.list[i]
     e.widget.id = "r" .. i
     widgets[#widgets + 1] = e.widget
+    if e.needs then widgets[#widgets + 1] = sources.need_label(e.needs) end
     widgets[#widgets + 1] = { type = "button", id = "f" .. i, text = favorite_index(favs, e) and "nordic_recipes.favorite_remove" or "nordic_recipes.favorite_add" }
     if e.recipe then
       widgets[#widgets + 1] = { type = "button", id = "p" .. i, text = "nordic_recipes.fill", inline = true }
@@ -99,16 +106,38 @@ end
 
 local M = {}
 
+-- Historikken for neste visning: den gamle, pluss det som vises nå hvis det byttes til noe annet. Lukkes panelet, er
+-- den borte.
+local function history_to(s, item, mode)
+  if not s then return {} end
+  local history = s.history
+  if s.item ~= item or s.mode ~= mode then
+    history[#history + 1] = { item = s.item, mode = s.mode, group = s.group, page = s.page }
+    if #history > MAX_HISTORY then table.remove(history, 1) end
+  end
+  return history
+end
+
 -- Viser oppskriftene for gjenstanden. `mode`: "makes" (det som lager den) eller "uses" (det den brukes i).
 function M.open(player, item, mode)
   if item:sub(1, 1) == "#" then return end -- en merkelapp er ikke en gjenstand (serveren har sjekket resten)
-  state[player] = { item = item, mode = mode, page = 1, list = sources.find(item, mode) }
+  state[player] = { item = item, mode = mode, page = 1, list = sources.find(item, mode), history = history_to(state[player], item, mode) }
   show(player)
 end
 
 local function open_favorites(player, page)
   local s = state[player]
-  state[player] = { item = s and s.item, mode = "favorites", page = page or 1, list = favorite_list(player) }
+  local item = s and s.item
+  state[player] = { item = item, mode = "favorites", page = page or 1, list = favorite_list(player), history = history_to(s, item, "favorites") }
+  show(player)
+end
+
+-- «Tilbake»: forrige visning, på samme fane og side.
+local function back(player, s)
+  local last = table.remove(s.history)
+  if not last then return end
+  state[player] = { item = last.item, mode = last.mode, group = last.group, page = last.page, history = s.history,
+    list = last.mode == "favorites" and favorite_list(player) or sources.find(last.item, last.mode) }
   show(player)
 end
 
@@ -144,6 +173,8 @@ tnx.on("ui_action", function(e)
     toggle_favorite(e.player, s, entry)
   elseif e.item then -- et klikk på en plass i en oppskrift: videre til den gjenstanden
     M.open(e.player, e.item, e.right and "uses" or "makes")
+  elseif e.button == "back" then
+    back(e.player, s)
   elseif e.button == "favorites" then
     open_favorites(e.player)
   elseif (e.button == "makes" or e.button == "uses") and s.item then

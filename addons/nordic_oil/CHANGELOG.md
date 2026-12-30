@@ -1,5 +1,12 @@
 # Nordic Oil: endringer
 
+## 0.2.0 (punkt 772 og 774)
+- **Kjemianlegg** (3 × 3 × 3, 10 kW): bensin og kull blir gummi, bensin alene blir plast, tungolje og grus blir asfalt. Luker for væske og varer, og plasser i vinduet.
+- **Gummi og plast** går inn i delene i Nordic Machines i stedet for lær og glass.
+- **Asfalt** til veier.
+- **Store maskiner av maskindeler:** med Nordic Ores trenger den store boreriggen, dieselmotoren og kjemianlegget deler fra trinn III og IV. Uten Nordic Ores er oppskriftene enklere.
+- Teksturene til kjemianlegget, lukene, asfalten, gummien og plasten er plassholdere.
+
 ## 0.1.1
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

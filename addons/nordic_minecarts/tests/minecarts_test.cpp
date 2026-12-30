@@ -21,7 +21,7 @@ struct Game {
 	std::unique_ptr<BlockRegistry> registry;
 	std::unique_ptr<WorldSet> set;
 	std::unique_ptr<ServerModAccess> access;
-	std::vector<std::string> errors;
+	std::vector<std::string> errors, said;
 
 	explicit Game(const std::string &src) {
 		std::vector<std::string> base;
@@ -35,6 +35,17 @@ struct Game {
 		std::vector<std::string> own;
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
+		for (const ModValue &b : mm.content().blocks) { // thin plates between the rails do not stop a cart: the boxes count
+			const ModValue *boxes = b.find("boxes");
+			if (!boxes) continue;
+			BlockType &t = registry->edit(registry->find(b.get_string("id")));
+			t.shape = BlockShape::Boxes;
+			for (const ModValue &box : boxes->items()) {
+				std::array<float, 6> v{};
+				for (size_t i = 0; i < 6; i++) v[i] = float(box.items()[i].as_number());
+				t.boxes.push_back(v);
+			}
+		}
 		set = std::make_unique<WorldSet>(*registry, pool);
 		ServerConfig cfg = flat_config(*registry, "");
 		std::vector<std::string> warnings;
@@ -62,7 +73,8 @@ struct Game {
 	~Game() { mm.stop_world(), std::filesystem::remove(saved); }
 
 	void collect() {
-		mm.take_actions();
+		for (const ModAction &a : mm.take_actions())
+			if (a.type == ModAction::Type::Message) said.push_back(a.key);
 		for (const std::string &t : take_texts(mm))
 			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
 	}
@@ -99,6 +111,38 @@ struct Game {
 		ModValue e = ModValue::map();
 		e.set("player", ModValue::integer(player)), e.set("forward", ModValue::integer(forward)), e.set("sprint", ModValue::boolean(sprint));
 		mm.dispatch("seat_input", e);
+	}
+	// Right click with an item on the block at (x, y, z), in the world or on a cart.
+	void use(const std::string &item, int x, int y, int z, int frame = 0, const std::string &block = "") {
+		ModValue e = xyz(x, y, z);
+		e.set("player", ModValue::integer(1)), e.set("item", ModValue::string(item)), e.set("has_target", ModValue::boolean(true));
+		e.set("frame", ModValue::integer(frame));
+		if (!block.empty()) e.set("block", ModValue::string(block));
+		mm.dispatch(block.empty() ? "item_used" : "block_used", e);
+		run(0.5);
+	}
+	void put(const std::string &block, int x, int y = 11, int z = 0) { access->set_block({ x, y, z, 0 }, "nordic_minecarts:" + block), run(0.1); }
+	std::string at(int x, int y = 11, int z = 0, int frame = 0) {
+		std::string id;
+		access->get_block({ x, y, z, frame }, id);
+		return id;
+	}
+	int64_t signal(int x) {
+		ModValue v;
+		return access->get_block_component({ x, 11, 0, 0 }, "tnx:signal_node", v) ? v.get_int("output", 0) : -1;
+	}
+	bool told(const std::string &key) {
+		const bool yes = std::find(said.begin(), said.end(), "nordic_minecarts." + key) != said.end();
+		said.clear();
+		return yes;
+	}
+	// A cart without anyone in it, standing at x on the track along z = 0.
+	int empty_cart(int x, const std::string &item = "chest_minecart") {
+		const std::vector<int> before = set->subgrid_frames();
+		use("nordic_minecarts:" + item, x, 10, 0);
+		for (int f : set->subgrid_frames())
+			if (std::find(before.begin(), before.end(), f) == before.end()) return f;
+		return 0;
 	}
 	const SubgridInfo &g(int f) { return *set->subgrid(f); }
 	double speed(int f) { return std::sqrt(g(f).vx * g(f).vx + g(f).vy * g(f).vy + g(f).vz * g(f).vz); }
@@ -257,6 +301,140 @@ static void test_lift(const char *src) {
 	CHECK(t.set->curve_ids().empty() && t.errors.empty());
 }
 
+// A powered rail sends the cart on without a driver, a detector rail gives a signal while it passes, and a brake rail stops it.
+static void test_plates(const char *src) {
+	Game t(src);
+	for (int x = 0; x < 120; x += 24) CHECK(t.lay(x + 0.5, 0.5, x + 24.5, 0.5));
+	t.put("powered_rail", 6), t.put("detector_rail", 20), t.put("brake_rail", 40);
+	const int c = t.cart(1, 1, 0);
+	CHECK(c);
+	if (!c) return;
+	t.press(1, 1);
+	t.run(2.4);
+	CHECK_MSG(t.g(c).pose.x > 7 && t.g(c).pose.x < 18, std::to_string(t.g(c).pose.x));
+	t.press(1, 0);
+	double top = 0, far = 0;
+	int on = 0;
+	for (int i = 0; i < 160; i++) {
+		t.run(0.05);
+		top = std::max(top, t.speed(c));
+		if (t.signal(20) == 15) on++, far = std::max(far, std::fabs(t.g(c).pose.x - 20.5));
+	}
+	std::printf("powered rail: top %.2f, signal for %d ticks, stands on the brake at x %.2f\n", top, on, t.g(c).pose.x);
+	CHECK(top > 13.9 && on >= 10 && far < 12 && t.signal(20) == 0 && t.speed(c) == 0 && near(t.g(c).pose.x, 40.5, 0.1));
+	// The brake is let go: it rolls on the same way for 64 blocks, and stops softly there.
+	t.use("", 40, 11, 0, 0, "nordic_minecarts:brake_rail");
+	CHECK(t.at(40) == "nordic_minecarts:brake_rail_off" && t.told("brake.off"));
+	t.run(12);
+	std::printf("brake let go: stands at x %.2f\n", t.g(c).pose.x);
+	CHECK(t.speed(c) == 0 && near(t.g(c).pose.x, 104.5, 0.5));
+	// The driver goes on to the end of the track; a powered rail that is switched on there sends the cart back.
+	t.put("powered_rail_off", 119);
+	t.press(1, 1);
+	t.run(8);
+	CHECK_MSG(near(t.g(c).pose.x, 120.15, 0.1), std::to_string(t.g(c).pose.x));
+	t.press(1, 0);
+	t.use("", 119, 11, 0, 0, "nordic_minecarts:powered_rail_off");
+	t.run(12);
+	std::printf("sent back from the end: stands at x %.2f\n", t.g(c).pose.x);
+	CHECK(t.at(119) == "nordic_minecarts:powered_rail" && t.speed(c) == 0 && t.g(c).pose.x < 60 && t.g(c).pose.x > 50);
+	// The other key brakes a cart that rolls, and turns it only when it is pressed again.
+	t.put("powered_rail", 45);
+	t.press(1, -1), t.run(2.8), t.press(1, 0), t.run(0.5);
+	const double x = t.g(c).pose.x;
+	CHECK(t.speed(c) > 8);
+	t.press(1, 1), t.run(0.2);
+	CHECK_MSG(t.speed(c) == 0 && t.g(c).pose.x <= x, std::to_string(t.speed(c)));
+	t.press(1, 0), t.press(1, 1), t.run(1);
+	CHECK(t.speed(c) > 2 && t.g(c).vx > 0);
+	t.press(1, 0);
+	t.put("powered_rail", int(t.g(c).pose.x) - 5);
+	// Closed and opened again while it rolls: it rolls on.
+	t.press(1, -1), t.run(2.5), t.press(1, 0), t.run(0.2);
+	const double left = t.g(c).pose.x;
+	CHECK(t.speed(c) > 8);
+	t.mm.stop_world(), t.mm.open_addon_data(t.saved), t.mm.start_world(4, t.access.get()), t.set->set_listener(&t.mm);
+	t.run(1.5);
+	CHECK_MSG(t.speed(c) > 8 && t.g(c).pose.x < left - 8, std::to_string(t.speed(c)));
+	t.run(10);
+	CHECK(t.speed(c) == 0);
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
+// Three carts, one of them with a chest, hooked together: through a bend and a switch both ways, up a slope, to a brake and the end.
+static void test_train(const char *src) {
+	Game t(src);
+	CHECK(t.lay(0.5, 0.5, 20.5, 0.5));
+	CHECK(t.lay(20.5, 0.5, 44.5, 0.5));
+	CHECK(t.lay(30.5, 0.5, 44.5, 8.5)); // a switch
+	CHECK(t.lay(44.5, 8.5, 60.5, 20.5, 11.01, 14.01));
+	const int c = t.cart(1, 4, 0), b = t.empty_cart(4), a = t.empty_cart(5);
+	CHECK(a && b && c);
+	if (!a || !b || !c) return;
+	std::printf("train: carts at x %.2f, %.2f, %.2f\n", t.g(a).pose.x, t.g(b).pose.x, t.g(c).pose.x);
+	t.use("nordic_minecarts:cart_hook", 0, 0, 0, b);
+	CHECK(t.told("hook.on"));
+	CHECK_MSG(t.access->subgrid_train(c).size() == 3, std::to_string(t.access->subgrid_train(c).size()));
+	t.use("nordic_minecarts:switch_key", 30, 10, 0);
+	CHECK(t.told("switch.branch"));
+	double worst = 0, least = 9;
+	const auto drive = [&](int key, double seconds) {
+		t.press(1, key);
+		for (int i = 0; i < int(seconds * 20); i++) {
+			t.run(0.05);
+			std::vector<int> list = { a, b, c };
+			std::sort(list.begin(), list.end(), [&](int p, int q) { return t.g(p).pose.x < t.g(q).pose.x; });
+			for (int k = 0; k < 2; k++) {
+				const SubgridPose p = t.g(list[k]).pose, q = t.g(list[k + 1]).pose;
+				const double d = std::sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y) + (p.z - q.z) * (p.z - q.z));
+				worst = std::max(worst, d), least = std::min(least, d);
+			}
+		}
+		t.press(1, 0), t.run(0.1);
+	};
+	drive(1, 14);
+	double front = std::max({ t.g(a).pose.x, t.g(b).pose.x, t.g(c).pose.x });
+	std::printf("train: at the top x %.2f z %.2f, between carts %.3f to %.3f\n", front, t.g(c).pose.z, least, worst);
+	CHECK(front > 59 && t.g(c).pose.z > 16 && t.speed(a) == 0 && worst < 1.1 && least > 0.95);
+	t.use("nordic_minecarts:switch_key", 30, 10, 0); // the switch is set the other way behind the train: it stays on its own track
+	drive(-1, 14);
+	double rear = std::min({ t.g(a).pose.x, t.g(b).pose.x, t.g(c).pose.x });
+	std::printf("train: back at x %.2f, between carts %.3f to %.3f\n", rear, least, worst);
+	CHECK(near(rear, 0.85, 0.1) && worst < 1.1 && least > 0.95);
+	t.put("brake_rail", 16);
+	drive(1, 6);
+	front = std::max({ t.g(a).pose.x, t.g(b).pose.x, t.g(c).pose.x });
+	CHECK_MSG(near(front, 16.5, 0.1), std::to_string(front));
+	drive(1, 3); // from the brake, and stopped in the middle of the switch: on from there
+	drive(-1, 0.5), drive(1, 0.5);
+	CHECK(worst < 1.1 && least > 0.95);
+	// The middle cart is let go of: the three stand for themselves.
+	t.use("nordic_minecarts:cart_hook", 0, 0, 0, b);
+	CHECK(t.told("hook.off") && t.access->subgrid_train(b).size() == 1);
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
+// The rail tool picks a cart up, but not one somebody sits in; a cart that is dug to pieces leaves nothing behind.
+static void test_pick_up(const char *src) {
+	Game t(src);
+	CHECK(t.lay(0.5, 0.5, 24.5, 0.5));
+	const int c = t.cart(1, 4, 0);
+	t.use("nordic_minecarts:rail_tool", 4, 10, 0);
+	CHECK(t.told("cart.taken") && t.set->subgrid(c));
+	const int d = t.empty_cart(10);
+	CHECK(d);
+	t.use("nordic_minecarts:rail_tool", 10, 10, 0);
+	t.run(1);
+	CHECK(!t.set->subgrid(d) && t.set->curve_ids().size() == 1);
+	const int m = t.empty_cart(14);
+	CHECK(m);
+	if (m) t.access->set_block({ 0, 0, 0, m }, "base:air"), t.run(1);
+	CHECK(!t.set->subgrid(m));
+	t.use("nordic_minecarts:rail_tool", 20, 10, 0);
+	CHECK(t.set->curve_ids().empty());
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 int main(int argc, char **argv) {
 	const char *src = argc > 1 ? argv[1] : "../src";
 	test_straight(src);
@@ -264,6 +442,9 @@ int main(int argc, char **argv) {
 	test_slope(src);
 	test_two_and_switch(src);
 	test_lift(src);
+	test_plates(src);
+	test_train(src);
+	test_pick_up(src);
 	std::printf("minecarts_test: %s\n", failures ? "FEIL" : "ALT OK");
 	return failures ? 1 : 0;
 }

@@ -21,4 +21,8 @@ Sett lasteblokk eller losseblokk på kaia og lasteluka om bord. Ligger båten st
 3. Kjør én gang fra den ene havna til den andre, og stopp ved kaia. Da husker båten veien.
 4. Høyreklikk computeren, velg havnene og hvor lenge den skal ligge, og start.
 
-Båten bruker brensel som ellers, og seiler videre også når ingen er i nærheten.
+I en trang kanal snur ikke båten: den seiler med baugen slik du hadde den.
+
+Med en lekter på slep må du kjøre veien begge veier selv først, for båten kan ikke snu med slep. Kjør i god avstand fra stolper og kaier.
+
+En båt på rute trenger motor, seilene brukes ikke. Båten bruker brensel som ellers, og seiler videre også når ingen er i nærheten.

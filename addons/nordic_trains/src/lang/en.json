@@ -1,7 +1,7 @@
 { "format": 1, "locale": "en", "strings": {
   "itemcat.nordic_trains.trains": "Trains",
   "item.nordic_trains.track": "Railway track",
-  "item.nordic_trains.track_layer": "Railway track layer",
+  "item.nordic_trains.track_layer": "Track tongs",
   "item.nordic_trains.switch_key": "Railway switch key",
   "item.nordic_trains.frame_7": "Wagon frame, 7 long",
   "item.nordic_trains.frame_11": "Wagon frame, 11 long",

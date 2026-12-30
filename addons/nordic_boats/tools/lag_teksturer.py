@@ -81,3 +81,5 @@ tex("blocks", "cargo_hatch", (168, 124, 78, 255), lambda d: (d.rectangle([0, 0, 
 tex("blocks", "fluid_hatch", (168, 124, 78, 255), lambda d: (d.rectangle([0, 0, 15, 15], outline=MOERK), d.ellipse([3, 3, 12, 12], fill=BLAA, outline=MOERK)))
 tex("blocks", "harbor_sign", (28, 74, 116, 255), lambda d: (d.rectangle([1, 1, 14, 8], outline=HVIT), d.rectangle([4, 4, 11, 5], fill=HVIT)))
 tex("blocks", "steering_computer", MOERK, lambda d: (d.rectangle([2, 2, 13, 9], fill=(16, 48, 74, 255)), d.line([4, 7, 7, 4], fill=(110, 200, 240, 255)), d.line([7, 4, 11, 5], fill=(110, 200, 240, 255)), [d.rectangle([x, 12, x + 1, 13], fill=GUL) for x in (3, 7, 11)]))
+tex("blocks", "sail", (222, 211, 184, 255), lambda d: [d.line([x, 0, x, 15], fill=(198, 185, 154, 255)) for x in (5, 11)])
+tex("items", "sailboat", KLAR, lambda d: (d.polygon([(0, 10), (15, 10), (12, 14), (2, 14)], fill=HVIT), d.line([0, 10, 15, 10], fill=TRE), d.line([9, 0, 9, 9], fill=MOERK), d.polygon([(8, 1), (8, 8), (2, 8)], fill=(222, 211, 184, 255)), d.polygon([(10, 3), (10, 8), (14, 8)], fill=(222, 211, 184, 255))))

@@ -63,7 +63,7 @@ func _hold(id: String) -> void:
 
 
 func _boat(tag: String) -> int:
-	var mark: Array = { "rowboat": [Vector3i(2, 1, 1), "thwart"], "motorboat": [Vector3i(5, 1, 2), "helm_re"], "cutter": [Vector3i(4, 3, 3), "helm_re"],
+	var mark: Array = { "rowboat": [Vector3i(2, 1, 1), "thwart"], "motorboat": [Vector3i(5, 1, 2), "helm_re"], "sailboat": [Vector3i(2, 1, 2), "helm_re"], "cutter": [Vector3i(4, 3, 3), "helm_re"],
 		"barge": [Vector3i(1, 1, 5), "bilge_pump"] }[tag]
 	for g: Dictionary in world.get_subgrids():
 		if _block(int(g["id"]), mark[0]) == M + mark[1]:
@@ -252,6 +252,7 @@ func _start() -> void:
 	_aim(row, Vector3i(1, 1, 0))
 	player.item_used.emit(M + "boat_hook", 1, true, Vector3i(1, 1, 0), row)
 	check("båtshaken tar opp robåten", await _until(func() -> bool: return _pose(row).is_empty(), 5.0))
+	await _sail(game)
 	var left := 0
 	for x in range(-20, 41):
 		for y in range(Y, Y + 12):
@@ -264,6 +265,43 @@ func _start() -> void:
 	worlds.delete(wid)
 	print("nb_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
 	quit(1 if failures > 0 else 0)
+
+
+## Seilbåten: heise med pådraget, seile med vinden inn fra siden, og se at duken henger på le side.
+func _sail(game) -> void:
+	main.weather.env.force(main.weather, { "speed": 9.0, "direction": 180.0, "left": 900.0 })
+	await _stand(Vector3(-22.0, Y + 0.1, -5.5))
+	var id := await _launch("sailboat", Vector3(-22.0, Y + 0.1, -5.5))
+	await _hold("")
+	await _click(id, Vector3i(0, 1, 2))
+	await _wait(1.0)
+	await _click(id, Vector3i(4, 4, 2)) # firer seilene
+	await _wait(1.0)
+	check("seilene er nede: %s" % _block(id, Vector3i(4, 4, 2)), _block(id, Vector3i(4, 4, 2)).begins_with(M + "sail_roll") and _block(id, Vector3i(4, 5, 2)).begins_with(M + "sail_line"))
+	await _shot_at("20_seil_nede", id, Vector3(12.0, 7.5, 13.0), Vector3(4.5, 4.0, 2.5))
+	await _click(id, Vector3i(2, 1, 2))
+	var x0: float = _pose(id)["position"].x
+	for i in 4:
+		await _keys(1.0, 0.0)
+		await _keys(0.0, 0.0)
+	await _wait(4.0)
+	var went: float = _pose(id)["position"].x - x0
+	print("  baat: seilbåten gikk %.1f blokker, helling %s" % [went, _pose(id)])
+	check("seilbåten går for seil: %s" % _block(id, Vector3i(4, 5, 2)), went > 4.0 and _block(id, Vector3i(4, 5, 2)) == M + "sail")
+	await _shot_at("21_seil", id, Vector3(13.0, 7.0, 14.0), Vector3(4.5, 4.0, 2.5))
+	await _shot_at("22_seil_bak", id, Vector3(-9.0, 6.0, 7.0), Vector3(4.5, 4.0, 2.5))
+	await _shot_at("23_seil_rattet", id, Vector3(1.6, 2.7, 2.6), Vector3(8.0, 2.9, 2.5))
+	await _keys(0.0, 0.0, false, true)
+	await _wait(5.0)
+	check("mellomrom firer seilene", _block(id, Vector3i(4, 5, 2)).begins_with(M + "sail_line"))
+	await _keys(0.0, 0.0)
+	await _keys(0.0, 0.0, true)
+	await _wait(0.6)
+	await _stand(Vector3(_pose(id)["position"].x, Y + 0.1, -12.5))
+	await _hold(M + "boat_hook")
+	_aim(id, Vector3i(1, 1, 0))
+	player.item_used.emit(M + "boat_hook", 1, true, Vector3i(1, 1, 0), id)
+	check("båtshaken tar opp seilbåten: %s" % _said(), await _until(func() -> bool: return _pose(id).is_empty(), 5.0))
 
 
 ## Skøyta og lekteren: stå tørt i maskinrommet, slepe, tenne lanternene og fortøye. Til slutt alle fire skrogene samlet.

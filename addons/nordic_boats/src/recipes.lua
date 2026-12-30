@@ -6,6 +6,8 @@ local function r(id, ing, count)
 end
 r("rowboat", { { "#base:planks", 12 }, { "base:stick", 4 } })
 r("boat_hook", { { "base:iron_ingot", 1 }, { "base:stick", 3 } })
+r("sail", { { "base:wool", 2 }, { "base:stick", 1 } }, 2)
+r("sailboat", { { "#base:planks", 48 }, { M .. "sail", 27 }, { "base:iron_ingot", 6 }, { M .. "helm", 1 }, { M .. "bilge_pump", 1 } })
 r("motorboat", { { "#base:planks", 48 }, { "base:iron_ingot", 16 }, { M .. "engine", 1 }, { M .. "fuel_box", 1 }, { M .. "helm", 1 }, { M .. "bilge_pump", 1 } })
 r("cutter", { { M .. "hull", 64 }, { "#base:planks", 48 }, { "base:iron_ingot", 16 }, { M .. "engine", 2 }, { M .. "fuel_box", 2 }, { M .. "helm", 1 }, { M .. "bilge_pump", 1 }, { M .. "cabin_window", 9 } })
 r("barge", { { M .. "hull", 64 }, { "#base:planks", 16 }, { "base:iron_ingot", 8 }, { M .. "bilge_pump", 1 } })

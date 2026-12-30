@@ -1,6 +1,7 @@
 -- Blokkene skrogene er laget av, og malene. En båt har baugen mot +x, så rad 1 er venstre side sett forover.
 local M = "nordic_boats:"
 local B = { HELM = M .. "helm", THWART = M .. "thwart", THWART_SIDE = M .. "thwart_side", STERN = M .. "row_end", ENGINE = M .. "engine", FUEL = M .. "fuel_box", SLIP = M .. "slip", PUMP = M .. "bilge_pump", HARBOR = M .. "harbor_sign", COMPUTER = M .. "steering_computer",
+  SAIL = M .. "sail", SAIL_ROLL = M .. "sail_roll", SAIL_LINE = M .. "sail_line", SAILS = {},
   LAMPS = { M .. "lantern", M .. "lantern_red", M .. "lantern_green" } }
 
 local function block(id, tex, boxes, extra)
@@ -42,7 +43,17 @@ local bow = {}
 for i = 0, 3 do bow[i + 1] = { 0.75 - i * 0.25, R1, i * 0.25, 1 - i * 0.25, R2, (i + 1) * 0.25 } end
 for i = 0, 3 do bow[i + 5] = { 0.75 - i * 0.25, 0, i * 0.25, 1 - i * 0.25, 0.12, (i + 1) * 0.25 } end
 block("rail_bow", "rail", bow, RAIL)
-block("mast", "rail", { { 0.42, 0, 0.42, 0.58, 1, 0.58 } }, { density = LIGHT })
+block("mast", "rail", { { 0.42, 0, 0.42, 0.58, 1, 0.58 } }, { density = 150 })
+-- Seilet: duken henger litt til siden for midten, så den bytter side av masta når blokka snus (sails.lua). Nede er det en rull eller et tau.
+local function sail(id, boxes, extra)
+  local d = { sound = "grass", tool = "shears", hardness = 0.5, density = 20, color = "#d8cdb4", rotates = true, place = "face_away", interact = "mod" }
+  for k, v in pairs(extra or {}) do d[k] = v end
+  block(id, "sail", boxes, d)
+  for _, way in ipairs({ "", "_rw", "_rn", "_re" }) do B.SAILS[#B.SAILS + 1] = M .. id .. way end
+end
+sail("sail", { { 0, 0, 0.62, 1, 1, 0.68 } })
+sail("sail_roll", { { 0, 0.02, 0.38, 1, 0.26, 0.62 } }, { drops = B.SAIL, inventory = "none" })
+sail("sail_line", { { 0.48, 0, 0.48, 0.52, 1, 0.52 } }, { drops = B.SAIL, inventory = "none" })
 -- Rorstanden: pulten og rattet står mot baugen, også i en båt spilleren har bygd selv (own.lua). I malene er det `helm_re`.
 block("helm", "helm", { { 0.1, 0, 0.7, 0.9, 0.9, 1 }, { 0.3, 0.55, 0.62, 0.7, 0.95, 0.7 } }, { rotates = true, place = "face_away", interact = "mod", textures = { all = M .. "deck", back = M .. "helm" } })
 block("engine", "engine", { { 0.05, 0, 0.15, 0.95, 0.6, 0.85 }, { 0.2, 0.6, 0.25, 0.8, 0.8, 0.75 }, { 0.05, 0.6, 0.4, 0.15, 1, 0.6 } }, { sound = "metal", color = "#c08a30", density = 4500 })
@@ -72,7 +83,7 @@ local ROW = { f = "row_floor", s = "row_side", n = "row_side_rn", a = "row_corne
   e = "row_end_rw", E = "row_end_re", t = "thwart", u = "thwart_side", U = "thwart_side_rn" }
 local MOTOR = { h = "hull", b = "hull_corner_rw", c = "hull_corner_rn", s = "rail", n = "rail_rn", w = "rail_rw", e = "rail_re",
   k = "rail_end", K = "rail_end_rw", y = "rail_bow_rw", x = "rail_bow_rn", m = "mast", H = "helm_re", M = "engine", F = "fuel_box", P = "bilge_pump",
-  C = "cabin", G = "cabin_window", L = "base:ladder_e", l = "base:ladder_w", O = "lantern", W = "lantern_off", R = "lantern_red_off", N = "lantern_green_off" }
+  C = "cabin", G = "cabin_window", L = "base:ladder_e", l = "base:ladder_w", V = "sail", O = "lantern", W = "lantern_off", R = "lantern_red_off", N = "lantern_green_off" }
 
 -- spot: der den som går om bord, havner. rim: ripa over bunnen. draft: hvor dypt tom båt ligger (bare til utsettingen).
 -- warn: fribord som gir advarsel. top: høyeste fart i blokker/s, turn: grader/s. awash: fribord der den går ned (standard -0,2). ballast: kg i kjølen, så tom båt ligger over 1 dypt.
@@ -87,6 +98,20 @@ B.KINDS = {
       { ".........", ".........", ".......m.", ".........", "........." },
       { ".........", ".........", ".......m.", ".........", "........." },
       { ".........", ".........", ".......W.", ".........", "........." },
+    } },
+  -- Seilbåt: samme skrog som motorbåten uten motor, med storseil bak masta og fokk foran.
+  sailboat = { palette = MOTOR, anchor = { 4, 0, 2 }, draft = 1.15, rim = 2.6, warn = 0.6, spot = { 3.5, 1, 1.5 }, top = 9, turn = 38,
+    layers = {
+      { "hhhhhhb..", "hhhhhhhb.", "hhhhhhhh.", "hhhhhhhc.", "hhhhhhc.." },
+      { "hhhhhhhb.", "h......hb", "h.H..m.hh", "hP.....hc", "hhhhhhhc." },
+      { "Knnnnnny.", "w.......y", "w....m..e", "w.......x", "kssssssx." },
+      { ".........", ".........", ".....m...", ".........", "........." },
+      { ".........", ".........", ".VVVVmVVV", ".........", "........." },
+      { ".........", ".........", ".VVVVmVV.", ".........", "........." },
+      { ".........", ".........", ".VVVVmVV.", ".........", "........." },
+      { ".........", ".........", ".VVVVmV..", ".........", "........." },
+      { ".........", ".........", "..VVVm...", ".........", "........." },
+      { ".........", ".........", ".....W...", ".........", "........." },
     } },
   -- Skøyte: maskinrom under styrehuset (med tent lanterne, for det er bekmørkt der), et skott, og et lasterom med åpen luke foran.
   cutter = { palette = MOTOR, anchor = { 7, 0, 3 }, draft = 1.5, rim = 3.6, warn = 0.7, spot = { 2.5, 3, 3.5 }, top = 10, turn = 24, awash = 0.5,
@@ -109,10 +134,11 @@ B.KINDS = {
       { ".............", "W............", ".............", ".............", ".............", ".............", "............." },
     } },
 }
-B.NAMES = { "rowboat", "motorboat", "cutter", "barge" }
--- En lanterne teller likt om den er tent eller slukket.
+B.NAMES = { "rowboat", "sailboat", "motorboat", "cutter", "barge" }
 function B.turned(id) return (id:gsub("_r[wne]$", "")) end -- uten dreiningen
-function B.plain(id) return (id:gsub("_off$", "")) end
+function B.sail(id) return id:find("^nordic_boats:sail") ~= nil end
+-- En lanterne teller likt om den er tent eller slukket, og et seil om det er oppe eller nede.
+function B.plain(id) return B.sail(id) and B.SAIL or (id:gsub("_off$", "")) end
 for _, name in ipairs(B.NAMES) do
   local kind, palette = B.KINDS[name], {}
   kind.count = {} -- blokkene i malen: en båt som har akkurat disse, kan tas opp

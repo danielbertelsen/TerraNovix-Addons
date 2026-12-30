@@ -9,5 +9,6 @@ En liste over alle gjenstander ved siden av inventaret og andre menyer.
 - {key:addon_nordic_recipes_uses} viser hva den brukes i.
 - {key:addon_nordic_recipes_toggle} skjuler eller viser lista.
 - **Lagre** over en oppskrift gjør den til favoritt.
+- **Tilbake** går til forrige visning. Krever en blokk et verktøy, står det i panelet.
 - Shift-klikk på en oppskrift legger ingrediensene i rutenettet.
 - I kreativ gir et klikk deg gjenstanden.

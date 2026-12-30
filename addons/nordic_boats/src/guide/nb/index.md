@@ -8,3 +8,4 @@ Båter som flyter på ordentlig.
 - [Bygg din egen båt](own)
 - [Vekt, hull og tau](safety)
 - [Last og båter som seiler selv](harbors)
+- [Seil](sail)

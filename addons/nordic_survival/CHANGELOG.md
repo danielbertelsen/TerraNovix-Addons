@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.3.3 (punkt 790)
+- Kulde og hete spurte core om følt temperatur hver for seg hvert sekund. Nå spørres det én gang og svaret deles. Ingen endring i spillet.
+
 ## 0.3.2
 - Sider i guideboka (punkt 624).
 

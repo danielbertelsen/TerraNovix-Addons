@@ -1,0 +1,173 @@
+{
+  "crops": [
+    {
+      "stages": [
+        "nordic_farming:potato_1",
+        "nordic_farming:potato_2",
+        "nordic_farming:potato_3"
+      ],
+      "seconds": 220,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:carrot_1",
+        "nordic_farming:carrot_2",
+        "nordic_farming:carrot_3"
+      ],
+      "seconds": 200,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:turnip_1",
+        "nordic_farming:turnip_2",
+        "nordic_farming:turnip_3"
+      ],
+      "seconds": 180,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:onion_1",
+        "nordic_farming:onion_2",
+        "nordic_farming:onion_3"
+      ],
+      "seconds": 200,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:cabbage_1",
+        "nordic_farming:cabbage_2",
+        "nordic_farming:cabbage_3"
+      ],
+      "seconds": 260,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:pea_1",
+        "nordic_farming:pea_2",
+        "nordic_farming:pea_3"
+      ],
+      "seconds": 200,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:barley_1",
+        "nordic_farming:barley_2",
+        "nordic_farming:barley_3"
+      ],
+      "seconds": 240,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:rye_1",
+        "nordic_farming:rye_2",
+        "nordic_farming:rye_3"
+      ],
+      "seconds": 250,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:oats_1",
+        "nordic_farming:oats_2",
+        "nordic_farming:oats_3"
+      ],
+      "seconds": 230,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:flax_1",
+        "nordic_farming:flax_2",
+        "nordic_farming:flax_3"
+      ],
+      "seconds": 240,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:woad_1",
+        "nordic_farming:woad_2",
+        "nordic_farming:woad_3"
+      ],
+      "seconds": 260,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:madder_1",
+        "nordic_farming:madder_2",
+        "nordic_farming:madder_3"
+      ],
+      "seconds": 280,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    },
+    {
+      "stages": [
+        "nordic_farming:weld_1",
+        "nordic_farming:weld_2",
+        "nordic_farming:weld_3"
+      ],
+      "seconds": 240,
+      "soil": "base:farmland",
+      "rain": 1.3,
+      "stop_seasons": [
+        "winter"
+      ]
+    }
+  ]
+}

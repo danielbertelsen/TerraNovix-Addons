@@ -164,6 +164,21 @@ func _start() -> void:
 	await _shot("6_bikube")
 	_window().close_all()
 	player.ui_open = false
+	# Veksten (crops.json) går i motoren: hopp fram i tid, som når en natt soves bort, til rekka er moden.
+	for x in 5:
+		_put("base:farmland", Vector3i(x, Y, -6))
+		_put(P + "rye_1", Vector3i(x, Y + 1, -6))
+	_put("base:stone", Vector3i(6, Y, -6))
+	_put(P + "rye_1", Vector3i(6, Y + 1, -6))
+	await _wait(1.0)
+	var ripe := func() -> bool:
+		return range(5).all(func(x) -> bool: return world.get_block(Vector3i(x, Y + 1, -6)) == world.find_block(P + "rye_3"))
+	for i in 10:
+		server.skip_time(1000.0)
+		if await _until(ripe, 1.0):
+			break
+	check("rugen på åker blir moden", ripe.call())
+	check("rug på stein vokser ikke", world.get_block(Vector3i(6, Y + 1, -6)) == world.find_block(P + "rye_1"))
 	if out != "":
 		for n in main.find_children("*", "CanvasLayer", true, false):
 			n.visible = false

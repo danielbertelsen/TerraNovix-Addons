@@ -128,31 +128,27 @@ int main(int argc, char **argv) {
 	CHECK(e.cmd("tag", { "nordic_farming:dye_red", "#nordic_farming:dyes" }, "tag ").find("true") != std::string::npos);
 	CHECK(e.cmd("tag", { "nordic_farming:salmon", "#nordic_farming:raw_fish" }, "tag ").find("true") != std::string::npos);
 
-	std::printf("vekst: trinn for trinn, bare på åker\n");
+	std::printf("vekst: motoren lar plantene i crops.json vokse, bare på åker og ikke om vinteren\n");
 	e.w.place(e.mm, 0, 19, 0, "base:farmland");
 	e.w.place(e.mm, 0, 20, 0, "nordic_farming:potato_1");
 	e.w.place(e.mm, 5, 19, 5, "base:dirt");
 	e.w.place(e.mm, 5, 20, 5, "nordic_farming:potato_1"); // no farmland below
-	auto update = [&](int x, int y, int z, const std::string &b) {
-		dispatch(e, "block_update", { { "x", I(x) }, { "y", I(y) }, { "z", I(z) }, { "frame", I(0) }, { "block", S(b) }, { "dt", ModValue::number(1e6) }, { "reason", S("wake") } });
+	auto away = [&](int x, int y, int z, const std::string &b) { // the chunk was unloaded for a very long time
+		e.mm.on_chunk_wake(0, 1e6, false, "wake", { { { x, y, z }, b } });
 		if (getenv("DBG")) for (auto &l : take_log(e.mm)) std::printf("  log: %s\n", l.c_str());
 		seconds(e, 0.5);
 	};
-	update(0, 20, 0, "nordic_farming:potato_1");
-	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_2", at(e, 0, 20, 0));
-	update(0, 20, 0, "nordic_farming:potato_2");
+	e.mm.set_weather_state(sky_state("winter", "base:clear"));
+	away(0, 20, 0, "nordic_farming:potato_1");
+	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_1", "ingen vekst om vinteren: " + at(e, 0, 20, 0));
+	e.mm.set_weather_state(sky_state("summer", "base:clear"));
+	away(0, 20, 0, "nordic_farming:potato_1");
 	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_3", at(e, 0, 20, 0));
-	update(5, 20, 5, "nordic_farming:potato_1");
+	away(5, 20, 5, "nordic_farming:potato_1");
 	CHECK_MSG(at(e, 5, 20, 5) == "nordic_farming:potato_1", "ingen vekst uten åker: " + at(e, 5, 20, 5));
-	update(0, 20, 0, "nordic_farming:potato_3"); // ripe plants are not registered: nothing happens
-	CHECK(at(e, 0, 20, 0) == "nordic_farming:potato_3");
-
-	std::printf("vekst i regn (climate.at på plantens sted)\n");
-	e.mm.set_weather_state(sky_state("spring", "base:precipitation"));
-	e.w.place(e.mm, 2, 19, 0, "base:farmland");
-	e.w.place(e.mm, 2, 20, 0, "nordic_farming:potato_1");
-	update(2, 20, 0, "nordic_farming:potato_1");
-	CHECK_MSG(at(e, 2, 20, 0) == "nordic_farming:potato_2", at(e, 2, 20, 0));
+	const std::vector<std::string> grows = e.mm.update_blocks();
+	for (const char *c : { "potato", "carrot", "turnip", "onion", "cabbage", "pea", "barley", "rye", "oats", "flax", "woad", "madder", "weld" })
+		for (const char *n : { "_1", "_2" }) CHECK_MSG(std::count(grows.begin(), grows.end(), std::string("nordic_farming:") + c + n) == 1, std::string(c) + n);
 
 	std::printf("hakke: gress blir åker, bare med fri luft over\n");
 	e.w.place(e.mm, 10, 19, 10, "base:grass");

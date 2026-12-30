@@ -237,6 +237,9 @@ recipes = [r for r in recipes if r.get("station") not in STATION_IDS]
 (SRC / "items.json").write_text(json.dumps({
     "items": items,
     "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM ", " S ", " S "]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "crops.json").write_text(json.dumps({"crops": [  # motoren lar dem vokse (docs/Dyrking.md i TerraNovix)
+    {"stages": [f"{M}{c[0]}_{n}" for n in (1, 2, 3)], "seconds": c[5], "soil": "base:farmland", "rain": 1.3, "stop_seasons": ["winter"]}
+    for c in CROPS]}, indent=2) + "\n", encoding="utf-8")
 (SRC / "recipes.json").write_text(json.dumps({"recipes": recipes}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "tags.json").write_text(json.dumps({"tags": tags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "categories.json").write_text(json.dumps({"categories": [{"id": M + "farming", "icon": M + "potato", "order": 77}]}, indent=2) + "\n", encoding="utf-8")
@@ -246,7 +249,7 @@ NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(enc
 (SRC / "lang" / "nb.json").write_text(json.dumps({"strings": NB}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lua = "-- Generert av tools/lag_data.py. Ikke rediger for hånd.\nreturn {\n  crops = {\n"
 for c in CROPS:
-    lua += '    { id = "%s", seconds = %d, seed = "%s" },\n' % (c[0], c[5], M + c[0] + ("_seeds" if c[3] else ""))
+    lua += '    { id = "%s", seed = "%s" },\n' % (c[0], M + c[0] + ("_seeds" if c[3] else ""))
 lua += "  },\n  fish = {\n"
 for f in FISH:
     lua += '    { id = "%s", weight = %d },\n' % (f[0], f[3])

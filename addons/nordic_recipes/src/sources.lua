@@ -1,6 +1,7 @@
 -- Alt som lager eller bruker en gjenstand, som oppføringer panelet kan vise (Nordic Recipes 0.3):
 -- { key = fast navn (til favoritter), recipe = id for rutenettet (kan legges inn), widget = elementet «recipe»,
 --   group = tekstnøkkelen til fanen (benken, ovnen, maskinen, drops), shapeless = true uten fast mønster,
+--   id = oppskriftens id i spillet (for låsen; ikke på drops og egne oppskrifter),
 --   needs = blokk-id-en når oppføringen er drops fra en blokk (for verktøykravet) }.
 -- Kilder: håndverk og ovn (recipes.*), maskiner (production.recipes), det blokker og dyr slipper (blocks.list, mobs.types)
 -- og oppskrifter andre addons har lagt i registeret `nordic_recipes:recipes`. Avslåtte gjenstander vises aldri.
@@ -205,16 +206,33 @@ function M.need_label(block)
     args = { tool = "tool." .. n.tool, level = level and "nordic_recipes.level_" .. level or n.tier } }
 end
 
+-- Linjene «Låst: krever …» for en oppføring, én per opplåsing som mangler, eller nil når den er åpen for spilleren.
+-- Navnet er `name_key` eller `mod.<addon>.<navn>` (som i spillets egne lister); er den ikke registrert (addonen er slått av), vises id-en.
+function M.locked_labels(player, e)
+  local missing = e.id and tnx.recipes.locked(player, e.id)
+  if not missing then return nil end
+  local names = {}
+  for _, u in ipairs(tnx.skills.unlock_types()) do
+    names[u.id] = (u.name_key or "") ~= "" and u.name_key or "mod." .. u.id:gsub(":", ".")
+  end
+  local labels = {}
+  for _, u in ipairs(missing) do
+    labels[#labels + 1] = { type = "label", text = "nordic_recipes.locked_needs", size = 13, color = "#e0b060", args = { what = names[u] or u } }
+  end
+  if #labels == 0 then labels[1] = { type = "label", text = "nordic_recipes.locked", size = 13, color = "#e0b060" } end
+  return labels
+end
+
 -- Alle oppføringene som lager (`makes`) eller bruker (`uses`) gjenstanden: håndverk og ovn, maskiner, egne oppskrifter, drops.
 function M.find(item, mode)
   M.load()
   local list = {}
   for _, r in ipairs(mode == "makes" and tnx.recipes.for_item(item) or tnx.recipes.uses(item)) do
     local grid = (r.type == "shaped" or r.type == "shapeless") and not (r.time and r.time > 0)
-    list[#list + 1] = { key = "c:" .. r.id, recipe = grid and r.id or nil, shapeless = r.type == "shapeless", widget = crafting_widget(r) }
+    list[#list + 1] = { key = "c:" .. r.id, id = r.id, recipe = grid and r.id or nil, shapeless = r.type == "shapeless", widget = crafting_widget(r) }
   end
   for _, r in ipairs(tnx.production.recipes(mode == "makes" and { produces = item } or { uses = item })) do
-    if next(r.inputs) and next(r.outputs) then list[#list + 1] = { key = "m:" .. r.id, widget = machine_widget(r) } end
+    if next(r.inputs) and next(r.outputs) then list[#list + 1] = { key = "m:" .. r.id, id = r.id, widget = machine_widget(r) } end
   end
   for _, x in ipairs(tnx.extensions.list("nordic_recipes:recipes")) do
     local d = x.data

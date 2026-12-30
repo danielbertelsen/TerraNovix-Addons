@@ -10,5 +10,6 @@ A list of all items beside the inventory and other menus.
 - {key:addon_nordic_recipes_toggle} hides or shows the list.
 - **Save** above a recipe makes it a favourite.
 - **Back** returns to the previous view. If a block needs a tool, the panel says so.
+- **Locked: requires …** below a recipe shows what you must unlock first.
 - Shift-click a recipe to put its ingredients in the crafting grid.
 - In creative a click gives you the item.

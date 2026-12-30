@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.4.1
+- **Veksten går i motoren (punkt 815 i core):** de 13 vekstene er data (`crops.json`), og Lua kjører ikke lenger for hver plante. Samme tider, jord, regn og vinter som før. Etter lang tid borte kan en plante ha vokst flere trinn, og regn teller bare for tiden mens stedet er lastet. Krever core med `crops`.
+
 ## 0.4.0
 - **Ville planter i Nordic Biomes (punkt 783):** små klynger med villøk, villnepe, villkål, villerter, villbygg, villhavre, villin, vaid, krapp og vau i naturen. Plukk dem for å få avlingen og frø. Gjelder land som lages etter oppdateringen. Uten Biomes er alt som før.
 

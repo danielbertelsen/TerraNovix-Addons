@@ -378,6 +378,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Tid borte for blokker og verdens klokke** ([[docs/Oppdateringsprofiler|Oppdateringsprofiler]]):
 
+- `tnx.register_crop(definition)` (punkt 815, [[docs/Dyrking|Dyrking]]): en åkerplante som motoren lar vokse
 - `tnx.register_update(definition)`
 - `tnx.updates.now()`
 - `tnx.updates.limits()`

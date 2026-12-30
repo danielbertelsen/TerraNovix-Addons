@@ -1,4 +1,4 @@
--- Vær og årstid for vekstene og biene.
+-- Vær og årstid for biene. Vekstene (crops.json) får det av motoren.
 local M = {}
 
 function M.winter()

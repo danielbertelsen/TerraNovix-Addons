@@ -20,14 +20,15 @@ HD, FULL_HD, UHD = [1600, 900], [1920, 1080], [3840, 2160]
 AMD = ["--gpu-index", "1"]
 G = scener.GROUND
 
-SHADER = {"soft_clouds": True, "mountain_shadows": True, "sun_rays": True, "water_land_reflections": True}  # av som standard
+SHADER = {"clouds": 2, "mountain_shadows": True, "sun_rays": True, "water_land_reflections": True}  # alt på
+STANDARD = {"clouds": 1, "water_land_reflections": False}  # det menyen har som standard, der det er lavere enn SHADER
 OFF = {"shadows": 0, "ssao": False, "glow": False, "color_grading": False, "antialiasing": 0, "sun_rays": False, "mountain_shadows": False,
-       "water_reflections": False, "water_land_reflections": False, "water_quality": 0, "soft_clouds": False, "clouds": False,
+       "water_reflections": False, "water_land_reflections": False, "water_quality": 0, "clouds": 0,
        "normal_maps": False, "foliage_sway": False}
 EFFECTS = [{"name": "grunn"}] + [{"name": "uten_" + k, "set": {k: v}} for k, v in OFF.items()] + [
     {"name": "vann_normal", "set": {"water_quality": 1}}, {"name": "skygge_lav", "set": {"shadow_quality": 0}},
     {"name": "skygge_hoy", "set": {"shadow_quality": 2}}, {"name": "skala_75", "set": {"render_scale": 75}},
-    {"name": "standard", "set": {k: False for k in SHADER}}, {"name": "alt_av", "set": OFF}, {"name": "uten_3d", "no_3d": True}]
+    {"name": "standard", "set": STANDARD}, {"name": "alt_av", "set": OFF}, {"name": "uten_3d", "no_3d": True}]
 # Det som ikke har en innstilling: [materiale, tekst i shaderen, ny tekst], og kall mot main.gd med det som setter det tilbake
 MIRROR = "mix(mirror_clouds(sky_col, high, world_pos.xz, high_spread), land.rgb, land.a)"
 LAND_OPEN = "v_form = away_from < 300.0 ? 1.0 :"
@@ -46,19 +47,19 @@ WEATHER = [{"name": "regn", "weather": "precipitation"}]
 LAND = [{"name": n, "set": s, "reload": True} for n, s in [
     ("grunn", {}), ("syn_8", {"view_distance": 8}), ("syn_24", {"view_distance": 24}), ("uten_fjernland", {"far_land": 0}),
     ("fjernland_lav", {"far_detail": -1}), ("fjernland_hoy", {"far_detail": 1}), ("uten_gress", {"grass_detail": 0}),
-    ("gress_langt", {"grass_detail": 2}), ("uten_busker_i_lov", {"leaves": 0}), ("uten_ao", {"ambient_occlusion": False}),
-    ("uten_avrunding", {"rounded": False}), ("uten_sammenslaing", {"lod_merge": False}), ("figurer_lav", {"mob_detail": 0})]]
+    ("gress_langt", {"grass_detail": 2}),
+    ("uten_avrunding", {"rounded": False}), ("figurer_lav", {"mob_detail": 0})]]
 # Lav (AMD): én ting PÅ om gangen, så vi ser hva Lav har råd til
 LOW = [{"name": "lav"}] + [{"name": "med_" + k, "set": {k: v}} for k, v in {
-    "shadows": 1, "ssao": True, "glow": True, "antialiasing": 1, "clouds": True, "water_quality": 1, "water_reflections": True, "render_scale": 100}.items()] + [
+    "shadows": 1, "ssao": True, "glow": True, "antialiasing": 1, "clouds": 1, "water_quality": 1, "water_reflections": True, "render_scale": 100}.items()] + [
     {"name": "uten_3d", "no_3d": True}]
 
-# Resten av grafikkmenyen, for å se hvilke valg som er verdt en plass der. Bare tall i en shader (fog, normal_strength, edge_radius) er ikke med
-REST = {"shadow_distance": 1, "particles": 0, "fx_lights": 8, "rounded_distance": 6, "edge_style": 1, "biome_colors": False, "season_colors": 0,
-        "block_animations": False, "detail_distance": 0, "lod_fade": False, "greedy": False, "mob_distance": 192}
+# Resten av grafikkmenyen, for å se hvilke valg som er verdt en plass der. Bare tall i en shader (fog, edge_radius) er ikke med
+REST = {"shadow_distance": 1, "particles": 0, "fx_lights": 8, "edge_style": 1,
+        "detail_distance": 0, "mob_distance": 192}
 # Det Lav har på i dag, av, og det Lav ikke tilbys, på
-REST_LOW = dict(REST, particles=0, color_grading=False, normal_maps=False, foliage_sway=False, ambient_occlusion=False, rounded=False, leaves=0,
-                lod_merge=False, far_land=0, grass_detail=1, mountain_shadows=True, sun_rays=True, underwater=2)
+REST_LOW = dict(REST, particles=0, color_grading=False, normal_maps=False, foliage_sway=False, rounded=False,
+                far_land=0, grass_detail=1, mountain_shadows=True, sun_rays=True, underwater=2)
 
 # Hva blokkshaderen koster, bit for bit
 LAND_CODE = [{"name": n, "code": [[m, old, new] for m in ("block", "solid")]} for n, old, new in [

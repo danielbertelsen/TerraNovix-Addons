@@ -37,7 +37,7 @@ feil fra loggene. `--headless` måler uten tegning (skyen), `--sek 15` er en ras
 - **A** hver effekt av for seg fra faste kameraer, også det som ikke har en innstilling (A1 byen og skog, A2 innsjø, A3 land og synsvidde, A4 nivået Lav på det svake skjermkortet). Runde to tar bare det som skilte seg mer enn 2 % fra grunnoppsettet
 - **B** tid per tegnepass på skjermkortet og i tegningen på CPU-en (`pass_gpu_ms`, `pass_cpu_ms`)
 - **C** stå i byen og fly ut av den: én linje per bilde i en CSV (hovedtråden delt i core, GDScript og Lua, tegning, nye skjermkortprogrammer). `_skript` har tid per skript og er litt tregere. C4 er flyturen der punkt 758 hakket
-- **D** hver figur vist for første og andre gang, og store eksplosjoner
+- **D** hver figur vist for første og andre gang, og store eksplosjoner. D3 er det samme med tid per skript, og pakker fra serveren som tok over 3 ms, står i loggen (`PAKKE`)
 - **E** resten av grafikkmenyen, ett valg av gangen, for å se hvilke innstillinger som er verdt en plass der (E1 og E2 på RTX i 4K, E3 nivået Lav på det svake skjermkortet)
 - **F** hva blokkshaderen og dybdepasset koster, bit for bit (F1 på RTX i 4K, F2 nivået Lav på det svake skjermkortet)
 - **G** hvorfor skogen er dyrest: løv uten hull, og halv oppløsning (G1 på RTX i 4K, G2 nivået Lav på det svake skjermkortet)

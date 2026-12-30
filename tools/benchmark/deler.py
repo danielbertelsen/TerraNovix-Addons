@@ -130,6 +130,7 @@ def plan():
     for tag, size, settings, extra in (("", FULL_HD, shader, []), ("_amd", HD, low, AMD)):
         p["D1_figurer" + tag] = ({"size": size, "settings": settings, "flights": [figures]}, extra)
         p["D2_smell" + tag] = ({"size": size, "settings": settings, "flights": [booms]}, extra)
+        p["D3_skript" + tag] = ({"size": size, "settings": settings, "flights": [dict(figures, probe=True), dict(booms, probe=True)]}, extra)
     few = [SHOTS[0], SHOTS[1], SHOTS[4]]
     p["E1_4k"] = ({"size": UHD, "settings": shader, "shots": few, "variants": each(REST)}, [])
     p["E2_4k"] = (dict(LAKE, size=UHD, settings=shader, shots=LAKE_SHOTS, variants=each({"underwater": 0})), [])

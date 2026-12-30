@@ -348,7 +348,7 @@ func _one_flight(f: Dictionary, turn: int) -> void:
 	var on_pre := func() -> void: pre_us = Time.get_ticks_usec()
 	var on_post := func() -> void: draw_ms = (Time.get_ticks_usec() - pre_us) / 1000.0
 	RenderingServer.frame_pre_draw.connect(on_pre); RenderingServer.frame_post_draw.connect(on_post)
-	if f.get("probe", false): _probe_all()
+	if f.get("probe", false): _probe_all(); _probe_packets(true)
 	rows = PackedStringArray([HEAD]); times = []; probes = {}; probe_sum = {}; event = ""
 	cmd("simstats reset")
 	await wait(3.0)
@@ -370,7 +370,7 @@ func _one_flight(f: Dictionary, turn: int) -> void:
 			cmd(line); event = line.replace(",", ";")
 		if int(t) > ask:
 			ask = int(t); servers.append(_server())
-	recording = false
+	recording = false; _probe_packets(false)
 	RenderingServer.frame_pre_draw.disconnect(on_pre); RenderingServer.frame_post_draw.disconnect(on_post)
 	clock.free()
 	for n in root.find_children("*", "", true, false):
@@ -397,6 +397,26 @@ func mark(label: String) -> void:
 	var now := Time.get_ticks_usec()
 	probes[label] = probes.get(label, 0) + now - mark_us
 	mark_us = now
+
+
+## Tid per pakke fra serveren. De som tar over 3 ms, skrives i loggen med typen, så vi ser hva et hakk i net_client.gd er.
+func _probe_packets(on: bool) -> void:
+	var net = main.net_client; var old := Callable(net, "_on_packet")
+	if on and net.mp.peer_packet.is_connected(old):
+		net.mp.peer_packet.disconnect(old); net.mp.peer_packet.connect(_timed_packet)
+	elif not on and net.mp.peer_packet.is_connected(_timed_packet):
+		net.mp.peer_packet.disconnect(_timed_packet); net.mp.peer_packet.connect(old)
+
+
+func _timed_packet(from: int, packet: PackedByteArray) -> void:
+	var a := Time.get_ticks_usec()
+	main.net_client._on_packet(from, packet)
+	var us := Time.get_ticks_usec() - a
+	if us < 3000 or packet.is_empty(): return
+	var what := ""
+	if packet[0] not in [Proto.S_WORLD, Proto.S_WORLD_Z, Proto.S_PLAYERS, Proto.S_DROP_POS, Proto.S_MOB_STATE]:
+		what = str(Proto.unpack_dict(packet)).left(300)
+	print("PAKKE %.1f ms etter %.1f s, type %d, %d byte %s" % [us / 1000.0, (a - t0) / 1e6, packet[0], packet.size(), what])
 
 
 func _probe_all() -> void:

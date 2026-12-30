@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T20:51:58Z",
+  "generated": "2026-12-30T21:01:04Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -670,9 +670,9 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.7.0",
-      "description": "Water wheels, windmills, hydro power, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
-      "api": "1.182",
+      "version": "0.8.0",
+      "description": "Water wheels, windmills, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
+      "api": "1.267",
       "requires": [
         "resource_grid",
         "standard_resources",
@@ -709,7 +709,12 @@
         "machines",
         "machine_screen",
         "machine_states",
-        "environment"
+        "environment",
+        "multiblock_hatches",
+        "machine_fluid_tanks",
+        "machine_capacity",
+        "machine_generates",
+        "frame_plan"
       ],
       "depends": [
         "base",
@@ -723,10 +728,10 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1709482,
-      "url": "releases/nordic_power/nordic_power-0.7.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.7.0/nordic_power-0.7.0.zip",
-      "sha256": "d791969e60e487e3f5651014a70d724132196608a848d28ce8dae0870952051b",
+      "size": 1751574,
+      "url": "releases/nordic_power/nordic_power-0.8.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.8.0/nordic_power-0.8.0.zip",
+      "sha256": "9f95c2754799f4070ed527401a791eb1f4e84191ed2e22983c6caeb2629f0bc5",
       "validated_api": "1.268",
       "versions": [
         "0.2.4",
@@ -743,7 +748,8 @@
         "0.6.0",
         "0.6.1",
         "0.6.2",
-        "0.7.0"
+        "0.7.0",
+        "0.8.0"
       ]
     },
     {

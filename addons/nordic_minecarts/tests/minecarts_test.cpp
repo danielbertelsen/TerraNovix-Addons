@@ -414,6 +414,38 @@ static void test_train(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Signals (punkt 776): a detector beside the block is the sender, pressed by hand. Signal = go: the powered rail on, the brake
+// off, the switch to the branch; signal gone = back again. Without a signal the plates keep what they were set to.
+static void test_signals(const char *src) {
+	Game t(src);
+	for (int x = 0; x < 48; x += 8) CHECK(t.lay(x + 0.5, 0.5, x + 8.5, 0.5));
+	CHECK(t.lay(20.5, 0.5, 44.5, 8.5)); // a switch
+	t.put("powered_rail_off", 6), t.put("brake_rail", 10), t.put("switch_motor", 20, 11, 2);
+	const int senders[3][2] = { { 6, 1 }, { 10, 1 }, { 20, 3 } };
+	for (const auto &s : senders) t.put("detector_rail", s[0], 11, s[1]);
+	const auto press = [&](bool on) {
+		for (const auto &s : senders) {
+			ModValue e = xyz(s[0], 11, s[1]);
+			e.set("block", ModValue::string("nordic_minecarts:detector_rail")), e.set("type", ModValue::string("nordic_minecarts:cart"));
+			e.set("ref", ModValue::string("x"));
+			t.mm.dispatch(on ? "block_entered" : "block_left", e);
+		}
+		t.run(1.5);
+	};
+	press(true);
+	CHECK_MSG(t.at(6) == "nordic_minecarts:powered_rail" && t.at(10) == "nordic_minecarts:brake_rail_off", t.at(6) + " " + t.at(10));
+	press(false);
+	CHECK_MSG(t.at(6) == "nordic_minecarts:powered_rail_off" && t.at(10) == "nordic_minecarts:brake_rail", t.at(6) + " " + t.at(10));
+	press(true);
+	const int c = t.cart(1, 1, 0);
+	CHECK(c);
+	if (!c) return;
+	t.press(1, 1);
+	ride(t, { c }, [](size_t, const SubgridPose &p) { return p.x > 38; });
+	CHECK_MSG(t.g(c).pose.z > 3, std::to_string(t.g(c).pose.z));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+}
+
 // The rail tool picks a cart up, but not one somebody sits in; a cart that is dug to pieces leaves nothing behind.
 static void test_pick_up(const char *src) {
 	Game t(src);
@@ -443,6 +475,7 @@ int main(int argc, char **argv) {
 	test_two_and_switch(src);
 	test_lift(src);
 	test_plates(src);
+	test_signals(src);
 	test_train(src);
 	test_pick_up(src);
 	std::printf("minecarts_test: %s\n", failures ? "FEIL" : "ALT OK");

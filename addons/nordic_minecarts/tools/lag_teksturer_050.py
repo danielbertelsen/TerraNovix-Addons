@@ -156,6 +156,20 @@ def tongs(path, arm, arm_light, wide):
     save(outline(im), path)
 
 
+def motor():
+    im, d = canvas((84, 88, 98, 255))
+    rect(d, (0, 0, 63.9, 63.9), (96, 101, 110), LIGHT, DARK, 3)
+    for x in (9, 55):
+        for y in (9, 55):
+            dot(d, x, y, 2.4, DARK), dot(d, x - 0.5, y - 0.5, 1.2, LIGHT)
+    rod(d, [(32, 52), (32, 34), (20, 14)], 6, STEEL, LIGHT)
+    rod(d, [(32, 34), (44, 14)], 6, YELLOW, YELLOW_L)
+    dot(d, 32, 34, 6, DARK), dot(d, 32, 34, 4.4, (255, 176, 40))
+    noise(im, 6, 7)
+    save(im, CART / "blocks" / "switch_motor.png")
+
+
+motor()
 plate("powered_rail", power(True), 1)
 plate("powered_rail_off", power(False), 1)
 plate("brake_rail", brake(True), 2)

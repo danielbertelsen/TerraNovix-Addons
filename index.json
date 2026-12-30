@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T20:09:24Z",
+  "generated": "2026-12-30T20:51:35Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -585,7 +585,7 @@
     {
       "id": "nordic_oil",
       "name": "Nordic Oil",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
       "api": "1.206",
       "requires": [],
@@ -604,16 +604,17 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 51900,
-      "url": "releases/nordic_oil/nordic_oil-0.2.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.2.1/nordic_oil-0.2.1.zip",
-      "sha256": "c1c1ce337519e80127fca96ad006361244db71319f7a0427d2ff2ebd543da2ee",
+      "size": 51935,
+      "url": "releases/nordic_oil/nordic_oil-0.3.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.3.0/nordic_oil-0.3.0.zip",
+      "sha256": "a1d3ebbc149081bcb5c798aa222646d20ef7159badb2d7db8523237d02ba2117",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
         "0.1.1",
         "0.2.0",
-        "0.2.1"
+        "0.2.1",
+        "0.3.0"
       ]
     },
     {

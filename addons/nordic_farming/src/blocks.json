@@ -1311,6 +1311,30 @@
       }
     },
     {
+      "id": "nordic_farming:harvester",
+      "shape": "cube",
+      "hardness": 1.5,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#7a7a52",
+      "textures": {
+        "all": "nordic_farming:harvester"
+      }
+    },
+    {
+      "id": "nordic_farming:sprinkler",
+      "shape": "cube",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "category": "nordic_farming:farming",
+      "sound": "stone",
+      "color": "#5a8aa0",
+      "textures": {
+        "all": "nordic_farming:sprinkler"
+      }
+    },
+    {
       "id": "nordic_farming:quern",
       "shape": "cube",
       "hardness": 2.0,
@@ -1344,6 +1368,30 @@
       "color": "#6a4a32",
       "textures": {
         "all": "nordic_farming:smokehouse"
+      }
+    },
+    {
+      "id": "nordic_farming:composter",
+      "shape": "cube",
+      "hardness": 2.0,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#5a4426",
+      "textures": {
+        "all": "nordic_farming:composter"
+      }
+    },
+    {
+      "id": "nordic_farming:loom",
+      "shape": "cube",
+      "hardness": 2.0,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#a8844a",
+      "textures": {
+        "all": "nordic_farming:loom"
       }
     }
   ]

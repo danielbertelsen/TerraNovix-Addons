@@ -162,6 +162,13 @@ func _start() -> void:
 		return _machine(hive).get("state") == "working" and not player.inventory.slots.any(func(s) -> bool: return s != null and s.id == P + "bee_swarm"), 6.0))
 	await _wait(2.0)
 	await _shot("6_bikube")
+	for extra in [["composter", "station", 12], ["loom", "station", 15], ["harvester", "harvester", 18]]:
+		var cell := Vector3i(extra[2], Y, 0)
+		_put(P + extra[0], cell)
+		await _wait(1.0)
+		await _open(cell)
+		check("vinduet til " + extra[0], _window()._shown == P + extra[1])
+		await _shot("8_" + extra[0])
 	_window().close_all()
 	player.ui_open = false
 	# Veksten (crops.json) går i motoren: hopp fram i tid, som når en natt soves bort, til rekka er moden.

@@ -28,3 +28,7 @@ Flour becomes dough by hand, and the dough is baked in a furnace.
 {recipe nordic_farming:rye_dough}
 {recipe nordic_farming:rye_bread}
 {recipe nordic_farming:lefse_dough}
+
+## Cakes and linen
+- **Cakes:** make batter from 2 wheat flour and a filling (apples and honey, berries and egg, or carrot and egg), and bake it in the furnace.
+- The **loom** weaves 3 linen thread into linen cloth.

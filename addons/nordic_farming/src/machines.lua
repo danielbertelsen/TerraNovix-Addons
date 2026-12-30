@@ -1,4 +1,4 @@
--- Kverna, kjelen og røykeovnen: maskiner som jobber videre når vinduet er lukket. Oppskriftene står i data.lua (tools/lag_data.py).
+-- Kverna, kjelen, røykeovnen, kompostbingen og vevstolen: maskiner som jobber videre når vinduet er lukket. Oppskriftene står i data.lua (tools/lag_data.py).
 local data = require("data")
 local window = require("window")
 local art = require("art")
@@ -9,11 +9,13 @@ local CAPACITY = 64
 local ANY = {
   ["#nordic_farming:raw_fish"] = { icon = "nordic_farming:herring", text = "machine.any_fish" },
   ["#nordic_farming:smoking_wood"] = { icon = "base:oak_log", text = "machine.any_wood" },
+  ["#nordic_farming:compostable"] = { icon = "nordic_farming:turnip", text = "machine.any_plant" },
 }
 local FX = {
   quern = { effect = "dust", amount = 2, rate = 1.5, size = 0.12, color = "#f0e8d0", offset = { y = 0.6 } },
   kitchen = { effect = "smoke_thin", rate = 2, color = "#e8e8e8", end_color = "#ffffff", light = { color = "#ffaa55", energy = 0.8, range = 5, flicker = 0.4 } },
   smokehouse = { effect = "smoke", rate = 2 },
+  composter = { effect = "dust", amount = 1, rate = 0.5, size = 0.1, color = "#6a5a32", offset = { y = 0.6 } },
 }
 local by_id = {}
 
@@ -28,7 +30,7 @@ local function define(name)
       for item in pairs(r.outputs) do buffers[item] = { capacity = CAPACITY, port = "out" } end
     end
   end
-  tnx.register_machine({ id = id, block = id, screen = false, buffers = buffers, update = { away = 30, wake = true }, fx = { working = FX[name] } })
+  tnx.register_machine({ id = id, block = id, screen = false, buffers = buffers, update = { away = 30, wake = true }, fx = FX[name] and { working = FX[name] } })
   local rows = { { id = "auto", text = TEXT .. "machine.auto" } }
   for _, r in ipairs(recipes) do
     local inputs = {}
@@ -84,4 +86,4 @@ local function define(name)
   window.define(id, { window = "station", width = 860, render = render, action = action })
 end
 
-for _, name in ipairs({ "quern", "kitchen", "smokehouse" }) do define(name) end
+for _, name in ipairs({ "quern", "kitchen", "smokehouse", "composter", "loom" }) do define(name) end

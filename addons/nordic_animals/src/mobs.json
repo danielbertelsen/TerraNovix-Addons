@@ -2079,7 +2079,11 @@
           "range": 12,
           "to": "away",
           "remember": 120,
-          "keep_away": 14
+          "keep_away": 14,
+          "sneak_food": [
+            "base:wheat",
+            "base:apple"
+          ]
         },
         {
           "do": "herd",
@@ -7883,7 +7887,11 @@
           "range": 12,
           "to": "away",
           "remember": 120,
-          "keep_away": 14
+          "keep_away": 14,
+          "sneak_food": [
+            "base:wheat",
+            "base:apple"
+          ]
         },
         {
           "do": "herd",

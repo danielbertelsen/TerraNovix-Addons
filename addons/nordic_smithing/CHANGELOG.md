@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.17.0
+- **Utstyr av det fiendene slipper** (punkt 777, bare når Nordic Enemies er på): verktøy og sverd av draugjern (litt bedre enn stål, sverdet slår hardere) og rustning av trollskinn og stålbarrer (18 rustning mot 14 for stål). Lages på verktøybenken og rustningsbenken, og repareres på reparasjonsbenken med samme råvare.
+
 ## 0.16.6
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

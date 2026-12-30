@@ -3,6 +3,7 @@
 -- again from the village the next time; only deaths are kept (tnx.data).
 local P = "nordic_villages:"
 local trade = require("trade")
+local raid = require("raid")
 
 local NEAR, FAR = 72, 104   -- blocks from a player: made within, taken away outside
 local PER_VILLAGE, IN_WORLD = 24, 56
@@ -55,7 +56,7 @@ local function people(v, key)
         local id = key .. "_" .. pi .. "_" .. m.name
         local w = by[id]
         if not w then
-          w = { id = P .. id, key = id, job = job, square = { x = v.x + 0.5, y = v.y, z = v.z + 0.5 } }
+          w = { id = P .. id, key = id, job = job, village = string.format("%d,%d", v.x, v.z), square = { x = v.x + 0.5, y = v.y, z = v.z + 0.5 } }
           by[id], out[#out + 1] = w, w
         end
         w[m.type] = middle(m)
@@ -71,6 +72,10 @@ end
 
 -- Where they should be now: a state, and a place to be at or to stroll round.
 local function plan(w, hour, day)
+  if raid.on(w.village) then
+    if w.job == "guard" then return "stroll", nil, w.square end
+    return "hide", w.home
+  end
   local slot = hash(w.key .. day .. math.floor(hour * 2)) % 6 -- another choice every half hour of the game
   if w.job == "guard" then -- awake at night
     if hour >= 7 and hour < 14 then return "sleep" end
@@ -104,9 +109,12 @@ local function say(id, key, name, player)
   end
 end
 
-local function greeting(id, job)
+local function greeting(id, w)
+  local job, today = w.job, tnx.calendar.get().day
+  if raid.on(w.village) then return "mod.nordic_villages.raid.talk" end
+  if raid.thanks(w.village, today) then return "mod.nordic_villages.raid.thanks" end
   if trade.has(job) then return "mod.nordic_villages.talk." .. job end
-  return "mod.nordic_villages.talk." .. job .. "_" .. hash(id .. tnx.calendar.get().day) % 3
+  return "mod.nordic_villages.talk." .. job .. "_" .. hash(id .. today) % 3
 end
 
 local function asleep(l) return l.state == "asleep" or l.state == "in_bed" or l.state == "turning" end
@@ -120,7 +128,7 @@ local function greet(id, l, n, players)
   l.quiet = math.max((l.quiet or 0) - 1, 0)
   if near and not l.near and l.quiet == 0 and not asleep(l) then
     l.quiet = QUIET
-    say(id, greeting(id, l.who.job), l.name)
+    say(id, greeting(id, l.who), l.name)
   end
   l.near = near
 end
@@ -137,6 +145,8 @@ local function step(id, l, hour, day, players)
   end
   greet(id, l, n, players)
   local state, at, around = plan(w, hour, day)
+  if state == "hide" and asleep(l) then return end -- in bed is indoors
+  if w.job == "guard" and raid.on(w.village) then raid.fight(id, w.village, n) end
   if state == "sleep" and not w.bed then state, around = "stroll", w.home end
   if state ~= "sleep" and (l.state == "asleep" or l.state == "in_bed" or l.state == "turning") then
     tnx.mobs.stop_clip(n.uid)
@@ -214,6 +224,7 @@ local function tick()
     for _, p in ipairs(players) do best = math.min(best, (p.x - at.x) ^ 2 + (p.z - at.z) ^ 2) end
     return best ^ 0.5
   end
+  raid.look(now.day)
   for id, l in pairs(live) do
     if nearest(l.who.home) > FAR then
       tnx.npcs.remove(id)
@@ -258,7 +269,7 @@ tnx.on("npc_used", function(e)
   tnx.memory.remember("npc:" .. e.id, STILL, true, 8)
   tnx.mobs.play_clip(e.uid, "wave")
   local job = l.who.job
-  local key = greeting(e.id, job)
+  local key = greeting(e.id, l.who)
   l.quiet = QUIET
   say(e.id, key, l.name, not trade.has(job) and e.player or nil)
   if trade.has(job) then trade.open(e.player, e.id, l.name, job, key) end

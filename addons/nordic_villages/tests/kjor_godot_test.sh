@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Kjører nv_spill_test.gd i det ekte spillet (bygd game/bin og importert prosjekt: tools/godot_oppsett.sh i TerraNovix).
 #   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+#   TEST=nv_raid_test.gd ADDONS=nordic_enemies  røverangrepet
 #   ADDONS=nordic_farming,nordic_depths  andre addons fra repoet som skal være med
 # Bruker sin egen datamappe, så verdener og innstillinger på maskinen røres ikke.
 set -euo pipefail
@@ -22,6 +23,6 @@ if [ -n "${2:-}" ]; then
   EXTRA+=(--bilder "$(cd "$2" && pwd)")
 fi
 LOG="${LOG:-$XDG_DATA_HOME/logg.txt}"
-timeout "${TID:-600}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nv_spill_test.gd" -- --intern-server --innstillingsfil user://nv.cfg "${EXTRA[@]}" 2>&1 |
-  tee "$LOG" | grep -E "^  (ok|FEIL|  |[a-zæøå])|ALT OK|FEIL$|\[mod nordic_v|SCRIPT ERROR|som ikke finnes" || true
+timeout "${TID:-600}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/${TEST:-nv_spill_test.gd}" -- --intern-server --innstillingsfil user://nv.cfg "${EXTRA[@]}" 2>&1 |
+  tee "$LOG" | grep -E "^  (ok|FEIL|  |[a-zæøå])|ALT OK|FEIL$|\[mod nordic_v|\[mod nordic_e|SCRIPT ERROR|som ikke finnes" || true
 ! grep -qE "FEIL|SCRIPT ERROR|som ikke finnes|nordic_villages.*unknown" "$LOG" && grep -q "ALT OK" "$LOG"

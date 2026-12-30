@@ -80,6 +80,11 @@
           "guard_1": "From the tower I can see the road both ways.",
           "guard_2": "Stay near the light when it gets dark."
         },
+        "raid": {
+          "thanks": "There you are! Thank you for stopping the robbers. We will not forget it.",
+          "talk": "Robbers! Get inside!",
+          "paid": "The village is safe again. You are given {n} copper ingots as thanks."
+        },
         "trade": {
           "sells": "Buy",
           "buys": "Sell",

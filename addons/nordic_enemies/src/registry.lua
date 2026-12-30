@@ -12,6 +12,8 @@ tnx.register_extension_point({ id = P .. "horde", description = "An enemy that c
   fields = { mob = "string", from_day = "number?", weight = "number?", damage = "number?", range = "number?", cooldown = "number?" } })
 tnx.register_extension_point({ id = P .. "hordes", description = "Turns the hordes on (world option hordes = auto): days between two hordes",
   fields = { every = "number" } })
+tnx.register_extension_point({ id = P .. "raid", description = "A village the robbers can raid: the structure in its middle, and how the ids of its NPCs start",
+  fields = { structure = "string", people = "string" } })
 
 local function list(point)
   local out = {}
@@ -22,6 +24,7 @@ end
 R.places = function() return list("place") end
 R.wild = function() return list("wild") end
 R.horde = function() return list("horde") end
+R.raid = function() return list("raid") end
 
 -- The days between hordes, or nil = no hordes. The world option wins; `auto` is off until an addon turns them on.
 function R.every()

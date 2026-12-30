@@ -13,3 +13,7 @@ Each has a job and a daily rhythm: work, the square at midday and in the evening
 2. Buy or sell in the window.
 
 You pay with copper ingots, and get copper ingots when you sell.
+
+## Robbers
+
+With Nordic Enemies, robbers can raid the village early in the night. The people run home and the guards fight. Help them, and you are paid copper ingots for each robber you bring down.

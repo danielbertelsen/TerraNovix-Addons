@@ -1,7 +1,7 @@
 -- Sal og tøyler: eieren setter en sal på en tam villrein, hjort eller elg (høyreklikk med salen) og rir den med tøylene i hånden.
 -- Alt er vanlig API: mob_used, seats.sit (drive) og key_pressed. Salen lagres på dyret (mobs.set_data).
 -- Høyden på ryggen, der rytteren står (uten den havner rytteren oppå hodet).
-local rideable = { ["nordic_animals:reindeer"] = 1.09, ["nordic_animals:red_deer"] = 1.07, ["base:moose"] = 1.73 }
+local rideable = { ["nordic_animals:reindeer"] = 1.03, ["nordic_animals:red_deer"] = 1.17, ["base:moose"] = 1.73 }
 local saddle, reins = "nordic_animals:saddle", "nordic_animals:reins"
 
 local function say(player, key) pcall(tnx.players.message, player, key, {}) end

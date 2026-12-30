@@ -44,9 +44,9 @@ def mobs():
     return [
         mob("boar", 18, (0.8, 1.0), 1.6, 4.6, hunter(18, 4, 1.4, 1.4, 7) + wander([3, 8], 8), meat(2, 4),
             {"biomes": ["#forest", "#grassland", "#swamp"], "group": [1, 3], "weight": 0.6}, "badger"),
-        mob("wolverine", 20, (0.7, 0.8), 1.7, 4.4, hunter(20, 4, 1.3, 1.0, 11, ("player", "base:sheep", "nordic_animals:hare")) + wander([2, 6], 12),
+        mob("wolverine", 20, (0.7, 0.8), 1.7, 4.4, hunter(20, 4, 1.3, 1.0, 11, ("player", "base:sheep", "nordic_animals:hare", "nordic_animals:winter_hare")) + wander([2, 6], 12),
             meat(1, 2), {"biomes": ["#mountain", "#cold", "base:tundra"], "group": [1, 1], "weight": 0.6}, "badger"),
-        mob("lynx", 18, (0.7, 1.0), 1.8, 5.4, hunter(18, 5, 1.4, 1.3, 14, ("player", "base:sheep", "base:chicken", "nordic_animals:hare", "nordic_animals:red_deer")) + wander([4, 10], 14),
+        mob("lynx", 18, (0.7, 1.0), 1.8, 5.4, hunter(18, 5, 1.4, 1.3, 14, ("player", "base:sheep", "base:chicken", "nordic_animals:hare", "nordic_animals:winter_hare", "nordic_animals:red_deer")) + wander([4, 10], 14),
             meat(1, 2), {"biomes": ["#forest"], "group": [1, 1], "weight": 0.6, "time": "night"}),
         mob("muskox", 40, (1.2, 1.6), 1.2, 4.8, hunter(40, 7, 1.8, 2.0, 6) + [{"do": "herd", "radius": 14, "spread": 4}] + wander([5, 14], 6),
             [drop("raw_meat", 4, 6), drop("leather", 2, 3), drop("wool", 2, 4)],

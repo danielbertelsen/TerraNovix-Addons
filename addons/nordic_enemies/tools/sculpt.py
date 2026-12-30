@@ -1,5 +1,6 @@
 """Shapes, joints and clips to .glb. A shape is a tube through rings (x, y, z, width, height), so bodies, limbs, horns and tufts are
-all made the same way. The figure is one mesh on a skeleton with one material: one draw call, however many joints it has.
+all made the same way. The figure is one mesh on a skeleton with one material: one draw call, however many joints it has. Only the
+kind "wool" gets a texture of its own (number 2), so the game can change it when the animal is shorn.
 x right, y up, -z forward, 1 unit = 1 block. Rotations in degrees round x, y, z; positive x lifts a head and swings a leg forward.
 Feet are placed, not swung: a pose may give "feet", and the hip and knee are worked out from where the foot is (see `solve`)."""
 import io, json, math, random, struct
@@ -191,17 +192,17 @@ class Model:
         self.clips.append((name, seconds, fn, keys))
 
     # --- the texture -------------------------------------------------------------------------------------------------------------
-    def atlas(self):
-        cols = max(1, math.ceil(math.sqrt(len(self.tiles))))
+    def atlas(self, tiles):
+        cols = max(1, math.ceil(math.sqrt(len(tiles))))
         size = 1
         while size < cols * TILE:
             size *= 2
         img = Image.new("RGB", (size, size))
         px = img.load()
-        for n, (color, kind) in enumerate(self.tiles):
+        for n, (color, kind) in enumerate(tiles):
             rng = random.Random("%s%s" % (color, kind))
             base = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
-            shade = [[rng.uniform(-1, 1) * {"fur": 0.05, "skin": 0.035, "stone": 0.07, "cloth": 0.05, "horn": 0.05, "scale": 0.04, "glow": 0}[kind] for _ in range(TILE)] for _ in range(TILE)]
+            shade = [[rng.uniform(-1, 1) * {"fur": 0.05, "skin": 0.035, "stone": 0.07, "cloth": 0.05, "horn": 0.05, "scale": 0.04, "wool": 0.03, "glow": 0}[kind] for _ in range(TILE)] for _ in range(TILE)]
             def mark(x, y, v):
                 shade[y % TILE][x % TILE] += v
             if kind == "fur":
@@ -230,6 +231,14 @@ class Model:
                     x, y = rng.randrange(TILE), rng.randrange(TILE)
                     for i in range(rng.randint(8, 24)):
                         mark(x, y + i, -0.12)
+            elif kind == "wool":  # round curls, dark between them
+                for _ in range(80):
+                    x, y, r = rng.randrange(TILE), rng.randrange(TILE), rng.choice((3, 4, 4, 5))
+                    for a in range(-r, r + 1):
+                        for b in range(-r, r + 1):
+                            d = math.hypot(a, b) / r
+                            if d <= 1:
+                                shade[(y + b) % TILE][(x + a) % TILE] = 0.07 - 0.2 * d ** 3 - 0.03 * (a + b) / r
             elif kind == "horn":
                 for y in range(TILE):
                     v = 0.08 * math.sin(y * 1.3)
@@ -248,7 +257,9 @@ class Model:
     # --- the file ----------------------------------------------------------------------------------------------------------------
     def save(self, path):
         self.cull()
-        img, cols, size = self.atlas()
+        parts = [p for p in ([t for t in self.tiles if t[1] != "wool"], [t for t in self.tiles if t[1] == "wool"]) if p]
+        maps = [self.atlas(p) for p in parts]
+        self.faces.sort(key=lambda f: self.tiles[f[3]][1] == "wool")
         data, views, accs = bytearray(), [], []
 
         def put(raw):
@@ -272,9 +283,10 @@ class Model:
             return {"index": len(images) - 1}
 
         names, images = list(self.joints), []
-        pos, nor, uv, bones, weights, idx = [], [], [], [], [], []
+        pos, nor, uv, bones, weights, runs = [], [], [], [], [], [[] for _ in parts]
         for joint, pts, n, t, bend in self.faces:
-            first = len(pos)
+            first, part = len(pos), next(i for i, p in enumerate(parts) if self.tiles[t] in p)
+            t, (_, cols, size) = parts[part].index(self.tiles[t]), maps[part]
             e = unit(sub(pts[1], pts[0]))
             f = cross(n, e)
             flat = [(dot(sub(p, pts[0]), e) * PX, dot(sub(p, pts[0]), f) * PX) for p in pts]
@@ -293,10 +305,10 @@ class Model:
                     k = round(255 * k * k * (3 - 2 * k))
                 bones.append((names.index(joint), names.index(bend[0]) if k else 0, 0, 0)), weights.append((255 - k, k, 0, 0))
             for i in range(1, len(pts) - 1):
-                idx += [first, first + i, first + i + 1]
-        prim = {"attributes": {"POSITION": acc(pos, "<3f", "VEC3", lim=True), "NORMAL": acc(nor, "<3f", "VEC3"), "TEXCOORD_0": acc(uv, "<2f", "VEC2"),
-                               "JOINTS_0": acc(bones, "<4B", "VEC4", 5121), "WEIGHTS_0": acc(weights, "<4B", "VEC4", 5121, normalized=True)},
-                "indices": acc(idx, "<H", "SCALAR", 5123), "material": 0}
+                runs[part] += [first, first + i, first + i + 1]
+        shape = {"POSITION": acc(pos, "<3f", "VEC3", lim=True), "NORMAL": acc(nor, "<3f", "VEC3"), "TEXCOORD_0": acc(uv, "<2f", "VEC2"),
+                 "JOINTS_0": acc(bones, "<4B", "VEC4", 5121), "WEIGHTS_0": acc(weights, "<4B", "VEC4", 5121, normalized=True)}
+        prims = [{"attributes": shape, "indices": acc(idx, "<H", "SCALAR", 5123), "material": i} for i, idx in enumerate(runs)]
         nodes = []
         for name in names:
             parent, at = self.joints[name]
@@ -324,16 +336,19 @@ class Model:
                 sa.append({"input": time, "output": acc([add(self.joints["Body"][1], mul(p.get("at", REST), self.k)) for p in poses], "<3f", "VEC3")})
                 ch.append({"sampler": len(sa) - 1, "target": {"node": 0, "path": "translation"}})
             anims.append({"name": cname, "channels": ch, "samplers": sa})
-        mat = {"name": self.name, "pbrMetallicRoughness": {"baseColorTexture": picture(img), "metallicFactor": 0, "roughnessFactor": 0.95}}
-        if any(kind == "glow" for _, kind in self.tiles):
-            dark = Image.new("RGB", img.size)
-            for n, (_, kind) in enumerate(self.tiles):
-                if kind == "glow":
-                    box = (n % cols * TILE, n // cols * TILE, (n % cols + 1) * TILE, (n // cols + 1) * TILE)
-                    dark.paste(img.crop(box), box[:2])
-            mat.update({"emissiveTexture": picture(dark), "emissiveFactor": [1, 1, 1]})
+        mats = []
+        for part, (img, cols, _) in zip(parts, maps):
+            mat = {"name": self.name, "pbrMetallicRoughness": {"baseColorTexture": picture(img), "metallicFactor": 0, "roughnessFactor": 0.95}}
+            if any(kind == "glow" for _, kind in part):
+                dark = Image.new("RGB", img.size)
+                for n, (_, kind) in enumerate(part):
+                    if kind == "glow":
+                        box = (n % cols * TILE, n // cols * TILE, (n % cols + 1) * TILE, (n // cols + 1) * TILE)
+                        dark.paste(img.crop(box), box[:2])
+                mat.update({"emissiveTexture": picture(dark), "emissiveFactor": [1, 1, 1]})
+            mats.append(mat)
         doc = {"asset": {"version": "2.0", "generator": "TerraNovix sculpt.py"}, "scene": 0, "scenes": [{"nodes": [len(nodes) - 1]}], "nodes": nodes,
-               "meshes": [{"primitives": [prim]}], "skins": [skin], "materials": [mat], "accessors": accs, "bufferViews": views,
+               "meshes": [{"primitives": prims}], "skins": [skin], "materials": mats, "accessors": accs, "bufferViews": views,
                "buffers": [{"byteLength": len(data)}], "images": images, "textures": [{"source": i, "sampler": 0} for i in range(len(images))],
                "samplers": [{"magFilter": 9728, "minFilter": 9987}], "animations": anims}
         js = json.dumps(doc, separators=(",", ":")).encode()
@@ -341,4 +356,4 @@ class Model:
         body = struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(data), 0x004E4942) + bytes(data)
         with open(path, "wb") as f:
             f.write(struct.pack("<III", 0x46546C67, 2, 12 + len(body)) + body)
-        return len(idx) // 3
+        return sum(map(len, runs)) // 3

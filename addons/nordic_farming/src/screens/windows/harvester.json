@@ -1,0 +1,50 @@
+{
+  "format": 2,
+  "root": {
+    "type": "vbox",
+    "gap": 10,
+    "children": [
+      {
+        "type": "hbox",
+        "gap": 10,
+        "children": [
+          {
+            "type": "part",
+            "part": "title",
+            "expand": "h"
+          },
+          {
+            "type": "part",
+            "part": "close"
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "color": "accent:0.35",
+        "thickness": 2
+      },
+      {
+        "type": "widget",
+        "widget": "hint",
+        "wrap": true
+      },
+      {
+        "type": "widget",
+        "widget": "lab_out"
+      },
+      {
+        "type": "widget",
+        "widget": "output"
+      },
+      {
+        "type": "widget",
+        "widget": "lab_bag"
+      },
+      {
+        "type": "widget",
+        "widget": "bag"
+      }
+    ]
+  }
+}

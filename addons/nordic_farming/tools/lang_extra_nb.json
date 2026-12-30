@@ -32,5 +32,8 @@
   "nordic_farming.hive.combs": "Vokskaker",
   "nordic_farming.hive.no_swarm": "Du har ingen bisverm.",
   "nordic_farming.hive.moved_in": "Bisvermen flyttet inn.",
-  "nordic_farming.swarm_found": "Du fant en bisverm! Sett den i en bikube."
+  "nordic_farming.swarm_found": "Du fant en bisverm! Sett den i en bikube.",
+  "nordic_farming.machine.any_plant": "Frø, avlinger, epler, bær og løv kan brukes.",
+  "nordic_farming.harvester.hint": "Høster modne vekster inntil 4 blokker unna og sår på nytt. Rør kan hente ut avlingen.",
+  "nordic_farming.harvester.store": "Avling"
 }

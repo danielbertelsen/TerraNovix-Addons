@@ -83,6 +83,25 @@ function draw.smokehouse(s, percent, on)
   end
 end
 
+function draw.composter(s, percent, on)
+  for i = 0, 4 do s.rect(176, 50 + i * 18, 148, 14, "#6a4a32", "#3e2a1a") end
+  s.rect(184, 36, 132, 16, "#3a4a22")
+  for i = 0, 6 do s.circle(194 + i * 19, 40 + (i * 5 + (on and percent or 0)) % 9, 6, i % 2 == 0 and "#6fa84a" or "#8a6a3a") end
+  -- mørk mold som vokser nedenfra
+  if on then s.rect(186, 138 - percent * 0.8, 128, percent * 0.8, "#2a1e12c0") end
+end
+
+function draw.loom(s, percent, on)
+  s.rect(170, 10, 10, 132, "#a8784a", "#5a3a20")
+  s.rect(320, 10, 10, 132, "#a8784a", "#5a3a20")
+  s.rect(170, 10, 160, 10, "#8a6230")
+  for i = 0, 12 do s.line({ 188 + i * 10, 20, 188 + i * 10, 128 }, "#d8d0b0", 1) end
+  local cloth = on and percent or 0
+  if cloth > 0 then s.rect(186, 128 - cloth * 0.9, 128, cloth * 0.9, "#e8e0c4", "#c8bc96") end
+  s.rect(182 + (on and percent * 5 % 100 or 0), 124 - cloth * 0.9, 30, 7, "#5a3a20")
+  s.rect(176, 128, 148, 10, "#8a6230")
+end
+
 -- Framdriften som en stolpe nederst.
 function M.draw(name, percent, on)
   local s = sheet("art", W, H + 14)

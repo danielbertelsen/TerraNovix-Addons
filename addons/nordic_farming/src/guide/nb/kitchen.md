@@ -28,3 +28,7 @@ Mel blir til deig for hånd, og deigen stekes i ovnen.
 {recipe nordic_farming:rye_dough}
 {recipe nordic_farming:rye_bread}
 {recipe nordic_farming:lefse_dough}
+
+## Kaker og linduk
+- **Kaker:** lag kakerøre av 2 hvetemel og fyll (epler og honning, bær og egg, eller gulrot og egg), og stek den i ovnen.
+- **Vevstolen** vever 3 lintråd til linduk.

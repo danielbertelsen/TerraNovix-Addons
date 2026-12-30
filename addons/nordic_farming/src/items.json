@@ -643,6 +643,65 @@
       "stack": 64,
       "food": 8,
       "color": "#a8642a"
+    },
+    {
+      "id": "nordic_farming:compost",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:compost",
+      "stack": 64,
+      "color": "#4a3a22"
+    },
+    {
+      "id": "nordic_farming:linen_cloth",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:linen_cloth",
+      "stack": 64,
+      "color": "#e8e0c4"
+    },
+    {
+      "id": "nordic_farming:apple_cake_batter",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:apple_cake_batter",
+      "stack": 64,
+      "color": "#e8d0a0"
+    },
+    {
+      "id": "nordic_farming:apple_cake",
+      "category": "food",
+      "texture": "nordic_farming:apple_cake",
+      "stack": 64,
+      "food": 9,
+      "color": "#d89a48"
+    },
+    {
+      "id": "nordic_farming:berry_cake_batter",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:berry_cake_batter",
+      "stack": 64,
+      "color": "#e8d0a0"
+    },
+    {
+      "id": "nordic_farming:berry_cake",
+      "category": "food",
+      "texture": "nordic_farming:berry_cake",
+      "stack": 64,
+      "food": 9,
+      "color": "#a8405a"
+    },
+    {
+      "id": "nordic_farming:carrot_cake_batter",
+      "category": "nordic_farming:farming",
+      "texture": "nordic_farming:carrot_cake_batter",
+      "stack": 64,
+      "color": "#e8d0a0"
+    },
+    {
+      "id": "nordic_farming:carrot_cake",
+      "category": "food",
+      "texture": "nordic_farming:carrot_cake",
+      "stack": 64,
+      "food": 9,
+      "color": "#d8742a"
     }
   ],
   "tool_types": {

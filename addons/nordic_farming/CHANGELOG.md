@@ -1,5 +1,13 @@
 # Nordic Farming: endringer
 
+## 0.5.0
+- **Pollinering:** høster du (eller innhøsteren) en moden plante inntil 6 blokker fra en bikube med sverm, gir halvparten av plantene én ekstra.
+- **Kompostbinge:** 4 frø, avlinger, epler, bær eller løv blir 1 kompost. Høyreklikk på en umoden plante gir ett trinn med en gang.
+- **Vevstol:** 3 lintråd blir 1 linduk (brukes i innhøsteren og vanningsanlegget).
+- **Kaker:** eplekake, bærkake og gulrotkake (mat 9).
+- **Innhøster:** høster modne vekster (også hvete) inntil 4 blokker unna, sår på nytt og lagrer avlingen. Rør kan hente den ut.
+- **Vanningsanlegg:** med vann inntil seg får plantene inntil 4 blokker unna omtrent halvannen gang så rask vekst. Står om vinteren.
+
 ## 0.4.1
 - **Veksten går i motoren (punkt 815 i core):** de 13 vekstene er data (`crops.json`), og Lua kjører ikke lenger for hver plante. Samme tider, jord, regn og vinter som før. Etter lang tid borte kan en plante ha vokst flere trinn, og regn teller bare for tiden mens stedet er lastet. Krever core med `crops`.
 

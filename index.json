@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T18:35:13Z",
+  "generated": "2026-12-30T18:35:50Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -375,8 +375,8 @@
     {
       "id": "nordic_enemies",
       "name": "Nordic Enemies",
-      "version": "0.4.0",
-      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the water, and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
+      "version": "0.5.0",
+      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the sea, the nøkk in the lakes, a werewolf at full moon, the haugbonde in his grave (with Nordic Depths), and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
       "api": "1.213",
       "requires": [
         "mob_attack",
@@ -384,7 +384,11 @@
         "damage_effects",
         "mob_models",
         "structure_find",
-        "world_scan"
+        "world_scan",
+        "modify_mob",
+        "moon_phases",
+        "loot_tables",
+        "player_movement"
       ],
       "depends": [
         "base"
@@ -399,19 +403,21 @@
         "mobs.control",
         "players.affect",
         "players.items",
+        "players.move",
         "events.cancel",
         "data.store"
       ],
-      "size": 119400,
-      "url": "releases/nordic_enemies/nordic_enemies-0.4.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.4.0/nordic_enemies-0.4.0.zip",
-      "sha256": "0134d2470f01a799099177292085178fde28d373767c976dc6399aee89736d55",
+      "size": 1221058,
+      "url": "releases/nordic_enemies/nordic_enemies-0.5.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.5.0/nordic_enemies-0.5.0.zip",
+      "sha256": "a9b092323ec08beee9582026b3c70fd9bd9329d30337e2c894f78af592b1ce3d",
       "validated_api": "1.265",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.5.0"
       ]
     },
     {

@@ -30,7 +30,13 @@ check("ulven jakter i flokk og velger unge og svake", w["pack"] > 0 and w["prefe
 check("elg krever tre ulver", w["min_pack"] == {"base:moose": 3})
 check("ulv og rev blir mette etter et drap", w["sated"] > 0 and beh("fox", "hunt")["sated"] > 0)
 check("valper og revunger jakter ikke", mobs["wolf"]["life"]["off_young"] == ["hunt"] and mobs["fox"]["life"]["off_young"] == ["hunt"])
-check("geit, rein, hund og katt kan temmes", all(mobs[n]["life"].get("tame") for n in ("goat", "reindeer", "dog", "cat")))
+check("geit, rein, hjort, hund og katt kan temmes", all(mobs[n]["life"].get("tame") for n in ("goat", "reindeer", "red_deer", "dog", "cat")))
+s = mobs["sleeping_bear"]
+check("den sovende bjørnen dukker aldri opp av seg selv og gjør ingenting", "habitat" not in s and not s["behaviors"])
+import re
+winter = [int(n) for n in re.findall(r'\["(\d+)"\]', (root / "seasons.lua").read_text(encoding="utf-8"))]
+brown = [i for i, q in enumerate(mobs["hare"]["parts"], 1) if q["color"] in ("#6f6256", "#9a8a74", "#a89783", "#bdaf98")]
+check("vinterpelsen farger alle de brune boksene på haren (høyst 32)", winter == brown and len(winter) <= 32)
 check("alle landdyr med unger har life og herd", all("life" in mobs[n] and beh(n, "herd") for n in
       ("fox", "hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear")))
 items = {i["id"]: i for i in json.loads((root / "items.json").read_text(encoding="utf-8"))["items"]}

@@ -1,6 +1,7 @@
--- Sal og tøyler: eieren setter en sal på en tam villrein (høyreklikk med salen) og rir den med tøylene i hånden.
+-- Sal og tøyler: eieren setter en sal på en tam villrein, hjort eller elg (høyreklikk med salen) og rir den med tøylene i hånden.
 -- Alt er vanlig API: mob_used, seats.sit (drive) og key_pressed. Salen lagres på dyret (mobs.set_data).
-local rideable = { ["nordic_animals:reindeer"] = true }
+-- Høyden på ryggen, der rytteren står (uten den havner rytteren oppå hodet).
+local rideable = { ["nordic_animals:reindeer"] = 1.09, ["nordic_animals:red_deer"] = 1.07, ["base:moose"] = 1.73 }
 local saddle, reins = "nordic_animals:saddle", "nordic_animals:reins"
 
 local function say(player, key) pcall(tnx.players.message, player, key, {}) end
@@ -30,11 +31,11 @@ tnx.on("mob_used", function(e)
     elseif not saddled then
         say(e.player, "mod.nordic_animals.not_saddled")
     else
-        tnx.seats.sit("player:" .. e.player, "mob:" .. e.uid, { tag = "nordic_animals", drive = true })
+        tnx.seats.sit("player:" .. e.player, "mob:" .. e.uid, { tag = "nordic_animals", drive = true, offset = { 0, rideable[e.id] * (e.scale or 1), 0 } })
     end
 end)
 
--- Motoren styrer reinen selv fra tastene og blikket (drive, API 1.186): fram dit rytteren ser, til siden, løp med sprint.
+-- Motoren styrer dyret selv fra tastene og blikket (drive, API 1.186): fram dit rytteren ser, til siden, løp med sprint.
 -- Y (kan endres under Kontroller) får dyret til å grynte. H er spisetasten i core.
 tnx.register_key({ id = "grunt", key = "Y", text = "mod.nordic_animals.key_grunt" })
 tnx.on("key_pressed", function(e)

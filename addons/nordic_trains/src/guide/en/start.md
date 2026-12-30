@@ -5,10 +5,10 @@ order: 10
 ---
 You need a piece of track, a wagon frame, a drive bogie, a driver's seat and fuel.
 
-1. **Make rails** and a **track layer**.
+1. **Make rails** and **track tongs**.
 {recipe nordic_trains:track}
 {recipe nordic_trains:track_layer}
-2. **Lay the track.** Hold the track layer, press {key:place} where the track should start, aim where it should end, and press {key:place} again. More under [Track and switches](track).
+2. **Lay the track.** Hold the track tongs, press {key:place} where the track should start, aim where it should end, and press {key:place} again. More under [Track and switches](track).
 3. **Make a wagon frame.** Start with the short one, 7 blocks. The track must be at least that long.
 {recipe nordic_trains:frame_7}
 4. **Put the wagon down.** Hold the frame and press {key:place} right next to the track. The nose points where you are looking.
@@ -21,4 +21,4 @@ You need a piece of track, a wagon frame, a drive bogie, a driver's seat and fue
 8. **Drive.** Press {key:place} on the driver's seat. {key:move_forward} gives more throttle, {key:move_back} less, {key:jump} brakes and {key:sneak} stands up.
 
 ## Good to have
-To pick up track with the track layer, sneak ({key:sneak}) and press {key:place} on it. The same picks up empty wagons.
+To pick up track with the track tongs, sneak ({key:sneak}) and press {key:place} on it. The same picks up empty wagons.

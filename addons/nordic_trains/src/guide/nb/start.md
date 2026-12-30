@@ -5,10 +5,10 @@ order: 10
 ---
 Du trenger et stykke spor, et understell, en drivboggi, et førersete og brensel.
 
-1. **Lag skinner** og en **skinnelegger**.
+1. **Lag skinner** og en **skinnetang for tog**.
 {recipe nordic_trains:track}
 {recipe nordic_trains:track_layer}
-2. **Legg sporet.** Hold skinneleggeren, trykk {key:place} der sporet skal starte, sikt dit det skal ende, og trykk {key:place} igjen. Mer om dette under [Spor og sporveksler](track).
+2. **Legg sporet.** Hold skinnetanga, trykk {key:place} der sporet skal starte, sikt dit det skal ende, og trykk {key:place} igjen. Mer om dette under [Spor og sporveksler](track).
 3. **Lag et understell.** Start gjerne med det korte, 7 blokker. Sporet må være minst like langt.
 {recipe nordic_trains:frame_7}
 4. **Sett ned vogna.** Hold understellet og trykk {key:place} rett ved sporet. Nesa peker dit du ser.
@@ -21,4 +21,4 @@ Du trenger et stykke spor, et understell, en drivboggi, et førersete og brensel
 8. **Kjør.** Trykk {key:place} på førersetet. {key:move_forward} gir mer pådrag, {key:move_back} mindre, {key:jump} bremser og {key:sneak} reiser deg.
 
 ## Nyttig å ha
-Spor tar du opp med skinneleggeren: snik ({key:sneak}) og trykk {key:place} på sporet. Slik tar du også opp tomme vogner.
+Spor tar du opp med skinnetanga: snik ({key:sneak}) og trykk {key:place} på sporet. Slik tar du også opp tomme vogner.

@@ -3,6 +3,7 @@
 # Trenger bygd game/bin og importert prosjekt (tools/godot_oppsett.sh i TerraNovix).
 #   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
 #   BIOMES=1 TEST=nc_biomes_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   alle byggene finnes med Nordic Biomes (og uten BIOMES)
+#   FARMING=1 TEST=nc_farm_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   bonden med Nordic Farming (og uten FARMING); nc_colony_test.gd prøver maten
 #   TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   kolonien: rådhus, senger, innflytting, natt
 # Bruker sin egen hjemmemappe, så verdener, innstillinger og strukturer på maskinen røres ikke.
 set -euo pipefail
@@ -19,13 +20,15 @@ MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"
 for id in nordic_villages nordic_building_blocks nordic_colonies; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
 if [ "${BIOMES:-}" = 1 ]; then cp -r "$HERE/../../nordic_biomes/src" "$MODS/nordic_biomes"; fi
+if [ "${FARMING:-}" = 1 ]; then cp -r "$HERE/../../nordic_farming/src" "$MODS/nordic_farming"; fi
 cp -r "$HERE/nc_hook" "$MODS/nc_hook" # bare for kolonitesten: gjør innbyggerne sultne eller kalde
 RUN=("$GODOT" --headless)
 EXTRA=()
+if [ "${FARMING:-}" = 1 ]; then EXTRA=(--farming); fi
 if [ -n "${2:-}" ]; then
   mkdir -p "$2"
   RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver vulkan)
-  EXTRA=(--bilder "$(cd "$2" && pwd)")
+  EXTRA+=(--bilder "$(cd "$2" && pwd)")
 fi
 LOG="${LOG:-$HOME/logg.txt}"
 # En skriptfeil stopper testskriptet, men spillet går videre til tidsgrensa: stopp det med en gang, så testen feiler straks.

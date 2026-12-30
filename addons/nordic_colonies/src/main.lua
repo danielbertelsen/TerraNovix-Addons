@@ -12,7 +12,7 @@ tnx.register_extension_point({ id = "nordic_colonies:workplace", description = "
 tnx.register_extension_point({ id = "nordic_colonies:building", description = "A building in levels: the structures of its levels, lowest first",
   fields = { levels = "table", name_key = "string?", front = "number?" } })
 tnx.register_extension_point({ id = "nordic_colonies:food", description = "An item citizens eat, and how much it fills (0 to 100)",
-  fields = { item = "string", food = "number" } })
+  fields = { item = "string", food = "number", leftover = "string?" } })
 
 -- The buildings (structures.lua is made by tools/pack.py). Nordic Biomes switches off the birch and pine of the base game
 -- and has its own, so the palette then names those.

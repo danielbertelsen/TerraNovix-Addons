@@ -110,7 +110,7 @@ for _, name in ipairs({ "multiblock_formed", "multiblock_broken" }) do
 end
 
 -- def: id, controller, pattern, key, buffers, groups, hatches ({ block, buffers, mode }), drives, recipes,
--- status(add, s, info), step(def, x, y, z, dt)
+-- status(add, s, info), step(def, x, y, z, dt) or nil
 function M.define(def)
     -- the engine refuses key letters the pattern does not use
     local drawn, key = {}, {}
@@ -210,7 +210,7 @@ tnx.on("tick", function(e)
     run_steps(#queue)
     queue, at, span, elapsed = {}, 0, elapsed, 0
     for _, def in ipairs(M.list) do
-        for _, m in ipairs(tnx.machines.list(def.id)) do queue[#queue + 1] = { def = def, x = m.x, y = m.y, z = m.z } end
+        for _, m in ipairs(def.step and tnx.machines.list(def.id) or {}) do queue[#queue + 1] = { def = def, x = m.x, y = m.y, z = m.z } end
     end
     for player, p in pairs(previews) do
         local info = tnx.world.get_block({ x = p.x, y = p.y, z = p.z }) == p.def.controller and tnx.machines.info(p.x, p.y, p.z)

@@ -2715,7 +2715,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_red",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2725,6 +2724,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2752,7 +2752,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_orange",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2762,6 +2761,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2789,7 +2789,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_yellow",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2799,6 +2798,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2826,7 +2826,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_lime",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2836,6 +2835,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2863,7 +2863,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_green",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2873,6 +2872,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2900,7 +2900,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_cyan",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2910,6 +2909,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2937,7 +2937,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_light_blue",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2947,6 +2946,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -2974,7 +2974,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_blue",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -2984,6 +2983,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3011,7 +3011,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_purple",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3021,6 +3020,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3048,7 +3048,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_magenta",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3058,6 +3057,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3085,7 +3085,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_pink",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3095,6 +3094,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3122,7 +3122,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_brown",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3132,6 +3131,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3159,7 +3159,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_black",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3169,6 +3168,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3196,7 +3196,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_gray",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3206,6 +3205,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3233,7 +3233,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_light_gray",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3243,6 +3242,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -3270,7 +3270,6 @@
     },
     {
       "id": "nordic_building_blocks:pane_white",
-      "seal": "full",
       "_gen": 1,
       "category": "nordic_building_blocks:colors",
       "sound": "glass",
@@ -3280,6 +3279,7 @@
       "textures": {
         "all": "nordic_building_blocks:glass"
       },
+      "seal": "full",
       "transparent": "blend",
       "connects": {
         "to": [
@@ -4196,6 +4196,2850 @@
           0.3
         ]
       ]
+    },
+    {
+      "id": "nordic_building_blocks:bed_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#b8402a",
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_red",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_red",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#b8402a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#e08030",
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_orange",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_orange",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e08030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#e0c838",
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_yellow",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_yellow",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e0c838",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#a8d048",
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_lime",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_lime",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#a8d048",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#4a8a3a",
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_green",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_green",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#4a8a3a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#3a9aa0",
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_cyan",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_cyan",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#3a9aa0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#7aaae0",
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_blue",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_light_blue",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7aaae0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#3a5aa8",
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_blue",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_blue",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#3a5aa8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#7a3a98",
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_purple",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_purple",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7a3a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#b83a98",
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_magenta",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_magenta",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#b83a98",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#e898b0",
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_pink",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_pink",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#e898b0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#7a5030",
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_brown",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_brown",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#7a5030",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#222222",
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_black",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_black",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#222222",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#6a6a6a",
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_gray",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_gray",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#6a6a6a",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#a8a8a8",
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_light_gray",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_light_gray",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#a8a8a8",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:bed_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:colors",
+      "sound": "wood",
+      "hardness": 0.6,
+      "tool": "axe",
+      "flammable": 30,
+      "interact": "bed",
+      "firm": true,
+      "bed": {},
+      "color": "#f0f0f0",
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "tint": "#f2f2f2"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:banner_white",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.46875,
+          0,
+          0.4375,
+          0.53125,
+          1,
+          0.5
+        ],
+        [
+          0.1875,
+          0.875,
+          0.5,
+          0.8125,
+          0.9375,
+          0.5625
+        ],
+        [
+          0.1875,
+          0.375,
+          0.5,
+          0.8125,
+          0.875,
+          0.53125
+        ],
+        [
+          0.1875,
+          0.25,
+          0.5,
+          0.4375,
+          0.375,
+          0.53125
+        ],
+        [
+          0.5625,
+          0.25,
+          0.5,
+          0.8125,
+          0.375,
+          0.53125
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:wall_banner_white",
+      "_gen": 1,
+      "hardness": 0.8,
+      "rotates": true,
+      "tint": "#f0f0f0",
+      "textures": {
+        "all": "nordic_building_blocks:wool"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.875,
+          0,
+          0.9375,
+          0.9375,
+          0.125
+        ],
+        [
+          0.125,
+          0.25,
+          0.03125,
+          0.875,
+          0.875,
+          0.09375
+        ],
+        [
+          0.125,
+          0.0625,
+          0.03125,
+          0.375,
+          0.25,
+          0.09375
+        ],
+        [
+          0.625,
+          0.0625,
+          0.03125,
+          0.875,
+          0.25,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "base:planks_warm"
+          },
+          "tint": "#ffffff"
+        },
+        null,
+        null,
+        null
+      ],
+      "category": "nordic_building_blocks:colors",
+      "sound": "grass",
+      "tool": "axe",
+      "flammable": 30,
+      "shape": "boxes",
+      "shape_full": "base:oak_planks"
+    },
+    {
+      "id": "nordic_building_blocks:lantern",
+      "_gen": 1,
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:wax"
+          },
+          "tint": "#ffc45a"
+        },
+        null,
+        null
+      ],
+      "boxes": [
+        [
+          0.3125,
+          0,
+          0.3125,
+          0.6875,
+          0.0625,
+          0.6875
+        ],
+        [
+          0.34375,
+          0.0625,
+          0.34375,
+          0.65625,
+          0.375,
+          0.65625
+        ],
+        [
+          0.3125,
+          0.375,
+          0.3125,
+          0.6875,
+          0.4375,
+          0.6875
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.5625,
+          0.5,
+          0.5625
+        ]
+      ],
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 0.6,
+      "tool": "pickaxe",
+      "tint": "#4f535c",
+      "light": 14,
+      "emissive": 2,
+      "shape": "boxes",
+      "shape_full": "base:stone",
+      "textures": {
+        "all": "nordic_building_blocks:iron"
+      }
+    },
+    {
+      "id": "nordic_building_blocks:hanging_lantern",
+      "_gen": 1,
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:wax"
+          },
+          "tint": "#ffc45a"
+        },
+        null,
+        null
+      ],
+      "boxes": [
+        [
+          0.3125,
+          0.1875,
+          0.3125,
+          0.6875,
+          0.25,
+          0.6875
+        ],
+        [
+          0.34375,
+          0.25,
+          0.34375,
+          0.65625,
+          0.5625,
+          0.65625
+        ],
+        [
+          0.3125,
+          0.5625,
+          0.3125,
+          0.6875,
+          0.625,
+          0.6875
+        ],
+        [
+          0.46875,
+          0.625,
+          0.46875,
+          0.53125,
+          1,
+          0.53125
+        ]
+      ],
+      "category": "nordic_building_blocks:stone",
+      "sound": "stone",
+      "hardness": 0.6,
+      "tool": "pickaxe",
+      "tint": "#4f535c",
+      "light": 14,
+      "emissive": 2,
+      "shape": "boxes",
+      "shape_full": "base:stone",
+      "textures": {
+        "all": "nordic_building_blocks:iron"
+      }
     }
   ]
 }

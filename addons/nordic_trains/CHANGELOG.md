@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.12.3
+- **Skinneleggeren heter nå skinnetang for tog**, og har fått nytt ikon (punkt 765). Den legger spor, tar opp spor og tar opp vogner, akkurat som før.
+
 ## 0.12.2
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

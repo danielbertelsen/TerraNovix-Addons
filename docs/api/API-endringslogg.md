@@ -4,6 +4,28 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.260 (2026-12-30, Naturlig spawning: lys, trygge soner og huler (punkt 763))
+- **habitat `max_light`** (0-15): dyret dukker bare opp av seg selv der det er så mørkt.
+- **habitat `depth = [min, maks]`**: dyret dukker opp på et gulv i en hule så mange blokker under bakken.
+- **Trygge soner:** et område med `hostile_spawn` i `protect` får ingen fiendtlige dyr av seg selv.
+- Test: `native/bench/areas_test.cpp`, `game/tools/test_mobs.gd`.
+- Egenskaper: `spawn_light`, `spawn_safe_zones`, `spawn_underground`.
+
+## 1.259 (2026-12-30, Eksplosjoner for addons (punkt 762))
+- **`world.explode(x, y, z, radius [, options])`** sprenger et krater på 1 til 64 blokker, med effekter, skade og dytt på spillere, dyr, NPC-er og entiteter. `options`: `damage`, `push`, `blocks`, `effects`, `by`, `tag`. Se [[docs/Eksplosjoner|Eksplosjoner]].
+- **Vern:** 16 blokker rundt startpunktet i hovedverdenen og områder som vokter `break` blir stående.
+- **Hendelser:** `before_explosion` (kan stoppes og endres) og `explosion`. Ny tillatelse `world.explode`, ny skadeårsak `explosion`.
+- **Flere eksplosjoner samtidig** deler blokkene per servertikk, og et krater med radius 64 gjør seg klart på 11 ms mot 29 før.
+- api_test: `/api_test_boom [antall] [radius] [mellomrom]` og `/api_test_mine_field [antall]`. `game/tools/bench_blast.gd --antall 10 20 30` måler FPS og ms.
+- Test: `native/bench/explosion_api_test.cpp`.
+- Egenskaper: `explosions`.
+
+## 1.258 (2026-12-29, Forsøk: eksplosjoner (punkt 756))
+- `/boom <radius> [blokker per tikk]` (standard 4000 per tikk, 0 = alt på én gang) sprenger et krater med lys, ild, røyk, løse biter og risting.
+- Effektene varmes opp bak lasteskjermen, så den første eksplosjonen ikke hakker.
+- Måling: `start.bat benchmark sprengning`.
+- `tnx.on("block_changed", f, { blocks = { "min_mod:*" }, player = true })`: lytt bare etter bestemte blokker, eller bare når en spiller gjorde det. Basens bilder, rammer og skilt bruker det, så serveren blir raskere når mange blokker endres.
+
 ## 1.257 (2026-12-29, Snakkeboble over NPC-er (punkt 732))
 - **`mobs.say(target, text, args)`** viser en kort replikk i en boble over hodet (`mobs.control`).
 - Ny pakke `S_MOB_SAY` fra server til klient: `{ uid, text, args }`.
@@ -174,7 +196,20 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Docs: [[docs/Gjenstander-API|Gjenstander]] og [[docs/Komponenter|Komponenter]]. Test: `native/bench/component_test.cpp`.
 - Egenskaper: `clothing`.
 
-## 1.234 (2026-12-25, Kjøretøy av det som henger sammen (punkt 634))
+## 1.234 (2026-12-25, Drops i listene til addons (punkt 631))
+- **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
+- Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).
+- Docs: [[docs/Endre-innhold|Endre innhold]]. Test: `game/tools/test_content_changes.gd`.
+- Egenskaper: `catalog_drops`.
+
+## 1.233 (2026-12-25, Legg inn oppskriften, fritt oppsett og «brukes i» gjennom merkelapp (punkt 630))
+- **`tnx.ui.fill_recipe(player, recipe)`**: legger ingrediensene til en oppskrift i spillerens rutenett for håndverk, fra inventaret hans. Det som lå der går tilbake først, og ruter han mangler noe til blir tomme. Rutenettet ligger hos spilleren, så serveren sjekker oppskriften og sender beskjeden.
+- **`layout = "free"`** i elementet `recipe`: hver plass har `x` og `y`, og `arrow = { x, y }` sier hvor pilen står. Slik kan en oppskrift vises med samme oppsett som maskinens eget vindu. På en smal plass krympes oppsettet.
+- **`production.recipes({ uses = vare })`** finner også oppskrifter som tar varen gjennom en `#merkelapp`.
+- Femte del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Tester: `game/tools/test_fill_recipe.gd`, `native/bench/tools_test.cpp`, `native/bench/ui_recipe_test.cpp`, `native/bench/machine_tags_test.cpp`.
+- Egenskaper: `ui_fill_recipe`, `ui_recipe_free`.
+
+## 1.232 (2026-12-25, Kjøretøy av det som henger sammen (punkt 634))
 - **`subgrids.assemble_connected(x, y, z, { stop, tag, check })`** gjør blokkene som henger sammen med én blokk til et kjøretøy, så spilleren kan bygge en båt fritt. Den stopper ved luft, væske og blokkene i `stop`.
 - `check = true` ser bare etter: størrelse, vekt, tørre rom, hvor høyt vannet renner inn, og hvor dypt båten blir liggende (eller at den synker).
 - Vannet lukker seg der båten lå, også i rommene, og ei elv får elveblokkene sine tilbake.
@@ -182,26 +217,13 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `native/bench/subgrid_connect_test.cpp`.
 - Egenskaper: `connected_hull`.
 
-## 1.233 (2026-12-25, Elvestrøm tar med seg båter (punkt 633))
+## 1.231 (2026-12-25, Elvestrøm tar med seg båter (punkt 633))
 - En kropp (`subgrids.body`) som ligger i rennende væske, driver med den: motstanden regnes mot farten vannet har, ikke mot stille vann. En elv tar båten med ca. 1 blokk i sekundet.
 - **`subgrids.body(id, { current = false })`** slår det av, for en fortøyd båt. Lagres med kjøretøyet.
 - Bare strømmen i overflata teller. De svake strømmene under en stille sjø flytter ikke båter.
 - Nye sjekker i `test_vehicle_blocks.gd` viser at halvblokker og tynne vegger om bord har sin egen form når man går (punkt 632, løst i punkt 552).
 - Test: `native/bench/subgrid_body_test.cpp`.
 - Egenskaper: `water_current`.
-
-## 1.232 (2026-12-25, Drops i listene til addons (punkt 631))
-- **`blocks.list`** gir `drops` (det blokka slipper når den graves) og `harvest` (høyreklikk-høsting, som en moden bærbusk), og **`mobs.types`** gir `drops`: lister av `{ item, chance, min, max }`. En blokk som gir seg selv har ikke `drops`.
-- Slik kan en oppskriftsviser vise hvor en gjenstand kommer fra når den ikke lages: malm, busker og dyr. Sjette del av oppskriftsvinduet (punkt 623).
-- Docs: [[docs/Endre-innhold|Endre innhold]]. Test: `game/tools/test_content_changes.gd`.
-- Egenskaper: `catalog_drops`.
-
-## 1.231 (2026-12-25, Legg inn oppskriften, fritt oppsett og «brukes i» gjennom merkelapp (punkt 630))
-- **`tnx.ui.fill_recipe(player, recipe)`**: legger ingrediensene til en oppskrift i spillerens rutenett for håndverk, fra inventaret hans. Det som lå der går tilbake først, og ruter han mangler noe til blir tomme. Rutenettet ligger hos spilleren, så serveren sjekker oppskriften og sender beskjeden.
-- **`layout = "free"`** i elementet `recipe`: hver plass har `x` og `y`, og `arrow = { x, y }` sier hvor pilen står. Slik kan en oppskrift vises med samme oppsett som maskinens eget vindu. På en smal plass krympes oppsettet.
-- **`production.recipes({ uses = vare })`** finner også oppskrifter som tar varen gjennom en `#merkelapp`.
-- Femte del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]], [[docs/Maskiner-og-produksjon|Maskiner og produksjon]]. Tester: `game/tools/test_fill_recipe.gd`, `native/bench/tools_test.cpp`, `native/bench/ui_recipe_test.cpp`, `native/bench/machine_tags_test.cpp`.
-- Egenskaper: `ui_fill_recipe`, `ui_recipe_free`.
 
 ## 1.230 (2026-12-25, Oppskrift-element i vinduer (punkt 629))
 - **`{ type = "recipe", id = ... }`** i `ui.open`: én oppskrift tegnet slik benken (`layout = "grid"`), ovnen (`"furnace"`) eller en maskin (`"flow"`) viser den. Addonen sender `inputs` og `outputs` (fra `recipes.get`, `production.recipes` eller en egen oppskriftstype), `station` og `time`; spillet tegner plassene, bytter bilde gjennom medlemmene i en merkelapp og gir `ui_action` med `item`, `right` og `shift` når spilleren klikker på en plass.
@@ -229,13 +251,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Første del av oppskriftsvinduet (punkt 623). Docs: [[docs/Vinduer-fra-addons|Vinduer fra addons]]. Tester: `native/bench/ui_catalog_test.cpp`, `game/tools/test_addon_catalog.gd`.
 - Egenskaper: `ui_catalog`.
 
-## 1.226 (2026-12-25, Basens merkelapper i blokkfiltre og språknøkler som argument (punkt 615 og 614))
-- **Rettet:** `#base:logs` og andre merkelapper fra basen i `world.scan` (`blocks`), `world.raycast` (`ignore`, `only`), `projectiles.spawn` og `subgrids.drive_to` (`roads`) traff ingenting. De slås nå opp på samme måte som `world.has_tag`.
-- **`args` kan være språknøkler** i `players.message`, HUD-elementer, vinduer (også listerader, faner og tegneflaten), skjermer på blokker og `mobs.set_label`: verdien vises på spillerens språk. En tekst som ikke er en nøkkel, vises som den er.
-- Test: `native/bench/tools_test.cpp`, `game/tools/test_addon_hud.gd`.
-- Egenskaper: `translated_args`.
-
-## 1.225 (2026-12-25, Grafikkpakke 2: grønn li, dis i dalene, snøgrense, glans og vann uten striper (punkt 610))
+## 1.226 (2026-12-25, Grafikkpakke 2: grønn li, dis i dalene, snøgrense, glans og vann uten striper (punkt 610))
 - **`"gloss": 0..1` i blokkdefinisjonen** (egenskapen `block_gloss`): hvor blank flaten er (0 = matt som før, 1 = blank). I base: is, glass, obsidian, skifer og snø. Uten feltet er blokken som før.
 - **Grønn li:** fra LOD 1 ser sidene på gressblokker ut som toppen, så en li ikke blir stripete av de brune sidene.
 - **Dis i dalene** (`mist` i `himmel.json`): lav dis som tetner med avstanden, i blokkene, det fjerne landet og vannet. Følger innstillingen Avstandståke (0 = av).
@@ -244,23 +260,46 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Nettpakkene er uendret. Se `docs/Lys-og-himmel.md`.
 - Egenskaper: `block_gloss`.
 
-## 1.224 (2026-12-25, Navn og status over hodet på dyr, NPC-er og entiteter (punkt 607))
+## 1.225 (2026-12-25, Basens merkelapper i blokkfiltre og språknøkler som argument (punkt 615 og 614))
+- **Rettet:** `#base:logs` og andre merkelapper fra basen i `world.scan` (`blocks`), `world.raycast` (`ignore`, `only`), `projectiles.spawn` og `subgrids.drive_to` (`roads`) traff ingenting. De slås nå opp på samme måte som `world.has_tag`.
+- **`args` kan være språknøkler** i `players.message`, HUD-elementer, vinduer (også listerader, faner og tegneflaten), skjermer på blokker og `mobs.set_label`: verdien vises på spillerens språk. En tekst som ikke er en nøkkel, vises som den er.
+- Test: `native/bench/tools_test.cpp`, `game/tools/test_addon_hud.gd`.
+- Egenskaper: `translated_args`.
+
+## 1.224 (2026-12-25, Basens varer i maskinbuffere, egne klipp på multiblokker (punkt 580, 555))
+- **`#merkelapp`** i maskinbuffere, plasser og nettfiltre tar nå også basens medlemmer (`#base:logs`), ikke bare det addons har lagt til.
+- **`formed_model.clips`** tar maskinens egne `states` (`register_machine`), ikke bare motorens tilstander. `register_machine` avviser klipp for en tilstand maskinen ikke har.
+- Egenskaper: `formed_clip_states`.
+
+## 1.223 (2026-12-25, Rett vann i fosser og båter (punkt 468 og 557))
+- **`subgrids.push`** gjelder nå i én tick (0,1 s som standard) uansett bildefrekvens. Før varte dyttet ett serversteg, så en motor ble svakere jo høyere FPS var. En addon som dytter hver tick, får den farten kraften skal gi, og kan be om `steady_push`. **Brudd:** krefter som er skrudd opp for å veie opp for dette, blir for sterke.
+- Vannet utenfor vises ikke lenger mellom et tynt skrog og en kiste som står inntil det, og heller ikke i hjørnene.
+- Bratte fosser har ikke lenger mørkeblå trekanter på sidene eller «hull» ved kanten der sanden vises.
+- Test: `native/bench/subgrid_body_test.cpp`, `flood_test.cpp` og `water_slope_test.cpp`.
+- Egenskaper: `steady_push`.
+
+## 1.222 (2026-12-25, Trådløs buss for PLS (punkt 594))
+- **Bussen over radio:** en bussblokk (`register_bus_node`) som også er en trådløs node (`register_wireless_node`, `transceiver`) fører bussen videre til de andre på samme kanal, når begge er innenfor rekkevidden til hverandre. `wireless.set_channel` bytter kanal.
+- **Rettet:** en busskabel med `connects` leder bussen i alle variantene sine, og en dreid PLS (`rotates`) kjører programmet sitt og beholder det etter omstart.
+- **Rettet:** et vindu som får nytt innhold mens spilleren skriver, beholder markøren, angre og fokus i tekstfeltene og listene.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `wireless_bus`.
+
+## 1.221 (2026-12-25, Skjermer på blokker med tegning og trykk (punkt 593))
+- **`shapes`, `pixels` og `press` i `screen`** (`fx.set` og maskineffekter): en skjerm på en blokkside kan ha stolper, grafer, lamper og knapper, med de samme formene som `canvas` i vinduer.
+- **Hendelsen `fx_pressed`:** spilleren høyreklikker på skjermen, og addonen får punktet og formen under det. Serveren sjekker avstanden og finner formen selv.
+- Skjermer teller ikke lenger mot de 32 effektene per addon. En addon kan ha 512 effekter som bare er en skjerm, og de sendes bare til spillerne i nærheten.
+- Test: `native/bench/fx_screens_test.cpp`, `game/tools/test_addon_screens.gd`.
+- Egenskaper: `fx_screen_shapes`.
+
+## 1.220 (2026-12-25, Navn og status over hodet på dyr, NPC-er og entiteter (punkt 607))
 - **`mobs.set_label(target, { name, status, args, color })`** viser navn og status over hodet, på språket til hver spiller. `nil` tar teksten bort.
 - Vises for de 24 nærmeste innen 16 blokker. Innstillingen «Navn over hodet på dyr og folk» slår det av.
 - Protokoll: ny pakke `S_MOB_LABEL` `{ uid, label }`, sendt bare når teksten endres.
 - Test: `game/tools/test_mob_labels.gd`, `native/bench/mob_look_test.cpp`.
 - Egenskaper: `mob_labels`.
 
-## 1.223 (2026-12-25, Lange ruter for NPC-er og addons (punkt 600))
-- **`nav.request(from, to [, options])`** bestiller et langt rutesøk (opptil 50000 celler, standard 20000) og gir et nummer med en gang. Søket står i kø og regnes noen celler per bilde (600 for alle til sammen), så det gir ikke hakk. **`nav.result(id)`** gir `status = "pending"` mens søket venter og siden samme svar som `nav.path`, én gang. **`nav.cancel(id)`** avbestiller.
-- **Ruter huskes og deles:** en rute som nådde fram, huskes i to minutter. Den som spør om samme mål fra en celle på ruten (samme kropp, samme verden), får resten av ruten uten nytt søk, etter en sjekk av at den fortsatt kan gås.
-- **Veier foretrekkes:** `prefer = { blokker eller #merkelapper }` og `prefer_cost` (0,1 til 1, standard 0,5) i `nav.path` og `nav.request`, og som felt på dyret (`register_mob`): et steg på de blokkene er billigere, så ruten følger veien når omveien ikke er for lang.
-- **NPC-er og entiteter:** når det vanlige søket (600 celler) ikke når fram, bestiller NPC-en et langt søk, står til svaret kommer og går så hele ruten. Dyr er som før.
-- Søket er `MobPathSearch` og køen `MobRoutes` i `native/src/core/mobs/` (C++). Addons som bruker `nav.path` virker som før.
-- Tester: `native/bench/mob_routes_test.cpp` (måler også 100 og 200 innbyggere som spør samtidig), `nav_api_test.cpp`, `game/tools/test_nav_long.gd`.
-- Egenskaper: `nav_request`, `nav_prefer`.
-
-## 1.222 (2026-12-25, Arbeid og bæring for NPC-er (punkt 599))
+## 1.219 (2026-12-25, Arbeid og bæring for NPC-er (punkt 599))
 - **Bærejobber:** `jobs.post` med `carry` (gjenstand), `amount`, `from` og `to`. Arbeidere med `act = { work = tavle }` henter varen, går til målet og leverer. Uten `from` eller `to` brukes lagrene til tavla.
 - **Maskiner, ovner og `storage`-blokker** kan være start, mål og lager (`jobs.add_store`), også i andre verdener enn hovedverdenen. For maskiner gjelder reglene til `machines.insert`/`machines.extract`, så en innbygger kan legge malm i en knuser fra et annet addon. Ovner tar `slot`.
 - **Grave- og hoggejobber:** `jobs.post` med `dig` (en blokk eller en boks, høyst 4096 celler) og `only` (hvilke blokker). Arbeideren får det blokkene slipper, og bærer det til nærmeste lager.
@@ -270,7 +309,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `game/tools/test_npc_work.gd` (ekte kister), `native/bench/job_machine_test.cpp`, `jobs_test.cpp`.
 - Egenskaper: `job_carry`, `job_dig`, `job_machine_stores`.
 
-## 1.221 (2026-12-25, Byggeordrer (punkt 598))
+## 1.218 (2026-12-25, Byggeordrer (punkt 598))
 - **`npcs.build`, `npcs.order`, `ents.build`, `ents.order` og jobber med `build`** tar `options`: `from` (bare forskjellen fra malen som står der bygges: oppgradering mellom to nivåer), `clear` (tomta ryddes: luft i malen graves ut, blokker i veien byttes), `foundation` og `foundation_depth` (fyll under bygget ned til fast grunn).
 - **NPC-er henter materialer selv** når de bygger for en jobbtavle med lagre: de går til lageret, tar det resten av planen mangler (opptil 64 av hvert slag per tur) og bygger videre der de slapp. `npc_needs_material` har nå `missing`.
 - **Høyere enn 4,5 blokker:** stegene i en byggeplan når 32 blokker opp og ned (`npc_build_height` på dyreslaget), så vegger, tak og sjakter bygges fra bakken.
@@ -279,36 +318,14 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `game/tools/test_npc_orders.gd`, `game/tools/test_npc_native.gd`, `native/bench/npc_plan_test.cpp`, `npc_build_step_test.cpp`, `jobs_test.cpp`.
 - Egenskaper: `npc_build_options`, `job_build_fetch`.
 
-## 1.220 (2026-12-25, Trådløs buss for PLS (punkt 594))
-- **Bussen over radio:** en bussblokk (`register_bus_node`) som også er en trådløs node (`register_wireless_node`, `transceiver`) fører bussen videre til de andre på samme kanal, når begge er innenfor rekkevidden til hverandre. `wireless.set_channel` bytter kanal.
-- **Rettet:** en busskabel med `connects` leder bussen i alle variantene sine, og en dreid PLS (`rotates`) kjører programmet sitt og beholder det etter omstart.
-- **Rettet:** et vindu som får nytt innhold mens spilleren skriver, beholder markøren, angre og fokus i tekstfeltene og listene.
-- Test: `native/bench/plc_io_test.cpp`.
-- Egenskaper: `wireless_bus`.
-
-## 1.219 (2026-12-25, Skjermer på blokker med tegning og trykk (punkt 593))
-- **`shapes`, `pixels` og `press` i `screen`** (`fx.set` og maskineffekter): en skjerm på en blokkside kan ha stolper, grafer, lamper og knapper, med de samme formene som `canvas` i vinduer.
-- **Hendelsen `fx_pressed`:** spilleren høyreklikker på skjermen, og addonen får punktet og formen under det. Serveren sjekker avstanden og finner formen selv.
-- Skjermer teller ikke lenger mot de 32 effektene per addon. En addon kan ha 512 effekter som bare er en skjerm, og de sendes bare til spillerne i nærheten.
-- Test: `native/bench/fx_screens_test.cpp`, `game/tools/test_addon_screens.gd`.
-- Egenskaper: `fx_screen_shapes`.
-
-## 1.218 (2026-12-25, Nodeeditor i vinduer fra addons (punkt 592))
-- **Elementet `nodes`:** noder med innganger, utganger og felt som spilleren setter ut, flytter og kobler. Addonen gir slagene, og får det ferdige skjemaet som verdien til feltet. Zoom, panorering, minikart og ledninger som følger musa skjer hos spilleren.
-- **`ui.live`:** viser verdier på utgangene og feil på nodene uten å bygge vinduet på nytt. Ny pakke `ui_live` i S_MOD_UI.
-- Vinduer kan være opptil 1600 piksler brede (900 før).
-- **Rettet:** serveren kastet svar fra vinduer på over 16 KB, så lange tekster i et felt over flere linjer forsvant i flerspiller. Grensen er nå 192 KB.
-- Test: `native/bench/ui_nodes_test.cpp`, `game/tools/test_addon_nodes.gd`.
-- Egenskaper: `ui_nodes`.
-
-## 1.217 (2026-12-25, I/O-katalog, buss og signal per side for PLS (punkt 590, 591))
-- **`register_io`, `io.functions`, `io.read`:** hver blokk har en liste med funksjoner automatikk kan lese og sette. Maskiner, nettnoder, multiblokker og signalmoduler har sine fra før; en addon navngir felt i egne komponenter.
-- **`register_bus_node`, `bus.devices`, `bus.set_name`:** busskabler, I/O-porter og enheter. Et program bruker `inp.io.<navn>` og `out.io.<navn>`.
-- PLS-en har sin egen bryter på maskiner (`run`, `speed`), adskilt fra `enabled`. Den slippes når programmet stopper. Ny grunn: `plc_off`.
-- **Signalrollen `io`:** eget nivå ut og inn på hver side og hver kanal (`out.signal`, `out.bundle`, `inp.bundle`), og meldinger inn (`inp.messages`).
-- `out` og det programmet holder lagres i `plc.json`. `plc.status` har `io_errors`.
-- Test: `native/bench/plc_io_test.cpp`.
-- Egenskaper: `io_catalog`, `bus`, `signal_faces`.
+## 1.217 (2026-12-25, Lange ruter for NPC-er og addons (punkt 600))
+- **`nav.request(from, to [, options])`** bestiller et langt rutesøk (opptil 50000 celler, standard 20000) og gir et nummer med en gang. Søket står i kø og regnes noen celler per bilde (600 for alle til sammen), så det gir ikke hakk. **`nav.result(id)`** gir `status = "pending"` mens søket venter og siden samme svar som `nav.path`, én gang. **`nav.cancel(id)`** avbestiller.
+- **Ruter huskes og deles:** en rute som nådde fram, huskes i to minutter. Den som spør om samme mål fra en celle på ruten (samme kropp, samme verden), får resten av ruten uten nytt søk, etter en sjekk av at den fortsatt kan gås.
+- **Veier foretrekkes:** `prefer = { blokker eller #merkelapper }` og `prefer_cost` (0,1 til 1, standard 0,5) i `nav.path` og `nav.request`, og som felt på dyret (`register_mob`): et steg på de blokkene er billigere, så ruten følger veien når omveien ikke er for lang.
+- **NPC-er og entiteter:** når det vanlige søket (600 celler) ikke når fram, bestiller NPC-en et langt søk, står til svaret kommer og går så hele ruten. Dyr er som før.
+- Søket er `MobPathSearch` og køen `MobRoutes` i `native/src/core/mobs/` (C++). Addons som bruker `nav.path` virker som før.
+- Tester: `native/bench/mob_routes_test.cpp` (måler også 100 og 200 innbyggere som spør samtidig), `nav_api_test.cpp`, `game/tools/test_nav_long.gd`.
+- Egenskaper: `nav_request`, `nav_prefer`.
 
 ## 1.216 (2026-12-25, NPC-er: dører, retning, klipp og grense (punkt 583), og hakk når nye dyr kommer (586))
 - **`opens_doors = true`** i `register_mob` og `register_entity_kind`: ruten går gjennom dører, og dyret åpner dem og lukker dem etter seg. Addoner spørres med `before_door_toggle` (`player = 0`, `uid`, `npc` eller `ent`).
@@ -320,17 +337,22 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `game/tools/test_npc_doors.gd`, `test_mob_models.gd`, `test_mob_view_native.gd`, `test_local_pipe.gd`, `native/bench/mod_test.cpp`, `mob_turns_test.cpp`. Måling: `game/tools/bench_npc.gd`.
 - Egenskaper: `npc_doors`, `npc_yaw`.
 
-## 1.215 (2026-12-25, Basens varer i maskinbuffere, egne klipp på multiblokker (punkt 580, 555))
-- **`#merkelapp`** i maskinbuffere, plasser og nettfiltre tar nå også basens medlemmer (`#base:logs`), ikke bare det addons har lagt til.
-- **`formed_model.clips`** tar maskinens egne `states` (`register_machine`), ikke bare motorens tilstander. `register_machine` avviser klipp for en tilstand maskinen ikke har.
-- Egenskaper: `formed_clip_states`.
+## 1.215 (2026-12-25, Nodeeditor i vinduer fra addons (punkt 592))
+- **Elementet `nodes`:** noder med innganger, utganger og felt som spilleren setter ut, flytter og kobler. Addonen gir slagene, og får det ferdige skjemaet som verdien til feltet. Zoom, panorering, minikart og ledninger som følger musa skjer hos spilleren.
+- **`ui.live`:** viser verdier på utgangene og feil på nodene uten å bygge vinduet på nytt. Ny pakke `ui_live` i S_MOD_UI.
+- Vinduer kan være opptil 1600 piksler brede (900 før).
+- **Rettet:** serveren kastet svar fra vinduer på over 16 KB, så lange tekster i et felt over flere linjer forsvant i flerspiller. Grensen er nå 192 KB.
+- Test: `native/bench/ui_nodes_test.cpp`, `game/tools/test_addon_nodes.gd`.
+- Egenskaper: `ui_nodes`.
 
-## 1.214 (2026-12-25, Rett vann i fosser og båter (punkt 468 og 557))
-- **`subgrids.push`** gjelder nå i én tick (0,1 s som standard) uansett bildefrekvens. Før varte dyttet ett serversteg, så en motor ble svakere jo høyere FPS var. En addon som dytter hver tick, får den farten kraften skal gi, og kan be om `steady_push`. **Brudd:** krefter som er skrudd opp for å veie opp for dette, blir for sterke.
-- Vannet utenfor vises ikke lenger mellom et tynt skrog og en kiste som står inntil det, og heller ikke i hjørnene.
-- Bratte fosser har ikke lenger mørkeblå trekanter på sidene eller «hull» ved kanten der sanden vises.
-- Test: `native/bench/subgrid_body_test.cpp`, `flood_test.cpp` og `water_slope_test.cpp`.
-- Egenskaper: `steady_push`.
+## 1.214 (2026-12-25, I/O-katalog, buss og signal per side for PLS (punkt 590, 591))
+- **`register_io`, `io.functions`, `io.read`:** hver blokk har en liste med funksjoner automatikk kan lese og sette. Maskiner, nettnoder, multiblokker og signalmoduler har sine fra før; en addon navngir felt i egne komponenter.
+- **`register_bus_node`, `bus.devices`, `bus.set_name`:** busskabler, I/O-porter og enheter. Et program bruker `inp.io.<navn>` og `out.io.<navn>`.
+- PLS-en har sin egen bryter på maskiner (`run`, `speed`), adskilt fra `enabled`. Den slippes når programmet stopper. Ny grunn: `plc_off`.
+- **Signalrollen `io`:** eget nivå ut og inn på hver side og hver kanal (`out.signal`, `out.bundle`, `inp.bundle`), og meldinger inn (`inp.messages`).
+- `out` og det programmet holder lagres i `plc.json`. `plc.status` har `io_errors`.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_catalog`, `bus`, `signal_faces`.
 
 ## 1.213 (2026-12-24, punkt 462: den gamle generatoren er fjernet)
 - **Brudd:** verdenstypen `base:normal` finnes ikke lenger. Alle verdener som ikke er flate, også verdenstyper og dimensjoner fra addons, lages av generatoren `base:regions` ([[docs/Ny-generator|Ny generator]]) med planlagte huler, bergarter i lag, hovedveier, landsbyflater og stempler.

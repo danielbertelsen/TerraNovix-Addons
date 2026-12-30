@@ -1,5 +1,13 @@
 # Nordic Minecarts
 
+## 0.5.0
+- **Drivskinner, bremseskinner og signalskinner** (punkt 799): plater du setter midt mellom skinnene. Drivskinna sender vogna 64 blokker videre uten fører, bremseskinna stanser den, og signalskinna gir signal til Nordic Circuits mens en vogn er på den. Driv- og bremseskinner slås av og på med høyreklikk, og en vogn som står der, kjører videre.
+- **Koble vogner** med vognkroken. Kjør fra hvilken som helst vogn i rekka.
+- **Gruvevogn med kiste** (27 plasser).
+- **Ta opp vogner** med snik + høyreklikk med skinnetanga. En vogn som hogges i stykker, gir vogna tilbake.
+- Sett deg i en vogn med høyreklikk og tom hånd. En ny vogn settes på sporet med nesa dit du ser, og inntil vogna som står der.
+- **Skinneleggeren heter nå skinnetang**, og har fått nytt ikon (punkt 765).
+
 ## 0.4.0
 - **Skinnenøkkelen er fjernet.** Ta bort skinner med snik + høyreklikk med skinneleggeren.
 

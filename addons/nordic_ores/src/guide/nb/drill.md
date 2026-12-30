@@ -15,6 +15,8 @@ Tårnet trenger tid for å komme opp i fart: ett minutt for tier 1, 20 sekunder 
 ## Bygging
 Høyreklikk kontrollen og velg **Vis byggehologram**. Borehodene ligger nederst i midten, akselinntaket rett under kontrollen, og resten er maskinrammer. Hologrammet blir stående når du lukker vinduet, helt til tårnet er bygd eller du velger **Skjul byggehologram**. Bytt minst én ytre ramme med en utgangsluke, og gjerne én med en luke for stein og mineraler.
 
+Med Nordic Machines trenger tier 2 og 3 maskindeler fra trinn III og IV.
+
 {recipe nordic_ores:drill_controller_1}
 {recipe nordic_ores:drill_head_1}
 {recipe nordic_ores:drill_controller_2}

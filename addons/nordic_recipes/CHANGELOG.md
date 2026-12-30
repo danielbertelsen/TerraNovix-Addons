@@ -1,5 +1,9 @@
 # Nordic Recipes
 
+## 0.5.0
+- «Tilbake» øverst i oppskriftspanelet går til forrige visning, på samme fane og side (punkt 793).
+- Krever en blokk et verktøy for å slippe noe, står det i panelet: under gjenstanden du slår opp, og under drops fra blokka (for eksempel «Krever hakke av jern eller bedre»).
+
 ## 0.4.2
 - R og U svarer raskere: det som slipper gjenstander, leses én gang mens spilleren kommer inn, ikke ved hvert trykk. Med alle Nordic-addonene brukte hvert trykk 30–55 ms i serveren, nå ca. 3 ms (punkt 696).
 

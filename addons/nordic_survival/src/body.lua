@@ -10,9 +10,12 @@ function M.ref(id) return "player:" .. id end
 
 -- Det spilleren føler. Core regner med luft, vind, væte og klær, ikke sola: i skyggen (tak, løv eller rom) kjennes varme over 30 grader opptil 8 grader kjøligere.
 local SHADE, SHADE_FROM = 8, 30
+local asked -- spiller -> svaret i dette steget, så kulde og hete deler ett oppslag i core
 function M.felt(id)
+  if asked and asked[id] then return asked[id] end
   local f = tnx.climate.felt(M.ref(id))
   if f and (f.sheltered or f.room) and f.temperature > SHADE_FROM then f.temperature = math.max(SHADE_FROM, f.temperature - SHADE) end
+  if asked then asked[id] = f end
   return f
 end
 
@@ -36,10 +39,12 @@ tnx.on("tick", function(e)
   clock = clock + e.dt
   if clock < 1 then return end
   clock = clock - 1
+  asked = {}
   for _, p in ipairs(tnx.players.list()) do
     local alive = p.mode ~= "creative" and not p.dead
     for _, step in ipairs(M.steps) do step(p, alive) end
   end
+  asked = nil -- hendelser (søvn) spør på nytt
 end)
 
 return M

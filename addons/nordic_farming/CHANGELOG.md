@@ -1,5 +1,9 @@
 # Nordic Farming: endringer
 
+## 0.3.0
+- **Mat og vekster til kolonien (punkt 773):** har du også Nordic Colonies (0.10.0), spiser innbyggerne all maten herfra, og bonden dyrker de 13 vekstene. Virker som før uten Colonies.
+- To registre andre addons kan lese: `nordic_farming:food` (`item`, `food`, `leftover`) og `nordic_farming:crop` (`seed`, `plant`, `ripe`).
+
 ## 0.2.7
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om blokker en spiller endrer.
 

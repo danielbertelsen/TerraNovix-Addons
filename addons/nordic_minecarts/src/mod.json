@@ -2,13 +2,13 @@
   "format": 1,
   "id": "nordic_minecarts",
   "name": "Nordic Minecarts",
-  "version": "0.4.0",
-  "description": "Rails and a minecart: one-block-wide 3D rails with real curves and slopes, laid with a rail tool; a minecart you sit in and drive along them with W and S.",
+  "version": "0.5.0",
+  "description": "Rails and minecarts: one-block-wide 3D rails with real curves, slopes and switches; powered, brake and detector rails; minecarts you drive with W and S, minecarts with a chest, and carts hooked together into trains.",
   "api": "1.206",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
-  "requires": [ "curves", "curve_tool", "curve_tool_sneak_use", "curve_ride", "subgrids", "subgrid_paths", "path_keep_facing", "seats" ],
+  "requires": [ "curves", "curve_tool", "curve_tool_sneak_use", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "signals", "block_contact" ],
   "permissions": [ "world.edit", "players.items", "players.move", "data.store" ]
 }

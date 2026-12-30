@@ -23,7 +23,7 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 | Bygg | Yrke | Gjør |
 |---|---|---|
 | Skogshoggerhytte | Skogshogger | Feller trær (stammer med løv eller bar på toppen) innen 16 blokker fra hytta. Planter ikke nytt: spillet har ikke stiklinger ennå. |
-| Gård | Bonde | Skjærer moden hvete i åkeren og sår på nytt. Trenger hvetefrø i ei kiste den første gangen. |
+| Gård | Bonde | Høster det som er modent i åkeren og sår på nytt med en blanding av frøene som ligger i kistene: hvete, og vekstene fra Nordic Farming når den er med. Trenger frø (eller poteter og andre røtter) i ei kiste den første gangen. |
 | Gruve | Gruvearbeider | Driver en gang (3 × 3) fra bunnen av sjakta, 16 blokker per nivå av gruva. |
 | Lagerhus | Bud | Tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons. |
 
@@ -52,8 +52,10 @@ En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Coloni
 |---|---|
 | `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
 | `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
-| `nordic_colonies:food` | `item`, `food` (0 til 100) |
+| `nordic_colonies:food` | `item`, `food` (0 til 100), `leftover` (det som er igjen, som en tom bolle; valgfritt, fra 0.10.0) |
 | `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown`, `min_people` (innbyggere før den kommer) (fra 0.7.0) |
+
+Maten og vekstene fra Nordic Farming leses fra registrene der (`nordic_farming:food` og `nordic_farming:crop`): Farming lastes før Colonies og kan ikke skrive i registrene over. `tnx.extend` svarer `false` også når Colonies lastes etterpå, og det gjelder alle addons som Nordic Villages eller Nordic Building Blocks har i `optional_depends`.
 
 Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplasser fra 0.4.0.
 

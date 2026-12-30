@@ -17,7 +17,7 @@ If something is missing, it is listed in the **Buildings** tab of the town hall.
 - **Builder's hut**: one more builder.
 - **Warehouse**: storage, and a courier who empties the work chests and feeds machines.
 - **Forester's hut**: fells trees nearby.
-- **Farm**: harvests and sows wheat. Put wheat seeds in a chest the first time.
+- **Farm**: harvests and sows wheat and the crops of Nordic Farming. Put seeds or roots in a chest the first time. The farmer sows a mix of what lies in the chests.
 - **Mine**: digs a tunnel from the bottom of the shaft.
 - **Watchtower**: [guards](raids).
 

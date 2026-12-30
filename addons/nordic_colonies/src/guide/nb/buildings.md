@@ -17,7 +17,7 @@ Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der f
 - **Byggmesterhytte**: én byggmester til.
 - **Lagerhus**: lager, og et bud som tømmer arbeidskistene og mater maskiner.
 - **Skogshoggerhytte**: feller trær i nærheten.
-- **Gård**: høster og sår hvete. Legg hvetefrø i en kiste første gang.
+- **Gård**: høster og sår hvete og vekstene fra Nordic Farming. Legg frø eller røtter i en kiste første gang. Bonden sår en blanding av det som ligger i kistene.
 - **Gruve**: graver en gang fra bunnen av sjakta.
 - **Vakttårn**: [vakter](raids).
 

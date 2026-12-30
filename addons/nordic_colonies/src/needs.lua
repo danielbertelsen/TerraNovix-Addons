@@ -13,12 +13,18 @@ for _, id in ipairs({ N.COLD, N.HEAT, N.WET }) do -- moved by the weather (below
   tnx.register_need({ id = id, decay = 0, low = LOW, name_key = "mod.nordic_colonies.need." .. id:sub(#P + 1) })
 end
 
--- What they eat and how much it fills: these, and what other addons put in the register nordic_colonies:food.
-local FOOD = { ["base:bread"] = 45, ["base:cooked_meat"] = 60, ["base:apple"] = 25, ["base:berries"] = 20, ["base:milk_bucket"] = 25, ["base:raw_meat"] = 15 }
+-- What they eat, how much it fills and what is left of it (the empty bucket): these, the food of Nordic Farming, and what
+-- other addons put in the register nordic_colonies:food. Item -> { food, leftover }.
+local FOOD = { ["base:bread"] = { food = 45 }, ["base:cooked_meat"] = { food = 60 }, ["base:apple"] = { food = 25 }, ["base:berries"] = { food = 20 },
+  ["base:milk_bucket"] = { food = 25, leftover = "base:bucket" }, ["base:raw_meat"] = { food = 15 } }
+local FILLS, LEAST = 7.5, 15 -- from the hunger food stills for a player to ours, as above: bread 6 -> 45, raw meat 2 -> 15
 function N.food()
   local out = {}
   for item, f in pairs(FOOD) do out[item] = f end
-  for _, e in ipairs(tnx.extensions.list("nordic_colonies:food")) do out[e.data.item] = e.data.food end
+  for _, e in ipairs(tnx.extensions.list("nordic_farming:food")) do
+    out[e.data.item] = { food = math.max(LEAST, e.data.food * FILLS), leftover = e.data.leftover }
+  end
+  for _, e in ipairs(tnx.extensions.list("nordic_colonies:food")) do out[e.data.item] = e.data end
   return out
 end
 

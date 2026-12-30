@@ -15,6 +15,8 @@ The rig needs time to get up to speed: one minute for tier 1, 20 seconds for tie
 ## Building it
 Right-click the controller and choose **Show construction**. The drill heads are at the bottom in the middle, the shaft inlet right below the controller, and the rest is machine frames. The outline stays when you close the window, until the rig is built or you choose **Hide construction**. Replace at least one outer frame with an output hatch, and preferably one with a stone and mineral hatch.
 
+With Nordic Machines, tier 2 and 3 need machine parts of tier III and IV.
+
 {recipe nordic_ores:drill_controller_1}
 {recipe nordic_ores:drill_head_1}
 {recipe nordic_ores:drill_controller_2}

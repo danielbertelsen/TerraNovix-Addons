@@ -1,5 +1,8 @@
 # Nordic Enemies
 
+## 0.3.0
+- Lys holder fiendene unna: ingen dukker opp innen 30 blokker fra en fakkel (8 over eller under), eller der en annen lampe eller et bål lyser opp stedet. Dagslys teller ikke, så ville dyr finnes fortsatt ute om dagen. Gjelder ville dyr, natteslag, røverbander, fiender fra andre addons og horder (hordene kommer utenfor lyset og går inn). De som bor i leirer, ruiner og trollhaller kommer som før, og `/enemy` virker overalt.
+
 ## 0.2.0
 - Horder: av til en annen addon slår dem på. Verdensvalg Horder: Auto, Sjelden (hver 8. dag), Ofte (hver 3. dag) eller Aldri (tvinger dem helt av). Varsel i skumringen, tre bølger samme natt fra samme kant, borte ved daggry. Ingen horde natta en koloni angripes.
 - Registre andre addons kan bli med i uten å kreve Enemies (`optional_depends` + `tnx.extend`):

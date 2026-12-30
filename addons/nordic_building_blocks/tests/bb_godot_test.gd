@@ -97,6 +97,13 @@ func _run() -> void:
 				var b: Array = fw.boxes[0]
 				var size: Vector3 = Vector3(b[3] - b[0], b[4] - b[1], b[5] - b[2])
 				_check((size.x < 0.1) == (turn in ["_rw", "_re"]) and (size.z < 0.1) == (turn in ["", "_rn"]), "retning: " + n + turn + " " + str(size))
+	# senger, bannere og lykter (punkt 792)
+	for d in dyes:
+		var bed := blocks.get_info(ids.call("bed_" + d))
+		_check(bed != null and bed.bed_group == M + "bed_" + d and ids.call("bed_" + d + "_hs") != 0, "seng i to deler: " + d)
+		for n in ["banner_" + d, "wall_banner_" + d]:
+			_check(ids.call(n) != 0 and ids.call(n + "_rw") != 0 and ids.call(n + "_rn") != 0, "banner som kan snus: " + n)
+	_check(ids.call("lantern") != 0 and ids.call("hanging_lantern") != 0, "lyktene finnes")
 	# oppskrifter og merkelapper
 	var items = ItemRegistry.load_base()
 	items.add_blocks(blocks)
@@ -123,7 +130,7 @@ func _run() -> void:
 			if String(k).begins_with(M + r) or String(k).begins_with(M + "smelt_" + r):
 				found = true
 		_check(found, "oppskrift finnes: " + r)
-	for r in ["table", "bench", "shelf", "bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "stonecutter_bench", "spinning_wheel", "lectern", "cut_polished_stone", "cut_bricks"]:
+	for r in ["bed_red", "banner_red", "wall_banner_red", "lantern", "hanging_lantern", "table", "bench", "shelf", "bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "stonecutter_bench", "spinning_wheel", "lectern", "cut_polished_stone", "cut_bricks"]:
 		var f2 := false
 		for k in recipes.recipes.keys():
 			if String(k).begins_with(M + r):

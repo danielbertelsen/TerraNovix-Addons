@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 257
+  "minor": 260
  },
  "functions": {
   "register_animation": {
@@ -979,6 +979,11 @@
    "register": false,
    "run": true,
    "signature": "wind.clear()"
+  },
+  "world.explode": {
+   "register": false,
+   "run": true,
+   "signature": "world.explode(x, y, z, radius [, options])"
   },
   "register_extension_point": {
    "register": true,
@@ -3466,6 +3471,8 @@
   "map_marker_changed",
   "area_changed",
   "area_denied",
+  "before_explosion",
+  "explosion",
   "component_changed"
  ],
  "capabilities": [
@@ -3808,6 +3815,7 @@
   "connected_hull",
   "curve_tool_sneak_use",
   "effective_temperature",
+  "explosions",
   "formed_clip_states",
   "fx_screen_shapes",
   "io_catalog",
@@ -3825,6 +3833,9 @@
   "npc_doors",
   "npc_yaw",
   "signal_faces",
+  "spawn_light",
+  "spawn_safe_zones",
+  "spawn_underground",
   "steady_push",
   "translated_args",
   "ui_catalog",
@@ -3844,6 +3855,7 @@
  ],
  "permissions": [
   "world.edit",
+  "world.explode",
   "players.move",
   "players.affect",
   "players.items",
@@ -3859,6 +3871,7 @@
  "function_permissions": {
   "world.set_block": "world.edit",
   "world.dig": "world.edit",
+  "world.explode": "world.explode",
   "grid.repair": "world.edit",
   "grid.set_ports": "world.edit",
   "grid.set_variant": "world.edit",

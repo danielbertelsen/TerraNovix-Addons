@@ -1,4 +1,4 @@
--- Where and how the director puts something out: a free spot on the ground, not in a safe zone, one at a time.
+-- Where and how the director puts something out: a free spot on the ground, not in a safe zone or near a torch, one at a time.
 local S = {}
 
 local AIR = { ["base:air"] = true, [""] = true }
@@ -38,11 +38,27 @@ function S.safe(at)
   return false
 end
 
+-- Light keeps enemies away (punkt 828): a torch within TORCH blocks (UP above or below), or any other lamp or fire that
+-- lights the spot itself. Daylight does not count. The scan is made only for an enemy that is about to stand there.
+local TORCH, UP, LIT = 30, 8, 7
+local torch -- the last torch found: most spots asked about next are by the same one, and one block is cheaper than a scan
+function S.lit(at)
+  local x, y, z = math.floor(at.x), math.floor(at.y), math.floor(at.z)
+  if torch and math.abs(torch.x - x) <= TORCH and math.abs(torch.y - y) <= UP and math.abs(torch.z - z) <= TORCH
+    and tnx.world.get_block(torch.x, torch.y, torch.z) == "base:torch" then return true end
+  local r = tnx.world.scan(x - TORCH, y - UP, z - TORCH, x + TORCH, y + UP, z + TORCH, { blocks = { "base:torch" }, max = 1 })
+  torch = r and r.positions[1]
+  if torch then return true end
+  local l = tnx.world.light(x, y, z) -- costs the most, so last
+  return l ~= nil and l.block > LIT
+end
+
 -- Put out one by one (STEP seconds apart), so the game does not have to make them all in the same frame.
 local STEP = 0.25
 local queue, wait = {}, 0
-function S.spawn(id, at, data, anywhere) -- anywhere: the cheat command ignores safe zones
-  if not at or (not anywhere and S.safe(at)) then return false end
+function S.spawn(id, at, data, anywhere) -- anywhere: the cheat command ignores safe zones and light
+  -- the ones who live in a camp have their own fires: light does not keep them out of their own place
+  if not at or (not anywhere and (S.safe(at) or (not (data and data.nordic_enemies_camp) and S.lit(at)))) then return false end
   queue[#queue + 1] = { id = id, at = at, data = data }
   return true
 end
@@ -63,6 +79,12 @@ tnx.on("tick", function(e)
     wait = STEP
     tnx.mobs.spawn(q.id, q.at.x, q.at.y, q.at.z, { data = q.data })
   end
+end)
+
+-- The game puts out the wild ones (habitat) itself, and no habitat field says "not near a torch": take them away again.
+tnx.on("mob_spawned", function(e)
+  if e.mod or (e.data and e.data.nordic_enemies_camp) or not e.id:find("^nordic_enemies:") then return end
+  if S.lit(e) then tnx.mobs.remove(e.uid) end
 end)
 
 return S

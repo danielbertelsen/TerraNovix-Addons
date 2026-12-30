@@ -9,6 +9,9 @@
     "nordic_machines:rubber": [
       "base:leather"
     ],
+    "nordic_machines:plastic": [
+      "base:glass"
+    ],
     "nordic_machines:insulation_fibre": [
       "base:wool"
     ],

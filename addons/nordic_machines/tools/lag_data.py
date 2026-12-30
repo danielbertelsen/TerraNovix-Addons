@@ -30,7 +30,8 @@ TIER_COLOR = {1: "#8a8f96", 2: "#5b6470", 3: "#b9c3cc", 4: "#7a8aa6", 5: "#4fc9b
 # være en id for at en bestilt stålplate skal ta med stålbarren. Et smelteverk i en annen addon lager samme barre.
 MATERIAL_TAGS = {
     "aluminium": [], "titanium": [], "tungsten": [], "platinum": [], "lithium": [], "quartz": [],
-    "rubber": ["base:leather"],
+    "rubber": ["base:leather"],  # Nordic Oil legger til ekte gummi; lær må stå, for oljepumpa trenger pakninger
+    "plastic": ["base:glass"],  # det samme: plast fra Nordic Oil, glass uten
     "insulation_fibre": ["base:wool"],
 }
 
@@ -76,15 +77,15 @@ DELER = [
      {P("coil_copper"): 4, P("magnet"): 2, P("bearing"): 2, P("plate_aluminium"): 2, P("rod_steel"): 1}),
     ("electric_motor_large", "item", 4, "motor", "Stor elektromotor", "Large electric motor", 1, 8,
      {P("coil_copper"): 6, P("magnet"): 4, P("bearing"): 2, P("plate_titanium"): 3, P("gear_titanium"): 1}),
-    ("capacitor", "item", 3, "electric", "Kondensator", "Capacitor", 2, 2, {P("plate_aluminium"): 1, P("wire_copper"): 2}),
+    ("capacitor", "item", 3, "electric", "Kondensator", "Capacitor", 2, 2, {P("plate_aluminium"): 1, P("wire_copper"): 2, T("plastic"): 1}),
     ("battery_cell", "item", 4, "electric", "Battericelle", "Battery cell", 2, 4,
-     {T("lithium"): 2, P("plate_aluminium"): 1, P("wire_copper"): 2}),
+     {T("lithium"): 2, P("plate_aluminium"): 1, P("wire_copper"): 2, T("plastic"): 1}),
     # --- varme og kjøling ---
     ("heat_sink", "item", 2, "heat", "Kjøleribbe", "Heat sink", 1, 2, {P("plate_copper"): 3}),
     ("cooling_fan", "item", 2, "heat", "Kjølevifte", "Cooling fan", 1, 3, {P("plate_iron"): 2, P("electric_motor_small"): 1}),
     # --- elektronikk ---
     ("vacuum_tube", "item", 2, "electronics", "Radiorør", "Vacuum tube", 2, 2, {"base:glass": 1, P("wire_copper"): 2}),
-    ("pcb_blank", "item", 3, "electronics", "Blankt kretskort", "Blank circuit board", 2, 2, {"base:glass": 1, P("plate_copper"): 1}),
+    ("pcb_blank", "item", 3, "electronics", "Blankt kretskort", "Blank circuit board", 2, 2, {T("plastic"): 1, P("plate_copper"): 1}),
     ("transistor", "item", 3, "electronics", "Transistor", "Transistor", 4, 3, {T("quartz"): 1, P("wire_gold"): 1}),
     ("microchip", "item", 4, "electronics", "Mikrobrikke", "Microchip", 1, 6, {P("transistor"): 8, P("wire_gold"): 2, T("quartz"): 1}),
     ("processor", "item", 4, "electronics", "Prosessor", "Processor", 1, 8,
@@ -105,7 +106,7 @@ DELER = [
      {P("pcb_blank"): 1, P("aurora_processor"): 1, P("microchip"): 2, T("platinum"): 1}),
     ("sensor", "item", 2, "electronics", "Sensor", "Sensor", 1, 3, {P("circuit_board_t2"): 1, "base:glass": 1, P("plate_iron"): 1}),
     ("display_panel", "item", 3, "electronics", "Skjermpanel", "Display panel", 1, 4,
-     {"base:glass": 2, P("circuit_board_t3"): 1, P("wire_copper"): 2}),
+     {"base:glass": 1, T("plastic"): 1, P("circuit_board_t3"): 1, P("wire_copper"): 2}),
     ("antenna", "item", 3, "electronics", "Antenne", "Antenna", 1, 3, {P("wire_copper"): 4, P("rod_iron"): 2, P("circuit_board_t2"): 1}),
     # --- slitedeler ---
     ("drill_bit_iron", "item", 1, "wear", "Borekrone (jern)", "Drill bit (iron)", 1, 3, {P("plate_iron"): 2, P("rod_iron"): 1}),

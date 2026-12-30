@@ -1,6 +1,6 @@
 // Nordic Oil on the real WorldServer and generator, no Godot: oil ponds and pockets are generated, a pumpjack empties a pool,
 // rigs bore to the bedrock through water and unloaded chunks and draw from the field, the refinery distils on power and on its
-// own heavy oil, and the engines burn by the load on the shaft.
+// own heavy oil, the chemical plant makes rubber, plastic and asphalt, and the engines burn by the load on the shaft.
 #include "gen_test_util.h"
 #include <functional>
 #include "core/mod/manager/server_access.h"
@@ -42,6 +42,10 @@ static const char *DRIVER = R"(
 	tnx.register_block({ id = "drill_test:load", shape = "cube" })
 	tnx.register_grid_node({ block = "drill_test:power", resource = "tnx:power", role = "source", rate = 50000, voltage = 1000 })
 	tnx.register_grid_node({ block = "drill_test:load", resource = "tnx:shaft", role = "consumer", torque = 1000, ports = { west = "both" } })
+	tnx.register_block({ id = "drill_test:gravel", shape = "cube" })
+	tnx.register_block({ id = "drill_test:bin", shape = "cube" })
+	tnx.register_grid_node({ block = "drill_test:gravel", resource = "tnx:items", role = "source", rate = 8, item = "base:gravel" })
+	tnx.register_grid_node({ block = "drill_test:bin", resource = "tnx:items", role = "storage", rate = 32, capacity = 256, slots = 8 })
 	tnx.register_block({ id = "drill_test:slow", shape = "cube" })
 	tnx.register_block({ id = "drill_test:fast", shape = "cube" })
 	tnx.register_block({ id = "drill_test:belt", shape = "cube" })
@@ -445,6 +449,44 @@ static void test_refinery() {
 	CHECK(h2 < 6);
 }
 
+// The chemical plant: rubber with coal, plastic without, asphalt from heavy oil and gravel. Fluid and goods go in through the
+// hatches, the goods come out on a belt, and what lies in it falls out when it is broken.
+static void test_chemical() {
+	std::printf("kjemianlegg\n");
+	Rig r(20);
+	const Pattern plant = { { "FLF", "IFO", "FCF" }, { "FFF", "F F", "FFF" }, { "TTT", "TTT", "TTT" } };
+	build(r, plant, -1, 77, -1, { { 'C', "chemical_controller" }, { 'L', "chemical_hatch" }, { 'I', "item_input_hatch" },
+		{ 'O', "item_output_hatch" }, { 'F', "refinery_casing" }, { 'T', "tower_casing" } });
+	const std::string ctrl = at3(0, 77, 1);
+	r.put(2, 77, 0, "nordic_logistics:vacuum_pipe");
+	r.put(3, 77, 0, "drill_test:bin");
+	r.put(-2, 77, 0, "drill_test:gravel");
+	r.seconds(2);
+	CHECK_MSG(formed(r, ctrl), r.run("return tnx.multiblock.plan('nordic_oil:chemical_plant', " + ctrl + ")"));
+	r.run("return tnx.machines.insert(" + ctrl + ", 'nordic_oil:petrol', 2) + tnx.machines.insert(" + ctrl + ", 'base:coal', 1)");
+	r.seconds(15);
+	CHECK(has(window(r, 0, 77, 1), "chemical.state.unpowered"));
+	r.put(0, 77, 2, "drill_test:power");
+	r.seconds(30);
+	const int rubber = r.count(3, 77, 0, "nordic_oil:rubber"), plastic = r.count(3, 77, 0, "nordic_oil:plastic");
+	const double gravel = tank(r, ctrl, "base:gravel");
+	std::printf("  gummi %d, plast %d, grus i anlegget %.0f\n", rubber, plastic, gravel);
+	CHECK(rubber == 8 && plastic == 8);
+	CHECK(gravel >= 16); // came in through the hatch
+	CHECK(tank(r, ctrl, "nordic_oil:petrol") == 0);
+	r.run("return tnx.machines.insert(" + ctrl + ", 'nordic_oil:heavy_oil', 1)");
+	r.seconds(20);
+	CHECK_MSG(r.count(3, 77, 0, "nordic_oil:asphalt") == 16, "asfalt " + std::to_string(r.count(3, 77, 0, "nordic_oil:asphalt")));
+	CHECK(has(window(r, 0, 77, 1), "chemical.state.idle"));
+	CHECK(can(r, -1, 77, 0, "nordic_oil:jerry_can").empty()); // a can on a goods hatch does nothing
+	r.mm.take_actions();
+	r.put(0, 77, 1, "air");
+	r.seconds(1);
+	int dropped = 0;
+	for (const ModAction &a : r.mm.take_actions()) dropped += a.args.get_string("item") == "base:gravel";
+	CHECK_MSG(dropped > 0, "grusen ble borte");
+}
+
 static void test_engine(const std::string &name, const Pattern &pattern, const std::string &fuel, double watts, double joules) {
 	std::printf("%s\n", name.c_str());
 	Rig r(20);
@@ -522,7 +564,7 @@ int main(int argc, char **argv) {
 		[] { test_rigs(128, RIG_LARGE, "rig_large", 250, 1, 131); }, test_refinery,
 		[] { test_engine("petrol_engine", { { "HCO" } }, "nordic_oil:petrol", 25000, 4e7); },
 		[] { test_engine("diesel_engine", { { "HFF", "FFF", "FFF" }, { "FCO", "FFF", "FFF" } }, "nordic_oil:diesel", 250000, 6e7); },
-		test_many,
+		test_many, test_chemical,
 	};
 	for (size_t i = 0; i < parts.size(); i++) // a third argument runs one part alone
 		if (argc < 4 || std::atoi(argv[3]) == int(i) + 1) parts[i]();

@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.13.0 (punkt 772)
+- **Metallene går i maskindelene:** aluminium, titan, wolfram, platina, litium og kvarts fyller merkelappene i Nordic Machines.
+- **Store maskiner av maskindeler:** med Nordic Machines trenger lysbueovnen og boretårn tier 2 og 3 (kontroller og borehoder) deler fra trinn II til V. Uten Nordic Machines er oppskriftene som før.
+
 ## 0.12.3
 - Raskere når mange blokker endres på en gang (punkt 756): addonen får bare beskjed om sine egne blokker.
 

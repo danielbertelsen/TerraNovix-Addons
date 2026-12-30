@@ -1,5 +1,11 @@
 # Endringer i Nordic Machines base
 
+## 0.3.0 (punkt 772 og 774)
+- **Alle 78 delene kan lages** når Nordic Ores er med: den fyller merkelappene for aluminium, titan, wolfram, platina, litium og kvarts.
+- **Plast:** ny merkelapp `nordic_machines:plastic` i kretskort, kondensator, battericelle og skjermpanel. Nordic Oil fyller den; uten den brukes glass.
+- **Gummi** fra Nordic Oil virker i stedet for lær. Lær står fortsatt, for oljepumpa trenger pakninger før det finnes gummi.
+- Test: `tests/parts_test.cpp` regner ut at alt i Machines, Ores, Power, Oil og Logistics kan lages, med og uten Nordic Ores.
+
 ## 0.2.1
 - Side i guideboka (punkt 624).
 

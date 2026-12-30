@@ -319,7 +319,7 @@ for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
 
 tnx.on("item_used", function(e)
   if not e.has_target then return end
-  -- Skinneleggeren tar opp: fra bakken kommer item_used bare ved snik + høyreklikk (`sneak_use` i rails.lua), om bord ved hvert klikk.
+  -- Skinnetanga tar opp: fra bakken kommer item_used bare ved snik + høyreklikk (`sneak_use` i rails.lua), om bord ved hvert klikk.
   local lift = e.item == M .. "track_layer"
   local g = tnx.subgrids.get(e.frame or 0)
   if g then -- et klikk om bord har kjøretøyets egne celler: regn om til blokka under vogna i verdenen

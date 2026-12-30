@@ -1,175 +1,178 @@
--- Vogna er ett kjøretøy (subgrid) på én blokk som følger banen (`path = true`) til skinnene. Spilleren sitter i den og
--- styrer med W/S (Shift = fortere). Tastene leses bare når de endres (seat_input), ingenting kjører hvert bilde i Lua.
+-- Vognene: ett kjøretøy (subgrid) på én blokk. Her settes de ut, tas opp og kobles, og her sitter spilleren og styrer med W/S
+-- (Shift = fortere). Selve kjøringen er i train.lua.
 local M = "nordic_minecarts:"
-local CART = M .. "cart"
-local TAG = M .. "cart"
+local CART, CHEST = M .. "cart", M .. "cart_chest"
+local rails = require("rails")
+local T = require("train")
+local RIDE = 0.16  -- samme som `ride` i profilen
+local APART = 1.02 -- fra midt til midt på to vogner som står inntil hverandre
 
 -- Kasse med hjul: gulv, fire vegger, fire hjul.
-tnx.register_block({ id = CART, shape = "boxes", hardness = 1.5, sound = "metal", category = M .. "rails", color = "#6c7078",
-  textures = { all = M .. "cart" },
-  boxes = {
-    { 0.08, 0.1, 0.1, 0.92, 0.2, 0.9 },
-    { 0.06, 0.2, 0.08, 0.16, 0.65, 0.92 }, { 0.84, 0.2, 0.08, 0.94, 0.65, 0.92 },
-    { 0.16, 0.2, 0.06, 0.84, 0.65, 0.14 }, { 0.16, 0.2, 0.86, 0.84, 0.65, 0.94 },
-    { 0.1, 0, 0.02, 0.3, 0.2, 0.1 }, { 0.7, 0, 0.02, 0.9, 0.2, 0.1 },
-    { 0.1, 0, 0.9, 0.3, 0.2, 0.98 }, { 0.7, 0, 0.9, 0.9, 0.2, 0.98 },
-  } })
-tnx.register_item({ id = M .. "minecart", stack = 8, category = M .. "rails", color = "#6c7078", texture = M .. "minecart" })
-tnx.register_structure({ id = M .. "cart", palette = { c = CART }, layers = { { "c" } }, anchor = { 0, 0, 0 } })
+local BOXES = {
+  { 0.08, 0.1, 0.1, 0.92, 0.2, 0.9 },
+  { 0.06, 0.2, 0.08, 0.16, 0.65, 0.92 }, { 0.84, 0.2, 0.08, 0.94, 0.65, 0.92 },
+  { 0.16, 0.2, 0.06, 0.84, 0.65, 0.14 }, { 0.16, 0.2, 0.86, 0.84, 0.65, 0.94 },
+  { 0.1, 0, 0.02, 0.3, 0.2, 0.1 }, { 0.7, 0, 0.02, 0.9, 0.2, 0.1 },
+  { 0.1, 0, 0.9, 0.3, 0.2, 0.98 }, { 0.7, 0, 0.9, 0.9, 0.2, 0.98 },
+}
+local function cart(block, item, extra)
+  local d = { id = block, shape = "boxes", boxes = BOXES, hardness = 1.5, sound = "metal", color = "#6c7078", inventory = "none",
+    textures = { all = M .. "cart" }, drops = { { item = item } } }
+  for k, v in pairs(extra or {}) do d[k] = v end
+  tnx.register_block(d)
+  tnx.register_item({ id = item, stack = 8, category = M .. "rails", color = "#6c7078", texture = item })
+  tnx.register_structure({ id = block, palette = { c = block }, layers = { { "c" } }, anchor = { 0, 0, 0 } })
+end
+cart(CART, M .. "minecart")
+local boxes, looks = {}, {}
+for i, b in ipairs(BOXES) do boxes[i], looks[i] = b, {} end
+boxes[#BOXES + 1] = { 0.18, 0.2, 0.16, 0.82, 0.86, 0.84 }
+looks[#BOXES + 1] = { textures = { all = M .. "cart_chest" } }
+cart(CHEST, M .. "chest_minecart", { storage = { slots = 27 }, boxes = boxes, box_looks = looks })
+local ITEMS = { [M .. "minecart"] = CART, [M .. "chest_minecart"] = CHEST }
+local ITEM_OF = { [CART] = M .. "minecart", [CHEST] = M .. "chest_minecart" }
 
-local SPEED, FAST = 8, 14
-local pending = {}   -- subgrid-id -> spiller som skal sette seg når kjøretøyet står
-local driven = {}    -- spiller -> { id, dir (W/S nå), travel (dir ruta er laget for), speed, route, pos }
+-- Vognkrok: høyreklikk på en vogn kobler den til vogna inntil, eller fra.
+tnx.register_item({ id = M .. "cart_hook", stack = 1, category = M .. "rails", color = "#8a8f96", texture = M .. "cart_hook" })
 
-local rails = function() return require("rails") end
-local Route = require("route")
+local pending = {} -- vogn som settes ut -> { player, x, y, z, yaw, pitch, sit }
+local riders = {}  -- spiller -> { id, dir (W/S nå) }
+
+local function say(player, key) tnx.players.message(player, "nordic_minecarts." .. key) end
+local ORIGIN = function(id) return { x = 0, y = 0, z = 0, frame = id } end
 
 local function sit(player, id)
-  tnx.seats.sit("player:" .. player, { x = 0, y = 0, z = 0, frame = id }, { offset = { 0.5, 0.2, 0.5 }, tag = "minecart" })
-  driven[player] = { id = id, dir = 0 }
+  if #(tnx.seats.riders(ORIGIN(id)) or {}) > 0 then return say(player, "cart.taken") end
+  tnx.seats.sit("player:" .. player, ORIGIN(id), { offset = { 0.5, 0.2, 0.5 }, tag = "minecart" })
+  riders[player] = { id = id, dir = 0 }
 end
-local function cart_near(x, y, z)
-  for _, s in ipairs(tnx.subgrids.list()) do
-    local id = type(s) == "table" and s.id or s
-    local g = tnx.subgrids.get(id)
-    if g and g.mod == "nordic_minecarts" and g.tag == TAG then
-      local dx, dy, dz = g.x - x, g.y - y, g.z - z
-      if dx * dx + dy * dy + dz * dz <= 6.25 then return id end
-    end
+
+-- Der vogna får plass på skinna nær `s`: der, eller inntil vogna som står der alt.
+local function free_spot(curve, s)
+  local len = tnx.curves.get(curve).length
+  local function free(d)
+    if d < 0.35 or d > len - 0.35 then return false end
+    local p = tnx.curves.at(curve, d)
+    return not T.near(p.x, p.y + RIDE, p.z, 0.98)
+  end
+  s = math.max(0.35, math.min(len - 0.35, s))
+  if free(s) then return s end
+  local p = tnx.curves.at(curve, s)
+  local other = tnx.subgrids.get(T.near(p.x, p.y + RIDE, p.z, 0.98))
+  local mid = other and tnx.curves.nearest(curve, other.x, other.y - RIDE, other.z).distance or s
+  local way = s < mid and -1 or 1
+  for _, w in ipairs({ way, -way }) do
+    if free(mid + w * APART) then return mid + w * APART end
   end
 end
 
-tnx.on("item_used", function(e)
-  if e.item ~= M .. "minecart" or not e.has_target then return end
+local function place(e)
   local px, py, pz = e.x + 0.5, e.y + 1, e.z + 0.5
-  local near = cart_near(px, py, pz)
-  if near then sit(e.player, near) return end
-  local curve = rails().nearest_rail(px, py, pz, 2.5)
-  if not curve then return end
-  local n = tnx.curves.nearest(curve, px, py, pz)
-  for dy = 0, 1 do
-    local r = tnx.subgrids.spawn("nordic_minecarts:cart", math.floor(n.x), math.floor(n.y) + dy, math.floor(n.z), 0, TAG)
-    if r.ok then
-      pending[r.id] = e.player
-      tnx.inventory.take(e.player, M .. "minecart", 1)
-      return
-    end
+  local curve = rails.nearest_rail(px, py, pz, 2.5)
+  if not curve then return say(e.player, "cart.no_rail") end
+  local s = free_spot(curve, tnx.curves.nearest(curve, px, py, pz).distance)
+  if not s then return say(e.player, "cart.occupied") end
+  local a, look = tnx.curves.at(curve, s), nil
+  for _, p in ipairs(tnx.players.list()) do
+    if p.id == e.player then look = p.look end
   end
-end)
+  local way = look and look.x * a.dx + look.z * a.dz < 0 and -1 or 1 -- nesa dit spilleren ser
+  -- `spawn` dreier blokkene, ikke kjøretøyet: den lages rett fram og settes på skinna når den er klar.
+  local r = tnx.subgrids.spawn(ITEMS[e.item], math.floor(a.x), math.floor(a.y), math.floor(a.z), 0, T.TAG, true)
+  if not r.ok then return say(e.player, "cart.no_rail") end
+  pending[r.id] = { player = e.player, sit = e.item == M .. "minecart", x = a.x, y = a.y + RIDE, z = a.z,
+    yaw = math.deg(math.atan(-a.dz * way, a.dx * way)), pitch = math.deg(math.asin(math.max(-1, math.min(1, a.dy * way)))) }
+  tnx.inventory.take(e.player, e.item, 1)
+end
 
 tnx.on("subgrid_assembled", function(e)
-  local player = pending[e.id]
-  if not player then return end
+  local p = pending[e.id]
+  if not p then return end
   pending[e.id] = nil
-  if e.ok then sit(player, e.id) end
+  if not e.ok then return end
+  tnx.subgrids.teleport(e.id, { x = p.x, y = p.y, z = p.z, yaw = p.yaw, pitch = p.pitch, roll = 0 })
+  tnx.subgrids.add_coupler(e.id, "front", { x = 1, y = 0.3, z = 0.5, kind = "cart" })
+  tnx.subgrids.add_coupler(e.id, "rear", { x = 0, y = 0.3, z = 0.5, kind = "cart" })
+  if p.sit then sit(p.player, e.id) end
 end)
 
--- Første gang (ingen rute ennå): skinna vogna står på. W er den veien nesa peker.
-local function locate(g, dir)
-  local id = rails().nearest_rail(g.x, g.y, g.z, 3)
-  if not id then return nil end
-  local n = tnx.curves.nearest(id, g.x, g.y, g.z)
-  local a = tnx.curves.at(id, n.distance)
-  local yaw = math.rad(g.yaw)
-  local nose = a.dx * math.cos(yaw) - a.dz * math.sin(yaw)
-  return { id = id, s = n.distance, sign = (nose < -0.01 and -1 or 1) * dir }
-end
-
--- Hvor på skinnene vogna er nå (eller der den sist stanset), eller nil.
-local function position(d, g)
-  local f, r = g.follow, d.route
-  if f and r and f.path == r.path then return Route.where(r, f.at) end
-  return d.pos
-end
-
--- Lager ruta videre fra der vogna er og kjører på den. Kjernen beholder farten når banen har samme id.
-local function go(d)
-  local g = tnx.subgrids.get(d.id)
-  if not g then return end
-  local cur = position(d, g)
-  if not (cur and tnx.curves.get(cur.id)) then
-    cur = locate(g, d.dir)
-    d.travel = d.dir
+local function hook(player, id)
+  if T.run_of(id) then return say(player, "cart.moving") end
+  local links, joined = T.links(id), false
+  for _, name in ipairs({ "front", "rear" }) do
+    local n = links[name] and not links[name].other and tnx.subgrids.couplers_near(id, name, 0.6)[1]
+    if n and not T.run_of(n.id) and tnx.subgrids.couple(id, name, n.id, n.coupler, { joint = "chain", range = 0.6 }).ok then joined = true end
   end
-  if not cur then tnx.subgrids.stop(d.id) return end
-  if d.travel ~= d.dir then cur.sign, d.travel = -cur.sign, d.dir end
-  d.pos = cur
-  d.route = Route.build(M .. "r" .. d.id, cur)
-  if not d.route then tnx.subgrids.stop(d.id) return end
-  tnx.subgrids.follow(d.id, d.route.path, { at = d.route.at, speed = d.speed, accel = 3, decel = 5, keep_facing = true,
-    axles = { front = 0.35, rear = -0.35 } })
+  if joined then return say(player, "hook.on") end
+  local linked = false
+  for _, name in ipairs({ "front", "rear" }) do
+    if links[name] and links[name].other then linked = tnx.subgrids.decouple(id, name) and true end
+  end
+  say(player, linked and "hook.off" or "hook.none")
 end
 
-local function halt(d)
-  local g = tnx.subgrids.get(d.id)
-  if g then d.pos = position(d, g) end
-  tnx.subgrids.stop(d.id)
+-- Tar opp en vogn. Når blokka er borte, ryddes kjøretøyet i block_changed under.
+local function pick_up(player, id)
+  if T.run_of(id) then return say(player, "cart.moving") end
+  if #(tnx.seats.riders(ORIGIN(id)) or {}) > 0 then return say(player, "cart.taken") end
+  local block = tnx.world.get_block(ORIGIN(id))
+  if block == CHEST and next(tnx.containers.list(ORIGIN(id)).items or {}) then return say(player, "cart.not_empty") end
+  if not ITEM_OF[block] then return end
+  tnx.world.set_block(ORIGIN(id), "base:air")
+  tnx.inventory.give(player, ITEM_OF[block], 1)
 end
+
+tnx.on("item_used", function(e)
+  if not e.has_target then return end
+  local on = T.get(e.frame) and e.frame -- klikket var på en vogn
+  if (e.frame or 0) ~= 0 then
+    if not on then return end
+    local g = tnx.subgrids.get(on)
+    e.x, e.y, e.z = math.floor(g.x), math.floor(g.y) - 1, math.floor(g.z)
+  end
+  local x, y, z = e.x + 0.5, e.y + 1, e.z + 0.5
+  if ITEMS[e.item] then place(e)
+  elseif e.item == M .. "cart_hook" then
+    local id = on or T.near(x, y, z, 1.2)
+    if id then hook(e.player, id) else say(e.player, "hook.none") end
+  elseif e.item == M .. "rail_tool" then -- fra bakken bare ved snik + høyreklikk (`sneak_use`), på en vogn ved hvert klikk
+    local id = on or T.near(x, y, z, 0.9)
+    if id then pick_up(e.player, id) else rails.lift(e.player, x, y, z) end
+  elseif e.item == M .. "switch_key" then rails.switch(e.player, x, y, z) end
+end)
+
+-- Høyreklikk med tom hånd: sett deg. (Kista i en vogn med kiste åpner spillet selv.)
+tnx.on("block_used", function(e)
+  if e.block == CART and e.item == "" and T.get(e.frame) then sit(e.player, e.frame) end
+end)
+
+-- Vognblokka er borte (tatt opp eller hogd i stykker): det tomme kjøretøyet settes ned, og det etterlater ingenting.
+tnx.on("block_changed", function(e)
+  if not ITEM_OF[e.old] or not T.get(e.frame) then return end
+  T.forget(e.frame)
+  tnx.timers.after(0.2, "scrap", { id = e.frame })
+end, { blocks = { M .. "*" } })
+tnx.on("timer", function(e)
+  local g = e.name == "scrap" and T.get(e.data.id)
+  if not g then return end
+  tnx.paths.remove(M .. "r" .. g.id)
+  tnx.subgrids.teleport(g.id, { x = g.x, y = g.y, z = g.z, yaw = 0, pitch = 0, roll = 0 })
+  tnx.subgrids.disassemble(g.id)
+end)
 
 tnx.on("seat_input", function(e)
-  local d = driven[e.player]
-  if not d then return end
-  local dir = (e.forward or 0) > 0 and 1 or ((e.forward or 0) < 0 and -1 or 0)
-  if dir == d.dir then return end
-  d.dir = dir
-  if dir == 0 then halt(d) return end
-  d.speed = e.sprint and FAST or SPEED
-  go(d)
-end)
-
-local function cart(id)
-  for _, d in pairs(driven) do
-    if d.id == id then return d end
-  end
-end
-
-tnx.on("subgrid_path_node", function(e)
-  local d = cart(e.id)
-  if d and d.dir ~= 0 and d.route and e.path == d.route.path and e.node == d.route.more then go(d) end
-end)
-
--- Sporet tok slutt, eller noe står i veien.
-local function stopped(e)
-  local d = cart(e.id)
-  if d and d.route and e.path == d.route.path then d.pos = Route.where(d.route, e.distance) end
-end
-tnx.on("subgrid_path_end", stopped)
-tnx.on("subgrid_path_blocked", stopped)
-
--- Skinner eller veksler er endret: vognene som kjører får ny rute med en gang.
-local function changed()
-  for _, d in pairs(driven) do
-    local g = d.dir ~= 0 and tnx.subgrids.get(d.id)
-    if g and g.follow then go(d) end
-  end
-end
-tnx.on("curve_placed", changed)
-rails().changed = changed
-
--- Sporvekselnøkkel: høyreklikk nær en skinne som deler seg bytter hvilken gren vogna tar (rett fram eller avgrening).
-tnx.on("item_used", function(e)
-  if e.item ~= M .. "switch_key" or not e.has_target then return end
-  local id = rails().nearest_rail(e.x + 0.5, e.y + 1, e.z + 0.5, 3)
-  local cur = id and tnx.curves.get(id)
-  if not (cur and cur.points) then return end
-  local first, last = cur.points[1], cur.points[#cur.points]
-  local bp, bd
-  for _, p in ipairs({ first, last }) do
-    local d = (p.x - e.x - 0.5) ^ 2 + (p.z - e.z - 0.5) ^ 2
-    if #(tnx.curves.at_point(p.x, p.y, p.z) or {}) > 2 and (not bd or d < bd) then bp, bd = p, d end
-  end
-  if not bp then return end
-  local key = Route.junction_key(bp.x, bp.y, bp.z)
-  local to_branch = tnx.data.get(key) ~= "branch"
-  tnx.data.set(key, to_branch and "branch" or "straight")
-  tnx.players.message(e.player, to_branch and "nordic_minecarts.switch.branch" or "nordic_minecarts.switch.straight")
-  changed()
+  local r = riders[e.player]
+  if not r then return end
+  local f = e.forward or 0
+  local dir = f > 0 and 1 or f < 0 and -1 or 0
+  if dir == r.dir then return end
+  r.dir = dir
+  T.drive(r.id, dir, e.sprint)
 end)
 
 tnx.on("seat_left", function(e)
-  local d = driven[e.rider]
-  if not d then return end
-  tnx.subgrids.stop(d.id)
-  if d.route then tnx.paths.remove(d.route.path) end
-  driven[e.rider] = nil
+  local r = riders[e.rider]
+  if not r then return end
+  riders[e.rider] = nil
+  if r.dir ~= 0 then T.drive(r.id, 0) end
 end)

@@ -1,0 +1,21 @@
+---
+title: Powered, brake and detector rails
+icon: nordic_minecarts:powered_rail
+order: 30
+---
+These are plates you put **on the ground in the middle between the rails** of a track you have already laid. On a slope they work when the plate is right under the track, but they look best where it is flat.
+
+## Powered rail
+A cart that runs over it gets full speed and rolls 64 blocks on, also without a driver. Put another one within 64 blocks to keep it going.
+{recipe nordic_minecarts:powered_rail}
+
+## Brake rail
+The cart brakes softly and stops in the middle of the plate. The driver goes on with a new press of the key.
+{recipe nordic_minecarts:brake_rail}
+
+## Switching on and off
+Press {key:place} on the plate with an empty hand. A cart that stands there leaves when you switch the brake rail **off** or the powered rail **on**. Where the track ends, it goes back.
+
+## Detector rail
+Gives a signal while a cart stands on it or runs over it. With Nordic Circuits you can run a wire from it to a lamp, a door or a PLC.
+{recipe nordic_minecarts:detector_rail}

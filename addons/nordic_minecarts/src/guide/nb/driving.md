@@ -8,6 +8,8 @@ order: 20
 3. Hold {key:sprint} idet du begynner å kjøre, for å kjøre fortere.
 4. {key:sneak} reiser deg.
 
-Du setter deg igjen ved å holde en gruvevogn og trykke {key:place} ved vogna som står der. Du bruker ikke opp den du holder.
+Du setter deg i en vogn som står der ved å trykke {key:place} på den med tom hånd.
 
-Vogna stanser for enden av sporet og når noe står i veien. Den trenger verken brensel eller strøm. I en sporveksel tar den grenen sporvekselnøkkelen har valgt.
+**Ta opp en vogn:** hold skinnetanga, snik ({key:sneak}) og trykk {key:place} på vogna. Den må stå stille, og ingen kan sitte i den.
+
+Vogna stanser for enden av sporet og når noe står i veien. Den trenger verken brensel eller strøm. Ruller den av seg selv etter en [drivskinne](special), bremser du med tasten for motsatt vei. I en sporveksel tar den grenen sporvekselnøkkelen har valgt.

@@ -31,10 +31,13 @@ If something is missing, it is listed in the **Buildings** tab of the town hall.
 ## Research
 Pick a topic in the **Research** tab of the town hall. It costs something from the chests, and the teachers or scholars work at one topic at a time in each house.
 
-- **The school**: Husbandry (barn), Smithing (smithy) and, at level 2, Higher learning (university).
+- **The school**: Husbandry (barn), Smithing (smithy), Masonry (town wall) and, at level 2, Higher learning (university).
 - **The university**: Architecture (level 3 of every building) and Better tools. Level 2 adds Teaching and Weapon training.
 
 Everyone learns their trade faster when the school has a teacher.
+
+## The town wall
+When the school has learned **Masonry**, you can build walls, gates, corners and wall towers. Pick a piece at the building site and press **Build here**: the next piece stands ready beside it. **Choose another** changes to a corner, a gate or a tower. The building site stays, so you can go on later. The whole wall is one row in the town hall, and a press there orders the next level of every piece.
 
 ## Who does what
 Everyone has six skills from 1 to 10, and each trade uses two of them. The colony gives a job to the free citizen who suits it best. To choose yourself, press a citizen in the town hall, or right-click them outside. Those who suit their trade work faster, and everyone gets better with time.

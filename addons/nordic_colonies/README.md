@@ -34,6 +34,9 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
+## Versjon 0.16.0: bymur
+Delene er 7 × 7 rundt ankeret, og muren følger midtlinjen (`rampart` i `tools/draw_buildings.py`). Neste del har ankeret sju blokker videre (`B.after` i `src/buildings.lua`), og et hjørne kommer inn i den ene armen og går videre i den andre. Alle bygg med id som begynner på `wall` er deler av muren. Prøves av `tests/nc_walls_test.gd`.
+
 ## Versjon 0.15.0: forskning
 `src/research.lua` har alle emnene i én tabell: hvor de læres, hva de koster, hvor lang tid de tar og hva de åpner. `R.lock` sier hva et bygg venter på. Kolonien husker `known` (lært) og `study` (i gang, ett emne per hus). Prøves av `tests/nc_research_test.gd`.
 

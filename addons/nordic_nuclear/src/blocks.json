@@ -1,0 +1,295 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_nuclear:reactor_control",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#282a2e",
+      "textures": {
+        "all": "nordic_nuclear:reactor_control"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:reactor_wall",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#969c9a",
+      "textures": {
+        "all": "nordic_nuclear:reactor_wall"
+      },
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:reactor_wall_hot1",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#74281e",
+      "textures": {
+        "all": "nordic_nuclear:reactor_wall_hot1"
+      },
+      "shield": 0.9,
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_nuclear:reactor_wall"
+        }
+      ],
+      "emissive": 1,
+      "light": 4,
+      "light_color": "#a02010"
+    },
+    {
+      "id": "nordic_nuclear:reactor_wall_hot2",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#ce2c12",
+      "textures": {
+        "all": "nordic_nuclear:reactor_wall_hot2"
+      },
+      "shield": 0.9,
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_nuclear:reactor_wall"
+        }
+      ],
+      "emissive": 2,
+      "light": 10,
+      "light_color": "#ff3a18"
+    },
+    {
+      "id": "nordic_nuclear:reactor_wall_hot3",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#ff8022",
+      "textures": {
+        "all": "nordic_nuclear:reactor_wall_hot3"
+      },
+      "shield": 0.9,
+      "inventory": "none",
+      "drops": [
+        {
+          "item": "nordic_nuclear:reactor_wall"
+        }
+      ],
+      "emissive": 3,
+      "light": 14,
+      "light_color": "#ff8a30"
+    },
+    {
+      "id": "nordic_nuclear:reactor_glass",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "glass",
+      "color": "#c4ce96",
+      "textures": {
+        "all": "nordic_nuclear:reactor_glass"
+      },
+      "shield": 0.9,
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_nuclear:steam_port",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#d4d6d8",
+      "textures": {
+        "all": "nordic_nuclear:steam_port"
+      },
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:water_port",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#3a74be",
+      "textures": {
+        "all": "nordic_nuclear:water_port"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:fuel_port",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#c4a428",
+      "textures": {
+        "all": "nordic_nuclear:fuel_port"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:coolant_pump",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#406880",
+      "textures": {
+        "all": "nordic_nuclear:coolant_pump"
+      },
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:scram_button",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#ceaa28",
+      "textures": {
+        "all": "nordic_nuclear:scram_button"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:relief_valve",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#aa6034",
+      "textures": {
+        "all": "nordic_nuclear:relief_valve"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:gauge",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#767c80",
+      "textures": {
+        "all": "nordic_nuclear:gauge"
+      },
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:fuel_column",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#4a6848",
+      "textures": {
+        "all": "nordic_nuclear:fuel_column"
+      },
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:graphite_moderator",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#343438",
+      "textures": {
+        "all": "nordic_nuclear:graphite_moderator"
+      },
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:control_rod",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#7e828c",
+      "textures": {
+        "all": "nordic_nuclear:control_rod"
+      },
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:water_channel",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#4682aa",
+      "textures": {
+        "all": "nordic_nuclear:water_channel"
+      },
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:corium",
+      "shape": "cube",
+      "hardness": 12,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#783c22",
+      "textures": {
+        "all": "nordic_nuclear:corium"
+      },
+      "drops": [],
+      "radiation": 600,
+      "emissive": 2,
+      "light": 8,
+      "light_color": "#ff6a20",
+      "shield": 0,
+      "inventory": "none"
+    }
+  ]
+}

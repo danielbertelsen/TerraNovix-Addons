@@ -406,7 +406,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 **Småting i API 1.120** ([[docs/Smaating-1-120|Småting i API 1.120]]):
 
 - `tnx.world.light(x, y, z)`
-- `tnx.climate.radiation(x, y, z)`
+- `tnx.climate.radiation(x, y, z)`; blokkfeltene `radiation` og `shield` (punkt 752)
 - `tnx.sound.music(player, id [, options])`
 - `tnx.sound.ambient(player, id [, options])`
 - `tnx.sound.playing(player)`

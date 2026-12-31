@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_nuclear:nuclear",
+      "icon": "nordic_nuclear:reactor_control",
+      "order": 77
+    }
+  ]
+}

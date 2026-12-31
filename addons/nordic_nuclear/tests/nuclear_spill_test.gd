@@ -1,0 +1,178 @@
+extends SceneTree
+## Nordic Nuclear i det ekte spillet (main.tscn, intern server, flat verden): reaktoren bygges fra vinduet, skallet gløder etter temperaturen,
+## og kjernen smelter. Fysikken prøves i nuclear_test.cpp. Kjør: bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+const P := "nordic_nuclear:"
+const Y := 8 # overflaten i den flate verdenen
+var failures := 0
+var out := ""
+var main
+var player
+var world
+var server
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func check(what: String, ok: bool) -> void:
+	print(("  ok   " if ok else "  FEIL ") + what)
+	failures += int(not ok)
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _wait(secs: float) -> void:
+	var last := Engine.get_process_frames() + int(secs * 12.0)
+	await _until(func() -> bool: return false, secs)
+	while Engine.get_process_frames() < last:
+		await process_frame
+
+
+func _stand(p: Vector3) -> void:
+	player.body.pos = p
+	player.body.vel = Vector3.ZERO
+	await _wait(0.6)
+
+
+func _put(id: String, cell: Vector3i) -> void:
+	server.set_block(cell, world.find_block(id))
+
+
+func _state(cell: Vector3i, type: String) -> Dictionary:
+	var s = world.get_block_state(cell)
+	return s.get(type, {}) if s is Dictionary else {}
+
+
+## Høyreklikker på kontrolleren og trykker på en knapp i vinduet.
+func _press(cell: Vector3i, button: String) -> void:
+	player.ui_open = false
+	player.target = { "hit": true, "block": cell, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(cell) + Vector3(0.5, 0.5, 1.0) }
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(0.6)
+	if button != "":
+		load("res://scripts/mod_ui.gd").answer(1, { "window": "nordic_nuclear:reactor", "button": button, "values": {}, "closed": true })
+		await _wait(1.0)
+	_close()
+
+
+func _close() -> void:
+	for n in main.find_children("*", "", true, false):
+		if n.get_script() == load("res://ui/structure_window.gd"): # verkstedets eget vindu
+			n.close()
+		elif n.get_script() == load("res://ui/addon_window.gd"):
+			n.close_all()
+	player.ui_open = false
+
+
+func _shot(name: String, from: Vector3, at: Vector3) -> void:
+	if out == "":
+		return
+	var hidden := []
+	for n in main.find_children("*", "CanvasLayer", true, false):
+		if n.visible:
+			n.visible = false
+			hidden.append(n)
+	var cam := Camera3D.new()
+	root.add_child(cam)
+	cam.look_at_from_position(from, at)
+	cam.make_current()
+	for i in 6:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	for n in hidden:
+		n.visible = true
+	cam.queue_free()
+	player.camera.make_current()
+
+
+func _formed(cell: Vector3i) -> bool:
+	return await _until(func() -> bool: return bool(_state(cell, "tnx:multiblock").get("formed", false)), 5.0)
+
+
+func _window(name: String, cell: Vector3i) -> void:
+	_close()
+	await _stand(Vector3(cell) + Vector3(0.5, 0.1, 3.5))
+	player.target = { "hit": true, "block": cell, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(cell) + Vector3(0.5, 0.5, 1.0) }
+	var action: StringName = root.get_node("Controls").action("place")
+	Input.action_press(action)
+	player._use_held()
+	Input.action_release(action)
+	await _wait(1.0)
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+
+
+func _probe(cell: Vector3i, what: String, value := 0.0) -> void:
+	main.mods.emit_command("probe", PackedStringArray([str(cell.x), str(cell.y), str(cell.z), what, str(value)]), 1)
+
+
+func _start() -> void:
+	var args := OS.get_cmdline_user_args()
+	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
+	var worlds = root.get_node("Worlds")
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_ores", "nordic_machines", "nordic_logistics", "nordic_power", "nordic_nuclear", "nuclear_probe"])
+	worlds.selected = id
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	check("spilleren er laget", await _until(func() -> bool: return main.player != null, 40.0))
+	if main.player == null:
+		quit(1)
+		return
+	player = main.player
+	server = main._host.game.containers_net.world
+	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
+	for item: String in ["fuel_rod", "spent_fuel_rod", "geiger_counter", "lead_case", "iodine_tablets", "suit_helmet", "suit_jacket", "suit_trousers", "suit_boots"]:
+		check("gjenstanden %s finnes" % item, player.registry.has_item(P + item))
+
+	var at := Vector3i(0, Y + 1, 0) # én over bakken, så det blir plass til gulvet
+	_put(P + "reactor_control", at)
+	await _stand(Vector3(0.5, Y + 0.1, 3.5))
+	if out != "":
+		await _window("1_vindu_bygge", at)
+	await _press(at, "")
+	await _press(at, "build")
+	check("reaktoren er bygget fra vinduet", await _formed(at))
+	_probe(at, "fill")
+	await _wait(2.5)
+	await _shot("2_kald", Vector3(5, Y + 5, 7), Vector3(0, Y + 2, -2))
+	if out != "":
+		await _window("3_vindu", at)
+		_close()
+	for step in [[450, "reactor_wall_hot1", "4_varm"], [550, "reactor_wall_hot2", "5_rodglodende"], [900, "reactor_wall_hot3", "6_oransje"]]:
+		_probe(at, "temperature", step[0])
+		check("skallet blir %s" % step[1], await _until(func() -> bool: return world.get_block(at + Vector3i(3, 0, 0)) == world.find_block(P + step[1]), 4.0))
+		await _wait(0.8)
+		await _shot(step[2], Vector3(5, Y + 5, 7), Vector3(0, Y + 2, -2))
+	if out != "":
+		await _window("7_vindu_farlig", at)
+		_close()
+	check("reaktoren står etter fargebyttene", await _formed(at))
+	_probe(at, "temperature", 1300)
+	check("kjernen smelter", await _until(func() -> bool: return world.get_block(at) == world.find_block(P + "corium"), 4.0))
+	await _wait(1.0)
+	await _shot("8_smeltet", Vector3(5, Y + 5, 7), Vector3(0, Y + 2, -2))
+	var i := 0
+	for b: String in ["reactor_control", "reactor_wall", "reactor_glass", "steam_port", "water_port", "fuel_port", "coolant_pump", "scram_button", "relief_valve", "gauge",
+			"fuel_column", "graphite_moderator", "control_rod", "water_channel", "corium"]:
+		_put(P + b, Vector3i(-7 + i, Y, 14))
+		i += 1
+	await _wait(1.0)
+	await _shot("9_blokker", Vector3(0.5, Y + 3.5, 22), Vector3(0.5, Y + 0.5, 14))
+	main.queue_free()
+	await process_frame
+	worlds.selected = ""
+	worlds.delete(id)
+	print("nuclear_spill_test: " + ("ALT OK" if failures == 0 else "%d FEIL" % failures))
+	quit(1 if failures > 0 else 0)

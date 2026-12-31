@@ -1,6 +1,7 @@
 -- Spent fuel: it radiates until it has cooled for a while under water. Racks on the bottom of a pool the player digs cool it, a lead cask keeps
 -- what has cooled, and an ordinary chest with rods in it radiates like the rods do.
-local P, L, WINDOW = "nordic_nuclear:", "nordic_nuclear.waste.", "waste"
+local slots = require("slots")
+local P = "nordic_nuclear:"
 local RACK, CASK, SPENT, COOLED = P .. "fuel_rack", P .. "waste_cask", P .. "spent_fuel_rod", P .. "cooled_fuel_rod"
 local DEPTH = 2                      -- blocks of water over a rack before it cools
 local MINUTES = 5                    -- per rod, one at a time in each rack
@@ -32,7 +33,7 @@ end
 -- key -> { x, y, z, block, strength } of the chests with rods in them, kept with the world
 -- shortcut: only chests; a crate in a Nordic Logistics network holds rods without radiating, it says nothing when its contents change
 local chests = {}
-local active, sessions, lamps = {}, {}, {}
+local active, lamps = {}, {}
 
 -- One light for up to 2 x 2 racks: lights cost frame time and shine through stone, so it is low and short enough to stay in the pool.
 local function shine(cooling)
@@ -130,69 +131,20 @@ tnx.on("container_changed", function(e)
   tnx.data.set("chests", chests)
 end)
 
-local function may_use(player, pos)
-  for _, p in ipairs(tnx.players.list()) do
-    if p.id == player and not p.dead and (p.frame or 0) == 0 then
-      return (p.x - pos.x - .5) ^ 2 + (p.y - pos.y - .5) ^ 2 + (p.z - pos.z - .5) ^ 2 <= 64 and tnx.areas.can("player:" .. player, "use", pos).allowed
-    end
-  end
-  return false
-end
-
--- `again`: only when what it says has changed, so nothing is taken out of the hand of a player who is moving rods.
-local function show(player, s, again)
-  local pos, rack = s.pos, s.block == RACK
-  local info = tnx.machines.info(pos.x, pos.y, pos.z)
-  local function label(name, args, color) return { type = "label", text = L .. name, args = args, color = color } end
-  local function slots(id, size, buffer, put) return { type = "slots", id = id, size = size, can_put = put, machine = { x = pos.x, y = pos.y, z = pos.z, buffers = { buffer } } } end
-  local widgets, says
-  if rack then
-    local dry = depth(pos) < DEPTH
-    local working = not dry and info.state == "working"
-    local state = dry and "dry" or working and "cooling" or info.state == "blocked" and "full" or "empty"
-    says = state
-    widgets = { label("rack." .. state, { n = DEPTH, minutes = MINUTES },
-        (dry or state == "full") and "#ec957d" or working and "#7fb4ff" or nil),
-      label("rack.spent"), slots("spent", 1, SPENT), label("rack.cooled"), slots("cooled", 1, COOLED, false) }
-  else
-    says = math.floor(info.buffers[COOLED].amount)
-    widgets = { label("cask.holds", { n = says, max = ROOM[CASK] }), slots("cooled", 1, COOLED) }
-  end
-  if again and says == s.says then return end
-  s.says = says
-  widgets[#widgets + 1] = { type = "slots", id = "bag", size = 9, inventory = true, accepts = rack and { SPENT, COOLED } or { COOLED } }
-  tnx.ui.open(player, WINDOW, { title = "block." .. s.block:gsub(":", "."), width = 420, widgets = widgets })
-  sessions[player] = s
-end
-
-tnx.on("block_used", function(e)
-  if (e.frame or 0) ~= 0 or not ROOM[e.block] then return end
-  local pos = { x = e.x, y = e.y, z = e.z }
-  if may_use(e.player, pos) then show(e.player, { pos = pos, block = e.block }) end
-end)
-tnx.on("ui_action", function(e) if e.window == WINDOW and e.closed then sessions[e.player] = nil end end)
-tnx.on("ui_closed", function(e) if e.window == WINDOW then sessions[e.player] = nil end end)
-tnx.on("player_left", function(e) sessions[e.id] = nil end)
-
-tnx.on("before_machine_remove", function(e)
-  if not ROOM[e.machine] then return end
-  for item, n in pairs(tnx.machines.drain(e.x, e.y, e.z).items) do
-    if n >= 1 then tnx.items.drop(item, math.floor(n), e.x + .5, e.y + .5, e.z + .5) end
-  end
-end)
+slots.add(RACK, { accepts = { SPENT, COOLED }, view = function(pos, info, label, slot)
+  local dry = depth(pos) < DEPTH
+  local working = not dry and info.state == "working"
+  local state = dry and "dry" or working and "cooling" or info.state == "blocked" and "full" or "empty"
+  return { label("waste.rack." .. state, { n = DEPTH, minutes = MINUTES }, (dry or state == "full") and "#ec957d" or working and "#7fb4ff" or nil),
+    label("waste.rack.spent"), slot("spent", SPENT), label("waste.rack.cooled"), slot("cooled", COOLED, false) }, state
+end })
+slots.add(CASK, { accepts = { COOLED }, view = function(_, info, label, slot)
+  local n = math.floor(info.buffers[COOLED].amount)
+  return { label("waste.cask.holds", { n = n, max = ROOM[CASK] }), slot("cooled", COOLED) }, n
+end })
 
 tnx.on("world_started", function()
-  chests, active, sessions, lamps = tnx.data.get("chests") or {}, {}, {}, {}
+  chests, active, lamps = tnx.data.get("chests") or {}, {}, {}
   tnx.timers.every(2, "waste")
 end)
-tnx.on("timer", function(e)
-  if e.name ~= "waste" then return end
-  radiate()
-  for player, s in pairs(sessions) do
-    if tnx.world.get_block(s.pos) == s.block and may_use(player, s.pos) then show(player, s, true)
-    else
-      sessions[player] = nil
-      tnx.ui.close(player, WINDOW)
-    end
-  end
-end)
+tnx.on("timer", function(e) if e.name == "waste" then radiate() end end)

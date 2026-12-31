@@ -116,6 +116,43 @@ func _probe(cell: Vector3i, what: String, value := 0.0) -> void:
 	main.mods.emit_command("probe", PackedStringArray([str(cell.x), str(cell.y), str(cell.z), what, str(value)]), 1)
 
 
+## Vannreaktor og dampgenerator bygget fra vinduene, med rør for varmt vann og returvann mellom dem.
+func _water(at: Vector3i) -> void:
+	var boiler := at + Vector3i(10, 0, 0)
+	for control in [[P + "water_reactor_control", at], [P + "steam_generator", boiler]]:
+		_put(control[0], control[1])
+		await _stand(Vector3(control[1]) + Vector3(0.5, 0.1, 3.5))
+		await _until(func() -> bool: return not world.is_busy(), 20.0)
+		await _press(control[1], "")
+		await _press(control[1], "build")
+		check("%s er bygget fra vinduet" % control[0], await _formed(control[1]))
+	_pipe([at + Vector3i(-1, 4, -4), at + Vector3i(-1, 7, -4), at + Vector3i(-1, 7, 1), at + Vector3i(7, 7, 1), at + Vector3i(7, 0, 1), at + Vector3i(9, 0, 1)])
+	_pipe([at + Vector3i(9, 2, 1), at + Vector3i(9, 9, 1), at + Vector3i(1, 9, 1), at + Vector3i(1, 9, -2), at + Vector3i(1, 4, -2)])
+	_probe(boiler, "fill")
+	_probe(at, "fill")
+	await _wait(1.5)
+	_probe(at, "fill")
+	_probe(at, "rods", 0)
+	check("dampgeneratoren lager damp av varmt vann fra reaktoren", await _until(func() -> bool: return _state(boiler, "tnx:machine").get("cycles", 0) > 0, 90.0))
+	await _shot("14_vannreaktor", Vector3(at) + Vector3(3, 9, 13), Vector3(at) + Vector3(5, 3, -2))
+	if out != "":
+		await _window("15_vindu_vannreaktor", at)
+		await _window("16_vindu_dampgenerator", boiler)
+		_put(P + "centrifuge", at + Vector3i(0, 0, 8))
+		await _wait(0.5)
+		await _window("17_vindu_sentrifuge", at + Vector3i(0, 0, 8))
+	_close()
+
+
+func _pipe(corners: Array) -> void:
+	var p: Vector3i = corners[0]
+	_probe(p, "pipe")
+	for q: Vector3i in corners.slice(1):
+		while p != q:
+			p += (q - p).sign()
+			_probe(p, "pipe")
+
+
 ## Et basseng med to stativer under vann, en beholder og en kiste med brukte staver.
 func _pool(at: Vector3i) -> void:
 	await _stand(Vector3(at) + Vector3(3.5, 0.1, 3.5))
@@ -180,7 +217,7 @@ func _start() -> void:
 	player = main.player
 	server = main._host.game.containers_net.world
 	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
-	for item: String in ["fuel_rod", "spent_fuel_rod", "cooled_fuel_rod", "geiger_counter", "lead_case", "iodine_tablets", "suit_helmet", "suit_jacket", "suit_trousers", "suit_boots"]:
+	for item: String in ["fuel_rod", "enriched_uranium", "enriched_fuel_rod", "spent_fuel_rod", "cooled_fuel_rod", "geiger_counter", "lead_case", "iodine_tablets", "suit_helmet", "suit_jacket", "suit_trousers", "suit_boots"]:
 		check("gjenstanden %s finnes" % item, player.registry.has_item(P + item))
 
 	var at := Vector3i(0, Y + 1, 0) # én over bakken, så det blir plass til gulvet
@@ -211,13 +248,14 @@ func _start() -> void:
 	await _wait(1.0)
 	await _shot("8_smeltet", Vector3(5, Y + 5, 7), Vector3(0, Y + 2, -2))
 	await _pool(Vector3i(70, Y, 0))
+	await _water(Vector3i(120, Y + 1, 0))
 	var i := 0
-	for b: String in ["reactor_control", "reactor_wall", "reactor_glass", "steam_port", "water_port", "fuel_port", "coolant_pump", "scram_button", "relief_valve", "gauge",
-			"fuel_column", "graphite_moderator", "control_rod", "water_channel", "fuel_rack", "waste_cask", "corium"]:
-		_put(P + b, Vector3i(-7 + i, Y, 14))
+	for b: String in ["reactor_control", "water_reactor_control", "reactor_wall", "reactor_glass", "steam_port", "water_port", "hot_port", "return_port", "fuel_port", "coolant_pump", "scram_button", "relief_valve", "gauge",
+			"fuel_column", "graphite_moderator", "control_rod", "water_channel", "steam_generator", "tube_bundle", "centrifuge", "fuel_rack", "waste_cask", "corium"]:
+		_put(P + b, Vector3i(-11 + i, Y, 14))
 		i += 1
 	await _wait(1.0)
-	await _shot("9_blokker", Vector3(0.5, Y + 3.5, 22), Vector3(0.5, Y + 0.5, 14))
+	await _shot("9_blokker", Vector3(0.5, Y + 4.5, 25), Vector3(0.5, Y + 0.5, 14))
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""

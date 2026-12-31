@@ -9,7 +9,7 @@ local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower" }
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
@@ -86,6 +86,15 @@ local function post(c, b, k, again)
   colony.save(c)
 end
 
+-- Whether there is water to fish in (or ice) near x, y, z.
+function B.water(x, y, z)
+  local n = 0
+  for id, count in pairs((tnx.world.scan(x - 16, y - 6, z - 16, x + 16, y + 2, z + 16) or {}).counts or {}) do
+    if id:find("^base:water") or id == "base:ice" then n = n + count end
+  end
+  return n >= 30
+end
+
 -- A new building with its door at x, y, z (the building site), its back away from the player.
 function B.order(c, kind, x, y, z, player)
   local k = B.kind(kind)
@@ -104,6 +113,7 @@ function B.order(c, kind, x, y, z, player)
   local d = k.front or (plans[k.levels[1]:sub(#P + 1)] or {}).front or 6
   local b = { kind = kind, level = 0, x = x - fx * d, y = y, z = z - fz * d, rot = rot }
   if colony.at(b.x, b.y, b.z) ~= c then return tnx.players.message(player, M .. "site_outside") end
+  if kind == "fishery" and not B.water(x, y, z) then return tnx.players.message(player, M .. "site_no_water") end
   c.buildings[#c.buildings + 1] = b
   post(c, b, k)
   tnx.players.message(player, M .. "ordered")
@@ -139,6 +149,11 @@ tnx.on("job_done", function(e)
     return post(c, b, B.kind(b.kind), true)
   end
   -- still lacking after that: the house counts as built, the town hall shows what it lacks, and a press there tries again
+  local plan = B.plan(b)
+  if plan and plan.water then
+    local x, y, z = B.world(b, plan.water[1], plan.water[2], plan.water[3])
+    tnx.world.set_block(x, y, z, "base:water")
+  end
   b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
   if b.kind == "townhall" then colony.grow(c, b.level) end
@@ -192,7 +207,7 @@ tnx.on("npc_needs_material", function(e)
   local c, b = of_job(job and job.id)
   if not c or e.full or not next(e.missing or {}) then return end -- a full sack lacks nothing
   local first = not b.missing
-  b.missing = e.missing
+  b.missing, b.asked = e.missing, colony.seconds(tnx.calendar.get())
   if first then tnx.players.message(c.owner, M .. "needs_material") end
 end)
 

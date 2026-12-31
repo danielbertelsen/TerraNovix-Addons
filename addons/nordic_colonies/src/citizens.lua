@@ -7,6 +7,7 @@ local needs = require("needs")
 local clothes = require("clothes")
 local buildings = require("buildings")
 local work = require("work")
+local hands = require("hands")
 local guard = require("guard")
 local away_time = require("away")
 local Z = {}
@@ -38,11 +39,15 @@ tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "miner", when = { { memory = WORK .. "miner" } }, act = { work = work.BOARDS.miner } },
   { goal = P .. "courier", when = { { memory = WORK .. "courier" } }, act = { work = work.BOARDS.courier } },
   { goal = P .. "guard", when = { { memory = WORK .. "guard" } }, act = { wander = 10, around = WORK .. "guard", pause = 4 } },
+  { goal = P .. "smith", when = { { memory = WORK .. "smith" } }, act = { wander = 3, around = WORK .. "smith", pause = 5 } },
+  { goal = P .. "carpenter", when = { { memory = WORK .. "carpenter" } }, act = { wander = 3, around = WORK .. "carpenter", pause = 5 } },
+  { goal = P .. "herder", when = { { memory = WORK .. "herder" } }, act = { wander = 5, around = WORK .. "herder", pause = 5 } },
+  { goal = P .. "fisher", when = { { memory = WORK .. "fisher" } }, act = { wander = 3, around = WORK .. "fisher", pause = 8 } },
   { goal = P .. "cook", when = { { memory = WORK .. "cook" } }, act = { wander = 3, around = WORK .. "cook", pause = 5 } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
-local TRADES = { "builder", "guard", "forester", "farmer", "cook", "miner", "courier" }
+local TRADES = { "builder", "guard", "forester", "farmer", "cook", "fisher", "herder", "carpenter", "smith", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
 local told = {} -- colony id -> the look when the owner may be told again that someone is hungry
 local steps, done, phase = nil, 0, 0 -- the round under way (nil until the world has started)
@@ -60,14 +65,19 @@ end
 
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
--- Where a citizen spends the day: in front of one of the buildings, or at the town hall (they are spread over the town, for two
--- hundred in one place stand on top of each other). With a trade: in front of a building with that trade.
-local function spot(c, who, trade)
+-- The building a citizen belongs to by day: any of the town, or with a trade one that has it. Nil: the town hall.
+local function workplace(c, who, trade)
   local list = {}
   for _, b in ipairs(c.buildings) do
     if b.level > 0 and buildings.plan(b) and (not trade or work.TRADES[b.kind] == trade) then list[#list + 1] = b end
   end
-  local b = list[trade and #list > 0 and who.n % #list + 1 or who.n % (#list + 1)]
+  return list[trade and #list > 0 and who.n % #list + 1 or who.n % (#list + 1)]
+end
+
+-- Where a citizen spends the day: in front of one of the buildings, or at the town hall (they are spread over the town, for two
+-- hundred in one place stand on top of each other). With a trade: in front of a building with that trade.
+local function spot(c, who, trade)
+  local b = workplace(c, who, trade)
   if not b then return { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 } end
   local x, y, z = buildings.world(b, 0, 0, buildings.plan(b).front)
   return { x = x + 0.5, y = y, z = z + 0.5 }
@@ -269,6 +279,7 @@ local function look(r, k, who, i)
         k.seeds = k.seeds or work.seeds(c)
         if work.cook(c, l, TICK * pace, k.seeds) then k.food = nil end -- there is food now, if there was none
       end
+      if state == "work" and hands.ROUND[who.job] and hands.work(c, workplace(c, who, who.job), who.job, l, TICK * pace) then k.food = nil end
       -- Stuck: in water, or on the way somewhere without ever getting there. Only getting there starts the count again, so a
       -- night that is shorter than LOST still counts.
       local goal = state == "home" and bed or food and food.at

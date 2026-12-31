@@ -106,6 +106,13 @@ def main():
             row += ", field = { %d, %d, %d, %d, %d, %d }" % tuple(at("field")[0] + at("field")[1])
         if at("shaft"):
             row += ", dig = { %d, %d, %d }" % tuple(at("work")[0])
+        wet = [k for k, b in st["palette"].items() if b == "base:water"]
+        for y, layer in enumerate(st["layers"]):
+            for z, r in enumerate(layer):
+                for x, ch in enumerate(r):
+                    if ch in wet:  # one cell: the last one wins
+                        water = ", water = { %d, %d, %d }" % (x - ax, y - ay, z - az)
+        row += water if wet else ""
         rows.append('  ["%s"] = { %s },' % (st["id"], row))
     (folder / "plans.lua").write_text("-- Made by tools/pack.py from structures/. Do not edit.\nreturn {\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
     print("%d structures -> %s" % (len(out), folder))

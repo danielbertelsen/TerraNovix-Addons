@@ -1,0 +1,244 @@
+{
+  "structures": [
+    {
+      "id": "barn_3",
+      "palette": {
+        "A": "base:grass",
+        "B": "base:stone_bricks",
+        "C": "base:spruce_planks",
+        "D": "base:gravel",
+        "E": "nordic_villages:fence",
+        "F": "base:oak_log",
+        "G": "nordic_villages:red_boards",
+        "H": "nordic_building_blocks:hay_bale",
+        "I": "base:chest",
+        "J": "nordic_villages:barrel",
+        "K": "nordic_building_blocks:door_oak",
+        "L": "nordic_building_blocks:gate_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_villages:window_rw",
+        "O": "nordic_villages:window_re",
+        "P": "nordic_villages:window",
+        "Q": "nordic_building_blocks:door_oak_unlc",
+        "R": "nordic_villages:lantern",
+        "S": "base:birch_planks_stair_s",
+        "T": "nordic_building_blocks:slate_tiles_stair_s",
+        "U": "base:birch_planks_stair",
+        "V": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "            AAAAAAAAAAAA",
+          " BBBBBBBBBBBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BCCCCCCCCCBAAAAAAAAAAAA",
+          " BBBBBBBBBBBAAAAAAAAAAAA",
+          " AAAADDDAAAA            ",
+          "     DDD                "
+        ],
+        [
+          "            .EEEEEEEEEEE",
+          " FGGGGGGGGGF.E........HE",
+          " G...I.H...G.E.........E",
+          " GJ.......HG.E.........E",
+          " G.........G.E.........E",
+          " G.........G.E.........E",
+          " G.........G.E.........E",
+          " G.........G.E.........E",
+          " G.........G.E.........E",
+          " G.........G.E.........E",
+          " FGGGGKGGGGF.EEEEELEEEEE",
+          " ...........            ",
+          "                        "
+        ],
+        [
+          "            ............",
+          " FGGMGGGMGGF............",
+          " G.........G............",
+          " G........HG............",
+          " G.........G............",
+          " N.........O............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " FGGPGQGPGGF............",
+          " ....R......            ",
+          "                        "
+        ],
+        [
+          "            ............",
+          " FGGGGGGGGGF............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " G.........G............",
+          " FGGGGGGGGGF............",
+          " ...........            ",
+          "                        "
+        ],
+        [
+          "STTTTTTTTTTTS           ",
+          " FGGGGGGGGGF            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " FGGGGGGGGGF            ",
+          "UVVVVVVVVVVVU           ",
+          "                        "
+        ],
+        [
+          "                        ",
+          "STTTTTTTTTTTS           ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          "UVVVVVVVVVVVU           ",
+          "                        ",
+          "                        "
+        ],
+        [
+          "                        ",
+          "                        ",
+          "STTTTTTTTTTTS           ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          "UVVVVVVVVVVVU           ",
+          "                        ",
+          "                        ",
+          "                        "
+        ],
+        [
+          "                        ",
+          "                        ",
+          "                        ",
+          "STTTTTTTTTTTS           ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          " G.........G            ",
+          "UVVVVVVVVVVVU           ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        "
+        ],
+        [
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "STTTTTTTTTTTS           ",
+          " G.........G            ",
+          " G.........G            ",
+          "UVVVVVVVVVVVU           ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        "
+        ],
+        [
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "STTTTTTTTTTTS           ",
+          "UVVVVVVVVVVVU           ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        ",
+          "                        "
+        ]
+      ],
+      "anchor": [
+        6,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            6,
+            1,
+            11
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            6,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "barn"
+        },
+        {
+          "type": "field",
+          "at": [
+            14,
+            1,
+            1
+          ],
+          "dir": "s",
+          "name": "a"
+        },
+        {
+          "type": "field",
+          "at": [
+            22,
+            1,
+            9
+          ],
+          "dir": "s",
+          "name": "b"
+        },
+        {
+          "type": "work",
+          "at": [
+            12,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "herder"
+        }
+      ]
+    }
+  ]
+}

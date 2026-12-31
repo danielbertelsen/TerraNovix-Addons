@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.18.0
+- **Skuffer og store lagre er kister (punkt 807):** innbyggerne henter mat, varer og materialer fra skuffer, tønner, kasser, større kister og det store lageret i Nordic Logistics 0.10, og legger fra seg der, som i en vanlig kiste. Det gjelder alle blokker en addon har lagt i merkelappen `tnx:chest`. En skuffestyring er ikke selv et lager; skuffene inntil er med hver for seg.
+
 ## 0.17.0
 - **Landet vokser med byen (punkt 863):** hvert ferdige bygg gir land 16 blokker ut fra seg, og et vakttårn eller murtårn 32, 40 og 48 blokker på nivå 1, 2 og 3. Bygg ved kanten for å utvide dit du vil, opptil 128 blokker fra rådhuset til hver side (257 blokker bredt). Rådhuset gir fortsatt land som før.
 - Landet kan ikke vokse inn i en annen koloni, og en ny koloni kan ikke grunnlegges på land som er tatt.

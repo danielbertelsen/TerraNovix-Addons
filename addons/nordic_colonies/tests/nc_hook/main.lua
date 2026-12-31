@@ -102,3 +102,9 @@ tnx.on("mob_killed", function(e)
   if e.id == "nordic_colonies:robber" and mark then tnx.world.set_block(mark[1], mark[2], mark[3], "base:gold_ore") end
 end)
 tnx.on("mob_attack_ended", function(e) print("nc_hook: attack ended " .. tostring(e.id) .. " " .. tostring(e.target) .. " " .. tostring(e.reason)) end)
+-- The storage test: a drawer from Nordic Logistics gets bread in it.
+tnx.on("block_changed", function(e)
+  if e.new ~= "nordic_logistics:drawer_1" then return end
+  local r = tnx.containers.insert(e.x, e.y, e.z, "base:bread", 3, { as = "player:" .. tnx.players.list()[1].id })
+  print("nc_hook: bread in the drawer " .. tostring(r.moved or r.reason))
+end)

@@ -27,7 +27,7 @@ local function set_switch(step, id)
   if not step.want then return true end
   local name = rails.switch_name(step.p.x, step.p.y, step.p.z)
   if (tnx.data.get(name) or "straight") == step.want then return true end
-  if C.near(step.p.x, step.p.y, step.p.z, 3) or S.held(step.p, id) then return false end
+  if C.near(step.p.x, step.p.y, step.p.z, Route.SWITCH_ROOM) or S.held(step.p, id) then return false end
   tnx.data.set(name, step.want)
   S.changed()
   A.switched()
@@ -70,8 +70,10 @@ local function find(id, loc, train, only)
   local goal = T.track(plan.stops[plan.at])
   local best
   for _, dir in ipairs(goal and { 1, -1 } or {}) do
-    local ahead = dir > 0 and train.front or train.rear
-    local way = (not only or only == dir) and Route.plan(loc.id, loc.s, loc.sign * dir, goal.id, goal.distance, ahead - ARRIVED)
+    local ahead, behind = train.front, train.rear
+    if dir < 0 then ahead, behind = behind, ahead end
+    local way = (not only or only == dir) and Route.plan(loc.id, loc.s, loc.sign * dir, goal.id, goal.distance, ahead - ARRIVED,
+      { ahead = ahead, behind = behind, points = train.points })
     if way and (not best or way.length < best.length) then best, way.dir, way.i = way, dir, 1 end
   end
   return best
@@ -109,6 +111,9 @@ function A.steer(id, t, train, g, v)
   if not loc then plan.note = "no_track" return 0 end
   local moving = v > 0.05 and t.dir or nil
   local left = way and left_on(way, loc, way.dir)
+  if left and way.turn and v < 0.05 and left - (way.dir > 0 and train.front or train.rear) < ARRIVED then
+    way, left, t.lost = nil, nil, 0 -- hele toget er forbi vekselen: finn veien videre, den andre veien
+  end
   if not left then
     -- I en veksel kan midten av vogna se ut til å stå på nabosporet et øyeblikk.
     t.lost = (t.lost or 0) + 1

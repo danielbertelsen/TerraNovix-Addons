@@ -37,7 +37,7 @@
   "nordic_trains.auto.close": "Close",
   "nordic_trains.hud.station": "At the station",
   "nordic_trains.hud.switch": "Waiting for a switch",
-  "nordic_trains.hud.no_way": "No way to the next station. Trains only turn back at stations.",
+  "nordic_trains.hud.no_way": "No way to the next station. To turn back behind a switch, the train needs track there 5 blocks longer than itself.",
   "nordic_trains.hud.no_stops": "The route is empty",
   "block.nordic_trains.wagon_wall_red": "Red Wagon Wall",
   "block.nordic_trains.wagon_wall_green": "Green Wagon Wall",

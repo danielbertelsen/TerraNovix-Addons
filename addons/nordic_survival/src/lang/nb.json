@@ -44,6 +44,13 @@
     "item.nordic_survival.herb_tea": "Urtete",
     "setting.heat.label": "Heteslag",
     "setting.heat.description": "Du blir overopphetet i sterk varme og i tykke klær om sommeren.",
-    "death.cause.nordic_survival:heatstroke": "Du døde av heteslag"
+    "death.cause.nordic_survival:heatstroke": "Du døde av heteslag",
+    "mod.nordic_survival.air": "Luft",
+    "mod.nordic_survival.hud.smoke": "Røyk! Åpne døra",
+    "mod.nordic_survival.hud.air": "Får pusten igjen",
+    "mod.nordic_survival.smoky": "Rommet fylles med røyk fra bålet. Åpne døra eller lag et hull i taket. Et ildsted av stein ryker ikke inne.",
+    "setting.smoke.label": "Røyk",
+    "setting.smoke.description": "Bålet fyller et lukket rom med røyk. Ildstedet av stein gjør ikke det.",
+    "death.cause.nordic_survival:smoke_death": "Du ble kvalt av røyk"
   }
 }

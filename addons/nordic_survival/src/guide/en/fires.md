@@ -8,6 +8,13 @@ order: 2
 
 Right-click the fire and add fuel: logs, planks, sticks or coal. It gives heat and light, and keeps burning while you are away. The stone hearth burns twice as long.
 
+## Smoke
+
+The campfire smokes. In a closed room the smoke builds up, and after a minute or two you start to lose your breath: you cough, walk slower and in the end take damage.
+
+- Open the door or make a hole in the roof. The smoke goes out, and so does some heat.
+- Switch to a stone hearth. It leads the smoke out, so the room can stay closed.
+
 ## Houses
 
 A closed room keeps the heat. Logs, planks, dirt and snow insulate better than stone. Wool from Nordic Building Blocks insulates best.

@@ -44,6 +44,13 @@
     "item.nordic_survival.herb_tea": "Herb tea",
     "setting.heat.label": "Heatstroke",
     "setting.heat.description": "You overheat in strong heat, and in thick clothes in summer.",
-    "death.cause.nordic_survival:heatstroke": "You died of heatstroke"
+    "death.cause.nordic_survival:heatstroke": "You died of heatstroke",
+    "mod.nordic_survival.air": "Air",
+    "mod.nordic_survival.hud.smoke": "Smoke! Open the door",
+    "mod.nordic_survival.hud.air": "Catching your breath",
+    "mod.nordic_survival.smoky": "The room is filling with smoke from the campfire. Open the door or make a hole in the roof. A stone hearth does not smoke indoors.",
+    "setting.smoke.label": "Smoke",
+    "setting.smoke.description": "A campfire fills a closed room with smoke. The stone hearth does not.",
+    "death.cause.nordic_survival:smoke_death": "You choked on smoke"
   }
 }

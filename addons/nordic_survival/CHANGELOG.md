@@ -1,5 +1,11 @@
 # Nordic Survival: endringer
 
+## 0.4.0 (punkt 826)
+Røyk i rom.
+- **Bålet ryker.** I et lukket rom samler røyken seg. Etter et minutt eller to får du en melding og en stolpe («Røyk! Åpne døra»), så hoster du og går saktere, og til slutt tar du skade (samme gulv som kulden). I tykk røyk tar det 4, 2 eller 1 minutt fra frisk til tom på Lett, Normal og Vanskelig.
+- **Det hjelper** å åpne døra eller lage et hull i taket (da går noe av varmen også), eller å bytte til ildstedet av stein, som leder røyken ut.
+- Ute ryker det ikke noe sted. Kan slås av når du lager verdenen.
+
 ## 0.3.3 (punkt 790)
 - Kulde og hete spurte core om følt temperatur hver for seg hvert sekund. Nå spørres det én gang og svaret deles. Ingen endring i spillet.
 

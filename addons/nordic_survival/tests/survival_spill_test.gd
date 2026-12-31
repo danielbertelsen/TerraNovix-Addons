@@ -128,6 +128,10 @@ func _start() -> void:
 	main._host.game.weather.day_count = 3
 	main._host.game._clock.set_hour(2.0)
 	main._host.game.weather.set_weather("base:clear", 100000.0)
+	if "--bare-royk" in args:
+		await _smoke()
+		_done(worlds, id)
+		return
 	await _food_and_water()
 	if "--bare-mat" in args:
 		await _sleep_and_heat()
@@ -208,7 +212,36 @@ func _start() -> void:
 	check("på 0 tar du skade (%.1f av %.1f)" % [player.vitals.health, hp], player.vitals.health < hp)
 	await _shot("5_fryser")
 	await _sleep_and_heat()
+	await _smoke()
 	_done(worlds, id)
+
+
+## Et bål i et lukket hus ryker det fullt, en åpen dør lufter ut, og ildstedet ryker ikke.
+func _smoke() -> void:
+	main._host.game.weather.set_weather("base:clear", 100000.0)
+	_wear("wool", ["hat", "sweater", "trousers", "socks"])
+	var o := Vector3i(-40, Y, 0)
+	_house(o)
+	_put(P + "campfire", o + Vector3i(0, 0, -2))
+	_go(Vector3(o) + Vector3(0.5, 0.1, 1.5))
+	_mod("probe_warmth", [100])
+	await _wait(3.0)
+	_mod("probe_fuel", [o.x, o.y, o.z - 2, "base:coal", 4])
+	var t := Time.get_ticks_msec()
+	var smoky: bool = await _until(func() -> bool: return _bar("smoke") >= 0.0 and _bar("smoke") < 90.0, 180.0)
+	check("lukket hus med bål fylles med røyk (luft %.1f etter %d s)" % [_bar("smoke"), (Time.get_ticks_msec() - t) / 1000], smoky)
+	await _shot("8_royk")
+	for y in 2:
+		_put("", o + Vector3i(0, y, 3))
+	var low := _bar("smoke")
+	check("med åpen dør blir lufta frisk igjen (fra %.1f)" % low, await _until(func() -> bool: return _bar("smoke") < 0.0, 180.0))
+	for y in 2:
+		_put("base:oak_planks", o + Vector3i(0, y, 3))
+	_put(P + "hearth", o + Vector3i(0, 0, -2))
+	await _wait(2.0)
+	_mod("probe_fuel", [o.x, o.y, o.z - 2, "base:coal", 4])
+	await _wait(100.0)
+	check("ildstedet ryker ikke inne (%.1f)" % _bar("smoke"), _bar("smoke") < 0.0)
 
 
 ## En natt i en seng ute om vinteren, bandasje, og en sommerdag i ull.

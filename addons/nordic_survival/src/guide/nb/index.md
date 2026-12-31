@@ -10,4 +10,4 @@ Kulde, hete, tørst, søvn og variert mat.
 - [Hete og søvn](heat)
 - [Mat og bandasjer](food)
 
-Kulde, heteslag, tørst og variert mat kan slås av for hver verden.
+Kulde, heteslag, tørst, variert mat og røyk kan slås av for hver verden.

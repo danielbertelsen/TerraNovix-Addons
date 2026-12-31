@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T18:58:33Z",
+  "generated": "2026-12-31T18:59:11Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -692,8 +692,8 @@
     {
       "id": "nordic_nuclear",
       "name": "Nordic Nuclear",
-      "version": "0.2.0",
-      "description": "A graphite reactor you lay out yourself: fuel, graphite, control rods and water channels in a shell of any size, steam for the turbines in Nordic Power, and pumps that need electricity. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, and a meltdown you choose the size of per world.",
+      "version": "0.3.0",
+      "description": "A graphite reactor you lay out yourself: fuel, graphite, control rods and water channels in a shell of any size, steam for the turbines in Nordic Power, and pumps that need electricity. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, a pool of water and lead casks for the spent fuel, and a meltdown you choose the size of per world.",
       "api": "1.275",
       "requires": [
         "block_radiation",
@@ -718,15 +718,17 @@
         "players.items",
         "players.affect",
         "entities.edit",
-        "events.cancel"
+        "events.cancel",
+        "data.store"
       ],
-      "size": 46247,
-      "url": "releases/nordic_nuclear/nordic_nuclear-0.2.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.2.0/nordic_nuclear-0.2.0.zip",
-      "sha256": "6d9eaa0614f18a7140f423421e1ce14a3754dd476117c49b50f250cce25710a5",
+      "size": 55734,
+      "url": "releases/nordic_nuclear/nordic_nuclear-0.3.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.3.0/nordic_nuclear-0.3.0.zip",
+      "sha256": "2405aac9171afb1fa8095039b51a5754e396391d844c43ede7e1021f3269dec9",
       "validated_api": "1.276",
       "versions": [
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     {
@@ -815,7 +817,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "description": "Water wheels, windmills, a large wind turbine, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.267",
       "requires": [
@@ -873,10 +875,10 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1772025,
-      "url": "releases/nordic_power/nordic_power-0.9.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.9.1/nordic_power-0.9.1.zip",
-      "sha256": "a96277f1654c3c325b994a1438d6d7cb267704746b6ad2dd257d179323bfb8f7",
+      "size": 1797531,
+      "url": "releases/nordic_power/nordic_power-0.10.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.10.0/nordic_power-0.10.0.zip",
+      "sha256": "10dbdd65b8007fa11fa2a637cf31fbaf6642f1d46dfa9b6adce876a686eef481",
       "validated_api": "1.276",
       "versions": [
         "0.2.4",
@@ -897,7 +899,8 @@
         "0.8.0",
         "0.8.1",
         "0.9.0",
-        "0.9.1"
+        "0.9.1",
+        "0.10.0"
       ]
     },
     {

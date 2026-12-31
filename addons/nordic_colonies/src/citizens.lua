@@ -9,6 +9,7 @@ local buildings = require("buildings")
 local work = require("work")
 local hands = require("hands")
 local skills = require("skills")
+local research = require("research")
 local guard = require("guard")
 local away_time = require("away")
 local Z = {}
@@ -44,11 +45,13 @@ tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "carpenter", when = { { memory = WORK .. "carpenter" } }, act = { wander = 3, around = WORK .. "carpenter", pause = 5 } },
   { goal = P .. "herder", when = { { memory = WORK .. "herder" } }, act = { wander = 5, around = WORK .. "herder", pause = 5 } },
   { goal = P .. "fisher", when = { { memory = WORK .. "fisher" } }, act = { wander = 3, around = WORK .. "fisher", pause = 8 } },
+  { goal = P .. "teacher", when = { { memory = WORK .. "teacher" } }, act = { wander = 3, around = WORK .. "teacher", pause = 8 } },
+  { goal = P .. "scholar", when = { { memory = WORK .. "scholar" } }, act = { wander = 3, around = WORK .. "scholar", pause = 8 } },
   { goal = P .. "cook", when = { { memory = WORK .. "cook" } }, act = { wander = 3, around = WORK .. "cook", pause = 5 } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
-local TRADES = { "builder", "guard", "forester", "farmer", "cook", "fisher", "herder", "carpenter", "smith", "miner", "courier" }
+local TRADES = { "builder", "guard", "forester", "farmer", "cook", "teacher", "scholar", "fisher", "herder", "carpenter", "smith", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
 local told = {} -- colony id -> the look when the owner may be told again that someone is hungry
 local steps, done, phase = nil, 0, 0 -- the round under way (nil until the world has started)
@@ -64,6 +67,9 @@ local function same(a, b)
   for k in pairs(b) do if a[k] == nil then return false end end
   return true
 end
+
+-- How fast a citizen does a trade: their skill, and the tools of the colony.
+local function speed(c, who, trade) return skills.pace(who, trade) * research.tools(c) end
 
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
@@ -265,7 +271,7 @@ local function look(r, k, who, i)
         if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
       end
       guard.body(n.uid, id)
-      k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard" and skills.pace(who, "guard"), l = l }
+      k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard" and speed(c, who, "guard") * (research.known(c, "training") and 1.25 or 1), l = l }
       local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
       local bed = not shooed[id] and bed_of(c, i)
       local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
@@ -325,10 +331,11 @@ local function look(r, k, who, i)
       end
       if state == "work" and who.job == "cook" then
         k.seeds = k.seeds or work.seeds(c)
-        if work.cook(c, l, TICK * pace * skills.pace(who, "cook"), k.seeds) then k.food = nil end -- there is food now, if there was none
+        if work.cook(c, l, TICK * pace * speed(c, who, "cook"), k.seeds) then k.food = nil end -- there is food now, if there was none
       end
-      if state == "work" and hands.ROUND[who.job] and hands.work(c, workplace(c, who, who.job), who.job, l, TICK * pace * skills.pace(who, who.job)) then k.food = nil end
-      if state == "work" and skills.learn(who, TICK * pace) then
+      if state == "work" and hands.ROUND[who.job] and hands.work(c, workplace(c, who, who.job), who.job, l, TICK * pace * speed(c, who, who.job)) then k.food = nil end
+      if state == "work" and research.PLACE[who.job] then research.work(c, who.job, TICK * pace * speed(c, who, who.job)) end
+      if state == "work" and skills.learn(who, TICK * pace * k.taught) then
         colony.save(c, i)
       end
       -- Stuck: in water, or on the way somewhere without ever getting there. Only getting there starts the count again, so a
@@ -433,7 +440,7 @@ local function round()
       end
     end
     -- food = nil: not looked yet, false: nothing to eat. stock: the chests as clothes.lua read them in this round.
-    local k = { c = c, want = want, orders = orders, lacking = lacking, away = away, gone = {}, out = {} } -- out: the live citizens, for the guards
+    local k = { c = c, want = want, orders = orders, lacking = lacking, away = away, taught = research.teaching(c), gone = {}, out = {} } -- out: the live citizens, for the guards
     -- new jobs for the buildings every ten seconds, one here and one there between the citizens: looking over a wood or all the
     -- chests is work enough for one tick
     local due = looks[c.id] % 5 < pace and not c.left and c.buildings or {}

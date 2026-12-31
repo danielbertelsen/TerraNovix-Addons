@@ -26,6 +26,15 @@ Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der f
 - **Fiskerhytte**: fisk hele året. Må stå høyst 16 blokker fra vann.
 - **Gruve**: graver en gang fra bunnen av sjakta.
 - **Vakttårn**: [vakter](raids).
+- **Skole** og **universitet**: forskning, se under.
+
+## Forskning
+Velg et emne i fanen **Forskning** i rådhuset. Det koster noe fra kistene, og lærerne eller de lærde arbeider med ett emne om gangen i hvert hus.
+
+- **Skolen**: Husdyr (fjøs), Smikunst (smie) og, på nivå 2, Høyere lærdom (universitet).
+- **Universitetet**: Byggekunst (nivå 3 for alle bygg) og Bedre verktøy. På nivå 2 kommer Læremåter og Våpenøving.
+
+Alle lærer yrkene sine fortere når skolen har en lærer.
 
 ## Hvem gjør hva
 Alle har seks evner fra 1 til 10, og hvert yrke bruker to av dem. Kolonien gir jobben til den ledige som passer best. Vil du velge selv, trykker du på en innbygger i rådhuset, eller høyreklikker på dem ute. De som passer godt, arbeider fortere, og alle blir bedre med tiden.

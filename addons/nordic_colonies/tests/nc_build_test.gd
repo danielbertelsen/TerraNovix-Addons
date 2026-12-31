@@ -140,7 +140,7 @@ func _start() -> void:
 	await _until(func() -> bool: return false, 2.0)
 	print("  spilleren står ", main.player.body.pos, " (flyttet fra ", me, ")")
 	# the next levels: ordered with a press on the building in the town hall, and only what differs is built
-	for level in [2, 3]:
+	for level in [2]:
 		var def2: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/residence_%d.json" % level))["structures"][0]
 		var left2 := func() -> int: return _wrong(def2, anchor).values().reduce(func(a: int, b: int) -> int: return a + b, 0)
 		var before2: int = left2.call()

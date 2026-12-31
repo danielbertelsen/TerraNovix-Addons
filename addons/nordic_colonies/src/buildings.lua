@@ -4,12 +4,13 @@
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
+local research = require("research")
 local plans = require("plans") -- structure id -> { front (blocks from the anchor at the back wall out to the door), box, field, dig }
 local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery" }
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery", "school", "university" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
@@ -116,6 +117,8 @@ end
 
 -- Why the building cannot stand there (the key of a text), or nil.
 function B.refused(c, b, x, y, z)
+  local topic = research.lock(c, b.kind, 1)
+  if topic then return "locked_" .. topic end
   if colony.at(b.x, b.y, b.z) ~= c then return "site_outside" end
   if b.kind == "fishery" and not B.water(x, y, z) then return "site_no_water" end
   local p = plans[B.kind(b.kind).levels[1]:sub(#P + 1)]
@@ -143,6 +146,8 @@ function B.upgrade(c, i, player)
   local b = c.buildings[i]
   local k = b and B.kind(b.kind)
   if not k or b.job or (b.level >= #k.levels and not b.lacks) then return end
+  local topic = not b.lacks and research.lock(c, b.kind, b.level + 1)
+  if topic then return tnx.players.message(player, M .. "locked_" .. topic) end
   post(c, b, k, b.lacks ~= nil)
   b.lacks = nil
   tnx.players.message(player, M .. "ordered")

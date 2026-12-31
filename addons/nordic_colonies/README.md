@@ -34,6 +34,9 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
+## Versjon 0.15.0: forskning
+`src/research.lua` har alle emnene i én tabell: hvor de læres, hva de koster, hvor lang tid de tar og hva de åpner. `R.lock` sier hva et bygg venter på. Kolonien husker `known` (lært) og `study` (i gang, ett emne per hus). Prøves av `tests/nc_research_test.gd`.
+
 ## Versjon 0.14.0: evner
 `src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
 

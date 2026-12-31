@@ -11,7 +11,7 @@ K.TRADES = {
   builder = { "craft", "strength" }, carpenter = { "craft", "mind" }, smith = { "craft", "strength" },
   miner = { "strength", "craft" }, guard = { "strength", "legs" }, forester = { "strength", "nature" },
   farmer = { "nature", "legs" }, herder = { "nature", "cooking" }, fisher = { "nature", "mind" },
-  cook = { "cooking", "mind" }, courier = { "legs", "strength" },
+  cook = { "cooking", "mind" }, teacher = { "mind", "cooking" }, scholar = { "mind", "nature" }, courier = { "legs", "strength" },
 }
 local LEARN = 240 -- seconds of work for each step, times the level they have: from 3 to 4 in 12 minutes, from 9 to 10 in 36
 

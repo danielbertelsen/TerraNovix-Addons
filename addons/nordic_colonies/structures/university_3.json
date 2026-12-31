@@ -1,0 +1,226 @@
+{
+  "structures": [
+    {
+      "id": "university_3",
+      "palette": {
+        "A": "base:stone_bricks",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "nordic_building_blocks:bookshelf",
+        "G": "nordic_building_blocks:lectern",
+        "H": "base:chest",
+        "I": "nordic_villages:table",
+        "J": "nordic_villages:stool",
+        "K": "base:furnace",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_building_blocks:candle",
+        "O": "nordic_villages:lantern",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "base:birch_planks_stair_s",
+        "U": "nordic_building_blocks:slate_tiles_stair_s",
+        "V": "nordic_villages:hanging_lantern",
+        "W": "base:birch_planks_stair",
+        "X": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "             ",
+          " AAAAAAAAAAA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " AAAAAAAAAAA ",
+          " CCCCDDDCCCC ",
+          "     DDD     "
+        ],
+        [
+          "             ",
+          " EAAAAAAAAAE ",
+          " AF..G.H..FA ",
+          " AF.......IA ",
+          " AI.......JA ",
+          " AF.......IA ",
+          " AI.......JA ",
+          " AF.......IA ",
+          " AI.......JA ",
+          " A........KA ",
+          " EAAAALAAAAE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EAAMAAAMAAE ",
+          " AF.......FA ",
+          " A........NA ",
+          " AO........A ",
+          " P.........Q ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAARASARAAE ",
+          " ....O...... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EAAAAAAAAAE ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " EAAAAAAAAAE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "TUUUUUUUUUUUT",
+          " EAAAAAAAAAE ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A....V....A ",
+          " A.........A ",
+          " A.........A ",
+          " A....V....A ",
+          " A.........A ",
+          " EAAAAAAAAAE ",
+          "WXXXXXXXXXXXW",
+          "             "
+        ],
+        [
+          "             ",
+          "TUUUUUUUUUUUT",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "TUUUUUUUUUUUT",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "TUUUUUUUUUUUT",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          " A.........A ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "TUUUUUUUUUUUT",
+          " A.........A ",
+          " A.........A ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "TUUUUUUUUUUUT",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ]
+      ],
+      "anchor": [
+        6,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            6,
+            1,
+            11
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            6,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "university"
+        },
+        {
+          "type": "work",
+          "at": [
+            6,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "scholar"
+        }
+      ]
+    }
+  ]
+}

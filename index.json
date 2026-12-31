@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-30T21:01:45Z",
+  "generated": "2026-12-31T00:03:27Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -483,7 +483,7 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.179",
       "requires": [],
@@ -495,10 +495,10 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 26026,
-      "url": "releases/nordic_logistics/nordic_logistics-0.6.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.6.2/nordic_logistics-0.6.2.zip",
-      "sha256": "c0bf058bc4a17102816dc86fcda7f82af97d459ac1497e477dd99b29cd8f785e",
+      "size": 26157,
+      "url": "releases/nordic_logistics/nordic_logistics-0.6.3.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.6.3/nordic_logistics-0.6.3.zip",
+      "sha256": "de68ee31d8aef93cdf3ef74d2ea61f7540cf53373b244e515cff46e6712e9cc3",
       "validated_api": "1.268",
       "versions": [
         "0.3.0",
@@ -506,7 +506,8 @@
         "0.5.0",
         "0.6.0",
         "0.6.1",
-        "0.6.2"
+        "0.6.2",
+        "0.6.3"
       ]
     },
     {
@@ -590,7 +591,7 @@
     {
       "id": "nordic_oil",
       "name": "Nordic Oil",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
       "api": "1.206",
       "requires": [],
@@ -609,17 +610,18 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 51935,
-      "url": "releases/nordic_oil/nordic_oil-0.3.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.3.0/nordic_oil-0.3.0.zip",
-      "sha256": "a1d3ebbc149081bcb5c798aa222646d20ef7159badb2d7db8523237d02ba2117",
+      "size": 52049,
+      "url": "releases/nordic_oil/nordic_oil-0.3.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.3.1/nordic_oil-0.3.1.zip",
+      "sha256": "a1443a3008aedbc9a17153693562165f5b16b5a31c130af8c5cfe62024d3eb5c",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
         "0.1.1",
         "0.2.0",
         "0.2.1",
-        "0.3.0"
+        "0.3.0",
+        "0.3.1"
       ]
     },
     {
@@ -672,7 +674,7 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "description": "Water wheels, windmills, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.267",
       "requires": [
@@ -730,10 +732,10 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1751574,
-      "url": "releases/nordic_power/nordic_power-0.8.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.8.0/nordic_power-0.8.0.zip",
-      "sha256": "9f95c2754799f4070ed527401a791eb1f4e84191ed2e22983c6caeb2629f0bc5",
+      "size": 1751630,
+      "url": "releases/nordic_power/nordic_power-0.8.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.8.1/nordic_power-0.8.1.zip",
+      "sha256": "aca9c2d9def3af4c937050a3cf648f48bdb7bcf967f77de5bf2688014bcb852e",
       "validated_api": "1.268",
       "versions": [
         "0.2.4",
@@ -751,7 +753,8 @@
         "0.6.1",
         "0.6.2",
         "0.7.0",
-        "0.8.0"
+        "0.8.0",
+        "0.8.1"
       ]
     },
     {

@@ -5,6 +5,7 @@ icon: base:tall_grass
 Nordiske skoger, myrer, fjell, seterbeiter og blomsterenger.
 
 - Hvert biom har sitt eget klima. Vidda og høyfjellet er kalde og vindfulle, granskogen gir le.
+- Langs kysten finnes fjorder med fosser, skjærgård av svaberg og kalksteinskyst med rauker og steinbuer. I innlandet finnes tafjell med stupbratte sider.
 - Løvtrærne står med bare kvister om vinteren.
 - Plukket blåbærlyng blir moden igjen.
 - Ville bærbusker vokser på enger og i lauvskog og furumo.

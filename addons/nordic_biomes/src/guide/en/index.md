@@ -5,6 +5,7 @@ icon: base:tall_grass
 Nordic forests, bogs, mountains, summer pastures and wildflower meadows.
 
 - Each biome has its own climate. The plateau and the high mountains are cold and windy, the spruce forest gives shelter.
+- Along the coast there are fjords with waterfalls, skerries of bare rock, and limestone shores with sea stacks and rock arches. Inland there are table mountains with sheer sides.
 - Broadleaf trees stand with bare twigs in winter.
 - Picked bilberry shrubs ripen again.
 - Wild berry bushes grow in meadows, broadleaf forests and pine heaths.

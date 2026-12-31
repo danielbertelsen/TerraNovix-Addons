@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads the game's own dump (dump.sh) and works out what everything costs, what cannot be got, loops that give more than they
 take, things nothing uses, and prices that stand out.   python3 analyze.py <terranovix-checkout> <log> <out folder>"""
-import collections, json, re, statistics, sys
+import collections, json, os, re, statistics, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,8 @@ blocks = {b["id"]: b for b in D["block"]}
 
 # ---- data files: what the world makes, what is hidden, what scripts mention
 world_text, lua_text, hidden, provided = "", {}, set(), set()
-for src in [CORE / "game/mods/base"] + sorted(ADDONS.glob("*/src")):
+ONLY = os.environ.get("ONLY", "").split()   # as for dump.sh
+for src in [CORE / "game/mods/base"] + sorted(s for s in ADDONS.glob("*/src") if not ONLY or s.parent.name in ONLY):
     for f in src.rglob("*"):
         if f.suffix == ".json" and re.search(r"worldgen|terrain|biomes|structure", str(f.relative_to(src))):
             world_text += f.read_text(encoding="utf-8")
@@ -83,6 +84,8 @@ for s in D["script_recipe"]:
 ingot = {}
 for m in re.findall(r'\{ "([a-z_]+)", \d+, \d+, "#\w+"(?:, (?:"([\w:]+)"|(false)))? \}', lua_text.get("nordic_ores/src/metals.lua", "")):
     ingot[m[0]] = m[1] or ("nordic_smithing:%s_ingot" % m[0] if m[2] else "nordic_ores:%s_ingot" % m[0])
+if (ADDONS / "nordic_machines").is_dir() and (not ONLY or "nordic_machines" in ONLY):
+    ingot["steel"] = "nordic_machines:steel_ingot"   # as casting.lua: one steel bar
 for metal, bar in ingot.items():
     rec("metal_cast_" + metal, {bar: BARS}, [(["metal:" + metal], 1)], "nordic_ores:metal_faucet", "script")
 for r in KNOWN["recipes"]:

@@ -92,6 +92,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Temperatur, blanding og faseendring i væsker | [[docs/Væsketemperatur\|Væsketemperatur]] | 1.75 | `fluid_heat` | F39 |
 | Ressurser og nett (energi, væske, ting) | [[docs/Energi-og-nett\|Energi og nett]] | 1.6, 1.12, 1.16, 1.123 | `resource_grid`, `standard_resources`, `grid_storage`, `grid_ports`, `grid_priority` | F33, F36, F37, F38 |
 | Transport i nettet og transportoppdrag | [[docs/Transport-i-nettet\|Transport i nettet]] | 1.16, 1.20, 1.21, 1.52 | `grid_transport`, `transport_orders`, `filter_tags` | F35, F48, F51 |
+| Skuffer og store lagre: mange slag, varer og antall på fronten, slag på forsiden, lagre som kister for NPC-er | [[docs/Transport-i-nettet\|Transport i nettet]] | punkt 807 | `grid_drawers`, `block_hit`, `storage_chests` | F35 |
 | Signaler | [[docs/Signal-og-data\|Signal og data]] | 1.14 | `signals` | F40 |
 | Romdeteksjon: lukkede rom, dører og hull, ankre, lagring, naborom, lekkasje | [[docs/Romdeteksjon\|Romdeteksjon]] | 1.78, 1.84, 1.88 | `rooms`, `room_persistence`, `room_neighbors`, `room_tools`, `room_wall_events`, `room_frame_links` | F14 |
 | Atmosfære: gass og temperatur per rom, luft ute per verden, isolasjon, varme og gass fra blokker, strømmer, ventiler, grenser | [[docs/Atmosfære\|Atmosfære]] | 1.92, 1.93 | `atmosphere`, `atmosphere_flows` | F12 |

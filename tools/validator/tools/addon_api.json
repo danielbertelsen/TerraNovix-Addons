@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 277
+  "minor": 279
  },
  "functions": {
   "register_animation": {
@@ -3410,6 +3410,7 @@
   "item_used",
   "item_use_start",
   "item_use_end",
+  "block_hit",
   "block_used",
   "item_eaten",
   "item_picked_up",
@@ -3873,6 +3874,7 @@
   "before_eat",
   "block_bare_texture",
   "block_gloss",
+  "block_hit",
   "block_light_color",
   "block_light_range",
   "block_radiation",
@@ -3883,6 +3885,7 @@
   "climate_precipitation",
   "climate_wind",
   "clothing",
+  "coast_stamps",
   "connected_hull",
   "crops",
   "curve_tool_sneak_use",
@@ -3893,6 +3896,7 @@
   "frame_plan",
   "fx_screen_shapes",
   "grid_capacity",
+  "grid_drawers",
   "grid_members",
   "grid_network_fill",
   "held_light",
@@ -3928,7 +3932,9 @@
   "spawn_light",
   "spawn_safe_zones",
   "spawn_underground",
+  "stamp_biomes",
   "steady_push",
+  "storage_chests",
   "translated_args",
   "ui_catalog",
   "ui_dock",

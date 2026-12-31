@@ -4,6 +4,25 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.279 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
+- **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.
+- **`gather = true`** på et lager: av lagre med lik prioritet får det som alt har slaget, resten av det.
+- **`contents_view = true`**: varene og antallene tegnes på forsiden (1, 2 eller 4 slag). Alt er ett tegnekall.
+- **`slot_capacity`** følger med når `grid.set` endrer `capacity`.
+- **Lagre er kister:** `containers.*`, jobbkøen (NPC-er som henter og leverer) og ruter virker på lagre i et typet nett for gjenstander, med `kind = "storage"`. En node med **`access = "network"`** svarer for alle lagrene i nettet sitt.
+- **`front_hit = true`** i `register_block` og hendelsen **`block_hit`**: et slag på forsiden går til addonen og graver ikke. Sniking graver som vanlig.
+- **`block_used`** har `face`, `u` og `v`: hvor på blokka spilleren klikket.
+- Test: `native/bench/drawers_test.cpp`, `game/tools/test_drawers.gd`.
+- Egenskaper: `grid_drawers`, `block_hit`, `storage_chests`.
+
+## 1.278 (2026-12-31, Stempler ved kysten og stempler med eget biom (punkt 867 og 868))
+- **`"coast": true`** i `register_stamp` / `stamps`: stempelet legges over en strandlinje, med høyder over havet i stedet for over landet rundt. Kjernen velger sted og dreining der land og sjø langs kanten passer med kartet. For fjorder, skjærgårder og klippekyst.
+- **`"biome": "mymod:svaberg"`**: biomet på det tørre landet i stempelet, også lavt ved sjøen. Før fikk lave holmer alltid kystbiomet (sand).
+- `rarity` på et biom kan være 0: da finnes det bare på stempler som ber om det.
+- Stempler uten feltene gir samme land som før.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `coast_stamps`, `stamp_biomes`.
+
 ## 1.277 (2026-12-31, Forurensingen synes (punkt 854))
 - **`look`** i `register_pollutant` og `pollution.configure`: `{ haze, plants, water }`, hver `{ from, full, color }`. Spilleren ser dis der hen står, gress, løv og avlinger som blir brune, og farget vann. Blokkene er de samme.
 - Ny pakke `S_POLLUTION` fra serveren: et kart på 64 × 64 ruter rundt hver spiller, bare når det er endret.

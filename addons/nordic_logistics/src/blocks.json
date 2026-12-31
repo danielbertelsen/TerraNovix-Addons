@@ -514,6 +514,149 @@
       "textures": {
         "all": "nordic_logistics:tank_controller"
       }
+    },
+    {
+      "id": "nordic_logistics:drawer_1",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "wood",
+      "color": "#a9793f",
+      "shape": "cube",
+      "rotates": true,
+      "interact": "mod",
+      "front_hit": true,
+      "textures": {
+        "front": "nordic_logistics:drawer_1_front",
+        "all": "nordic_logistics:drawer_side"
+      }
+    },
+    {
+      "id": "nordic_logistics:drawer_2",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "wood",
+      "color": "#a9793f",
+      "shape": "cube",
+      "rotates": true,
+      "interact": "mod",
+      "front_hit": true,
+      "textures": {
+        "front": "nordic_logistics:drawer_2_front",
+        "all": "nordic_logistics:drawer_side"
+      }
+    },
+    {
+      "id": "nordic_logistics:drawer_4",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "wood",
+      "color": "#a9793f",
+      "shape": "cube",
+      "rotates": true,
+      "interact": "mod",
+      "front_hit": true,
+      "textures": {
+        "front": "nordic_logistics:drawer_4_front",
+        "all": "nordic_logistics:drawer_side"
+      }
+    },
+    {
+      "id": "nordic_logistics:barrel",
+      "hardness": 1.5,
+      "tool": "axe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "wood",
+      "color": "#8f5f33",
+      "shape": "cube",
+      "rotates": true,
+      "interact": "mod",
+      "front_hit": true,
+      "textures": {
+        "front": "nordic_logistics:barrel",
+        "top": "nordic_logistics:barrel_top",
+        "bottom": "nordic_logistics:barrel_top",
+        "all": "nordic_logistics:barrel"
+      }
+    },
+    {
+      "id": "nordic_logistics:drawer_controller",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#5d6f7d",
+      "shape": "cube",
+      "interact": "mod",
+      "textures": {
+        "all": "nordic_logistics:drawer_controller"
+      }
+    },
+    {
+      "id": "nordic_logistics:steel_chest",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#7a858f",
+      "shape": "cube",
+      "storage": {
+        "slots": 54
+      },
+      "textures": {
+        "all": "nordic_logistics:steel_chest"
+      }
+    },
+    {
+      "id": "nordic_logistics:titanium_chest",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#a9b4c4",
+      "shape": "cube",
+      "storage": {
+        "slots": 108
+      },
+      "textures": {
+        "all": "nordic_logistics:titanium_chest"
+      }
+    },
+    {
+      "id": "nordic_logistics:storage_wall",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#5f7f8c",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:storage_wall"
+      }
+    },
+    {
+      "id": "nordic_logistics:storage_controller",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#46606b",
+      "shape": "cube",
+      "interact": "mod",
+      "textures": {
+        "all": "nordic_logistics:storage_controller"
+      }
     }
   ]
 }

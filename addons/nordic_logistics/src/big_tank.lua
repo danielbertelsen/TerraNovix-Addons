@@ -2,11 +2,12 @@
 -- It holds one liquid, 64 m3 for each block of room inside, and shows it through glass walls (multiblock.set_fill, core 848). The amount is
 -- kept on the controller, so a broken wall or port loses nothing, and the ports are small storages in the pipe network that are held half full: a network that takes from a port gets more,
 -- one that fills it gets room. To the pipes a port is therefore an ordinary tank, both ways.
+local box = require("box")
 local P = "nordic_logistics:"
 local TEXT = "nordic_logistics.big_tank."
 local M = { ID = P .. "big_tank", CTRL = P .. "tank_controller", WALL = P .. "tank_wall", PORT = P .. "tank_port", STATE = P .. "tank_contents",
             PER_BLOCK = 64, PORT_SIZE = 8, MAX = 7 }
-local WINDOW, GHOST, REACH2, EPS = "big_tank", "big_tank", 36, 1e-6
+local WINDOW, GHOST, EPS = "big_tank", "big_tank", 1e-6
 
 tnx.register_grid_node({ block = M.PORT, resource = "tnx:fluid", role = "storage", rate = 4, capacity = M.PORT_SIZE })
 tnx.register_component_type({ id = M.STATE, fields = {
@@ -109,19 +110,14 @@ local function fluid_name(id)
     local name = f and f.block and "block." .. f.block or "fluid." .. id -- water, lava and metals are named as blocks
     return (name:gsub(":", "."))
 end
-local function outside(c, info)
-    local lo, hi = info.min, info.max
-    if c.x < lo.x then return "west" elseif c.x > hi.x then return "east" elseif c.z < lo.z then return "north" elseif c.z > hi.z then return "south" end
-    return c.y > hi.y and "up" or "down"
-end
-local function gauge_id(c) return ("g_" .. c.x .. "_" .. c.y .. "_" .. c.z):gsub("-", "m") end
+local function gauge_id(c) return box.gauge_id("g_", c) end
 local function show_gauge(c, info)
     local fluid, amount = total(c, info)
     local capacity = info.volume * M.PER_BLOCK
     tnx.multiblock.set_fill(c.x, c.y, c.z, amount > EPS and { item = fluid, level = math.min(1, amount / capacity) } or nil)
     local kind = fluid ~= "" and tnx.fluids.get(fluid)
     local h = math.max(1, math.floor(200 * math.min(1, amount / capacity) + 0.5))
-    tnx.fx.set(gauge_id(c), c.x, c.y, c.z, { screen = { face = outside(c, info), width = 0.8, height = 0.9, shapes = {
+    tnx.fx.set(gauge_id(c), c.x, c.y, c.z, { screen = { face = box.outside(c, info), width = 0.8, height = 0.9, shapes = {
         { kind = "rect", x = 12, y = 14, w = 46, h = 204, color = "#8a929a", fill = "#1a2026" },
         { kind = "rect", x = 14, y = 216 - h, w = 42, h = h, width = 0, fill = kind and kind.color and kind.color:sub(1, 7) or "#3a7bd5" },
         { kind = "text", x = 70, y = 80, size = 24, text = TEXT .. "gauge", args = { amount = math.floor(amount), capacity = capacity } },
@@ -131,18 +127,7 @@ end
 -- The window: what it holds, or what is missing, with a hologram to build by.
 local sessions = {} -- player -> { x, y, z, size }
 
-local function player_at(player, s)
-    for _, p in ipairs(tnx.players.list()) do
-        if p.id == player and (p.frame or 0) == 0 then
-            local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
-            if dx * dx + dy * dy + dz * dz <= REACH2 then return p end
-        end
-    end
-end
-local function can_use(player, s)
-    return tnx.world.get_block(s.x, s.y, s.z) == M.CTRL and player_at(player, s) ~= nil
-        and tnx.areas.can("player:" .. player, "use", { x = s.x, y = s.y, z = s.z }).allowed
-end
+local function can_use(player, s) return box.can_use(player, s, M.CTRL) end
 local function close(player)
     if sessions[player] then tnx.ui.close(player, WINDOW) end
     sessions[player] = nil
@@ -172,14 +157,6 @@ local function render(player)
     tnx.ui.open(player, WINDOW, { title = "block.nordic_logistics.tank_controller", width = 420, widgets = widgets })
 end
 
-local function preview(player, s)
-    local p = player_at(player, s)
-    local dx, dz = s.x + 0.5 - p.x, s.z + 0.5 - p.z -- the box goes behind the controller, seen from the player
-    local side = math.abs(dx) >= math.abs(dz) and (dx >= 0 and "east" or "west") or (dz >= 0 and "south" or "north")
-    local plan = tnx.multiblock.plan(M.ID, s.x, s.y, s.z, { size = { x = s.size, y = s.size, z = s.size }, side = side })
-    tnx.build.preview(player, GHOST, plan.cells, { seconds = 600 })
-end
-
 tnx.on("block_used", function(e)
     if e.block ~= M.CTRL or (e.frame or 0) ~= 0 then return end
     local s = { x = e.x, y = e.y, z = e.z, size = 3 }
@@ -198,7 +175,7 @@ tnx.on("ui_action", function(e)
     local s = sessions[e.player]
     if not s or e.window ~= WINDOW then return end
     if not can_use(e.player, s) then return close(e.player) end
-    if e.button == "preview" then preview(e.player, s) elseif e.button == "drain" then drain(s) end
+    if e.button == "preview" then box.preview(e.player, s, M.ID, GHOST) elseif e.button == "drain" then drain(s) end
     render(e.player)
 end)
 tnx.on("ui_closed", function(e) if e.window == WINDOW then sessions[e.player] = nil end end)

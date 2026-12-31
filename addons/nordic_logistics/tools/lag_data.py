@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates blocks.json, recipes.json, categories.json, lang/*.json and placeholder textures for Nordic Logistics.
+"""Generates blocks.json, items.json, recipes.json, categories.json, lang/*.json and placeholder textures for Nordic Logistics.
 Run from anywhere: python3 addons/nordic_logistics/tools/lag_data.py. Textures that already exist are never overwritten
 (GPT replaces the placeholders). Edit the tables here, not the JSON."""
 import json, os
@@ -12,6 +12,8 @@ HALF = [[0, 0, 0, 1, 0.5, 1]]
 # Rising belt: four steps, 0.25 higher towards the front (north, the way the belt goes). A player standing on it is pushed forward and walks up.
 STEPS = [[0, 0, 0.75, 1, 0.25, 1], [0, 0, 0.5, 1, 0.5, 0.75], [0, 0, 0.25, 1, 0.75, 0.5], [0, 0, 0, 1, 1.0, 0.25]]
 PIPE = {"sides": 6, "to": ["self", "grid"], "post": [0.3, 0.3, 0.3, 0.7, 0.7, 0.7], "arm": [0.35, 0.35, 0.0, 0.65, 0.65, 0.5]}
+
+DRAWER = {"shape": "cube", "rotates": True, "interact": "mod", "front_hit": True, "tool": "axe", "sound": "wood"}
 
 # id, extra fields, name en, name nb, colour for the placeholder texture
 BLOCKS = [
@@ -48,6 +50,24 @@ BLOCKS = [
     ("tank_wall", {"shape": "cube", "textures": {"all": f"{MOD}:tank_wall"}}, "Tank Wall", "Tankvegg", "#8d979f"),
     ("tank_port", {"shape": "cube", "textures": {"all": f"{MOD}:tank_port"}}, "Tank Port", "Tankport", "#4f86a8"),
     ("tank_controller", {"shape": "cube", "interact": "mod", "textures": {"all": f"{MOD}:tank_controller"}}, "Large Tank Controller", "Styring for stor tank", "#6b7780"),
+    # Drawers and barrels (drawers.lua): the game draws the thing and the number on the front, a hit there takes out.
+    ("drawer_1", {**DRAWER, "textures": {"front": f"{MOD}:drawer_1_front", "all": f"{MOD}:drawer_side"}}, "Drawer", "Skuff", "#a9793f"),
+    ("drawer_2", {**DRAWER, "textures": {"front": f"{MOD}:drawer_2_front", "all": f"{MOD}:drawer_side"}}, "Double Drawer", "Dobbel skuff", "#a9793f"),
+    ("drawer_4", {**DRAWER, "textures": {"front": f"{MOD}:drawer_4_front", "all": f"{MOD}:drawer_side"}}, "Quad Drawer", "Firedelt skuff", "#a9793f"),
+    ("barrel", {**DRAWER, "textures": {"front": f"{MOD}:barrel", "top": f"{MOD}:barrel_top", "bottom": f"{MOD}:barrel_top", "all": f"{MOD}:barrel"}}, "Storage Barrel", "Lagertønne", "#8f5f33"),
+    ("drawer_controller", {"shape": "cube", "interact": "mod", "textures": {"all": f"{MOD}:drawer_controller"}}, "Drawer Controller", "Skuffestyring", "#5d6f7d"),
+    # Larger chests: the game's own chest window.
+    ("steel_chest", {"shape": "cube", "storage": {"slots": 54}, "textures": {"all": f"{MOD}:steel_chest"}}, "Steel Chest (54 slots)", "Stålkiste (54 plasser)", "#7a858f"),
+    ("titanium_chest", {"shape": "cube", "storage": {"slots": 108}, "textures": {"all": f"{MOD}:titanium_chest"}}, "Titanium Chest (108 slots)", "Titankiste (108 plasser)", "#a9b4c4"),
+    # The big storage (big_storage.lua): walls that carry things and the controller that holds them.
+    ("storage_wall", {"shape": "cube", "textures": {"all": f"{MOD}:storage_wall"}}, "Storage Wall", "Lagervegg", "#5f7f8c"),
+    ("storage_controller", {"shape": "cube", "interact": "mod", "textures": {"all": f"{MOD}:storage_controller"}}, "Large Storage Controller", "Styring for stort lager", "#46606b"),
+]
+# id, name en, name nb, colour
+ITEMS = [
+    ("storage_upgrade_iron", "Iron Storage Upgrade (x2)", "Lageroppgradering i jern (x2)", "#c9ced3"),
+    ("storage_upgrade_steel", "Steel Storage Upgrade (x4)", "Lageroppgradering i stål (x4)", "#5b6470"),
+    ("storage_upgrade_titanium", "Titanium Storage Upgrade (x8)", "Lageroppgradering i titan (x8)", "#a9b4c4"),
 ]
 
 def r(item, n=1): return {"item": item, "count": n}
@@ -74,6 +94,18 @@ RECIPES = [
     ("tank_wall", 4, [r("nordic_machines:plate_iron", 4)]),
     ("tank_port", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment", 2)]),
     ("tank_controller", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment"), r("nordic_machines:gear_iron"), r("base:glass")]),
+    ("drawer_1", 2, [r("#base:planks", 8), r("base:chest")]),
+    ("drawer_2", 2, [r("#base:planks", 8), r("base:chest"), r("base:stick")]),
+    ("drawer_4", 2, [r("#base:planks", 8), r("base:chest"), r("base:stick", 2)]),
+    ("barrel", 1, [r("#base:planks", 16), r("nordic_machines:plate_iron", 2)]),
+    ("drawer_controller", 1, [r(f"{MOD}:drawer_1"), r("nordic_machines:circuit_board_t1"), r("nordic_machines:pipe_segment", 2)]),
+    ("steel_chest", 1, [r("base:chest", 2), r("nordic_machines:plate_steel", 4)]),
+    ("titanium_chest", 1, [r(f"{MOD}:steel_chest"), r("nordic_machines:plate_titanium", 6)]),
+    ("storage_wall", 4, [r("#base:planks", 4), r("nordic_machines:plate_iron", 2)]),
+    ("storage_controller", 1, [r(f"{MOD}:storage_wall"), r("nordic_machines:circuit_board_t1"), r("nordic_machines:gear_iron"), r("base:chest")]),
+    ("storage_upgrade_iron", 1, [r("nordic_machines:plate_iron", 4), r("base:stick", 2)]),
+    ("storage_upgrade_steel", 1, [r(f"{MOD}:storage_upgrade_iron"), r("nordic_machines:plate_steel", 4)]),
+    ("storage_upgrade_titanium", 1, [r(f"{MOD}:storage_upgrade_steel"), r("nordic_machines:plate_titanium", 4)]),
 ]
 
 LANG = {
@@ -127,6 +159,22 @@ LANG = {
         f"{MOD}.big_tank.preview": "Show where the walls go",
         f"{MOD}.big_tank.drain": "Throw away the contents",
         f"{MOD}.big_tank.not_empty": "The tank is not empty. Pump it out or throw away the contents first.",
+        f"{MOD}.drawer.full": "No room for that",
+        f"{MOD}.drawer.has_upgrade": "This upgrade is already in",
+        f"{MOD}.drawer.too_full": "Take some out first: the smaller upgrade has no room for all of it",
+        f"{MOD}.drawer.upgraded": "Now room for {n} of each kind",
+        f"{MOD}.drawer.in_use": "An order is taking things from here. Try again in a moment.",
+        f"{MOD}.drawer.too_much": "Too much in it to break. Empty it to 40 stacks or less first.",
+        f"{MOD}.big_storage.gauge": "{percent} %\n{amount}\n{kinds} kinds",
+        f"{MOD}.big_storage.amount": "{amount} of {capacity} things",
+        f"{MOD}.big_storage.kinds": "{n} of {max} kinds",
+        f"{MOD}.big_storage.unformed": "Not built. The box must be closed, hollow and made of storage walls or glass.",
+        f"{MOD}.big_storage.size": "Room inside",
+        f"{MOD}.big_storage.will_hold": "Holds {capacity} things",
+        f"{MOD}.big_storage.preview": "Show where the walls go",
+        f"{MOD}.big_storage.put": "Put in everything it already has",
+        f"{MOD}.big_storage.take": "Click to take a stack",
+        f"{MOD}.big_storage.not_empty": "The storage is not empty. Take the things out first.",
         f"{MOD}.filter_usage": "Usage: /nl_filter x y z [item]  (no item clears the filter)",
     },
     "nb": {
@@ -179,6 +227,22 @@ LANG = {
         f"{MOD}.big_tank.preview": "Vis hvor veggene skal stå",
         f"{MOD}.big_tank.drain": "Kast innholdet",
         f"{MOD}.big_tank.not_empty": "Tanken er ikke tom. Pump den ut eller kast innholdet først.",
+        f"{MOD}.drawer.full": "Ikke plass til det",
+        f"{MOD}.drawer.has_upgrade": "Denne oppgraderingen står i fra før",
+        f"{MOD}.drawer.too_full": "Ta ut noe først: den mindre oppgraderingen har ikke plass til alt",
+        f"{MOD}.drawer.upgraded": "Nå er det plass til {n} av hvert slag",
+        f"{MOD}.drawer.in_use": "En bestilling henter herfra. Prøv igjen om litt.",
+        f"{MOD}.drawer.too_much": "For mye i den til å bryte den. Tøm den til 40 stabler eller mindre først.",
+        f"{MOD}.big_storage.gauge": "{percent} %\n{amount}\n{kinds} slag",
+        f"{MOD}.big_storage.amount": "{amount} av {capacity} ting",
+        f"{MOD}.big_storage.kinds": "{n} av {max} slag",
+        f"{MOD}.big_storage.unformed": "Ikke bygget. Boksen må være lukket, hul og laget av lagervegger eller glass.",
+        f"{MOD}.big_storage.size": "Rom inni",
+        f"{MOD}.big_storage.will_hold": "Rommer {capacity} ting",
+        f"{MOD}.big_storage.preview": "Vis hvor veggene skal stå",
+        f"{MOD}.big_storage.put": "Legg inn alt den har fra før",
+        f"{MOD}.big_storage.take": "Klikk for å ta en stabel",
+        f"{MOD}.big_storage.not_empty": "Lageret er ikke tomt. Ta ut tingene først.",
         f"{MOD}.filter_usage": "Bruk: /nl_filter x y z [gjenstand]  (uten gjenstand fjernes filteret)",
     },
 }
@@ -195,6 +259,12 @@ def main():
         LANG["en"][f"block.{MOD}.{bid}"] = en
         LANG["nb"][f"block.{MOD}.{bid}"] = nb
     write(SRC / "blocks.json", {"blocks": blocks})
+    items = []
+    for iid, en, nb, color in ITEMS:
+        items.append({"id": f"{MOD}:{iid}", "color": color, "category": CAT, "texture": f"{MOD}:{iid}", "stack": 16})
+        LANG["en"][f"item.{MOD}.{iid}"] = en
+        LANG["nb"][f"item.{MOD}.{iid}"] = nb
+    write(SRC / "items.json", {"items": items})
     write(SRC / "categories.json", {"categories": [{"id": CAT, "icon": f"{MOD}:vacuum_pipe", "order": 77}]})
     recipes = []
     for rid, n, ing in RECIPES:
@@ -220,6 +290,58 @@ def main():
             for y in range(6, 60, 10): d.rectangle([4, y, 59, y + 4], fill=dark)
         elif kind == "ring":
             d.ellipse([14, 14, 49, 49], outline=(230, 230, 230), width=4)
+        im.save(p)
+    # Drawer fronts: a frame and a dark hollow for each kind (the game draws the thing in the middle of it).
+    def wood(name, holes, plank="#a9793f"):
+        p = tex / f"{name}.png"
+        if p.exists(): return
+        im = Image.new("RGB", (64, 64), plank)
+        d = ImageDraw.Draw(im)
+        for y in range(15, 64, 16): d.line([(0, y), (63, y)], fill="#8a5f2e")
+        d.rectangle([0, 0, 63, 63], outline="#6d4822", width=3)
+        for h in holes: d.rectangle(h, fill="#7c5529", outline="#5a3a1a", width=2)
+        im.save(p)
+    wood("drawer_side", [])
+    wood("drawer_1_front", [[6, 6, 57, 57]])
+    wood("drawer_2_front", [[6, 5, 57, 29], [6, 34, 57, 58]])
+    wood("drawer_4_front", [[5, 5, 29, 29], [34, 5, 58, 29], [5, 34, 29, 58], [34, 34, 58, 58]])
+    wood("barrel", [[0, 8, 63, 12], [0, 51, 63, 55]], "#8f5f33")
+    def panel(name, color, draw):
+        p = tex / f"{name}.png"
+        if p.exists(): return
+        im = Image.new("RGB", (64, 64), color)
+        d = ImageDraw.Draw(im)
+        shade = lambda k: tuple(max(0, min(255, c + k)) for c in Image.new("RGB", (1, 1), color).getpixel((0, 0)))
+        draw(d, shade)
+        d.rectangle([0, 0, 63, 63], outline=shade(-60), width=2)
+        im.save(p)
+    def chest(d, shade): # corner fittings, the lid and a lock
+        d.rectangle([0, 0, 63, 20], fill=shade(18))
+        d.rectangle([0, 20, 63, 23], fill=shade(-60))
+        for x in (0, 52): d.rectangle([x, 0, x + 11, 63], fill=shade(-28), outline=shade(-60))
+        d.rectangle([26, 15, 37, 31], fill="#d9b34a", outline="#6b5215", width=2)
+        d.rectangle([30, 22, 33, 27], fill="#3a2c0c")
+    panel("steel_chest", "#7a858f", chest)
+    panel("titanium_chest", "#a9b4c4", chest)
+    def ribs(d, shade): # like a freight container
+        for x in range(4, 60, 14): d.rectangle([x, 5, x + 6, 58], fill=shade(-22)), d.line([(x + 7, 5), (x + 7, 58)], fill=shade(25), width=2)
+        d.rectangle([0, 0, 63, 5], fill=shade(-40)), d.rectangle([0, 58, 63, 63], fill=shade(-40))
+    panel("storage_wall", "#5f7f8c", ribs)
+    panel("storage_controller", "#46606b", lambda d, shade: (d.rectangle([5, 3, 58, 60], fill="#171d22", outline=shade(50), width=2)))
+    def hub(d, shade):
+        d.rectangle([5, 5, 58, 58], fill=shade(-30), outline=shade(30), width=2)
+        for x in (12, 35):
+            for y in (12, 35): d.rectangle([x, y, x + 17, y + 17], fill="#a9793f", outline="#5a3a1a", width=2)
+        d.ellipse([26, 26, 37, 37], fill="#5fd0a0", outline="#1d4a38", width=2)
+    panel("drawer_controller", "#5d6f7d", hub)
+    (SRC / "textures" / MOD / "items").mkdir(parents=True, exist_ok=True)
+    for i, (iid, en, nb, color) in enumerate(ITEMS):
+        p = SRC / "textures" / MOD / "items" / f"{iid}.png"
+        if p.exists(): continue
+        im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle([10, 10, 53, 53], fill=color, outline="#2f3740", width=3)
+        for k in range(i + 1): d.polygon([(32, 14 + k * 11), (46, 25 + k * 11), (18, 25 + k * 11)], fill="#f2c14e")
         im.save(p)
     p = tex / "vacuum_pipe.png"
     if not p.exists():

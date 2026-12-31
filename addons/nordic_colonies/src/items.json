@@ -1,6 +1,8 @@
 {
   "items": [
     { "id": "nordic_colonies:wool_coat", "texture": "nordic_colonies:wool_coat", "stack": 16, "equip": "chest", "color": "#8c8a84" },
-    { "id": "nordic_colonies:rain_cape", "texture": "nordic_colonies:rain_cape", "stack": 16, "equip": "back", "color": "#5a4a32" }
+    { "id": "nordic_colonies:rain_cape", "texture": "nordic_colonies:rain_cape", "stack": 16, "equip": "back", "color": "#5a4a32" },
+    { "id": "nordic_colonies:raw_fish", "category": "food", "texture": "nordic_colonies:raw_fish", "stack": 16, "food": 1, "color": "#9fb4c4" },
+    { "id": "nordic_colonies:cooked_fish", "category": "food", "texture": "nordic_colonies:cooked_fish", "stack": 16, "food": 6, "color": "#c98b5a" }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "sounds": {
+    "nordic_smithing:trip_hammer": {
+      "file": "trip_hammer",
+      "volume": 0.7,
+      "loop": true
+    },
+    "nordic_smithing:anvil": {
+      "file": "anvil",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_smithing:pour": {
+      "file": "pour",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_smithing:smelter_fire": {
+      "file": "smelter_fire",
+      "volume": 0.65,
+      "loop": true
+    }
+  }
+}

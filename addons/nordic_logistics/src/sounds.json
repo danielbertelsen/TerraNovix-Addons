@@ -1,0 +1,28 @@
+{
+  "sounds": {
+    "nordic_logistics:valve": {
+      "file": "valve",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_logistics:order": {
+      "file": "order",
+      "volume": 0.35,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_logistics:tank_clank": {
+      "file": "tank_clank",
+      "volume": 0.7,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    }
+  }
+}

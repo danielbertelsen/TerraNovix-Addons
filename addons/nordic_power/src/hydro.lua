@@ -154,6 +154,7 @@ return function(blocks, block)
     formed_model = { id = prefix .. "water_turbine", texture = prefix .. "machinery", clips = { idle = "ccw" } } })
   for _, id in ipairs({ INTAKE, TURBINE }) do
     tnx.register_machine({ id = id, block = id, screen = false, states = { "still" },
+      fx = id == TURBINE and { idle = { sound = prefix .. "water_turbine", range = 32 } } or nil,
       buffers = { ["base:stone"] = { capacity = 1, port = "none" } } })
   end
   station.add(INTAKE, { title = "block.nordic_power.water_intake", plans = { { id = INTAKE } }, status = intake_status })

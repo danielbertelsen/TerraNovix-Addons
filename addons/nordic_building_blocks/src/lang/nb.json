@@ -231,6 +231,26 @@
     "block.nordic_building_blocks.banner_white": "Hvitt banner",
     "block.nordic_building_blocks.wall_banner_white": "Hvitt veggbanner",
     "block.nordic_building_blocks.lantern": "Lykt",
-    "block.nordic_building_blocks.hanging_lantern": "Hengende lykt"
+    "block.nordic_building_blocks.hanging_lantern": "Hengende lykt",
+    "itemcat.nordic_building_blocks.lights": "Nordiske lys",
+    "block.nordic_building_blocks.lamp_glass_red": "Rød lysende glass",
+    "block.nordic_building_blocks.lamp_glass_orange": "Oransje lysende glass",
+    "block.nordic_building_blocks.lamp_glass_yellow": "Gul lysende glass",
+    "block.nordic_building_blocks.lamp_glass_lime": "Lime lysende glass",
+    "block.nordic_building_blocks.lamp_glass_green": "Grønn lysende glass",
+    "block.nordic_building_blocks.lamp_glass_cyan": "Turkis lysende glass",
+    "block.nordic_building_blocks.lamp_glass_light_blue": "Lyseblå lysende glass",
+    "block.nordic_building_blocks.lamp_glass_blue": "Blå lysende glass",
+    "block.nordic_building_blocks.lamp_glass_purple": "Lilla lysende glass",
+    "block.nordic_building_blocks.lamp_glass_magenta": "Magenta lysende glass",
+    "block.nordic_building_blocks.lamp_glass_pink": "Rosa lysende glass",
+    "block.nordic_building_blocks.lamp_glass_brown": "Brun lysende glass",
+    "block.nordic_building_blocks.lamp_glass_black": "Svart lysende glass",
+    "block.nordic_building_blocks.lamp_glass_gray": "Grå lysende glass",
+    "block.nordic_building_blocks.lamp_glass_light_gray": "Lysegrå lysende glass",
+    "block.nordic_building_blocks.lamp_glass_white": "Hvit lysende glass",
+    "block.nordic_building_blocks.light_panel_warm": "Varmt lyspanel",
+    "block.nordic_building_blocks.light_panel_white": "Hvitt lyspanel",
+    "block.nordic_building_blocks.paper_lamp": "Papirlampe"
   }
 }

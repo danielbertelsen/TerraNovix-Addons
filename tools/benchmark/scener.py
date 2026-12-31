@@ -158,18 +158,18 @@ def trains(y, z0, count=3, length=120):
         z, name = z0 + 10 * i, "tog%d" % i
         steps += [["stand", [0, y + 4, z + 6]],
                   ["lay", [-half, y + 0.01, z + 0.5], [half, y + 0.01, z + 0.5]],
-                  ["place", [-half + 6, y, z - 4], "nordic_trains:station"],
-                  ["place", [half - 6, y, z - 4], "nordic_trains:station"],
-                  ["item", "nordic_trains:frame_11", [-6, y - 1, z + 1]],
-                  ["item", "nordic_trains:drive_bogie", [-3, y - 1, z + 2]],
+                  ["place", [-half + 6, y, z - 4], "nordic_rails:station"],
+                  ["place", [half - 6, y, z - 4], "nordic_rails:station"],
+                  ["item", "nordic_rails:frame_11", [-6, y - 1, z + 1]],
+                  ["item", "nordic_rails:drive_bogie", [-3, y - 1, z + 2]],
                   ["car", name, [0, z]],
-                  ["sub", name, [2, 2, 2], "nordic_trains:exhaust"],
-                  ["sub", name, [3, 2, 2], "nordic_trains:fuel_box"],
-                  ["sub", name, [4, 2, 2], "nordic_trains:train_computer"],
+                  ["sub", name, [2, 2, 2], "nordic_rails:exhaust"],
+                  ["sub", name, [3, 2, 2], "nordic_rails:fuel_box"],
+                  ["sub", name, [4, 2, 2], "nordic_rails:train_computer"],
                   ["sub_use", name, [4, 2, 2]]]
-        steps += [["answer", {"window": "nordic_trains:auto", "button": "add", "row": "st:%d:%d:%d" % (x, y, z - 4), "values": {"wait": 5}}]
+        steps += [["answer", {"window": "nordic_rails:auto", "button": "add", "row": "st:%d:%d:%d" % (x, y, z - 4), "values": {"wait": 5}}]
                   for x in (-half + 6, half - 6)]
-        steps += [["answer", {"window": "nordic_trains:auto", "button": "go", "values": {"wait": 5}}], ["close"]]
+        steps += [["answer", {"window": "nordic_rails:auto", "button": "go", "values": {"wait": 5}}], ["close"]]
     return steps
 
 
@@ -223,7 +223,7 @@ def plcs(y, x0, z0, count):
     return steps + [["wait", 3], ["state", [x0 + 1, y, z0]]]
 
 
-INDUSTRY = ["nordic_trains", "nordic_machines", "nordic_power", "nordic_farming", "nordic_circuits", "bench_hook"]
+INDUSTRY = ["nordic_rails", "nordic_machines", "nordic_power", "nordic_farming", "nordic_circuits", "bench_hook"]
 
 
 def boats(y, z0, count, length=60):

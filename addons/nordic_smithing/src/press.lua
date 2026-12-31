@@ -57,7 +57,7 @@ tnx.register_machine({ id = ID, block = CTRL, multiblock = ID, screen = false, b
         { id = "shaft", kind = "shaft", rpm = 60, torque = 100, min_rpm = 20 },
         { id = "fire", kind = "fuel", group = FUEL, fuel = fuel, min_temp = 200, full_temp = 400, max_temp = 500, heat_time = 15, cool_time = 60, power = 5000 },
     },
-    fx = { working = { effect = "sparks", amount = 6, color = "#ffb45a", lifetime = 0.4, offset = { y = 1.05 } } } })
+    fx = { working = { effect = "sparks", amount = 6, color = "#ffb45a", lifetime = 0.4, offset = { y = 1.05 }, sound = P .. "trip_hammer" } } })
 for _, w in ipairs(WORK) do
     tnx.register_machine_recipe({ id = P .. "press_" .. w[2], machine = ID, time = 4, inputs = { [w[1]] = 2 }, outputs = { [N .. w[2]] = w[3] } })
 end
@@ -144,9 +144,7 @@ tnx.on("multiblock_formed", function(e)
     if e.multiblock ~= ID then return end
     for _, p in ipairs(tnx.players.list()) do tnx.build.clear_preview(p.id, "press") end
 end)
-tnx.on("machine_done", function(e)
-    if e.machine == ID then tnx.play_sound("base:block_break_stone", e.x + 0.5, e.y + 1, e.z + 0.5, 0.6, 0.6) end
-end)
+
 
 -- Breaking the anvil gives back what was in it.
 tnx.on("before_machine_remove", function(e)

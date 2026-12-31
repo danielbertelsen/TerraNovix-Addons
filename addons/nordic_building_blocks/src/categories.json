@@ -22,6 +22,12 @@
       "icon": "nordic_building_blocks:wool_red",
       "order": 14,
       "_gen": 1
+    },
+    {
+      "id": "nordic_building_blocks:lights",
+      "icon": "nordic_building_blocks:lamp_glass_yellow",
+      "order": 15,
+      "_gen": 1
     }
   ]
 }

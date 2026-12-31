@@ -58,6 +58,9 @@ end
 
 function C.all() return all end
 
+-- Seconds since the world was made, by its own clock (`t`: calendar.get()).
+function C.seconds(t) return (t.day + t.time) * t.day_length end
+
 local function radius(c) return c.r or LAND[0] end
 C.radius = radius
 

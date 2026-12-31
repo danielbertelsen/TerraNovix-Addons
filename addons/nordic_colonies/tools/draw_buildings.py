@@ -17,7 +17,8 @@ House, AIR = hs.House, hs.AIR
 ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the buildings may use
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
-         "forester": "spruce_planks", "farm": "v:red_boards", "kitchen": "birch_planks", "mine": "v:tarred_planks", "watchtower": "stone_bricks"}
+         "forester": "spruce_planks", "farm": "v:red_boards", "kitchen": "birch_planks", "mine": "v:tarred_planks", "watchtower": "stone_bricks",
+         "smithy": "cobble", "workshop": "oak_planks", "barn": "v:red_boards", "fishery": "v:tarred_planks"}
 
 
 def block(b):
@@ -184,6 +185,63 @@ def watchtower(lvl):
     return h
 
 
+def smithy(lvl):
+    """A hearth for each smith on the left, a bench on the right, and a chest for the bars and the tools."""
+    h, w, d = shell("smithy", lvl)
+    hut(h, 0, 1, "smithy")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:barrel"), h.put(1, 2, 1, "v:lantern")
+    for i in range(lvl):
+        h.put(-w + 1, 1, 2 + 2 * i, "furnace"), h.put(-w + 1, 1, 3 + 2 * i, "stone_slab")
+        h.put(w - 1, 1, 2 + 2 * i, "crafting_table" if i == 0 else "v:table")
+    h.markers.append(("work", "smith", (0, 1, 2)))
+    return h
+
+
+def workshop(lvl):
+    """Benches along the walls and planks in stacks."""
+    h, w, d = shell("workshop", lvl)
+    hut(h, 0, 1, "workshop")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "stonecutter"), h.put(-w + 1, 1, 2, "crafting_table"), h.put(-w + 1, 1, 1, "v:shelf")
+    for i in range(lvl):
+        h.put(w - 1, 1, 2 + 2 * i, "v:table")
+        h.put(-w + 1, 1, 3 + 2 * i, "oak_planks" if i % 2 == 0 else "spruce_planks")
+    h.put(w - 1, 2, 2, "candle"), h.put(-w + 1, 2, 3, "oak_planks_slab")
+    h.markers.append(("work", "carpenter", (0, 1, 2)))
+    return h
+
+
+def barn(lvl):
+    """The hut of the herder and a pen of grass beside it, with a gate in front. The colony puts the animals there."""
+    h, w, d = shell("barn", lvl)
+    hut(h, 0, 1, "barn")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "hay"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay"), h.put(w - 1, 2, 2, "hay") if lvl > 1 else None
+    x0, x1, z0, z1 = w + 3, w + 5 + 2 * lvl, 0, 2 + 2 * lvl
+    hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
+    h.box(x0, x1, 1, 2, z0, z1, AIR)
+    for x in range(x0 - 1, x1 + 2):
+        for z in range(z0 - 1, z1 + 2):
+            if x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
+                h.put(x, 1, z, "v:fence")
+    h.put((x0 + x1) // 2, 1, z1 + 1, "nordic_building_blocks:gate_oak")
+    h.put(x1, 1, z0, "hay")
+    h.markers += [("field", "a", (x0, 1, z0)), ("field", "b", (x1, 1, z1)), ("work", "herder", (w + 1, 1, z0 + 1))]
+    return h
+
+
+def fishery(lvl):
+    """The hut of the fisher, with racks for drying beside it."""
+    h, w, d = shell("fishery", lvl)
+    hut(h, 0, 1, "fishery")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:barrel"), h.put(1, 2, 1, "v:lantern"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "v:table")
+    hs.yard(h, w + 1, w + 3, 0, d)
+    for i in range(lvl):
+        z = 1 + 2 * i
+        h.box(w + 2, w + 2, 1, 2, z, z, "v:post"), h.put(w + 3, 1, z, "v:barrel")
+    h.box(w + 2, w + 2, 3, 3, 1, 2 * lvl - 1, "spruce_planks_slab")
+    h.markers.append(("work", "fisher", (w + 1, 1, 1)))
+    return h
+
+
 def export(h):
     """The house as the structure tool writes it."""
     c = h.c
@@ -208,7 +266,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

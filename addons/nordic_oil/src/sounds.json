@@ -1,0 +1,34 @@
+{
+  "sounds": {
+    "nordic_oil:pumpjack": {
+      "file": "pumpjack",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_oil:drill": {
+      "file": "drill",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_oil:petrol_engine": {
+      "file": "petrol_engine",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_oil:diesel_engine": {
+      "file": "diesel_engine",
+      "volume": 0.7,
+      "loop": true
+    },
+    "nordic_oil:refinery": {
+      "file": "refinery",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_oil:chemical_plant": {
+      "file": "chemical_plant",
+      "volume": 0.45,
+      "loop": true
+    }
+  }
+}

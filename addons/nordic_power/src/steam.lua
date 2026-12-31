@@ -179,7 +179,7 @@ return function(blocks, block)
   tnx.register_machine({ id = BOILER, block = BOILER, multiblock = BOILER, screen = false,
     buffers = { [WATER] = { capacity = TANK, port = "in" }, [STEAM] = { capacity = TANK, port = "out" },
       [COAL] = { capacity = 64, port = "in" }, [LOGS] = { capacity = 64, port = "in" }, [OIL] = { capacity = 4, port = "in" } },
-    fx = { working = { light = { color = "#ff9a4a", energy = 1.2, range = 6, flicker = .3 } } } })
+    fx = { working = { light = { color = "#ff9a4a", energy = 1.2, range = 6, flicker = .3 }, sound = "nordic_power:boiler_fire" } } })
   for _, f in ipairs(FUEL) do
     tnx.register_machine_recipe({ id = BOILER .. "_" .. f[1]:match("(%w+)$"), machine = BOILER, time = HEAT / CELL * BATCH,
       inputs = { [WATER] = WATER_PER_STEAM * BATCH, [f[1]] = f[2] * BATCH }, outputs = { [STEAM] = BATCH } })
@@ -198,7 +198,9 @@ return function(blocks, block)
       hatches = { { block = STEAM_PORT, buffers = { STEAM }, mode = "in" }, { block = WATER_PORT, buffers = { WATER }, mode = "out" } },
       formed_model = { id = id, texture = prefix .. "machinery", hide = { "C", "T", "S" }, clips = { working = "ccw", unloaded = "ccw" } } })
     local per_second = e.watts / e.efficiency / HEAT
+    local loop = { sound = prefix .. (e.id == "steam_engine" and "steam_engine" or "steam_turbine"), range = 32 }
     tnx.register_machine({ id = id, block = id, multiblock = id, screen = false, generates = { resource = "tnx:shaft" },
+      fx = { working = loop, unloaded = loop },
       buffers = { [STEAM] = { capacity = math.max(4, math.ceil(per_second * 12)), port = "in" }, [WATER] = { capacity = 1, port = "out" } } })
     tnx.register_machine_recipe({ id = id .. "_run", machine = id, time = 1,
       inputs = { [STEAM] = per_second }, outputs = { [WATER] = per_second * WATER_PER_STEAM } })

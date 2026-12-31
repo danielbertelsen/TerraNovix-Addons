@@ -2,7 +2,7 @@
 # Kjører nv_spill_test.gd i det ekte spillet (bygd game/bin og importert prosjekt: tools/godot_oppsett.sh i TerraNovix).
 #   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
 #   TEST=nv_raid_test.gd ADDONS=nordic_enemies  røverangrepet
-#   ADDONS=nordic_farming,nordic_depths  andre addons fra repoet som skal være med
+#   ADDONS=nordic_farming,nordic_ruins  andre addons fra repoet som skal være med
 # Bruker sin egen datamappe, så verdener og innstillinger på maskinen røres ikke.
 set -euo pipefail
 CORE=$(cd "${1:?gi stien til TerraNovix}" && pwd)

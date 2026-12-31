@@ -1,4 +1,4 @@
--- Who lives in the places: the ruins of Nordic Ruins, the troll halls of Nordic Depths, and the lair markers of any addon that
+-- Who lives in the places: the ruins and troll halls of Nordic Ruins, and the lair markers of any addon that
 -- added a nordic_enemies:place. A place is cleared when the last of them is killed, and stays empty for some days.
 local S = require("spawn")
 local R = require("registry")
@@ -9,7 +9,7 @@ local C = {}
 local RUINS = { camp = "robbers", fort = "robbers", tower = "robbers", burned = "robbers", farm = "robbers", inn = "robbers",
   kiln = "robbers", stand = "robbers", smithy = "robbers", castle = "robbers", mansion = "robbers",
   minemouth = "troll", stones = "troll", mound = "draug", boathouse = "draug" }
--- Depths: the halls with fire (no lair marker: the spot is just inside one of the hall's doors).
+-- Under the ground: the halls with fire (no lair marker: the spot is just inside one of the hall's doors).
 local HALLS = { hearth = true, feast = true, pillars = true, throne = true }
 -- and the graves of someone who mattered: he is still there.
 local GRAVES = { king = true, ship = true, throne = true }
@@ -32,10 +32,10 @@ end
 -- What may live in structure s: a list of { at, who, place }.
 local function lairs(s, places)
   local out = {}
-  if s.mod == "nordic_depths" and HALLS[s.id:match("_(%a+)$") or ""] then
+  if s.mod == "nordic_ruins" and s.id:find(":troll_") and HALLS[s.id:match("_(%a+)$") or ""] then
     local at = inside(s.markers, "troll")
     if at then out[1] = { at = at, who = "hall", chance = 60 } end
-  elseif s.mod == "nordic_depths" and s.id:find(":grave_") then
+  elseif s.mod == "nordic_ruins" and s.id:find(":grave_") then
     for _, piece in ipairs(s.pieces or {}) do -- s is the way in, the grave itself is one of the rooms
       local at = GRAVES[piece.id:match("_(%a+)$") or ""] and inside(piece.markers)
       if at then out[#out + 1] = { at = at, who = "barrow", chance = 80 } end
@@ -59,14 +59,14 @@ local function near(p, places)
   local f = found[p.id]
   if f and (f.x - p.x) ^ 2 + (f.z - p.z) ^ 2 <= 32 * 32 then return f.list end
   local mods = {}
-  for _, id in ipairs({ "nordic_ruins", "nordic_depths" }) do mods[id] = tnx.mods.is_loaded(id) or nil end
+  mods.nordic_ruins = tnx.mods.is_loaded("nordic_ruins") or nil
   local any = false
   for _, e in ipairs(places) do
     if e.mod then mods[e.mod] = true else any = true end
   end
   local filters = any and { false } or {} -- false: every mod
   if not any then
-    for id in pairs(mods) do filters[#filters + 1] = { mod = id } end
+    for id in pairs(mods) do filters[#filters + 1] = { mod = id, limit = 64 } end
   end
   local list = {}
   for _, filter in ipairs(filters) do

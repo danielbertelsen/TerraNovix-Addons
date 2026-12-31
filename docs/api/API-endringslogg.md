@@ -4,6 +4,19 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.273 (2026-12-31, Stråling fra blokker og skjerming i vegger (punkt 752))
+- **Blokkfeltet `radiation`** (0 til 10000 enheter per time én blokk unna): blokka stråler opptil 16 blokker. Også i `modify_block`.
+- **Blokkfeltet `shield`** (0 til 1): delen av strålingen én blokk stopper. Uten feltet regnes den av tettheten for hele blokker og væsker (jord og stein 50 %).
+- **`climate.add_source` med `radiation`** stoppes nå av blokkene imellom. Med `flat = true` går den gjennom alt, som før.
+- `climate.at` og `climate.radiation` tar med begge deler i `source_radiation`.
+- Test: `native/bench/radiation_test.cpp`. Demo: `/api_test_rad_wall`.
+- Egenskaper: `block_radiation`.
+
+## 1.272 (2026-12-31, Tomter som går mykt over i landet rundt (punkt 768))
+- **`placement.plot.blend`** i `register_structure` (0 til 48 blokker): terrenget utenfor tomta skråner jevnt fra tomtehøyden til landet rundt, med biomets egne blokker, planter og trær. Uten `blend` er kanten skarp som før. Se docs/Moddutvikling.md.
+- Rettet: kanten av en tomt kunne bli kuttet ved en chunkgrense når bygget sto helt ytterst i ruta si.
+- Test: `native/bench/gen_village_test.cpp`.
+
 ## 1.271 (2026-12-31, Store tanker og maskiner (punkt 842, 848, 849 og 850))
 - **Maskiner** kan ha 256 buffere (var 64). Har en `#merkelapp` flere medlemmer enn det er plass til, sier loggen hvilken maskin og hvilke id-er som falt ut. Lagret tilstand har bare de bufferne maskinen har.
 - **`multiblock.set_fill(x, y, z, { item, level })`** viser væsken inne i en formet `frame`.

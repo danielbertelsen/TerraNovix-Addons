@@ -1,0 +1,12 @@
+{
+  "sounds": {
+    "nordic_nuclear:geiger": {
+      "file": "geiger.ogg",
+      "volume": 0.5,
+      "pitch": [
+        0.95,
+        1.08
+      ]
+    }
+  }
+}

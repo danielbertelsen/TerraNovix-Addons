@@ -1,0 +1,462 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_nuclear:reactor_control",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:circuit_board_t3",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:display_panel",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pressure_gauge",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:reactor_control",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:reactor_wall",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 2
+        },
+        {
+          "item": "#base:building_stone",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:reactor_wall",
+        "count": 8
+      }
+    },
+    {
+      "id": "nordic_nuclear:reactor_glass",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:reinforced_glass",
+          "count": 1
+        },
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:reactor_glass",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_nuclear:steam_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:steam_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:water_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:seal",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:water_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:fuel_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:fuel_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:coolant_pump",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pump_impeller",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:electric_motor_medium",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:coolant_pump",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:scram_button",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:circuit_board_t1",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:scram_button",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:relief_valve",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:spring",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:relief_valve",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:gauge",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:sensor",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pressure_gauge",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:gauge",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:fuel_column",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:rod_steel",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:fuel_column",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:graphite_moderator",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:graphite",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:graphite_moderator",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:control_rod",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:rod_steel",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:gear_steel",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:control_rod",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:water_channel",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:water_channel",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:fuel_rod",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:uranium_ingot",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:fuel_rod",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:geiger_counter",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:circuit_board_t1",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:sensor",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:geiger_counter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:lead_case",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 8
+        },
+        {
+          "item": "nordic_machines:bolts",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:lead_case",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:iodine_tablets",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:salt",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:potash",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:iodine_tablets",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_nuclear:suit_helmet",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:reinforced_glass",
+          "count": 1
+        },
+        {
+          "item": "base:leather",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:suit_helmet",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:suit_jacket",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 4
+        },
+        {
+          "item": "base:leather",
+          "count": 5
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:suit_jacket",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:suit_trousers",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 3
+        },
+        {
+          "item": "base:leather",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:suit_trousers",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:suit_boots",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 1
+        },
+        {
+          "item": "base:leather",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:suit_boots",
+        "count": 1
+      }
+    }
+  ]
+}

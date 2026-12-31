@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 271
+  "minor": 273
  },
  "functions": {
   "register_animation": {
@@ -3830,6 +3830,7 @@
   "block_gloss",
   "block_light_color",
   "block_light_range",
+  "block_radiation",
   "bus",
   "catalog_drops",
   "climate_at_many",

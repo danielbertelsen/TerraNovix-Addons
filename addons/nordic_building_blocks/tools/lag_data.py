@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genererer steindeler, tredeler, fargede blokker, møbler og yrkesblokker for Nordic Building Blocks (0.3.0, 0.4.0 og 0.5.0).
+"""Genererer steindeler, tredeler, fargede blokker, møbler og yrkesblokker for Nordic Building Blocks (0.3.0, 0.4.0, 0.5.0 og 0.6.0).
 Kjør fra addons/nordic_building_blocks:  python3 tools/lag_data.py
 Skriptet fjerner først alt det selv har laget (felt `_gen`) fra blocks.json, recipes.json, categories.json og lang/*.json,
 og legger det til på nytt. Håndskrevne oppføringer røres ikke. Plassholdertekstur tegnes i kode (gråtoner + `tint`)."""
@@ -101,6 +101,8 @@ def pattern(kind):
             elif kind == "iron":
                 n = 190 + rng.randint(-14, 14)
                 if x in (0, 15) or y in (0, 15): n = 120
+            elif kind == "paper":
+                n = 238 + rng.randint(-7, 7) - (16 if (x * 5 + y * 11) % 19 == 0 else 0)
             elif kind == "wax":
                 n = 235 + rng.randint(-6, 6)
             elif kind == "workwood":
@@ -383,6 +385,52 @@ blk("hanging_lantern", "Hanging lantern", "Hengende lykt", box_looks=[None, GLOW
              (0.3125, 0.5625, 0.3125, 0.6875, 0.625, 0.6875), (0.46875, 0.625, 0.46875, 0.53125, 1, 0.53125)), **LAMP)
 rcp("lantern", type="shaped", station=WB, pattern=["I", "T", "I"], key={"I": "base:iron_ingot", "T": "base:torch"}, result=S(M + "lantern", 2))
 rcp("hanging_lantern", type="shaped", station=WB, pattern=["C", "L"], key={"C": M + "chain", "L": M + "lantern"}, result=S(M + "hanging_lantern"))
+
+# ------------------------------------------------------------------ 857: lysblokker (ingen strøm eller signal)
+CAT_LIGHT = M + "lights"
+tr("itemcat.nordic_building_blocks.lights", "Nordic lights", "Nordiske lys")
+cat_doc["categories"].append({"id": CAT_LIGHT, "icon": M + "lamp_glass_yellow", "order": 15, "_gen": 1})
+
+
+def bright(col):  # lyset får full styrke i fargen; glasset er tett (gjennomsiktige flater gløder knapt). Svart blir fiolett «svartlys».
+    if col == "#222222":
+        return "#8a5cff"
+    rgb = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(v * 255 / max(rgb)) for v in rgb)
+
+
+pat("lamp_glass", "glass", "Lysende glass: tett (ingen gjennomsiktighet), nesten hvitt, lett kant og et glimt øverst til venstre. Gråtoner.")
+for did, den, dnb, col in DYES:
+    blk("lamp_glass_" + did, f"{den} glowing glass", f"{dnb} lysende glass", category=CAT_LIGHT, sound="glass", hardness=0.5, tool="pickaxe",
+        tint="#5a3a9a" if col == "#222222" else col, shape="cube", textures={"all": M + "lamp_glass"}, light=14, light_color=bright(col), emissive=3)
+    rcp("lamp_glass_" + did, type="process", station=WB, ingredients=[S(M + "glass_" + did, 4), S("base:torch")], result=S(M + "lamp_glass_" + did, 4))
+
+# lyspanel: tynn plate mot veggen, i gulvet eller i taket (skrevet mot nordveggen, dreies av rotates/up_down)
+FRAME = {"transparent": "none", "textures": {"all": M + "iron"}, "tint": "#8a8f99"}
+for pid, en, nb, kelvin, tint in (("light_panel_warm", "Warm light panel", "Varmt lyspanel", 2700, "#ffdca8"),
+                                  ("light_panel_white", "White light panel", "Hvitt lyspanel", 6500, "#f4f8ff")):
+    blk(pid, en, nb, category=CAT_LIGHT, sound="glass", hardness=0.5, tool="pickaxe", tint=tint, light=14, light_temperature=kelvin, emissive=3,
+        rotates=True, up_down=True, shape="boxes", shape_full="base:stone", textures={"all": M + "wax"},
+        boxes=BX((0.0625, 0.0625, 0, 0.9375, 0.9375, 0.0625), (0, 0.9375, 0, 1, 1, 0.09375), (0, 0, 0, 1, 0.0625, 0.09375),
+                 (0, 0.0625, 0, 0.0625, 0.9375, 0.09375), (0.9375, 0.0625, 0, 1, 0.9375, 0.09375)),
+        box_looks=[None, FRAME, FRAME, FRAME, FRAME])
+rcp("light_panel_warm", type="shaped", station=WB, pattern=["GGG", "ITI"], key={"G": "base:glass", "I": "base:iron_ingot", "T": "base:torch"},
+    result=S(M + "light_panel_warm", 4))
+rcp("light_panel_white", type="process", station=WB, ingredients=[S(M + "light_panel_warm")], result=S(M + "light_panel_white"))
+rcp("light_panel_warm_back", type="process", station=WB, ingredients=[S(M + "light_panel_white")], result=S(M + "light_panel_warm"))
+
+# lampe av tre og papir: rammen i treslaget, skjermen lys
+pat("paper", "paper", "Lampepapir: lyst, jevnt papir med svake fibre. Gråtoner.")
+PAPER = {"transparent": "none", "textures": {"all": M + "paper"}, "tint": "#ffe4b0"}
+blk("paper_lamp", "Paper lamp", "Papirlampe", category=CAT_LIGHT, sound="wood", hardness=0.5, tool="axe", flammable=30, light=14,
+    light_temperature=2400, emissive=2, material_variants={"tag": "#base:planks", "inherit": ["tool"]}, textures={"all": "{material}"},
+    shape="boxes", shape_full="base:oak_planks",
+    boxes=BX((0.1875, 0.0625, 0.1875, 0.8125, 0.875, 0.8125), (0.125, 0, 0.125, 0.875, 0.0625, 0.875), (0.125, 0.875, 0.125, 0.875, 0.9375, 0.875),
+             (0.15625, 0.0625, 0.15625, 0.21875, 0.875, 0.21875), (0.78125, 0.0625, 0.15625, 0.84375, 0.875, 0.21875),
+             (0.15625, 0.0625, 0.78125, 0.21875, 0.875, 0.84375), (0.78125, 0.0625, 0.78125, 0.84375, 0.875, 0.84375)),
+    box_looks=[PAPER, None, None, None, None, None, None])
+rcp("paper_lamp", type="shaped", station=WB, pattern=["PPP", "WTW", "PPP"], key={"P": "#base:planks", "W": "base:wool", "T": "base:torch"},
+    result=S(M + "paper_lamp", 2))
 
 # ------------------------------------------------------------------ skriv ut
 blocks_doc["blocks"] += blocks

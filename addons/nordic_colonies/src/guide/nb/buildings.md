@@ -20,6 +20,10 @@ Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der f
 - **Skogshoggerhytte**: feller trær i nærheten.
 - **Gård**: høster og sår hvete og vekstene fra Nordic Farming. Legg frø eller røtter i en kiste første gang. Bonden sår en blanding av det som ligger i kistene.
 - **Kjøkken**: kokker lager mat av det som ligger i kistene, som brød av hvete og stekt kjøtt.
+- **Verksted**: en snekker lager det byggmesteren mangler, som planker, trapper og vinduer. Legg tømmer og stein i kistene.
+- **Smie**: en smed smelter malm og glass, og lager jernverktøy du kan ta.
+- **Fjøs**: ku, sau og høne i en innhegning. Fjøsrøkteren trenger hvete, og bøtter til melk.
+- **Fiskerhytte**: fisk hele året. Må stå høyst 16 blokker fra vann.
 - **Gruve**: graver en gang fra bunnen av sjakta.
 - **Vakttårn**: [vakter](raids).
 

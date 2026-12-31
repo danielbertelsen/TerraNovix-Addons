@@ -7040,6 +7040,542 @@
       "textures": {
         "all": "nordic_building_blocks:iron"
       }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_red",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b8402a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ff593a",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_orange",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e08030",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ff9237",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_yellow",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e0c838",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffe440",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_lime",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8d048",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ceff58",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_green",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#4a8a3a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#89ff6b",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_cyan",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a9aa0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#5cf5ff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_light_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7aaae0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#8bc2ff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_blue",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#3a5aa8",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#5889ff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_purple",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a3a98",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#cd61ff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_magenta",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#b83a98",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ff50d3",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_pink",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#e898b0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffa7c1",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_brown",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#7a5030",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffa764",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_black",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#5a3a9a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#8a5cff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#6a6a6a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffffff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_light_gray",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#a8a8a8",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffffff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#f0f0f0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_building_blocks:lamp_glass"
+      },
+      "light": 14,
+      "light_color": "#ffffff",
+      "emissive": 3
+    },
+    {
+      "id": "nordic_building_blocks:light_panel_warm",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#ffdca8",
+      "light": 14,
+      "light_temperature": 2700,
+      "emissive": 3,
+      "rotates": true,
+      "up_down": true,
+      "shape": "boxes",
+      "shape_full": "base:stone",
+      "textures": {
+        "all": "nordic_building_blocks:wax"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.0625,
+          0,
+          0.9375,
+          0.9375,
+          0.0625
+        ],
+        [
+          0,
+          0.9375,
+          0,
+          1,
+          1,
+          0.09375
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          0.09375
+        ],
+        [
+          0,
+          0.0625,
+          0,
+          0.0625,
+          0.9375,
+          0.09375
+        ],
+        [
+          0.9375,
+          0.0625,
+          0,
+          1,
+          0.9375,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:light_panel_white",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "glass",
+      "hardness": 0.5,
+      "tool": "pickaxe",
+      "tint": "#f4f8ff",
+      "light": 14,
+      "light_temperature": 6500,
+      "emissive": 3,
+      "rotates": true,
+      "up_down": true,
+      "shape": "boxes",
+      "shape_full": "base:stone",
+      "textures": {
+        "all": "nordic_building_blocks:wax"
+      },
+      "boxes": [
+        [
+          0.0625,
+          0.0625,
+          0,
+          0.9375,
+          0.9375,
+          0.0625
+        ],
+        [
+          0,
+          0.9375,
+          0,
+          1,
+          1,
+          0.09375
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          0.09375
+        ],
+        [
+          0,
+          0.0625,
+          0,
+          0.0625,
+          0.9375,
+          0.09375
+        ],
+        [
+          0.9375,
+          0.0625,
+          0,
+          1,
+          0.9375,
+          0.09375
+        ]
+      ],
+      "box_looks": [
+        null,
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        },
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:iron"
+          },
+          "tint": "#8a8f99"
+        }
+      ]
+    },
+    {
+      "id": "nordic_building_blocks:paper_lamp",
+      "_gen": 1,
+      "category": "nordic_building_blocks:lights",
+      "sound": "wood",
+      "hardness": 0.5,
+      "tool": "axe",
+      "flammable": 30,
+      "light": 14,
+      "light_temperature": 2400,
+      "emissive": 2,
+      "material_variants": {
+        "tag": "#base:planks",
+        "inherit": [
+          "tool"
+        ]
+      },
+      "textures": {
+        "all": "{material}"
+      },
+      "shape": "boxes",
+      "shape_full": "base:oak_planks",
+      "boxes": [
+        [
+          0.1875,
+          0.0625,
+          0.1875,
+          0.8125,
+          0.875,
+          0.8125
+        ],
+        [
+          0.125,
+          0,
+          0.125,
+          0.875,
+          0.0625,
+          0.875
+        ],
+        [
+          0.125,
+          0.875,
+          0.125,
+          0.875,
+          0.9375,
+          0.875
+        ],
+        [
+          0.15625,
+          0.0625,
+          0.15625,
+          0.21875,
+          0.875,
+          0.21875
+        ],
+        [
+          0.78125,
+          0.0625,
+          0.15625,
+          0.84375,
+          0.875,
+          0.21875
+        ],
+        [
+          0.15625,
+          0.0625,
+          0.78125,
+          0.21875,
+          0.875,
+          0.84375
+        ],
+        [
+          0.78125,
+          0.0625,
+          0.78125,
+          0.84375,
+          0.875,
+          0.84375
+        ]
+      ],
+      "box_looks": [
+        {
+          "transparent": "none",
+          "textures": {
+            "all": "nordic_building_blocks:paper"
+          },
+          "tint": "#ffe4b0"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
     }
   ]
 }

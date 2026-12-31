@@ -26,6 +26,10 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 | Gård | Bonde | Høster det som er modent i åkeren og sår på nytt med en blanding av frøene som ligger i kistene: hvete, og vekstene fra Nordic Farming når den er med. Trenger frø (eller poteter og andre røtter) i ei kiste den første gangen. |
 | Gruve | Gruvearbeider | Driver en gang (3 × 3) fra bunnen av sjakta, 16 blokker per nivå av gruva. |
 | Kjøkken | Kokk | Lager mat av det som ligger i kistene (fra 0.11.0). |
+| Verksted | Snekker | Lager det byggmesteren mangler, i så mange steg som trengs (fra 0.12.0). |
+| Smie | Smed | Smelter det byggmesteren mangler, gjør malm til barrer og holder et sett verktøy (fra 0.12.0). |
+| Fjøs | Fjøsrøkter | Gir kjøtt, melk, ull, lær, egg og fjær for hvete, etter hvilke dyr som står i innhegningen (fra 0.12.0). |
+| Fiskerhytte | Fisker | Fisker, også om vinteren. Må stå høyst 16 blokker fra vann (fra 0.12.0). |
 | Lagerhus | Bud | Tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons. |
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
@@ -91,6 +95,10 @@ Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme 
 | Gård | `farm_1` til `_3` | Hytte med inngjerdet åker |
 | Kjøkken | `kitchen_1` til `_3` | Ildsteder, bord og kister |
 | Gruve | `mine_1` til `_3` | Hytte over en sjakt på 6, 12 og 18 blokker |
+| Smie | `smithy_1` til `_3` | Ett ildsted per smed |
+| Verksted | `workshop_1` til `_3` | Benker og stabler med planker |
+| Fjøs | `barn_1` til `_3` | Hytte med innhegning og grind |
+| Fiskerhytte | `fishery_1` til `_3` | Hytte med tørkestativ |
 
 Nivå 1 er tømmer under torvtak, nivå 2 er bordkledning under skifer, nivå 3 er større med høyere vegger. Byggene bruker blokker fra base, Nordic Villages og Nordic Building Blocks.
 
@@ -115,7 +123,7 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 | `home` og `bed` | `citizen_0`, `citizen_1` … | Ett par per seng: `bed` på fotenden, `home` på den frie cella ved siden av |
 | `work` | yrket | Der arbeideren står |
 | `store` | `s0`, `s1` … | Én per kiste i lagerhuset |
-| `field` | `a` og `b` | To motsatte hjørner av åkeren |
+| `field` | `a` og `b` | To motsatte hjørner av åkeren (gården) eller innhegningen (fjøset) |
 | `shaft` | `top` | Toppen av gruvesjakta |
 
 - Bruker du blokker fra en annen addon, skriver verktøyet den i `requires`. Da må Nordic Colonies også kreve den addonen: si fra.
@@ -125,5 +133,6 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 - `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua`, sjekker formatet og at innbyggerne finner veien ut av hvert bygg (et teppe rett innenfor døra stenger den). `structures/` leses bare.
 - Med Nordic Biomes bytter `src/main.lua` basens bjørk og furu med Biomes sine.
 - `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
+- `TEST=nc_hands_test.gd` prøver smed, snekker, fjøsrøkter og fisker, og at alt byggene er laget av, har en oppskrift.
 - `TEST=nc_town_test.gd` prøver en by med 200 innbyggere: større land, kokker, og tiden når spilleren har vært borte.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

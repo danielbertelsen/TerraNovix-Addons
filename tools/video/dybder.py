@@ -1,11 +1,11 @@
-"""Trollhallen fra Nordic Depths, bygd av addonens egne tegninger (drawn_*.lua) i en steinkloss utenfor dalen."""
+"""Trollhallen fra Nordic Ruins, bygd av addonens egne tegninger (drawn_*.lua) i en steinkloss utenfor dalen."""
 import re
 from pathlib import Path
 
 import scener
 
-SRC = Path(__file__).resolve().parents[2] / "addons" / "nordic_depths" / "src"
-D, N = "nordic_depths:", "nordic_biomes:"
+SRC = Path(__file__).resolve().parents[2] / "addons" / "nordic_ruins" / "src" / "depths"
+D, N = "nordic_ruins:", "nordic_biomes:"
 # bokstavene som i looks.lua
 COMMON = {"C": "base:chest", "O": "base:chest", "T": "base:torch", "P": "base:pebbles", "b": D + "bones", "D": D + "bones_re", "s": D + "skull", "k": D + "bone_block",
           "u": D + "urn", "G": D + "gold_heap", "B": D + "fire_bowl", "F": D + "fire_pit", "x": D + "rubble", "W": D + "cobweb", "y": D + "fur_bed", "M": D + "hanging_meat",

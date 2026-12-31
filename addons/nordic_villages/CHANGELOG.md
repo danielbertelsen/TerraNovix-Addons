@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.8.1
+- Gryter, bål, skinnfeller og annet fra Nordic Depths kommer nå fra Nordic Ruins.
+
 ## 0.8.0
 - **Røverangrep** (punkt 778, med Nordic Enemies 0.4.0): beboerne roper, løper hjem og holder seg inne til røverne er borte. Vaktene slåss. Hver spiller som felte røvere, får 3 kobberbarrer per røver og 10 for høvdingen når landsbyen er trygg, og beboerne takker til og med neste dag.
 - Jegeren kjøper trollskinn, og smeden kjøper draugjern.

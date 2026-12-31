@@ -1,12 +1,14 @@
 -- The trades. A building that stands gives work to as many citizens as its level: the forester's hut a forester, the farm a
--- farmer, the mine a miner, the kitchen a cook and the warehouse a courier. Here we only say WHAT is to be done, as jobs on the boards of the game;
+-- farmer, the mine a miner, the kitchen a cook and the warehouse a courier (smith, carpenter, herder and fisher: hands.lua). Here we only say WHAT is to be done, as jobs on the boards of the game;
 -- the game makes the citizens walk, chop, dig, sow, carry and put away (C++), also in and out of machines of other addons.
 local P = "nordic_colonies:"
 local colony = require("colony")
 local buildings = require("buildings")
 local needs = require("needs")
+local hands = require("hands")
 local W = {}
-W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", kitchen = "cook", watchtower = "guard" } -- building -> trade
+W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", kitchen = "cook", watchtower = "guard",
+  smithy = "smith", workshop = "carpenter", barn = "herder", fishery = "fisher" } -- building -> trade
 W.BOARDS = { builder = buildings.BOARD, forester = P .. "forest", farmer = P .. "farm", miner = P .. "mine", courier = P .. "haul" }
 local REACH = 16      -- blocks from a forester's hut to the trees it fells
 local TUNNEL = 8      -- blocks of tunnel in one job of a miner
@@ -290,7 +292,7 @@ function W.workplace(block)
 end
 colony.is_machine = function(block) return type(block) == "string" and W.workplace(block) ~= nil end
 
-local DO = { forester = forester, farm = farmer, mine = miner, warehouse = courier }
+local DO = { forester = forester, farm = farmer, mine = miner, warehouse = courier, barn = hands.barn }
 
 -- Looks over one building of a colony and gives out what is to be done. Called now and then, not every tick.
 function W.building(c, b)

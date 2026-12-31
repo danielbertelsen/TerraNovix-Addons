@@ -1,0 +1,178 @@
+{
+  "structures": [
+    {
+      "id": "smithy_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:chest",
+        "G": "nordic_villages:barrel",
+        "H": "base:furnace",
+        "I": "base:crafting_table",
+        "J": "base:stone_slab",
+        "K": "nordic_villages:table",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_villages:lantern",
+        "O": "nordic_villages:window_rw",
+        "P": "nordic_villages:window_re",
+        "Q": "nordic_villages:window",
+        "R": "nordic_building_blocks:door_oak_unlc",
+        "S": "base:birch_planks_stair_s",
+        "T": "nordic_building_blocks:slate_tiles_stair_s",
+        "U": "base:birch_planks_stair",
+        "V": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EAAAAAAAE ",
+          " A..F.G..A ",
+          " AH.....IA ",
+          " AJ......A ",
+          " AH.....KA ",
+          " AJ......A ",
+          " A.......A ",
+          " EAAALAAAE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EAMAAAMAE ",
+          " A....N..A ",
+          " A.......A ",
+          " O.......P ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " EAQARAQAE ",
+          " ...N..... ",
+          "           "
+        ],
+        [
+          "STTTTTTTTTS",
+          " EAAAAAAAE ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " EAAAAAAAE ",
+          "UVVVVVVVVVU",
+          "           "
+        ],
+        [
+          "           ",
+          "STTTTTTTTTS",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          " A.......A ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          " A.......A ",
+          " A.......A ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "smithy"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "smith"
+        }
+      ]
+    }
+  ]
+}

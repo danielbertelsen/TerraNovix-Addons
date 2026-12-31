@@ -5,6 +5,8 @@ local U = require("util")
 local M = U.M
 local C = M .. "circuits"
 
+local function click(x, y, z) tnx.play_sound(M .. "click", x + 0.5, y + 0.5, z + 0.5) end
+
 local function emitter(id) tnx.register_signal_node({ block = id, role = "emitter", channel = "*", max = 15, rotates = true }) end
 
 -- Spak og knapp sitter på veggen, gulvet eller taket spilleren klikker på: baksiden (nord i grunnstillingen) mot flaten.
@@ -59,7 +61,10 @@ tnx.on("block_entered", function(e)
   if not p or e.block:sub(1, #M) ~= M or not p.kinds[e.kind] then return end
   local k = key(e)
   inside[k] = inside[k] or {}
-  if next(inside[k]) == nil then tnx.signal.set(e.x, e.y, e.z, 15) end
+  if next(inside[k]) == nil then
+    if e.block ~= M .. "tripwire" then click(e.x, e.y, e.z) end
+    tnx.signal.set(e.x, e.y, e.z, 15)
+  end
   inside[k][e.ref] = true
 end)
 
@@ -76,6 +81,7 @@ end)
 
 tnx.on("block_used", function(e)
   local base, suf = U.split(e.block)
+  if base == M .. "lever" or base == M .. "lever_on" or base == M .. "stone_button" or base == M .. "wood_button" then click(e.x, e.y, e.z) end
   if base == M .. "lever" then
     tnx.world.set_block(e.x, e.y, e.z, M .. "lever_on" .. suf)
   elseif base == M .. "lever_on" then

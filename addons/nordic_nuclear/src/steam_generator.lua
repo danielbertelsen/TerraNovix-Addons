@@ -15,7 +15,7 @@ tnx.register_multiblock({ id = ID, controller = ID,
     min = { x = 1, y = 2, z = 1 }, max = { x = 5, y = 5, z = 5 } },
   hatches = { { block = HOT_PORT, buffers = { HOT }, mode = "in" }, { block = RETURN_PORT, buffers = { COOLED }, mode = "out" },
     { block = WATER_PORT, buffers = { WATER }, mode = "in" }, { block = STEAM_PORT, buffers = { STEAM }, mode = "out" } } })
-tnx.register_machine({ id = ID, block = ID, multiblock = ID, screen = false,
+tnx.register_machine({ id = ID, block = ID, multiblock = ID, screen = false, fx = { working = { sound = P .. "boiling", range = 32 } },
   buffers = { [HOT] = { capacity = 1, port = "in" }, [COOLED] = { capacity = 1, port = "out" }, [WATER] = { capacity = 8, port = "in" },
     [STEAM] = { capacity = 32, port = "out" } } })
 local HOT_PER_BATCH = BATCH * rules.STEAM_HEAT / rules.HOT_HEAT

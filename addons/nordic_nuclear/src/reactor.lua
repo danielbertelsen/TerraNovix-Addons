@@ -163,8 +163,19 @@ local function radiate(r, heat, temperature)
     if leak then
       tnx.climate.add_source(source(r, "leak"), r.middle.x, r.middle.y, r.middle.z, { radiation = 400, radius = 14, flat = true })
       M.tell(r, "leak")
+      M.sound(r, "alarm")
     else tnx.climate.remove_source(source(r, "leak")) end
   end
+end
+
+function M.sound(r, name) tnx.play_sound(P .. name, r.pos.x + .5, r.pos.y + .5, r.pos.z + .5) end
+
+-- Summingen går så lenge kjernen gir varme.
+local function hum(r, on)
+  if on == (r.humming or false) then return end
+  r.humming = on
+  if on then tnx.fx.set(source(r, "hum"), r.pos.x, r.pos.y, r.pos.z, { sound = P .. "reactor_hum", range = 32 })
+  else tnx.fx.remove(source(r, "hum")) end
 end
 
 function M.tell(r, text)
@@ -174,6 +185,7 @@ function M.tell(r, text)
 end
 
 function M.forget(r)
+  hum(r, false)
   tnx.climate.remove_source(source(r, "core"))
   tnx.climate.remove_source(source(r, "leak"))
   reactors[key(r.pos)] = nil
@@ -196,6 +208,7 @@ local function vent(r, s, steam)
       end
     end
   end
+  if open > 0 and steam > .1 and not r.venting then M.sound(r, "vent") end
   r.venting = open > 0
   return open * VENT * rules.STEAM_HEAT / r.type.per_m3
 end
@@ -247,6 +260,7 @@ local function tick(r)
   if now.temperature >= rules.MELT then return M.on_melt(r, s) end
   glow(r, now.temperature)
   radiate(r, heat, now.temperature)
+  hum(r, r.formed and heat > 0)
   local level = math.min(15, math.floor(now.temperature / 100))
   if level ~= r.level then
     r.level = level
@@ -264,6 +278,7 @@ function M.scram(r, player)
   local s = M.state(r.pos)
   if not s or s.scram then return end
   M.change(r.pos, { scram = true })
+  M.sound(r, "alarm")
   if player and player > 0 then tnx.players.message(player, L .. "pressed") end
 end
 

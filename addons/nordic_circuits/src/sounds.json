@@ -1,0 +1,22 @@
+{
+  "sounds": {
+    "nordic_circuits:click": {
+      "file": "click.ogg",
+      "volume": 0.5,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "cooldown": 0.05
+    },
+    "nordic_circuits:piston": {
+      "file": "piston.ogg",
+      "volume": 0.5,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "cooldown": 0.1
+    }
+  }
+}

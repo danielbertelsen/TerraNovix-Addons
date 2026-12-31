@@ -37,5 +37,5 @@ base.define({
     water = { hatch = WATER_HATCH, capacity = 4, intake = 0.5 },
     recipes = recipes,
     shaft = { rpm = 60, torque = 100, min_rpm = 20 },
-    fx = { working = { effect = "splash", amount = 3, color = "#9ac8e8", lifetime = 0.6, offset = { y = 2.2 } } },
+    fx = { working = { effect = "splash", amount = 3, color = "#9ac8e8", lifetime = 0.6, offset = { y = 2.2 }, sound = PREFIX .. "washer", range = 32 } },
 })

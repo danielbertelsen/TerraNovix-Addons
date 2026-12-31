@@ -258,7 +258,7 @@ for i, tier in ipairs(TIERS) do
         signature = signature,
         formed_widgets = formed_widgets,
         drop_as = function() end, -- strokes are not a thing
-        fx = { working = { effect = "dust", amount = 5, color = "#8a8078", lifetime = 0.6, offset = { y = -0.6 } } },
+        fx = { working = { effect = "dust", amount = 5, color = "#8a8078", lifetime = 0.6, offset = { y = -0.6 }, sound = PREFIX .. "drill", range = 32 } },
     })
 end
 

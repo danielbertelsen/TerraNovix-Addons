@@ -8,3 +8,5 @@
 | SIMATIC S7 / TIA Portal (Siemens) | https://www.siemens.com/simatic | proprietær | Bare ideen om CPU, strømforsyning og I/O-moduler på rekke, buss til desentral I/O, «last ned» og liste over variabler med verdier. Ingen grafikk eller tekst er kopiert. |
 | Node-RED | https://nodered.org | Apache-2.0 | Bare ideen om å programmere ved å sette ut blokker og dra ledninger, med verdiene vist på blokkene (Daniels ønske). Ingen kode er kopiert. |
 | IEC 61131-3 (FBD) | https://plcopen.org/iec-61131-3 | standard | Navnene på blokkene (TON, TOF, RS) og hvordan de virker. |
+| Normal click (Breviceps, Freesound) | https://freesound.org/people/Breviceps/sounds/448086/ | CC0 | Lyden i `src/sounds/click.ogg`. |
+| Air (or steam) pressure release (brunoboselli, Freesound) | https://freesound.org/people/brunoboselli/sounds/457294/ | CC0 | Lyden i `src/sounds/piston.ogg`. |

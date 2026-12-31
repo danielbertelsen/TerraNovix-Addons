@@ -149,7 +149,7 @@ func _start() -> void:
 	_window().close_all()
 	main.player.ui_open = false
 	var door := Vector3i(first.x, o.y, first.y)
-	check("byggmesteren setter opp porten", await _until(func() -> bool: return world.block_name(world.get_block(door + Vector3i(0, 1, 0))).contains("door_oak") and world.block_name(world.get_block(door + Vector3i(3, 2, 0))) == "base:spruce_log" and world.block_name(world.get_block(door + Vector3i(-2, 5, 0))).contains("lantern"), 400.0))
+	check("byggmesteren setter opp porten", await _until(func() -> bool: return world.block_name(world.get_block(door + Vector3i(0, 1, 0))).contains("door_oak") and world.block_name(world.get_block(door + Vector3i(3, 2, 0))) == "base:spruce_log" and world.block_name(world.get_block(door + Vector3i(-2, 4, 0))).contains("lantern"), 400.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)
 

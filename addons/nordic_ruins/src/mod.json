@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_ruins",
   "name": "Nordic Ruins",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Uses blocks of the other Nordic addons when they are installed.",
   "api": "1.198",
   "main": "main.lua",

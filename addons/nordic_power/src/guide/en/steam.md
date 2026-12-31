@@ -22,11 +22,13 @@ Click the fuel port with coal or logs in your hand, and the water port with a bu
 - **Steam engine:** 12 kW, 60 rpm, needs a boiler of 60 kW.
 - **Steam turbine:** 100 kW, 600 rpm, needs 300 kW.
 - **Large steam turbine:** 250 kW, 600 rpm, needs 750 kW.
+- **Steam turbine 1 MW:** 3000 rpm, needs 3 MW. A gas pipe carries 1 MW of heat, so lay one pipe to each of three or four steam ports. The 132 kV generator fits straight on it.
 
 They use only as much steam as the shaft needs. With a boiler that is too small they run with less power.
 {recipe nordic_power:steam_engine}
 {recipe nordic_power:steam_turbine}
 {recipe nordic_power:steam_turbine_large}
+{recipe nordic_power:steam_turbine_huge}
 {recipe nordic_power:turbine_casing}
 
 ## The water back

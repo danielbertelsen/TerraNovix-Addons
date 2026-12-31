@@ -39,10 +39,19 @@ local function plan_for(s)
   beside(-1, pos.y + 1, "gauge")
   beside(0, pos.y + 1, "reactor_glass")
   local cx, cz, top = (a.x + b.x) // 2, (a.z + b.z) // 2, b.y + 1
-  put(cx, top, cz, "steam_port")
+  -- a gas pipe carries 1 MW, so a big core gets more steam ports; every other cell, so the pipes stay apart
+  local core_heat = s.size.x * s.size.y * s.size.z * .4 * 60e3  -- of the ready-made core: two fifths fuel of 60 kW each
+  local roof = {}
+  for x = a.x, b.x do
+    for z = a.z, b.z do
+      if (x - cx + z - cz) % 2 == 0 then roof[#roof + 1] = { x = x, z = z, d = (x - cx) ^ 2 + (z - cz) ^ 2 } end
+    end
+  end
+  table.sort(roof, function(p, q) return p.d < q.d or (p.d == q.d and (p.x < q.x or (p.x == q.x and p.z < q.z))) end)
+  for i = 1, math.min(#roof, math.ceil(core_heat / 1e6)) do put(roof[i].x, top, roof[i].z, "steam_port") end
   put(cx + 1, top, cz, "relief_valve")
-  -- pumps in the two walls beside the control, enough for the ready-made core: two fifths fuel of 60 kW each
-  local need = math.ceil((s.size.x * s.size.y * s.size.z * .4 * 60e3 - rules.cooling({ contact = 1e6 }, 0)) / 1e6)
+  -- pumps in the two walls beside the control, enough for the ready-made core
+  local need = math.ceil((core_heat - rules.cooling({ contact = 1e6 }, 0)) / 1e6)
   local n = 0
   for depth = 0, 6 do
     for _, edge in ipairs({ 1, 2 }) do

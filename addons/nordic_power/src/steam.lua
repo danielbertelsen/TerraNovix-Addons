@@ -22,6 +22,9 @@ local ENGINES = {
     pattern = { { "PTTW", "TTTT", "TTCS" }, { "TTTT", "TTTT", "TTTT" } } },
   { id = "steam_turbine_large", watts = 250000, efficiency = 1 / 3, rpm = 600, socket = "gear_socket_fast",
     pattern = { { "PTTTW", "TTTTT", "TTTCS" }, { "TTTTT", "TTTTT", "TTTTT" }, { " TTT ", " TTT ", " TTT " } } },
+  -- 1 MW is more than a shaft carries at 600 rpm (4000 N·m), so it turns at 3000. A gas pipe carries 1 MW of heat, so it has four steam ports.
+  { id = "steam_turbine_huge", watts = 1e6, efficiency = 1 / 3, rpm = 3000, socket = "gear_socket_fast",
+    pattern = { { "PTPTPTW", "TTTTTTT", "PTTTTTT", "TTTTTCS" }, { "TTTTTTT", "TTTTTTT", "TTTTTTT", "TTTTTTT" }, { "       ", " TTTTT ", " TTTTT ", "       " } } },
 }
 
 local function key(p) return p.x .. "," .. p.y .. "," .. p.z .. "," .. (p.frame or 0) end

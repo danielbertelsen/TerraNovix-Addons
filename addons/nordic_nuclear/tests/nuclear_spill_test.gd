@@ -116,6 +116,53 @@ func _probe(cell: Vector3i, what: String, value := 0.0) -> void:
 	main.mods.emit_command("probe", PackedStringArray([str(cell.x), str(cell.y), str(cell.z), what, str(value)]), 1)
 
 
+## Et basseng med to stativer under vann, en beholder og en kiste med brukte staver.
+func _pool(at: Vector3i) -> void:
+	await _stand(Vector3(at) + Vector3(3.5, 0.1, 3.5))
+	await _until(func() -> bool: return not world.is_busy(), 20.0)
+	for x in range(-2, 3):
+		for z in range(-2, 3):
+			for y in range(-5, 0):
+				var edge := absi(x) == 2 or absi(z) == 2 or y == -5
+				_put("base:stone" if edge else "base:air", at + Vector3i(x, y, z))
+	await _wait(1.0)
+	for rack in [Vector3i(0, -4, 0), Vector3i(1, -4, 0)]:
+		_put(P + "fuel_rack", at + rack)
+	_put(P + "waste_cask", at + Vector3i(4, 0, 0))
+	_put("base:chest", at + Vector3i(4, 0, 2))
+	await _stand(Vector3(at) + Vector3(3.5, 0.1, 3.5))
+	for rack in [Vector3i(0, -4, 0), Vector3i(1, -4, 0)]:
+		_probe(at + rack, "spent", 8)
+	check("tørt stativ står", await _until(func() -> bool: return _state(at + Vector3i(0, -4, 0), "tnx:machine").get("state") == "dry", 5.0))
+	for x in range(-1, 2):
+		for z in range(-1, 2):
+			for y in range(-4, 0):
+				if y > -4 or world.get_block(at + Vector3i(x, y, z)) != world.find_block(P + "fuel_rack"):
+					_put("base:water", at + Vector3i(x, y, z))
+	check("stativet kjøler under vann", await _until(func() -> bool: return _state(at + Vector3i(0, -4, 0), "tnx:machine").get("state") == "working", 6.0))
+	await _wait(1.5)
+	await _shot("10_basseng", Vector3(at) + Vector3(1.0, 5.0, 3.2), Vector3(at) + Vector3(1.0, -2.0, 0.6))
+	main._host.set_hour(23.0)
+	await _wait(2.0)
+	await _shot("10_basseng_natt", Vector3(at) + Vector3(1.0, 5.0, 3.2), Vector3(at) + Vector3(1.0, -2.0, 0.6))
+	main._host.set_hour(12.0)
+	if out != "":
+		await _window("11_vindu_stativ", at + Vector3i(0, -4, 0))
+		await _window("12_vindu_beholder", at + Vector3i(4, 0, 0))
+		_close()
+	var chest := at + Vector3i(4, 0, 2)
+	_probe(chest, "stråler under", 100)
+	await _wait(0.5)
+	_probe(chest, "chest", 12)
+	await _wait(4.0)
+	_probe(chest, "stråler over", 300) # en kiste med brukte staver
+	await _wait(0.5)
+	_put("base:air", chest)
+	await _wait(4.0)
+	_probe(chest, "stråler under", 100) # kista er borte
+	await _wait(0.5)
+
+
 func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
@@ -133,7 +180,7 @@ func _start() -> void:
 	player = main.player
 	server = main._host.game.containers_net.world
 	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
-	for item: String in ["fuel_rod", "spent_fuel_rod", "geiger_counter", "lead_case", "iodine_tablets", "suit_helmet", "suit_jacket", "suit_trousers", "suit_boots"]:
+	for item: String in ["fuel_rod", "spent_fuel_rod", "cooled_fuel_rod", "geiger_counter", "lead_case", "iodine_tablets", "suit_helmet", "suit_jacket", "suit_trousers", "suit_boots"]:
 		check("gjenstanden %s finnes" % item, player.registry.has_item(P + item))
 
 	var at := Vector3i(0, Y + 1, 0) # én over bakken, så det blir plass til gulvet
@@ -163,9 +210,10 @@ func _start() -> void:
 	check("kjernen smelter", await _until(func() -> bool: return world.get_block(at) == world.find_block(P + "corium"), 4.0))
 	await _wait(1.0)
 	await _shot("8_smeltet", Vector3(5, Y + 5, 7), Vector3(0, Y + 2, -2))
+	await _pool(Vector3i(70, Y, 0))
 	var i := 0
 	for b: String in ["reactor_control", "reactor_wall", "reactor_glass", "steam_port", "water_port", "fuel_port", "coolant_pump", "scram_button", "relief_valve", "gauge",
-			"fuel_column", "graphite_moderator", "control_rod", "water_channel", "corium"]:
+			"fuel_column", "graphite_moderator", "control_rod", "water_channel", "fuel_rack", "waste_cask", "corium"]:
 		_put(P + b, Vector3i(-7 + i, Y, 14))
 		i += 1
 	await _wait(1.0)

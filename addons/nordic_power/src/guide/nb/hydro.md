@@ -23,6 +23,7 @@ Turbinen dreier i 600 omdreininger, så generatoren kobles rett på. Flere turbi
 {recipe nordic_power:turbine_shaft}
 
 ## Generatorer
-Begge tar 600 omdreininger. Den lille gir 1 kV rett til en kabel, den store gir 22 kV rett til en luftlinje.
+De to første tar 600 omdreininger. Den lille gir 1 kV rett til en kabel, den store gir 22 kV rett til en luftlinje. Den største, 132 kV og 1 MW, tar 3000 omdreininger fra dampturbinen på 1 MW.
 {recipe nordic_power:generator_1000}
 {recipe nordic_power:generator_22000}
+{recipe nordic_power:generator_132000}

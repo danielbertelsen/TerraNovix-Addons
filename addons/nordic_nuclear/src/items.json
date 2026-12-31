@@ -15,6 +15,13 @@
       "stack": 16
     },
     {
+      "id": "nordic_nuclear:cooled_fuel_rod",
+      "color": "#4a525c",
+      "texture": "nordic_nuclear:cooled_fuel_rod",
+      "category": "nordic_nuclear:nuclear",
+      "stack": 16
+    },
+    {
       "id": "nordic_nuclear:geiger_counter",
       "color": "#ceb034",
       "texture": "nordic_nuclear:geiger_counter",

@@ -299,6 +299,52 @@
       }
     },
     {
+      "id": "nordic_nuclear:fuel_rack",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:rod_steel",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:fuel_rack",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:waste_cask",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:lead_ingot",
+          "count": 12
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 4
+        },
+        {
+          "item": "#base:building_stone",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:waste_cask",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_nuclear:fuel_rod",
       "type": "process",
       "station": "base:workbench",

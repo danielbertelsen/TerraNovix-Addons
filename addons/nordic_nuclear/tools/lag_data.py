@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Lager blocks.json, items.json, recipes.json, categories.json, språkfilene, geigerklikket og plassholderteksturer (bare de som
+"""Lager blocks.json, items.json, recipes.json, categories.json, språkfilene, geigerklikket, modellen av lyset i
+stativet og plassholderteksturer (bare de som
 mangler) for Nordic Nuclear fra tabellene under. Kjør: python3 addons/nordic_nuclear/tools/lag_data.py (lyden trenger ffmpeg)"""
 import json
+import struct
 import subprocess
 from pathlib import Path
 
@@ -42,6 +44,8 @@ BLOCKS = {
     "graphite_moderator": ("Grafittsøyle", "Graphite moderator", (52, 52, 56), "bricks", [(O + "graphite", 4)], 1, CORE),
     "control_rod": ("Styrestav", "Control rod", (126, 130, 140), "rod", [(M + "rod_steel", 2), (O + "lead_ingot", 1), (M + "gear_steel", 1)], 1, CORE),
     "water_channel": ("Vannkanal", "Water channel", (70, 130, 170), "pipe", [(M + "pipe_segment", 4)], 1, CORE),
+    "fuel_rack": ("Brenselsstativ", "Fuel rack", (66, 92, 116), "rack", [(M + "rod_steel", 4), (M + "plate_steel", 2), (O + "lead_ingot", 1)], 1, {**MOD, "shield": 0}),
+    "waste_cask": ("Avfallsbeholder", "Waste cask", (120, 122, 112), "cask", [(O + "lead_ingot", 12), (M + "plate_steel", 4), ("#base:building_stone", 4)], 1, {**MOD, **SHIELD}),
     # Molten fuel: it stays there and radiates until somebody in a suit digs it out.
     "corium": ("Smeltet kjerne", "Corium", (120, 60, 34), "bricks", None, 1, {"hardness": 12, "drops": [], "radiation": 600, "emissive": 2, "light": 8, "light_color": "#ff6a20", "shield": 0, "inventory": "none"}),
 }
@@ -49,6 +53,7 @@ SUIT = {"stack": 1}
 ITEMS = {
     "fuel_rod": ("Brenselsstav", "Fuel rod", (96, 140, 84), "rod", [(O + "uranium_ingot", 4), (M + "pipe_segment", 1)], 1, {"stack": 16}),
     "spent_fuel_rod": ("Brukt brenselsstav", "Spent fuel rod", (92, 78, 60), "rod", None, 1, {"stack": 16}),
+    "cooled_fuel_rod": ("Avkjølt brenselsstav", "Cooled fuel rod", (74, 82, 92), "rod", None, 1, {"stack": 16}),
     "geiger_counter": ("Geigerteller", "Geiger counter", (206, 176, 52), "box", [(M + "circuit_board_t1", 1), (M + "sensor", 1), (M + "plate_iron", 2)], 1, {"stack": 1}),
     "lead_case": ("Blykasse", "Lead case", LEAD, "box", [(O + "lead_ingot", 8), (M + "bolts", 4)], 1, {"stack": 4}),
     "iodine_tablets": ("Jodtabletter", "Iodine tablets", (226, 226, 214), "box", [(O + "salt", 2), (O + "potash", 1)], 4, {"stack": 16}),
@@ -58,7 +63,7 @@ ITEMS = {
     "suit_boots": ("Vernestøvler", "Hazard boots", (60, 58, 52), "box", [(O + "lead_ingot", 1), ("base:leather", 2)], 1, {**SUIT, "equip": "feet", "worn": {"color": "#3c3a34", "parts": ["leg_r", "leg_l"]}}),
 }
 
-R, D = "nordic_nuclear.reactor.", "nordic_nuclear.dose."
+R, D, W = "nordic_nuclear.reactor.", "nordic_nuclear.dose.", "nordic_nuclear.waste."
 TEXT = {
     R + "unformed": ("Ikke bygd ferdig. Velg størrelsen på innsiden.", "Not built yet. Choose the size of the inside."),
     R + "size_x": ("Bredde", "Width"),
@@ -106,6 +111,13 @@ TEXT = {
     R + "pressed": ("Nødstopp! Alle stavene går ned.", "Scram! All the rods go down."),
     R + "melted": ("Reaktoren har smeltet. Hold avstand og bruk drakt.", "The reactor has melted down. Keep away and wear a suit."),
     R + "leak": ("Skallet lekker stråling!", "The shell is leaking radiation!"),
+    W + "rack.dry": ("For tørt: stativet trenger {n} blokker vann over seg.", "Too dry: the rack needs {n} blocks of water above it."),
+    W + "rack.cooling": ("Kjøler én stav om gangen, {minutes} minutter hver.", "Cooling one rod at a time, {minutes} minutes each."),
+    W + "rack.full": ("Fullt: ta ut de avkjølte stavene.", "Full: take out the cooled rods."),
+    W + "rack.empty": ("Klar for brukte staver", "Ready for spent rods"),
+    W + "rack.spent": ("Brukte staver", "Spent rods"),
+    W + "rack.cooled": ("Avkjølte staver", "Cooled rods"),
+    W + "cask.holds": ("Avkjølte staver: {n} av {max}. Her stråler de ikke.", "Cooled rods: {n} of {max}. They do not radiate in here."),
     D + "bar": ("Stråledose", "Radiation dose"),
     D + "geiger": ("Stråling: {n} per time", "Radiation: {n} per hour"),
     D + "sick": ("Du er kvalm av strålingen. Kom deg unna.", "The radiation makes you sick. Get away."),
@@ -183,12 +195,62 @@ def draw(name, color, mark, folder):
             d.line([0, y, 63, y], fill=light, width=1)
             for x in range((y // 16 % 2) * 16, 64, 32):
                 d.line([x, y, x, y + 16], fill=light, width=1)
+    elif mark == "rack":
+        d.rectangle([4, 4, 59, 59], fill=dark)
+        for x in range(8, 56, 17):
+            for y in range(8, 56, 17):
+                d.ellipse([x, y, x + 13, y + 13], fill=(18, 22, 28), outline=light, width=2)
+    elif mark == "cask":
+        for x in range(6, 60, 10):
+            d.rectangle([x, 4, x + 4, 59], fill=light, outline=dark)
+        d.polygon([(32, 18), (46, 42), (18, 42)], fill=(232, 196, 48), outline=(30, 30, 30))
+        d.ellipse([28, 30, 36, 38], fill=(30, 30, 30))
     elif mark == "rod":
         d.rectangle([22, 0, 42, 63], fill=light, outline=dark, width=2)
     elif mark == "pipe":
         d.rectangle([8, 0, 24, 63], fill=light)
         d.rectangle([40, 0, 56, 63], fill=light)
     im.save(path)
+
+
+def glow():
+    """The nine rods of a cooling rack and the water between them, in materials that glow. One unit is one block."""
+    parts = [((-.49, 0, -.49, .49, .01, .49), 0)] + [((x - .1, 0, z - .1, x + .1, .06, z + .1), 1) for x in (-.27, 0, .27) for z in (-.27, 0, .27)]
+    data, views, accs, prims = b"", [], [], []
+    for (x0, y0, z0, x1, y1, z1), mat in parts:
+        pos, nrm, idx = [], [], []
+        for axis in range(3):
+            for side in (0, 1):
+                lo, hi = (x0, y0, z0), (x1, y1, z1)
+                u, v = (axis + 1) % 3, (axis + 2) % 3
+                base = len(pos)
+                for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                    p = [0, 0, 0]
+                    p[axis], p[u], p[v] = (lo, hi)[side][axis], (lo, hi)[a][u], (lo, hi)[b][v]
+                    pos.append(p)
+                    nrm.append([(side * 2 - 1) * (k == axis) for k in range(3)])
+                idx += [base + k for k in ((0, 1, 2, 0, 2, 3) if side else (0, 2, 1, 0, 3, 2))]
+        first = len(accs)
+        for rows, fmt, comp, typ in ((pos, "f", 5126, "VEC3"), (nrm, "f", 5126, "VEC3"), ([[i] for i in idx], "H", 5123, "SCALAR")):
+            raw = b"".join(struct.pack("<%d%s" % (len(r), fmt), *r) for r in rows)
+            views.append({"buffer": 0, "byteOffset": len(data), "byteLength": len(raw)})
+            accs.append({"bufferView": len(views) - 1, "componentType": comp, "count": len(rows), "type": typ,
+                         "min": [min(c) for c in zip(*rows)], "max": [max(c) for c in zip(*rows)]})
+            data += raw + b"\0" * (-len(raw) % 4)
+        prims.append({"attributes": {"POSITION": first, "NORMAL": first + 1}, "indices": first + 2, "material": mat})
+
+    def material(color, strength):
+        return {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 0, 1], "metallicFactor": 0}, "emissiveFactor": color,
+                "extensions": {"KHR_materials_emissive_strength": {"emissiveStrength": strength}}}
+    gltf = {"asset": {"version": "2.0", "generator": "Nordic Nuclear lag_data.py"}, "extensionsUsed": ["KHR_materials_emissive_strength"],
+            "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": "rack_glow", "mesh": 0}], "meshes": [{"primitives": prims}],
+            "materials": [material([.01, .18, 1], 2.5), material([.12, .55, 1], 4)], "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(data)}]}
+    js = json.dumps(gltf, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    path = SRC / "models" / "rack_glow.glb"
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(js) + len(data)) + struct.pack("<II", len(js), 0x4E4F534A) + js
+                     + struct.pack("<II", len(data), 0x004E4942) + data)
 
 
 def dump(name, value):
@@ -219,6 +281,7 @@ for iid, (nb, en, color, mark, parts, count, extra) in ITEMS.items():
     if parts:
         recipes.append(recipe(full, count, parts))
 
+glow()
 dump("blocks.json", {"blocks": blocks})
 dump("items.json", {"items": items})
 dump("recipes.json", {"recipes": recipes})

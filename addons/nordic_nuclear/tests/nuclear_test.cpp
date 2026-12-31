@@ -78,6 +78,8 @@ struct Rig {
 	std::string mode = "creative", texts;
 	std::map<std::string, std::string> worn;
 	std::map<std::string, int> bag;
+	std::string held;
+	int held_count = 0;
 	double health = 20, hurt = 0;
 	int clicks = 0;
 
@@ -169,6 +171,11 @@ struct Rig {
 		for (const auto &kv : bag) counts.set(N + kv.first, I(kv.second));
 		p.set("equipment", eq), p.set("counts", counts), p.set("mode", S(mode)), p.set("health", ModValue::number(health)), p.set("max_health", I(20));
 		p.set("size", I(36));
+		if (!held.empty()) {
+			ModValue h = ModValue::map();
+			h.set("item", S(held)), h.set("count", I(held_count));
+			p.set("held", h), p.set("selected", I(1));
+		}
 		players.set("1", p), s.set("players", players);
 		mm.set_game_state(s);
 		rules.set("mode", S(mode)), rules.set("difficulty", S("normal"));
@@ -427,6 +434,79 @@ static void test_pipes() {
 	CHECK_MSG(r.state("temperature") < 320, std::to_string(r.state("temperature")));
 }
 
+// Right-clicks a block with something in the hand; answers what the addon did with the inventory.
+static std::string by_hand(Rig &r, const std::string &item, int count, int x, int y, int z) {
+	r.held = item, r.held_count = count;
+	r.mm.take_actions();
+	r.use(x, y, z);
+	std::string did;
+	for (const ModAction &a : r.mm.take_actions()) did += a.key + to_json(a.args) + " ";
+	r.held.clear();
+	return did;
+}
+
+static void test_hand() {
+	std::printf("fylle for hånd\n");
+	Rig r;
+	ModValue cat = ModValue::map(), items = ModValue::list(), bucket = ModValue::map(), f = ModValue::map();
+	f.set("id", S("tnx:water")), f.set("amount", ModValue::number(1));
+	bucket.set("id", S("base:water_bucket")), bucket.set("tags", ModValue::list()), bucket.set("fluid", f), bucket.set("leftover", S("base:bucket"));
+	items.push(bucket);
+	cat.set("items", items), cat.set("blocks", ModValue::list()), cat.set("mobs", ModValue::list());
+	r.mm.set_catalog(cat);
+	r.build();
+	r.seconds(2);
+	std::string did = by_hand(r, N + "fuel_rod", 16, -1, 77, 5);
+	CHECK_MSG(r.number("amount('nordic_nuclear:fuel_rod')") == 16 && has(did, "take") && has(did, "16"), did);
+	did = by_hand(r, N + "fuel_rod", 16, -1, 77, 5); // room for 30
+	CHECK_MSG(r.number("amount('nordic_nuclear:fuel_rod')") == 30 && has(did, "14"), did);
+	did = by_hand(r, N + "fuel_rod", 16, -1, 77, 5);
+	CHECK_MSG(has(did, "reactor.full") && !has(did, "take"), did);
+	CHECK(has(by_hand(r, "base:coal", 1, -1, 77, 5), "need_fuel"));
+	did = by_hand(r, "base:water_bucket", 1, 1, 77, 5);
+	CHECK_MSG(r.number("amount('tnx:water')") == 1 && has(did, "base:bucket"), did);
+	CHECK(has(by_hand(r, "base:coal", 1, 1, 77, 5), "need_water"));
+}
+
+// No creative power anywhere: the core starts on the water that moves by itself, a steam engine turns two dynamos, and they run the pumps.
+static void test_own_power() {
+	std::printf("pumpene på egen strøm\n");
+	Rig r;
+	r.build();
+	r.fuel_and_water();
+	r.run(R"(
+		local function line(id, ...)
+			local p = { ... }
+			for i = 1, #p - 1 do
+				local a, b = p[i], p[i + 1]
+				local n = math.max(math.abs(b[1] - a[1]), math.abs(b[2] - a[2]), math.abs(b[3] - a[3]))
+				for k = 0, n do tnx.world.set_block(a[1] + (b[1] - a[1]) // n * k, a[2] + (b[2] - a[2]) // n * k, a[3] + (b[3] - a[3]) // n * k, id) end
+			end
+		end
+		tnx.world.set_block(8, 83, 3, "nordic_power:steam_engine")
+		for _, c in ipairs(tnx.multiblock.plan("nordic_power:steam_engine", 8, 83, 3, { orientation = 0 }).cells) do tnx.world.set_block(c.x, c.y, c.z, c.block) end
+		line("nordic_logistics:gas_pipe", { 0, 81, 2 }, { 0, 83, 2 }, { 6, 83, 2 })
+		line("nordic_logistics:fluid_pipe", { 9, 83, 1 }, { 14, 83, 1 }, { 14, 83, 12 }, { 1, 83, 12 }, { 1, 77, 12 }, { 1, 77, 6 })
+		line("nordic_power:test_shaft", { 10, 83, 3 }, { 10, 83, 4 })
+		line("nordic_power:dynamo", { 11, 83, 3 }, { 11, 83, 4 })
+		line("nordic_power:test_cable", { 12, 83, 4 }, { 12, 83, 3 }, { 12, 77, 3 }, { 12, 77, -4 }, { -4, 77, -4 }, { -4, 77, 0 })
+		line("nordic_power:test_cable", { 12, 77, 0 }, { 4, 77, 0 })
+	)");
+	r.seconds(3);
+	CHECK_MSG(has(r.run("return tnx.multiblock.info(8, 83, 3).formed"), "true"), "dampmaskinen");
+	r.run("change('rods', 90)"); // 10 %: 168 kW, less than the 200 kW that needs no pump
+	r.seconds(900);
+	const std::string flows = "(function() local t, n, at = 0, count('coolant_pump') for _, p in ipairs(at) do t = t + math.abs((tnx.grid.info(p) or {}).flow or 0) end return t end)()";
+	std::printf("  på 10 %%: %.0f grader, pumpene får %.0f W\n", r.state("temperature"), r.number(flows));
+	CHECK(r.number(flows) > 3600 && r.state("temperature") < 400);
+	const double water = r.number("amount('tnx:water')");
+	r.run("change('vent', true)"); // the engine takes only 60 kW of steam, the valve the rest
+	r.run("change('rods', 80)");
+	r.seconds(600);
+	std::printf("  på 20 %%: %.0f grader, pumpene får %.0f W, vann %.2f mot %.2f\n", r.state("temperature"), r.number(flows), r.number("amount('tnx:water')"), water);
+	CHECK(r.number(flows) > 3600 && r.state("temperature") < 300);
+}
+
 static void test_options() {
 	std::printf("ingen nær: smelter ikke. Verdensvalg: ingen, og eksplosjon\n");
 	Rig r;
@@ -532,9 +612,9 @@ static void test_dose() {
 
 int main(int argc, char **argv) {
 	CORE = argv[1], ROOT = argv[2];
-	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes };
+	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes, test_hand, test_own_power };
 	const int part = argc > 3 ? std::atoi(argv[3]) : 0;
-	for (int i = 0; i < 6; i++)
+	for (int i = 0; i < 8; i++)
 		if (!part || part == i + 1) tests[i]();
 	std::printf(failures ? "%d feil\n" : "alt i orden\n", failures);
 	return failures ? 1 : 0;

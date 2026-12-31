@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:25:28Z",
+  "generated": "2026-12-31T21:26:04Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -618,58 +618,6 @@
       ]
     },
     {
-      "id": "nordic_minecarts",
-      "name": "Nordic Minecarts",
-      "version": "0.6.1",
-      "description": "Rails and minecarts: one-block-wide 3D rails with real curves, slopes and switches; powered, brake and detector rails that work with signals; a switch motor; minecarts you drive with W and S, minecarts with a chest, and carts hooked together into trains.",
-      "api": "1.206",
-      "requires": [
-        "curves",
-        "curve_tool",
-        "curve_tool_sneak_use",
-        "curve_ride",
-        "subgrids",
-        "subgrid_paths",
-        "subgrid_couple",
-        "path_keep_facing",
-        "seats",
-        "vehicle_blocks",
-        "containers",
-        "timers",
-        "signals",
-        "block_contact"
-      ],
-      "depends": [
-        "base"
-      ],
-      "optional_depends": [],
-      "permissions": [
-        "world.edit",
-        "players.items",
-        "players.move",
-        "data.store"
-      ],
-      "size": 106625,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.6.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_minecarts-0.6.1/nordic_minecarts-0.6.1.zip",
-      "sha256": "f363ae8c73a7045754694dc5b234f0adfcb5452eb7bff53545627879b33fbcb8",
-      "validated_api": "1.277",
-      "versions": [
-        "0.1.0",
-        "0.1.1",
-        "0.2.0",
-        "0.2.1",
-        "0.2.2",
-        "0.2.3",
-        "0.2.4",
-        "0.3.0",
-        "0.4.0",
-        "0.5.0",
-        "0.6.0",
-        "0.6.1"
-      ]
-    },
-    {
       "id": "nordic_nuclear",
       "name": "Nordic Nuclear",
       "version": "0.4.0",
@@ -887,6 +835,67 @@
       ]
     },
     {
+      "id": "nordic_rails",
+      "name": "Nordic Rails",
+      "version": "0.14.0",
+      "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps and trains without a driver.",
+      "api": "1.271",
+      "requires": [
+        "item_weight",
+        "curves",
+        "curve_tool",
+        "curve_tool_sneak_use",
+        "curve_ride",
+        "subgrids",
+        "subgrid_paths",
+        "subgrid_couple",
+        "vehicle_clearance",
+        "path_keep_facing",
+        "seats",
+        "vehicle_blocks",
+        "containers",
+        "timers",
+        "signals",
+        "block_contact",
+        "world_scan",
+        "hud",
+        "fx",
+        "fx_models",
+        "vehicle_fx",
+        "chunk_holds",
+        "ui_windows",
+        "addon_keys",
+        "grid_storage",
+        "multiblocks",
+        "build_aid",
+        "components"
+      ],
+      "depends": [
+        "base"
+      ],
+      "optional_depends": [
+        "nordic_logistics",
+        "nordic_power",
+        "nordic_oil"
+      ],
+      "permissions": [
+        "world.edit",
+        "players.items",
+        "players.move",
+        "data.store",
+        "events.cancel",
+        "chunks.hold"
+      ],
+      "size": 381017,
+      "url": "releases/nordic_rails/nordic_rails-0.14.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.14.0/nordic_rails-0.14.0.zip",
+      "sha256": "087f8c6819b1b6d13657efa91a6057640d9a1f971caad678583f9fac08a01d84",
+      "validated_api": "1.277",
+      "versions": [
+        "0.14.0"
+      ]
+    },
+    {
       "id": "nordic_recipes",
       "name": "Nordic Recipes",
       "version": "0.6.0",
@@ -1074,91 +1083,6 @@
         "0.3.3",
         "0.4.0",
         "0.4.1"
-      ]
-    },
-    {
-      "id": "nordic_trains",
-      "name": "Nordic Trains",
-      "version": "0.13.2",
-      "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
-      "api": "1.271",
-      "requires": [
-        "item_weight",
-        "curves",
-        "curve_tool",
-        "curve_tool_sneak_use",
-        "curve_ride",
-        "subgrids",
-        "subgrid_paths",
-        "subgrid_couple",
-        "vehicle_clearance",
-        "path_keep_facing",
-        "seats",
-        "vehicle_blocks",
-        "containers",
-        "timers",
-        "world_scan",
-        "hud",
-        "fx",
-        "fx_models",
-        "vehicle_fx",
-        "chunk_holds",
-        "ui_windows",
-        "addon_keys",
-        "grid_storage",
-        "multiblocks",
-        "build_aid",
-        "components"
-      ],
-      "depends": [
-        "base"
-      ],
-      "optional_depends": [
-        "nordic_logistics",
-        "nordic_power",
-        "nordic_oil"
-      ],
-      "permissions": [
-        "world.edit",
-        "players.items",
-        "players.move",
-        "data.store",
-        "events.cancel",
-        "chunks.hold"
-      ],
-      "size": 277801,
-      "url": "releases/nordic_trains/nordic_trains-0.13.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.13.2/nordic_trains-0.13.2.zip",
-      "sha256": "95b0b8844e876b58cf0f7d13c81d53aaeaf772235ec24494b82b4df2f52b2840",
-      "validated_api": "1.277",
-      "versions": [
-        "0.1.0",
-        "0.1.1",
-        "0.2.0",
-        "0.3.0",
-        "0.4.0",
-        "0.5.0",
-        "0.6.0",
-        "0.7.0",
-        "0.8.0",
-        "0.9.0",
-        "0.9.1",
-        "0.9.2",
-        "0.9.3",
-        "0.9.4",
-        "0.9.5",
-        "0.10.0",
-        "0.10.1",
-        "0.10.2",
-        "0.11.0",
-        "0.12.0",
-        "0.12.1",
-        "0.12.2",
-        "0.12.3",
-        "0.12.4",
-        "0.13.0",
-        "0.13.1",
-        "0.13.2"
       ]
     },
     {

@@ -5,6 +5,8 @@ order: 20
 ---
 Inni skallet er det plass til 3 × 2 × 3 til 7 × 6 × 7 blokker. Du velger selv hva som står der.
 
+Dette er kjernen i grafittreaktoren. [Vannreaktoren](water) bygges på samme måte, uten grafitt.
+
 - **Brenselssøyle:** 40 kW når den har en stav i seg. 15 kW til for hver grafittsøyle ved siden av og 5 kW for hver brenselssøyle, høyst 100 kW. Bare de fire sidene teller, ikke over og under.
 - **Grafittsøyle:** bremser nøytronene, så brenselet gir mer.
 - **Styrestav:** én holder fem brenselssøyler. Har du for få, kan ikke reaktoren stoppes helt. Vinduet sier fra.

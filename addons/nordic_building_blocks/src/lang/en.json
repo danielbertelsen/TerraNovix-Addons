@@ -231,6 +231,26 @@
     "block.nordic_building_blocks.banner_white": "White banner",
     "block.nordic_building_blocks.wall_banner_white": "White wall banner",
     "block.nordic_building_blocks.lantern": "Lantern",
-    "block.nordic_building_blocks.hanging_lantern": "Hanging lantern"
+    "block.nordic_building_blocks.hanging_lantern": "Hanging lantern",
+    "itemcat.nordic_building_blocks.lights": "Nordic lights",
+    "block.nordic_building_blocks.lamp_glass_red": "Red glowing glass",
+    "block.nordic_building_blocks.lamp_glass_orange": "Orange glowing glass",
+    "block.nordic_building_blocks.lamp_glass_yellow": "Yellow glowing glass",
+    "block.nordic_building_blocks.lamp_glass_lime": "Lime glowing glass",
+    "block.nordic_building_blocks.lamp_glass_green": "Green glowing glass",
+    "block.nordic_building_blocks.lamp_glass_cyan": "Cyan glowing glass",
+    "block.nordic_building_blocks.lamp_glass_light_blue": "Light blue glowing glass",
+    "block.nordic_building_blocks.lamp_glass_blue": "Blue glowing glass",
+    "block.nordic_building_blocks.lamp_glass_purple": "Purple glowing glass",
+    "block.nordic_building_blocks.lamp_glass_magenta": "Magenta glowing glass",
+    "block.nordic_building_blocks.lamp_glass_pink": "Pink glowing glass",
+    "block.nordic_building_blocks.lamp_glass_brown": "Brown glowing glass",
+    "block.nordic_building_blocks.lamp_glass_black": "Black glowing glass",
+    "block.nordic_building_blocks.lamp_glass_gray": "Gray glowing glass",
+    "block.nordic_building_blocks.lamp_glass_light_gray": "Light gray glowing glass",
+    "block.nordic_building_blocks.lamp_glass_white": "White glowing glass",
+    "block.nordic_building_blocks.light_panel_warm": "Warm light panel",
+    "block.nordic_building_blocks.light_panel_white": "White light panel",
+    "block.nordic_building_blocks.paper_lamp": "Paper lamp"
   }
 }

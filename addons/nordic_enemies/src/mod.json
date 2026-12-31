@@ -3,7 +3,7 @@
   "id": "nordic_enemies",
   "name": "Nordic Enemies",
   "version": "0.6.0",
-  "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the sea, the nøkk in the lakes, a werewolf at full moon, the haugbonde in his grave (with Nordic Depths), and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
+  "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the sea, the nøkk in the lakes, a werewolf at full moon, the haugbonde in his grave (with Nordic Ruins), and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
   "api": "1.213",
   "category": "gameplay",
   "runtime": "lua",
@@ -23,7 +23,6 @@
   "optional_depends": [
     "nordic_animals",
     "nordic_ruins",
-    "nordic_depths",
     "nordic_colonies"
   ],
   "world_options": [

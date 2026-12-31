@@ -21,6 +21,15 @@ for _, s in ipairs(require("structures")) do
   if biomes then
     for k, id in pairs(s.palette) do s.palette[k] = (id:gsub("^base:(%a+)_", { birch = "nordic_biomes:birch_", pine = "nordic_biomes:pine_" })) end
   end
+  -- nobody can carry water: the cell is left empty, and buildings.lua fills it when the field is done (plans.lua: water)
+  for k, id in pairs(s.palette) do
+    if id == "base:water" then
+      s.palette[k] = nil
+      for _, layer in ipairs(s.layers) do
+        for z, row in ipairs(layer) do layer[z] = row:gsub((k:gsub("%p", "%%%0")), "."):sub(1, #row) end
+      end
+    end
+  end
   tnx.register_structure(s)
 end
 

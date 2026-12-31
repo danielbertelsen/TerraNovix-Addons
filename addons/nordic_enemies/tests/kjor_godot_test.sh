@@ -20,7 +20,7 @@ if [ "${TEST:-}" = ne_horde_test.gd ]; then
   cp -r "$HERE/ne_reg_hook" "$MODS/ne_reg_hook" # only for this test: another addon in the registers
 fi
 if [ "${TEST:-}" = ne_grave_test.gd ]; then
-  cp -r "$HERE/../../nordic_depths/src" "$MODS/nordic_depths"
+  cp -r "$HERE/../../nordic_ruins/src" "$MODS/nordic_ruins"
   cp -r "$HERE/ne_grave_hook" "$MODS/ne_grave_hook" # only for this test: moves the player to a grave
 fi
 LOG="${LOG:-$HOME/logg.txt}"

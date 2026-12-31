@@ -54,6 +54,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Tid borte for blokker, verdens klokke og takter, maskiner, nett, transport, signalnett og multiblokker i lange steg, budsjett per addon, tak og standarder for server | [[docs/Oppdateringsprofiler\|Oppdateringsprofiler]] | 1.60, 1.63, 1.66, 1.69, 1.70 | `update_profiles`, `update_intervals`, `update_machines`, `update_grid`, `update_budget`, `update_signals` | F59 |
 | Områder med eier og rettigheter | [[docs/Omrader\|Omrader]] | 1.37 | `areas` | F14, F50 |
 | Kartet: tåke, lag og markører som følger | [[docs/Kart\|Kart]] | 1.83 | `map_fog`, `map_layers`, `map_follow` | F58 |
+| Kart med landet tegnet, kurver, dra, zoom og klikk | [[docs/Kart\|Kart]] | punkt 853 | `map_terrain` | F58 |
 | Navigasjon som tjeneste (rute, avstand, nåbarhet) | [[docs/Navigasjon\|Navigasjon]] | 1.82 | `navigation_service` | F26, F44 |
 | Kister og gjenstander på bakken fra Lua | [[docs/Kister-og-gjenstander-pa-bakken\|Kister og gjenstander på bakken]] | 1.81 | `containers`, `ground_items` | F17, F33 |
 | Småverktøy: tidtakere, skann, stråle, inn og ut av områder | [[docs/Smaaverktoy\|Småverktøy]] | 1.67 | `timers`, `world_scan`, `raycast`, `area_presence` | F41, F59, F14 |
@@ -659,7 +660,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.players.damage(player, amount [, cause])` (players.affect)
 - `tnx.players.heal(player, amount)` (players.affect)
 - `tnx.players.feed(player, amount)` (players.affect)
-- `tnx.players.list()`
+- `tnx.players.list()` (med `name`, punkt 853)
 - `tnx.players.teleport(id, x, y, z)` (players.move)
 - `tnx.players.message(id, key [, args])` Animasjoner ([[docs/Modeller-og-animasjoner|Modeller og animasjoner]]):
 - `tnx.players.play_animation(player, id [, options])`
@@ -835,6 +836,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.map.visible(player [, filter])` Fra 1.83:
 - `tnx.map.explored/reveal/hide/exploration` (reveal og hide: entities.edit)
 - `tnx.register_map_layer`
+- `terrain`, `curves` og `press` i `map`-elementet, og `tnx.ui.live` med `{ markers }` (punkt 853)
 - `tnx.map.layers/set_layer/layer_shown`, `follow` på markører og `fog` i `map`-elementet.
 
 **HUD** ([[docs/HUD-og-innstillinger|HUD og innstillinger]]):

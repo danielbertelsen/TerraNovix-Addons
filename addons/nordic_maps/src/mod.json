@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "nordic_maps",
+  "name": "Nordic Maps",
+  "version": "0.1.0",
+  "description": "A minimap in the corner and a big map on the M key: the land you have explored, rails, trains, boats, players, animals and villages in layers you turn on and off, and named waypoints in colours. With cheats you can show everything and teleport by clicking. Each world decides what the maps may show.",
+  "category": "utility",
+  "api": "1.272",
+  "requires": [ "map_terrain", "map_fog", "map_layers", "map_markers", "addon_keys", "addon_settings", "hud_rich", "timers", "subgrids", "curves" ],
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": [ "base" ],
+  "optional_depends": [ "nordic_villages" ],
+  "settings": [
+    { "id": "minimap_radius", "type": "slider", "min": 32, "max": 256, "step": 16, "int": true, "default": 80 },
+    { "id": "minimap_width", "type": "slider", "min": 120, "max": 320, "step": 20, "int": true, "default": 200 },
+    { "id": "minimap_corner", "type": "choice", "default": "top_right",
+      "options": [ { "value": "top_right" }, { "value": "top_left" }, { "value": "bottom_right" }, { "value": "bottom_left" } ] }
+  ],
+  "world_options": [
+    { "id": "show_all", "type": "choice", "default": "cheats", "options": [ { "value": "cheats" }, { "value": "always" }, { "value": "never" } ] },
+    { "id": "teleport", "type": "choice", "default": "cheats", "options": [ { "value": "cheats" }, { "value": "always" }, { "value": "never" } ] },
+    { "id": "minimap", "type": "toggle", "default": true },
+    { "id": "show_players", "type": "toggle", "default": true },
+    { "id": "show_animals", "type": "toggle", "default": true },
+    { "id": "show_enemies", "type": "toggle", "default": true },
+    { "id": "show_people", "type": "toggle", "default": true },
+    { "id": "show_villages", "type": "toggle", "default": true },
+    { "id": "show_vehicles", "type": "toggle", "default": true }
+  ],
+  "permissions": [ "entities.edit", "players.move", "data.store" ]
+}

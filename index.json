@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T08:09:04Z",
+  "generated": "2026-12-31T08:09:36Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -955,7 +955,7 @@
     {
       "id": "nordic_trains",
       "name": "Nordic Trains",
-      "version": "0.12.4",
+      "version": "0.13.0",
       "description": "Wide trains you build yourself: three-block-wide rails with real curves and switches, ready-made wagon frames on bogies with or without drive, a driver's seat, and wagons that couple to the locomotive.",
       "api": "1.266",
       "requires": [
@@ -1001,10 +1001,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 275675,
-      "url": "releases/nordic_trains/nordic_trains-0.12.4.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.12.4/nordic_trains-0.12.4.zip",
-      "sha256": "544850f44030479657a9b1c2457704c5287fbaf1cb0a7a2ca1d1dda96d8395b8",
+      "size": 277665,
+      "url": "releases/nordic_trains/nordic_trains-0.13.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_trains-0.13.0/nordic_trains-0.13.0.zip",
+      "sha256": "71b25aab13c6bd4780ae178b15594638cf0cf8690f282f0e426d64d7d8d7f6b1",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
@@ -1030,7 +1030,8 @@
         "0.12.1",
         "0.12.2",
         "0.12.3",
-        "0.12.4"
+        "0.12.4",
+        "0.13.0"
       ]
     },
     {

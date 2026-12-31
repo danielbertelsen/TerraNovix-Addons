@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.5.2 (punkt 780)
+- Lyd: kverna, kjelen, røykeovnen, veven og bikuben.
+
 ## 0.5.1
 - Støvet fra kverna og kompostbingen har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
 

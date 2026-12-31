@@ -7,6 +7,31 @@
         0.95,
         1.08
       ]
+    },
+    "nordic_nuclear:centrifuge": {
+      "file": "centrifuge.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_nuclear:boiling": {
+      "file": "boiling.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_nuclear:reactor_hum": {
+      "file": "reactor_hum.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_nuclear:alarm": {
+      "file": "alarm.ogg",
+      "volume": 0.8,
+      "cooldown": 3
+    },
+    "nordic_nuclear:vent": {
+      "file": "vent.ogg",
+      "volume": 0.7,
+      "cooldown": 2
     }
   }
 }

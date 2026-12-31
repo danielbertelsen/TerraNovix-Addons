@@ -1,0 +1,29 @@
+{
+  "sounds": {
+    "nordic_farming:quern": {
+      "file": "quern.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_farming:kitchen": {
+      "file": "kitchen.ogg",
+      "volume": 0.3,
+      "loop": true
+    },
+    "nordic_farming:smokehouse": {
+      "file": "smokehouse.ogg",
+      "volume": 0.35,
+      "loop": true
+    },
+    "nordic_farming:loom": {
+      "file": "loom.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_farming:bees": {
+      "file": "bees.ogg",
+      "volume": 0.35,
+      "loop": true
+    }
+  }
+}

@@ -43,5 +43,5 @@ base.define({
         clips = { working = "Run", idle = "Idle", formed = "Idle" },
     },
     shaft = { rpm = 60, torque = 100, min_rpm = 20 },
-    fx = { working = { effect = "dust", amount = 5, color = "#ab7047", lifetime = 0.6, offset = { y = 1.8 } } },
+    fx = { working = { effect = "dust", amount = 5, color = "#ab7047", lifetime = 0.6, offset = { y = 1.8 }, sound = PREFIX .. "crusher", range = 32 } },
 })

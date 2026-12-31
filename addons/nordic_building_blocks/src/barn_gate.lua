@@ -189,6 +189,7 @@ local function updateGate(id, pos, actual, dt)
                     },
                 })
             end
+            tnx.play_sound(prefix .. "creak", pos.x + 0.5, pos.y + 1, pos.z + 0.5)
             active.effect = effectId
             active.elapsed = 0
         end

@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.6.1 (punkt 780)
+- Lyd: låveporten knirker når den åpnes og lukkes.
+
 ## 0.6.0 (punkt 857)
 - **Lysblokker uten strøm eller signal**, i den nye kategorien «Nordiske lys» (lys 14):
   - **Lysende glass** i 16 farger, med lys i samme farge (tette blokker; svart blir fiolett «svartlys»). 4 fargede glassblokker og en fakkel.

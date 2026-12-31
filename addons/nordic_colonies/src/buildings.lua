@@ -13,7 +13,10 @@ local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
+-- Read once: it is asked for every log and every chest of a town.
+local kinds, by_id
 function B.kinds()
+  if kinds then return kinds end
   local out = {}
   for _, k in ipairs(OWN) do
     out[#out + 1] = { id = k, levels = { P .. k .. "_1", P .. k .. "_2", P .. k .. "_3" }, name_key = M .. "building." .. k }
@@ -21,13 +24,14 @@ function B.kinds()
   for _, e in ipairs(tnx.extensions.list(P .. "building")) do
     out[#out + 1] = { id = e.id, levels = e.data.levels, name_key = e.data.name_key or e.id, front = e.data.front }
   end
+  kinds, by_id = out, {}
+  for _, k in ipairs(out) do by_id[k.id] = k end
   return out
 end
 
 function B.kind(id)
-  for _, k in ipairs(B.kinds()) do
-    if k.id == id then return k end
-  end
+  if not by_id then B.kinds() end
+  return by_id[id]
 end
 
 -- What pack.py wrote of the level that stands (nil for a building of another addon or one not built yet).

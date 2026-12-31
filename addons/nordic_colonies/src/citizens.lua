@@ -360,9 +360,6 @@ local function round()
       if who.job then want[who.job] = (want[who.job] or 0) - 1 end
     end
     looks[c.id] = (looks[c.id] or 0) + pace
-    if looks[c.id] % 5 < pace and not c.left then -- new jobs for the buildings every ten seconds
-      for _, b in ipairs(c.buildings) do step(function() work.building(c, b) end) end
-    end
     for _, who in ipairs(c.people) do -- those without work take the trades the colony lacks
       for _, trade in ipairs(TRADES) do
         if not who.job and (want[trade] or 0) > 0 then
@@ -373,13 +370,24 @@ local function round()
     end
     -- food = nil: not looked yet, false: nothing to eat. stock: the chests as clothes.lua read them in this round.
     local k = { c = c, want = want, orders = orders, lacking = lacking, away = away, gone = {}, out = {} } -- out: the live citizens, for the guards
-    for _, who in ipairs(c.people) do
+    -- new jobs for the buildings every ten seconds, one here and one there between the citizens: looking over a wood or all the
+    -- chests is work enough for one tick
+    local due = looks[c.id] % 5 < pace and not c.left and c.buildings or {}
+    local apart, given = math.max(math.floor(#c.people / (#due + 1)), 1), 0
+    local function give()
+      given = given + 1
+      local b = due[given]
+      if b then step(function() work.building(c, b) end) end
+    end
+    for n, who in ipairs(c.people) do
+      if n % apart == 0 then give() end
       step(function()
         for i, other in ipairs(c.people) do -- where they stand now: the list may have changed since the round began
           if other == who then return look(r, k, who, i) end
         end
       end)
     end
+    while given < #due do give() end
     if not c.left then step(function() finish(r, k) end) end
   end
   return steps

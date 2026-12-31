@@ -5,6 +5,7 @@
 - **Kjøkken og kokk:** nytt bygg i tre nivåer. Kokkene lager mat av det som ligger i kistene (brød av hvete, stekt kjøtt, og det Nordic Farming har oppskrifter på i ovnen). De bruker ikke brensel.
 - **Når du er borte:** er du langt unna, står kolonien stille, og tiden regnes ut når du kommer tilbake: avling, ved, matlaging og det innbyggerne har spist. Ingen dør eller flytter mens du er borte, og det kommer ikke noe angrep den første natta. Bygging og gruvedrift venter.
 - Byggmesterhytta gir like mange byggmestere som nivået (før alltid én).
+- Jevnere server i store byer: skogshoggerhytter, gårder og lagerhus ses over litt om gangen, ikke alle i samme øyeblikk.
 - Bøndene sår flere ruter samtidig på større gårder.
 - Innbyggerne er spredt foran byggene i stedet for at alle står ved rådhuset. Vaktene går ved vakttårnene.
 - Beskjeden om sultne innbyggere kommer høyst én gang i minuttet.

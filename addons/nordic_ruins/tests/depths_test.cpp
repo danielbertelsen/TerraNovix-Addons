@@ -1,4 +1,4 @@
-// Nordic Depths: every place of the addon, put together by the real engine (no Godot). For each main piece and some seeds: it is made,
+// Nordic Ruins, under the ground: every place, put together by the real engine (no Godot). For each main piece and some seeds: it is made,
 // the great chest is there once, nothing but the entrance opens into the rock, and every floor larger than a corner is reached on foot
 // (one block up or down per step, ladders climbed), and no lantern or torch is in the air. A part that fails is named.
 //
@@ -20,7 +20,7 @@ std::string slurp(const std::string &p) {
 	return { std::istreambuf_iterator<char>(f), {} };
 }
 
-// "nordic_depths:mine_coal_shaft" -> "mine shaft": a fault is told once, not once per look.
+// "nordic_ruins:mine_coal_shaft" -> "mine shaft": a fault is told once, not once per look.
 std::string kind(const std::string &id) {
 	const size_t a = id.find('_', id.find(':')), b = a == std::string::npos ? a : id.find('_', a + 1);
 	return b == std::string::npos ? id : id.substr(0, a) + id.substr(b);
@@ -61,14 +61,16 @@ struct Place {
 			m.files.push_back({ "blocks.json", slurp(repo + "/addons/" + o + "/src/blocks.json") });
 			pkg.mods.push_back(m);
 		}
-		CHECK_MSG(pkg.add_directory(repo + "/addons/nordic_depths/src", e), e);
+		CHECK_MSG(pkg.add_directory(repo + "/addons/nordic_ruins/src", e), e);
+		for (ModFile &f : pkg.mods.back().files)
+			if (f.path == "main.lua") f.data = "require(\"depths.main\")"; // the ruins on the surface have ruins_test
 		std::set<std::string> terrain(BASE_TERRAIN_BLOCK_NAMES, BASE_TERRAIN_BLOCK_NAMES + TB_COUNT);
 		std::vector<std::string> extra;
 		for (const std::string &i : base)
 			if (!terrain.count(i)) extra.push_back(i);
 		s.before_resolve = [&](BlockRegistry &r) {
 			for (const char *n : { "rune_stone", "skull", "bones", "beam", "old_rails", "old_cart", "bars" }) { // as the game makes them: south, west, north, east
-				const std::string id = std::string("nordic_depths:") + n;
+				const std::string id = std::string("nordic_ruins:") + n;
 				for (const char *v : { "_rw", "_rn", "_re" }) {
 					BlockType t;
 					t.id = id + v;
@@ -82,11 +84,11 @@ struct Place {
 		const auto t0 = std::chrono::steady_clock::now();
 		s.build(pkg.mods, 1, extra);
 		std::printf("loaded in %.0f ms\n", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
-		CHECK_MSG(s.loaded("nordic_depths"), s.why("nordic_depths"));
+		CHECK_MSG(s.loaded("nordic_ruins"), s.why("nordic_ruins"));
 		for (const std::string &w : s.warnings)
-			if (w.find("nordic_depths") != std::string::npos) CHECK_MSG(false, w);
-		for (const char *n : { "base:torch", "base:pebbles", "base:fern", "base:ladder", "nordic_depths:bones", "nordic_depths:rubble", "nordic_depths:old_rails", "nordic_depths:cobweb",
-					 "nordic_depths:hanging_lantern", "nordic_depths:hanging_meat", "nordic_depths:beam", "nordic_depths:fur_bed", "nordic_depths:embers", "nordic_depths:skull", "nordic_depths:prop",
+			if (w.find("nordic_ruins") != std::string::npos) CHECK_MSG(false, w);
+		for (const char *n : { "base:torch", "base:pebbles", "base:fern", "base:ladder", "nordic_ruins:bones", "nordic_ruins:rubble", "nordic_ruins:old_rails", "nordic_ruins:cobweb",
+					 "nordic_ruins:hanging_lantern", "nordic_ruins:hanging_meat", "nordic_ruins:beam", "nordic_ruins:fur_bed", "nordic_ruins:embers", "nordic_ruins:skull", "nordic_ruins:prop",
 					 "nordic_biomes:hanging_roots", "nordic_biomes:dripstone", "nordic_biomes:icicle", "nordic_biomes:glow_mushroom", "nordic_biomes:glow_lichen", "nordic_biomes:cave_crystal" })
 			for (const char *v : { "", "_rw", "_rn", "_re" })
 				if (const BlockId b = s.id(std::string(n) + v); b != AIR) soft.insert(b);
@@ -163,7 +165,7 @@ struct Place {
 					if (g.get(p[0], p[1] + (up < 0 ? -1 : 0), p[2]) == ladder && free(p[0], p[1] + up, p[2])) go({ p[0], p[1] + up, p[2] });
 			}
 		};
-		const BlockId lantern = s.id("nordic_depths:hanging_lantern"), torch = s.id("base:torch");
+		const BlockId lantern = s.id("nordic_ruins:hanging_lantern"), torch = s.id("base:torch");
 		go({ L.x, L.y, L.z });
 		CHECK(stands(q[0]));
 		spread(0);
@@ -277,7 +279,7 @@ int test(const std::string &repo, const std::string &core, const std::vector<std
 
 int dump(const std::string &repo, const std::string &core, char **a, int n) {
 	Place p(repo, core, std::vector<std::string>(a + 3, a + n));
-	const auto it = p.main.find("nordic_depths:" + std::string(a[0]));
+	const auto it = p.main.find("nordic_ruins:" + std::string(a[0]));
 	if (it == p.main.end()) return std::printf("no such place\n"), 2;
 	PlaceLayout L;
 	if (!p.make(it->second, uint32_t(std::atoi(a[1])), L)) return 3;

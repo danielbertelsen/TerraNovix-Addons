@@ -10,6 +10,6 @@ The **nøkk** lies in lakes at night with only the eyes above the water. Come to
 
 The **werewolf** walks the woods when the moon is full, every eighth night. It is faster than you.
 
-The **haugbonde** still lives in his grave, in the great chambers of Nordic Depths. He does nothing until you open a chest there, or hit him.
+The **haugbonde** still lives in his grave, in the great chambers of Nordic Ruins. He does nothing until you open a chest there, or hit him.
 
 **Troll hide** from the trolls and **draug iron** from the draug become armour, tools and weapons in Nordic Smithing.

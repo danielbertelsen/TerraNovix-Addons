@@ -1,5 +1,5 @@
 -- What lies in the chests. One great chest in every place (treasure), a few small ones.
-local function loot(id, pools) tnx.register_loot_table({ id = "nordic_depths:" .. id, pools = pools }) end
+local function loot(id, pools) tnx.register_loot_table({ id = "nordic_ruins:" .. id, pools = pools }) end
 local function one(item, weight, a, b, quality) return { item = "base:" .. item, weight = weight, count = a and { a, b } or 1, quality = quality } end
 
 loot("grave_gift", {

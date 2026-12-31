@@ -27,14 +27,14 @@ end
 function M.register(id, part, look, more)
   read(part)
   local palette, contents = {}, nil
-  for l in pairs(part.letters) do palette[l] = look[l] or error("nordic_depths: no block for the letter " .. l .. " in " .. id) end
+  for l in pairs(part.letters) do palette[l] = look[l] or error("nordic_ruins: no block for the letter " .. l .. " in " .. id) end
   for i, c in ipairs(part.chests) do
     contents = contents or {}
     contents[i] = { at = c.at, table = c.great and look.treasure or look.small }
   end
-  tnx.register_structure({ id = "nordic_depths:" .. id, layers = part.layers, markers = part.markers, palette = palette, contents = contents, turn_blocks = true,
+  tnx.register_structure({ id = "nordic_ruins:" .. id, layers = part.layers, markers = part.markers, palette = palette, contents = contents, turn_blocks = true,
     anchor = more and more.anchor, placement = more and more.placement })
-  return "nordic_depths:" .. id
+  return "nordic_ruins:" .. id
 end
 
 -- One kind of place in all its looks. o: name, drawn, looks, parts { { name, weight, most } }, ends (names), anchor (of the ends),

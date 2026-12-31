@@ -4,7 +4,7 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.272 (2026-12-31, Kart med landet tegnet (punkt 853))
+## 1.274 (2026-12-31, Kart med landet tegnet (punkt 853))
 - **`terrain = true`** på `map`-elementet i `ui.open` og `hud.set` tegner landet sett ovenfra: ekte blokker nær spilleren, og fliser fra serveren ellers. `fog` dekker det spilleren ikke har utforsket, i alle zoomer.
 - **`curves = { ["mod:profil"] = "#rrggbb" }`** tegner skinner, rør og kabler som streker.
 - I et vindu drar spilleren kartet og zoomer med hjulet. **`press`** gir `ui_action` med `x`, `z`, `y`, `right` og `marker`. `width` 120-1600, `size` til 900, høyst 256 markører. Markører kan ha `id` og `yaw`.
@@ -14,6 +14,19 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Protokoll: `C_MAP` (81) og `S_MAP` (82), og `MapTile` i `S_WORLD`.
 - Test: `native/bench/map_land_test.cpp`, `game/tools/test_addon_land.gd`.
 - Egenskaper: `map_terrain`.
+
+## 1.273 (2026-12-31, Riktig størrelse på partikler og raskere store kratere (punkt 847 og 766))
+- **`size` og `grow` virker**, også for addonenes partikler. Før ble alle partikler tegnet 1 blokk store. Størrelsene i `effects.json` er stilt inn på nytt. En addon som har satt en liten `size` uten å se noen forskjell, kan trenge en større.
+- **Store eksplosjoner graves fortere:** serveren bruker opptil 8 ms per tikk på dem i stedet for høyst 4000 blokker, og tar blokkene samlet per chunk. `/boom <radius> <blokker per tikk>` virker som før.
+- **`tnx.on("block_changed", f, { subgrid = true })`** hører bare om blokker på subgrids (båter, tog). En addon som bare følger med på egne kjøretøy, slipper da å bli spurt om hver blokk i et krater.
+- **Ny flamme og vannsprut:** flammen har en levende form i stedet for et fast bilde, og faste flammer brenner jevnt uten å blinke. Vannspruten er strakte dråper, lett dusj og en ring i vannflata. Addonenes `effect = "flame"` og `"splash"` får det samme.
+- **Fakler og ild får flammen med en gang.** Før ble de funnet ved tilfeldige prøver, og en ny fakkel kunne stå uten flamme i ca. 10 sekunder. Nå finner `VoxelWorld.find_near` dem (C++).
+- Test: `test_effects.gd`, `client_find_test.cpp`, `explosion_api_test.cpp`, `explode_test.cpp`.
+
+## 1.272 (2026-12-31, Tomter som går mykt over i landet rundt (punkt 768))
+- **`placement.plot.blend`** i `register_structure` (0 til 48 blokker): terrenget utenfor tomta skråner jevnt fra tomtehøyden til landet rundt, med biomets egne blokker, planter og trær. Uten `blend` er kanten skarp som før. Se docs/Moddutvikling.md.
+- Rettet: kanten av en tomt kunne bli kuttet ved en chunkgrense når bygget sto helt ytterst i ruta si.
+- Test: `native/bench/gen_village_test.cpp`.
 
 ## 1.271 (2026-12-31, Store tanker og maskiner (punkt 842, 848, 849 og 850))
 - **Maskiner** kan ha 256 buffere (var 64). Har en `#merkelapp` flere medlemmer enn det er plass til, sier loggen hvilken maskin og hvilke id-er som falt ut. Lagret tilstand har bare de bufferne maskinen har.

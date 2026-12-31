@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "description": "A minimap in the corner and a big map on the M key: the land you have explored, rails, trains, boats, players, animals and villages in layers you turn on and off, and named waypoints in colours. With cheats you can show everything and teleport by clicking. Each world decides what the maps may show.",
   "category": "utility",
-  "api": "1.272",
+  "api": "1.274",
   "requires": [ "map_terrain", "map_fog", "map_layers", "map_markers", "addon_keys", "addon_settings", "hud_rich", "timers", "subgrids", "curves" ],
   "runtime": "lua",
   "main": "main.lua",

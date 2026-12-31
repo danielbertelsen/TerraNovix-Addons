@@ -2,7 +2,7 @@
 
 **Generert** av `python tools/api_docs.py` fra C++-kilden. Ikke rediger for hånd. Hva hvert kall gjør, står i temadokumentet; se [[docs/API-oversikt|API-oversikt]].
 
-**API 1.272**: 652 funksjoner, 232 hendelser, 395 egenskaper, 13 tillatelser. Alle funksjonene kalles som `tnx.<navn>` i Lua.
+**API 1.274**: 652 funksjoner, 232 hendelser, 395 egenskaper, 13 tillatelser. Alle funksjonene kalles som `tnx.<navn>` i Lua.
 
 «Når» sier hvor kallet kan brukes: **R** = mens addonen registrerer seg, **K** = mens spillet kjører.
 

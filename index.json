@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T23:54:11Z",
+  "generated": "2026-12-31T23:54:41Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -708,7 +708,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
@@ -726,10 +726,10 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2894209,
-      "url": "releases/nordic_ores/nordic_ores-0.13.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.13.1/nordic_ores-0.13.1.zip",
-      "sha256": "67d746e929ac194b5eac7f31f0ce0c722e1fd0242b0608a93b48a248f2b69e9b",
+      "size": 2894278,
+      "url": "releases/nordic_ores/nordic_ores-0.13.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.13.2/nordic_ores-0.13.2.zip",
+      "sha256": "f1c209e4c4c89eb56dc67011d9a5504542bded9d23312d31ba8aea9855fb7d02",
       "validated_api": "1.278",
       "versions": [
         "0.1.3",
@@ -750,7 +750,8 @@
         "0.12.2",
         "0.12.3",
         "0.13.0",
-        "0.13.1"
+        "0.13.1",
+        "0.13.2"
       ]
     },
     {
@@ -953,7 +954,7 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Places to explore, over and under the ground. Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time (in worlds of the type base:regions). Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.202",
       "requires": [
@@ -964,6 +965,7 @@
         "base"
       ],
       "optional_depends": [
+        "nordic_machines",
         "nordic_biomes",
         "nordic_building_blocks",
         "nordic_farming",
@@ -971,22 +973,23 @@
         "nordic_smithing"
       ],
       "permissions": [],
-      "size": 158613,
-      "url": "releases/nordic_ruins/nordic_ruins-0.4.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.0/nordic_ruins-0.4.0.zip",
-      "sha256": "2f1fdb2c92b6f6ed0ab8e7bd45ac0eeb4f2228f24e01918c26e5f08bac8f14f0",
+      "size": 158691,
+      "url": "releases/nordic_ruins/nordic_ruins-0.4.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.1/nordic_ruins-0.4.1.zip",
+      "sha256": "2fa7b9945622895b84a208b5e847e8b0cab85069a7709f80338479fa93892b23",
       "validated_api": "1.278",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.4.1"
       ]
     },
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench, and cast cobalt, titanium and tungsten tools with Nordic Ores. Press plates, rods and wire with the trip hammer (Nordic Machines). With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
       "api": "1.271",
       "requires": [
@@ -1007,10 +1010,10 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 443963,
-      "url": "releases/nordic_smithing/nordic_smithing-0.20.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.20.1/nordic_smithing-0.20.1.zip",
-      "sha256": "5f0ad507fe9a66bea04b1e329c73d73897105084b61709c105ec1a31ab55c1b7",
+      "size": 444125,
+      "url": "releases/nordic_smithing/nordic_smithing-0.20.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.20.2/nordic_smithing-0.20.2.zip",
+      "sha256": "8a0c39a67aa3a21f71cb257e4a7d93ae9fa3ec06d40024764e8fc621670e8a3e",
       "validated_api": "1.278",
       "versions": [
         "0.1.0",
@@ -1040,7 +1043,8 @@
         "0.18.0",
         "0.19.0",
         "0.20.0",
-        "0.20.1"
+        "0.20.1",
+        "0.20.2"
       ]
     },
     {
@@ -1099,7 +1103,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade, and run inside when robbers raid the village (with Nordic Enemies). In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -1107,6 +1111,7 @@
         "base"
       ],
       "optional_depends": [
+        "nordic_machines",
         "nordic_animals",
         "nordic_biomes",
         "nordic_building_blocks",
@@ -1124,10 +1129,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 197511,
-      "url": "releases/nordic_villages/nordic_villages-0.8.3.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.3/nordic_villages-0.8.3.zip",
-      "sha256": "eec409a39b172fe2eb10bc7c5731dbdff24ff057d119cbe08df4d59b7c550fb2",
+      "size": 197590,
+      "url": "releases/nordic_villages/nordic_villages-0.8.4.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.4/nordic_villages-0.8.4.zip",
+      "sha256": "e83587bbb0c6ceecf16db1cfa82062c030bf15dea35c1c73c7ba12755d003d30",
       "validated_api": "1.278",
       "versions": [
         "0.1.7",
@@ -1146,7 +1151,8 @@
         "0.8.0",
         "0.8.1",
         "0.8.2",
-        "0.8.3"
+        "0.8.3",
+        "0.8.4"
       ]
     }
   ]

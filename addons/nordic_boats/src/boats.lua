@@ -201,6 +201,7 @@ end
 local function bail(player, g)
   if (tnx.subgrids.pump(g.id, -1).moved or 0) == 0 then return say(player, "bail.dry") end
   S.soak(g.id)
+  tnx.play_sound(M .. "bail", g.x, g.y + 1, g.z)
   say(player, "bail.left", { water = string.format("%.1f", tnx.subgrids.get(g.id).water) })
 end
 

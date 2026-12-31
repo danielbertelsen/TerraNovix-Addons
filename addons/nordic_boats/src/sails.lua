@@ -45,7 +45,7 @@ end
 
 -- Setter seilene opp eller ned. Oppe henger duken på le side av masta. Nede ligger den rullet nederst, med et fall opp til toppen.
 function L.set(id, cells, up, wind)
-  local filled = {}
+  local filled, changed = {}, false
   for _, at in ipairs(cells) do filled[at.x .. "/" .. at.y .. "/" .. at.z] = true end
   for _, at in ipairs(cells) do
     local base = B.turned(at.block)
@@ -56,8 +56,11 @@ function L.set(id, cells, up, wind)
     if want ~= at.block then
       tnx.world.set_block({ x = at.x, y = at.y, z = at.z, frame = id }, want)
       at.block = want
+      changed = true
     end
   end
+  local g = changed and tnx.subgrids.get(id)
+  if g then tnx.play_sound("nordic_boats:sail", g.x, g.y + 2, g.z) end
 end
 
 return L

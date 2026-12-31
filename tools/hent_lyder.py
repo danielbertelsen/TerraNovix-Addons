@@ -52,6 +52,13 @@ SOURCES = {
     393820: ("393/393820_7399650", "Welding Electricity Sparks", "Wakerone"),
     502507: ("502/502507_4921277", "Creaking Wood 4 Steps", "Rudmer_Rotteveel"),
     449955: ("449/449955_9159316", "Wooden Thud (Mono)", "Breviceps"),
+    170778: ("170/170778_377731", "hmm oh.wav", "esperar"),
+    847349: ("847/847349_18549149", "handful-of-coins-006", "ilyaShevelev"),
+    704440: ("704/704440_3121495", "Viking Horn in D.wav", "roemergruft"),
+    465605: ("465/465605_9771847", "SailDeploy.wav", "codefhd"),
+    508178: ("508/508178_9159316", "Water Pouring Out of Bucket", "Breviceps"),
+    676412: ("676/676412_4962154", "Pulling a lever.mp3", "A_Kuha"),
+    94127: ("94/94127_1554918", "Clank1.wav", "BMacZero"),
 }
 
 # addon: { fil: (kilde, start s, lengde s, sekunder krysstoning for løkker eller None for enkeltlyd) }
@@ -97,6 +104,15 @@ SOUNDS = {
     },
     "nordic_building_blocks": {
         "creak": (502507, 1.8, 0.9, None),
+    },
+    "nordic_villages": {
+        "greet": (170778, 0.45, 0.75, None), "coins": (847349, 0, 0.23, None), "horn": (704440, 0.6, 7.2, None),
+    },
+    "nordic_boats": {
+        "sail": (465605, 1.0, 3, None), "bail": (508178, 0.2, 1.6, None),
+    },
+    "nordic_rails": {
+        "switch": (676412, 4.0, 1.0, None), "couple": (94127, 0, 0.67, None),
     },
 }
 

@@ -2,6 +2,7 @@
 
 ## 0.6.3
 - Skummet bak båtene har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
+- **Store eksplosjoner graves mye fortere:** addonen hører bare om blokker på båter og andre kjøretøy, ikke om hver blokk et krater tar. Krever ny core for å merkes (punkt 766).
 
 ## 0.6.2 (punkt 833)
 - **Penere skum bak båtene:** flate, hvite flekker i vannflata som sprer seg og blir borte, i stedet for røykskyer litt under vann.

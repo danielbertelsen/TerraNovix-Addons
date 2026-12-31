@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.11.1
+- **Store eksplosjoner graves mye fortere:** addonen hører bare om rådhus, senger, kister og arbeidsplasser, ikke om hver blokk et krater tar (punkt 766).
+
 ## 0.10.0
 - **Mat og vekster fra Nordic Farming (punkt 773):** med Farming (0.3.0) spiser innbyggerne maten derfra, og bonden dyrker potet, gulrot, rug og de andre vekstene. Bonden sår en blanding av de frøene og røttene som ligger i kistene.
 - Innbyggerne tar den mest mettende maten i kista først. Har kolonien en gård, lar de åtte av hver matvare som også kan sås, ligge igjen i kista til bonden.

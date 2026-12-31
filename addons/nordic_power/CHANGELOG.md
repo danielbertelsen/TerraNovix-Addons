@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.9.1 (punkt 766)
+- **Store eksplosjoner graves mye fortere:** addonen hører ikke lenger om hver blokk et krater tar. Mister en kabel eller aksling veggen sin i en eksplosjon, retter den seg innen ca. 20 sekunder. Når en spiller tar veggen, skjer det med en gang som før.
+
 ## 0.9.0 (punkt 795)
 - **Stor vindturbin:** opptil 25 kW (4000 N·m, 60 o/min), alt en aksling tåler i sakte fart. Tårn på bakken med tre blader, 23 blokker høy. Bygges fra turbinfoten, og akslingen kobles rett på den. Den følger vinden, høyden og fri plass foran bladene, som vindmølla.
 - **Elmotor 22 kV, 250 kW:** multiblokk 5×3×3 med klemme på taket til en luftlinje og rask akseluke (600 o/min). Over 20 % for høy spenning stopper den, som de andre motorene.

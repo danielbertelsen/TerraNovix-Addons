@@ -1,5 +1,10 @@
 # Endringer
 
+## 0.17.0
+- **Landet vokser med byen (punkt 863):** hvert ferdige bygg gir land 16 blokker ut fra seg, og et vakttårn eller murtårn 32, 40 og 48 blokker på nivå 1, 2 og 3. Bygg ved kanten for å utvide dit du vil, opptil 128 blokker fra rådhuset til hver side (257 blokker bredt). Rådhuset gir fortsatt land som før.
+- Landet kan ikke vokse inn i en annen koloni, og en ny koloni kan ikke grunnlegges på land som er tatt.
+- Fiender som angriper, kommer fra kanten av landet, også når det er stort.
+
 ## 0.16.0
 - **Bymur (punkt 860):** mur, hjørne, port og murtårn i tre nivåer: palisade, steinmur og høy mur av murstein. Alle delene er sju blokker brede og passer sammen uansett hvordan de er snudd.
 - **Bygg muren på rad:** trykk **Bygg her**, og neste del står klar ved siden av. Bytt til hjørne, port eller tårn underveis. Hjørnet svinger mot innsiden, og kan snus for å svinge utover.

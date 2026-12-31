@@ -44,7 +44,11 @@ tnx.add_to_tag(liquid.TAG, { "tnx:lava" })
 local BURN = { [liquid.ITEM] = liquid.UNIT }
 for id, secs in pairs(M.FUEL) do BURN[id] = secs end
 
-M.WALLS = { BRICKS, "base:glass", P .. "smelter_window", P .. "smelter_tap", M.ITEM_HATCH, M.FUEL_HATCH, M.LIQUID_HATCH, ports.FLUID, ports.ITEM }
+-- Bellows in a wall raise the level of the smelter: the fire gets more air and it melts faster. Only the best one counts.
+M.BELLOWS = { [P .. "bellows"] = { level = 2, speed = 1.5 }, [P .. "steel_blower"] = { level = 3, speed = 2 } }
+
+M.WALLS = { BRICKS, "base:glass", P .. "smelter_window", P .. "smelter_tap", M.ITEM_HATCH, M.FUEL_HATCH, M.LIQUID_HATCH, ports.FLUID, ports.ITEM,
+            P .. "bellows", P .. "steel_blower" }
 
 tnx.register_multiblock({
     id = ID, controller = CTRL,
@@ -113,6 +117,24 @@ function M.speed_for(volume)
     return 1 + (M.MAX_SPEED - 1) * (volume - 1) / 26
 end
 
+-- The level of a built smelter (1 to 3) and what it does to the speed, from the best bellows in its walls.
+function M.level(s)
+    local best = { level = 1, speed = 1 }
+    local lo, hi = s.min, s.max
+    if not lo or not hi then return best end
+    for x = lo.x - 1, hi.x + 1 do
+        for y = lo.y - 1, hi.y do
+            for z = lo.z - 1, hi.z + 1 do
+                if x < lo.x or x > hi.x or y < lo.y or z < lo.z or z > hi.z then
+                    local b = M.BELLOWS[tnx.world.get_block(x, y, z)]
+                    if b and b.level > best.level then best = b end
+                end
+            end
+        end
+    end
+    return best
+end
+
 -- Capacity of the tank (0 when the box is not built).
 function M.capacity(x, y, z)
     local s = tnx.multiblock.info(x, y, z)
@@ -140,7 +162,7 @@ end
 local function apply_size(x, y, z)
     local s = tnx.multiblock.info(x, y, z)
     if s and s.formed and s.volume then
-        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume), capacity = { [IN] = M.input_for(s.volume), [liquid.GROUP] = liquid.capacity(s.volume) } })
+        tnx.machines.configure(x, y, z, { speed = M.speed_for(s.volume) * M.level(s).speed, capacity = { [IN] = M.input_for(s.volume), [liquid.GROUP] = liquid.capacity(s.volume) } })
     end
     M.gate(x, y, z)
 end

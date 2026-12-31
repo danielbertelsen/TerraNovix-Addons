@@ -455,6 +455,36 @@
         "side": "nordic_smithing:item_hatch"
       },
       "interact": "mod"
+    },
+    {
+      "id": "nordic_smithing:bellows",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_smithing:smithing",
+      "sound": "stone",
+      "color": "#8a5a3a",
+      "textures": {
+        "top": "nordic_smithing:smelter_bricks",
+        "bottom": "nordic_smithing:smelter_bricks",
+        "side": "nordic_smithing:bellows"
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_blower",
+      "shape": "cube",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_smithing:smithing",
+      "sound": "stone",
+      "color": "#8f979f",
+      "textures": {
+        "top": "nordic_smithing:smelter_bricks",
+        "bottom": "nordic_smithing:smelter_bricks",
+        "side": "nordic_smithing:steel_blower"
+      }
     }
   ]
 }

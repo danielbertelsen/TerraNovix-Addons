@@ -14,10 +14,12 @@ order: 20
 {recipe nordic_smithing:casting_basin}
 {recipe nordic_smithing:ingot_mould}
 
-En barre koster 1 barre fra tanken. Former til verktøyhoder og sverdblad koster 3.
+En barre koster 1 barre fra tanken. Hakkehode og øksehode koster 3, sverdblad 2 og spadeblad 1.
 {recipe nordic_smithing:pickaxe_head_mould}
 {recipe nordic_smithing:axe_head_mould}
 {recipe nordic_smithing:shovel_head_mould}
 {recipe nordic_smithing:sword_blade_mould}
+
+Sett hodet på et skaft på **verktøybenken**: to kvister, eller én til et sverd.
 
 Er det flere metaller i tanken, klikker du på laget du vil tappe i smelteverksvinduet.

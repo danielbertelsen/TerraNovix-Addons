@@ -1,5 +1,15 @@
 # Nordic Smithing: endringer
 
+## 0.18.0 (krever API 1.182)
+Punkt 794, steg 4: presse, flere nivåer og støpte verktøyhoder.
+- **Hammerverk** (bare når Nordic Machines er på): en port av tømmer og jern, 3 bred og 3 høy, med ambolten nederst i midten. Den hamrer 2 barrer til 3 plater, 6 stenger, 12 tråder eller 24 bolter, altså halvannen gang så mye som for hånd. Klikk på det du vil lage i vinduet. Den går på kull, koks eller stokker, eller på en aksling opp i ambolten (Nordic Power). Rør og bånd mater ambolten på siden med ildåpningen og tømmer den på siden med renna, så ferdige deler ikke går tilbake i materøret.
+- **Tre nivåer på smelteverket:** sett en **blåsebelg** (50 % raskere) eller en **stålvifte** (dobbel fart) i en vegg. Bare den beste teller.
+- **Støpte hoder blir verktøy:** et hode og to kvister på verktøybenken gir hakke, øks eller spade, og et sverdblad og én kvist gir sverd. Før kunne hodene ikke brukes til noe.
+- **Et hode koster det samme som verktøyet på benken:** hakke og øks 3 barrer, sverdblad 2 og spade 1 (før 3 for alle).
+- **Nye nivåer over stål** (med Nordic Ores): verktøy av **kobolt** (raskest), **titan** og **wolfram** (varer lengst). De må støpes. Titan og wolfram gir også rustning (18 og 20, mot 14 for stål).
+- **Fjernet:** hoder og sverdblad av metaller det ikke finnes verktøy av (tinn, sink, bly og så videre). Kranen sier fra hvis metallet ikke passer i formen.
+- **Reparasjonsbenken** tar også de nye verktøyene og rustningene.
+
 ## 0.17.0
 - **Utstyr av det fiendene slipper** (punkt 777, bare når Nordic Enemies er på): verktøy og sverd av draugjern (litt bedre enn stål, sverdet slår hardere) og rustning av trollskinn og stålbarrer (18 rustning mot 14 for stål). Lages på verktøybenken og rustningsbenken, og repareres på reparasjonsbenken med samme råvare.
 

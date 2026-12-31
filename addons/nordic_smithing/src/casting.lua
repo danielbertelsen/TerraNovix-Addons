@@ -1,6 +1,6 @@
 -- Tapping and casting (0.5.0, Daniel 17-12): the drain in a side wall of the smelter only gives access to the tank. A
 -- faucet hangs on the outside of the drain and pours into the casting basin right below it when the player right-clicks it.
--- An ingot takes one unit of metal; a tool head or sword blade takes three.
+-- An ingot takes one unit of metal; a tool head or sword blade as many as the tool costs at the bench (cast_parts.lua).
 --
 --   - The drain (nordic_smithing:smelter_tap, the id from 0.4.0) is a wall block of the smelter (it counts as wall, like
 --     bricks and glass), in a side wall.

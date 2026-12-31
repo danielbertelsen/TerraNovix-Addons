@@ -1,8 +1,14 @@
 local P = "nordic_smithing:"
 local known_metals = require("metals").list
-local kinds = { "pickaxe_head", "shovel_head", "axe_head", "sword_blade" }
-local Parts = { by_mould = {}, by_kind = {} }
+-- What a head costs in ingots is what the tool costs in metal at the bench.
+local kinds = { { "pickaxe_head", 3 }, { "shovel_head", 1 }, { "axe_head", 3 }, { "sword_blade", 2 } }
+local Parts = { by_mould = {}, by_kind = {}, tools = {} }
 local CATEGORY = P .. "smithing"
+
+-- The metals there are tools of, and what their tools are called. Other metals only go in the ingot mould.
+for _, id in ipairs({ "copper", "iron", "gold" }) do Parts.tools[id] = "base:" .. id end
+for _, id in ipairs({ "bronze", "steel" }) do Parts.tools[id] = P .. id end
+for _, level in ipairs(require("gear_levels")) do Parts.tools[level.name] = P .. level.name end
 
 local function add(kind, recipe)
     Parts.by_kind[kind] = recipe
@@ -10,10 +16,11 @@ local function add(kind, recipe)
 end
 
 add("ingot", { item = P .. "ingot_mould", units = 1 })
-for _, kind in ipairs(kinds) do
+for _, k in ipairs(kinds) do
+    local kind = k[1]
     local item = P .. kind .. "_mould"
     local outputs = {}
-    add(kind, { item = item, units = 3, outputs = outputs })
+    add(kind, { item = item, units = k[2], outputs = outputs })
     tnx.register_item({
         id = item, category = CATEGORY, color = "#9a5b3c", stack = 16, texture = item,
         model = { id = item, texture = P .. "smithing_atlas", scale = 0.70 },
@@ -23,12 +30,14 @@ for _, kind in ipairs(kinds) do
         ingredients = { { item = "base:clay", count = 3 } }, result = { item = item },
     })
     for _, metal in ipairs(known_metals) do
-        local id = P .. "cast_" .. metal.id .. "_" .. kind
-        outputs[metal.id] = id
-        tnx.register_item({
-            id = id, color = metal.color, category = CATEGORY, stack = 16, texture = id,
-            model = { id = P .. "cast_" .. kind, texture = P .. "solid_" .. metal.id, scale = 0.72 },
-        })
+        if Parts.tools[metal.id] then
+            local id = P .. "cast_" .. metal.id .. "_" .. kind
+            outputs[metal.id] = id
+            tnx.register_item({
+                id = id, color = metal.color, category = CATEGORY, stack = 16, texture = id,
+                model = { id = P .. "cast_" .. kind, texture = P .. "solid_" .. metal.id, scale = 0.72 },
+            })
+        end
     end
 end
 

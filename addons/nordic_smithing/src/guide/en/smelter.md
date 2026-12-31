@@ -13,6 +13,11 @@ A box of smelter bricks, open at the top, from 1 × 1 × 1 to 3 × 3 × 3 inside
 
 Raw ore gives 1.5 ingots per ore, so smelting here beats the furnace.
 
+## Higher levels
+**Bellows** in one of the walls make the smelter 50 % faster, and a **steel blower** makes it twice as fast. Only the best one counts.
+{recipe nordic_smithing:bellows}
+{recipe nordic_smithing:steel_blower}
+
 ## Windows and hatches
 Glass and inspection windows can sit in the walls (not the corners). Hatches let hoppers and pipes feed the smelter.
 {recipe nordic_smithing:smelter_window}

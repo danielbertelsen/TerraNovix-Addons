@@ -476,6 +476,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.grid.node_types([mod])`
 - `tnx.grid.set_variant(x, y, z, block [, player])`
 - `tnx.grid.info(x, y, z)`
+- `tnx.grid.members(x, y, z [, options])`
 - `tnx.grid.converter(x, y, z)`
 - `tnx.grid.converters([filter])`
 - `tnx.grid.set(x, y, z, values)`
@@ -577,6 +578,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 - `tnx.register_multiblock(definition)`
 - `tnx.multiblock.info(x, y, z)`
+- `tnx.multiblock.set_fill(x, y, z, fill)` (world.edit)
 - `tnx.multiblock.check(id, x, y, z)`
 - `tnx.multiblock.list([id])`
 

@@ -21,7 +21,7 @@ struct Pack {
 	std::map<std::string, Ids> tags;
 	Ids made; // everything reachable
 	explicit Pack(const std::vector<std::string> &addons) {
-		mm.set_base_blocks({ "base:air", "base:stone" });
+		mm.set_base_blocks({ "base:air", "base:stone", "base:glass" });
 		ModPackage pkg;
 		for (const std::string &id : addons) {
 			std::string err;

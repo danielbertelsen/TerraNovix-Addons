@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.13.1 (krever API 1.271, punkt 849)
+- **Lasten veier det tingene veier:** en gjenstand med egen vekt teller med den. En vanlig ting er fortsatt 5 kg.
+
 ## 0.13.0
 - **Tog uten fører kan snu mellom stasjoner:** må toget via en veksel det kommer gjennom bakfra, kjører det forbi, snur og tar det andre sporet. Sporet bak vekselen må være minst 5 blokker lengre enn toget. Toget tar heller en omvei på opptil 40 blokker enn å snu.
 - **Lasten veier:** hver ting i kister, brenselkasser, luker og maskiner om bord veier 5 kg, og væske i tanker veier det den veier i virkeligheten (vann: 1 tonn per m³). En full lasteluke er ca. 17 tonn. Et lastet tog starter saktere, bremser lenger og bruker mer strøm, og kan trenge en drivboggi til i bakkene.

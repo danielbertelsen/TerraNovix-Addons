@@ -21,6 +21,10 @@ static ModFiles driver() {
 	d.files.push_back({ "main.lua", R"(
 		tnx.register_block({ id = "smith_test:pipe", shape = "cube" })
 		tnx.register_block({ id = "smith_test:drum", shape = "cube" })
+		-- the base's tags are not loaded here; many kinds of trees from other addons still fit (core 842)
+		local logs = { "base:oak_log" }
+		for i = 1, 60 do logs[#logs + 1] = "smith_test:log" .. i; tnx.register_block({ id = "smith_test:log" .. i, shape = "cube" }) end
+		tnx.add_to_tag("base:logs", logs)
 		tnx.register_grid_node({ block = "smith_test:pipe", resource = "tnx:fluid", role = "conductor", rate = 4 })
 		tnx.register_grid_node({ block = "smith_test:drum", resource = "tnx:fluid", role = "storage", rate = 4, capacity = 20 })
 		tnx.on("command", function(e)
@@ -336,6 +340,7 @@ int main(int argc, char **argv) {
 
 	std::printf("stokker er også brensel, andre ting nektes\n");
 	CHECK(has(ins("base:oak_log", 2), "ins 2"));
+	CHECK(has(ins("smith_test:log60", 2), "ins 2")); // a tree from another addon
 	s = ins("base:stone", 2);
 	CHECK_MSG(!has(s, "ins 2"), s); // not a buffer of the smelter
 
@@ -577,8 +582,8 @@ int main(int argc, char **argv) {
 	}
 
 	s = e.cmd("nbuf", { cx, cy, cz }, "nbuf ");
-	std::printf("  %s (høyst 64)\n", s.c_str());
-	CHECK_MSG(field(" " + s.substr(5), "") <= 64 || std::atoi(s.c_str() + 5) <= 64, s);
+	std::printf("  %s (høyst 256)\n", s.c_str());
+	CHECK_MSG(std::atoi(s.c_str() + 5) <= 256, s);
 
 	std::printf("kontrollen brytes: tanken tømmes (blir til barrer)\n");
 	{ // the server asks before a block goes (as the game does); then the block goes

@@ -7,9 +7,10 @@ local R = "tnx:items"
 tnx.register_grid_node({ block = "nordic_logistics:vacuum_pipe", resource = R, role = "conductor", rate = 32,
                          pipe_view = { speed = 3.0, cargo_size = 0.2, cargo_count = 2 } })
 
--- Extractor: pulls from a chest or furnace next to it into the net (container = "in"). Low priority, so the net empties it.
-tnx.register_grid_node({ block = "nordic_logistics:extractor", resource = R, role = "storage", rate = 8, capacity = 16, slots = 2,
-                         container = "in" })
+-- Extractor: pulls from a chest or furnace next to it into the net (container = "in"). The net never fills it (core 850), so finished
+-- parts from a machine cannot run back into it, and it holds only a few of each thing: ingots nobody takes leave room for the coal.
+tnx.register_grid_node({ block = "nordic_logistics:extractor", resource = R, role = "storage", rate = 8, capacity = 32, slots = 8,
+                         slot_capacity = 4, container = "in", network_fill = false })
 
 -- Inserter: puts net items into a chest or furnace next to it (container = "out"). High priority, so it fills first.
 tnx.register_grid_node({ block = "nordic_logistics:inserter", resource = R, role = "storage", rate = 8, capacity = 16, slots = 2,

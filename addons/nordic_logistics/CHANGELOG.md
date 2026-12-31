@@ -1,5 +1,10 @@
 # Nordic Logistics: endringer
 
+## 0.8.0 (krever API 1.271, punkt 848 og 850)
+- **Se væsken i den store tanken:** bruk glass i veggene, så synes innholdet opp til nivået.
+- **Uttrekkeren** fylles ikke lenger av nettet, så ferdige varer fra en maskin går ikke tilbake i den. Den holder høyst fire av hver ting (åtte slag), så barrer ingen vil ha ikke lenger stenger for kullet i samme kiste.
+- **Bestillingsterminalen** spør motoren hvilke blokker som henger sammen, i stedet for å gå gjennom rørene selv. Den ser hele nettet, også store.
+
 ## 0.7.0 (punkt 796, krever API 1.267)
 - **Bestillingsterminal:** viser alt i lagerkassene i rørnettet, og henter det du klikker på. Varene legges i kista inntil, eller venter i terminalen. Bygger på motorens `transport.order`.
 - **Hold fylt:** terminalen holder opptil åtte slag på antallet du velger.

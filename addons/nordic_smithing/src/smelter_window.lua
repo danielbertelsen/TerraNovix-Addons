@@ -141,7 +141,7 @@ function W.render(player, force)
     local capacity = smelter.capacity(s.x, s.y, s.z)
     local lfuel = liquid.get(s.x, s.y, s.z, info)
     local fuel_cap = liquid.capacity(structure.volume)
-    local inputs, fuels = ids_with(info, smelter.IN), ids_with(info, smelter.FUEL)
+    local inputs, fuels = ids_with(info, smelter.IN), smelter.fuel_buffers(info, smelter.FUEL_GROUP)
     local ghost, ghost_n = build.current(player, s)
     local missing = ghost and build.missing(ghost) or 0
 
@@ -202,7 +202,7 @@ function W.render(player, force)
         machine = { x = s.x, y = s.y, z = s.z, buffers = { smelter.IN } } }
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "fuel", size = 15, color = "#a99d8d", inline = true }
     widgets[#widgets + 1] = { type = "slots", id = "fuel", size = 1, inline = true,
-        machine = { x = s.x, y = s.y, z = s.z, buffers = smelter.FUEL_IDS } }
+        machine = { x = s.x, y = s.y, z = s.z, buffers = fuels } }
     -- the player's hotbar and bag as in the inventory (API 1.158); the engine keeps it up to date
     widgets[#widgets + 1] = { type = "label", text = TEXT .. "inventory", size = 15, color = "#a99d8d" }
     widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }

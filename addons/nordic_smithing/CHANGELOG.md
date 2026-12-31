@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.19.0 (krever API 1.271, punkt 842)
+- **Alle stokker er brensel** i smelteverket og hammerverket, også trær fra andre addons (Nordic Biomes og så videre). Før virket bare basens fire.
+
 ## 0.18.0 (krever API 1.182)
 Punkt 794, steg 4: presse, flere nivåer og støpte verktøyhoder.
 - **Hammerverk** (bare når Nordic Machines er på): en port av tømmer og jern, 3 bred og 3 høy, med ambolten nederst i midten. Den hamrer 2 barrer til 3 plater, 6 stenger, 12 tråder eller 24 bolter, altså halvannen gang så mye som for hånd. Klikk på det du vil lage i vinduet. Den går på kull, koks eller stokker, eller på en aksling opp i ambolten (Nordic Power). Rør og bånd mater ambolten på siden med ildåpningen og tømmer den på siden med renna, så ferdige deler ikke går tilbake i materøret.

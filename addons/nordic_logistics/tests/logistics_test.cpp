@@ -376,6 +376,24 @@ static std::string row(const std::string &list, const std::string &item, const c
 
 static const char *TERMINAL = "nordic_logistics:order_terminal";
 
+static void test_extractor() {
+	std::printf("uttrekker: nettet fyller den aldri, og barrer ingen vil ha stenger ikke for kullet\n");
+	Env e;
+	load(e);
+	FakeWorld &w = e.w;
+	w.place(e.mm, 0, 10, 0, "nordic_logistics:crate");
+	w.place(e.mm, 1, 10, 0, "nordic_logistics:vacuum_pipe");
+	w.place(e.mm, 2, 10, 0, "nordic_logistics:extractor");
+	e.run(2);
+	e.cmd("x_insert", { "0", "10", "0", COAL, "20" }, "insert");
+	CHECK_MSG(send(e, 0, 2, 10, COAL, 2).find("no_network_fill") != std::string::npos, all_of(e.log));
+	e.run(10);
+	CHECK_MSG(near(w.amount(2, 10, 0, COAL), 0), "nettet la noe i den");
+	CHECK(e.cmd("x_insert", { "2", "10", "0", IRON, "16" }, "insert") == "insert 4");
+	CHECK(e.cmd("x_insert", { "2", "10", "0", COAL, "16" }, "insert") == "insert 4");
+	no_errors(e, "uttrekker");
+}
+
 static void test_orders() {
 	std::printf("bestilling: fra to kasser til terminalen, rør i kassa og ikke av seg selv, videre til kista, hold fylt, ruter\n");
 	Env e;
@@ -476,7 +494,8 @@ static void test_big_tank() {
 			for (int y = 10; y <= 11 + n; y++)
 				for (int z = 0; z <= n + 1; z++) {
 					const bool inside = x > 0 && x <= n && y > 10 && y <= 10 + n && z > 0 && z <= n;
-					if (!inside && !(x == 1 && y == 11 && z == 0)) w.place(e.mm, x, y, z, wall);
+					const bool face = x == n + 1 && y > 10 && y <= 10 + n && z > 0 && z <= n; // one side of glass
+					if (!inside && !(x == 1 && y == 11 && z == 0)) w.place(e.mm, x, y, z, face ? "base:glass" : wall);
 				}
 		w.place(e.mm, 0, 11, 1, port);
 		w.place(e.mm, n + 1, 11, 1, port);
@@ -492,6 +511,8 @@ static void test_big_tank() {
 		const std::string filled = lua(e, amount);
 		const double in_ports = std::stod(held(e, 0, 11, 1, WATER)) + std::stod(held(e, n + 1, 11, 1, WATER));
 		CHECK_MSG(filled == "8 tnx:water" && near(in_ports, 8), "fylt: " + filled + ", i portene " + std::to_string(in_ports));
+		const std::string fill = "local f = tnx.components.get_block(1, 11, 0, 'tnx:multiblock_fill') return f and f.item .. ' ' .. math.floor(f.level * 100 + 0.5) or 'nil'";
+		CHECK_MSG(lua(e, fill) == (n == 1 ? "tnx:water 25" : "tnx:water 1"), "vannet synes i tanken: " + lua(e, fill));
 		CHECK_MSG(e.cmd("x_insert", { "0", "11", "1", "tnx:lava", "1" }, "insert") == "insert 0", "to væsker blandes ikke: " + all_of(e.log));
 		take_ui(e);
 		CHECK_MSG(part("drain") && !part("size"), "vinduet viser innholdet");
@@ -530,6 +551,7 @@ int main(int argc, char **argv) {
 	setenv("TNX_CORE", argv[1], 1);
 	ROOT = argv[2];
 	test_pipes();
+	test_extractor();
 	test_sorter();
 	test_belts("belt", "vanlig");
 	test_belts("belt_fast", "raskt");

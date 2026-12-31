@@ -216,9 +216,9 @@ func _pipes() -> void:
 			_put(line[i], at + Vector3i(0, 0, i - 3))
 	var from = chests.get_or_create(at + Vector3i(0, 0, -3), "chest")
 	var to = chests.get_or_create(at + Vector3i(0, 0, 3), "chest")
-	from.inv.add("base:coal", 16) # the fuel first: an extractor full of ingots lets no coal through
+	from.inv.add("base:iron_ingot", 64) # the ingots first: the extractor still lets the coal through (core 850)
 	await _wait(8.0)
-	from.inv.add("base:iron_ingot", 64)
+	from.inv.add("base:coal", 16)
 	var rods := func() -> int: return to.inv.count("nordic_machines:rod_iron")
 	await _until(func() -> bool: return rods.call() >= 192, 200.0)
 	check("rør gjennom ambolten: %d av 192 stenger, %d barrer igjen" % [rods.call(), from.inv.count("base:iron_ingot")], rods.call() == 192)

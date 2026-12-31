@@ -9,4 +9,4 @@ The trip hammer is there when Nordic Machines is on. It makes plates, rods, wire
 2. Place the anvil, press {key:place} on it and pick **Show blueprint**.
 3. Put in ingots and fuel, and click what you want to make.
 
-With Nordic Power a shaft up into the anvil from below can drive the hammer instead of fuel. Hoppers and item networks can feed the anvil and empty it.
+With Nordic Power a shaft up into the anvil from below can drive the hammer instead of fuel. Pipes and belts feed the anvil on the side with the fire (ingots and fuel) and empty it on the side with the chute.

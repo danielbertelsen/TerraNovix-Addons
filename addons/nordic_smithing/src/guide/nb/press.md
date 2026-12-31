@@ -9,4 +9,4 @@ Hammerverket finnes når Nordic Machines er på. Det lager plater, stenger, trå
 2. Sett ambolten, trykk {key:place} på den og velg **Vis byggetegning**.
 3. Legg i barrer og brensel, og klikk på det du vil lage.
 
-Med Nordic Power kan en aksling opp i ambolten nedenfra drive hammeren i stedet for brensel. Trakter og varenett kan mate ambolten og tømme den.
+Med Nordic Power kan en aksling opp i ambolten nedenfra drive hammeren i stedet for brensel. Rør og bånd mater ambolten på siden med ildåpningen (barrer og brensel) og tømmer den på siden med renna.

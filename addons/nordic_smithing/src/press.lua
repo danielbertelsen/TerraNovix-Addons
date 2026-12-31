@@ -11,11 +11,12 @@ local P, N = "nordic_smithing:", "nordic_machines:"
 local TEXT, WINDOW = "nordic_smithing.press.", "nordic_smithing_press"
 local ID, CTRL, FRAME, HAMMER, FUEL = P .. "press", P .. "press_anvil", P .. "press_frame", P .. "press_hammer", P .. "press_fuel"
 
-local function block(id, color, side, top)
+local function block(id, color, side, top, out)
     tnx.register_block({ id = id, shape = "cube", hardness = 3, tool = "pickaxe", tier = 0, category = P .. "smithing", sound = "stone", color = color,
-        textures = { side = P .. side, top = P .. (top or side), bottom = P .. "press_frame" } })
+        textures = { side = P .. side, top = P .. (top or side), bottom = P .. "press_frame",
+            south = out and P .. out, east = out and P .. out } })
 end
-block(CTRL, "#5b5f68", "press_anvil", "press_anvil_top")
+block(CTRL, "#5b5f68", "press_anvil", "press_anvil_top", "press_anvil_out")
 block(FRAME, "#6a4a30", "press_frame")
 block(HAMMER, "#4a4e57", "press_hammer")
 
@@ -36,14 +37,17 @@ if tnx.mods.is_loaded("nordic_ores") then
     for _, m in ipairs({ "aluminium", "titanium", "tungsten" }) do WORK[#WORK + 1] = { "nordic_ores:" .. m .. "_ingot", "plate_" .. m, 3 } end
 end
 
+-- Pipes feed the sides with the fire and empty the sides with the chute, so the parts never run back into the feeding pipe.
+-- A multiblock does not turn its machine: front is south and right is east. The gate leaves two opposite sides open, one of each.
+local IN, OUT = { "back", "left" }, { "front", "right" }
 local buffers, fuel, fuels, inputs, outputs = {}, { [alloys.COKE] = 80 }, {}, {}, {}
 for id, seconds in pairs(smelter.FUEL) do fuel[id] = seconds end
-for id in pairs(fuel) do fuels[#fuels + 1] = id; buffers[id] = { capacity = 16, group = FUEL, port = "in" } end
+for id in pairs(fuel) do fuels[#fuels + 1] = id; buffers[id] = { capacity = 16, group = FUEL, port = "in", sides = IN } end
 table.sort(fuels)
 for _, w in ipairs(WORK) do
-    if not buffers[w[1]] then inputs[#inputs + 1] = w[1]; buffers[w[1]] = { capacity = 32, port = "in" } end
+    if not buffers[w[1]] then inputs[#inputs + 1] = w[1]; buffers[w[1]] = { capacity = 32, port = "in", sides = IN } end
     outputs[#outputs + 1] = N .. w[2]
-    buffers[N .. w[2]] = { capacity = 64, port = "out" }
+    buffers[N .. w[2]] = { capacity = 64, port = "out", sides = OUT }
 end
 
 tnx.register_multiblock({ id = ID, controller = CTRL, pattern = { { "FCF" }, { "FAF" }, { "FHF" } },

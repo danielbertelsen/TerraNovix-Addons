@@ -8,7 +8,7 @@ static bool has(const std::string &s, const std::string &part) { return s.find(p
 static ModFiles driver() {
 	ModFiles d;
 	d.folder = "press_drv";
-	d.files.push_back({ "mod.json", R"({"id":"press_drv","api":"1.182","main":"main.lua","depends":["nordic_smithing"],"permissions":["world.edit"]})" });
+	d.files.push_back({ "mod.json", R"({"id":"press_drv","api":"1.182","main":"main.lua","depends":["nordic_smithing","nordic_logistics"],"permissions":["world.edit"]})" });
 	d.files.push_back({ "main.lua", R"(
 		tnx.register_block({ id = "press_drv:shaft", shape = "cube" })
 		tnx.register_grid_node({ block = "press_drv:shaft", resource = "tnx:shaft", role = "source", rpm = 60, max_torque = 500 })
@@ -26,6 +26,12 @@ static ModFiles driver() {
 				out = string.format("%s %s formed=%s drive=%s speed=%.2f nbuf=%d ", i.state, tostring(i.reason), tostring(i.formed), tostring((i.drive or {}).active), i.speed or -1, n) .. table.concat(b, " ")
 			elseif e.name == "i" then
 				out = tostring(tnx.machines.insert(a[1], a[2], a[3], a[4], a[5]))
+			elseif e.name == "t" then
+				out = tostring(tnx.transport.insert(a[1], a[2], a[3], a[4], a[5]))
+			elseif e.name == "c" then
+				local b = {}
+				for id, n in pairs(tnx.transport.contents(a[1], a[2], a[3]).items or {}) do b[#b + 1] = id .. "=" .. n end
+				out = table.concat(b, " ")
 			end
 			tnx.log("info", e.name .. " " .. out)
 		end)
@@ -47,7 +53,7 @@ int main(int argc, char **argv) {
 		for (const ModValue &b : v.find("blocks")->items()) ids.push_back(b.get_string("id"));
 		e.mm.set_base_blocks(ids);
 	}
-	for (const char *id : { "nordic_machines", "nordic_ores", "nordic_smithing" }) {
+	for (const char *id : { "nordic_machines", "nordic_logistics", "nordic_ores", "nordic_smithing" }) {
 		CHECK_MSG(pkg.add_directory(repo + "/addons/" + id + "/src", err), err);
 		pkg.mods.back().folder = id;
 	}
@@ -138,6 +144,29 @@ int main(int argc, char **argv) {
 		int64_t bolts = 0;
 		for (const ModAction &a : e.mm.take_actions()) if (a.key == "give" && a.args.get_string("item") == "nordic_machines:bolts") bolts += a.args.get_int("count");
 		CHECK_MSG(bolts == 48, "alt kommer tilbake når ambolten brytes: " + std::to_string(bolts));
+	}
+
+	std::printf("rør inn på den ene siden og ut på den andre, begge veier porten kan stå\n");
+	for (const bool turned : { false, true }) { // the gate along x (pipes north and south) and along z (pipes west and east)
+		const int X = turned ? 80 : 60;
+		const auto put_at = [&](int along, int up, int across, const std::string &id) { e.w.place(e.mm, X + (turned ? across : along), 20 + up, turned ? along : across, id); };
+		const auto cell = [&](int across) { return std::vector<std::string>{ std::to_string(X + (turned ? across : 0)), "20", std::to_string(turned ? 0 : across) }; };
+		const auto feed = [&](const std::string &id, int n) { auto a = cell(-2); a.push_back(id); a.push_back(std::to_string(n)); e.cmd("t", a, "t "); };
+		put_at(0, 0, 0, "nordic_smithing:press_anvil");
+		put_at(0, 2, 0, "nordic_smithing:press_hammer");
+		for (int y = 0; y < 3; y++) for (int x : { -1, 1 }) put_at(x, y, 0, F);
+		put_at(0, 0, -2, "nordic_logistics:extractor");
+		put_at(0, 0, -1, "nordic_logistics:vacuum_pipe");
+		put_at(0, 0, 1, "nordic_logistics:vacuum_pipe");
+		put_at(0, 0, 2, "nordic_logistics:crate");
+		seconds(1);
+		feed("base:coal", 4);
+		seconds(2);
+		feed("base:iron_ingot", 16);
+		seconds(90);
+		const std::string in = e.cmd("c", cell(-2), "c "), out = e.cmd("c", cell(2), "c ");
+		std::printf("  inn: %s, ut: %s, %s\n", in.c_str(), out.c_str(), e.cmd("p", cell(0), "p ").c_str());
+		CHECK_MSG(!has(in, "plate_iron") && has(out, "plate_iron=24"), "16 barrer gir 24 plater ut og ingen tilbake: " + in + " / " + out);
 	}
 
 	std::printf("nivåene på smelteverket\n");

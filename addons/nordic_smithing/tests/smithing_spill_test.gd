@@ -97,7 +97,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_ores", "nordic_smithing"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_ores", "nordic_smithing", "nordic_logistics"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -114,6 +114,7 @@ func _start() -> void:
 	_gear()
 	await _repair()
 	await _hammer()
+	await _pipes()
 
 	main.queue_free()
 	await process_frame
@@ -202,3 +203,24 @@ func _hammer() -> void:
 	_put("nordic_smithing:steel_blower", at + Vector3i(4, 0, 0))
 	await _wait(1.0)
 	await _shot("4_hammerverk", Vector3(4.5, Y + 2.6, 1), Vector3(1.8, Y + 1.2, -3.5))
+
+
+# Kiste > extractor > rør > ambolt > rør > inserter > kiste: alle 64 barrene blir stenger, og ingen går tilbake i materøret.
+func _pipes() -> void:
+	const L := "nordic_logistics:"
+	var at := Vector3i(0, Y, -4)
+	var chests = main._host.game.containers_net.containers
+	var line := ["base:chest", L + "extractor", L + "vacuum_pipe", "", L + "vacuum_pipe", L + "inserter", "base:chest"]
+	for i in line.size():
+		if line[i] != "":
+			_put(line[i], at + Vector3i(0, 0, i - 3))
+	var from = chests.get_or_create(at + Vector3i(0, 0, -3), "chest")
+	var to = chests.get_or_create(at + Vector3i(0, 0, 3), "chest")
+	from.inv.add("base:coal", 16) # the fuel first: an extractor full of ingots lets no coal through
+	await _wait(8.0)
+	from.inv.add("base:iron_ingot", 64)
+	var rods := func() -> int: return to.inv.count("nordic_machines:rod_iron")
+	await _until(func() -> bool: return rods.call() >= 192, 200.0)
+	check("rør gjennom ambolten: %d av 192 stenger, %d barrer igjen" % [rods.call(), from.inv.count("base:iron_ingot")], rods.call() == 192)
+	await _shot("5_ror_inn", Vector3(3.5, Y + 2.6, -8), Vector3(0.5, Y + 0.8, -4))
+	await _shot("6_ror_ut", Vector3(3.5, Y + 2.6, 0), Vector3(0.5, Y + 0.8, -4))

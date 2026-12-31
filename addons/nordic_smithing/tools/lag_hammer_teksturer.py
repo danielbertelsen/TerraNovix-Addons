@@ -52,6 +52,12 @@ d.rectangle((18, 28, 45, 52), fill="#2a1a12", outline="#33353b", width=2)
 for i, f in enumerate(("#8c2f12", "#d2571b", "#f7a53a")):
     d.rectangle((22 + i * 3, 42 + i * 3, 41 - i * 3, 50), fill=f)
 b.save(UT / "press_anvil.png")
+# Siden der delene kommer ut: samme fot med en renne av jern
+d.rectangle((14, 24, 49, 56), fill="#33353b", outline="#2c2e33", width=2)
+d.polygon([(20, 28), (43, 28), (47, 54), (16, 54)], fill="#848a96", outline="#4b4f58")
+for y in (34, 41, 48):
+    d.line((24, y - 3, 32, y, 39, y - 3), fill="#33353b", width=2)
+b.save(UT / "press_anvil_out.png")
 b, d = flate((104, 109, 119), 3, 6)
 d.rectangle((0, 0, 63, 63), outline="#383b42", width=4)
 d.rectangle((14, 14, 49, 49), fill="#848a96", outline="#4b4f58")

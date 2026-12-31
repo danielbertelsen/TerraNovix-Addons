@@ -1,5 +1,18 @@
 # Endringer
 
+## 0.11.0
+- **Plass til 200 innbyggere (punkt 789):** bygger du rådhuset med byggeplassen, vokser koloniens land: 81, 97 og 129 blokker bredt på nivå 1, 2 og 3 (65 fra start). Før var det ikke plass til boliger for flere enn omtrent 60 ved siden av arbeidsbyggene. To kolonier må ligge minst 129 blokker fra hverandre.
+- **Kjøkken og kokk:** nytt bygg i tre nivåer. Kokkene lager mat av det som ligger i kistene (brød av hvete, stekt kjøtt, og det Nordic Farming har oppskrifter på i ovnen). De bruker ikke brensel.
+- **Når du er borte:** er du langt unna, står kolonien stille, og tiden regnes ut når du kommer tilbake: avling, ved, matlaging og det innbyggerne har spist. Ingen dør eller flytter mens du er borte, og det kommer ikke noe angrep den første natta. Bygging og gruvedrift venter.
+- Byggmesterhytta gir like mange byggmestere som nivået (før alltid én).
+- Jevnere server i store byer: skogshoggerhytter, gårder og lagerhus ses over litt om gangen, ikke alle i samme øyeblikk.
+- **Rådhuset stengte innbyggerne inne:** teppet rett innenfor døra gjorde at de ikke fant veien ut igjen, og byggmesteren kom aldri til neste bygg. Teppet er flyttet i alle tre nivåene, og `tools/pack.py` sjekker nå at det går an å komme ut av alle byggene.
+- En byggmester som ikke finner veien til byggeplassen tre ganger på rad, flyttes til rådhuset og prøver derfra. Hjelper ikke det, får eieren beskjed.
+- Bøndene sår flere ruter samtidig på større gårder.
+- Innbyggerne er spredt foran byggene i stedet for at alle står ved rådhuset. Vaktene går ved vakttårnene.
+- Beskjeden om sultne innbyggere kommer høyst én gang i minuttet.
+- Grensen for innbyggere er 200 som standard (før 100).
+
 ## 0.10.0
 - **Mat og vekster fra Nordic Farming (punkt 773):** med Farming (0.3.0) spiser innbyggerne maten derfra, og bonden dyrker potet, gulrot, rug og de andre vekstene. Bonden sår en blanding av de frøene og røttene som ligger i kistene.
 - Innbyggerne tar den mest mettende maten i kista først. Har kolonien en gård, lar de åtte av hver matvare som også kan sås, ligge igjen i kista til bonden.

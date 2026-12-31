@@ -14,10 +14,12 @@ If something is missing, it is listed in the **Buildings** tab of the town hall.
 ## The buildings
 
 - **Residence**: 2, 4 and 6 beds.
-- **Builder's hut**: one more builder.
+- **Builder's hut**: 1, 2 and 3 more builders.
+- **Town hall**: each level makes the land larger.
 - **Warehouse**: storage, and a courier who empties the work chests and feeds machines.
 - **Forester's hut**: fells trees nearby.
 - **Farm**: harvests and sows wheat and the crops of Nordic Farming. Put seeds or roots in a chest the first time. The farmer sows a mix of what lies in the chests.
+- **Kitchen**: cooks make food of what lies in the chests, such as bread from wheat and cooked meat.
 - **Mine**: digs a tunnel from the bottom of the shaft.
 - **Watchtower**: [guards](raids).
 

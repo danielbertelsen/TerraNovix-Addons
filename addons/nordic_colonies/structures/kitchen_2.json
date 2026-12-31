@@ -1,0 +1,178 @@
+{
+  "structures": [
+    {
+      "id": "kitchen_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:birch_planks",
+        "G": "base:chest",
+        "H": "nordic_villages:grain_sack",
+        "I": "base:furnace",
+        "J": "nordic_villages:table",
+        "K": "nordic_villages:barrel",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_villages:lantern",
+        "O": "nordic_villages:window_rw",
+        "P": "nordic_villages:window_re",
+        "Q": "nordic_villages:window",
+        "R": "nordic_building_blocks:door_oak_unlc",
+        "S": "base:birch_planks_stair_s",
+        "T": "nordic_building_blocks:slate_tiles_stair_s",
+        "U": "base:birch_planks_stair",
+        "V": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EFFFFFFFE ",
+          " F..G.H..F ",
+          " FI.....JF ",
+          " F.......F ",
+          " FI.....JF ",
+          " F.......F ",
+          " FH.....KF ",
+          " EFFFLFFFE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EFMFFFMFE ",
+          " F....N..F ",
+          " F.......F ",
+          " O.......P ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFQFRFQFE ",
+          " ...N..... ",
+          "           "
+        ],
+        [
+          "STTTTTTTTTS",
+          " EFFFFFFFE ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFFFFFE ",
+          "UVVVVVVVVVU",
+          "           "
+        ],
+        [
+          "           ",
+          "STTTTTTTTTS",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          " F.......F ",
+          " F.......F ",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "STTTTTTTTTS",
+          "UVVVVVVVVVU",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "kitchen"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "cook"
+        }
+      ]
+    }
+  ]
+}

@@ -9,11 +9,14 @@ local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "mine", "watchtower" }
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
+-- Read once: it is asked for every log and every chest of a town.
+local kinds, by_id
 function B.kinds()
+  if kinds then return kinds end
   local out = {}
   for _, k in ipairs(OWN) do
     out[#out + 1] = { id = k, levels = { P .. k .. "_1", P .. k .. "_2", P .. k .. "_3" }, name_key = M .. "building." .. k }
@@ -21,13 +24,14 @@ function B.kinds()
   for _, e in ipairs(tnx.extensions.list(P .. "building")) do
     out[#out + 1] = { id = e.id, levels = e.data.levels, name_key = e.data.name_key or e.id, front = e.data.front }
   end
+  kinds, by_id = out, {}
+  for _, k in ipairs(out) do by_id[k.id] = k end
   return out
 end
 
 function B.kind(id)
-  for _, k in ipairs(B.kinds()) do
-    if k.id == id then return k end
-  end
+  if not by_id then B.kinds() end
+  return by_id[id]
 end
 
 -- What pack.py wrote of the level that stands (nil for a building of another addon or one not built yet).
@@ -62,11 +66,11 @@ function B.at(c, x, y, z)
   end
 end
 
--- How many builders the colony keeps: one, and one more for each builder's hut that stands.
+-- How many builders the colony keeps: one, and as many more as the level of each builder's hut.
 function B.builders(c)
   local n = 1
   for _, b in ipairs(c.buildings) do
-    if b.kind == "builder" and b.level > 0 then n = n + 1 end
+    if b.kind == "builder" then n = n + b.level end
   end
   return n
 end
@@ -137,17 +141,29 @@ tnx.on("job_done", function(e)
   -- still lacking after that: the house counts as built, the town hall shows what it lacks, and a press there tries again
   b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
+  if b.kind == "townhall" then colony.grow(c, b.level) end
   if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
+end)
+
+tnx.on("npc_build_started", function(e) -- they got there
+  local job = tnx.jobs.of("npc:" .. e.id)
+  local _, b = of_job(job and job.id)
+  if b and not b.again then b.fails = nil end
 end)
 
 -- Going over a level again, the builder cannot get to work (no way there, time and again): it is given up, and the town hall
 -- shows what the house lacks, so that it does not stand as "being built" for ever.
 tnx.on("job_released", function(e)
   local c, b = of_job(e.job)
-  if not c or not b.again or (e.reason ~= "no_path" and e.reason ~= "timeout" and e.reason ~= "stuck") then return end
+  if not c or (e.reason ~= "no_path" and e.reason ~= "timeout" and e.reason ~= "stuck") then return end
   b.fails = (b.fails or 0) + 1
-  if b.fails < 3 then return end
+  if b.fails % 3 ~= 0 then return end
+  if not b.again then -- a new building: the builder may be shut in somewhere, so they start again from the town hall
+    tnx.entities.teleport({ npc = e.worker:sub(5) }, c.x + 0.5, c.y + 1.6, c.z + 0.5)
+    if b.fails == 6 then tnx.players.message(c.owner, M .. "builder_no_path") end -- that did not help: the owner must look
+    return
+  end
   b.job, b.want, b.missing, b.lacks, b.skipped, b.again, b.fails = nil, nil, nil, b.skipped or b.last or {}, nil, nil, nil
   colony.save(c)
   tnx.jobs.cancel(e.job)

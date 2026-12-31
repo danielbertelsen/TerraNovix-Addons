@@ -1,0 +1,32 @@
+{
+  "strings": {
+    "block.nordic_environment.chimney": "Chimney",
+    "block.nordic_environment.chimney_filter": "Chimney filter",
+    "itemcat.nordic_environment.environment": "Environment",
+    "death.cause.nordic_environment:acid_water": "You died in sour water",
+    "death.cause.nordic_environment:bad_air": "You died of toxic air",
+    "item.nordic_environment.air_meter": "Air meter",
+    "item.nordic_environment.mask": "Dust mask",
+    "item.nordic_environment.soot_pile": "Soot",
+    "mod.nordic_environment.acid": "The water stings. It is sour from the gas of the factories.",
+    "mod.nordic_environment.level0": "Fresh air",
+    "mod.nordic_environment.level1": "A little smoke in the air",
+    "mod.nordic_environment.level2": "Dirty air",
+    "mod.nordic_environment.level3": "Unhealthy air",
+    "mod.nordic_environment.level4": "Toxic air",
+    "mod.nordic_environment.lungs": "Lungs",
+    "mod.nordic_environment.meter": "{level}. Soot {soot}, sour gas {sour}. In soil and water: {ground}. {water}",
+    "mod.nordic_environment.told1": "It smells of smoke here. It does no harm yet.",
+    "mod.nordic_environment.told2": "The air is dirty. Plants grow slower, and the water may turn bad.",
+    "mod.nordic_environment.told3": "The air is unhealthy. Put on a dust mask, or go into a tight house.",
+    "mod.nordic_environment.told4": "The air is toxic! Get away.",
+    "mod.nordic_environment.water_bad": "Boil the water.",
+    "mod.nordic_environment.water_good": "The water is fine.",
+    "setting.strength.description": "How strongly smoke from furnaces, boilers and factories affects plants, water, animals and players.",
+    "setting.strength.label": "Pollution",
+    "setting.strength.option.mild": "Mild: only big factories are noticed",
+    "setting.strength.option.normal": "Normal: medium factories need filters too",
+    "setting.strength.option.off": "Off",
+    "setting.strength.option.strict": "Strict"
+  }
+}

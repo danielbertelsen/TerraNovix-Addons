@@ -1,0 +1,94 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_environment:chimney",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "B B",
+        "B B",
+        "B B"
+      ],
+      "key": {
+        "B": "base:stone_bricks"
+      },
+      "result": {
+        "item": "nordic_environment:chimney",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_environment:chimney_filter",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "IWI",
+        "WCW",
+        "IWI"
+      ],
+      "key": {
+        "I": "base:iron_ingot",
+        "W": "base:wool",
+        "C": "nordic_environment:chimney"
+      },
+      "result": {
+        "item": "nordic_environment:chimney_filter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_environment:mask",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "LLL",
+        "WGW",
+        " C "
+      ],
+      "key": {
+        "L": "base:leather",
+        "W": "base:wool",
+        "G": "base:glass",
+        "C": "base:coal"
+      },
+      "result": {
+        "item": "nordic_environment:mask",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_environment:air_meter",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        " G ",
+        "IWI",
+        " C "
+      ],
+      "key": {
+        "G": "base:glass",
+        "I": "base:iron_ingot",
+        "W": "base:wool",
+        "C": "base:copper_ingot"
+      },
+      "result": {
+        "item": "nordic_environment:air_meter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_environment:coal_from_soot",
+      "type": "process",
+      "ingredients": [
+        {
+          "item": "nordic_environment:soot_pile",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "base:coal",
+        "count": 1
+      }
+    }
+  ]
+}

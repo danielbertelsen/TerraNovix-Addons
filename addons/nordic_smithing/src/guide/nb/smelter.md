@@ -13,6 +13,11 @@ En boks av smelteverksmurstein, åpen på toppen, fra 1 × 1 × 1 til 3 × 3 × 
 
 Råmalm gir 1,5 barrer per malm, så smelting lønner seg over ovnen.
 
+## Høyere nivå
+En **blåsebelg** i en av veggene gjør smelteverket 50 % raskere, og en **stålvifte** dobbelt så raskt. Bare den beste teller.
+{recipe nordic_smithing:bellows}
+{recipe nordic_smithing:steel_blower}
+
 ## Vinduer og luker
 Glass og inspeksjonsvinduer kan stå i veggene (ikke i hjørnene). Luker lar trakter og rør mate smelteverket.
 {recipe nordic_smithing:smelter_window}

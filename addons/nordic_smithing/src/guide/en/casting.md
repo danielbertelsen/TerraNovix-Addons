@@ -14,10 +14,12 @@ order: 20
 {recipe nordic_smithing:casting_basin}
 {recipe nordic_smithing:ingot_mould}
 
-An ingot costs 1 ingot from the tank. Moulds for tool heads and sword blades cost 3.
+An ingot costs 1 ingot from the tank. Pickaxe and axe heads cost 3, sword blades 2 and shovel heads 1.
 {recipe nordic_smithing:pickaxe_head_mould}
 {recipe nordic_smithing:axe_head_mould}
 {recipe nordic_smithing:shovel_head_mould}
 {recipe nordic_smithing:sword_blade_mould}
+
+Put the head on a handle at the **tool bench**: two sticks, or one for a sword.
 
 With several metals in the tank, click the layer you want to pour in the smelter window.

@@ -341,6 +341,8 @@ ingots = 2
 check(repair() == "nordic_smithing.repair.repaired" and taken == 1 and setdata.wear == 175 and setdata.handle == "x", "en barre gir en fjerdedel av levetiden tilbake og beholder resten av dataene")
 held.data = { wear = 0 }
 check(repair() == "nordic_smithing.repair.fine", "et uslitt verktøy repareres ikke")
+held = { item = "nordic_smithing:steel_chestplate", count = 1, data = { wear = 200 } }
+check(repair() == "nordic_smithing.repair.repaired" and setdata.wear == 75, "rustning repareres som verktøy")
 held = { item = "base:stone", count = 1 }
 check(repair() == "nordic_smithing.repair.unsupported", "andre ting repareres ikke")
 

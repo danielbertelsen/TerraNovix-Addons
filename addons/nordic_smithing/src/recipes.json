@@ -405,6 +405,48 @@
       "result": {
         "item": "nordic_smithing:configurable_item_hatch"
       }
+    },
+    {
+      "id": "nordic_smithing:bellows",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_smithing:smelter_bricks",
+          "count": 1
+        },
+        {
+          "item": "base:leather",
+          "count": 2
+        },
+        {
+          "item": "#base:planks",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_smithing:bellows",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_smithing:steel_blower",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_smithing:bellows",
+          "count": 1
+        },
+        {
+          "item": "#nordic_smithing:steel_ingots",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_smithing:steel_blower",
+        "count": 1
+      }
     }
   ]
 }

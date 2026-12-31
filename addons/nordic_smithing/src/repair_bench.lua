@@ -20,6 +20,9 @@ if tnx.mods.is_loaded("nordic_enemies") then -- monster_gear.lua
     materials[#materials + 1] = { prefix = P .. "draug_iron_", life = 700, costs = { "nordic_enemies:draug_iron" } }
     materials[#materials + 1] = { prefix = P .. "troll_hide_", life = 700, costs = { "nordic_enemies:troll_hide" }, armor = true }
 end
+for _, level in ipairs(require("gear_levels")) do
+    materials[#materials + 1] = { prefix = P .. level.name .. "_", life = level.life, costs = { level.ingot }, armor = level.armor ~= nil }
+end
 local tool_types = { "pickaxe", "axe", "shovel", "sword" }
 local armor_types = { head = "helmet", chest = "chestplate", legs = "leggings", feet = "boots" }
 local equipment = {}

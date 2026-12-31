@@ -15,16 +15,18 @@ local ID, CTRL = smelter.ID, smelter.CTRL
 local W = { WINDOW = WINDOW }
 local sessions = {} -- player -> { x, y, z, signature }
 
-local function can_use(player, s)
+local function can_use(player, s, ctrl)
     for _, p in ipairs(tnx.players.list()) do
         if p.id == player and (p.frame or 0) == 0 then
             local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
             if dx * dx + dy * dy + dz * dz > REACH2 then return false end
-            return tnx.world.get_block(s) == CTRL and tnx.areas.can("player:" .. player, "use", s).allowed
+            return tnx.world.get_block(s) == (ctrl or CTRL) and tnx.areas.can("player:" .. player, "use", s).allowed
         end
     end
     return false
 end
+
+W.can_use = can_use
 
 local function close(player)
     if sessions[player] then tnx.ui.close(player, WINDOW) end
@@ -183,6 +185,10 @@ function W.render(player, force)
         if key == "working" then
             widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
         end
+    end
+    if formed then
+        local level = smelter.level(structure)
+        widgets[#widgets + 1] = { type = "label", text = TEXT .. "level_" .. level.level, color = "#a99d8d", size = 14 }
     end
     -- the faucet pours the metal picked by a click on its layer (else the one there is most of)
     if next(contents) then

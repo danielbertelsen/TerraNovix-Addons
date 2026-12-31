@@ -198,14 +198,15 @@ def arch(sid, L, W, H, ow, oh, seed):
 ARCHES = [arch('rock_arch_big', 31, 11, 20, 13, 13, 1), arch('rock_arch', 21, 8, 14, 9, 9, 2), arch('rock_arch_small', 15, 6, 10, 7, 6, 3)]
 
 def per(n, **kw): return [{"block": k if ':' in k else "nordic_biomes:" + k, n: v} for k, v in kw.pop('d').items()]
+# få fremmede blokker i berget: de blandes inn blokk for blokk, og mange av dem ser urolig ut på avstand
 # rarity 0: finnes bare på stemplene
 BIOMES = [
     {"id": "nordic_biomes:skerries", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "nordic_biomes:gneiss", "fill": "nordic_biomes:gneiss", "depth": 4,
-     "speckle": per("per256", d={"base:grass": 62, "lichen_floor": 34, "base:stone": 26, "base:gravel": 8}),
+     "speckle": per("per256", d={"lichen_floor": 20, "base:grass": 14, "base:stone": 10}),
      "plants": per("per256", d={"heather": 12, "short_meadow_grass": 14, "moss_campion": 6, "harebell": 4, "yarrow": 3, "base:tall_grass": 6}),
      "trees": [{"structure": "nordic_biomes:" + k, "per4096": v} for k, v in {"juniper_0": 4, "juniper_1": 3, "mountain_birch": 3, "pine_0": 1, "rowan_0": 1}.items()]},
     {"id": "nordic_biomes:limestone_coast", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "nordic_biomes:limestone", "fill": "nordic_biomes:limestone", "depth": 4,
-     "speckle": per("per256", d={"base:grass": 78, "base:gravel": 40, "base:sand": 22, "nordic_biomes:lichen_floor": 10}),
+     "speckle": per("per256", d={"base:grass": 20, "base:gravel": 14, "nordic_biomes:lichen_floor": 6}),
      "plants": per("per256", d={"short_meadow_grass": 20, "moss_campion": 7, "yarrow": 5, "harebell": 5, "thistle": 3, "base:tall_grass": 5, "oxeye_daisy": 3}),
      "trees": [{"structure": "nordic_biomes:" + k, "per4096": v} for k, v in {"juniper_0": 5, "juniper_1": 4, "pine_0": 1}.items()]}]
 

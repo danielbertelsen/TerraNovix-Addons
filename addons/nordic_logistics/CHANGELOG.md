@@ -1,5 +1,9 @@
 # Nordic Logistics: endringer
 
+## 0.9.0 (punkt 780)
+- **Lyd:** stengeventilen skrus med et klunk, bestillinger fra terminalen gir et lite signal og en ferdig stor tank klinger. Pumper, kompressorer og bånd er ikke med ennå (spillet mangler en måte å sette lyd på dem).
+- Lydene er foreløpige, laget av `tools/lag_lyder.py`.
+
 ## 0.8.0 (krever API 1.271, punkt 848 og 850)
 - **Se væsken i den store tanken:** bruk glass i veggene, så synes innholdet opp til nivået.
 - **Uttrekkeren** fylles ikke lenger av nettet, så ferdige varer fra en maskin går ikke tilbake i den. Den holder høyst fire av hver ting (åtte slag), så barrer ingen vil ha ikke lenger stenger for kullet i samme kiste.

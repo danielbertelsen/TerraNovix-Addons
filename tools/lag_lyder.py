@@ -153,6 +153,138 @@ def pour(c):
         c.add(c.rng.uniform(0.1, 1.4), c.hit(0.08, 0.004, 0.02, 0, 0, ((c.rng.uniform(250, 700), 1.0, 0.03),)), 0.5)
 
 
+# ── Nordic Logistics ─────────────────────────────────────────────────────────────────────────
+
+def valve(c):
+    for i in range(5):
+        c.add(i * 0.09, c.hit(0.12, 0.002, 0.03, 500, 3000, ((410 + 60 * i, 0.7, 0.04),)), 0.8)
+    c.add(0.5, c.hit(0.4, 0.002, 0.08, 100, 1500, ((180, 1.0, 0.1),)), 1.0)
+
+
+def order_sent(c):
+    for i, hz in enumerate((660, 990)):
+        c.add(i * 0.12, c.hit(0.3, 0.005, 0.08, 0, 0, ((hz, 1.0, 0.1), (hz * 2, 0.2, 0.06))), 1.0)
+    c.add(0.28, c.hit(0.3, 0.03, 0.09, 700, 4000), 0.25)  # sug i røret
+
+
+def tank_clank(c):
+    anvil(c, 0.0, 1.0, 0.45)
+    anvil(c, 0.35, 0.6, 0.6)
+
+
+# ── Nordic Oil ───────────────────────────────────────────────────────────────────────────────
+
+def pumpjack(c):
+    creak(c, 0.3, 190, 1.2, 0.8)
+    creak(c, 2.3, 150, 1.0, 0.6)
+    for at in (1.7, 3.6):
+        c.add(at, c.hit(0.6, 0.004, 0.12, 60, 700, ((110, 1.5, 0.15),)), 1.0)
+    c.x += c.band(60, 250, 0.12)
+
+
+def drill(c):
+    c.x += c.band(80, 600, 0.6) * c.swell(28, 0.5) + c.band(900, 3500, 0.18) * c.swell(5, 0.4) + c.tone(55, 0.4)
+
+
+def engine(c, fires, hz):
+    """En motor: `fires` tenninger i sekundet, hver et kort dunk."""
+    n = round(fires * c.n / SR)
+    for i in range(n):
+        c.add(i * c.n / SR / n, c.hit(0.12, 0.002, 0.022, 60, 1800, ((hz, 1.4, 0.03),)), 1.0 if i % 4 == 0 else 0.7)
+    c.x += c.band(100, 900, 0.15) + c.tone(hz / 2, 0.2)
+
+
+def petrol(c):
+    engine(c, 26, 130)
+
+
+def diesel(c):
+    engine(c, 13, 75)
+
+
+def bubbles(c, per_second, low, high):
+    for _ in range(int(c.n / SR * per_second)):
+        hz = c.rng.uniform(low, high)
+        k = Clip("b", 0.09)
+        k.x = np.sin(2 * np.pi * (hz * k.t + hz * 3 * k.t ** 2)) * np.sin(np.pi * k.t / k.t[-1]) ** 2
+        c.add(c.rng.uniform(0, c.n / SR), k.x, c.rng.uniform(0.2, 0.8))
+
+
+def refinery(c):
+    c.x += c.band(50, 300, 0.45) + c.band(3000, 8000, 0.05) * c.swell(2, 0.8) + c.tone(90, 0.12)
+    bubbles(c, 7, 150, 450)
+
+
+def chemical(c):
+    c.x += c.band(120, 500, 0.2) + c.tone(120, 0.15) + c.tone(240, 0.06)
+    bubbles(c, 12, 300, 900)
+
+
+# ── Nordic Enemies ───────────────────────────────────────────────────────────────────────────
+
+def voice(c, f0, f1, formants, rough=0.0, breath=0.1):
+    """En strupelyd: tone fra f0 til f1 Hz gjennom noen resonanser, `rough` er knurr og `breath` er luft."""
+    length = c.t[-1]
+    hz = f0 + (f1 - f0) * c.t / length + 0.02 * f0 * np.sin(2 * np.pi * 5 * c.t)
+    phase = 2 * np.pi * np.cumsum(hz) / SR
+    src = sum(np.sin(k * phase) / k for k in range(1, 30))
+    src = src * (1 - rough * (0.5 + 0.5 * np.sin(2 * np.pi * 31 * c.t))) + breath * c.band(200, 6000)
+    f = np.fft.rfftfreq(c.n, 1 / SR)
+    shape = sum(g / (1 + ((f - at) / w) ** 2) for at, w, g in formants)
+    env = np.minimum(1, c.t / 0.08) * np.clip((length - c.t) / (length * 0.4), 0, 1)
+    c.x += np.fft.irfft(np.fft.rfft(src) * shape, c.n) * env
+
+
+GROAN = ((450, 90, 1.0), (850, 120, 0.6), (2400, 300, 0.1))
+GRUNT = ((600, 100, 1.0), (1100, 140, 0.7), (2500, 300, 0.2))
+
+
+def hiss(c):
+    c.x += c.band(3500, 11000) * np.sin(np.pi * c.t / c.t[-1]) ** 0.7
+
+
+def lynx(c, f0=210, f1=330):
+    voice(c, f0, f1, ((900, 200, 1.0), (2100, 350, 0.8), (3600, 500, 0.4)), 0.8, 0.5)
+
+
+def lynx_hurt(c):
+    lynx(c, 420, 280)
+
+
+def draug(c):
+    voice(c, 95, 70, GROAN, 0.3, 0.35)
+
+
+def draug_hurt(c):
+    voice(c, 140, 90, GROAN, 0.5, 0.35)
+
+
+def dweller(c):
+    voice(c, 70, 55, GROAN, 0.7, 0.2)
+
+
+def dweller_hurt(c):
+    voice(c, 110, 70, GROAN, 0.8, 0.2)
+
+
+def nokken(c):
+    voice(c, 160, 130, GROAN, 0.2, 0.15)
+    bubbles(c, 14, 250, 700)
+
+
+def nokken_hurt(c):
+    voice(c, 260, 150, GRUNT, 0.3, 0.2)
+    bubbles(c, 20, 300, 900)
+
+
+def robber(c):
+    voice(c, 125, 105, GRUNT, 0.2, 0.15)
+
+
+def robber_hurt(c):
+    voice(c, 210, 140, GRUNT, 0.35, 0.25)
+
+
 # addon: { lyd-id: (bygger, sekunder, løkke, volum) }
 SOUNDS = {
     "nordic_power": {
@@ -165,6 +297,31 @@ SOUNDS = {
     "nordic_smithing": {
         "trip_hammer": (trip_hammer, 4, True, 0.7), "anvil": (anvil_strike, 1.1, False, 0.6), "pour": (pour, 1.8, False, 0.6),
         "smelter_fire": (fire, 6, True, 0.65),
+    },
+    "nordic_logistics": {
+        "valve": (valve, 1.0, False, 0.6), "order": (order_sent, 0.7, False, 0.35), "tank_clank": (tank_clank, 1.3, False, 0.7),
+    },
+    "nordic_oil": {
+        "pumpjack": (pumpjack, 4, True, 0.6), "drill": (drill, 2, True, 0.6), "petrol_engine": (petrol, 2, True, 0.5),
+        "diesel_engine": (diesel, 2, True, 0.7), "refinery": (refinery, 4, True, 0.45), "chemical_plant": (chemical, 4, True, 0.45),
+    },
+    "nordic_enemies": {
+        "viper_idle": (hiss, 0.8, False, 0.25), "viper_hurt": (hiss, 0.35, False, 0.4),
+        "lynx_idle": (lynx, 0.8, False, 0.4), "lynx_hurt": (lynx_hurt, 0.45, False, 0.55),
+        "draug_idle": (draug, 1.6, False, 0.45), "draug_hurt": (draug_hurt, 0.6, False, 0.6),
+        "barrow_dweller_idle": (dweller, 1.8, False, 0.45), "barrow_dweller_hurt": (dweller_hurt, 0.7, False, 0.6),
+        "nokken_idle": (nokken, 1.5, False, 0.4), "nokken_hurt": (nokken_hurt, 0.6, False, 0.55),
+        "robber_idle": (robber, 0.5, False, 0.3), "robber_hurt": (robber_hurt, 0.4, False, 0.55),
+    },
+}
+
+# Lyd-id-er som bruker samme fil som en annen: et dyr uten egen `_die` eller `_hurt` er stille.
+ALSO = {
+    "nordic_enemies": {
+        **{f"{m}_die": (f"{m}_hurt", [0.7, 0.75]) for m in ("viper", "lynx", "draug", "barrow_dweller", "nokken")},
+        **{f"{m}_{k}": (f"robber_{'idle' if k == 'idle' else 'hurt'}", p)
+           for m, p in (("robber", [0.95, 1.05]), ("archer", [1.05, 1.15]), ("chief", [0.8, 0.85]))
+           for k in ("idle", "hurt", "die") if (m, k) not in (("robber", "idle"), ("robber", "hurt"))},
     },
 }
 
@@ -192,4 +349,6 @@ for mod, sounds in SOUNDS.items():
             write(src / "sounds" / f"{name}.ogg", c.x, loop)
         table[f"{mod}:{name}"] = {"file": name, "volume": volume, **({"loop": True} if loop else {"pitch": [0.95, 1.05]})}
         print(mod, name, (src / "sounds" / f"{name}.ogg").stat().st_size)
+    for name, (file, pitch) in ALSO.get(mod, {}).items():
+        table[f"{mod}:{name}"] = {**table[f"{mod}:{file}"], "pitch": pitch}
     (src / "sounds.json").write_text(json.dumps({"sounds": table}, indent=2) + "\n")

@@ -110,7 +110,7 @@ for _, name in ipairs({ "multiblock_formed", "multiblock_broken" }) do
 end
 
 -- def: id, controller, pattern, key, buffers, groups, hatches ({ block, buffers, mode }), drives, recipes,
--- status(add, s, info), step(def, x, y, z, dt) or nil
+-- status(add, s, info), step(def, x, y, z, dt) or nil, states, fx (the looped sound of each machine state)
 function M.define(def)
     -- the engine refuses key letters the pattern does not use
     local drawn, key = {}, {}
@@ -119,7 +119,7 @@ function M.define(def)
     tnx.register_multiblock({ id = def.id, controller = def.controller, pattern = def.pattern, key = key,
         rotate = true, mirror = false, hatches = def.hatches })
     tnx.register_machine({ id = def.id, block = def.controller, multiblock = def.id, screen = false,
-        buffers = def.buffers, groups = def.groups, drives = def.drives })
+        buffers = def.buffers, groups = def.groups, drives = def.drives, states = def.states, fx = def.fx })
     for _, r in ipairs(def.recipes or {}) do
         r.machine = def.id
         tnx.register_machine_recipe(r)

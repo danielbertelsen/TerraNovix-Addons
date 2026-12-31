@@ -17,7 +17,7 @@ Kobber, sink og bly slipper ut sur gass når malmen smeltes.
 3. **Usunn luft:** lungene slites. Støvmaske eller et tett hus hjelper.
 4. **Giftig luft:** planter står helt stille, dyr tar skade, og du må vekk.
 
-Planter forsvinner aldri. De vokser videre når lufta er ren. Røyken driver med vinden, regn vasker den ned i jorda, og en **skog** tar opp en god del. En **luftmåler** viser tallene der du står.
+Du ser det også: dis i lufta, planter som blir brune, og gulgrønt vann der jorda er sur. Planter forsvinner aldri. De vokser videre når lufta er ren. Røyken driver med vinden, regn vasker den ned i jorda, og en **skog** tar opp en god del. En **luftmåler** viser tallene der du står.
 
 ## Skorstein og filter
 Bygg en skorstein som en søyle inntil maskinen. Jo høyere den er, opp til 32 blokker, jo tynnere spres røyken. Sett et **skorsteinsfilter** et sted i søyla: det tar 80 %. Filteret samler sot, og når det er fullt, slipper det alt igjennom. Tøm det for hånd, eller med en trakt eller et rør. Fire sot blir ett kull.

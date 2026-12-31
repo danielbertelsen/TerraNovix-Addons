@@ -12,6 +12,14 @@ An **intake** takes fluid from the world below it, a **pump** pushes it forward,
 {recipe nordic_logistics:shutoff_valve}
 {recipe nordic_logistics:fluid_outlet}
 
+## Large tank
+Build a hollow box of **tank walls** with one **controller** in one of the sides. The room inside can be 1 to 7 blocks each way, and every block holds 64 m³. Press {key:place} on the controller to choose a size and see where the walls go.
+
+Swap some walls for **tank ports** and connect pipes to them. Liquid goes both in and out through the ports. The tank holds one liquid at a time.
+{recipe nordic_logistics:tank_controller}
+{recipe nordic_logistics:tank_wall}
+{recipe nordic_logistics:tank_port}
+
 ## Gas
 Gas needs its own pipes and tanks, and a **compressor** instead of a pump.
 {recipe nordic_logistics:gas_pipe}

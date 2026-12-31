@@ -13,3 +13,11 @@ Put an **extractor** by a chest or furnace, lay pipe, and put an **inserter** by
 A **sorter** lets only one item through. Press {key:place} on it with the item in your hand, or with an empty hand to clear the filter. The **storage crate** holds 512 of 8 kinds.
 {recipe nordic_logistics:sorter}
 {recipe nordic_logistics:crate}
+
+## Ordering items
+Put an **order terminal** next to the pipe and press {key:place}. It shows everything in the storage crates of the network. Click an item and it comes. If a chest stands next to the terminal, the items go there.
+
+Under **Keep stocked** you choose how many of an item the chest should always hold. The terminal fetches more when there are fewer.
+
+Under **Routes** you choose who gets items first, and what each crate and sorter lets in.
+{recipe nordic_logistics:order_terminal}

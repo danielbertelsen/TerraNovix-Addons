@@ -20,6 +20,7 @@ obj/%.o: \$(SRC)/%.cpp
 obj/%.o: \$(SRC)/%.c
 	@mkdir -p \$(dir \$@); gcc -O1 -I\$(SRC)/lua -c \$< -o \$@
 MK
+python3 "$CORE/tools/versjon.py" --skriv > /dev/null  # version.gen.h and api_version.gen.h
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
 g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/logistics_test.cpp" "$LIB/libtnx.a" -o "$LIB/logistics_test" -lpthread
 "$LIB/logistics_test" "$CORE" "$REPO"

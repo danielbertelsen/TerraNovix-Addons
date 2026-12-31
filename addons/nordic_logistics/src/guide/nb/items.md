@@ -13,3 +13,11 @@ Sett en **uttrekker** ved en kiste eller ovn, legg rør, og sett en **innsetter*
 En **sorterer** slipper bare gjennom én vare. Trykk {key:place} på den med varen i hånden, eller med tom hånd for å fjerne filteret. **Lagerkassa** rommer 512 i 8 slag.
 {recipe nordic_logistics:sorter}
 {recipe nordic_logistics:crate}
+
+## Bestille varer
+Sett en **bestillingsterminal** inntil røret og trykk {key:place}. Den viser alt som ligger i lagerkassene i nettet. Klikk på en vare, så kommer den. Står en kiste inntil terminalen, legges varene der.
+
+Under **Hold fylt** velger du hvor mange av en vare som alltid skal ligge i kista. Terminalen henter mer når det blir færre.
+
+Under **Ruter** velger du hvem som får varene først, og hva hver kasse og sorterer slipper inn.
+{recipe nordic_logistics:order_terminal}

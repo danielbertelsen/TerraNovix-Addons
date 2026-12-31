@@ -1,5 +1,8 @@
 # Nordic Enemies
 
+## 0.5.2
+- Støvet når troll blir til stein og når steiner treffer, har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
+
 ## 0.5.1
 - Jerven og gaupa jager også haren i vinterpels (punkt 837).
 

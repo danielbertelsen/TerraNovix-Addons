@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.6.3
+- Skummet bak båtene har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
+
 ## 0.6.2 (punkt 833)
 - **Penere skum bak båtene:** flate, hvite flekker i vannflata som sprer seg og blir borte, i stedet for røykskyer litt under vann.
 - **Båt på rute stopper helt framme** også når en annen båt ligger tett forbi plassen.

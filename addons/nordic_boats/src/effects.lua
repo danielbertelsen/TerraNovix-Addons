@@ -5,7 +5,7 @@ local BOATS = 40 -- en addon har 128 effekter (core 819): to per båt her, og li
 local shown = {} -- båt -> true
 local count = 0
 -- Skummet: flate, hvite flekker som sprer seg bortover vannflata, synker litt og blir borte (baugen har kjørt fra dem).
-tnx.register_particle({ id = M .. "wake", amount = 8, lifetime = 1.6, speed = 0.45, spread = 90, gravity = -0.15, size = 0.22, grow = 2.4,
+tnx.register_particle({ id = M .. "wake", amount = 8, lifetime = 1.6, speed = 0.45, spread = 90, gravity = -0.15, size = 0.4, grow = 2.4,
   alpha = 0.7, area = 0.5, drag = 0.8, color = "#ffffff", end_color = "#d8ecf7" })
 
 function E.show(id, t, v, g, kind)

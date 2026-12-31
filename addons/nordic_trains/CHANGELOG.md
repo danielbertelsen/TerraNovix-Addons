@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.13.2
+- Eksosen har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
+
 ## 0.13.1 (krever API 1.271, punkt 849)
 - **Lasten veier det tingene veier:** en gjenstand med egen vekt teller med den. En vanlig ting er fortsatt 5 kg.
 

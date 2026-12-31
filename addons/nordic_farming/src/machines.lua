@@ -12,10 +12,10 @@ local ANY = {
   ["#nordic_farming:compostable"] = { icon = "nordic_farming:turnip", text = "machine.any_plant" },
 }
 local FX = {
-  quern = { effect = "dust", amount = 2, rate = 1.5, size = 0.12, color = "#f0e8d0", offset = { y = 0.6 } },
+  quern = { effect = "dust", amount = 2, rate = 1.5, size = 0.3, color = "#f0e8d0", offset = { y = 0.6 } },
   kitchen = { effect = "smoke_thin", rate = 2, color = "#e8e8e8", end_color = "#ffffff", light = { color = "#ffaa55", energy = 0.8, range = 5, flicker = 0.4 } },
   smokehouse = { effect = "smoke", rate = 2 },
-  composter = { effect = "dust", amount = 1, rate = 0.5, size = 0.1, color = "#6a5a32", offset = { y = 0.6 } },
+  composter = { effect = "dust", amount = 1, rate = 0.5, size = 0.3, color = "#6a5a32", offset = { y = 0.6 } },
 }
 local by_id = {}
 

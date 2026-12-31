@@ -138,7 +138,7 @@ local function dawn(players, mobs)
     if NIGHT_ONLY[m.id] then
       local air = tnx.climate.at(m.x, m.y + 1, m.z)
       if air and not air.sheltered and not air.underground then
-        tnx.fx.play({ x = m.x, y = m.y + 1.5, z = m.z }, { effect = "dust", amount = 30, size = 0.3, color = "#8a8a84" })
+        tnx.fx.play({ x = m.x, y = m.y + 1.5, z = m.z }, { effect = "dust", amount = 30, size = 0.7, color = "#8a8a84" })
         if TROLLS[m.id] then tnx.items.drop("base:pebble", math.random(3, 6), m.x, m.y + 0.5, m.z) end
         tnx.mobs.remove(m.uid)
       end

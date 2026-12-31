@@ -10,4 +10,4 @@ Cold, heat, thirst, sleep and varied food.
 - [Heat and sleep](heat)
 - [Food and bandages](food)
 
-Cold, heatstroke, thirst and varied food can each be turned off per world.
+Cold, heatstroke, thirst, varied food and smoke can each be turned off per world.

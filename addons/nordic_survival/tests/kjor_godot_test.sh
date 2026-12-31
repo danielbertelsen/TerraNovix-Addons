@@ -13,7 +13,7 @@ mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_survival"
 cp -r "$HERE/probe" "$MODS/survival_probe"
 RUN=("$GODOT" --headless)
-EXTRA=(${BARE_MAT:+--bare-mat})
+EXTRA=(${BARE_MAT:+--bare-mat} ${BARE_ROYK:+--bare-royk})
 if [ -n "${2:-}" ]; then
   mkdir -p "$2"
   RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver vulkan)

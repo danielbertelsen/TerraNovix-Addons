@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:15:21Z",
+  "generated": "2026-12-31T21:15:43Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -186,9 +186,9 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.5.0",
-      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, lanterns, beds and banners in 16 colours, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
-      "api": "1.196",
+      "version": "0.6.0",
+      "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, lanterns, glowing glass in 16 colours, light panels, paper lamps, beds and banners in 16 colours, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
+      "api": "1.243",
       "requires": [],
       "depends": [],
       "optional_depends": [
@@ -201,10 +201,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 104037,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.5.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.5.0/nordic_building_blocks-0.5.0.zip",
-      "sha256": "38210bee6c7dcc3dee9f932ffec278cb36326c04afee6d53d8b76a78f28f4794",
+      "size": 106621,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.6.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.6.0/nordic_building_blocks-0.6.0.zip",
+      "sha256": "a5b04530dad7aaa9e97456afb7af6f60e9063834a6e7e34dd941154e40770cd0",
       "validated_api": "1.277",
       "versions": [
         "0.1.9",
@@ -216,7 +216,8 @@
         "0.4.3",
         "0.4.4",
         "0.4.5",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {

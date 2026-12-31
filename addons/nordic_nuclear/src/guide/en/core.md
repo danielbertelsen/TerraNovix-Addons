@@ -5,6 +5,8 @@ order: 20
 ---
 The shell has room for 3 × 2 × 3 to 7 × 6 × 7 blocks. What stands there is up to you.
 
+This is the core of the graphite reactor. [The water reactor](water) is built the same way, without graphite.
+
 - **Fuel column:** 40 kW with a rod in it. 15 kW more for each graphite moderator beside it and 5 kW for each fuel column, at most 100 kW. Only the four sides count, not above and below.
 - **Graphite moderator:** slows the neutrons, so the fuel gives more.
 - **Control rod:** one holds five fuel columns. With too few the reactor cannot be stopped completely. The window tells you.

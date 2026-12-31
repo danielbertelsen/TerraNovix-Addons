@@ -20,11 +20,6 @@
       "volume": 0.45,
       "loop": true
     },
-    "nordic_biomes:ambient_wind": {
-      "file": "wind.ogg",
-      "volume": 0.4,
-      "loop": true
-    },
     "nordic_biomes:ambient_cave": {
       "file": "cave.ogg",
       "volume": 0.5,

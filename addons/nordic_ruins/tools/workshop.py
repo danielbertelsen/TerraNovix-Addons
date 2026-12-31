@@ -2,7 +2,7 @@
 
   python3 tools/workshop.py <folder>    writes every building as <folder>/nordic_ruins/<id>.json
 
-Put the folder in Documents/TerraNovix/Strukturer, open a building in the workshop (with Nordic Building Blocks and Nordic Depths on),
+Put the folder in Documents/TerraNovix/Strukturer, open a building in the workshop (with Nordic Building Blocks on),
 change it and export it under the same name. The exported file goes in edited/<id>.json here, and build.py uses it from then on: the
 loot, the blocks to use without the other addons, and what the building leaves alone in the land are kept from the drawn one."""
 import copy

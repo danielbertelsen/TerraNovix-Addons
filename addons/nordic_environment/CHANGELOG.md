@@ -1,5 +1,9 @@
 # Nordic Environment: endringer
 
+## 0.2.0 (punkt 854, krever core med `pollution_look`)
+- **Forurensingen synes:** dis fra første trinn (gråbrun av sot, gulaktig av sur gass), gress og løv som brunes fra andre trinn, og grumsete gulgrønt vann der bakken er sur. Alt blir som før når lufta og bakken er rene igjen.
+- Slås av med innstillingen «Forurensing synes» under Avansert.
+
 ## 0.1.0 (punkt 854, krever core med `pollution`)
 Første versjon.
 - **Sot og sur gass** fra ovner, bål, kjeler, smelteverk, oljemotorer, raffineri og kjemianlegg. Det driver med vinden, vaskes ned av regn, tas opp av skog og forsvinner av seg selv.

@@ -221,7 +221,7 @@ def rails(cx, cz):
 
 
 MODS = ["base", "nordic_animals", "nordic_biomes", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nordic_ores", "nordic_smithing", "nordic_machines",
-        "nordic_logistics", "nordic_circuits", "nordic_power", "nordic_farming", "nordic_boats", "nordic_minecarts", "nordic_recipes", "nordic_trains", "nordic_depths", "bench_hook", "film_hook"]
+        "nordic_logistics", "nordic_circuits", "nordic_power", "nordic_farming", "nordic_boats", "nordic_rails", "nordic_recipes", "nordic_ruins", "bench_hook", "film_hook"]
 AT = {"ores": (-120, 130), "smithy": (-80, 130), "machines": (-40, 130), "logistics": (0, 130), "circuits": (38, 130), "power": (90, 130),
       "farm": (-70, 190), "harbor": (0, 195), "rails": (75, 190)}
 

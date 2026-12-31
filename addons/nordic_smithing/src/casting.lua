@@ -181,7 +181,7 @@ function C.pour(x, y, z, turn)
     save()
     stream(basin.faucet, metal, true)
     show_basin(x, y - 1, z)
-    tnx.play_sound("base:lava_bubble", x + 0.5, y + 0.5, z + 0.5, 0.5, 1.4)
+    tnx.play_sound("nordic_smithing:pour", x + 0.5, y + 0.5, z + 0.5, 0.7, 1.0)
     smelter.gate(c.x, c.y, c.z)
     return "pouring"
 end

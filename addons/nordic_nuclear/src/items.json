@@ -8,6 +8,20 @@
       "stack": 16
     },
     {
+      "id": "nordic_nuclear:enriched_uranium",
+      "color": "#80c454",
+      "texture": "nordic_nuclear:enriched_uranium",
+      "category": "nordic_nuclear:nuclear",
+      "stack": 64
+    },
+    {
+      "id": "nordic_nuclear:enriched_fuel_rod",
+      "color": "#7cc85c",
+      "texture": "nordic_nuclear:enriched_fuel_rod",
+      "category": "nordic_nuclear:nuclear",
+      "stack": 16
+    },
+    {
       "id": "nordic_nuclear:spent_fuel_rod",
       "color": "#5c4e3c",
       "texture": "nordic_nuclear:spent_fuel_rod",

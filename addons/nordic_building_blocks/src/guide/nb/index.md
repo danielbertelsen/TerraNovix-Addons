@@ -21,4 +21,6 @@ Sett dem inntil 4 blokker fra arbeidsbenken.
 - Senger (3 ull i samme farge og 3 planker) virker som vanlige senger.
 - Et banner står på stang, eller henger på veggen når du gjør det om til veggbanner.
 - Lykta lages av jern og fakkel, og den hengende av en kjetting og en lykt.
+- Lysende glass, lyspaneler og papirlamper lyser uten strøm. Lag glasset av farget glass og en fakkel.
+{recipe nordic_building_blocks:light_panel_warm}
 - Karmvinduer vender etter hvor du står. En kvist gir sprosser, en halvblokk gir vannbrett.

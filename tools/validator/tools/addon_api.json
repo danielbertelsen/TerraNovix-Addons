@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 276
+  "minor": 277
  },
  "functions": {
   "register_animation": {
@@ -3921,6 +3921,7 @@
   "npc_yaw",
   "player_effect_modifiers",
   "pollution",
+  "pollution_look",
   "recipe_locks",
   "road_tag",
   "signal_faces",

@@ -2503,6 +2503,397 @@
         "item": "nordic_building_blocks:hanging_lantern",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_red",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_red",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_red",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_orange",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_orange",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_orange",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_yellow",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_yellow",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_yellow",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_lime",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_lime",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_lime",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_green",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_green",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_green",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_cyan",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_cyan",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_cyan",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_light_blue",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_light_blue",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_light_blue",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_blue",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_blue",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_blue",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_purple",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_purple",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_purple",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_magenta",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_magenta",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_magenta",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_pink",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_pink",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_pink",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_brown",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_brown",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_brown",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_black",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_black",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_black",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_gray",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_gray",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_gray",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_light_gray",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_light_gray",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_light_gray",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:lamp_glass_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:glass_white",
+          "count": 4
+        },
+        {
+          "item": "base:torch",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:lamp_glass_white",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:light_panel_warm",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "GGG",
+        "ITI"
+      ],
+      "key": {
+        "G": "base:glass",
+        "I": "base:iron_ingot",
+        "T": "base:torch"
+      },
+      "result": {
+        "item": "nordic_building_blocks:light_panel_warm",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_building_blocks:light_panel_white",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:light_panel_warm",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:light_panel_white",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:light_panel_warm_back",
+      "_gen": 1,
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:light_panel_white",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:light_panel_warm",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:paper_lamp",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "WTW",
+        "PPP"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "W": "base:wool",
+        "T": "base:torch"
+      },
+      "result": {
+        "item": "nordic_building_blocks:paper_lamp",
+        "count": 2
+      }
     }
   ]
 }

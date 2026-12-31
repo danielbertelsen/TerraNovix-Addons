@@ -179,7 +179,8 @@ end
 local ACTIONS = {
     order = function(player, s, key)
         local n, why = orders.order(s, select(2, network.stock(network.scan(s, true)))[key], s.amount)
-        if n == 0 then say(player, "wait_" .. (WAIT[why] and why or "other")) end
+        if n == 0 then say(player, "wait_" .. (WAIT[why] and why or "other"))
+        else tnx.play_sound("nordic_logistics:order", s.x + 0.5, s.y + 0.5, s.z + 0.5) end
     end,
     active = function(_, _, id) tnx.transport.cancel_order(tonumber(id)) end,
     take = function(player, s, key)

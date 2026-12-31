@@ -8,8 +8,12 @@ M.BAD_WATER = 60                 -- sour gas in the ground from here: the water 
 
 -- Plants and new animals: slower from the second level, nothing at the fourth. Nothing that grows is taken away.
 local range = { from = M.LEVELS[2], stop = M.LEVELS[4] }
-tnx.register_pollutant({ id = M.SOOT, air_minutes = 10, ground_minutes = 20, growth = range, spawn = range })
-tnx.register_pollutant({ id = M.SOUR, air_minutes = 10, ground_minutes = 40, growth = range, spawn = range })
+-- What it looks like: a little haze from the first level, plants from the second, and the water where it is bad.
+local function look(from, color) return { from = from, full = M.LEVELS[4], color = color } end
+tnx.register_pollutant({ id = M.SOOT, air_minutes = 10, ground_minutes = 20, growth = range, spawn = range,
+  look = { haze = look(M.LEVELS[1], "#6a6258"), plants = look(M.LEVELS[2], "#7d6038") } })
+tnx.register_pollutant({ id = M.SOUR, air_minutes = 10, ground_minutes = 40, growth = range, spawn = range,
+  look = { haze = look(M.LEVELS[1], "#8c8a50"), plants = look(M.LEVELS[2], "#9a8238"), water = look(M.BAD_WATER, "#7f8a2c") } })
 M.kinds = { M.SOOT, M.SOUR }
 if tnx.mods.is_loaded("nordic_nuclear") then
   -- The gas of a meltdown in a hall leaks out through doors and holes, and drifts with the wind. 1 unit is 1 unit of radiation an hour.

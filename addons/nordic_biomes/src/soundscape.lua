@@ -6,16 +6,15 @@ local EVERY, TIMER, FADE = 2, B .. "soundscape", 4
 local DAY = {
   [B .. "pine_heath"] = "forest", [B .. "bilberry_spruce_forest"] = "forest", [B .. "birch_hillside"] = "forest",
   [B .. "oak_grove"] = "forest", [B .. "hay_meadow"] = "meadow", [B .. "hill_pasture"] = "meadow",
-  [B .. "bog"] = "bog", [B .. "highlands"] = "wind", [B .. "mountain_plateau"] = "wind", [B .. "vidda"] = "wind",
+  [B .. "bog"] = "bog",
 }
 
 local function pick(c)
   if not c then return nil end
   if c.underground and c.sheltered then return "cave" end
   local kind = DAY[c.biome]
-  -- Regn og snø har sine egne lyder i værsystemet.
-  if not kind or (c.precipitation or "") ~= "" then return nil end
-  if kind == "wind" or c.season == "winter" then return "wind" end
+  -- Regn, snø og vind har sine egne lyder i værsystemet, så fjellet, vidda og vinteren er stille her.
+  if not kind or (c.precipitation or "") ~= "" or c.season == "winter" then return nil end
   if c.hour < 5 or c.hour >= 21 then return "night" end
   return kind
 end

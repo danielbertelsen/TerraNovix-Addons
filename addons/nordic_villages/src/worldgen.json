@@ -446,6 +446,7 @@
           "max_cut": 3,
           "max_fill": 3,
           "margin": 1,
+          "blend": 6,
           "fill": "base:dirt",
           "surface": "base:grass",
           "water": false

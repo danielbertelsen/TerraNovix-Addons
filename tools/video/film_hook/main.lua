@@ -21,7 +21,7 @@ tnx.on("command", function(e)
       local a = (half + i / 10) * math.pi
       points[#points + 1] = { x = cx + 0.5 + 17 * math.cos(a), y = y + 0.1, z = cz + 0.5 + 14 * math.sin(a) }
     end
-    local r = tnx.curves.create("film_hook:rail" .. half, { profile = "nordic_minecarts:rail", path = true, points = points })
+    local r = tnx.curves.create("film_hook:rail" .. half, { profile = "nordic_rails:rail", path = true, points = points })
     print("FILM_RAIL " .. tostring(r.ok) .. " " .. tostring(r.reason))
   end
 end)
@@ -30,7 +30,7 @@ end)
 tnx.on("command", function(e)
   if e.name ~= "film_clear_track" then return end
   local seen, gone = {}, {}
-  for _, c in ipairs(tnx.curves.list("nordic_trains")) do seen[type(c) == "table" and c.id or c] = true end
+  for _, id in ipairs(tnx.curves.list("nordic_rails")) do seen[id] = tnx.curves.get(id).profile == "nordic_rails:track" or nil end
   for id in pairs(seen) do
     local g = tnx.curves.get(id)
     local a, b = tnx.curves.at(id, 0), tnx.curves.at(id, g.length)

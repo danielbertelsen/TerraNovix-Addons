@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:26:04Z",
+  "generated": "2026-12-31T21:46:43Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -976,7 +976,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.20.0",
+      "version": "0.20.1",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench, and cast cobalt, titanium and tungsten tools with Nordic Ores. Press plates, rods and wire with the trip hammer (Nordic Machines). With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
       "api": "1.271",
       "requires": [
@@ -997,10 +997,10 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 443881,
-      "url": "releases/nordic_smithing/nordic_smithing-0.20.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.20.0/nordic_smithing-0.20.0.zip",
-      "sha256": "e635ed5a8d0de71d68e878423e4723547092bd4869d9e53c6c00e6d2064120b4",
+      "size": 443963,
+      "url": "releases/nordic_smithing/nordic_smithing-0.20.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.20.1/nordic_smithing-0.20.1.zip",
+      "sha256": "5f0ad507fe9a66bea04b1e329c73d73897105084b61709c105ec1a31ab55c1b7",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
@@ -1029,7 +1029,8 @@
         "0.17.0",
         "0.18.0",
         "0.19.0",
-        "0.20.0"
+        "0.20.0",
+        "0.20.1"
       ]
     },
     {

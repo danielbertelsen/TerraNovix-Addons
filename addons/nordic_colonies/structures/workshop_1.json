@@ -1,0 +1,152 @@
+{
+  "structures": [
+    {
+      "id": "workshop_1",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:spruce_log",
+        "F": "nordic_villages:shelf",
+        "G": "base:chest",
+        "H": "nordic_building_blocks:stonecutter_bench",
+        "I": "base:crafting_table",
+        "J": "nordic_villages:table",
+        "K": "base:oak_planks",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_villages:window_rw",
+        "O": "nordic_building_blocks:candle",
+        "P": "nordic_villages:window_re",
+        "Q": "base:oak_planks_slab",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "base:spruce_planks_stair_s",
+        "U": "nordic_villages:turf_stair_s",
+        "V": "base:spruce_planks_stair",
+        "W": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "         ",
+          " AAAAAAA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " ABBBBBA ",
+          " AAAAAAA ",
+          " CCDDDCC ",
+          "   DDD   "
+        ],
+        [
+          "         ",
+          " EEEEEEE ",
+          " EFG.H.E ",
+          " EI...JE ",
+          " EK....E ",
+          " E.....E ",
+          " EEELEEE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "         ",
+          " EMEEEME ",
+          " E.....E ",
+          " N....OP ",
+          " EQ....E ",
+          " E.....E ",
+          " ERESERE ",
+          " ....... ",
+          "         "
+        ],
+        [
+          "TUUUUUUUT",
+          " EEEEEEE ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " EEEEEEE ",
+          "VWWWWWWWV",
+          "         "
+        ],
+        [
+          "         ",
+          "TUUUUUUUT",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          " E.....E ",
+          "VWWWWWWWV",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "TUUUUUUUT",
+          " E.....E ",
+          " E.....E ",
+          "VWWWWWWWV",
+          "         ",
+          "         ",
+          "         "
+        ],
+        [
+          "         ",
+          "         ",
+          "         ",
+          "TUUUUUUUT",
+          "VWWWWWWWV",
+          "         ",
+          "         ",
+          "         ",
+          "         "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "workshop"
+        },
+        {
+          "type": "work",
+          "at": [
+            4,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "carpenter"
+        }
+      ]
+    }
+  ]
+}

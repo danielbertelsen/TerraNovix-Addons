@@ -16,7 +16,8 @@ end
 -- What they eat, how much it fills and what is left of it (the empty bucket): these, the food of Nordic Farming, and what
 -- other addons put in the register nordic_colonies:food. Item -> { food, leftover }.
 local FOOD = { ["base:bread"] = { food = 45 }, ["base:cooked_meat"] = { food = 60 }, ["base:apple"] = { food = 25 }, ["base:berries"] = { food = 20 },
-  ["base:milk_bucket"] = { food = 25, leftover = "base:bucket" }, ["base:raw_meat"] = { food = 15 } }
+  ["base:milk_bucket"] = { food = 25, leftover = "base:bucket" }, ["base:raw_meat"] = { food = 15 },
+  [P .. "cooked_fish"] = { food = 45 }, [P .. "raw_fish"] = { food = 15 } }
 local FILLS, LEAST = 7.5, 15 -- from the hunger food stills for a player to ours, as above: bread 6 -> 45, raw meat 2 -> 15
 function N.food()
   local out = {}

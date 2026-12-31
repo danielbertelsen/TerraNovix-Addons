@@ -20,6 +20,10 @@ If something is missing, it is listed in the **Buildings** tab of the town hall.
 - **Forester's hut**: fells trees nearby.
 - **Farm**: harvests and sows wheat and the crops of Nordic Farming. Put seeds or roots in a chest the first time. The farmer sows a mix of what lies in the chests.
 - **Kitchen**: cooks make food of what lies in the chests, such as bread from wheat and cooked meat.
+- **Workshop**: a carpenter makes what the builder lacks, such as planks, stairs and windows. Put logs and stone in the chests.
+- **Smithy**: a smith melts ore and glass, and makes iron tools you can take.
+- **Barn**: cow, sheep and chicken in a pen. The herder needs wheat, and buckets for milk.
+- **Fisher's hut**: fish all year. Must stand at most 16 blocks from water.
 - **Mine**: digs a tunnel from the bottom of the shaft.
 - **Watchtower**: [guards](raids).
 

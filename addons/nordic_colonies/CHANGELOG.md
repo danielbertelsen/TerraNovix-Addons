@@ -1,5 +1,13 @@
 # Endringer
 
+## 0.12.0
+Fire nye bygg i tre nivåer, med arbeid til like mange som nivået (punkt 858):
+- **Verksted og snekker:** lager det byggmesteren mangler av det som ligger i kistene, også i flere steg (tømmer til planker til trapper).
+- **Smie og smed:** smelter glass og annet byggmesteren mangler, gjør malm til barrer, og holder et sett jernverktøy, en saks og to bøtter på lager.
+- **Fjøs og fjøsrøkter:** en innhegning med ku, sau og høne (3, 5 og 7 dyr). For hvete gir de kjøtt, melk, ull, lær, egg og fjær. Dør et dyr, kommer det et nytt etter fem minutter.
+- **Fiskerhytte og fisker:** må stå ved vann. Gir fisk også om vinteren. Med Nordic Farming er det fiskene derfra, ellers har Colonies sin egen, som kan stekes.
+- **Alle byggene kan nå bygges uten juks:** vindu, torvtak, lykt, bord, tønne og de andre blokkene fra Nordic Villages hadde ingen oppskrift. De lages nå på arbeidsbenken, og det gjør gress og pløyd jord også. Vannet i åkeren kommer av seg selv når gården er ferdig.
+
 ## 0.11.1
 - **Store eksplosjoner graves mye fortere:** addonen hører bare om rådhus, senger, kister og arbeidsplasser, ikke om hver blokk et krater tar (punkt 766).
 

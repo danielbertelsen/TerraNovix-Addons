@@ -1,0 +1,180 @@
+{
+  "structures": [
+    {
+      "id": "workshop_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:oak_planks",
+        "G": "nordic_villages:shelf",
+        "H": "base:chest",
+        "I": "nordic_building_blocks:stonecutter_bench",
+        "J": "base:crafting_table",
+        "K": "nordic_villages:table",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_building_blocks:candle",
+        "O": "nordic_villages:window_rw",
+        "P": "base:oak_planks_slab",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "nordic_villages:lantern",
+        "U": "base:birch_planks_stair_s",
+        "V": "nordic_building_blocks:slate_tiles_stair_s",
+        "W": "base:birch_planks_stair",
+        "X": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAAAA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " ABBBBBBBA ",
+          " AAAAAAAAA ",
+          " CCCDDDCCC ",
+          "    DDD    "
+        ],
+        [
+          "           ",
+          " EFFFFFFFE ",
+          " FG.H.I..F ",
+          " FJ.....KF ",
+          " FF......F ",
+          " F......KF ",
+          " FB......F ",
+          " F.......F ",
+          " EFFFLFFFE ",
+          " ......... ",
+          "           "
+        ],
+        [
+          "           ",
+          " EFMFFFMFE ",
+          " F.......F ",
+          " F......NF ",
+          " OP......Q ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFRFSFRFE ",
+          " ...T..... ",
+          "           "
+        ],
+        [
+          "UVVVVVVVVVU",
+          " EFFFFFFFE ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " EFFFFFFFE ",
+          "WXXXXXXXXXW",
+          "           "
+        ],
+        [
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "WXXXXXXXXXW",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          " F.......F ",
+          "WXXXXXXXXXW",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          " F.......F ",
+          " F.......F ",
+          "WXXXXXXXXXW",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "UVVVVVVVVVU",
+          "WXXXXXXXXXW",
+          "           ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        5,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            5,
+            1,
+            9
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            5,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "workshop"
+        },
+        {
+          "type": "work",
+          "at": [
+            5,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "carpenter"
+        }
+      ]
+    }
+  ]
+}

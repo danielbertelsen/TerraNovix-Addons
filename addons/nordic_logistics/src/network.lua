@@ -14,6 +14,20 @@ function M.scan(pos, upstream)
     return found
 end
 
+-- Whether a machine at x, y, z stands next to a pipe that can send to pos.
+function M.neighbours(pos)
+    local pipes = {}
+    for _, n in ipairs(tnx.grid.members(pos.x, pos.y, pos.z, { reach = "upstream", max = 16384 })) do
+        if n.resource == "tnx:items" then pipes[n.x .. "," .. n.y .. "," .. n.z] = true end
+    end
+    return function(x, y, z)
+        for _, d in ipairs(M.DIRS) do
+            if pipes[(x + d[1]) .. "," .. (y + d[2]) .. "," .. (z + d[3])] then return true end
+        end
+        return false
+    end
+end
+
 -- What the storages hold that is free to order: { { key, item, data, count, from = { { x, y, z, n } } } }, by item id.
 -- An inserter is left out: what it holds is on its way into a chest.
 function M.stock(nodes)

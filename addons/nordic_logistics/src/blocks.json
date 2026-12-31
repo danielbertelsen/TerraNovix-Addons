@@ -15,7 +15,8 @@
         "to": [
           "self",
           "grid",
-          "nordic_logistics:order_terminal"
+          "nordic_logistics:order_terminal",
+          "nordic_logistics:crafting_bench"
         ],
         "post": [
           0.3,
@@ -473,6 +474,22 @@
       "textures": {
         "side": "nordic_logistics:order_terminal_side",
         "all": "nordic_logistics:order_terminal"
+      }
+    },
+    {
+      "id": "nordic_logistics:crafting_bench",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#5a4a38",
+      "shape": "cube",
+      "interact": "mod",
+      "textures": {
+        "top": "nordic_logistics:crafting_bench_top",
+        "bottom": "nordic_logistics:order_terminal",
+        "all": "nordic_logistics:crafting_bench"
       }
     },
     {

@@ -1,5 +1,13 @@
 # Nordic Logistics: endringer
 
+## 0.11.0 (punkt 875)
+- **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Fanen **Lag** i terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
+- **Alt reiser synlig gjennom rørene:** ingredienser, mellomledd og ferdig vare går fra lager til benk til benk til terminal. Vanlige bestillinger og «Hold fylt» reiser på samme måte nå, så de kommer ikke lenger med en gang.
+- **Ovner og maskiner på veien:** en benk inntil en ovn eller en maskin lærer det den lager, legger inn råvarene og tar ut det ferdige.
+- **Hold fylt** kan lage varene når de ikke finnes på lager.
+- Stoppes en jobb eller brytes en benk, går tingene tilbake til lageret eller til spilleren.
+- Plassholderteksturer på benken.
+
 ## 0.10.0 (punkt 807, krever API 1.279)
 - **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
 - **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.

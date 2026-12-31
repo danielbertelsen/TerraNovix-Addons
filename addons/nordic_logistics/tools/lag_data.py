@@ -18,7 +18,7 @@ DRAWER = {"shape": "cube", "rotates": True, "interact": "mod", "front_hit": True
 # id, extra fields, name en, name nb, colour for the placeholder texture
 BLOCKS = [
     # Glass pipe: see-through (transparent = blend, the texture has alpha) so what goes through can be shown inside.
-    ("vacuum_pipe", {"shape": "boxes", "transparent": "blend", "connects": {**PIPE, "to": ["self", "grid", f"{MOD}:order_terminal"]}, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#cfe6f2"),
+    ("vacuum_pipe", {"shape": "boxes", "transparent": "blend", "connects": {**PIPE, "to": ["self", "grid", f"{MOD}:order_terminal", f"{MOD}:crafting_bench"]}, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#cfe6f2"),
     ("extractor", {"shape": "cube", "textures": {"all": f"{MOD}:extractor"}}, "Extractor", "Uttrekker", "#c07a30"),
     ("inserter", {"shape": "cube", "textures": {"all": f"{MOD}:inserter"}}, "Inserter", "Innsetter", "#3a8a5a"),
     ("sorter", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:sorter_front", "all": f"{MOD}:sorter"}}, "Sorter", "Sorterer", "#6a5ab0"),
@@ -46,6 +46,7 @@ BLOCKS = [
     ("belt_junction", {"shape": "cube", "textures": {"all": f"{MOD}:belt_junction"}}, "Belt Junction", "Bånd-knutepunkt", "#505a66"),
     # Step 5: orders over the network (orders.lua, terminal.lua). interact = mod: the click opens our own window.
     ("order_terminal", {"shape": "cube", "interact": "mod", "textures": {"side": f"{MOD}:order_terminal_side", "all": f"{MOD}:order_terminal"}}, "Order Terminal", "Bestillingsterminal", "#2f4858"),
+    ("crafting_bench", {"shape": "cube", "interact": "mod", "textures": {"top": f"{MOD}:crafting_bench_top", "bottom": f"{MOD}:order_terminal", "all": f"{MOD}:crafting_bench"}}, "Crafting Bench", "Håndverksbenk", "#5a4a38"),
     # The big tank (big_tank.lua): walls, ports for pipes and the controller with the gauge.
     ("tank_wall", {"shape": "cube", "textures": {"all": f"{MOD}:tank_wall"}}, "Tank Wall", "Tankvegg", "#8d979f"),
     ("tank_port", {"shape": "cube", "textures": {"all": f"{MOD}:tank_port"}}, "Tank Port", "Tankport", "#4f86a8"),
@@ -91,6 +92,7 @@ RECIPES = [
     ("gas_tank", 1, [r("nordic_machines:plate_iron", 8)]),
     ("belt_junction", 1, [r("nordic_machines:plate_iron", 3), r("nordic_machines:gear_iron")]),
     ("order_terminal", 1, [r("nordic_machines:circuit_board_t1"), r("nordic_machines:plate_iron", 4), r("nordic_machines:pipe_segment", 2), r("base:chest")]),
+    ("crafting_bench", 1, [r("nordic_machines:circuit_board_t1"), r("nordic_machines:plate_iron", 2), r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron", 2), r("base:chest")]),
     ("tank_wall", 4, [r("nordic_machines:plate_iron", 4)]),
     ("tank_port", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment", 2)]),
     ("tank_controller", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment"), r("nordic_machines:gear_iron"), r("base:glass")]),
@@ -148,6 +150,31 @@ LANG = {
         f"{MOD}.terminal.filter_full": "The filter is full (24)",
         f"{MOD}.terminal.protected": "This block is protected",
         f"{MOD}.terminal.back": "Back",
+        f"{MOD}.craft.none": "No bench on the network can make anything yet. Put a crafting bench on the pipes and teach it recipes.",
+        f"{MOD}.craft.no_bench": "No bench on the network knows how to make this",
+        f"{MOD}.craft.can_make": "Can be made",
+        f"{MOD}.craft.missing": "Missing",
+        f"{MOD}.craft.from_storage": "From the storage",
+        f"{MOD}.craft.on_the_way": "Made on the way",
+        f"{MOD}.craft.result": "Result",
+        f"{MOD}.craft.plan_ok": "Everything is there. This is what happens:",
+        f"{MOD}.craft.plan_missing": "Something is missing",
+        f"{MOD}.craft.start": "Make {n}",
+        f"{MOD}.craft.fetching": "Fetching ingredients",
+        f"{MOD}.craft.working": "Being made",
+        f"{MOD}.craft.coming": "On its way here",
+        f"{MOD}.craft.waits": "Waiting for ingredients",
+        f"{MOD}.terminal.page_craft": "Craft",
+        f"{MOD}.terminal.craft_help": "Click an item to see what it takes to make it.",
+        f"{MOD}.terminal.jobs": "Being made (click to stop)",
+        f"{MOD}.bench.knows": "Knows {n} of {max} recipes (click to forget)",
+        f"{MOD}.bench.knows_none": "Click a recipe to teach it to the bench. It gets the ingredients through the pipes when you order from a terminal.",
+        f"{MOD}.bench.from": "Recipes from",
+        f"{MOD}.bench.held": "The item you held",
+        f"{MOD}.bench.base": "TerraNovix",
+        f"{MOD}.bench.furnace": "The furnace next to it",
+        f"{MOD}.bench.full": "The bench can know {max} recipes. Click one it knows to forget it.",
+        f"{MOD}.bench.locked": "You have not unlocked this recipe yet",
         f"{MOD}.big_tank.empty": "Empty",
         f"{MOD}.big_tank.amount": "{amount} of {capacity} m³",
         f"{MOD}.big_tank.gauge": "{amount}\n/ {capacity}\nm³",
@@ -216,6 +243,31 @@ LANG = {
         f"{MOD}.terminal.filter_full": "Filteret er fullt (24)",
         f"{MOD}.terminal.protected": "Blokka er beskyttet",
         f"{MOD}.terminal.back": "Tilbake",
+        f"{MOD}.craft.none": "Ingen benk på nettet kan lage noe ennå. Sett en håndverksbenk på rørene og lær den oppskrifter.",
+        f"{MOD}.craft.no_bench": "Ingen benk på nettet kan lage dette",
+        f"{MOD}.craft.can_make": "Kan lages",
+        f"{MOD}.craft.missing": "Mangler",
+        f"{MOD}.craft.from_storage": "Fra lageret",
+        f"{MOD}.craft.on_the_way": "Lages på veien",
+        f"{MOD}.craft.result": "Resultat",
+        f"{MOD}.craft.plan_ok": "Alt er på plass. Dette skjer:",
+        f"{MOD}.craft.plan_missing": "Noe mangler",
+        f"{MOD}.craft.start": "Lag {n}",
+        f"{MOD}.craft.fetching": "Henter ingredienser",
+        f"{MOD}.craft.working": "Lages nå",
+        f"{MOD}.craft.coming": "På vei hit",
+        f"{MOD}.craft.waits": "Venter på ingredienser",
+        f"{MOD}.terminal.page_craft": "Lag",
+        f"{MOD}.terminal.craft_help": "Klikk på en vare for å se hva som trengs.",
+        f"{MOD}.terminal.jobs": "Lages nå (klikk for å stoppe)",
+        f"{MOD}.bench.knows": "Kan {n} av {max} oppskrifter (klikk for å glemme)",
+        f"{MOD}.bench.knows_none": "Klikk på en oppskrift for å lære den bort til benken. Den får ingrediensene gjennom rørene når du bestiller fra en terminal.",
+        f"{MOD}.bench.from": "Oppskrifter fra",
+        f"{MOD}.bench.held": "Varen du holdt",
+        f"{MOD}.bench.base": "TerraNovix",
+        f"{MOD}.bench.furnace": "Ovnen ved siden av",
+        f"{MOD}.bench.full": "Benken kan {max} oppskrifter. Klikk på en den kan for å glemme den.",
+        f"{MOD}.bench.locked": "Du har ikke låst opp denne oppskriften ennå",
         f"{MOD}.big_tank.empty": "Tom",
         f"{MOD}.big_tank.amount": "{amount} av {capacity} m³",
         f"{MOD}.big_tank.gauge": "{amount}\n/ {capacity}\nm³",
@@ -326,6 +378,14 @@ def main():
     def ribs(d, shade): # like a freight container
         for x in range(4, 60, 14): d.rectangle([x, 5, x + 6, 58], fill=shade(-22)), d.line([(x + 7, 5), (x + 7, 58)], fill=shade(25), width=2)
         d.rectangle([0, 0, 63, 5], fill=shade(-40)), d.rectangle([0, 58, 63, 63], fill=shade(-40))
+    def bench_side(d, shade): # drawers under a wooden top
+        d.rectangle([0, 0, 63, 12], fill="#a9793f"), d.line([(0, 13), (63, 13)], fill=shade(-50), width=2)
+        for y in (18, 40): d.rectangle([7, y, 56, y + 17], fill=shade(14), outline=shade(-45), width=2), d.rectangle([26, y + 7, 37, y + 10], fill="#c9ced3")
+    def bench_top(d, shade): # a three by three grid
+        for x in (13, 26, 39):
+            for y in (13, 26, 39): d.rectangle([x, y, x + 11, y + 11], fill=shade(-45), outline=shade(-75))
+    panel("crafting_bench", "#5a4a38", bench_side)
+    panel("crafting_bench_top", "#a9793f", bench_top)
     panel("storage_wall", "#5f7f8c", ribs)
     panel("storage_controller", "#46606b", lambda d, shade: (d.rectangle([5, 3, 58, 60], fill="#171d22", outline=shade(50), width=2)))
     def hub(d, shade):

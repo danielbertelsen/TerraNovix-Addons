@@ -4,7 +4,7 @@
 // a junction splits one belt into two; the block_used handler sets and clears the sorter's filter; water goes from an intake through a
 // pump into a tank but not backwards through a turned pump; a closed shutoff valve stops it; a compressor fills a gas tank;
 // the order terminal fetches from the crates, hands over to a chest and keeps it stocked; the big tank fills and empties by its ports;
-// drawers, barrels and the big storage are in drawers_part.h.
+// drawers, barrels and the big storage are in drawers_part.h, autocrafting in crafting_part.h.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib)
 #include "grid_test_world.h"
@@ -545,6 +545,7 @@ static void test_big_tank() {
 }
 
 #include "drawers_part.h"
+#include "crafting_part.h"
 
 int main(int argc, char **argv) {
 	if (argc < 3) {
@@ -565,6 +566,8 @@ int main(int argc, char **argv) {
 	test_big_tank();
 	test_drawers();
 	test_big_storage();
+	test_crafting();
+	test_crafting_keep();
 	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
 	return failures ? 1 : 0;
 }

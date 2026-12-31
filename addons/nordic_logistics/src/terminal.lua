@@ -1,7 +1,8 @@
--- The window of the order terminal, three pages: order from the network, keep things stocked, and routes (priority and filter of the
+-- The window of the order terminal, four pages: order from the network, have it made (craft_page.lua), keep things stocked, and routes (priority and filter of the
 -- crates, extractors, inserters and sorters in the network, so nobody has to type /nl_filter with coordinates).
 local network = require("network")
 local orders = require("orders")
+local craft = require("craft_page")
 local TEXT = "nordic_logistics.terminal."
 local WINDOW, REACH2, MAX_FILTER = "order_terminal", 36, 24
 local WAIT = { no_stock = true, no_room = true, not_connected = true, unloaded = true, no_capacity = true }
@@ -40,11 +41,11 @@ local function heading(add, text, args) add({ type = "label", text = TEXT .. tex
 
 local function amounts(add, s)
     local options = {}
-    for i, n in ipairs({ "1", "8", "16", "64", "256" }) do options[i] = { id = n, text = n } end
+    for i, n in ipairs({ "1", "2", "4", "8", "10", "16", "32", "64", "100", "256" }) do options[i] = { id = n, text = n } end
     add({ type = "choice", id = "amount", text = TEXT .. "amount", options = options, value = tostring(s.amount), notify = true })
 end
 
-local function stock_list(add, s, id, stock)
+local function stock_list(add, s, id, stock, more)
     local rows = {}
     for _, e in ipairs(stock) do
         if #rows == 120 then break end
@@ -53,6 +54,7 @@ local function stock_list(add, s, id, stock)
             rows[#rows + 1] = { id = row_id(s, "stock", e.key), item = e.item, count = e.count, note = e.data and TEXT .. "own_state" or nil }
         end
     end
+    for _, r in ipairs(more or {}) do rows[#rows + 1] = r end
     if #rows == 0 then return add({ type = "label", text = TEXT .. "empty", color = WARN }) end
     add({ type = "list", id = id, rows = rows, height = 240, search = true, press = true, placeholder = TEXT .. "search" })
 end
@@ -87,7 +89,9 @@ local function keep_page(add, s)
     if #rows > 0 then add({ type = "list", id = "kept", rows = rows, height = 130, press = true }) end
     amounts(add, s)
     if s.held ~= "" then add({ type = "button", id = "keep_held", text = TEXT .. "keep_held" }) end
-    stock_list(add, s, "keep", (network.stock(s.nodes)))
+    local stock, had = network.stock(s.nodes), {}
+    for _, e in ipairs(stock) do had[e.key] = true end
+    stock_list(add, s, "keep", stock, craft.rows(s, { row_id = row_id }, had)) -- what the benches can make can be kept stocked too
 end
 
 local function name_of(block)
@@ -138,7 +142,8 @@ local function routes_page(add, s)
     add({ type = "button", id = "back", text = TEXT .. "back" })
 end
 
-local PAGES = { order = order_page, keep = keep_page, routes = routes_page }
+local HELPERS = { amounts = amounts, heading = heading, row_id = row_id }
+local PAGES = { order = order_page, craft = function(add, s) craft.page(add, s, HELPERS) end, keep = keep_page, routes = routes_page }
 
 local function render(player)
     local s = sessions[player]
@@ -148,7 +153,7 @@ local function render(player)
     s.age = (s.age or 0) + 1
     if not s.nodes or s.age >= 5 then s.nodes, s.age = network.scan(s, s.page ~= "routes"), 0 end
     local tabs = {}
-    for i, id in ipairs({ "order", "keep", "routes" }) do tabs[i] = { id = id, text = TEXT .. "page_" .. id } end
+    for i, id in ipairs({ "order", "craft", "keep", "routes" }) do tabs[i] = { id = id, text = TEXT .. "page_" .. id } end
     local widgets = { { type = "tabs", id = "page", tabs = tabs, value = s.page, notify = true } }
     PAGES[s.page](function(w) widgets[#widgets + 1] = w end, s)
     tnx.ui.open(player, WINDOW, { title = "block.nordic_logistics.order_terminal", width = 520, widgets = widgets })
@@ -203,11 +208,15 @@ local ACTIONS = {
     filter = function(player, s, item) if s.route and not toggle_filter(s.route, item) then say(player, "filter_full") end end,
 }
 
+for id, f in pairs(craft.ACTIONS) do ACTIONS[id] = f end
+
 tnx.on("ui_action", function(e)
     local s = sessions[e.player]
     if not s or e.window ~= WINDOW then return end
     if not can_use(e.player, s) then return close(e.player) end
     if e.button == "back" then s.route, s.nodes = nil, nil
+    elseif e.button == "craft_back" then s.craft = nil
+    elseif e.button == "craft_start" then if s.craft then craft.start(e.player, s) end
     elseif e.button == "keep_held" then ACTIONS.keep(e.player, s, s.held)
     elseif ACTIONS[e.button] and s.ids[e.row] then ACTIONS[e.button](e.player, s, s.ids[e.row]) end
     render(e.player)
@@ -217,7 +226,7 @@ tnx.on("ui_changed", function(e)
     local s = sessions[e.player]
     if not s or e.window ~= WINDOW then return end
     if not can_use(e.player, s) then return close(e.player) end
-    if e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes = e.value, nil, nil
+    if e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes, s.craft = e.value, nil, nil, nil
     elseif e.field == "amount" then s.amount = tonumber(e.value) or 16
     elseif e.field == "priority" and s.route then
         s.route.priority = math.floor(e.value) -- grid.info says the new one only after the next step of the network

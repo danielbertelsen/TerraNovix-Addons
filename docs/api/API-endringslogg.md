@@ -4,6 +4,15 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.280 (2026-12-31, Varer som reiser i rørene, og utregning av mellomledd (punkt 875))
+- **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.
+- **`recipes.plan`**: hva som må lages, i hvilken rekkefølge, for å få et antall av en ting, med alle mellomledd, merkelapper, maskinoppskrifter, låste oppskrifter, det som tas fra lageret, det som mangler og det som blir til overs. Den vet ingenting om rør.
+- **`transport.transfers`** har `travel` og `sent`.
+- **Rettet:** `transport.send` til og fra en luke i en multiblokk flyttet ingenting, fordi reservasjonen lå på luka og ikke på styringen.
+- `S_MOD_UI` kan være `parcels` (varene på vei). En klient som ikke kjenner det, ser bort fra det.
+- Test: `native/bench/parcel_test.cpp`, `native/bench/craft_plan_test.cpp`, `game/tools/test_parcel_view.gd`.
+- Egenskaper: `transport_travel`, `recipe_plan`.
+
 ## 1.279 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
 - **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.
 - **`gather = true`** på et lager: av lagre med lik prioritet får det som alt har slaget, resten av det.
@@ -12,6 +21,7 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **Lagre er kister:** `containers.*`, jobbkøen (NPC-er som henter og leverer) og ruter virker på lagre i et typet nett for gjenstander, med `kind = "storage"`. En node med **`access = "network"`** svarer for alle lagrene i nettet sitt.
 - **`front_hit = true`** i `register_block` og hendelsen **`block_hit`**: et slag på forsiden går til addonen og graver ikke. Sniking graver som vanlig.
 - **`block_used`** har `face`, `u` og `v`: hvor på blokka spilleren klikket.
+- **Rettet:** `inventory.take_slot` synes i `get`, `list` og `held` med en gang. To raske klikk kunne ta samme stabel to ganger.
 - Test: `native/bench/drawers_test.cpp`, `game/tools/test_drawers.gd`.
 - Egenskaper: `grid_drawers`, `block_hit`, `storage_chests`.
 

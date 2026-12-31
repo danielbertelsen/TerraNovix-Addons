@@ -1,5 +1,8 @@
 # Nordic Minecarts
 
+## 0.6.1
+- Vekseldrevet virker også når det står 3 blokker fra sporvekselen, slik guiden sier (punkt 841). Før virket det bare opptil 2.
+
 ## 0.6.0
 - **Signaler styrer sporet** (punkt 776): med Nordic Circuits slår signal drivskinna på og slipper bremseskinna, og når signalet går, går de tilbake.
 - **Vekseldrev:** ny blokk ved en sporveksel. Signal gir avgrening, uten signal rett fram.

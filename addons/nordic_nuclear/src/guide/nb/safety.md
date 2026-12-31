@@ -3,7 +3,7 @@ title: Sikkerhet
 icon: nordic_nuclear:scram_button
 order: 30
 ---
-Normal temperatur er rundt 300 °C. Den stiger når varmen ikke kommer ut: pumpene mister strømmen, vannet tar slutt, eller damptanken er full fordi turbinen står.
+Normal temperatur er rundt 300 °C. Den stiger når varmen ikke kommer ut: pumpene mister strømmen, vannet tar slutt, eller damptanken blir full fordi turbinen står eller bruker mindre damp enn reaktoren lager. Følg med på dampen i vinduet: stiger den jevnt, senker du stavene litt.
 
 - **400 °C:** Skallet blir mørkerødt
 - **500 °C:** Skallet gløder rødt og lyser opp hallen

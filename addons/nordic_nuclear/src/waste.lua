@@ -6,12 +6,15 @@ local DEPTH = 2                      -- blocks of water over a rack before it co
 local MINUTES = 5                    -- per rod, one at a time in each rack
 local ROOM = { [RACK] = 16, [CASK] = 64 }
 local STRENGTH = { [SPENT] = 40, [COOLED] = 4 }  -- units per hour beside it, for each rod
+local LAMPS = 32
 local RANGE, NEAR, MOST = 16, 24, 40  -- the engine has room for 64 sources per addon, and the reactors need some
 
 tnx.register_machine({ id = RACK, block = RACK, screen = false, states = { "dry" },
   buffers = { [SPENT] = { capacity = ROOM[RACK], port = "in" }, [COOLED] = { capacity = ROOM[RACK], port = "out" } },
   -- the model has a material that glows, so it shines up through the water
-  fx = { working = { model = { id = P .. "rack_glow", offset = { y = 1 }, light = { color = "#2f86ff", energy = 4, range = 9, offset = { y = 1.5 } } } } } })
+  fx = { working = { model = { id = P .. "rack_glow", offset = { y = 1 } } } } })
+-- Water holds back far more than its weight says, so a deep pool is safe at the edge and a dry one is not.
+tnx.modify_block("base:water", { shield = .6 })
 tnx.register_machine_recipe({ id = P .. "cool_rod", machine = RACK, time = MINUTES * 60, inputs = { [SPENT] = 1 }, outputs = { [COOLED] = 1 } })
 tnx.register_machine({ id = CASK, block = CASK, screen = false, buffers = { [COOLED] = { capacity = ROOM[CASK], port = "both" } } })
 
@@ -29,20 +32,56 @@ end
 -- key -> { x, y, z, block, strength } of the chests with rods in them, kept with the world
 -- shortcut: only chests; a crate in a Nordic Logistics network holds rods without radiating, it says nothing when its contents change
 local chests = {}
-local active, sessions = {}, {}
+local active, sessions, lamps = {}, {}, {}
+
+-- One light for up to 2 x 2 racks: lights cost frame time and shine through stone, so it is low and short enough to stay in the pool.
+local function shine(cooling)
+  table.sort(cooling, function(a, b) return a.y < b.y or (a.y == b.y and (a.x < b.x or (a.x == b.x and a.z < b.z))) end)
+  local groups, wanted = {}, {}
+  for _, m in ipairs(cooling) do
+    local into
+    for _, g in ipairs(groups) do
+      if g.y == m.y and m.x - g.x < 2 and m.z - g.z < 2 and m.z >= g.z then into = g break end
+    end
+    if not into then
+      into = { x = m.x, y = m.y, z = m.z, sx = 0, sz = 0, n = 0 }
+      groups[#groups + 1] = into
+    end
+    into.sx, into.sz, into.n = into.sx + m.x - into.x, into.sz + m.z - into.z, into.n + 1
+  end
+  for i = 1, math.min(LAMPS, #groups) do
+    local g = groups[i]
+    wanted[key(g)] = { g = g, at = ("%.2f %.2f"):format(g.sx / g.n, g.sz / g.n) }
+  end
+  for k in pairs(lamps) do
+    if not wanted[k] then
+      lamps[k] = nil
+      tnx.fx.remove("pool_" .. k:gsub(",", "_"):gsub("-", "m"))
+    end
+  end
+  for k, w in pairs(wanted) do
+    if lamps[k] ~= w.at then
+      lamps[k] = w.at
+      tnx.fx.set("pool_" .. k:gsub(",", "_"):gsub("-", "m"), w.g.x, w.g.y, w.g.z,
+        { light = { color = "#2f86ff", energy = 4, range = 4.5 }, offset = { x = w.g.sx / w.g.n, y = 1, z = w.g.sz / w.g.n } })
+    end
+  end
+end
 
 local function racks()
-  local found = {}
+  local found, cooling = {}, {}
   for _, m in ipairs(tnx.machines.list(RACK)) do
     if (m.frame or 0) == 0 then
       local wet = depth(m) == DEPTH
       if wet == (m.state == "dry") then tnx.machines.set_state(m.x, m.y, m.z, not wet and "dry" or nil) end
+      if wet and m.state == "working" then cooling[#cooling + 1] = m end
       local b = tnx.machines.info(m.x, m.y, m.z).buffers
       -- the rod that is cooling now lies in neither buffer
       local n = strength(b[SPENT].amount + (m.state == "working" and 1 or 0), b[COOLED].amount)
       if n > 0 then found[key(m)] = { x = m.x, y = m.y, z = m.z, strength = n } end
     end
   end
+  shine(cooling)
   return found
 end
 
@@ -143,7 +182,7 @@ tnx.on("before_machine_remove", function(e)
 end)
 
 tnx.on("world_started", function()
-  chests, active, sessions = tnx.data.get("chests") or {}, {}, {}
+  chests, active, sessions, lamps = tnx.data.get("chests") or {}, {}, {}, {}
   tnx.timers.every(2, "waste")
 end)
 tnx.on("timer", function(e)

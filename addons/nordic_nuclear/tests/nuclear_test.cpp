@@ -93,7 +93,7 @@ struct Rig {
 			BlockType t;
 			t.id = BASE_TERRAIN_BLOCK_NAMES[i];
 			if (t.id == "base:water" || t.id == "base:lava") t.hardness = -1, t.shape = BlockShape::Fluid, t.fluid_level = FLUID_LEVELS;
-			if (t.id == "base:water") t.fluid_type = "tnx:water";
+			if (t.id == "base:water") t.fluid_type = "tnx:water", t.shield = .6f; // as waste.lua makes it
 			registry.add(t);
 			base.push_back(t.id);
 		}
@@ -194,6 +194,7 @@ struct Rig {
 			server->take_messages(cid);
 			while (pool->queued() || pool->running()) std::this_thread::sleep_for(std::chrono::microseconds(50));
 			for (const ModAction &a : mm.take_actions()) {
+				if (has(to_json(a.args), "pool_0_72_0")) lamps.insert(to_json(a.args));
 				if (a.key == "player_damage") hurt += a.args.get_number("amount");
 				if (has(a.key, "nordic_nuclear.")) texts += a.key + " ";
 				if (to_json(a.args).find("nordic_nuclear:geiger") != std::string::npos) clicks++;
@@ -203,7 +204,7 @@ struct Rig {
 		for (const ModLogEntry &l : mm.take_log())
 			if (l.level >= 1 && l.mod == "nordic_nuclear" && said.insert(l.text).second) CHECK_MSG(false, l.text);
 	}
-	std::set<std::string> said;
+	std::set<std::string> said, lamps;
 	void seconds(double s) { step(int(s / TICK_DT + 0.5)); }
 	std::string run(const std::string &code) {
 		publish();
@@ -530,7 +531,8 @@ static void test_waste() {
 	r.seconds(5);
 	const double wet = level(76.5);
 	std::printf("  16 brukte staver, målt på kanten: tørt %.0f, under vann %.0f per time\n", dry, wet);
-	CHECK(dry > 300 && wet < dry * .4 && wet > 0);
+	CHECK(dry > 300 && wet < dry * .15 && wet > 0);
+	CHECK_MSG(r.lamps.size() == 1, "ett lys over stativet, fant " + std::to_string(r.lamps.size()));
 	r.seconds(610);
 	CHECK_MSG(rack("cooled_fuel_rod") == 2 && rack("spent_fuel_rod") == 13, std::to_string(rack("cooled_fuel_rod")) + " " + std::to_string(rack("spent_fuel_rod")));
 	r.run("tnx.world.set_block(0, 73, 0, 'nordic_ores:lead_block')");

@@ -21,4 +21,4 @@ if [ -n "${2:-}" ]; then
 fi
 timeout "${TID:-300}" "${RUN[@]}" --path "$CORE/game" --script "$HERE/nuclear_spill_test.gd" -- --intern-server --innstillingsfil user://nuclear.cfg "${EXTRA[@]}" 2>&1 |
   tee "$XDG_DATA_HOME/logg.txt" | grep -E "  ok |  FEIL|  spilleren|ALT OK|FEIL$|\[mod nordic|SCRIPT ERROR|som ikke finnes" || true
-! grep -qE "FEIL|SCRIPT ERROR|som ikke finnes" "$XDG_DATA_HOME/logg.txt" && grep -q "ALT OK" "$XDG_DATA_HOME/logg.txt"
+! grep -qE "FEIL|SCRIPT ERROR|ERROR: \[mod|som ikke finnes" "$XDG_DATA_HOME/logg.txt" && grep -q "ALT OK" "$XDG_DATA_HOME/logg.txt"

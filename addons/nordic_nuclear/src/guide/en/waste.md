@@ -10,7 +10,7 @@ A spent rod is hot and radiates. It has to cool under water before you can put i
 3. **Put them in the rack.** It cools one rod at a time, five minutes each, and holds 16. The rods glow blue through the water while it cools. More racks cool more rods at once.
 4. **Move the cooled rods to a waste cask.** It takes 64, and they do not radiate in there.
 
-The water stops the radiation: the deeper the pool, the safer the edge. A rack without water cools nothing and radiates straight out.
+Each block of water stops 60 % of the radiation: the deeper the pool, the safer the edge. With four blocks of water you can stand there for a long time. A rack without water cools nothing and radiates straight out.
 
 Rods in an ordinary **chest** radiate on everyone near it. Cooled rods radiate little, but many at once are felt.
 

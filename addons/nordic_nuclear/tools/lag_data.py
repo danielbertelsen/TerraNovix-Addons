@@ -215,11 +215,11 @@ def draw(name, color, mark, folder):
 
 def glow():
     """The nine rods of a cooling rack and the water between them, in materials that glow. One unit is one block."""
-    parts = [((-.49, 0, -.49, .49, .01, .49), 0)] + [((x - .1, 0, z - .1, x + .1, .06, z + .1), 1) for x in (-.27, 0, .27) for z in (-.27, 0, .27)]
+    boxes = [[(-.49, 0, -.49, .49, .01, .49)], [(x - .1, 0, z - .1, x + .1, .06, z + .1) for x in (-.27, 0, .27) for z in (-.27, 0, .27)]]
     data, views, accs, prims = b"", [], [], []
-    for (x0, y0, z0, x1, y1, z1), mat in parts:
+    for mat, group in enumerate(boxes):
         pos, nrm, idx = [], [], []
-        for axis in range(3):
+        for (x0, y0, z0, x1, y1, z1), axis in ((box, axis) for box in group for axis in range(3)):
             for side in (0, 1):
                 lo, hi = (x0, y0, z0), (x1, y1, z1)
                 u, v = (axis + 1) % 3, (axis + 2) % 3

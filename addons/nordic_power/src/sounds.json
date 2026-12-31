@@ -1,0 +1,54 @@
+{
+  "sounds": {
+    "nordic_power:water_wheel": {
+      "file": "water_wheel",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_power:windmill": {
+      "file": "windmill",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_power:wind_turbine": {
+      "file": "wind_turbine",
+      "volume": 0.75,
+      "loop": true
+    },
+    "nordic_power:water_turbine": {
+      "file": "water_turbine",
+      "volume": 0.55,
+      "loop": true
+    },
+    "nordic_power:steam_engine": {
+      "file": "steam_engine",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_power:steam_turbine": {
+      "file": "steam_turbine",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_power:hum": {
+      "file": "hum",
+      "volume": 0.25,
+      "loop": true
+    },
+    "nordic_power:transformer": {
+      "file": "transformer",
+      "volume": 0.25,
+      "loop": true
+    },
+    "nordic_power:gears": {
+      "file": "gears",
+      "volume": 0.4,
+      "loop": true
+    },
+    "nordic_power:boiler_fire": {
+      "file": "boiler_fire",
+      "volume": 0.55,
+      "loop": true
+    }
+  }
+}

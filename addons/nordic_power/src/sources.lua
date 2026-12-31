@@ -142,6 +142,8 @@ local function wind_push(pos, mill, orientation)
   return math.min(1, wind.strength * height) * free / total
 end
 
+-- Turning either way (idle, off) sounds; `still` has no effect, so it is silent.
+local sounds = { [HUB] = prefix .. "water_wheel", [MILL] = prefix .. "windmill", [TURBINE] = prefix .. "wind_turbine" }
 -- formed_model.clips only knows the engine's own machine states, so: idle turns ccw, off turns cw, and our own `still` has no clip.
 local clips = { idle = "ccw", off = "cw" }
 local function animate(pos, state)
@@ -192,7 +194,8 @@ return function(blocks, block)
     tnx.register_grid_node({ block = id, resource = "tnx:shaft", role = "source", rpm = RPM, max_torque = 1,
       ranges = { max_torque = { min = 1, max = (mills[id] or mills[MILL]).torque } } })
     -- The machine only carries the state that picks the animation, and keeps the click for our own window.
-    tnx.register_machine({ id = id, block = id, screen = false, states = { "still" },
+    local loop = { sound = sounds[id], range = 32 }
+    tnx.register_machine({ id = id, block = id, screen = false, states = { "still" }, fx = { idle = loop, off = loop },
       buffers = { ["base:stone"] = { capacity = 1, port = "none" } } })
   end
   block(prefix .. "water_wheel_paddle", { texture = "wheel_paddle", visible = true })

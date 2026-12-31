@@ -42,7 +42,7 @@ struct Game {
 		std::string herd; // a crowd listed before the near cow
 		for (int i = 0; i < crowd; i++) herd += "{ \"uid\": " + std::to_string(100 + i) + ", \"id\": \"base:cow\", \"x\": 30, \"y\": 64, \"z\": 30, \"frame\": 0 }, ";
 		mm.set_game_state(parse(R"({ "players": { "1": { "name": "Ola", "yaw": 0 }, "2": { "name": "Kari", "yaw": 1.5707963 } },
-			"mobs": [ )" + herd + R"({ "uid": 5, "id": "base:cow", "x": 10, "y": 64, "z": 10, "frame": 0 }, { "uid": 6, "id": "base:cow", "x": 4000, "y": 64, "z": 10, "frame": 0 } ] })"));
+			"mobs": [ )" + herd + R"({ "uid": 7, "id": "foe:troll", "x": 60, "y": 64, "z": 50, "frame": 0 }, { "uid": 5, "id": "base:cow", "x": 10, "y": 64, "z": 10, "frame": 0 }, { "uid": 6, "id": "base:cow", "x": 4000, "y": 64, "z": 10, "frame": 0 } ] })"));
 	}
 	void take() {
 		for (const ModAction &a : mm.take_actions()) {
@@ -117,6 +117,7 @@ int main(int argc, char **argv) {
 	g.mm.load(pkg);
 	for (const std::string &l : take_log(g.mm)) std::printf("  %s\n", l.c_str());
 	std::string err;
+	g.mm.set_catalog(Game::parse(R"({ "mobs": [ { "id": "base:cow", "type": "passive" }, { "id": "foe:troll", "type": "hostile" } ] })")); // the game gives it
 	g.publish();
 	g.mm.start_world(1, &g.w);
 	g.mm.on_client_added(1);
@@ -128,11 +129,11 @@ int main(int argc, char **argv) {
 	CHECK(g.on_minimap(1, "player:2") && !g.on_minimap(1, "player:1"));
 	CHECK(g.on_minimap(1, "mob:5") && !g.on_minimap(1, "mob:6"));
 
-	std::printf("trangt på minikartet: kjøretøy først, så det nærmeste\n");
+	std::printf("trangt på minikartet: kjøretøy først, så fiender, så det nærmeste\n");
 	g.crowd = 60;
 	g.w.grids = 2;
 	g.seconds(2);
-	CHECK(g.on_minimap(1, "player:2") && g.on_minimap(1, "grid:1001") && g.on_minimap(1, "grid:1002") && g.on_minimap(1, "mob:5"));
+	CHECK(g.on_minimap(1, "player:2") && g.on_minimap(1, "grid:1001") && g.on_minimap(1, "grid:1002") && g.on_minimap(1, "mob:7") && g.on_minimap(1, "mob:5"));
 	CHECK(g.hud["1:nordic_maps:minimap"].find("markers")->items().size() == 32);
 	g.crowd = 0;
 	g.w.grids = 0;

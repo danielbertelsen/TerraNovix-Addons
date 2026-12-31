@@ -1,0 +1,10 @@
+# Nordic Maps: endringer
+
+## 0.1.0 (punkt 853, krever core med `map_terrain`)
+Første versjon.
+- **Minikart** på skjermen og et **stort kart** på tasten M: landet sett ovenfra, med vann, veier og skinner. Dra og zoom.
+- **Tåke** over det du ikke har utforsket. «Vis alt landet» krever juks.
+- **Merker** med navn og farge, også på minikartet.
+- **Lag** du slår av og på: merker, spillere, landsbyer, tog/båter/kjøretøy, skinner, innbyggere, dyr og fiender. Lag fra andre addons er også med.
+- **Teleportering** ved å klikke på kartet. Krever juks.
+- **Verdensvalg:** hva kartet kan vise, og om «vis alt» og teleportering er på alltid, aldri eller med juks. På en server gjelder valgene for alle.

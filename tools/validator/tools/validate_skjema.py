@@ -11,7 +11,7 @@ import re
 
 TYPER = ("toggle", "slider", "choice")
 ID = re.compile(r"[a-z0-9_]{1,48}")
-HUD_FELT = {"type", "text", "args", "value", "max", "color", "anchor", "order", "seconds", "size", "width", "height", "item", "image", "center", "radius", "markers"}
+HUD_FELT = {"type", "text", "args", "value", "max", "color", "anchor", "order", "seconds", "size", "width", "height", "item", "image", "center", "radius", "markers", "terrain", "fog", "curves"}
 HUD_TYPER = {"text", "bar", "icon", "image", "map"}  # icon, image og map fra API 1.117
 HUD_ANKER = {"top_left", "top", "top_right", "left", "right", "bottom_left", "bottom_right"}
 FARGE = re.compile(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})")

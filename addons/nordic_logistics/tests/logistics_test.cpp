@@ -2,7 +2,8 @@
 // world in memory and checks: everything loads without errors; vacuum pipes join crates (send works, the items arrive);
 // a sorter's filter lets one item through and refuses another; belts carry forward and refuse to go backwards, fast belts too;
 // a junction splits one belt into two; the block_used handler sets and clears the sorter's filter; water goes from an intake through a
-// pump into a tank but not backwards through a turned pump; a closed shutoff valve stops it; a compressor fills a gas tank.
+// pump into a tank but not backwards through a turned pump; a closed shutoff valve stops it; a compressor fills a gas tank;
+// the order terminal fetches from the crates, hands over to a chest and keeps it stocked; the big tank fills and empties by its ports.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib)
 #include "grid_test_world.h"
@@ -16,12 +17,15 @@ static std::string ROOT;
 static ModFiles driver_mod() {
 	ModFiles drv;
 	drv.folder = "drv";
-	drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit"]})" });
+	drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit","players.items"]})" });
 	drv.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = e.args or {}
 			local n = function(i) return tonumber(a[i]) or 0 end
-			if e.name == "x_insert" then tnx.log("info", string.format("insert %g", tnx.transport.insert(n(1), n(2), n(3), a[4], n(5))))
+			if e.name == "x_run" then
+				local ok, r = pcall(load(a[1]))
+				tnx.log("info", (ok and "=> " or "ERR ") .. tostring(r))
+			elseif e.name == "x_insert" then tnx.log("info", string.format("insert %g", tnx.transport.insert(n(1), n(2), n(3), a[4], n(5))))
 			elseif e.name == "x_send" then
 				local r = tnx.transport.send({ from = { n(1), n(2), n(3) }, to = { n(4), n(5), n(6) }, id = a[7], amount = n(8) })
 				tnx.log("info", "send ok=" .. tostring(r.ok) .. " reason=" .. tostring(r.reason))
@@ -277,6 +281,247 @@ static void test_gas() {
 	CHECK_MSG(w.amount(0, 10, 0, "tnx:oxygen") < 8 - 4.8 + 1e-6, std::to_string(w.amount(0, 10, 0, "tnx:oxygen")));
 }
 
+// ---- The order terminal and the big tank ---------------------------------------------------------
+
+// Chests as the game would answer (containers.* is GDScript there): position -> item -> count.
+static std::map<BlockPos, std::map<std::string, int64_t>> chests;
+static ModValue chest_query(const ModValue &q) {
+	ModValue r = ModValue::map();
+	const auto it = chests.find({ int(q.get_int("x")), int(q.get_int("y")), int(q.get_int("z")) });
+	const std::string op = q.get_string("op"), item = q.get_string("item");
+	r.set("ok", ModValue::boolean(it != chests.end()));
+	if (it == chests.end()) return r;
+	r.set("kind", ModValue::string("chest"));
+	if (op == "containers_list") r.set("slots", ModValue::list());
+	else if (op == "containers_count") r.set("count", ModValue::integer(it->second[item]));
+	else if (op == "containers_insert") {
+		it->second[item] += q.get_int("count");
+		r.set("moved", ModValue::integer(q.get_int("count")));
+		r.set("left", ModValue::integer(0));
+	}
+	return r;
+}
+
+static std::string lua(Env &e, const std::string &code) {
+	const std::string r = e.cmd("x_run", { code }, "=> ");
+	CHECK_MSG(!r.empty(), code + "\n" + all_of(e.log));
+	return r.empty() ? r : r.substr(3);
+}
+static std::string held(Env &e, int x, int y, int z, const std::string &item) {
+	return lua(e, "local c = tnx.transport.contents(" + S(x) + "," + S(y) + "," + S(z) + ") return math.floor((c and c.items and c.items['" + item + "'] or 0) + 0.0001)");
+}
+
+// The player at x, y, z clicks a block, and what the server answers with is kept in `ui`.
+static ModValue ui; // the last window sent
+static void take_ui(Env &e) {
+	for (const ModAction &a : e.mm.take_actions())
+		if (a.type == ModAction::Type::Ui && a.key == "ui_open") ui = a.args;
+}
+static void no_errors(Env &e, const char *what) {
+	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(l.level < 2, std::string(what) + ": " + l.text);
+}
+static void click(Env &e, const std::string &block, int x, int y, int z, const char *item = "") {
+	e.mm.set_players({ { 1, x + 0.5, y + 1.0, z - 1.5, 0 } });
+	e.mm.on_client_added(1);
+	ModValue a = ModValue::map();
+	a.set("player", ModValue::integer(1));
+	a.set("block", ModValue::string(block));
+	a.set("x", ModValue::integer(x));
+	a.set("y", ModValue::integer(y));
+	a.set("z", ModValue::integer(z));
+	a.set("item", ModValue::string(item));
+	ui = ModValue();
+	e.mm.dispatch("block_used", a);
+	no_errors(e, "klikk");
+	take_ui(e);
+}
+static void answer(Env &e, const std::string &what, ModValue a) { // as the player's own window would
+	a.set("window", ModValue::string(ui.get_string("id")));
+	std::string err;
+	CHECK_MSG(e.mm.ui_answer(1, a, err), what + ": " + err);
+	no_errors(e, what.c_str());
+	take_ui(e);
+}
+static void press(Env &e, const std::string &button, const std::string &row = "") {
+	ModValue a = ModValue::map();
+	a.set("button", ModValue::string(button));
+	if (!row.empty()) a.set("row", ModValue::string(row));
+	answer(e, button, a);
+}
+static void change(Env &e, const std::string &field, const ModValue &v) {
+	ModValue a = ModValue::map(), values = ModValue::map();
+	values.set(field, v);
+	a.set("changed", ModValue::string(field));
+	a.set("values", values);
+	answer(e, field, a);
+}
+static const ModValue *part(const std::string &id) {
+	const ModValue *list = ui.find("widgets");
+	if (!list) return nullptr;
+	for (const ModValue &w : list->items())
+		if (w.get_string("id") == id) return &w;
+	return nullptr;
+}
+// The id of the row for an item (or with a text in its args) in one of the window's lists; "" when it is not there.
+static std::string row(const std::string &list, const std::string &item, const char *arg = nullptr, int64_t value = 0) {
+	const ModValue *w = part(list), *rows = w ? w->find("rows") : nullptr;
+	if (!rows) return "";
+	for (const ModValue &r : rows->items()) {
+		if (!arg && (r.get_string("item") == item || r.get_string("text") == item)) // the base's items are not loaded here: some rows show the id
+			 return r.get_string("id");
+		if (arg && r.find("args") && r.find("args")->get_int(arg, -999) == value) return r.get_string("id");
+	}
+	return "";
+}
+
+static const char *TERMINAL = "nordic_logistics:order_terminal";
+
+static void test_orders() {
+	std::printf("bestilling: fra to kasser til terminalen, rør i kassa og ikke av seg selv, videre til kista, hold fylt, ruter\n");
+	Env e;
+	load(e);
+	chests.clear();
+	e.mm.set_game_query(chest_query);
+	FakeWorld &w = e.w;
+	// crate - pipe - pipe - pipe - terminal; a second crate under the middle pipe, a belt out of a third that leads away
+	w.place(e.mm, 0, 10, 0, "nordic_logistics:crate");
+	for (int x = 1; x <= 3; x++) w.place(e.mm, x, 10, 0, "nordic_logistics:vacuum_pipe");
+	w.place(e.mm, 2, 9, 0, "nordic_logistics:crate");
+	w.place(e.mm, 4, 10, 0, TERMINAL);
+	w.place(e.mm, 1, 10, 1, "nordic_logistics:belt_rn"); // in north, out south: away from the pipe
+	w.place(e.mm, 1, 10, 2, "nordic_logistics:crate");
+	e.run(2);
+	e.cmd("x_insert", { "0", "10", "0", IRON, "30" }, "insert");
+	e.cmd("x_insert", { "2", "9", "0", IRON, "20" }, "insert");
+	e.cmd("x_insert", { "1", "10", "2", COAL, "5" }, "insert"); // cannot come back up the belt
+	e.run(20);
+	CHECK_MSG(held(e, 4, 10, 0, IRON) == "0", "ingenting kommer uten bestilling: " + held(e, 4, 10, 0, IRON));
+
+	click(e, TERMINAL, 4, 10, 0);
+	CHECK_MSG(!row("order", IRON).empty(), "jern står i lista");
+	CHECK_MSG(row("order", COAL).empty(), "kull bak båndet kan ikke bestilles");
+	change(e, "amount", ModValue::string("64"));
+	press(e, "order", row("order", IRON));
+	CHECK_MSG(!row("active", IRON).empty(), "bestillingen vises");
+	e.run(40);
+	CHECK_MSG(held(e, 4, 10, 0, IRON) == "50", "fra begge kassene: " + held(e, 4, 10, 0, IRON));
+	take_ui(e);
+	CHECK_MSG(row("active", IRON).empty() && !row("take", IRON).empty(), "bestillingen er ferdig og klar til å tas");
+	CHECK(row("order", IRON).empty());
+	press(e, "take", row("take", IRON));
+	CHECK_MSG(held(e, 4, 10, 0, IRON) == "0", "tatt: " + held(e, 4, 10, 0, IRON));
+
+	// A chest next to the terminal gets what comes.
+	chests[{ 5, 10, 0 }] = {};
+	e.cmd("x_insert", { "0", "10", "0", IRON, "100" }, "insert");
+	change(e, "amount", ModValue::string("16"));
+	press(e, "order", row("order", IRON));
+	e.run(30);
+	CHECK_MSG((chests[{ 5, 10, 0 }][IRON]) == 16, "kista: " + S(int(chests[{ 5, 10, 0 }][IRON])));
+
+	// Keep 64 in the chest; when some are taken they come again, and never more than that.
+	change(e, "page", ModValue::string("keep"));
+	change(e, "amount", ModValue::string("64"));
+	press(e, "keep", row("keep", IRON));
+	CHECK(!row("kept", IRON).empty());
+	e.run(150);
+	CHECK_MSG((chests[{ 5, 10, 0 }][IRON]) == 64, "hold fylt: " + S(int(chests[{ 5, 10, 0 }][IRON])));
+	chests[{ 5, 10, 0 }][IRON] = 50;
+	e.run(150);
+	CHECK_MSG((chests[{ 5, 10, 0 }][IRON]) == 64, "fylt på igjen: " + S(int(chests[{ 5, 10, 0 }][IRON])));
+	take_ui(e);
+	press(e, "kept", row("kept", IRON));
+	CHECK(row("kept", IRON).empty());
+
+	// Routes: priority and filter of the crate at 2, 9, 0.
+	change(e, "page", ModValue::string("routes"));
+	press(e, "route", row("route", "", "y", 9));
+	CHECK(part("priority") && part("filter"));
+	change(e, "priority", ModValue::number(30));
+	CHECK_MSG(part("priority") && part("priority")->get_number("value", 0) == 30, "glideren blir stående");
+	e.run(1);
+	CHECK_MSG(lua(e, "return math.floor(tnx.grid.info(2, 9, 0).priority)") == "30", "prioritet");
+	press(e, "filter", row("filter", IRON));
+	CHECK_MSG(e.cmd("x_filter", { "2", "9", "0" }, "filter") == std::string("filter allow ") + IRON, all_of(e.log));
+	press(e, "filter", row("filter", IRON));
+	CHECK_MSG(e.cmd("x_filter", { "2", "9", "0" }, "filter").find("filter none") == 0, all_of(e.log));
+	press(e, "back");
+	CHECK(part("route"));
+
+	// Breaking the terminal gives back what waits in it.
+	chests.clear();
+	change(e, "page", ModValue::string("order"));
+	press(e, "order", row("order", IRON));
+	e.run(30);
+	CHECK(held(e, 4, 10, 0, IRON) != "0");
+	std::string air = "base:air", reason;
+	CHECK_MSG(e.mm.before_block_change({ 4, 10, 0 }, TERMINAL, air, 1, reason), reason);
+	CHECK_MSG(held(e, 4, 10, 0, IRON) == "0", "terminalen brytes: " + held(e, 4, 10, 0, IRON));
+	no_errors(e, "bestilling");
+}
+
+static void test_big_tank() {
+	std::printf("stor tank: bygges av vegger, fylles og tømmes gjennom portene, én væske, innholdet tåler en ødelagt vegg\n");
+	for (int n : { 1, 3 }) {
+		Env e;
+		load(e);
+		FakeWorld &w = e.w;
+		const std::string wall = "nordic_logistics:tank_wall", ctrl = "nordic_logistics:tank_controller", port = "nordic_logistics:tank_port";
+		w.place(e.mm, 1, 11, 0, ctrl);
+		click(e, ctrl, 1, 11, 0);
+		CHECK(part("size") && part("preview"));
+		change(e, "size", ModValue::number(n));
+		press(e, "preview");
+		for (int x = 0; x <= n + 1; x++)
+			for (int y = 10; y <= 11 + n; y++)
+				for (int z = 0; z <= n + 1; z++) {
+					const bool inside = x > 0 && x <= n && y > 10 && y <= 10 + n && z > 0 && z <= n;
+					if (!inside && !(x == 1 && y == 11 && z == 0)) w.place(e.mm, x, y, z, wall);
+				}
+		w.place(e.mm, 0, 11, 1, port);
+		w.place(e.mm, n + 1, 11, 1, port);
+		// A full tank west of one port, an empty one with a pump east of the other.
+		w.place(e.mm, -1, 11, 1, "nordic_logistics:fluid_pipe");
+		w.place(e.mm, -2, 11, 1, "nordic_logistics:pump_rw");
+		w.place(e.mm, -3, 11, 1, "nordic_logistics:tank");
+		e.run(5);
+		CHECK_MSG(lua(e, "local i = tnx.multiblock.info(1, 11, 0) return tostring(i and i.formed) .. ' ' .. #(i.hatches or {})") == "true 2", "formet: " + S(n));
+		const std::string amount = "local c = tnx.components.get_block(1, 11, 0, 'nordic_logistics:tank_contents') or {} return math.floor((c.amount or 0) + 0.5) .. ' ' .. (c.fluid or '')";
+		e.cmd("x_insert", { "-3", "11", "1", WATER, "16" }, "insert");
+		e.run(100);
+		const std::string filled = lua(e, amount);
+		const double in_ports = std::stod(held(e, 0, 11, 1, WATER)) + std::stod(held(e, n + 1, 11, 1, WATER));
+		CHECK_MSG(filled == "8 tnx:water" && near(in_ports, 8), "fylt: " + filled + ", i portene " + std::to_string(in_ports));
+		CHECK_MSG(e.cmd("x_insert", { "0", "11", "1", "tnx:lava", "1" }, "insert") == "insert 0", "to væsker blandes ikke: " + all_of(e.log));
+		take_ui(e);
+		CHECK_MSG(part("drain") && !part("size"), "vinduet viser innholdet");
+
+		// Breaking a wall keeps the contents; the controller cannot be broken while there is something in it.
+		w.place(e.mm, 1, 10, 1, "base:air");
+		e.run(5);
+		CHECK_MSG(lua(e, amount) == filled, "ødelagt vegg: " + lua(e, amount));
+		std::string air = "base:air", reason;
+		CHECK_MSG(!e.mm.before_block_change({ 1, 11, 0 }, ctrl, air, 1, reason) && reason.find("not_empty") != std::string::npos, "styringen kan ikke brytes med innhold");
+		w.place(e.mm, 1, 10, 1, wall);
+		e.run(5);
+
+		// Out again, to the last drop, through the other port.
+		w.place(e.mm, n + 2, 11, 1, "nordic_logistics:pump_rw");
+		w.place(e.mm, n + 3, 11, 1, "nordic_logistics:tank");
+		e.run(200);
+		CHECK_MSG(std::stod(held(e, n + 3, 11, 1, WATER)) >= 15, "tømt: " + held(e, n + 3, 11, 1, WATER) + ", igjen " + lua(e, amount));
+		// Throwing the rest away empties the ports too, and then the controller can be broken.
+		w.place(e.mm, n + 2, 11, 1, "base:air");
+		e.cmd("x_insert", { "-3", "11", "1", WATER, "10" }, "insert");
+		e.run(100);
+		take_ui(e);
+		press(e, "drain");
+		CHECK_MSG(!part("drain") && held(e, 0, 11, 1, WATER) == "0" && held(e, n + 1, 11, 1, WATER) == "0", "kastet");
+		CHECK_MSG(e.mm.before_block_change({ 1, 11, 0 }, ctrl, air, 1, reason), "tom styring kan brytes: " + reason);
+		no_errors(e, "stor tank");
+	}
+}
+
 int main(int argc, char **argv) {
 	if (argc < 3) {
 		std::printf("bruk: logistics_test <terranovix-checkout> <addon-repo>\n");
@@ -291,6 +536,8 @@ int main(int argc, char **argv) {
 	test_rise();
 	test_fluids();
 	test_gas();
-	std::printf("OK\n");
-	return 0;
+	test_orders();
+	test_big_tank();
+	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
+	return failures ? 1 : 0;
 }

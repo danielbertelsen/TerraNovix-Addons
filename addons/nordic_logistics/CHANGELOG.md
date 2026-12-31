@@ -1,5 +1,13 @@
 # Nordic Logistics: endringer
 
+## 0.7.0 (punkt 796, krever API 1.267)
+- **Bestillingsterminal:** viser alt i lagerkassene i rørnettet, og henter det du klikker på. Varene legges i kista inntil, eller venter i terminalen. Bygger på motorens `transport.order`.
+- **Hold fylt:** terminalen holder opptil åtte slag på antallet du velger.
+- **Ruter:** prioritet og filter for kassene, uttrekkerne, innsetterne og sortererne i nettet, uten å skrive koordinater.
+- **Stor tank:** hul boks av tankvegger, 1 til 7 blokker inni hver vei, 64 m³ per blokk. Porter for rør, måler på styringen og hologram å bygge etter. Styringen kan ikke brytes så lenge det er noe i tanken.
+- Væsken synes ikke inne i tanken, bare på måleren: core kan ikke tegne væske i en boks i fri størrelse ennå.
+- Plassholderteksturer på de fem nye flatene. Ikke spilltestet.
+
 ## 0.6.3 (punkt 844)
 - **Rørene synes igjen:** væskerøret og gassrøret var usynlige, fordi midten av teksturen var helt gjennomsiktig. De er nå farget glass, og innholdet synes fortsatt.
 

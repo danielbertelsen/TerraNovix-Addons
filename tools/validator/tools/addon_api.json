@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 275
+  "minor": 276
  },
  "functions": {
   "register_animation": {
@@ -2525,6 +2525,51 @@
    "run": true,
    "signature": "plc.list()"
   },
+  "register_pollutant": {
+   "register": true,
+   "run": false,
+   "signature": "register_pollutant(definition)"
+  },
+  "pollution.configure": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.configure(id, changes)"
+  },
+  "pollution.at": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.at(x, y, z)"
+  },
+  "pollution.at_many": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.at_many(list)"
+  },
+  "pollution.emit": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.emit(id, x, y, z, amount [, height])"
+  },
+  "pollution.set_block": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.set_block(x, y, z, { rates, factor, height } or nil)"
+  },
+  "pollution.block": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.block(x, y, z)"
+  },
+  "pollution.clear": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.clear([id])"
+  },
+  "pollution.stats": {
+   "register": false,
+   "run": true,
+   "signature": "pollution.stats()"
+  },
   "projectiles.spawn": {
    "register": false,
    "run": true,
@@ -3875,6 +3920,7 @@
   "npc_doors",
   "npc_yaw",
   "player_effect_modifiers",
+  "pollution",
   "recipe_locks",
   "road_tag",
   "signal_faces",
@@ -3978,6 +4024,9 @@
   "npcs.respawn": "mobs.control",
   "npcs.set_yaw": "mobs.control",
   "ents.set_yaw": "mobs.control",
+  "pollution.emit": "world.edit",
+  "pollution.set_block": "world.edit",
+  "pollution.clear": "world.edit",
   "atmosphere.set": "world.edit",
   "atmosphere.add": "world.edit",
   "atmosphere.take": "world.edit",

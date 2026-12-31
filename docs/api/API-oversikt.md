@@ -47,6 +47,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Landskapet i «Ny generator» (elver, fjell, landmasse …) i `terrain_profile` | [[docs/Terrengprofil\|Terrengprofil]] | 1.207 | `worldgen_landscape` | F08 |
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
+| Forurensing ute: ruter med myke kanter, vind, regn og skog, utslipp fra blokker og rom | [[docs/Forurensing\|Forurensing]] | punkt 854 | `pollution` | F12 |
 | Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86, 1.118 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen` | F07, F49 |
 | Heis og tog (blokksteg) og kjøretøy med eget rutenett | [[docs/Subgrids\|Subgrids]] | 1.30, 1.32, 1.204 | `moving_structures`, `subgrids`, `vehicle_blocks` | F19 |
 | Kjøretøyfysikk: helning og krenging, miljø (friksjon, tetthet, motstand, `physics.*`), kropp med krefter og oppdrift (`subgrids.body/push`), baner med boggier (`paths.*`, `subgrids.follow`), koblinger og ledd (`subgrids.couple`) | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.102 | `subgrid_tilt`, `physics_env`, `subgrid_body`, `subgrid_paths`, `subgrid_couple`, `path_keep_facing` | F20, F22-F25 |
@@ -306,6 +307,15 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.climate.remove_source(id)`
 - `tnx.climate.clear_sources()`
 - `tnx.climate.sources()`
+- `tnx.register_pollutant(definition)` (punkt 854, [[docs/Forurensing|Forurensing]]); blokkfeltet `pollution`
+- `tnx.pollution.at(x, y, z)`
+- `tnx.pollution.at_many(list)`
+- `tnx.pollution.block(x, y, z)`
+- `tnx.pollution.clear([id])` (world.edit)
+- `tnx.pollution.configure(id, changes)`
+- `tnx.pollution.emit(id, x, y, z, amount [, height])` (world.edit)
+- `tnx.pollution.set_block(x, y, z, definition or nil)` (world.edit)
+- `tnx.pollution.stats()`
 - `tnx.weather.get([frame])`
 - `tnx.weather.set(id [, seconds [, frame]])` (weather.control)
 

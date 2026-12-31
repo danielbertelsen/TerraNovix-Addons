@@ -4,6 +4,15 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.276 (2026-12-31, Forurensing ute (punkt 854))
+- **`register_pollutant`**: en addon lager et slag forurensing (sot, sur gass, støv) med halveringstid i luft og bakke, styrke, spredning, vind, regn og skog. Høyst 8 slag i en verden. Kjernen har ingen selv.
+- **Blokkfeltet `pollution`** (enheter i minuttet per slag) i `register_block` og `modify_block`: aktive blokker slipper ut, etter samme regel som varmen.
+- **`pollution.at`, `at_many`, `emit`, `set_block`, `block`, `configure`, `clear` og `stats`**. `set_block` gir én blokk et filter (`factor`), en pipehøyde (`height`) eller egne tall (`rates`).
+- `gas` på et slag: gassen i et rom blir til forurensing når den lekker ut.
+- `growth` og `spawn` på et slag: åkerplanter (også basens hvete og bær) og nye fredelige dyr bremses og stopper.
+- Test: `native/bench/pollution_test.cpp`. Demo: `/api_test_smog`.
+- Egenskaper: `pollution`.
+
 ## 1.275 (2026-12-31, Stråling fra blokker og skjerming i vegger (punkt 752))
 - **Blokkfeltet `radiation`** (0 til 10000 enheter per time én blokk unna): blokka stråler opptil 16 blokker. Også i `modify_block`.
 - **Blokkfeltet `shield`** (0 til 1): delen av strålingen én blokk stopper. Uten feltet regnes den av tettheten for hele blokker og væsker (jord og stein 50 %).

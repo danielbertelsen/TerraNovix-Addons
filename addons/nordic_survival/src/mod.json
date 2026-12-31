@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_survival",
   "name": "Nordic Survival",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. It follows the difficulty, and each part can be turned off per world.",
   "category": "survival",
   "api": "1.168",
@@ -30,6 +30,7 @@
     "nordic_animals",
     "nordic_biomes",
     "nordic_building_blocks",
+    "nordic_environment",
     "nordic_farming"
   ],
   "world_options": [

@@ -42,13 +42,22 @@ body.steps[#body.steps + 1] = function(p, alive)
   body.hurt(id, value, DRY)
 end
 
+-- Nordic Environment (den krever selv en core med tnx.pollution): surt vann fra fabrikkene gjør deg alltid syk når det ikke er kokt.
+local function sour_water(id)
+  if not tnx.mods.is_loaded("nordic_environment") then return false end
+  for _, p in ipairs(tnx.players.list()) do
+    if p.id == id then return tnx.pollution.at({ x = p.x, y = p.y, z = p.z, frame = p.frame }).ground["nordic_environment:sour_gas"] >= 60 end
+  end
+  return false
+end
+
 -- Gir usant når spilleren ikke er tørst (eller tørsten er av).
 local function drink(id, amount, raw)
   if not on or busy[id] or (tnx.needs.get(ref(id), THIRST) or 100) > 98 then return false end
   busy[id] = true
   tnx.needs.add(ref(id), THIRST, amount)
   if body.hot[id] then tnx.needs.add(ref(id), "nordic_survival:cool", COOLS) end
-  if raw and math.random() < SICK_CHANCE then
+  if raw and (math.random() < SICK_CHANCE or sour_water(id)) then
     tnx.effects.apply({ player = id }, SICK)
     tnx.players.message(id, TEXT .. "sick")
   end

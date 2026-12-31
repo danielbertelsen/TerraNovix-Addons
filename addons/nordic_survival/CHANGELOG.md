@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.4.1 (punkt 854)
+- Med **Nordic Environment**: der jorda er sur av gass fra fabrikker, blir du alltid syk av vann som ikke er kokt. Bål og ildsted slipper ut litt sot ute.
+
 ## 0.4.0 (punkt 826)
 Røyk i rom.
 - **Bålet ryker.** I et lukket rom samler røyken seg. Etter et minutt eller to får du en melding og en stolpe («Røyk! Åpne døra»), så hoster du og går saktere, og til slutt tar du skade (samme gulv som kulden). I tykk røyk tar det 4, 2 eller 1 minutt fra frisk til tom på Lett, Normal og Vanskelig.

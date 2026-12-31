@@ -16,6 +16,8 @@ An **intake** takes fluid from the world below it, a **pump** pushes it forward,
 Build a hollow box of **tank walls** with one **controller** in one of the sides. The room inside can be 1 to 7 blocks each way, and every block holds 64 m³. Press {key:place} on the controller to choose a size and see where the walls go.
 
 Swap some walls for **tank ports** and connect pipes to them. Liquid goes both in and out through the ports. The tank holds one liquid at a time.
+
+Use **glass** in some of the walls to see the liquid inside.
 {recipe nordic_logistics:tank_controller}
 {recipe nordic_logistics:tank_wall}
 {recipe nordic_logistics:tank_port}

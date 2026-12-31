@@ -16,6 +16,8 @@ Et **inntak** tar væske fra verden under seg, en **pumpe** skyver den framover,
 Bygg en hul boks av **tankvegger** med én **styring** i en av sidene. Rommet inni kan være fra 1 til 7 blokker hver vei, og hver blokk rommer 64 m³. Trykk {key:place} på styringen for å velge størrelse og se hvor veggene skal stå.
 
 Bytt ut noen vegger med **tankporter** og koble rør til dem. Væsken går både inn og ut gjennom portene. Tanken holder én væske om gangen.
+
+Bruk **glass** i noen av veggene for å se væsken inni.
 {recipe nordic_logistics:tank_controller}
 {recipe nordic_logistics:tank_wall}
 {recipe nordic_logistics:tank_port}

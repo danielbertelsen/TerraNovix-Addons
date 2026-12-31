@@ -81,7 +81,7 @@ local function item_allowed(info, settings, id)
     if settings.filter ~= "" and id ~= settings.filter then return false end
     local buffer = info and info.buffers and info.buffers[id]
     if not buffer then return false end
-    if settings.target == "solid_fuel" then return smelter.FUEL[id] ~= nil end
+    if settings.target == "solid_fuel" then return smelter.burns(id) end
     return buffer.group == smelter.IN
 end
 

@@ -162,7 +162,7 @@ int main(int argc, char **argv) {
 		seconds(1);
 		feed("base:coal", 4);
 		seconds(2);
-		feed("base:iron_ingot", 16);
+		for (int i = 0; i < 4; i++, seconds(1)) feed("base:iron_ingot", 4); // it holds four of each
 		seconds(90);
 		const std::string in = e.cmd("c", cell(-2), "c "), out = e.cmd("c", cell(2), "c ");
 		std::printf("  inn: %s, ut: %s, %s\n", in.c_str(), out.c_str(), e.cmd("p", cell(0), "p ").c_str());

@@ -41,6 +41,7 @@ struct Game {
 	explicit Game(const std::string &src, double dt = 0.05, const std::string &dir = "", bool logistics = false, bool again = false) : step(dt), dir(dir) {
 		std::vector<std::string> base;
 		for (int i = 0; i < TB_COUNT; i++) base.push_back(BASE_TERRAIN_BLOCK_NAMES[i]);
+		base.push_back("base:glass"); // the big tank of Nordic Logistics can have glass walls
 		mm.set_base_blocks(base);
 		std::string err;
 		CHECK_MSG(pkg.add_directory(src, err), err);

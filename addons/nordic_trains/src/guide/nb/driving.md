@@ -20,7 +20,7 @@ Motoren tar kull, stokker, planker eller kvist fra brenselkassa. En kull går om
 {recipe nordic_trains:fuel_box}
 
 ## Vekt og trekkraft
-Alt du bygger veier, og lasten også: 5 kg per ting i kister og luker (en full lasteluke er ca. 17 tonn), og 1 tonn per m³ vann i tanker. Et tungt tog starter saktere og bremser lenger. Sett inn flere drivboggier om toget er for tungt i bakken: én klarer omtrent 200 tonn i den bratteste bakken (1 per 10).
+Alt du bygger veier, og lasten også: ting i kister og luker teller med sin egen vekt (en vanlig ting er 5 kg, så en full lasteluke er ca. 17 tonn), og 1 tonn per m³ vann i tanker. Et tungt tog starter saktere og bremser lenger. Sett inn flere drivboggier om toget er for tungt i bakken: én klarer omtrent 200 tonn i den bratteste bakken (1 per 10).
 {recipe nordic_trains:drive_bogie}
 
 ## Pynt

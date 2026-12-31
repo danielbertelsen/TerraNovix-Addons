@@ -22,16 +22,25 @@ local BRICKS = P .. "smelter_bricks"
 local IN, FUEL = "#" .. P .. "smeltable", P .. "fuel"
 local MELTS = P .. "melts"
 
-local M = { ID = ID, CTRL = CTRL, BRICKS = BRICKS, IN = IN, FUEL = FUEL,
+local M = { ID = ID, CTRL = CTRL, BRICKS = BRICKS, IN = IN, FUEL_GROUP = FUEL,
             ITEM_HATCH = P .. "item_hatch", FUEL_HATCH = P .. "fuel_hatch", LIQUID_HATCH = P .. "liquid_fuel_hatch",
             MIN_TEMP = 700, FULL_TEMP = 1100, MAX_TEMP = 1300, MAX_SPEED = 3, MAX_UNITS = 3 }
 
--- Seconds one unit burns. Coal is the real fuel; a log only keeps the fire going. The fuel drive checks its buffers when
--- the machine is registered, before #tags are filled in, so the fuels are plain buffers in a group (not a #tag).
-M.FUEL = { ["base:coal"] = 40, ["base:oak_log"] = 8, ["base:spruce_log"] = 8, ["base:birch_log"] = 8, ["base:pine_log"] = 8 }
-M.FUEL_IDS = {}
-for id in pairs(M.FUEL) do M.FUEL_IDS[#M.FUEL_IDS + 1] = id end
-table.sort(M.FUEL_IDS)
+-- Seconds one unit burns. Coal is the real fuel; a log only keeps the fire going. Any log will do, also from other addons (the
+-- #tag gives one buffer for each, core 820 and 842).
+local LOGS = "#base:logs"
+M.FUEL = { ["base:coal"] = 40, [LOGS] = 8 }
+M.FUEL_IDS = { "base:coal", LOGS } -- as a filter takes them
+function M.burns(id) return M.FUEL[id] ~= nil or tnx.world.has_tag(id, LOGS) end
+-- The machine's fuel buffers, for a slot in a window (not the hidden one).
+function M.fuel_buffers(info, group)
+    local list = {}
+    for id, b in pairs(info.buffers or {}) do
+        if b.group == group and id ~= liquid.ITEM then list[#list + 1] = id end
+    end
+    table.sort(list)
+    return list
+end
 
 local buffers = { [IN] = { capacity = 16, port = "in" } } -- a small smelter; bigger ones get 32 or 64 (M.input_for)
 for _, id in ipairs(M.FUEL_IDS) do buffers[id] = { capacity = 16, group = FUEL, port = "in" } end

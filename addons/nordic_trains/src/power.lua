@@ -6,7 +6,7 @@ local GRIP, POWER = 200, 1600   -- per drivboggi: det hjulene får tak til, og m
 local BOGIE = 5                 -- tonn per boggi
 local BRAKES = 250              -- bremsekraft per vogn
 local BRAKE_MIN, BRAKE_MAX, PULL_MAX = 0.8, 2.5, 2
-local ITEM = 0.005               -- tonn per ting i kister og kasser: en full lasteluke (54 stabler à 64) er ca. 17 tonn
+local ITEM = 0.005               -- tonn per ting med vekt 1 (`weight` på gjenstanden, det vanlige): en full lasteluke (54 stabler à 64) er da ca. 17 tonn
 local GRAVITY, DRAG = 9.81, 0.02
 local IDLE = 5                  -- kW en elmotor bruker så lenge den har pådrag
 local BURN = 0.5                -- sekunder ovnsbrensel per sekund, per trinn og drivboggi: en kull går 320 blokker med to drivboggier i toppfart
@@ -22,10 +22,18 @@ local function save() tnx.data.set("fire", fire) end
 tnx.on("world_started", function() fire = tnx.data.get("fire") or {} end)
 tnx.on("world_stopping", save)
 
+local weights                   -- vare -> vekt, bare de som ikke veier 1 (items.list, core 849)
+local function weight(id)
+  if not weights then
+    weights = {}
+    for _, i in ipairs(tnx.items.list()) do if i.weight ~= 1 then weights[i.id] = i.weight end end
+  end
+  return weights[id] or 1
+end
+
 local holds = {}                -- blokk -> false når den ikke kan ha noe i seg
 
 -- Tonn i en kiste, kasse, tank eller maskin om bord, eller nil når blokka ikke har plass til noe. Væske veier det den veier per m³.
--- shortcut: alle ting veier likt, til API-et lar en addon lese `weight` på en gjenstand.
 local function cargo(at)
   local r = tnx.containers.list(at)
   local items = r.ok and (r.items or {})
@@ -37,7 +45,7 @@ local function cargo(at)
   local sum = 0
   for id, n in pairs(items) do
     local fluid = tnx.fluids.get(id)
-    sum = sum + n * (fluid and (fluid.density or 0) / 1000 or ITEM)
+    sum = sum + n * (fluid and (fluid.density or 0) / 1000 or ITEM * weight(id))
   end
   return sum
 end

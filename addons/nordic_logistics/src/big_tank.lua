@@ -1,6 +1,6 @@
 -- The big tank: a closed box of tank walls (1 to 7 blocks inside each way) with a controller and any number of ports in the walls.
--- It holds one liquid, 64 m3 for each block of room inside. The engine's grid storages have one fixed size, so the amount is kept on the
--- controller and the ports are small storages in the pipe network that are held half full: a network that takes from a port gets more,
+-- It holds one liquid, 64 m3 for each block of room inside, and shows it through glass walls (multiblock.set_fill, core 848). The amount is
+-- kept on the controller, so a broken wall or port loses nothing, and the ports are small storages in the pipe network that are held half full: a network that takes from a port gets more,
 -- one that fills it gets room. To the pipes a port is therefore an ordinary tank, both ways.
 local P = "nordic_logistics:"
 local TEXT = "nordic_logistics.big_tank."
@@ -16,7 +16,7 @@ tnx.register_component_type({ id = M.STATE, fields = {
 tnx.set_components(M.CTRL, { components = { [M.STATE] = {} } })
 tnx.register_multiblock({
     id = M.ID, controller = M.CTRL,
-    frame = { walls = { M.WALL, M.PORT }, corners = M.WALL, inside = { "base:air" },
+    frame = { walls = { M.WALL, M.PORT, "base:glass" }, corners = M.WALL, inside = { "base:air" },
               min = { x = 1, y = 1, z = 1 }, max = { x = M.MAX, y = M.MAX, z = M.MAX } },
     hatches = { { block = M.PORT } }, -- only so multiblock.info lists where the ports are
 })
@@ -118,6 +118,7 @@ local function gauge_id(c) return ("g_" .. c.x .. "_" .. c.y .. "_" .. c.z):gsub
 local function show_gauge(c, info)
     local fluid, amount = total(c, info)
     local capacity = info.volume * M.PER_BLOCK
+    tnx.multiblock.set_fill(c.x, c.y, c.z, amount > EPS and { item = fluid, level = math.min(1, amount / capacity) } or nil)
     local kind = fluid ~= "" and tnx.fluids.get(fluid)
     local h = math.max(1, math.floor(200 * math.min(1, amount / capacity) + 0.5))
     tnx.fx.set(gauge_id(c), c.x, c.y, c.z, { screen = { face = outside(c, info), width = 0.8, height = 0.9, shapes = {

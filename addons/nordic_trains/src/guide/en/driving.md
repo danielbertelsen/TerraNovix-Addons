@@ -20,7 +20,7 @@ The engine takes coal, logs, planks or sticks from the fuel box. One coal lasts 
 {recipe nordic_trains:fuel_box}
 
 ## Weight and pulling power
-Everything you build has weight, and so does the cargo: 5 kg per item in chests and hatches (a full cargo hatch is about 17 tonnes), and 1 tonne per m³ of water in tanks. A heavy train starts slower and needs longer to stop. Add more drive bogies if the train is too heavy on a slope: one manages about 200 tonnes on the steepest slope (1 in 10).
+Everything you build has weight, and so does the cargo: items in chests and hatches count by their own weight (an ordinary item is 5 kg, so a full cargo hatch is about 17 tonnes), and 1 tonne per m³ of water in tanks. A heavy train starts slower and needs longer to stop. Add more drive bogies if the train is too heavy on a slope: one manages about 200 tonnes on the steepest slope (1 in 10).
 {recipe nordic_trains:drive_bogie}
 
 ## Decoration

@@ -40,10 +40,9 @@ end
 -- Pipes feed the sides with the fire and empty the sides with the chute, so the parts never run back into the feeding pipe.
 -- A multiblock does not turn its machine: front is south and right is east. The gate leaves two opposite sides open, one of each.
 local IN, OUT = { "back", "left" }, { "front", "right" }
-local buffers, fuel, fuels, inputs, outputs = {}, { [alloys.COKE] = 80 }, {}, {}, {}
+local buffers, fuel, inputs, outputs = {}, { [alloys.COKE] = 80 }, {}, {}
 for id, seconds in pairs(smelter.FUEL) do fuel[id] = seconds end
-for id in pairs(fuel) do fuels[#fuels + 1] = id; buffers[id] = { capacity = 16, group = FUEL, port = "in", sides = IN } end
-table.sort(fuels)
+for id in pairs(fuel) do buffers[id] = { capacity = 16, group = FUEL, port = "in", sides = IN } end
 for _, w in ipairs(WORK) do
     if not buffers[w[1]] then inputs[#inputs + 1] = w[1]; buffers[w[1]] = { capacity = 32, port = "in", sides = IN } end
     outputs[#outputs + 1] = N .. w[2]
@@ -98,7 +97,7 @@ local function render(player, force)
     w[#w + 1] = { type = "label", text = TEXT .. "input", size = 15, color = "#a99d8d" }
     w[#w + 1] = slots(s, "input", inputs, 2)
     w[#w + 1] = { type = "label", text = TEXT .. "fuel", size = 15, color = "#a99d8d", inline = true }
-    w[#w + 1] = slots(s, "fuel", fuels, 1)
+    w[#w + 1] = slots(s, "fuel", smelter.fuel_buffers(info, FUEL), 1)
     w[#w + 1] = { type = "label", text = TEXT .. "output", size = 15, color = "#a99d8d", inline = true }
     w[#w + 1] = slots(s, "output", outputs, 3, false)
     w[#w + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }

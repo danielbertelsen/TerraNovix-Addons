@@ -32,7 +32,7 @@ end
 -- Puts the held stack into the machine (item hatch: only what the input takes; fuel hatch: only fuel).
 local function put(player, c, kind, held)
     if not held or not held.item or held.item == "" then return "need_item" end
-    if kind == "fuel" and not smelter.FUEL[held.item] then return "not_fuel" end
+    if kind == "fuel" and not smelter.burns(held.item) then return "not_fuel" end
     local ok, r = pcall(tnx.machines.insert, c.x, c.y, c.z, held.item, held.count or 1) -- an item no buffer takes is an error
     local n = ok and tonumber(r) or 0
     if n <= 0 then return kind == "fuel" and "fuel_full" or "not_smeltable" end

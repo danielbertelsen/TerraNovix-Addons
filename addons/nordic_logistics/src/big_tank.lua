@@ -232,5 +232,8 @@ tnx.on("tick", function(e)
     gauges = now
     for player in pairs(sessions) do render(player) end
 end)
+tnx.on("multiblock_formed", function(e)
+    if e.multiblock == M.ID then tnx.play_sound("nordic_logistics:tank_clank", e.x + 0.5, e.y + 0.5, e.z + 0.5) end
+end)
 tnx.on("world_stopping", function() sessions, locked, gauges, elapsed = {}, {}, {}, 0 end)
 return M

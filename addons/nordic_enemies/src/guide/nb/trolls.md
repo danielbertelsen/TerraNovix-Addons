@@ -10,6 +10,6 @@ order: 3
 
 **Varulven** går i skogen når det er fullmåne, hver åttende natt. Den er raskere enn deg.
 
-**Haugbonden** bor fortsatt i graven sin, i de store kamrene i Nordic Depths. Han gjør ingenting før du åpner en kiste der, eller slår ham.
+**Haugbonden** bor fortsatt i graven sin, i de store kamrene i Nordic Ruins. Han gjør ingenting før du åpner en kiste der, eller slår ham.
 
 **Trollskinn** fra trollene og **draugjern** fra draugen blir rustning, verktøy og våpen i Nordic Smithing.

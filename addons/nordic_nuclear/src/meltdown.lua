@@ -32,7 +32,7 @@ local function rubble(r)
         local id = tnx.world.get_block(p)
         local kind = reactor.KINDS[id]
         if kind then tnx.world.set_block(p, (kind == "fuel" and y <= a.y + 1 or y == a.y) and CORIUM or "base:air")
-        elseif id == reactor.CONTROL then tnx.world.set_block(p, CORIUM)
+        elseif reactor.TYPES[id] then tnx.world.set_block(p, CORIUM)
         elseif id and id:find(P, 1, true) == 1 and id ~= CORIUM then
           if y > a.y - 1 and part(p, .4) then tnx.world.set_block(p, "base:air")
           elseif id ~= reactor.WALLS[0] and id:find("reactor_wall", 1, true) then tnx.world.set_block(p, reactor.WALLS[0]) end

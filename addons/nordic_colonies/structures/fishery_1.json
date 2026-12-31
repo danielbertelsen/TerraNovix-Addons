@@ -1,0 +1,150 @@
+{
+  "structures": [
+    {
+      "id": "fishery_1",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "base:grass",
+        "C": "base:spruce_planks",
+        "D": "base:gravel",
+        "E": "base:spruce_log",
+        "F": "base:chest",
+        "G": "nordic_villages:barrel",
+        "H": "nordic_villages:post",
+        "I": "nordic_villages:table",
+        "J": "nordic_building_blocks:door_oak",
+        "K": "nordic_villages:window_rn",
+        "L": "nordic_villages:lantern",
+        "M": "nordic_villages:window_rw",
+        "N": "nordic_villages:window_re",
+        "O": "nordic_villages:window",
+        "P": "nordic_building_blocks:door_oak_unlc",
+        "Q": "base:spruce_planks_stair_s",
+        "R": "nordic_villages:turf_stair_s",
+        "S": "base:spruce_planks_slab",
+        "T": "base:spruce_planks_stair",
+        "U": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "           ",
+          " AAAAAAABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " ACCCCCABBB",
+          " AAAAAAABBB",
+          " BBDDDBB   ",
+          "   DDD     "
+        ],
+        [
+          "           ",
+          " EEEEEEE...",
+          " E.F.G.E.HG",
+          " EG...IE...",
+          " E.....E...",
+          " E.....E...",
+          " EEEJEEE...",
+          " .......   ",
+          "           "
+        ],
+        [
+          "           ",
+          " EKEEEKE...",
+          " E...L.E.H.",
+          " M.....N...",
+          " E.....E...",
+          " E.....E...",
+          " EOEPEOE...",
+          " .......   ",
+          "           "
+        ],
+        [
+          "QRRRRRRRQ  ",
+          " EEEEEEE...",
+          " E.....E.S.",
+          " E.....E...",
+          " E.....E...",
+          " E.....E...",
+          " EEEEEEE...",
+          "TUUUUUUUT  ",
+          "           "
+        ],
+        [
+          "           ",
+          "QRRRRRRRQ  ",
+          " E.....E   ",
+          " E.....E   ",
+          " E.....E   ",
+          " E.....E   ",
+          "TUUUUUUUT  ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "QRRRRRRRQ  ",
+          " E.....E   ",
+          " E.....E   ",
+          "TUUUUUUUT  ",
+          "           ",
+          "           ",
+          "           "
+        ],
+        [
+          "           ",
+          "           ",
+          "           ",
+          "QRRRRRRRQ  ",
+          "TUUUUUUUT  ",
+          "           ",
+          "           ",
+          "           ",
+          "           "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "fishery"
+        },
+        {
+          "type": "work",
+          "at": [
+            8,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "fisher"
+        }
+      ]
+    }
+  ]
+}

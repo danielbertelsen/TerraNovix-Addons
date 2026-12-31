@@ -1,9 +1,10 @@
 -- The time a colony was alone. No figures and no jobs run while nobody is near: when a player comes back, what the time was
--- worth is worked out in one go, as averages. The fields are cut, the foresters bring wood, the cooks cook and everyone eats,
+-- worth is worked out in one go, as averages. The fields are cut, the foresters bring wood, the fishers fish, the cooks cook and everyone eats,
 -- all in the chests of the colony. Nobody dies or leaves while the owner is away, and building and mining wait.
 local colony = require("colony")
 local needs = require("needs")
 local work = require("work")
+local hands = require("hands")
 local M = "mod.nordic_colonies."
 local A = {}
 local LEAST = 120       -- seconds alone that are not worth working out
@@ -17,8 +18,7 @@ local FED, SCANT = 75, 35 -- how full they are when there was food enough, and w
 
 local asked = {} -- colony id -> rounds waited
 
--- Seconds since the world was made, by its own clock.
-function A.now(t) return (t.day + t.time) * t.day_length end
+A.now = colony.seconds
 
 -- What `have` (item -> count) is after the time: `made` (item -> count) comes in, the cooks make at most `cooked` dishes, and
 -- the citizens eat `points` of hunger. `kept`: item -> how many are never touched (seeds). Returns the points nobody got, and
@@ -118,6 +118,7 @@ function A.back(c, now)
     for _, s in ipairs(chests) do
       for item, n in pairs(s.items) do was[item] = (was[item] or 0) + n end
     end
+    hands.unseen(c, at_work, AWAKE * dt, was, made)
     for item, n in pairs(was) do is[item] = n end
     for item in pairs(work.seeds(c)) do kept[item] = work.SEED_KEPT end
     local lack, meals = A.settle(is, made, work.dishes(), math.floor((at_work.cook or 0) * AWAKE * dt / work.COOKING), needs.food(), #c.people * HUNGER * dt, kept)

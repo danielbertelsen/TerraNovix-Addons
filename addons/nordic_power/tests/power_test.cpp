@@ -407,11 +407,19 @@ static void test_generator() {
 	std::printf("generator på 1 kV rett på en kabel, og gjennom trafoen til 230 V\n");
 	Env e;
 	load(e);
+	std::set<std::string> sounds;
+	const auto grab = [&] { // generator og trafo summer (hentes før neste kommando tømmer køen)
+		for (const ModAction &x : e.mm.take_actions())
+			if (x.key == "fx_set" && x.args.get_string("id").find(":hum_") != std::string::npos)
+				if (const ModValue *def = x.args.find("def")) sounds.insert(def->get_string("sound"));
+	};
 	CHECK(build(e, "nordic_power:generator_1000", 0, 20, 0) == 12);
 	e.w.place(e.mm, -2, 20, -1, "nordic_power:mechanical_generator");
 	e.cmd("x_set", { "-2", "20", "-1", "rpm", "600" }, "set ");
 	e.w.place(e.mm, 2, 20, -1, "nordic_power:test_cable");
+	e.mm.take_actions();
 	e.run(30);
+	grab();
 	const std::string s = info(e, 2, 20, -1);
 	CHECK_MSG(near(number_after(s, 4), 1000, 20), "1 kV: " + s);
 	// round the corner to the small transformer (1 kV on its east side) and a 230 V consumer
@@ -421,8 +429,11 @@ static void test_generator() {
 	e.w.place(e.mm, 5, 20, 1, "nordic_power:transformer_230_1");
 	e.w.place(e.mm, 4, 20, 1, "nordic_power:electric_consumer");
 	e.cmd("x_set", { "4", "20", "1", "current", "2" }, "set ");
+	e.mm.take_actions();
 	e.run(30);
+	grab();
 	CHECK_MSG(near(e.w.flow(4, 20, 1), 460, 6), "gjennom trafoen: " + std::to_string(e.w.flow(4, 20, 1)));
+	CHECK(sounds.count("nordic_power:hum") && sounds.count("nordic_power:transformer"));
 	no_errors(e);
 }
 

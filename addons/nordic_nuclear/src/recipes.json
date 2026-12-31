@@ -28,6 +28,33 @@
       }
     },
     {
+      "id": "nordic_nuclear:water_reactor_control",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:circuit_board_t3",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:display_panel",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:sensor",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:water_reactor_control",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_nuclear:reactor_wall",
       "type": "process",
       "station": "base:workbench",
@@ -112,6 +139,56 @@
       ],
       "result": {
         "item": "nordic_nuclear:water_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:hot_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:seal",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:hot_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:return_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:seal",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:return_port",
         "count": 1
       }
     },
@@ -299,6 +376,75 @@
       }
     },
     {
+      "id": "nordic_nuclear:steam_generator",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:reactor_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pressure_gauge",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:valve",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:steam_generator",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:tube_bundle",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:tube_bundle",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_nuclear:centrifuge",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:electric_motor_medium",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:rod_steel",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:plate_steel",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:circuit_board_t1",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:centrifuge",
+        "count": 1
+      }
+    },
+    {
       "id": "nordic_nuclear:fuel_rack",
       "type": "process",
       "station": "base:workbench",
@@ -360,6 +506,25 @@
       ],
       "result": {
         "item": "nordic_nuclear:fuel_rod",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_nuclear:enriched_fuel_rod",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_nuclear:enriched_uranium",
+          "count": 2
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_nuclear:enriched_fuel_rod",
         "count": 1
       }
     },

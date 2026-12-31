@@ -1,0 +1,226 @@
+{
+  "structures": [
+    {
+      "id": "workshop_3",
+      "palette": {
+        "A": "base:stone_bricks",
+        "B": "base:spruce_planks",
+        "C": "base:grass",
+        "D": "base:gravel",
+        "E": "base:oak_log",
+        "F": "base:oak_planks",
+        "G": "nordic_villages:shelf",
+        "H": "base:chest",
+        "I": "nordic_building_blocks:stonecutter_bench",
+        "J": "base:crafting_table",
+        "K": "nordic_villages:table",
+        "L": "nordic_building_blocks:door_oak",
+        "M": "nordic_villages:window_rn",
+        "N": "nordic_building_blocks:candle",
+        "O": "base:oak_planks_slab",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "nordic_villages:lantern",
+        "U": "base:birch_planks_stair_s",
+        "V": "nordic_building_blocks:slate_tiles_stair_s",
+        "W": "base:birch_planks_stair",
+        "X": "nordic_building_blocks:slate_tiles_stair"
+      },
+      "layers": [
+        [
+          "             ",
+          " AAAAAAAAAAA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " ABBBBBBBBBA ",
+          " AAAAAAAAAAA ",
+          " CCCCDDDCCCC ",
+          "     DDD     "
+        ],
+        [
+          "             ",
+          " EFFFFFFFFFE ",
+          " FG..H.I...F ",
+          " FJ.......KF ",
+          " FF........F ",
+          " F........KF ",
+          " FB........F ",
+          " F........KF ",
+          " FF........F ",
+          " F.........F ",
+          " EFFFFLFFFFE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EFFMFFFMFFE ",
+          " F.........F ",
+          " F........NF ",
+          " FO........F ",
+          " P.........Q ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " EFFRFSFRFFE ",
+          " ....T...... ",
+          "             "
+        ],
+        [
+          "             ",
+          " EFFFFFFFFFE ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " EFFFFFFFFFE ",
+          " ........... ",
+          "             "
+        ],
+        [
+          "UVVVVVVVVVVVU",
+          " EFFFFFFFFFE ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " EFFFFFFFFFE ",
+          "WXXXXXXXXXXXW",
+          "             "
+        ],
+        [
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          " F.........F ",
+          " F.........F ",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ],
+        [
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "UVVVVVVVVVVVU",
+          "WXXXXXXXXXXXW",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             ",
+          "             "
+        ]
+      ],
+      "anchor": [
+        6,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            6,
+            1,
+            11
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            6,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "workshop"
+        },
+        {
+          "type": "work",
+          "at": [
+            6,
+            1,
+            3
+          ],
+          "dir": "s",
+          "name": "carpenter"
+        }
+      ]
+    }
+  ]
+}

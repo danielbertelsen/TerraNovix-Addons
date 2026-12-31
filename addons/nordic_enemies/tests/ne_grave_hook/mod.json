@@ -1,2 +1,2 @@
 { "format": 1, "id": "ne_grave_hook", "name": "NE grave test hook", "version": "1.0.0", "api": "1.213", "runtime": "lua", "main": "main.lua",
-  "depends": [ "base" ], "optional_depends": [ "nordic_depths", "nordic_enemies" ], "permissions": [ "players.move" ] }
+  "depends": [ "base" ], "optional_depends": [ "nordic_ruins", "nordic_enemies" ], "permissions": [ "players.move" ] }

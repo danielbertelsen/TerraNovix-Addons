@@ -31,6 +31,9 @@ function T.near(profile, x, y, z, range, mod)
   return out
 end
 
+-- Et spor som er lagt om under samme id.
+function T.forget(id) boxes[id] = nil end
+
 -- Tar opp sporet og gir skinnene tilbake (1 per 2 blokker, som `cost` i skinnetengene). False når det ikke gikk.
 function T.lift(player, id, item)
   local length = tnx.curves.get(id).length

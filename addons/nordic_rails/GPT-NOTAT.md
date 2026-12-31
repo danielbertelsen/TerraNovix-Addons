@@ -16,6 +16,9 @@
 | `src/trains/blocks.lua` | Blokkene i understell og boggi, strukturmalene, førersetet. Nesa på en vogn er +x. |
 | `src/trains/route.lua` | Ruta til et tog: én bane (`paths.create`) satt sammen av sporene, med vekselvalg. |
 | `src/trains/cars.lua` | Sette ut vogn og boggier, drivboggi, ta opp vogn og spor, oversikt over et helt tog. |
+| `src/trains/bore.lua` | Tunnelboren: ett steg (1 blokk) om gangen, to ganger i sekundet mens den går. Planen (punktene foran enden av sporet) er med i ruta som `extra` til `Route.build`; sporet legges 2 blokker om gangen ved å bytte ut kurven under samme id. `D.start/stop/set/turn/status` er for vinduet og for en styringsluke (punkt 877). |
+| `src/trains/layer.lua` | Hva ett steg av tunnelen skal grave og tette. Bare lesing. |
+| `src/trains/bore_window.lua` | Vinduet på styreskapet. |
 | `src/trains/couple.lua` | Klikk på koblingsbjelken, automatisk kobling. |
 | `src/trains/effects.lua` | Hjul, lyd og eksos: `fx.set` på boggiene og eksosrørene, regnet ut på nytt to ganger i sekundet for togene i drift. |
 | `src/trains/power.lua` | Vekt, trekkraft i bakker, bremser og brensel. Alle tallene som skal balanseres, står øverst. |
@@ -27,6 +30,7 @@
 | `src/trains/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren: gruvevogner, tog, og begge i samme verden (`test_both`). |
 | `tests/kjor_tog_spill_test.sh <terranovix> [bildemappe]` | Togene i det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
+| `TEST=nt_bore_spill_test.gd bash tests/kjor_tog_spill_test.sh <terranovix> [bildemappe]` | Tunnelboren i det ekte spillet: gjennom stein og vann, last i vogna, stopp foran en kiste. |
 | `tests/kjor_vogn_spill_test.sh <terranovix> [bildemappe]` | Gruvevognene i det ekte spillet, med en lampe fra Nordic Circuits. |
 | `tests/kjor_vogn_godot_test.sh <terranovix>` | En gruvevogn i en ekte verden i Godot, rett fram og gjennom en veksel. |
 
@@ -57,7 +61,7 @@
 - Veggene er samme grå tekstur med `tint` per farge (`B.PAINT` i `blocks.lua`): en ny farge er én linje i tabellen, navn i `lang` og ingen ny tekstur.
 - Registrer aldri blokker i en `pairs()`-løkke: rekkefølgen må være lik hos server og klient, ellers får ingen koblet seg til. `test_order` sjekker det.
 - Mateskapet er kontrolleren i en multiblokk og et lager i `tnx:power` med port bare opp, og virker bare når stasjonen er formet. Hele delen finnes bare når Nordic Power er lastet. Toget tar energi ved å skrive `level` i `tnx:grid_node`. Nivået huskes i `tnx.data`, for `grid.info` er `nil` i ulastet land.
-- `tests/kjor_tester.sh` kjører togtesten i fem deler samtidig. Spilltesten for tog bruker også `nordic_power`.
+- `tests/kjor_tester.sh` kjører togtesten i seks deler (del 6 er tunnelboren) samtidig. Spilltesten for tog bruker også `nordic_power`.
 
 **Ikke laget ennå:** klokkeslett i ruta, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
 

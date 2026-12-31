@@ -3,7 +3,7 @@ title: Safety
 icon: nordic_nuclear:scram_button
 order: 30
 ---
-The normal temperature is about 300 °C. It rises when the heat cannot get out: the pumps lose power, the water runs out, or the steam tank is full because the turbine stands still.
+The normal temperature is about 300 °C. It rises when the heat cannot get out: the pumps lose power, the water runs out, or the steam tank fills up because the turbine stands still or uses less steam than the reactor makes. Watch the steam in the window: if it keeps rising, lower the rods a little.
 
 - **400 °C:** The shell turns dark red
 - **500 °C:** The shell glows red and lights the hall

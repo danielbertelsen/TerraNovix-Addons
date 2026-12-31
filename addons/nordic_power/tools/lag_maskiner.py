@@ -485,6 +485,27 @@ def generators():
     save("generator_22000", [g])
 
 
+def generator_132000():
+    g = Part()
+    g.box(-3.46, 0, -2.46, 3.46, .16, .46, "stone")
+    g.drum("x", -2.4, 2.1, 1.25, -1, 1.12, "casing", 24, "darkiron")
+    for x in (-2.46, -1.6, -.74, .12, .98, 2.04):
+        g.drum("x", x, x + .12, 1.25, -1, 1.2, "iron", 24)
+    g.drum("x", 2.1, 2.9, 1.25, -1, .7, "copper", 16, "darkiron")
+    g.drum("x", 2.9, 3.15, 1.25, -1, .35, "darkiron", 12)
+    g.box(-3.1, .16, -1.5, -2.46, 1.6, -.5, "casing")
+    g.drum("x", -3.5, -3.1, AX, -1, .075, "steel", 8)
+    g.drum("x", -3.3, -3.18, AX, -1, .3, "iron", 12, "darkiron")
+    for x in (-2.2, -.3, 1.6):
+        g.box(x, .16, -1.95, x + .35, .7, -.05, "darkiron")
+    g.box(-1.9, 2.2, -1.45, 1.3, 2.6, -.55, "darkiron")                    # kjøler og trafo på taket
+    for i in range(10):
+        g.box(-1.8 + i * .3, 2.6, -1.35, -1.68 + i * .3, 2.85, -.65, "iron")
+    g.box(1.3, 1.9, -1.4, 2.5, 2.0, -.6, "darkiron")
+    control(g, "casing")
+    save("generator_132000", [g])
+
+
 def control(m, body):
     m.box(-.46, .12, .1, .46, .98, .48, body)
     m.box(-.36, .5, .48, .36, .88, .49, "black")
@@ -615,7 +636,9 @@ gearbox()
 battery_bank()
 water_turbine()
 generators()
+generator_132000()
 steam_engine()
 steam_turbine("steam_turbine", -2.5, 1.5, -2.5, (.55, .72, .9), 1.15, 1)
 steam_turbine("steam_turbine_large", -3.5, 1.5, -2.5, (.7, .9, 1.1, 1.25), 1.5, 1)
+steam_turbine("steam_turbine_huge", -5.5, 1.5, -3.5, (.8, .95, 1.1, 1.25, 1.4), 1.6, .5)
 blocks()

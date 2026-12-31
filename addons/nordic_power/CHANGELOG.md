@@ -1,5 +1,10 @@
 # Nordic Power: endringer
 
+## 0.10.0 (punkt 752)
+- **Dampturbin 1 MW** (7×4×3, 3000 o/min) med fire dampkoblinger, for reaktoren i Nordic Nuclear eller flere store kjeler. Den trenger 3 MW varme.
+- **Generator 132 kV, 1 MW** (7×3×3) rett på turbinen. 132 kV fordi en luftlinje tar 20 A: på 22 kV er det bare 440 kW.
+- Oppskrifter og guidebok. Modellene er plassholdere, laget av `tools/lag_maskiner.py`.
+
 ## 0.9.1 (punkt 766)
 - **Store eksplosjoner graves mye fortere:** addonen hører ikke lenger om hver blokk et krater tar. Mister en kabel eller aksling veggen sin i en eksplosjon, retter den seg innen ca. 20 sekunder. Når en spiller tar veggen, skjer det med en gang som før.
 

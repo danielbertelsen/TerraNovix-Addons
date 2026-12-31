@@ -10,7 +10,7 @@ Inni skallet er det plass til 3 × 2 × 3 til 7 × 6 × 7 blokker. Du velger sel
 - **Styrestav:** én holder fem brenselssøyler. Har du for få, kan ikke reaktoren stoppes helt. Vinduet sier fra.
 - **Vannkanal:** vannet rundt kjernen kan ta 1 MW, og hver kanal 400 kW til. Pumpene må flytte vannet: 1 MW hver.
 
-En **brenselsstav** gir 2 GJ varme, like mye som 400 kull. Da er den brukt opp og ligger igjen som en brukt stav. Den stråler, så bruk drakt eller blykasse når du bærer den. Ferske staver kan du bare ta ut når styrestavene er helt nede.
+En **brenselsstav** gir 2 GJ varme, like mye som 400 kull. Da er den brukt opp og ligger igjen som en brukt stav. Den stråler, og må [kjøles i et basseng](waste). Ferske staver kan du bare ta ut når styrestavene er helt nede.
 
 {recipe nordic_nuclear:fuel_column}
 {recipe nordic_nuclear:graphite_moderator}

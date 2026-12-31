@@ -3,10 +3,10 @@
 local GAS = require("meltdown").GAS
 local P, L = "nordic_nuclear:", "nordic_nuclear.dose."
 local NEED, SICK, WEAK, CAUSE = P .. "resistance", P .. "sick", P .. "weak", P .. "radiation"
-local SPENT, CASE, GEIGER, TABLETS = P .. "spent_fuel_rod", P .. "lead_case", P .. "geiger_counter", P .. "iodine_tablets"
+local SPENT, COOLED, CASE, GEIGER, TABLETS = P .. "spent_fuel_rod", P .. "cooled_fuel_rod", P .. "lead_case", P .. "geiger_counter", P .. "iodine_tablets"
 local SUIT = { head = { P .. "suit_helmet", .2 }, chest = { P .. "suit_jacket", .35 }, legs = { P .. "suit_trousers", .25 }, feet = { P .. "suit_boots", .1 } }
 local HEAL = 60                      -- points per hour the body gets rid of, so below 60 units per hour nothing happens
-local PER_ROD, PER_CASE = 400, 4     -- units per hour from a spent rod in the bag, and the rods one case takes
+local PER_ROD, PER_COOLED, PER_CASE = 400, 40, 4  -- units per hour from a spent and a cooled rod in the bag, and the rods one case takes
 local PER_KPA = 300                  -- units per hour in radioactive gas
 local TABLET, TABLET_WAIT = 25, 60
 local FLOOR = { easy = 10, normal = 1, hard = 0 }  -- the health the damage stops at, as for hunger
@@ -57,13 +57,15 @@ local function step(p)
   hud(id, "geiger", has_geiger and { key = math.floor(field), def = { text = L .. "geiger", args = { n = math.floor(field) }, anchor = "bottom_left", order = 6,
     color = field < HEAL and "#8fc27a" or field < 600 and "#e8c84a" or "#ec5a3a" } })
   if p.mode == "creative" or p.dead then return hud(id, "dose") end
-  local rods = math.max(0, tnx.inventory.count(id, SPENT) - PER_CASE * tnx.inventory.count(id, CASE))
+  local spent, cased = tnx.inventory.count(id, SPENT), PER_CASE * tnx.inventory.count(id, CASE)
+  local cooled = math.max(0, tnx.inventory.count(id, COOLED) - math.max(0, cased - spent))
+  spent = math.max(0, spent - cased)
   local through = 1
   for slot, piece in pairs(SUIT) do
     local worn = (tnx.inventory.list(id).equipment or {})[slot]
     if worn and worn.item == piece[1] then through = through - piece[2] end
   end
-  local total = math.min(10000, field + rods * PER_ROD) * through
+  local total = math.min(10000, field + spent * PER_ROD + cooled * PER_COOLED) * through
   local before = tnx.needs.get(ref(id), NEED) or 100
   if total <= HEAL and before >= 100 then return hud(id, "dose") end
   local dose = 100 - tnx.needs.set(ref(id), NEED, before - (total - HEAL) / 3600)

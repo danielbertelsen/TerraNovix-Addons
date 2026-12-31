@@ -23,6 +23,7 @@ The turbine turns at 600 rpm, so a generator connects straight to it. Several tu
 {recipe nordic_power:turbine_shaft}
 
 ## Generators
-Both take 600 rpm. The small one gives 1 kV straight to a cable, the large one gives 22 kV straight to an overhead line.
+The first two take 600 rpm. The small one gives 1 kV straight to a cable, the large one gives 22 kV straight to an overhead line. The biggest, 132 kV and 1 MW, takes 3000 rpm from the 1 MW steam turbine.
 {recipe nordic_power:generator_1000}
 {recipe nordic_power:generator_22000}
+{recipe nordic_power:generator_132000}

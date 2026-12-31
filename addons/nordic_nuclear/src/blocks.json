@@ -272,6 +272,36 @@
       "shield": 0
     },
     {
+      "id": "nordic_nuclear:fuel_rack",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#425c74",
+      "textures": {
+        "all": "nordic_nuclear:fuel_rack"
+      },
+      "interact": "mod",
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:waste_cask",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#787a70",
+      "textures": {
+        "all": "nordic_nuclear:waste_cask"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
       "id": "nordic_nuclear:corium",
       "shape": "cube",
       "hardness": 12,

@@ -43,6 +43,10 @@ static const char *DRIVER = R"(
 	tnx.register_grid_node({ block = "drv:water", resource = "tnx:fluid", role = "source", rate = 2, item = "tnx:water" })
 	tnx.register_block({ id = "drv:rods", shape = "cube" })
 	tnx.register_grid_node({ block = "drv:rods", resource = "tnx:items", role = "source", rate = 2, item = "nordic_nuclear:fuel_rod" })
+	tnx.register_block({ id = "drv:spent", shape = "cube" })
+	tnx.register_grid_node({ block = "drv:spent", resource = "tnx:items", role = "source", rate = 2, item = "nordic_nuclear:spent_fuel_rod" })
+	tnx.register_block({ id = "drv:box", shape = "cube" })
+	tnx.register_grid_node({ block = "drv:box", resource = "tnx:items", role = "storage", rate = 8, capacity = 100 })
 	loop, taken = false, 0
 	C = { x = 0, y = 77, z = 5 }
 	STATE = "nordic_nuclear:reactor"
@@ -89,6 +93,7 @@ struct Rig {
 			BlockType t;
 			t.id = BASE_TERRAIN_BLOCK_NAMES[i];
 			if (t.id == "base:water" || t.id == "base:lava") t.hardness = -1, t.shape = BlockShape::Fluid, t.fluid_level = FLUID_LEVELS;
+			if (t.id == "base:water") t.fluid_type = "tnx:water", t.shield = .6f; // as waste.lua makes it
 			registry.add(t);
 			base.push_back(t.id);
 		}
@@ -189,6 +194,7 @@ struct Rig {
 			server->take_messages(cid);
 			while (pool->queued() || pool->running()) std::this_thread::sleep_for(std::chrono::microseconds(50));
 			for (const ModAction &a : mm.take_actions()) {
+				if (has(to_json(a.args), "pool_0_72_0")) lamps.insert(to_json(a.args));
 				if (a.key == "player_damage") hurt += a.args.get_number("amount");
 				if (has(a.key, "nordic_nuclear.")) texts += a.key + " ";
 				if (to_json(a.args).find("nordic_nuclear:geiger") != std::string::npos) clicks++;
@@ -198,7 +204,7 @@ struct Rig {
 		for (const ModLogEntry &l : mm.take_log())
 			if (l.level >= 1 && l.mod == "nordic_nuclear" && said.insert(l.text).second) CHECK_MSG(false, l.text);
 	}
-	std::set<std::string> said;
+	std::set<std::string> said, lamps;
 	void seconds(double s) { step(int(s / TICK_DT + 0.5)); }
 	std::string run(const std::string &code) {
 		publish();
@@ -507,6 +513,80 @@ static void test_own_power() {
 	CHECK(r.number(flows) > 3600 && r.state("temperature") < 300);
 }
 
+// A pool the player digs: a rack cools rods only under two blocks of water, water holds the radiation back, pipes fill and empty it, the cask
+// keeps it all in, and a chest does not.
+static void test_waste() {
+	std::printf("kjølebasseng, beholder og kister\n");
+	Rig r;
+	const auto level = [&](double y) { return r.number("tnx.climate.radiation(0.5, " + std::to_string(y) + ", 0.5)"); };
+	const auto rack = [&](const std::string &what) { return r.number("tnx.machines.info(0, 72, 0).buffers['nordic_nuclear:" + what + "'].amount"); };
+	r.pz = 0.5;
+	r.run("for x = -1, 1 do for z = -1, 1 do for y = 72, 75 do tnx.world.set_block(x, y, z, 'base:air') end end end tnx.world.set_block(0, 72, 0, 'nordic_nuclear:fuel_rack')");
+	r.step(5);
+	r.run("tnx.machines.insert(0, 72, 0, 'nordic_nuclear:spent_fuel_rod', 16)");
+	r.seconds(330);
+	CHECK_MSG(rack("cooled_fuel_rod") == 0 && has(r.run("return tnx.machines.info(0, 72, 0).state"), "dry"), "tørt: ingenting kjøles");
+	const double dry = level(76.5);
+	r.run("for x = -1, 1 do for z = -1, 1 do for y = 72, 75 do if tnx.world.get_block(x, y, z) == 'base:air' then tnx.world.set_block(x, y, z, 'base:water') end end end end");
+	r.seconds(5);
+	const double wet = level(76.5);
+	std::printf("  16 brukte staver, målt på kanten: tørt %.0f, under vann %.0f per time\n", dry, wet);
+	CHECK(dry > 300 && wet < dry * .15 && wet > 0);
+	CHECK_MSG(r.lamps.size() == 1, "ett lys over stativet, fant " + std::to_string(r.lamps.size()));
+	r.seconds(610);
+	CHECK_MSG(rack("cooled_fuel_rod") == 2 && rack("spent_fuel_rod") == 13, std::to_string(rack("cooled_fuel_rod")) + " " + std::to_string(rack("spent_fuel_rod")));
+	r.run("tnx.world.set_block(0, 73, 0, 'nordic_ores:lead_block')");
+	r.seconds(400);
+	CHECK_MSG(rack("cooled_fuel_rod") == 2, "en blokk over stativet: ikke noe vann der");
+	r.run("tnx.world.set_block(0, 73, 0, 'base:water')");
+	r.seconds(300 * 14 + 20);
+	CHECK_MSG(rack("cooled_fuel_rod") == 16 && rack("spent_fuel_rod") == 0, "alle er kjølt");
+	const double cooled = level(76.5);
+	CHECK_MSG(cooled < wet / 5, std::to_string(cooled));
+
+	// the cask takes only cooled rods and lets nothing out
+	r.run("tnx.machines.drain(0, 72, 0) tnx.world.set_block(3, 76, 0, 'nordic_nuclear:waste_cask')");
+	r.seconds(3);
+	CHECK(r.number("tnx.machines.insert(3, 76, 0, 'nordic_nuclear:cooled_fuel_rod', 100)") == 64);
+	CHECK_MSG(!has(r.run("return pcall(tnx.machines.insert, 3, 76, 0, 'nordic_nuclear:spent_fuel_rod', 1)") + r.run("return select(2, pcall(tnx.machines.insert, 3, 76, 0, 'nordic_nuclear:spent_fuel_rod', 1)) == 1"), "=> true\n=> true"), "varme staver i beholderen");
+	r.seconds(3);
+	CHECK_MSG(level(77) == 0, std::to_string(level(77)));
+	// a chest with rods in it radiates until they are taken out
+	const auto chest = [&](int rods) {
+		ModValue e = ModValue::map(), items = ModValue::map();
+		if (rods) items.set(N + "spent_fuel_rod", I(rods));
+		for (const auto &f : { std::make_pair("x", 2), { "y", 76 }, { "z", 0 }, { "frame", 0 } }) e.set(f.first, I(f.second));
+		e.set("kind", S("chest")), e.set("items", items);
+		r.mm.dispatch("container_changed", e);
+		r.seconds(3);
+	};
+	r.put(2, 76, 0, "base:chest");
+	r.step(3);
+	chest(8);
+	const double box = level(77);
+	CHECK_MSG(box > 200, std::to_string(box));
+	chest(0);
+	CHECK(level(77) == 0);
+
+	// by pipe: spent rods out of the reactor's fuel port and into a rack, cooled ones out again
+	r.pz = 8.5;
+	r.put(3, 76, 0, "air"), r.put(2, 76, 0, "air");
+	r.build();
+	r.run("tnx.machines.insert(C, 'nordic_nuclear:spent_fuel_rod', 5) tnx.world.set_block(-1, 77, 6, 'drv:box')");
+	r.seconds(20);
+	CHECK_MSG(r.number("tnx.transport.contents(-1, 77, 6).items['nordic_nuclear:spent_fuel_rod'] or 0") == 5, "brukte staver ut av luka med rør");
+	r.run("tnx.world.set_block(20, 76, 0, 'nordic_nuclear:fuel_rack') tnx.world.set_block(20, 77, 0, 'base:water') tnx.world.set_block(20, 78, 0, 'base:water') tnx.world.set_block(21, 76, 0, 'drv:spent')");
+	r.seconds(10);
+	CHECK(r.number("tnx.machines.info(20, 76, 0).buffers['nordic_nuclear:spent_fuel_rod'].amount") >= 15);
+	r.run("tnx.world.set_block(19, 76, 0, 'drv:box')");
+	r.seconds(320);
+	CHECK_MSG(r.number("tnx.transport.contents(19, 76, 0).items['nordic_nuclear:cooled_fuel_rod'] or 0") == 1, "avkjølte ut");
+
+	Rig big; // the build plan of the largest one has a steam port for each MW
+	big.build(7, 6, 7);
+	CHECK_MSG(big.number("(count('steam_port'))") == 8, big.run("return count('steam_port')"));
+}
+
 static void test_options() {
 	std::printf("ingen nær: smelter ikke. Verdensvalg: ingen, og eksplosjon\n");
 	Rig r;
@@ -573,6 +653,10 @@ static void test_dose() {
 	const double rods = rise(r);
 	r.bag["lead_case"] = 1;
 	const double cased = rise(r);
+	r.bag["spent_fuel_rod"] = 2, r.bag["cooled_fuel_rod"] = 4; // the case takes the hot ones first
+	const double mixed = rise(r);
+	CHECK_MSG(mixed > 10 && mixed < 30, std::to_string(mixed));
+	r.bag.erase("cooled_fuel_rod"), r.bag["spent_fuel_rod"] = 4;
 	r.bag.erase("lead_case");
 	r.worn = { { "head", "suit_helmet" }, { "chest", "suit_jacket" }, { "legs", "suit_trousers" }, { "feet", "suit_boots" } };
 	const double suited = rise(r);
@@ -612,9 +696,9 @@ static void test_dose() {
 
 int main(int argc, char **argv) {
 	CORE = argv[1], ROOT = argv[2];
-	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes, test_hand, test_own_power };
+	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes, test_hand, test_own_power, test_waste };
 	const int part = argc > 3 ? std::atoi(argv[3]) : 0;
-	for (int i = 0; i < 8; i++)
+	for (int i = 0; i < 9; i++)
 		if (!part || part == i + 1) tests[i]();
 	std::printf(failures ? "%d feil\n" : "alt i orden\n", failures);
 	return failures ? 1 : 0;

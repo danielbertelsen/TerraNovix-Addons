@@ -22,11 +22,13 @@ Klikk på luka med kull eller stokker i hånda, og på vannkoblingen med en bøt
 - **Dampmaskin:** 12 kW, 60 omdreininger, trenger en kjel på 60 kW.
 - **Dampturbin:** 100 kW, 600 omdreininger, trenger 300 kW.
 - **Stor dampturbin:** 250 kW, 600 omdreininger, trenger 750 kW.
+- **Dampturbin 1 MW:** 3000 omdreininger, trenger 3 MW. Et gassrør tar 1 MW varme, så legg ett rør til hver av tre eller fire dampkoblinger. Generatoren på 132 kV passer rett på.
 
 De bruker bare så mye damp som akslingen trenger. Er kjelen for liten, går de med mindre kraft.
 {recipe nordic_power:steam_engine}
 {recipe nordic_power:steam_turbine}
 {recipe nordic_power:steam_turbine_large}
+{recipe nordic_power:steam_turbine_huge}
 {recipe nordic_power:turbine_casing}
 
 ## Vannet tilbake

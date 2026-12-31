@@ -23,6 +23,8 @@ static ModFiles driver() {
 		tnx.add_to_tag("base:logs", { "base:oak_log" }) -- the base tags are not in this test
 		tnx.register_block({ id = "drv:hv", color = "#ffffff", shape = "cube" })
 		tnx.register_grid_node({ block = "drv:hv", resource = "tnx:power", role = "source", voltage = 22000, rate = 300000 })
+		tnx.register_block({ id = "drv:load132", color = "#ffffff", shape = "cube" })
+		tnx.register_grid_node({ block = "drv:load132", resource = "tnx:power", role = "consumer", rate = 900000, accepts = { min = 100000, max = 150000 } })
 		-- another addon's steam (a reactor): 2 m3/s
 		tnx.register_block({ id = "drv:reactor", color = "#ffffff", shape = "cube" })
 		tnx.register_grid_node({ block = "drv:reactor", resource = "tnx:gas", role = "source", rate = 2, item = "tnx:steam" })
@@ -687,6 +689,19 @@ static void test_steam() {
 	t = tank(r, 0, 20, 0);
 	CHECK_MSG(near(value(t, "flow"), 250000, 500), "250 kW: " + t);
 	CHECK_MSG(value(t, "water") < .1, "vannet ut i en tank: " + t);
+	// 1 MW: three pipes of steam, one to each port on the back, and the generator right against the shaft
+	CHECK_MSG(build(r, "nordic_power:steam_turbine_huge", 0, 60, 0) == 66, "blokker i 1 MW-turbinen");
+	for (int x = -5; x <= -1; x += 2) {
+		r.w.place(r.mm, x, 60, -4, gas);
+		r.w.place(r.mm, x, 60, -5, "drv:reactor");
+	}
+	for (int z = -4; z >= -10; z--) r.w.place(r.mm, 1, 60, z, z == -4 ? water : "nordic_logistics:tank");
+	CHECK_MSG(build(r, "nordic_power:generator_132000", 5, 60, 1) == 47, "blokker i 1 MW-generatoren");
+	r.w.place(r.mm, 7, 63, 0, "drv:load132");
+	r.run(900);
+	t = tank(r, 0, 60, 0);
+	std::printf("  1 MW-turbinen: %.0f kW på akselen, %.0f kW ut på 132 kV\n", value(t, "flow") / 1000, r.w.flow(7, 63, 0) / 1000);
+	CHECK_MSG(near(r.w.flow(7, 63, 0), 900000, 5000) && near(value(t, "flow"), 900000 / .98, 5000), t + " / " + info(r, 7, 62, 0));
 	CHECK(build(r, "nordic_power:steam_engine", 0, 40, 0) == 12);
 	r.w.place(r.mm, -2, 40, -1, "drv:reactor"); // right against the steam port, without a pipe
 	r.w.place(r.mm, 2, 40, 0, "base:stone"); // 900 Nm at 60 rpm

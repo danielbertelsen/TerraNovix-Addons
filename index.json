@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:12:35Z",
+  "generated": "2026-12-31T21:14:18Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -695,8 +695,8 @@
     {
       "id": "nordic_nuclear",
       "name": "Nordic Nuclear",
-      "version": "0.3.0",
-      "description": "A graphite reactor you lay out yourself: fuel, graphite, control rods and water channels in a shell of any size, steam for the turbines in Nordic Power, and pumps that need electricity. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, a pool of water and lead casks for the spent fuel, and a meltdown you choose the size of per world.",
+      "version": "0.4.0",
+      "description": "Two reactors you lay out yourself in a shell of any size, with fuel, control rods, water channels and pumps that need electricity: one of graphite that runs on natural uranium and boils its own steam, and a safer one of water that needs uranium from the centrifuge and a steam generator. The steam drives the turbines in Nordic Power. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, a pool of water and lead casks for the spent fuel, and a meltdown you choose the size of per world.",
       "api": "1.275",
       "requires": [
         "block_radiation",
@@ -724,14 +724,15 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 55734,
-      "url": "releases/nordic_nuclear/nordic_nuclear-0.3.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.3.0/nordic_nuclear-0.3.0.zip",
-      "sha256": "2405aac9171afb1fa8095039b51a5754e396391d844c43ede7e1021f3269dec9",
+      "size": 70016,
+      "url": "releases/nordic_nuclear/nordic_nuclear-0.4.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.4.0/nordic_nuclear-0.4.0.zip",
+      "sha256": "f53085d327cac2dc0ce04b528b0aea2fcf49fd4a3f8e3535893ab56d4ec970df",
       "validated_api": "1.277",
       "versions": [
         "0.2.0",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {

@@ -56,6 +56,13 @@ Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.p
 | circuits | click | [Normal click (Breviceps, Freesound)](https://freesound.org/people/Breviceps/sounds/448086/) |
 | circuits | piston | [Air (or steam) pressure release (brunoboselli, Freesound)](https://freesound.org/people/brunoboselli/sounds/457294/) |
 | building_blocks | creak | [Creaking Wood 4 Steps (Rudmer_Rotteveel, Freesound)](https://freesound.org/people/Rudmer_Rotteveel/sounds/502507/) |
+| villages | greet | [hmm oh.wav (esperar, Freesound)](https://freesound.org/people/esperar/sounds/170778/) |
+| villages | coins | [handful-of-coins-006 (ilyaShevelev, Freesound)](https://freesound.org/people/ilyaShevelev/sounds/847349/) |
+| villages | horn | [Viking Horn in D.wav (roemergruft, Freesound)](https://freesound.org/people/roemergruft/sounds/704440/) |
+| boats | sail | [SailDeploy.wav (codefhd, Freesound)](https://freesound.org/people/codefhd/sounds/465605/) |
+| boats | bail | [Water Pouring Out of Bucket (Breviceps, Freesound)](https://freesound.org/people/Breviceps/sounds/508178/) |
+| rails | switch | [Pulling a lever.mp3 (A_Kuha, Freesound)](https://freesound.org/people/A_Kuha/sounds/676412/) |
+| rails | couple | [Clank1.wav (BMacZero, Freesound)](https://freesound.org/people/BMacZero/sounds/94127/) |
 
 **Grense for like maskiner:** spillet spiller høyst 8 løkker samtidig (de nærmeste). Summingen i Nordic Power settes på
 høyst 24 omformere.

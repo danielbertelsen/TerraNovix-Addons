@@ -1,0 +1,33 @@
+{
+  "sounds": {
+    "nordic_villages:greet_m": {
+      "file": "greet.ogg",
+      "volume": 0.6,
+      "pitch": [
+        0.85,
+        1.05
+      ]
+    },
+    "nordic_villages:greet_f": {
+      "file": "greet.ogg",
+      "volume": 0.6,
+      "pitch": [
+        1.45,
+        1.65
+      ]
+    },
+    "nordic_villages:coins": {
+      "file": "coins.ogg",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_villages:horn": {
+      "file": "horn.ogg",
+      "volume": 0.7,
+      "cooldown": 30
+    }
+  }
+}

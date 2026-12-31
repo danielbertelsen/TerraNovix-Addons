@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:56:21Z",
+  "generated": "2026-12-31T22:30:07Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -114,7 +114,7 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
       "api": "1.266",
       "requires": [
@@ -161,10 +161,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 239492,
-      "url": "releases/nordic_boats/nordic_boats-0.6.4.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.4/nordic_boats-0.6.4.zip",
-      "sha256": "15fd41289a918df696d1f7d16791d5d3fe240218b3417c9de85ec21cfadf66c0",
+      "size": 284005,
+      "url": "releases/nordic_boats/nordic_boats-0.6.5.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.5/nordic_boats-0.6.5.zip",
+      "sha256": "ebb0d6f78b6adee7d91c4f9aff949f1050d26e63f7d644675e231b96f725df75",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
@@ -182,7 +182,8 @@
         "0.6.1",
         "0.6.2",
         "0.6.3",
-        "0.6.4"
+        "0.6.4",
+        "0.6.5"
       ]
     },
     {
@@ -842,7 +843,7 @@
     {
       "id": "nordic_rails",
       "name": "Nordic Rails",
-      "version": "0.14.0",
+      "version": "0.14.1",
       "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps and trains without a driver.",
       "api": "1.271",
       "requires": [
@@ -891,13 +892,14 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 381017,
-      "url": "releases/nordic_rails/nordic_rails-0.14.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.14.0/nordic_rails-0.14.0.zip",
-      "sha256": "087f8c6819b1b6d13657efa91a6057640d9a1f971caad678583f9fac08a01d84",
+      "size": 399235,
+      "url": "releases/nordic_rails/nordic_rails-0.14.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.14.1/nordic_rails-0.14.1.zip",
+      "sha256": "e4ce6620f4dae1b9fd9eaad0826ad3e4628823d764545ac7725f36d138b065fd",
       "validated_api": "1.277",
       "versions": [
-        "0.14.0"
+        "0.14.0",
+        "0.14.1"
       ]
     },
     {
@@ -1094,7 +1096,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.8.2",
+      "version": "0.8.3",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade, and run inside when robbers raid the village (with Nordic Enemies). In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -1119,10 +1121,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 128660,
-      "url": "releases/nordic_villages/nordic_villages-0.8.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.2/nordic_villages-0.8.2.zip",
-      "sha256": "8c1d6195476025b8ed1da06e596548e24a52f18479eeff13829544923e666a06",
+      "size": 197511,
+      "url": "releases/nordic_villages/nordic_villages-0.8.3.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.3/nordic_villages-0.8.3.zip",
+      "sha256": "eec409a39b172fe2eb10bc7c5731dbdff24ff057d119cbe08df4d59b7c550fb2",
       "validated_api": "1.277",
       "versions": [
         "0.1.7",
@@ -1140,7 +1142,8 @@
         "0.7.5",
         "0.8.0",
         "0.8.1",
-        "0.8.2"
+        "0.8.2",
+        "0.8.3"
       ]
     }
   ]

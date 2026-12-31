@@ -112,7 +112,7 @@ struct Rig {
 		pkg.mods = { addon("nordic_machines"), addon("nordic_logistics"), addon("nordic_power"), addon("nordic_ores"), addon("nordic_nuclear") };
 		ModFiles d;
 		d.folder = "drv";
-		d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.273","main":"main.lua","depends":["nordic_nuclear"],"permissions":["world.edit","entities.edit"]})" });
+		d.files.push_back({ "mod.json", R"({"id":"drv","api":"1.275","main":"main.lua","depends":["nordic_nuclear"],"permissions":["world.edit","entities.edit"]})" });
 		d.files.push_back({ "main.lua", DRIVER });
 		pkg.mods.push_back(d);
 		mm.load(pkg);

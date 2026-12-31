@@ -1,1 +1,1 @@
-{ "format": 1, "id": "nuclear_probe", "name": "Nuclear probe", "version": "0.0.1", "description": "Bare for testen.", "api": "1.273", "runtime": "lua", "main": "main.lua", "depends": ["nordic_nuclear"], "permissions": ["world.edit", "entities.edit"] }
+{ "format": 1, "id": "nuclear_probe", "name": "Nuclear probe", "version": "0.0.1", "description": "Bare for testen.", "api": "1.275", "runtime": "lua", "main": "main.lua", "depends": ["nordic_nuclear"], "permissions": ["world.edit", "entities.edit"] }

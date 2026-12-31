@@ -24,7 +24,7 @@ EGNE = {
     "tabs": {"tabs", "value", "notify"},
     "list": {"rows", "height", "value", "search", "press", "placeholder", "notify"},
     "item": {"item", "count", "enabled"},
-    "map": {"center", "radius", "size", "markers", "fog", "frame"},
+    "map": {"center", "radius", "size", "markers", "fog", "frame", "terrain", "curves", "press", "width"},
     "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory", "machine", "quick"},
     "image": {"image", "item", "width", "height"},
     "graph": {"series", "min", "max", "height"},
@@ -78,7 +78,7 @@ def sjekk_lua(tekst, fil, f):
                     hvor = "hører ikke til en " + typ if navn in alle else "er ukjent"
                     f.feil(fil, lin, "U01", f"ui.open: feltet \"{navn}\" {hvor} (en {typ} har {', '.join(sorted(FELLES | EGNE[typ]))})")
             idv = re.fullmatch(r"\"([^\"]*)\"", felt.get("id", ""))
-            if (typ not in ("label", "map", "image", "graph", "canvas") or felt.get("press") == "true") and "id" not in felt:
+            if (typ not in ("label", "map", "image", "graph", "canvas") or felt.get("press") == "true" or felt.get("terrain") == "true") and "id" not in felt:
                 f.feil(fil, lin, "U01", f"ui.open: en {typ} trenger \"id\" (små bokstaver, tall og _)")
             elif idv and not ID.fullmatch(idv.group(1)):
                 f.feil(fil, lin, "U01", f"ui.open: id \"{idv.group(1)}\" må være 1-32 små bokstaver, tall og _")

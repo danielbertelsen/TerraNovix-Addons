@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "description": "A graphite reactor you lay out yourself: fuel, graphite, control rods and water channels in a shell of any size, steam for the turbines in Nordic Power, and pumps that need electricity. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, and a meltdown you choose the size of per world.",
   "category": "machines",
-  "api": "1.273",
+  "api": "1.275",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base", "nordic_machines", "nordic_ores", "nordic_logistics", "nordic_power" ],

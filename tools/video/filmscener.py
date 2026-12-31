@@ -7,14 +7,14 @@ PC = "Recorded on Ryzen 5 7600 · RTX 5060 · 16 GB DDR5"
 Y = scener.Y
 RULES = dict(scener.RULES, mobs_passive=True, seasons={"enabled": True, "days": 100})
 WARM = ["nordic_animals", "nordic_biomes", "nordic_building_blocks", "nordic_ruins", "nordic_farming", "nordic_logistics", "nordic_machines",
-        "nordic_minecarts", "nordic_ores", "nordic_trains", "nordic_villages", "nordic_power", "nordic_survival"]
+        "nordic_rails", "nordic_ores", "nordic_villages", "nordic_power", "nordic_survival"]
 
 
 # ---------------------------------------------------------------- promoverdenen: dalen med brua, toget og gruva
 
 def train():
     """Damptoget fra promobildet (tog.gd i promobilde/verktoy), med drivboggi. x peker mot nesa, z på tvers."""
-    t, n, o = "nordic_trains:", "nordic_building_blocks:", "nordic_ores:"
+    t, n, o = "nordic_rails:", "nordic_building_blocks:", "nordic_ores:"
     steps = [["yaw", 180], ["stand", [4574, 189, 1511]], ["wait", 2], ["lift", [4560, 183, 1507], [4577, 190, 1516]]]
     for name, item, z in (("tog", "frame_11", 1511), ("vogn1", "frame_7", 1501), ("vogn2", "frame_7", 1493)):
         steps += [["stand", [4574, 189, z]], ["wait", 1], ["item", t + item, [4568, 182, z]], ["wait", 2], ["car", name, [4568, z]]]
@@ -54,7 +54,7 @@ def train():
 
 def promo():
     """Promoverdenen fra før, med strøm over jernbanen og et tog som går av seg selv over brua."""
-    t = "nordic_trains:"
+    t = "nordic_rails:"
     steps = [["cmd", "time set 11"], ["cmd", "weather clear 1000000"], ["stand", [4575, 200, 1500]], ["wait", 3]]
     for name, x, z in (("a", 4498, 1498), ("b", 4553, 1480), ("c", 4600, 1462), ("d", 4648, 1440)):
         steps.append(["mast", name, 132, [x, z], "_rw"])
@@ -186,7 +186,7 @@ def lang(facts=None):
         tun("kretser", 4, [45, y + 2.8, 137.5], [38.5, y + 0.6, 129.5], "Program your own circuits", [41.5, y + 0.6, 132]),
         tog(5, day=SUMMER, text="Build your own trains"),
         tun("gruvevogn", 4, [97, y + 4, 204], [86, y + 1, 192], "Ride your own rails", player=True, settle=3,
-            steps=[["stand", [92, y + 4, 194]], ["event", "item_used", {"player": 1, "item": "nordic_minecarts:minecart", "has_target": True, "x": 92, "y": y - 1, "z": 190}],
+            steps=[["stand", [92, y + 4, 194]], ["event", "item_used", {"player": 1, "item": "nordic_rails:minecart", "has_target": True, "x": 92, "y": y - 1, "z": 190}],
                    ["wait", 3], ["event", "seat_input", {"player": 1, "forward": 1, "strafe": 0}]]),
         tun("bat", 4, [4, y + 3, 207], [-8, y, 198], "Build boats that really float", [-8, y + 1, 199]),
         # hallen er tom for folk (Nordic Ruins har ingen troll, bare hallen etter dem): kjempeskjelettet til venstre, tronen innerst, og nok ild til at det synes

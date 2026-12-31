@@ -76,6 +76,13 @@ tnx.on("ui_action", function(e)
   tnx.trade.request("player:" .. e.player, "npc:" .. who.id, { give = sells and coins or thing, get = sells and thing or coins }, "villager")
 end)
 
+tnx.on("trade_done", function(e)
+  local player = e.reason == "villager" and tonumber(e.a:match("^player:(%d+)$"))
+  for _, p in ipairs(player and tnx.players.list() or {}) do
+    if p.id == player then tnx.play_sound("nordic_villages:coins", p.x, p.y + 1, p.z) end
+  end
+end)
+
 tnx.on("trade_failed", function(e)
   local player = e.reason == "villager" and tonumber(e.a:match("^player:(%d+)$"))
   if player then tnx.players.message(player, "mod.nordic_villages.trade." .. (e.error == "no_items" and "too_little" or "failed")) end

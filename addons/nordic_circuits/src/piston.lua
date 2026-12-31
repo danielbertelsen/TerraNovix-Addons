@@ -15,6 +15,8 @@ tnx.register_block({ id = HEAD, shape = "boxes", rotates = true, up_down = true,
 
 local BASES = { [PISTON] = true }
 
+local function hiss(x, y, z) tnx.play_sound(M .. "piston", x + 0.5, y + 0.5, z + 0.5) end
+
 local function push(x, y, z, f, suf)
   local d = f.d
   local n = 0 -- blokker foran som skal skyves
@@ -27,6 +29,7 @@ local function push(x, y, z, f, suf)
     if c and (c.reason == "unbreakable" or c.reason == "protected") then return end
     n = n + 1
   end
+  hiss(x, y, z)
   if n == 0 then
     tnx.world.set_block(x + d[1], y + d[2], z + d[3], HEAD .. suf)
     return
@@ -48,7 +51,10 @@ end)
 
 local function retract(x, y, z, f, suf)
   local hx, hy, hz = x + f.d[1], y + f.d[2], z + f.d[3]
-  if U.block(hx, hy, hz) == HEAD .. suf then tnx.world.set_block(hx, hy, hz, "base:air") end
+  if U.block(hx, hy, hz) == HEAD .. suf then
+    hiss(x, y, z)
+    tnx.world.set_block(hx, hy, hz, "base:air")
+  end
 end
 
 tnx.on("signal_changed", function(e)

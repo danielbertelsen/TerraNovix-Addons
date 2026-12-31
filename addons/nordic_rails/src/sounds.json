@@ -1,0 +1,30 @@
+{
+  "sounds": {
+    "nordic_rails:engine": {
+      "file": "engine.ogg",
+      "volume": 0.7,
+      "loop": true
+    },
+    "nordic_rails:rolling": {
+      "file": "rolling.ogg",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_rails:whistle": {
+      "file": "whistle.ogg",
+      "volume": 1.0
+    },
+    "nordic_rails:switch": {
+      "file": "switch.ogg",
+      "volume": 0.6
+    },
+    "nordic_rails:couple": {
+      "file": "couple.ogg",
+      "volume": 0.7,
+      "pitch": [
+        0.85,
+        1.0
+      ]
+    }
+  }
+}

@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.20.1
+- Rustningsbenken og oppskriftene viser «Stålbarrer» i stedet for «Steel Ingots» (punkt 836).
+
 ## 0.20.0 (punkt 780)
 - **Lyd:** hammerverket hamrer mens det arbeider, smelteverket durer, støpingen freser og reparasjonsbenken klinger.
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

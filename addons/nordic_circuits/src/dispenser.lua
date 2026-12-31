@@ -15,6 +15,7 @@ local function fire(x, y, z, f)
   local c = tnx.containers.list(x, y, z)
   if not (c and c.ok and c.slots[1]) then return end
   local s = c.slots[1]
+  tnx.play_sound(M .. "click", x + 0.5, y + 0.5, z + 0.5)
   local fx, fy, fz = x + d[1], y + d[2], z + d[3]
   local front = tnx.containers.list(fx, fy, fz)
   if front and front.ok and front.kind == "chest" then

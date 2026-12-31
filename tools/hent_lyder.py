@@ -42,6 +42,23 @@ SOURCES = {
     506716: ("506/506716_2194110", "Gurgling monster", "Darsycho"),
     256603: ("256/256603_2276808", "Male Grunts", "Kodack"),
     413183: ("413/413183_8090574", "male_hurt7", "micahlg"),
+    567249: ("567/567249_7108319", "Bricks/Stones/Rocks/Gravel Falling", "iwanPlays"),
+    430589: ("430/430589_1944550", "FX_Mill_stone_corn_grain_Arilje_circular_mouvement_slow", "PLukx"),
+    235350: ("235/235350_3839046", "washing machine (laundry machine) centrifugation", "Ubehag"),
+    520200: ("520/520200_6767177", "Industrial Alarm", "Latranz"),
+    448086: ("448/448086_9159316", "Normal click", "Breviceps"),
+    457294: ("457/457294_300738", "Air (or steam) pressure release", "brunoboselli"),
+    353199: ("353/353199_2120176", "inside a beehive", "pillonoise"),
+    393820: ("393/393820_7399650", "Welding Electricity Sparks", "Wakerone"),
+    502507: ("502/502507_4921277", "Creaking Wood 4 Steps", "Rudmer_Rotteveel"),
+    449955: ("449/449955_9159316", "Wooden Thud (Mono)", "Breviceps"),
+    170778: ("170/170778_377731", "hmm oh.wav", "esperar"),
+    847349: ("847/847349_18549149", "handful-of-coins-006", "ilyaShevelev"),
+    704440: ("704/704440_3121495", "Viking Horn in D.wav", "roemergruft"),
+    465605: ("465/465605_9771847", "SailDeploy.wav", "codefhd"),
+    508178: ("508/508178_9159316", "Water Pouring Out of Bucket", "Breviceps"),
+    676412: ("676/676412_4962154", "Pulling a lever.mp3", "A_Kuha"),
+    94127: ("94/94127_1554918", "Clank1.wav", "BMacZero"),
 }
 
 # addon: { fil: (kilde, start s, lengde s, sekunder krysstoning for løkker eller None for enkeltlyd) }
@@ -71,6 +88,32 @@ SOUNDS = {
         "nokken_idle": (506716, 4.5, 3, None), "nokken_hurt": (506716, 35, 1, None),
         "robber_idle": (256603, 3.6, 0.6, None), "robber_hurt": (413183, 0, 0.8, None),
     },
+    "nordic_nuclear": {
+        "centrifuge": (235350, 210, 10, 1), "boiling": (370217, 1, 12, 1), "reactor_hum": (641335, 0, 7.9, 0.5),
+        "alarm": (520200, 0, 2.9, None), "vent": (234782, 0.1, 1.3, None),
+    },
+    "nordic_ores": {
+        "crusher": (567249, 0, 3, 0.3), "washer": (240333, 3, 8, 1), "drill": (401968, 17.3, 4.6, 0.5), "arc": (393820, 4.5, 3, 0.2),
+    },
+    "nordic_farming": {
+        "quern": (430589, 10, 12, 1), "kitchen": (370217, 6, 10, 1), "smokehouse": (650574, 0, 5, 0.3),
+        "loom": (449955, 0, 0.5, ("beat", 0.8)), "bees": (353199, 0, 12, 2),
+    },
+    "nordic_circuits": {
+        "click": (448086, 0, 0.05, None), "piston": (457294, 8.75, 1.2, None),
+    },
+    "nordic_building_blocks": {
+        "creak": (502507, 1.8, 0.9, None),
+    },
+    "nordic_villages": {
+        "greet": (170778, 0.45, 0.75, None), "coins": (847349, 0, 0.23, None), "horn": (704440, 0.6, 7.2, None),
+    },
+    "nordic_boats": {
+        "sail": (465605, 1.0, 3, None), "bail": (508178, 0.2, 1.6, None),
+    },
+    "nordic_rails": {
+        "switch": (676412, 4.0, 1.0, None), "couple": (94127, 0, 0.67, None),
+    },
 }
 
 
@@ -82,9 +125,13 @@ def decode(path, start, length):
 
 def shape(x, xf):
     x = x - x.mean()
+    if isinstance(xf, tuple):  # ett slag gjentatt fire ganger i jevn takt (veven)
+        beat = np.zeros(int(xf[1] * SR))
+        beat[:len(x)] = x[:len(beat)]
+        return np.tile(beat * PEAK / 2 / np.abs(beat).max(), 4)
     if xf is None:  # enkeltlyd: korte toninger og full topp
         t = np.arange(len(x)) / SR
-        return x * np.minimum(1, t / 0.005) * np.minimum(1, (t[-1] - t) / 0.08) * PEAK / np.abs(x).max()
+        return x * np.minimum(1, t / 0.005) * np.minimum(1, (t[-1] - t) / min(0.08, t[-1] / 4 + 1e-9)) * PEAK / np.abs(x).max()
     n = int(xf * SR)
     fade = np.linspace(0, np.pi / 2, n)
     x = np.concatenate([x[-n:] * np.cos(fade) + x[:n] * np.sin(fade), x[n:-n]])  # slutten toner over i starten
@@ -116,7 +163,7 @@ def credit(source):
 
 
 def write_credits():
-    doc = ["# Lydene i Power, Smithing, Logistics, Oil og Enemies (punkt 780)", "",
+    doc = ["# Lydene i addonene (punkt 780)", "",
            "Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.py` (skriver denne fila).", "",
            "| Addon | Fil (.ogg) | Opptak |", "|---|---|---|"]
     for mod, sounds in SOUNDS.items():
@@ -125,7 +172,7 @@ def write_credits():
             files.setdefault(spec[0], []).append(f"`src/sounds/{name}.ogg`")
         path = ROOT / "addons" / mod / "Inspirasjon.md"
         old = path.read_bytes().decode() if path.exists() else (
-            f"# Inspirasjon for Nordic {mod.split('_')[1].title()}\n\n| Navn | Lenke | Lisens | Hva vi lånte |\n|---|---|---|---|\n")
+            f"# Inspirasjon for Nordic {mod[7:].replace('_', ' ').title()}\n\n| Navn | Lenke | Lisens | Hva vi lånte |\n|---|---|---|---|\n")
         nl = "\r\n" if "\r\n" in old else "\n"
         rows = [f"| {credit(s)[0]} | {credit(s)[1]} | CC0 | Lyden i {', '.join(f)}. |" for s, f in files.items()]
         keep = [line for line in old.rstrip().splitlines() if "Freesound)" not in line]

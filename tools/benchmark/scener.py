@@ -311,4 +311,28 @@ def spill():
     }
 
 
-SCENES = {"by": by, "levendeby": levende_by, "spill": spill, "server": server, "sp": sp, "mp": mp}
+def alt(citizens=200):
+    """Alle addons samtidig med mye last (punkt 771): den levende byen, og rundt den tog, båter, strømnett, vannhjul, PLS-er og dyr."""
+    g = GROUND
+    town = levende_by(citizens)
+    ships, boat_patch = boats(g, 145, 4)
+    steps = [["stand", [0, g + 40, 0]], ["wait", 20]]
+    for box in ([-66, -136, 66, -76], [-66, 84, 66, 128], [-82, 132, 70, 182]):  # utenfor husene, som går til ca. 76
+        steps += level([[x, box[1], min(x + 67, box[2]), box[3]] for x in range(box[0], box[2], 68)], g)
+    steps += trains(g, 90, 4) + grid(g, -60, -118, 12, 60) + waterwheels(g, -60, -130, 4) + plcs(g, -40, -80, 8) + ships
+    steps += town["steps"] + [["stand", [0, g + 30, 0]], ["wait", 3]]
+    animals = ["base:cow", "base:sheep", "base:pig", "base:chicken", "nordic_animals:goat", "nordic_animals:dog"]
+    steps += [["cmd", "summon %s %d %d %d" % (animals[i % 6], -58 + 13 * (i % 10), g, 80 if i < 10 else -73 - (i // 20))] for i in range(40)]
+    town_patch = town["patch"]
+
+    def patch(data, cars):
+        town_patch(data, cars)
+        boat_patch(data, cars)
+
+    mods = ["base", "bench_hook"] + sorted(p.parent.name for p in ADDONS.glob("*/src") if p.is_dir())
+    town.update(mods=mods, steps=steps, patch=patch, world=dict(generated(), rules=dict(RULES, mobs_passive=True, mobs_hostile=True)),
+                measure={"stand": [0.5, g + 30, -30.5], "circle": 60, "seconds": 60, "settle": 60})
+    return town
+
+
+SCENES = {"alt": alt, "by": by, "levendeby": levende_by, "spill": spill, "server": server, "sp": sp, "mp": mp}

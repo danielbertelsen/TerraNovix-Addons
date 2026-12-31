@@ -405,10 +405,10 @@ def main():
         im.save(p)
     p = tex / "vacuum_pipe.png"
     if not p.exists():
-        g = Image.new("RGBA", (64, 64), (200, 225, 240, 70))
+        g = Image.new("RGBA", (64, 64), (200, 225, 240, 14))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(120, 140, 155, 230), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     for bid, extra, en, nb, color in BLOCKS:
         for t in set(extra.get("textures", {}).values()):
@@ -422,14 +422,14 @@ def main():
         g = Image.new("RGBA", (64, 64), (225, 215, 150, 90))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(150, 135, 50, 235), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     p = tex / "fluid_pipe.png"
     if not p.exists() or Image.open(p).mode != "RGBA":
         g = Image.new("RGBA", (64, 64), (150, 200, 235, 80))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(60, 100, 140, 230), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     p = tex / "tank.png"
     if not p.exists() or Image.open(p).mode != "RGBA":

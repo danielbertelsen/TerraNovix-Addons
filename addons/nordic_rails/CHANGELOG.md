@@ -1,5 +1,8 @@
 # Nordic Rails
 
+## 0.14.1 (punkt 780)
+- Lyd: gruvevogner skramler mens de kjører, og sporveksel og kobling smeller.
+
 ## 0.14.0
 - **Nordic Minecarts og Nordic Trains er slått sammen til Nordic Rails** (punkt 865). Alle id-er begynner med `nordic_rails:`. Gamle verdener mister skinner, vogner og tog fra de to gamle addonene.
 - **Én sporvekselnøkkel** til begge slags spor: den tar den nærmeste sporvekselen. Den sier nå fra når det ikke er noen der, også på smale skinner.

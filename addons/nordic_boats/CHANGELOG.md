@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.6.5 (punkt 780)
+- Lyd: seilet når det heises, fires og legges over, og lensepumpa.
+
 ## 0.6.4 (punkt 825)
 - Båter har vanlig friksjon mot grunnen igjen. Omveien for at en kanalvegg bremset en skrå båt, er borte fordi core er rettet. Krever ny core.
 

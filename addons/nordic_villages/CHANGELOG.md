@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.8.2
+- **Rettet (punkt 835):** tomta til et nabohus kunne grave en flere blokker dyp grøft foran døra, så beboeren sto ute og kom ikke inn. Terrenget går nå mykt over mellom tomtene. Bare nye landsbyer får rettelsen.
+
 ## 0.8.1
 - Gryter, bål, skinnfeller og annet fra Nordic Depths kommer nå fra Nordic Ruins.
 

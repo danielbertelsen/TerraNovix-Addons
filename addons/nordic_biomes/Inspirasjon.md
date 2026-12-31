@@ -8,5 +8,4 @@
 | Indian summer evening Norway Crickets and Birds (LarsErikErtzgaardRingen, Freesound) | https://freesound.org/people/LarsErikErtzgaardRingen/sounds/585318/ | CC0 | Englyden (`src/sounds/meadow.ogg`): utdrag laget til mono-løkke med `tools/hent_lyder.py`. |
 | Swamp Ambience (RyanKingArt, Freesound) | https://freesound.org/people/RyanKingArt/sounds/547690/ | CC0 | Myrlyden (`src/sounds/bog.ogg`): utdrag laget til mono-løkke med `tools/hent_lyder.py`. |
 | Tawny Owl Calling at Night, Estonia (inspire153, Freesound) | https://freesound.org/people/inspire153/sounds/867131/ | CC0 | Nattlyden (`src/sounds/night.ogg`): utdrag laget til mono-løkke med `tools/hent_lyder.py`. |
-| Wind Arctic Cold, Synthesized (Qvantor, Freesound) | https://freesound.org/people/Qvantor/sounds/877968/ | CC0 | Vinden på fjellet og vidda og om vinteren (`src/sounds/wind.ogg`): utdrag laget til mono-løkke med `tools/hent_lyder.py`. |
 | water drops in cave (banasz, Freesound) | https://freesound.org/people/banasz/sounds/583804/ | CC0 | Hulelyden (`src/sounds/cave.ogg`): utdrag laget til mono-løkke med `tools/hent_lyder.py`. |

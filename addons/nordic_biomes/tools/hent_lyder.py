@@ -12,7 +12,6 @@ SOUNDS = {
     "meadow": ("585/585318_11576705-hq.mp3", 10, 40),
     "bog":    ("547/547690_11069322-hq.mp3", 5, 40),
     "night":  ("867/867131_16094772-hq.mp3", 0, 24),
-    "wind":   ("877/877968_19512113-hq.mp3", 0, 32),
     "cave":   ("583/583804_7841129-hq.mp3", 0, 23),
 }
 XF = 2  # sekunder slutten toner over i starten, så løkka ikke klikker

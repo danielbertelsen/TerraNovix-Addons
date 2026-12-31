@@ -139,7 +139,7 @@ def unpack_promo(a, home):
     copy_promo(a, "promobilde/mods/promobilde", home.user / "mods" / "promobilde")
     target = home.user / "worlds" / "promobilde"
     copy_promo(a, "promobilde/verden/promobilde", target)
-    # toget der er fra en eldre Nordic Trains uten motor: filmscener.py bygger det på nytt
+    # toget der er fra en eldre utgave av togene uten motor: filmscener.py bygger det på nytt
     for f in ("subgrids.json", "couplings.json"):
         (target / "regions" / f).unlink(missing_ok=True)
     shutil.rmtree(target / "regions" / "grids", ignore_errors=True)

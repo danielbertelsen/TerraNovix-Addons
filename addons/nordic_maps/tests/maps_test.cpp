@@ -12,7 +12,7 @@ struct TrainWorld : FakeWorld {
 	}
 	const SubgridInfo *subgrid(int frame) override {
 		train.frame = frame;
-		train.mod = "nordic_trains", train.tag = "nordic_trains:car";
+		train.mod = "nordic_rails", train.tag = "nordic_rails:car";
 		train.pose.x = 60, train.pose.y = 64, train.pose.z = 60 + frame - 1001;
 		return &train;
 	}

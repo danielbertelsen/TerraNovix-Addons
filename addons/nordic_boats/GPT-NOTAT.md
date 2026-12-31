@@ -50,7 +50,6 @@
 - C++-testen må ha hele vannfamilien (`water_flow_1`–`14`, `water_fall`), ellers regner kjernen vannet som en blokk og båten kan ikke settes ned.
 
 - Seil: `drive.lua` teller dem i `D.engines` og gir kraften videre. Å heise bytter blokker (`sail`, `sail_roll`, `sail_line`); et slikt bytte skal ikke veie båten på nytt. Seilene fires når føreren går fra rattet, og styrecomputeren bruker bare motor.
-- Kjernen regner en kanalvegg ved siden av en båt som ligger på skrå, som grunn (`WorldSet::on_ground` bruker boksen rundt den dreide båten) og bremser den. Derfor er friksjonen i `body()` nesten null (`SLIP` i `boats.lua`).
 - Rute der det ikke er plass til å snu, lagres med `;trang` bak veien (`harbors.lua`). Da holder båten retningen den ble kjørt i, også bakover.
 - Slep på rute: båten må ha lært veien begge veier, for den kan ikke snu med slep. I elv kan lekteren drive sidelengs og ta borti noe nedstrøms for ruta.
 

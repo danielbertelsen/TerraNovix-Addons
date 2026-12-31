@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.6.4 (punkt 825)
+- Båter har vanlig friksjon mot grunnen igjen. Omveien for at en kanalvegg bremset en skrå båt, er borte fordi core er rettet. Krever ny core.
+
 ## 0.6.3
 - Skummet bak båtene har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
 - **Store eksplosjoner graves mye fortere:** addonen hører bare om blokker på båter og andre kjøretøy, ikke om hver blokk et krater tar. Krever ny core for å merkes (punkt 766).

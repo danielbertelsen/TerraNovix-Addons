@@ -1,4 +1,4 @@
--- Prime movers: water wheels and the windmill. They give mechanical power (tnx:shaft) and nothing else.
+-- Prime movers: water wheels, the windmill and the large wind turbine. They give mechanical power (tnx:shaft) and nothing else.
 -- A source always turns its shaft at 60 rpm; water and wind decide the torque. Two sources with the same speed can share a shaft.
 local station = require("station")
 local prefix = "nordic_power:"
@@ -13,14 +13,22 @@ local wheels = {
   [prefix .. "water_wheel_large"] = { radius = 2, torque = 300, cells = 5 },
   [prefix .. "water_wheel_small"] = { radius = 1, torque = 100, cells = 3 },
 }
-local MILL_TORQUE, MILL_HUB = 400, 6
+local TURBINE = prefix .. "wind_turbine"
+local ARM, AXIS = 7, 6  -- the turbine's blade length, and the column of its tower in the pattern
+-- torque at full wind, height of the hub, how far from the hub the wind must be free
+local mills = {
+  [MILL] = { torque = 400, hub = 6, reach = 3 },
+  [TURBINE] = { torque = 4000, hub = 15, reach = 6 },  -- 4000 N·m at 60 rpm: 25 kW, all a shaft carries
+}
+local MILL_BUILD = prefix .. "windmill"  -- the windmill's multiblock is not named after its controller
+mills[MILL_BUILD] = mills[MILL]
 
 local function rows(...) return { ... } end
 
 local function mill_pattern()
   local layers, none = {}, "         "
   for y = 0, 10 do
-    local rotor = y == MILL_HUB and "SSSSHSSSS" or y >= 2 and "    S    " or none
+    local rotor = y == mills[MILL].hub and "SSSSHSSSS" or y >= 2 and "    S    " or none
     local wall = y <= 4 and "T" or "K"
     local full, ring = "   " .. wall:rep(3) .. "   ", "   " .. wall .. " " .. wall .. "   "
     if y == 0 then
@@ -86,18 +94,46 @@ local function water_push(pos, wheel, orientation)
   return math.max(-1, math.min(1, push / wheel.cells))
 end
 
+-- Three arms of blade blocks (up, down left, down right) on a column with a wide foot. z = 0 is the rotor, the tower is behind.
+local function turbine_pattern()
+  local hub, wide = mills[TURBINE].hub, 2 * AXIS + 1
+  local function row(x, text) return (" "):rep(x) .. text .. (" "):rep(wide - x - #text) end
+  local rotor = { [AXIS .. "," .. hub] = "H" }
+  for i = 1, ARM do
+    local dx, dy = math.floor(.866 * i + .5), math.floor(.5 * i + .5)
+    rotor[AXIS .. "," .. hub + i] = "S"
+    rotor[AXIS - dx .. "," .. hub - dy] = "S"
+    rotor[AXIS + dx .. "," .. hub - dy] = "S"
+  end
+  local layers = {}
+  for y = 0, hub + ARM do
+    local front = {}
+    for x = 0, wide - 1 do front[#front + 1] = rotor[x .. "," .. y] or " " end
+    local plus, cross = row(AXIS, "K"), row(AXIS - 1, "KKK")
+    if y == 0 then
+      layers[#layers + 1] = { table.concat(front), cross, cross, row(AXIS - 1, "KCK") }
+    elseif y <= hub then
+      layers[#layers + 1] = { table.concat(front), plus, cross, plus }
+    else
+      layers[#layers + 1] = { table.concat(front), row(0, ""), row(0, ""), row(0, "") }
+    end
+  end
+  return layers
+end
+
 -- Wind at the sails (0 to 1): stronger high up, weaker for everything solid just in front of the rotor.
-local function wind_push(pos, orientation)
+local function wind_push(pos, mill, orientation)
   local function at(u, v, n)
     local x, z = turn(u, n, orientation)
-    return pos.x + x, pos.y + MILL_HUB + v, pos.z + z
+    return pos.x + x, pos.y + mill.hub + v, pos.z + z
   end
   local x, y, z = at(0, 0, -4)
   local wind = tnx.wind.at(x, y, z)
   if not wind then return 0 end
   local free, total = 0, 0
   for _, n in ipairs({ -4, -6, -9 }) do
-    for _, o in ipairs({ { 0, 0 }, { 3, 0 }, { -3, 0 }, { 0, 3 }, { 0, -3 } }) do
+    local r = mill.reach
+    for _, o in ipairs({ { 0, 0 }, { r, 0 }, { -r, 0 }, { 0, r }, { 0, -r } }) do
       total = total + 1
       if (tnx.world.get_block(at(o[1], o[2], n)) or "base:air") == "base:air" then free = free + 1 end
     end
@@ -118,9 +154,9 @@ local function key(pos) return pos.x .. "," .. pos.y .. "," .. pos.z .. "," .. (
 
 local function update(pos, id, orientation)
   local wheel, push = wheels[id], nil
-  local full = wheel and wheel.torque or MILL_TORQUE
+  local full = (wheel or mills[id]).torque
   if tnx.world.get_block(pos) == nil then return end
-  if wheel then push = water_push(pos, wheel, orientation) else push = wind_push(pos, orientation) end
+  if wheel then push = water_push(pos, wheel, orientation) else push = wind_push(pos, mills[id], orientation) end
   local torque = math.floor(math.abs(push) * 20 + .5) / 20 * full
   local state = torque > 0 and (push > 0 and "ccw" or "cw") or nil
   local old = set[key(pos)]
@@ -132,7 +168,7 @@ local function update(pos, id, orientation)
 end
 
 local function status(pos, info)
-  local full = wheels[info.multiblock] and wheels[info.multiblock].torque or MILL_TORQUE
+  local full = (wheels[info.multiblock] or mills[info.multiblock]).torque
   local known = set[key(pos)]
   local torque = known and known.torque or 0
   local grid = tnx.grid.info(pos) or {}
@@ -149,11 +185,12 @@ local function status(pos, info)
 end
 
 return function(blocks, block)
-  for _, id in ipairs({ HUB, MILL }) do
-    block(id, { model = id == HUB and "water_wheel_hub" or nil, texture = id == MILL and "windmill_base" or nil, visible = true })
+  local textures = { [MILL] = "windmill_base", [TURBINE] = "wind_turbine" }
+  for _, id in ipairs({ HUB, MILL, TURBINE }) do
+    block(id, { model = id == HUB and "water_wheel_hub" or nil, texture = textures[id], visible = true })
     blocks[id] = { mechanical = true }
     tnx.register_grid_node({ block = id, resource = "tnx:shaft", role = "source", rpm = RPM, max_torque = 1,
-      ranges = { max_torque = { min = 1, max = MILL_TORQUE } } })
+      ranges = { max_torque = { min = 1, max = (mills[id] or mills[MILL]).torque } } })
     -- The machine only carries the state that picks the animation, and keeps the click for our own window.
     tnx.register_machine({ id = id, block = id, screen = false, states = { "still" },
       buffers = { ["base:stone"] = { capacity = 1, port = "none" } } })
@@ -164,6 +201,9 @@ return function(blocks, block)
   block(prefix .. "windmill_cap", { texture = "windmill_cap", visible = true })
   block(prefix .. "windmill_sail", { model = "windmill_sail", visible = true })
   block(prefix .. "windmill_hub", { model = "windmill_hub", visible = true })
+
+  block(prefix .. "wind_tower", { texture = "wind_tower", visible = true })
+  block(prefix .. "wind_blade", { model = "wind_blade", visible = true })
 
   local key_wheel = { P = prefix .. "water_wheel_paddle", S = prefix .. "water_wheel_spoke", C = HUB }
   tnx.register_multiblock({ id = prefix .. "water_wheel_large", controller = HUB, mirror = false, key = key_wheel,
@@ -176,15 +216,21 @@ return function(blocks, block)
     key = { C = MILL, T = prefix .. "windmill_wall", K = prefix .. "windmill_cap", S = prefix .. "windmill_sail", H = prefix .. "windmill_hub" },
     formed_model = { id = prefix .. "windmill_rotor", texture = prefix .. "machinery", hide = { "S", "H" }, clips = clips } })
 
+  tnx.register_multiblock({ id = TURBINE, controller = TURBINE, mirror = false, pattern = turbine_pattern(),
+    key = { C = TURBINE, K = prefix .. "wind_tower", S = prefix .. "wind_blade", H = prefix .. "windmill_hub" },
+    formed_model = { id = prefix .. "wind_turbine_rotor", texture = prefix .. "machinery", hide = { "S", "H" }, clips = clips } })
+
   station.add(HUB, { title = "block.nordic_power.water_wheel_hub", status = status, plans = {
     { id = prefix .. "water_wheel_small", text = text .. "small" }, { id = prefix .. "water_wheel_large", text = text .. "large" } } })
   station.add(MILL, { title = "block.nordic_power.windmill_base", status = status, plans = { { id = prefix .. "windmill" } } })
 
-  local ours = { [prefix .. "windmill"] = true }
+  station.add(TURBINE, { title = "block.nordic_power.wind_turbine", status = status, plans = { { id = TURBINE } } })
+
+  local ours = { [MILL_BUILD] = true, [TURBINE] = true }
   for id in pairs(wheels) do ours[id] = true end
   tnx.on("block_changed", function(e)
     -- A controller without its structure gives nothing.
-    if (e.new == HUB or e.new == MILL) and e.old ~= e.new then
+    if (e.new == HUB or mills[e.new]) and e.old ~= e.new then
       set[key(e)] = nil
       tnx.grid.set({ x = e.x, y = e.y, z = e.z, frame = e.frame }, { enabled = false })
     end

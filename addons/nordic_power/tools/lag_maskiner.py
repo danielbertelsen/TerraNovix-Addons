@@ -103,6 +103,15 @@ def textures():
             if y % 8 == 7 or (x + (y // 8 % 2) * 4) % 8 == 0:
                 p[y][x] = [c * .7 for c in p[y][x]]
     png(out / "windmill_cap.png", p)
+    p = tile("light")
+    for y in (0, 31):
+        paint(p, 0, y, 32, y + 1, COLORS["steel"])
+    png(out / "wind_tower.png", p)
+    p = [row[:] for row in p]
+    paint(p, 8, 12, 24, 30, COLORS["casing"])
+    disc(p, 16, 7, 4, COLORS["steel"])
+    disc(p, 20, 21, 1.5, COLORS["yellow"])
+    png(out / "wind_turbine.png", p)
     p = tile("casing")
     disc(p, 11, 16, 7.5, COLORS["brass"])
     disc(p, 22, 16, 4.5, COLORS["steel"])
@@ -314,6 +323,43 @@ def windmill_rotor():
     save("windmill_rotor", [r], 0, 6)
 
 
+def turbine_rotor():
+    """Den store vindturbinen: tre blader (opp, ned til venstre og ned til høyre) på en nacelle på tårnet."""
+    r = Part((0, 15.5, -3))
+    for i in range(3):
+        a = math.pi / 2 + i * 2 * math.pi / 3
+        r.box(.3, -.16, -.14, 1.4, .16, .06, "iron", a)
+        for x0, x1, w in ((1.4, 3.4, .95), (3.4, 5.4, .7), (5.4, 7.45, .45)):
+            r.box(x0, -.2, -.08, x1, w - .2, .0, "light", a)
+    r.drum("z", -.55, .1, 0, 0, .5, "light", 14, "iron")
+    r.drum("z", .1, .5, 0, 0, .25, "darkiron", 10)
+    n = Part()
+    n.box(-.62, 14.9, -2.5, .62, 16.1, -.3, "light")
+    n.box(-.4, 16.1, -1.9, .4, 16.3, -.7, "steel")
+    save("wind_turbine_rotor", [r, n], 0, 9)
+
+
+def motor_22000():
+    g = Part()
+    g.box(-2.46, 0, -2.46, 2.46, .16, .46, "stone")
+    g.drum("x", -1.4, 1.5, 1.2, -1, 1.05, "blue", 20, "darkiron")
+    for i in range(9):
+        g.drum("x", -1.2 + i * .3, -1.1 + i * .3, 1.2, -1, 1.13, "blue", 20)
+    g.drum("x", 1.5, 2.2, 1.2, -1, .55, "iron", 16, "darkiron")
+    g.box(-2.1, .16, -1.5, -1.4, 1.5, -.5, "darkiron")
+    g.drum("x", -2.5, -2.1, AX, -1, .075, "steel", 8)
+    g.drum("x", -2.3, -2.18, AX, -1, .3, "iron", 12, "darkiron")
+    for x in (-1.2, 1.0):
+        g.box(x, .16, -1.95, x + .35, .7, -.05, "darkiron")
+    g.box(.5, 1.9, -1.4, 1.5, 2.0, -.6, "darkiron")
+    g.box(-.48, .16, 0, .48, 1.3, .48, "blue")
+    g.box(-.36, .7, .48, .36, 1.1, .49, "black")
+    for i in range(3):
+        g.box(-.32 + i * .23, .75, .485, -.15 + i * .23, 1.05, .5, "light")
+    g.box(-.3, .4, .48, .3, .55, .5, "copper")
+    save("motor_22000", [g])
+
+
 def gearbox():
     g = Part()
     g.box(-1.45, 0, -2.45, 1.45, .14, .45, "stone")
@@ -519,6 +565,10 @@ def blocks():
     for y in (.1, .78):
         s.box(-.4, y, -.4, .4, y + .12, .4, "darkwood")
     save("water_wheel_spoke", [s])
+    b = Part()
+    b.box(-.12, 0, -.06, .12, 1, .06, "darkiron")
+    b.box(-.42, .04, -.03, .42, .96, .03, "light")
+    save("wind_blade", [b])
     c = Part()
     c.box(-.1, 0, -.1, .1, 1, .1, "darkwood")
     c.box(-.5, .4, -.1, .5, .6, .1, "darkwood")
@@ -559,6 +609,8 @@ textures()
 water_wheel("water_wheel_small", 1, 12, 6, 4)
 water_wheel("water_wheel_large", 2, 20, 8, 7)
 windmill_rotor()
+turbine_rotor()
+motor_22000()
 gearbox()
 battery_bank()
 water_turbine()

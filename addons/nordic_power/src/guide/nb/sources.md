@@ -22,3 +22,10 @@ Opptil ca. 2,5 kW. Den går bedre høyt oppe, og den trenger fri luft foran ving
 {recipe nordic_power:windmill_cap}
 {recipe nordic_power:windmill_sail}
 {recipe nordic_power:windmill_hub}
+
+## Stor vindturbin
+Opptil 25 kW, alt en sakte aksling tåler. Et tårn med tre blader, 23 blokker høyt. Sett turbinfoten, trykk {key:place} og bygg derfra. Akslingen kobles rett på foten. Den vil stå høyt og fritt.
+{recipe nordic_power:wind_turbine}
+{recipe nordic_power:wind_tower}
+{recipe nordic_power:wind_blade}
+{recipe nordic_power:windmill_hub}

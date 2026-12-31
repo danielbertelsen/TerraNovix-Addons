@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.5.1
+- Støvet fra kverna og kompostbingen har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).
+
 ## 0.5.0
 - **Pollinering:** høster du (eller innhøsteren) en moden plante inntil 6 blokker fra en bikube med sverm, gir halvparten av plantene én ekstra.
 - **Kompostbinge:** 4 frø, avlinger, epler, bær eller løv blir 1 kompost. Høyreklikk på en umoden plante gir ett trinn med en gang.

@@ -174,7 +174,7 @@ tnx.on("block_changed", function(e)
   if not k or k.stale or setups[e.frame] or B.sail(e.old or "") and B.sail(e.new or "") then return end -- et seil veier det samme oppe og nede
   k.stale = true
   tnx.timers.after(0.2, "weigh", { id = e.frame })
-end)
+end, { subgrid = true })
 
 -- En ledig plass å stå på om bord: den faste, ellers den første med gulv og to blokker luft.
 local function standing(g, kind)

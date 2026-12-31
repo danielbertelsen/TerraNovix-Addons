@@ -158,7 +158,7 @@ tnx.on("before_block_change", function(e)
   end
 end)
 
-tnx.on("block_changed", function(e)
+local function block_changed(e)
   if (e.frame or 0) ~= 0 then return end
   if e.new == C.TOWNHALL and e.player ~= 0 then return found(e) end
   local c = C.at(e.x, e.y, e.z)
@@ -178,6 +178,14 @@ tnx.on("block_changed", function(e)
       if list == "chests" and C.on_chest then C.on_chest(c, key, false) end
     end
   end
-end)
+end
+
+-- Called at world_started: only then have all the addons named their workplaces. The game leaves every other block out before Lua,
+-- which counts when an explosion takes hundreds of thousands.
+function C.listen()
+  local ids = { C.TOWNHALL, "base:bed*", "base:chest*" }
+  for _, e in ipairs(tnx.extensions.list("nordic_colonies:workplace")) do ids[#ids + 1] = e.data.block end
+  tnx.on("block_changed", block_changed, { blocks = ids })
+end
 
 return C

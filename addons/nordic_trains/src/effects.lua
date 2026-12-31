@@ -85,7 +85,7 @@ function E.show(trains)
         if #pipes < SMOKES then
           local pull = math.abs(t.notch)
           pipes[#pipes + 1], smoke[p.id] = p, true
-          p.def = { effect = pull > 0 and "smoke" or "smoke_thin", rate = 1 + pull * 1.5, offset = { y = 0.5 }, range = 96 }
+          p.def = { effect = pull > 0 and "smoke" or "smoke_thin", rate = 1 + pull * 1.5, offset = { y = 0.5 }, range = 96, size = pull > 0 and 1 or 0.6 }
         end
       end
     end

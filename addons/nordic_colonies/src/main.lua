@@ -31,6 +31,7 @@ local screen = require("screen")
 
 tnx.on("world_started", function()
   colony.load()
+  colony.listen()
   citizens.start()
 end)
 

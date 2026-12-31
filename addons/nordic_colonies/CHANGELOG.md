@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.11.1
+- **Store eksplosjoner graves mye fortere:** addonen hører bare om rådhus, senger, kister og arbeidsplasser, ikke om hver blokk et krater tar (punkt 766).
+
 ## 0.11.0
 - **Plass til 200 innbyggere (punkt 789):** bygger du rådhuset med byggeplassen, vokser koloniens land: 81, 97 og 129 blokker bredt på nivå 1, 2 og 3 (65 fra start). Før var det ikke plass til boliger for flere enn omtrent 60 ved siden av arbeidsbyggene. To kolonier må ligge minst 129 blokker fra hverandre.
 - **Kjøkken og kokk:** nytt bygg i tre nivåer. Kokkene lager mat av det som ligger i kistene (brød av hvete, stekt kjøtt, og det Nordic Farming har oppskrifter på i ovnen). De bruker ikke brensel.

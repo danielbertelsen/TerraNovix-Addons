@@ -16,4 +16,4 @@ Drikken går fra 100 til 0, og på 0 tar du skade. Fra full til tom tar det 40 m
 2. Kok vannet: legg flaska i bålet, ildstedet eller ovnen.
 3. Drikk.
 
-Vann rett fra en innsjø gir vondt i magen 1 av 10 ganger. Kokt vann er trygt. Ved store fabrikker (Nordic Environment) kan vannet være surt, og da blir du alltid syk om du ikke koker det.
+Vann rett fra en innsjø gir vondt i magen 1 av 10 ganger. Kokt vann er trygt. Ved store fabrikker kan vannet være surt, og da blir du alltid syk om du ikke koker det.

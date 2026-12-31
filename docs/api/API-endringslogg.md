@@ -4,6 +4,25 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.279 (2026-12-31, Forurensing med ferdige følger (punkt 864))
+- **Kjernen har røyk (`tnx:smoke`) og sur gass (`tnx:sour_gas`) selv**, med følger for planter, dyr, vann og spilleren: varsel i fire trinn, lunger som slites (`tnx:lungs`), hoste, og surt vann som svir.
+- **To verdensinnstillinger:** hvor sterkt det virker (`pollution`: av, mild, vanlig, streng) og hvor lenge det varer (`pollution_time`).
+- **Egne slag med egne følger:** `toxic`, `acid`, `radiation` og `effect` i `register_pollutant`.
+- **`pollution` i maskinoppskrifter:** enheter per runde. Hver addon sier hva dens egne maskiner slipper ut. Den vanlige ovnen gir litt røyk.
+- **Piper og filtre:** `pollution.set_block` virker også på maskinene og på `pollution.emit` uten `height`, og hendelsen `pollution_sources` sier hvert 10. sekund hva som slapp ut og hva filteret tok.
+- `pollution.at` har fått `level` og `bad_water`, og klær (`tnx:clothing`) feltet `air` for masker.
+- **Brudd:** addonene kan ha seks egne slag til sammen, ikke åtte. `pollution.emit` uten `height` følger filteret og pipa på blokka.
+- Test: `native/bench/pollution_life_test.cpp`.
+- Egenskaper: `pollution_kinds`.
+
+## 1.278 (2026-12-31, Stempler ved kysten og stempler med eget biom (punkt 867 og 868))
+- **`"coast": true`** i `register_stamp` / `stamps`: stempelet legges over en strandlinje, med høyder over havet i stedet for over landet rundt. Kjernen velger sted og dreining der land og sjø langs kanten passer med kartet. For fjorder, skjærgårder og klippekyst.
+- **`"biome": "mymod:svaberg"`**: biomet på det tørre landet i stempelet, også lavt ved sjøen. Før fikk lave holmer alltid kystbiomet (sand).
+- `rarity` på et biom kan være 0: da finnes det bare på stempler som ber om det.
+- Stempler uten feltene gir samme land som før.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `coast_stamps`, `stamp_biomes`.
+
 ## 1.277 (2026-12-31, Forurensingen synes (punkt 854))
 - **`look`** i `register_pollutant` og `pollution.configure`: `{ haze, plants, water }`, hver `{ from, full, color }`. Spilleren ser dis der hen står, gress, løv og avlinger som blir brune, og farget vann. Blokkene er de samme.
 - Ny pakke `S_POLLUTION` fra serveren: et kart på 64 × 64 ruter rundt hver spiller, bare når det er endret.

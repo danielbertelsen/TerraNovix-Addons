@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.21.0 (punkt 864, krever core med `pollution_kinds`)
+- Smelteverket slipper ut røyk og sur gass, mest når det smelter kobber-, sink- og blymalm. Samme mengder som før; tallene står nå i oppskriftene her og ikke i Nordic Environment.
+
 ## 0.20.1
 - Rustningsbenken og oppskriftene viser «Stålbarrer» i stedet for «Steel Ingots» (punkt 836).
 

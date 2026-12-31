@@ -5,6 +5,8 @@ local CORIUM, GAS = P .. "corium", P .. "fallout"
 local M = { GAS = GAS }
 
 tnx.register_fluid({ id = GAS, phase = "gas", density = 2.4, color = "#9ab04a" })
+-- The gas that leaks out of the hall drifts with the wind. 1 unit is 1 unit of radiation an hour.
+tnx.register_pollutant({ id = P .. "dust", air_minutes = 20, ground_minutes = 180, gas = GAS, per_nm3 = 25, radiation = 1 })
 
 -- The same reactor always breaks the same way.
 local function part(p, share) return (p.x * 73 + p.y * 179 + p.z * 283) % 100 < share * 100 end

@@ -1,5 +1,9 @@
 # Nordic Nuclear: endringer
 
+## 0.5.0 (punkt 864, krever core med `pollution_kinds`)
+- Gassen fra en nedsmelting driver ut i landskapet som radioaktivt støv, også uten Nordic Environment (som er borte).
+- **Vernehetten** verner også lungene mot skitten luft, like godt som støvmaska. Den er bare merket med `air` i `tnx:clothing`, så enhver addon kan gjøre det samme med sine hjelmer.
+
 ## 0.4.0 (punkt 856)
 - **Vannreaktor:** en tryggere reaktor uten grafitt, med eget styringspanel. Blir den for varm eller mangler vann, avtar reaksjonen av seg selv. Ettervarmen må fortsatt kjøles bort, og nødstoppen er fortsatt din. En kjerne på 5 × 3 × 5 gir rundt 3 MW, nok til dampturbinen på 1 MW.
 - **Dampgenerator** i valgfri størrelse med rørbunter inni (125 kW hver). Vannet fra kjernen går i en lukket krets og blandes aldri med dampen. Ett varmtvannsrør holder til den største reaktoren.

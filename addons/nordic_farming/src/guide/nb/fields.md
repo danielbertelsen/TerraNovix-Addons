@@ -5,7 +5,7 @@ order: 1
 ---
 ## Komme i gang
 
-1. Slå ned høyt gress og bregner. Av og til får du et frø eller en rot.
+1. Slå ned høyt gress og bregner. Av og til får du et frø eller en rot. Med Nordic Biomes vokser det også ville urter og korn i naturen.
 2. Høyreklikk på gress eller jord med en hakke. Da blir det åker. Spaden virker også.
 3. Sett frøet eller roten på åkeren.
 4. Vent til planten er moden, og høst den.
@@ -26,3 +26,10 @@ Potet, gulrot, nepe, løk, kål, erter, bygg, rug, havre og lin. Vaid, krapp og 
 Lin blir til tråd.
 
 {recipe nordic_farming:linen_thread}
+
+## Kompost, vanning og høsting
+- **Kompostbingen** gjør 4 frø, avlinger, epler, bær eller løv om til 1 kompost. Høyreklikk på en umoden plante med komposten, så vokser den ett trinn.
+- **Vanningsanlegget** må ha vann ved siden av eller under seg. Plantene inntil 4 blokker unna vokser raskere. Det står om vinteren.
+- **Innhøsteren** høster modne planter inntil 4 blokker unna, sår på nytt og samler avlingen. Åpne den for å ta ut, eller la rør hente.
+- En **bikube** med sverm inntil 6 blokker unna gir ekstra avling.
+- Sett vanningsanlegget og innhøsteren i samme høyde som plantene.

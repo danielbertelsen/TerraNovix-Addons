@@ -44,6 +44,16 @@ for i, volts in ipairs({ 1000, 22000 }) do
   r("generator_" .. volts, { { M .. "machine_casing_t1", 1 }, { M .. "magnet", 4 * i }, { M .. "circuit_board_t1", i }, { M .. "pressure_gauge", 1 } })
 end
 
+-- Steam power
+r("boiler_wall", { { "base:stone", 2 }, { M .. "plate_iron", 1 }, { M .. "bolts", 2 } }, 4)
+r("boiler", { { P .. "boiler_wall", 1 }, { M .. "pressure_gauge", 1 }, { M .. "valve", 1 } })
+r("fuel_port", { { P .. "boiler_wall", 1 }, { M .. "plate_iron", 1 } })
+r("water_port", { { M .. "plate_iron", 1 }, { M .. "pipe_segment", 1 }, { M .. "seal", 1 } })
+r("steam_port", { { M .. "plate_iron", 1 }, { M .. "pipe_segment", 1 }, { M .. "valve", 1 } })
+r("steam_engine", { { M .. "machine_casing_t1", 1 }, { M .. "piston", 2 }, { M .. "gear_iron", 2 }, { M .. "pressure_gauge", 1 } })
+r("steam_turbine", { { M .. "machine_casing_t1", 1 }, { M .. "pump_impeller", 4 }, { M .. "rod_steel", 2 }, { M .. "circuit_board_t1", 1 } })
+r("steam_turbine_large", { { M .. "machine_casing_t1", 2 }, { M .. "pump_impeller", 8 }, { M .. "rod_steel", 4 }, { M .. "circuit_board_t1", 2 } })
+
 -- Electric motors
 r("motor", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 }, { M .. "magnet", 2 }, { M .. "gear_steel", 1 } })
 r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 4 }, { M .. "magnet", 4 }, { M .. "circuit_board_t1", 1 } })
@@ -75,6 +85,7 @@ if tnx.mods.is_loaded("nordic_ores") then
   r("battery_cell", { { M .. "battery_cell", 2 }, { M .. "plate_copper", 1 } })
   r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "electric_motor_medium", 2 }, { M .. "circuit_board_t1", 1 } })
   r("generator_22000", { { M .. "machine_casing_t3", 1 }, { M .. "magnet", 8 }, { M .. "circuit_board_t3", 1 }, { M .. "pressure_gauge", 1 } })
+  r("steam_turbine_large", { { M .. "machine_casing_t3", 1 }, { M .. "pump_impeller", 8 }, { M .. "rod_steel", 4 }, { M .. "circuit_board_t3", 1 } })
   r("transformer_22_132_station_control", { { M .. "machine_casing_t4", 1 }, { M .. "circuit_board_t4", 1 },
     { M .. "coil_block_gold", 1 }, { M .. "pressure_gauge", 2 } })
   r("transformer_132_420_station_control", { { M .. "machine_casing_t5", 1 }, { M .. "circuit_board_t5", 1 },

@@ -24,6 +24,7 @@ for n in ("reindeer", "red_deer", "goat"):
     check(f"{n}: flokken gir alarm", h and h.get("alarm", 0) > 0)
     check(f"{n}: ulv er en trussel", "nordic_animals:wolf" in f["from"])
 check("rein og hjort er redde for spillere, geita ikke", all("player" in beh(n, "flee")["from"] for n in ("reindeer", "red_deer")) and "player" not in beh("goat", "flee")["from"])
+check("rein og hjort lar en snikende spiller med mat komme nær", all(beh(n, "flee")["sneak_food"] == mobs[n]["life"]["food"] for n in ("reindeer", "red_deer")))
 check("ekornet flykter til et tre", beh("squirrel", "flee")["to"] == "tree" and "climb" in mobs["squirrel"])
 w = beh("wolf", "hunt")
 check("ulven jakter i flokk og velger unge og svake", w["pack"] > 0 and w["prefer"] == ["young", "weak"])
@@ -33,10 +34,9 @@ check("valper og revunger jakter ikke", mobs["wolf"]["life"]["off_young"] == ["h
 check("geit, rein, hjort, hund og katt kan temmes", all(mobs[n]["life"].get("tame") for n in ("goat", "reindeer", "red_deer", "dog", "cat")))
 s = mobs["sleeping_bear"]
 check("den sovende bjørnen dukker aldri opp av seg selv og gjør ingenting", "habitat" not in s and not s["behaviors"])
-import re
-winter = [int(n) for n in re.findall(r'\["(\d+)"\]', (root / "seasons.lua").read_text(encoding="utf-8"))]
-brown = [i for i, q in enumerate(mobs["hare"]["parts"], 1) if q["color"] in ("#6f6256", "#9a8a74", "#a89783", "#bdaf98")]
-check("vinterpelsen farger alle de brune boksene på haren (høyst 32)", winter == brown and len(winter) <= 32)
+same = lambda name: {k: v for k, v in mobs[name].items() if k not in ("id", "habitat")}
+check("haren i vinterpels er lik haren, men dukker ikke opp av seg selv", same("winter_hare") == same("hare") and "habitat" not in mobs["winter_hare"])
+check("alle har en modell", all((root / "models" / (n + ".glb")).exists() for n in mobs))
 check("alle landdyr med unger har life og herd", all("life" in mobs[n] and beh(n, "herd") for n in
       ("fox", "hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear")))
 items = {i["id"]: i for i in json.loads((root / "items.json").read_text(encoding="utf-8"))["items"]}

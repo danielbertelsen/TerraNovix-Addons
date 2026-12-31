@@ -5,7 +5,7 @@ order: 1
 ---
 ## Getting started
 
-1. Break tall grass and ferns. Now and then you get a seed or a root.
+1. Break tall grass and ferns. Now and then you get a seed or a root. With Nordic Biomes, wild herbs and grain also grow in nature.
 2. Right-click grass or dirt with a hoe. It becomes farmland. A shovel works too.
 3. Plant the seed or root on the farmland.
 4. Wait until the plant is ripe, then harvest it.
@@ -26,3 +26,10 @@ Potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats and flax. Woad, 
 Flax becomes thread.
 
 {recipe nordic_farming:linen_thread}
+
+## Compost, watering and harvesting
+- The **composter** turns 4 seeds, crops, apples, berries or leaves into 1 compost. Right click an unripe plant with it and the plant grows one stage.
+- The **sprinkler** needs water beside or below it. Plants within 4 blocks grow faster. It stands still in winter.
+- The **harvester** cuts ripe plants within 4 blocks, sows them again and keeps the harvest. Open it to take it out, or let pipes collect it.
+- A **beehive** with a swarm within 6 blocks gives extra harvest.
+- Place the sprinkler and the harvester at the same height as the plants.

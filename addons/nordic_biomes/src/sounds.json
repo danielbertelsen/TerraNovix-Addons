@@ -1,0 +1,34 @@
+{
+  "sounds": {
+    "nordic_biomes:ambient_forest": {
+      "file": "forest.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_biomes:ambient_meadow": {
+      "file": "meadow.ogg",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_biomes:ambient_bog": {
+      "file": "bog.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_biomes:ambient_night": {
+      "file": "night.ogg",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_biomes:ambient_wind": {
+      "file": "wind.ogg",
+      "volume": 0.4,
+      "loop": true
+    },
+    "nordic_biomes:ambient_cave": {
+      "file": "cave.ogg",
+      "volume": 0.5,
+      "loop": true
+    }
+  }
+}

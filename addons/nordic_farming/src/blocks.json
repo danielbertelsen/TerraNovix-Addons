@@ -972,6 +972,246 @@
       ]
     },
     {
+      "id": "nordic_farming:wild_onion",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#d8b060",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:onion_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:onion",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_turnip",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#d8c8e0",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:turnip_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:turnip",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_cabbage",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#7fc86a",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:cabbage_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:cabbage",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:cabbage_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_pea",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#5fb04a",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:pea_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:pea",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:pea_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_barley",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#d8c05a",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:barley_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:barley",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:barley_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_oats",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#e0d078",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:oats_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:oats",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:oats_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_flax",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#7f98d8",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:flax_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:flax",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:flax_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_woad",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#4a7a8a",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:woad_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:woad",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:woad_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_madder",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#b8503a",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:madder_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:madder",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:madder_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "nordic_farming:wild_weld",
+      "shape": "cross",
+      "transparent": "cutout",
+      "sound": "grass",
+      "placeable": false,
+      "hardness": 0.0,
+      "color": "#e0d048",
+      "category": "nordic_farming:farming",
+      "textures": {
+        "all": "nordic_farming:weld_3"
+      },
+      "drops": [
+        {
+          "item": "nordic_farming:weld",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "nordic_farming:weld_seeds",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
       "id": "nordic_farming:beehive",
       "shape": "boxes",
       "shape_full": "base:oak_planks",
@@ -1071,6 +1311,30 @@
       }
     },
     {
+      "id": "nordic_farming:harvester",
+      "shape": "cube",
+      "hardness": 1.5,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#7a7a52",
+      "textures": {
+        "all": "nordic_farming:harvester"
+      }
+    },
+    {
+      "id": "nordic_farming:sprinkler",
+      "shape": "cube",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "category": "nordic_farming:farming",
+      "sound": "stone",
+      "color": "#5a8aa0",
+      "textures": {
+        "all": "nordic_farming:sprinkler"
+      }
+    },
+    {
       "id": "nordic_farming:quern",
       "shape": "cube",
       "hardness": 2.0,
@@ -1104,6 +1368,30 @@
       "color": "#6a4a32",
       "textures": {
         "all": "nordic_farming:smokehouse"
+      }
+    },
+    {
+      "id": "nordic_farming:composter",
+      "shape": "cube",
+      "hardness": 2.0,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#5a4426",
+      "textures": {
+        "all": "nordic_farming:composter"
+      }
+    },
+    {
+      "id": "nordic_farming:loom",
+      "shape": "cube",
+      "hardness": 2.0,
+      "tool": "axe",
+      "category": "nordic_farming:farming",
+      "sound": "wood",
+      "color": "#a8844a",
+      "textures": {
+        "all": "nordic_farming:loom"
       }
     }
   ]

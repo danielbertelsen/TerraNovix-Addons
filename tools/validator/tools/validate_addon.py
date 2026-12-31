@@ -53,6 +53,7 @@ KJENTE_ROT = {  # fil: (felt som minst ett av dem bør finnes, alle kjente felt)
     "blocks.json": ({"blocks", "fluids"}, {"format", "blocks", "fluids"}),
     "items.json": ({"items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}, {"format", "items", "tool_types", "tool_materials", "assembly", "stack", "fuel", "aliases"}),
     "recipes.json": ({"recipes", "replace", "remove", "remove_for"}, {"format", "recipes", "replace", "remove", "remove_for"}),
+    "crops.json": ({"crops"}, {"format", "crops"}),
     "stations.json": ({"stations", "modules"}, {"format", "stations", "modules"}),
     "mobs.json": ({"mobs"}, {"format", "mobs"}),
     "categories.json": ({"categories"}, {"format", "categories"}),

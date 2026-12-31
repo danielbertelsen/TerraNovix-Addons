@@ -18,7 +18,7 @@ REGLER = [
     ("M15", "advarsel", "Lua kaller `tnx.settings.get(\"navn\")` med en id som ikke står i `settings` eller `world_options` i `mod.json` (gir `nil`)."),
     ("J01", "feil", "En JSON-fil er ugyldig: etterfølgende komma, kommentarer, enkle fnutter eller manglende komma (med linje og kolonne)."),
     ("J02", "advarsel", "Samme nøkkel to ganger i samme JSON-objekt (bare den siste gjelder)."),
-    ("J03", "feil", "En datafil (`blocks.json`, `items.json`, `recipes.json`, `stations.json`, `mobs.json`, `categories.json`, `tags.json`) har feil rotfelt."),
+    ("J03", "feil", "En datafil (`blocks.json`, `items.json`, `crops.json`, `recipes.json`, `stations.json`, `mobs.json`, `categories.json`, `tags.json`) har feil rotfelt."),
     ("I01", "feil", "En liste i en datafil har en oppføring som ikke er et objekt eller mangler `id`."),
     ("I02", "feil", "Samme `id` to ganger i en datafil."),
     ("I03", "feil", "En id starter ikke med modens id og kolon, eller har ugyldige tegn."),

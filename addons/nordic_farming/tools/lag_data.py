@@ -64,6 +64,19 @@ for cid, en, nb, seeds, cols, sec, (ymin, ymax), _ in CROPS:
         items.append({"id": ci + "_seeds", "category": M + "farming", "color": "#c9b45a", "texture": ci + "_seeds", "stack": 64, "block": f"{ci}_1"})
         tr(f"item.nordic_farming.{cid}_seeds", f"{en} seeds", f"{nb}frø" if cid not in ("oats", "pea") else ("Oat seeds" if False else f"{nb}frø"))
 
+# Ville planter (punkt 783): settes ut av generatoren i Nordic Biomes (src/wild_world.lua). Samme tekstur som moden åker.
+WILD = [("onion", "Wild onion", "Villøk"), ("turnip", "Wild turnip", "Villnepe"), ("cabbage", "Wild cabbage", "Villkål"),
+        ("pea", "Wild peas", "Villerter"), ("barley", "Wild barley", "Villbygg"), ("oats", "Wild oats", "Villhavre"),
+        ("flax", "Wild flax", "Villin"), ("woad", "Wild woad", "Vill vaid"), ("madder", "Wild madder", "Vill krapp"),
+        ("weld", "Wild weld", "Vill vau")]
+for cid, en, nb in WILD:
+    c = next(c for c in CROPS if c[0] == cid)
+    drops = [{"item": M + cid, "min": 1, "max": 2}]
+    if c[3]: drops.append({"item": M + cid + "_seeds", "min": 1, "max": 2})
+    blocks.append({"id": M + "wild_" + cid, "shape": "cross", "transparent": "cutout", "sound": "grass", "placeable": False,
+                   "hardness": 0.0, "color": c[4][2], "category": M + "farming", "textures": {"all": M + cid + "_3"}, "drops": drops})
+    tr("block.nordic_farming.wild_" + cid, en, nb)
+
 NAMES_FIX = {"item.nordic_farming.oats_seeds": ("Oat seeds", "Havrefrø"), "item.nordic_farming.pea_seeds": ("Pea seeds", "Erterfrø"),
              "item.nordic_farming.flax_seeds": ("Flax seeds", "Linfrø"), "item.nordic_farming.madder_seeds": ("Madder seeds", "Krappfrø"),
              "item.nordic_farming.weld_seeds": ("Weld seeds", "Resedafrø"), "item.nordic_farming.woad_seeds": ("Woad seeds", "Vaidfrø"),
@@ -171,6 +184,7 @@ for c, (a, b) in MIX.items():
 # ---- bier: bikube, voks, honning. Selve kuba er en maskin (src/bees.lua).
 FLOWERS = [M + c + "_" + str(n) for c in ("pea", "flax", "woad", "madder", "weld", "potato", "cabbage") for n in (2, 3)]
 tags["nordic_farming:bee_flowers"] = FLOWERS + ["base:berry_bush_bloom"]  # Nordic Biomes sine blomster legges til i bees.lua
+tags["nordic_farming:bee_flowers"] += [M + "wild_" + c for c in ("pea", "flax", "woad", "madder", "weld")]
 item("bee_swarm", "Bee swarm", "Bisverm", stack=16, color="#d8a020")
 item("honeycomb", "Honeycomb", "Vokskake", color="#e0a030")
 item("honey", "Honey", "Honning", category="food", food=3, color="#e8a020")
@@ -200,18 +214,48 @@ recipes += [
 tags["nordic_farming:smoking_wood"] = ["#base:logs", "#base:planks", "base:stick"] + [
     f"base:{t}_{k}" for t in ("oak", "spruce", "birch", "pine") for k in ("log", "planks")]
 
+# ---- punkt 791: kompost, vevstol, kaker, innhøster og vanningsanlegg (src/farm.lua)
+item("compost", "Compost", "Kompost", color="#4a3a22")
+item("linen_cloth", "Linen cloth", "Linduk", color="#e8e0c4")
+tags["nordic_farming:compostable"] = [M + c[0] for c in CROPS] + [M + c[0] + "_seeds" for c in CROPS if c[3]] + [
+    "base:wheat", "base:wheat_seeds", "base:apple", "base:berries", "base:oak_leaves", "base:birch_leaves", "base:bush_leaves"]
+recipes.append({"id": M + "make_compost", "type": "process", "station": M + "composter", "time": 30,
+                "ingredients": [{"item": "#nordic_farming:compostable", "count": 4}], "result": {"item": M + "compost"}})
+recipes.append({"id": M + "weave_linen", "type": "process", "station": M + "loom", "time": 8,
+                "ingredients": [{"item": M + "linen_thread", "count": 3}], "result": {"item": M + "linen_cloth"}})
+for cid, en, nb, col, ing in (("apple_cake", "Apple cake", "Eplekake", "#d89a48", [("base:apple", 2), (M + "honey", 1)]),
+                              ("berry_cake", "Berry cake", "Bærkake", "#a8405a", [("base:berries", 3), ("base:egg", 1)]),
+                              ("carrot_cake", "Carrot cake", "Gulrotkake", "#d8742a", [(M + "carrot", 2), ("base:egg", 1)])):
+    item(cid + "_batter", en + " batter", nb.replace("kake", "kakerøre"), color="#e8d0a0")
+    item(cid, en, nb, category="food", food=9, color=col)
+    recipes.append({"id": M + cid + "_batter", "type": "process", "result": {"item": M + cid + "_batter"},
+                    "ingredients": [{"item": M + "wheat_flour", "count": 2}] + [{"item": i, "count": c} for i, c in ing]})
+    recipes.append({"id": M + "bake_" + cid, "type": "smelting", "input": M + cid + "_batter", "time": 10, "result": {"item": M + cid}})
+for bid, en, nb, col, snd in (("harvester", "Harvester", "Innhøster", "#7a7a52", "wood"), ("sprinkler", "Sprinkler", "Vanningsanlegg", "#5a8aa0", "stone")):
+    blocks.append({"id": M + bid, "shape": "cube", "hardness": 1.5, "tool": "axe" if snd == "wood" else "pickaxe", "category": M + "farming",
+                   "sound": snd, "color": col, "textures": {"all": M + bid}})
+    tr("block.nordic_farming." + bid, en, nb)
+recipes += [
+    {"id": M + "harvester", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 4}, {"item": "base:iron_ingot", "count": 3}, {"item": M + "linen_cloth", "count": 2}], "result": {"item": M + "harvester"}},
+    {"id": M + "sprinkler", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:building_stone", "count": 2}, {"item": "base:iron_ingot", "count": 2}, M + "linen_cloth"], "result": {"item": M + "sprinkler"}},
+]
+
 # ---- stasjoner (blokker): maskiner med eget vindu (src/machines.lua). Oppskriftene deres havner i data.lua, ikke i recipes.json.
 STAT = [("quern", "Quern", "Håndkvern", "#8a8a84", "base:stone"),
         ("kitchen", "Kitchen hearth", "Kjøkkenkjel", "#3a3a3e", "base:iron_ingot"),
-        ("smokehouse", "Smokehouse", "Røykeovn", "#6a4a32", "base:oak_planks")]
+        ("smokehouse", "Smokehouse", "Røykeovn", "#6a4a32", "base:oak_planks"),
+        ("composter", "Composter", "Kompostbinge", "#5a4426", "base:oak_planks"),
+        ("loom", "Loom", "Vevstol", "#a8844a", "base:oak_planks")]
 for sid, en, nb, col, tex in STAT:
-    blocks.append({"id": M + sid, "shape": "cube", "hardness": 2.0, "tool": "pickaxe" if sid != "smokehouse" else "axe", "category": M + "farming",
-                   "sound": "stone" if sid != "smokehouse" else "wood", "color": col, "textures": {"all": f"{M}{sid}"}})
+    blocks.append({"id": M + sid, "shape": "cube", "hardness": 2.0, "tool": "pickaxe" if tex in ("base:stone", "base:iron_ingot") else "axe", "category": M + "farming",
+                   "sound": "stone" if tex in ("base:stone", "base:iron_ingot") else "wood", "color": col, "textures": {"all": f"{M}{sid}"}})
     tr(f"block.nordic_farming.{sid}", en, nb)
 recipes += [
     {"id": M + "quern", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:building_stone", "count": 4}, "base:stick"], "result": {"item": M + "quern"}},
     {"id": M + "kitchen", "type": "process", "station": "base:workbench", "ingredients": ["base:furnace", {"item": "base:iron_ingot", "count": 2}], "result": {"item": M + "kitchen"}},
     {"id": M + "smokehouse", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}, "base:furnace"], "result": {"item": M + "smokehouse"}},
+    {"id": M + "composter", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}], "result": {"item": M + "composter"}},
+    {"id": M + "loom", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 4}, {"item": "base:stick", "count": 4}], "result": {"item": M + "loom"}},
 ]
 
 STATION_IDS = {M + s[0] for s in STAT}
@@ -223,6 +267,9 @@ recipes = [r for r in recipes if r.get("station") not in STATION_IDS]
 (SRC / "items.json").write_text(json.dumps({
     "items": items,
     "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM ", " S ", " S "]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(SRC / "crops.json").write_text(json.dumps({"crops": [  # motoren lar dem vokse (docs/Dyrking.md i TerraNovix)
+    {"stages": [f"{M}{c[0]}_{n}" for n in (1, 2, 3)], "seconds": c[5], "soil": "base:farmland", "rain": 1.3, "stop_seasons": ["winter"]}
+    for c in CROPS]}, indent=2) + "\n", encoding="utf-8")
 (SRC / "recipes.json").write_text(json.dumps({"recipes": recipes}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "tags.json").write_text(json.dumps({"tags": tags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "categories.json").write_text(json.dumps({"categories": [{"id": M + "farming", "icon": M + "potato", "order": 77}]}, indent=2) + "\n", encoding="utf-8")
@@ -232,7 +279,7 @@ NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(enc
 (SRC / "lang" / "nb.json").write_text(json.dumps({"strings": NB}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lua = "-- Generert av tools/lag_data.py. Ikke rediger for hånd.\nreturn {\n  crops = {\n"
 for c in CROPS:
-    lua += '    { id = "%s", seconds = %d, seed = "%s" },\n' % (c[0], c[5], M + c[0] + ("_seeds" if c[3] else ""))
+    lua += '    { id = "%s", seed = "%s", min = %d, max = %d },\n' % (c[0], M + c[0] + ("_seeds" if c[3] else ""), c[6][0], c[6][1])
 lua += "  },\n  fish = {\n"
 for f in FISH:
     lua += '    { id = "%s", weight = %d },\n' % (f[0], f[3])
@@ -305,7 +352,7 @@ for it_ in items:
     if any(n == f[0] or n.endswith("_" + f[0]) for f in FISH):
         blob(n, it_["color"], "fish"); continue
     blob(n, it_.get("color", "#c8a060"), "round")
-for sid, en, nb, col, tex in STAT:
+for sid, en, nb, col, tex in STAT + [("harvester", "", "", "#7a7a52", ""), ("sprinkler", "", "", "#5a8aa0", "")]:
     if (SRC / "textures" / "nordic_farming" / "blocks" / (sid + ".png")).exists(): continue
     im = Image.new("RGBA", (16, 16), hexrgb(col) + (255,)); px = im.load()
     for y in range(16):

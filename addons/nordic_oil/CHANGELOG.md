@@ -1,5 +1,15 @@
 # Nordic Oil: endringer
 
+## 0.3.1 (punkt 846)
+- **Ingenting gror på oljedammene** lenger (blomster, gress, kvister). Gjelder land som ikke er laget ennå.
+
+## 0.3.0 (punkt 769)
+- **Oljeskanneren** rekker 1024 blokker (før 256).
+- **Flere og større oljedammer:** omtrent tre til fire ganger så mange på flatt land, og 7 til 13 blokker brede (før 5 til 9). Nye dammer kommer bare i land som ikke er laget ennå.
+
+## 0.2.1
+- **Asfalt er vei** for kjøretøy som følger vei (merkelappen `tnx:road`, punkt 824).
+
 ## 0.2.0 (punkt 772 og 774)
 - **Kjemianlegg** (3 × 3 × 3, 10 kW): bensin og kull blir gummi, bensin alene blir plast, tungolje og grus blir asfalt. Luker for væske og varer, og plasser i vinduet.
 - **Gummi og plast** går inn i delene i Nordic Machines i stedet for lær og glass.

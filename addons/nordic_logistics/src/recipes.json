@@ -365,6 +365,94 @@
         "item": "nordic_logistics:belt_junction",
         "count": 1
       }
+    },
+    {
+      "id": "nordic_logistics:order_terminal",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:circuit_board_t1",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 4
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        },
+        {
+          "item": "base:chest",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:order_terminal",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_wall",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_machines:plate_iron",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:tank_wall",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_port",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_logistics:tank_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:tank_port",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_controller",
+      "type": "process",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_logistics:tank_wall",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:pipe_segment",
+          "count": 1
+        },
+        {
+          "item": "nordic_machines:gear_iron",
+          "count": 1
+        },
+        {
+          "item": "base:glass",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_logistics:tank_controller",
+        "count": 1
+      }
     }
   ]
 }

@@ -19,3 +19,15 @@ Trykk {key:place} på plata med tom hånd. Står det en vogn der, kjører den n�
 ## Signalskinne
 Gir signal mens en vogn står på den eller kjører over. Med Nordic Circuits kan du legge ledning fra den til en lampe, en dør eller en PLS.
 {recipe nordic_minecarts:detector_rail}
+
+## Styring med signal
+Legg ledning (Nordic Circuits) inntil plata. **Signal betyr kjør:**
+- Drivskinna slås på, og av igjen når signalet går.
+- Bremseskinna slipper, og bremser igjen når signalet går. Slik lager du en stasjon: vogna venter til du trykker på en knapp.
+- En plate uten signal slår du fortsatt av og på med hånda.
+
+En signalskinne rett inntil en driv- eller bremseplate styrer den også.
+
+## Vekseldrev
+Sett den høyst 3 blokker fra en sporveksel. Signal gir avgrening, uten signal går vogna rett fram. Sporvekselnøkkelen virker til signalet skifter neste gang.
+{recipe nordic_minecarts:switch_motor}

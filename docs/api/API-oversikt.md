@@ -112,7 +112,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Behov og hukommelse | [[docs/Behov-og-hukommelse\|Behov og hukommelse]] | 1.28 | `needs`, `entity_memory` | F28, F29 |
 | Livssyklus og målsett | [[docs/Livssyklus-og-atferd\|Livssyklus og atferd]] | 1.50 | `entity_life`, `entity_goals` | F28, F29 |
 | Jobbkø og mål som motoren utfører | [[docs/Jobbko\|Jobbkø]] | 1.85, 1.87 | `job_queue`, `goal_actions`, `job_dependencies`, `job_stores` | F28, F44 |
-| Ferdigheter og opplåsing, krav i oppskrifter | [[docs/Ferdigheter\|Ferdigheter]] | 1.23, 1.62 | `skills`, `recipe_unlocks` | F32 |
+| Ferdigheter og opplåsing, krav i oppskrifter | [[docs/Ferdigheter\|Ferdigheter]] | 1.23, 1.62 | `skills`, `recipe_unlocks`, `recipe_locks` | F32 |
 | Valuta, kontoer og handel med gjenstander | [[docs/Valuta\|Valuta]] | 1.24, 1.62 | `economy`, `trade` | F51, F52 |
 | Kontrakter og oppdrag, betingelser i verden | [[docs/Kontrakter\|Kontrakter]] | 1.25, 1.62 | `contracts`, `contract_world` | F53 |
 | Kart og markører | [[docs/Kart\|Kart]] | 1.26, 1.42 | `map_markers`, `ui_map` | F58 |
@@ -185,6 +185,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.replace_recipe(definition)`
 - `tnx.remove_recipe(id)`
 - `tnx.remove_recipes_for(item_id)`
+- `tnx.lock_recipe(id, unlock)`
 
 **Komponenter, materialer og tilstand per blokk** ([[docs/Komponenter|Komponenter]]):
 
@@ -257,6 +258,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.recipes.get(id)`
 - `tnx.recipes.for_item(item)`
 - `tnx.recipes.uses(item)` (API 1.67)
+- `tnx.recipes.locked(player, id)`
 
 **Verdensgenerering: terreng, biomer, malm, strukturer, veier** ([[docs/Moddutvikling|Moddutvikling]]):
 
@@ -378,6 +380,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 **Tid borte for blokker og verdens klokke** ([[docs/Oppdateringsprofiler|Oppdateringsprofiler]]):
 
+- `tnx.register_crop(definition)` (punkt 815, [[docs/Dyrking|Dyrking]]): en åkerplante som motoren lar vokse
 - `tnx.register_update(definition)`
 - `tnx.updates.now()`
 - `tnx.updates.limits()`

@@ -13,3 +13,7 @@ Hver har et yrke og en dagsrytme: jobb, torget midt på dagen og om kvelden, og 
 2. Kjøp eller selg i vinduet.
 
 Du betaler med kobberbarrer, og får kobberbarrer når du selger.
+
+## Røvere
+
+Med Nordic Enemies kan røvere angripe landsbyen tidlig på natta. Folkene løper hjem, og vaktene slåss. Hjelper du til, får du kobberbarrer for hver røver du feller.

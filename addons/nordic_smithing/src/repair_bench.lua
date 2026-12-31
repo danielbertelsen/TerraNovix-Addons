@@ -16,6 +16,10 @@ local materials = {
     { prefix = P .. "bronze_", life = 200, costs = { P .. "bronze_ingot" }, armor = true },
     { prefix = P .. "steel_", life = 500, costs = STEEL, armor = true },
 }
+if tnx.mods.is_loaded("nordic_enemies") then -- monster_gear.lua
+    materials[#materials + 1] = { prefix = P .. "draug_iron_", life = 700, costs = { "nordic_enemies:draug_iron" } }
+    materials[#materials + 1] = { prefix = P .. "troll_hide_", life = 700, costs = { "nordic_enemies:troll_hide" }, armor = true }
+end
 local tool_types = { "pickaxe", "axe", "shovel", "sword" }
 local armor_types = { head = "helmet", chest = "chestplate", legs = "leggings", feet = "boots" }
 local equipment = {}

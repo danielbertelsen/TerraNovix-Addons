@@ -56,6 +56,26 @@ end
 
 function R.junction_key(x, y, z) return string.format("sw:%d:%d:%d", math.floor(x), math.floor(y), math.floor(z)) end
 
+-- Delingspunktet nærmest punktet, høyst 3 blokker unna (vekseldrevet).
+function R.junction(x, y, z)
+  local best, bd
+  for _, r in ipairs(R.near(x, y, z, 3)) do
+    local points = tnx.curves.get(r.id).points
+    for _, p in ipairs(points and { points[1], points[#points] } or {}) do
+      local d = (p.x - x) ^ 2 + (p.z - z) ^ 2
+      if d <= 9 and (not bd or d < bd) and #(tnx.curves.at_point(p.x, p.y, p.z) or {}) > 2 then best, bd = p, d end
+    end
+  end
+  return best
+end
+
+function R.set_switch(x, y, z, to_branch)
+  local p = R.junction(x, y, z)
+  if not p then return end
+  tnx.data.set(R.junction_key(p.x, p.y, p.z), to_branch and "branch" or "straight")
+  R.changed()
+end
+
 -- Bytter hvilken gren vogna tar (rett fram eller avgrening) der den nærmeste skinna deler seg.
 function R.switch(player, x, y, z)
   local id = R.nearest_rail(x, y, z, 3)

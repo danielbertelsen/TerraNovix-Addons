@@ -3,7 +3,7 @@
 local SIZES = { small = 0.5, normal = 1, large = 2, huge = 5 }
 local scale = SIZES[tnx.settings.get("field_size")] or 1
 local TEXT = "nordic_oil.scanner."
-local RANGE, SHOWN = 256, 6
+local RANGE, SHOWN = 1024, 6
 
 local function field(id, cell, chance, radius, low, high, biomes)
     tnx.register_deposit({ id = id, kind = "oil", resource = "tnx:oil", cell = cell, chance = chance, biomes = biomes,

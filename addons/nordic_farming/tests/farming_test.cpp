@@ -44,6 +44,13 @@ static ModFiles driver() {
 				tnx.log("info", "tag " .. tostring(tnx.world.has_tag(e.args[1], e.args[2])))
 			elseif e.name == "put" then
 				tnx.log("info", "put " .. math.floor(tnx.machines.insert(tonumber(e.args[1]), 20, 60, e.args[2], tonumber(e.args[3]))))
+			elseif e.name == "put100" then
+				tnx.log("info", "put " .. math.floor(tnx.machines.insert(tonumber(e.args[1]), 20, 100, e.args[2], tonumber(e.args[3]))))
+			elseif e.name == "m100" then
+				local i, t = tnx.machines.info(tonumber(e.args[1]), 20, 100), {}
+				for id, b in pairs(i.buffers) do if b.amount > 0 then t[#t + 1] = id:gsub("^.*:", "") .. "=" .. math.floor(b.amount) end end
+				table.sort(t)
+				tnx.log("info", "m " .. i.state .. " " .. string.format("%.2f", i.speed) .. " " .. table.concat(t, ","))
 			elseif e.name == "swarm" then
 				tnx.machines.set_slot(tonumber(e.args[1]), 20, 60, "swarm", "nordic_farming:bee_swarm", 1)
 			elseif e.name == "m" then -- state, speed and what lies in the buffers
@@ -128,31 +135,27 @@ int main(int argc, char **argv) {
 	CHECK(e.cmd("tag", { "nordic_farming:dye_red", "#nordic_farming:dyes" }, "tag ").find("true") != std::string::npos);
 	CHECK(e.cmd("tag", { "nordic_farming:salmon", "#nordic_farming:raw_fish" }, "tag ").find("true") != std::string::npos);
 
-	std::printf("vekst: trinn for trinn, bare på åker\n");
+	std::printf("vekst: motoren lar plantene i crops.json vokse, bare på åker og ikke om vinteren\n");
 	e.w.place(e.mm, 0, 19, 0, "base:farmland");
 	e.w.place(e.mm, 0, 20, 0, "nordic_farming:potato_1");
 	e.w.place(e.mm, 5, 19, 5, "base:dirt");
 	e.w.place(e.mm, 5, 20, 5, "nordic_farming:potato_1"); // no farmland below
-	auto update = [&](int x, int y, int z, const std::string &b) {
-		dispatch(e, "block_update", { { "x", I(x) }, { "y", I(y) }, { "z", I(z) }, { "frame", I(0) }, { "block", S(b) }, { "dt", ModValue::number(1e6) }, { "reason", S("wake") } });
+	auto away = [&](int x, int y, int z, const std::string &b) { // the chunk was unloaded for a very long time
+		e.mm.on_chunk_wake(0, 1e6, false, "wake", { { { x, y, z }, b } });
 		if (getenv("DBG")) for (auto &l : take_log(e.mm)) std::printf("  log: %s\n", l.c_str());
 		seconds(e, 0.5);
 	};
-	update(0, 20, 0, "nordic_farming:potato_1");
-	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_2", at(e, 0, 20, 0));
-	update(0, 20, 0, "nordic_farming:potato_2");
+	e.mm.set_weather_state(sky_state("winter", "base:clear"));
+	away(0, 20, 0, "nordic_farming:potato_1");
+	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_1", "ingen vekst om vinteren: " + at(e, 0, 20, 0));
+	e.mm.set_weather_state(sky_state("summer", "base:clear"));
+	away(0, 20, 0, "nordic_farming:potato_1");
 	CHECK_MSG(at(e, 0, 20, 0) == "nordic_farming:potato_3", at(e, 0, 20, 0));
-	update(5, 20, 5, "nordic_farming:potato_1");
+	away(5, 20, 5, "nordic_farming:potato_1");
 	CHECK_MSG(at(e, 5, 20, 5) == "nordic_farming:potato_1", "ingen vekst uten åker: " + at(e, 5, 20, 5));
-	update(0, 20, 0, "nordic_farming:potato_3"); // ripe plants are not registered: nothing happens
-	CHECK(at(e, 0, 20, 0) == "nordic_farming:potato_3");
-
-	std::printf("vekst i regn (climate.at på plantens sted)\n");
-	e.mm.set_weather_state(sky_state("spring", "base:precipitation"));
-	e.w.place(e.mm, 2, 19, 0, "base:farmland");
-	e.w.place(e.mm, 2, 20, 0, "nordic_farming:potato_1");
-	update(2, 20, 0, "nordic_farming:potato_1");
-	CHECK_MSG(at(e, 2, 20, 0) == "nordic_farming:potato_2", at(e, 2, 20, 0));
+	const std::vector<std::string> grows = e.mm.update_blocks();
+	for (const char *c : { "potato", "carrot", "turnip", "onion", "cabbage", "pea", "barley", "rye", "oats", "flax", "woad", "madder", "weld" })
+		for (const char *n : { "_1", "_2" }) CHECK_MSG(std::count(grows.begin(), grows.end(), std::string("nordic_farming:") + c + n) == 1, std::string(c) + n);
 
 	std::printf("hakke: gress blir åker, bare med fri luft over\n");
 	e.w.place(e.mm, 10, 19, 10, "base:grass");
@@ -267,6 +270,60 @@ int main(int argc, char **argv) {
 	seconds(e, 245);
 	CHECK_MSG(machine(72) == "m working 1.00 honeycomb=1", machine(72));
 
+	std::printf("punkt 791: kompost, vanning, innhøster og pollinering\n");
+	{
+		season("summer");
+		auto update = [&](int x, const char *block, double dt) {
+			dispatch(e, "block_update", { { "x", I(x) }, { "y", I(20) }, { "z", I(100) }, { "frame", I(0) }, { "block", S(block) }, { "dt", ModValue::number(dt) }, { "reason", S("interval") } });
+			seconds(e, 0.5);
+		};
+		for (const char *b : { "composter", "loom", "harvester", "sprinkler" }) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + b), b);
+		e.w.place(e.mm, 80, 20, 100, "nordic_farming:composter");
+		e.w.place(e.mm, 84, 20, 100, "nordic_farming:loom");
+		seconds(e, 1);
+		auto at100 = [&](const std::string &cmd, int x, const char *id, int n) {
+			return cmd == "put" ? e.cmd("put100", { std::to_string(x), id, std::to_string(n) }, "put ") : e.cmd("m100", { std::to_string(x) }, "m ");
+		};
+		CHECK(at100("put", 80, "nordic_farming:rye", 4) == "put 4");
+		CHECK(at100("put", 84, "nordic_farming:linen_thread", 3) == "put 3");
+		seconds(e, 35);
+		CHECK_MSG(at100("m", 80, "", 0) == "m idle 1.00 compost=1", at100("m", 80, "", 0));
+		CHECK_MSG(at100("m", 84, "", 0) == "m idle 1.00 linen_cloth=1", at100("m", 84, "", 0));
+
+		// vanningsanlegg: uten vann skjer ingenting, med vann får umodne planter ett trinn
+		e.w.place(e.mm, 90, 20, 100, "nordic_farming:sprinkler");
+		e.w.place(e.mm, 92, 19, 100, "base:farmland");
+		e.w.place(e.mm, 92, 20, 100, "nordic_farming:rye_1");
+		update(90, "nordic_farming:sprinkler", 1e6);
+		CHECK_MSG(at(e, 92, 20, 100) == "nordic_farming:rye_1", "uten vann: " + at(e, 92, 20, 100));
+		e.w.place(e.mm, 89, 20, 100, "base:water");
+		update(90, "nordic_farming:sprinkler", 1e6);
+		CHECK_MSG(at(e, 92, 20, 100) == "nordic_farming:rye_2", at(e, 92, 20, 100));
+
+		// kompost på en plante
+		e.w.place(e.mm, 92, 20, 100, "nordic_farming:rye_2");
+		ModValue counts = ModValue::map(), one = ModValue::map(), pl = ModValue::map(), st = ModValue::map();
+		counts.set("nordic_farming:compost", I(1));
+		one.set("counts", counts);
+		pl.set("1", one);
+		st.set("players", pl);
+		e.mm.set_game_state(st);
+		e.mm.set_players({ { 1, 92.5, 20.0, 102.5, 0 } });
+		dispatch(e, "item_used", { { "player", I(1) }, { "item", S("nordic_farming:compost") }, { "count", I(1) }, { "has_target", ModValue::boolean(true) }, { "x", I(92) }, { "y", I(20) }, { "z", I(100) } });
+		seconds(e, 0.5);
+		CHECK_MSG(at(e, 92, 20, 100) == "nordic_farming:rye_3", "kompost: " + at(e, 92, 20, 100));
+
+		// innhøster: moden rug og hvete høstes, sås på nytt og lagres
+		e.w.place(e.mm, 100, 20, 100, "nordic_farming:harvester");
+		e.w.place(e.mm, 102, 20, 100, "nordic_farming:rye_3");
+		e.w.place(e.mm, 103, 20, 100, "base:wheat_3");
+		seconds(e, 1);
+		update(100, "nordic_farming:harvester", 10);
+		CHECK_MSG(at(e, 102, 20, 100) == "nordic_farming:rye_1", at(e, 102, 20, 100));
+		CHECK_MSG(at(e, 103, 20, 100) == "base:wheat_1", at(e, 103, 20, 100));
+		const std::string held = at100("m", 100, "", 0);
+		CHECK_MSG(held.find("rye=") != std::string::npos && held.find("wheat=") != std::string::npos, held);
+	}
 	std::printf("vinduene: hvert felt godtas av motoren, og oppskrift og sverm kan velges\n");
 	seen.clear();
 	{
@@ -317,6 +374,21 @@ int main(int argc, char **argv) {
 	press("hive", "swarm", "");
 	seconds(e, 1);
 	CHECK_MSG(machine(72).rfind("m working", 0) == 0, "svermen er inne igjen: " + machine(72));
+
+	std::printf("pollinering: en hugget moden plante nær kuba gir av og til én ekstra\n");
+	{
+		auto extra = [&](int x) {
+			e.mm.take_actions();
+			for (int i = 0; i < 100; i++)
+				dispatch(e, "block_changed", { { "x", I(x) }, { "y", I(20) }, { "z", I(60) }, { "frame", I(0) }, { "old", S("nordic_farming:rye_3") }, { "new", S("base:air") }, { "player", I(1) } });
+			int n = 0;
+			for (const ModAction &a : e.mm.take_actions()) n += to_json(a.args).find("nordic_farming:rye") != std::string::npos;
+			return n;
+		};
+		const int near = extra(74);
+		CHECK_MSG(near > 20 && near < 80, "nær kuba: " + std::to_string(near));
+		CHECK(extra(200) == 0);
+	}
 
 	std::printf("bisvermer finnes i løv, ikke om vinteren\n");
 	auto swarms = [&]() {

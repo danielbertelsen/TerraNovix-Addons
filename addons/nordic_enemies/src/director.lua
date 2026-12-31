@@ -1,18 +1,23 @@
 -- Who comes out, where and when. Every few seconds, for every player in the main world:
---   * at night, once: a roll for a troll, a draug (near water) and a band of robbers (world options `trolls`, `robbers`)
+--   * at night, once: a roll for a troll, a draug (near the sea), the nøkk (in a lake), a werewolf (in the woods, full moon) and a band of
+--     robbers (world options `trolls`, `robbers`)
 --   * places nearby may be lived in (camps.lua), wild ones from other addons may turn up, and hordes come (horde.lua)
+--   * robbers raid a village (raid.lua)
 --   * with the day the trolls turn to stone, the draug is gone, and the roaming bands move on
 local S = require("spawn")
 local R = require("registry")
 local camps = require("camps")
 local horde = require("horde")
+local raid = require("raid")
 local ground, around, spawn = S.ground, S.around, S.spawn
 local P = "nordic_enemies:"
 local M = "mod.nordic_enemies."
 local EVERY = 4
 local ROAM = { rare = 25, often = 70 } -- percent chance of a band each night
 local TROLLS = { [P .. "forest_troll"] = true, [P .. "mountain_troll"] = true }
-local NIGHT_ONLY = { [P .. "forest_troll"] = true, [P .. "mountain_troll"] = true, [P .. "draug"] = true }
+local NIGHT_ONLY = { [P .. "forest_troll"] = true, [P .. "mountain_troll"] = true, [P .. "draug"] = true,
+  [P .. "werewolf"] = true, [P .. "nokken"] = true }
+local UNDER = 1.38 -- how much of the nøkk is under water when it waits
 
 local function flat(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2) end
 
@@ -35,6 +40,8 @@ local function by_water(at)
   end
   return false
 end
+
+local function wooded(at) return tnx.world.has_tag(biome(at), "#forest") or biome(at):find("forest") ~= nil or biome(at):find("taiga") ~= nil end
 
 local function count(mobs, p, ids, within)
   local n = 0
@@ -70,6 +77,14 @@ local function night_roll(p, c, mobs, robbers, trolls)
   if trolls and count(mobs, p, { [P .. "draug"] = true }, 96) == 0 and math.random(100) <= 60 then
     local at = around(p, 24, 40)
     if at and by_water(at) then spawn(P .. "draug", at, {}) end
+  end
+  if trolls and count(mobs, p, { [P .. "nokken"] = true }, 96) == 0 and math.random(100) <= 60 then
+    local at = S.in_water(p, 16, 44, UNDER)
+    if at and not by_water(at) then spawn(P .. "nokken", at, {}) end
+  end
+  if trolls and c.moon == "full" and count(mobs, p, { [P .. "werewolf"] = true }, 96) == 0 then
+    local at = around(p, 30, 46)
+    if at and wooded(at) and spawn(P .. "werewolf", at, {}) then tnx.players.message(p.id, M .. "werewolf") end
   end
   if ROAM[robbers] and math.random(100) <= ROAM[robbers] then
     local at = around(p, 34, 48)
@@ -127,7 +142,7 @@ local function dawn(players, mobs)
         if TROLLS[m.id] then tnx.items.drop("base:pebble", math.random(3, 6), m.x, m.y + 0.5, m.z) end
         tnx.mobs.remove(m.uid)
       end
-    elseif m.data and m.data.nordic_enemies_band then
+    elseif m.data and (m.data.nordic_enemies_band or m.data.nordic_enemies_raid) and not m.data.test then
       local near = false
       for _, p in ipairs(players) do near = near or flat(m, p) < 24 end
       if not near then tnx.mobs.remove(m.uid) end
@@ -159,6 +174,7 @@ local function look()
       end
     end
   end
+  raid.look(c, players, mobs, robbers)
   horde.look(c, players, mobs)
 end
 
@@ -174,10 +190,10 @@ tnx.on("timer", function(e)
 end)
 
 -- For trying it out (a world with cheats): /enemy <name> puts one in front of you, /enemy band a band of robbers.
-tnx.register_command({ name = "enemy", usage = "<horde|boar|wolverine|lynx|muskox|viper|forest_troll|mountain_troll|draug|robber|archer|chief|band>",
+tnx.register_command({ name = "enemy", usage = "<raid|horde|boar|wolverine|lynx|muskox|viper|forest_troll|mountain_troll|draug|werewolf|barrow_dweller|nokken|robber|archer|chief|band>",
   description = M .. "command" })
 local NAMES = { boar = true, wolverine = true, lynx = true, muskox = true, viper = true, forest_troll = true, mountain_troll = true,
-  draug = true, robber = true, archer = true, chief = true, band = true, horde = true }
+  draug = true, werewolf = true, barrow_dweller = true, nokken = true, robber = true, archer = true, chief = true, band = true, horde = true, raid = true }
 tnx.on("command", function(e)
   if e.name ~= "enemy" then return end
   local what = e.args[1]
@@ -187,11 +203,15 @@ tnx.on("command", function(e)
       local lx, lz = p.look and p.look.x or 1, p.look and p.look.z or 0
       local len = math.max(0.1, math.sqrt(lx * lx + lz * lz))
       local at = ground(p.x + lx / len * 12, p.z + lz / len * 12, p.y) or { x = p.x + lx / len * 8, y = p.y, z = p.z + lz / len * 8 }
+      if what == "nokken" then at = S.in_water(p, 3, 24, UNDER) or at end
       if what == "band" then
         band(at, { nordic_enemies_band = p.id }, 1)
       elseif what == "horde" then
         local c = tnx.calendar.get()
         horde.test(p, c and c.day or 1, tnx.mobs.list())
+      elseif what == "raid" then
+        local c = tnx.calendar.get()
+        if not raid.test(p, c and c.day or 1, tnx.players.list()) then tnx.players.message(p.id, M .. "no_raid") end
       else
         spawn(P .. what, at, {}, true)
       end

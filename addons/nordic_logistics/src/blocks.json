@@ -14,7 +14,8 @@
         "sides": 6,
         "to": [
           "self",
-          "grid"
+          "grid",
+          "nordic_logistics:order_terminal"
         ],
         "post": [
           0.3,
@@ -457,6 +458,61 @@
       "shape": "cube",
       "textures": {
         "all": "nordic_logistics:belt_junction"
+      }
+    },
+    {
+      "id": "nordic_logistics:order_terminal",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#2f4858",
+      "shape": "cube",
+      "interact": "mod",
+      "textures": {
+        "side": "nordic_logistics:order_terminal_side",
+        "all": "nordic_logistics:order_terminal"
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_wall",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#8d979f",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:tank_wall"
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_port",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#4f86a8",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_logistics:tank_port"
+      }
+    },
+    {
+      "id": "nordic_logistics:tank_controller",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_logistics:logistics",
+      "sound": "stone",
+      "color": "#6b7780",
+      "shape": "cube",
+      "interact": "mod",
+      "textures": {
+        "all": "nordic_logistics:tank_controller"
       }
     }
   ]

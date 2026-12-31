@@ -2,10 +2,10 @@
   "format": 1,
   "id": "nordic_logistics",
   "name": "Nordic Logistics",
-  "version": "0.6.2",
-  "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
+  "version": "0.7.0",
+  "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, and tank walls build a big tank in the size you want. Everything connects on all six sides and to other addons' machines, chests and tanks.",
   "category": "machines",
-  "api": "1.179",
+  "api": "1.267",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
@@ -13,6 +13,9 @@
     "nordic_machines"
   ],
   "permissions": [
-    "world.edit"
-  ]
+    "world.edit",
+    "players.items",
+    "events.cancel"
+  ],
+  "requires": [ "transport_orders", "multiblocks", "multiblock_hatches", "frame_plan", "build_aid", "containers", "areas", "components", "ui_windows" ]
 }

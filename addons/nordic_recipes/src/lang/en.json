@@ -12,6 +12,8 @@
   "nordic_recipes.level_diamond": "diamond",
   "nordic_recipes.level_iron": "iron",
   "nordic_recipes.level_stone": "stone",
+  "nordic_recipes.locked": "Locked",
+  "nordic_recipes.locked_needs": "Locked: requires {what}",
   "nordic_recipes.makes": "Made",
   "nordic_recipes.needs_level": "Requires {level} {tool} or better",
   "nordic_recipes.needs_tier": "Requires {tool}, level {level}",

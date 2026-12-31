@@ -551,7 +551,14 @@ static void test_pools() {
 	size_t oil = 0;
 	for (const BlockId x : a.blocks) oil += x == crude;
 	std::printf("  %zu oljeblokker på 256 x 256\n", oil);
-	CHECK(oil > 100);
+	CHECK(oil > 300);
+	// punkt 846: nothing lies or grows on a pond (pockets are far below y 110)
+	size_t grown = 0;
+	for (int x = -8 * CHUNK_SIZE; x < 8 * CHUNK_SIZE; x++)
+		for (int z = -8 * CHUNK_SIZE; z < 8 * CHUNK_SIZE; z++)
+			for (int y = 110; y < 6 * CHUNK_SIZE - 1; y++)
+				if (region_get(a, x, y, z) == crude) grown += region_get(a, x, y + 1, z) != AIR && region_get(a, x, y + 1, z) != crude;
+	CHECK_MSG(grown == 0, std::to_string(grown) + " things on the oil");
 	for (const ModLogEntry &l : s.mm.take_log()) CHECK_MSG(l.level < 2, l.text);
 }
 

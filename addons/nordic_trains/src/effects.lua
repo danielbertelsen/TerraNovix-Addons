@@ -4,8 +4,8 @@ local B = require("blocks")
 local C = require("cars")
 local M = "nordic_trains:"
 local E = {}
--- En addon har 32 effekter. Resten av boggiene viser hjulene som blokker, uten snurring.
-local BOGIES, SMOKES = 24, 8
+-- En addon har 128 effekter (core 819). Resten av boggiene viser hjulene som blokker, uten snurring.
+local BOGIES, SMOKES = 96, 24
 local PER_CAR = 2
 local wheels, count = {}, 0 -- boggi -> { rpm, seen }
 local smoking = {}          -- effekt-id -> true

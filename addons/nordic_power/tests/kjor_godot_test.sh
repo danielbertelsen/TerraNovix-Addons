@@ -10,7 +10,7 @@ export XDG_DATA_HOME=$(mktemp -d)
 NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"
-for id in nordic_machines nordic_power; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
+for id in nordic_machines nordic_logistics nordic_power; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
 RUN=("$GODOT" --headless)
 EXTRA=()
 if [ -n "${2:-}" ]; then

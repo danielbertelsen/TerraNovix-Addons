@@ -4,6 +4,8 @@ local L = "nordic_power.station."
 local specs, sessions = {}, {}
 
 -- spec: { title, plans = { { id = multiblock, text = key } }, status = function(pos, info) -> widgets }
+-- A box of free size (`frame`) also has size = { { axis, min, max, start } }, size_text = key, and may change
+-- the plan's cells in prepare(plan, pos).
 function M.add(block, spec) specs[block] = spec end
 
 function M.may_use(player, pos)
@@ -20,6 +22,15 @@ end
 local function orientation_for(x, z)
   if math.abs(z) >= math.abs(x) then return z >= 0 and 0 or 2 end
   return x < 0 and 1 or 3
+end
+
+-- Which way the inside of a box lies when the player stands in front of the control, by orientation_for.
+local inside = { [0] = "north", "east", "south", "west" }
+local function plan_for(id, s)
+  local options = s.size and { size = s.size, side = inside[orientation_for(s.x, s.z)] } or { orientation = orientation_for(s.x, s.z) }
+  local plan = tnx.multiblock.plan(id, s.pos, options)
+  if s.spec.prepare then s.spec.prepare(plan, s.pos) end
+  return plan
 end
 
 -- Window rows of a converter. rows = { { label, side } }: a shaft side gives rpm, a cable side voltage. A shaft shows what it
@@ -49,7 +60,7 @@ function M.converter_status(rows, through)
   end
 end
 
-local function open(player, pos, spec, x, z)
+local function open(player, pos, spec, x, z, size)
   local info = tnx.multiblock.info(pos)
   local formed = #spec.plans == 0 or (info and info.formed)
   local widgets
@@ -57,6 +68,16 @@ local function open(player, pos, spec, x, z)
     widgets = spec.status(pos, info)
   else
     widgets = { { type = "label", text = L .. "unformed" } }
+    if spec.size then
+      if not size then
+        size = {}
+        for _, a in ipairs(spec.size) do size[a[1]] = a[4] end
+      end
+      for _, a in ipairs(spec.size) do
+        widgets[#widgets + 1] = { type = "slider", id = a[1], text = L .. "size_" .. a[1], min = a[2], max = a[3], step = 1, value = size[a[1]] }
+      end
+      widgets[#widgets + 1] = { type = "label", text = spec.size_text }
+    end
     for i, plan in ipairs(spec.plans) do
       if plan.text then widgets[#widgets + 1] = { type = "label", text = plan.text } end
       widgets[#widgets + 1] = { type = "button", id = "show" .. i, text = L .. "show", close = true }
@@ -65,12 +86,13 @@ local function open(player, pos, spec, x, z)
   end
   widgets[#widgets + 1] = { type = "button", id = "refresh", text = L .. "refresh" }
   tnx.ui.open(player, M.window, { title = spec.title, width = 380, widgets = widgets })
-  sessions[player] = { pos = pos, spec = spec, x = x, z = z, block = tnx.world.get_block(pos) }
+  sessions[player] = { pos = pos, spec = spec, x = x, z = z, size = size, block = tnx.world.get_block(pos) }
 end
 
 local function build(player, pos, cells)
   if tnx.rules.get("mode", pos.frame) ~= "creative" then
-    return tnx.build.place(cells, { from = "player:" .. player }).done
+    -- 256 is the most one call sets; the default 64 is less than the walls of a big boiler.
+    return tnx.build.place(cells, { from = "player:" .. player, max = 256 }).done
   end
   local done = true
   for _, cell in ipairs(cells) do
@@ -101,17 +123,22 @@ tnx.on("ui_action", function(e)
     tnx.ui.close(e.player, M.window)
     return
   end
-  if e.button == "refresh" then return open(e.player, s.pos, s.spec, s.x, s.z) end
+  if s.size then
+    for _, a in ipairs(s.spec.size) do
+      local v = tonumber((e.values or {})[a[1]])
+      if v then s.size[a[1]] = math.max(a[2], math.min(a[3], math.floor(v))) end
+    end
+  end
+  if e.button == "refresh" then return open(e.player, s.pos, s.spec, s.x, s.z, s.size) end
   local action, i = (e.button or ""):match("^(%a+)(%d)$")
   local wanted = i and s.spec.plans[tonumber(i)]
   if not wanted then return end
-  local options = { orientation = orientation_for(s.x, s.z) }
-  local plan = tnx.multiblock.plan(wanted.id, s.pos, options)
+  local plan = plan_for(wanted.id, s)
   if action == "build" and build(e.player, s.pos, plan.cells) then
     tnx.build.clear_preview(e.player, M.window)
     return
   end
-  plan = tnx.multiblock.plan(wanted.id, s.pos, options)
+  plan = plan_for(wanted.id, s)
   tnx.build.preview(e.player, M.window, plan.cells, { seconds = 90 })
   tnx.players.message(e.player, L .. "plan", { missing = plan.missing, blocked = plan.wrong })
 end)

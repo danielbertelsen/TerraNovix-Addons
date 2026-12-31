@@ -4,6 +4,15 @@ require("people")
 require("ranged")
 require("registry")
 require("director")
+require("barrow")
+require("nokken")
+
+-- The models of the ones in mobs.json (made by tools/build.py). mobs.json is read before the models, so they are added here.
+for _, name in ipairs({ "boar", "wolverine", "lynx", "muskox", "viper", "forest_troll", "mountain_troll", "draug", "werewolf", "barrow_dweller", "nokken" }) do
+  local id = "nordic_enemies:" .. name
+  tnx.modify_mob(id, { model = { id = id, animations = { idle = "Idle", walk = "Walk", run = "Run", attack = "Attack", hurt = "Hit", death = "Death",
+    swim = name == "nokken" and "Swim" or nil } } })
+end
 
 -- The adder's bite.
 tnx.register_damage_type({ id = "nordic_enemies:venom", bypass_armor = true })

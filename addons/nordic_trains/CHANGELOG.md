@@ -1,5 +1,8 @@
 # Nordic Trains
 
+## 0.12.4
+- **Lange og mange tog:** opptil 96 boggier (før 24) og 24 eksosrør (før 8) har effekter. Skjermen viser fortsatt hjul som snurrer på de 24 nærmeste boggiene. Krever en ny core (punkt 819).
+
 ## 0.12.3
 - **Skinneleggeren heter nå skinnetang for tog**, og har fått nytt ikon (punkt 765). Den legger spor, tar opp spor og tar opp vogner, akkurat som før.
 

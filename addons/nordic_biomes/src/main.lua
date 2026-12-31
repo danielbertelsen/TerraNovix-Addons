@@ -54,3 +54,4 @@ tnx.on("block_update", function(e)
     grow(e.x, e.y, e.z, model) -- ikke plass: den prøver igjen ved neste oppdatering
   end
 end)
+require("soundscape")

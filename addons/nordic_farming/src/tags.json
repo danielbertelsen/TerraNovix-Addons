@@ -77,7 +77,12 @@
       "nordic_farming:potato_3",
       "nordic_farming:cabbage_2",
       "nordic_farming:cabbage_3",
-      "base:berry_bush_bloom"
+      "base:berry_bush_bloom",
+      "nordic_farming:wild_pea",
+      "nordic_farming:wild_flax",
+      "nordic_farming:wild_woad",
+      "nordic_farming:wild_madder",
+      "nordic_farming:wild_weld"
     ],
     "nordic_farming:beeswax": [
       "nordic_farming:beeswax"
@@ -94,6 +99,37 @@
       "base:birch_planks",
       "base:pine_log",
       "base:pine_planks"
+    ],
+    "nordic_farming:compostable": [
+      "nordic_farming:potato",
+      "nordic_farming:carrot",
+      "nordic_farming:turnip",
+      "nordic_farming:onion",
+      "nordic_farming:cabbage",
+      "nordic_farming:pea",
+      "nordic_farming:barley",
+      "nordic_farming:rye",
+      "nordic_farming:oats",
+      "nordic_farming:flax",
+      "nordic_farming:woad",
+      "nordic_farming:madder",
+      "nordic_farming:weld",
+      "nordic_farming:cabbage_seeds",
+      "nordic_farming:pea_seeds",
+      "nordic_farming:barley_seeds",
+      "nordic_farming:rye_seeds",
+      "nordic_farming:oats_seeds",
+      "nordic_farming:flax_seeds",
+      "nordic_farming:woad_seeds",
+      "nordic_farming:madder_seeds",
+      "nordic_farming:weld_seeds",
+      "base:wheat",
+      "base:wheat_seeds",
+      "base:apple",
+      "base:berries",
+      "base:oak_leaves",
+      "base:birch_leaves",
+      "base:bush_leaves"
     ]
   }
 }

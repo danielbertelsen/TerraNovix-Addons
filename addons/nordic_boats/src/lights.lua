@@ -1,7 +1,7 @@
 -- Lanternene: et klikk på én tenner eller slukker alle om bord. Blokka lyser opp dekket; `fx.set` lyser på vannet og kaia rundt.
 local B = require("blocks")
 local S = require("boats")
-local MAX = 12 -- båter med lys rundt seg samtidig, se effects.lua
+local MAX = 40 -- båter med lys rundt seg samtidig, se effects.lua
 local lit, count = {}, 0
 local ALL = {}
 for _, id in ipairs(B.LAMPS) do ALL[#ALL + 1] = id ALL[#ALL + 1] = id .. "_off" end

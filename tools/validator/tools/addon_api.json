@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 260
+  "minor": 268
  },
  "functions": {
   "register_animation": {
@@ -464,6 +464,11 @@
    "register": false,
    "run": true,
    "signature": "subgrids.train(id)"
+  },
+  "register_crop": {
+   "register": true,
+   "run": false,
+   "signature": "register_crop(definition)"
   },
   "register_curve_profile": {
    "register": true,
@@ -1169,6 +1174,11 @@
    "register": true,
    "run": false,
    "signature": "remove_recipes_for(item_id)"
+  },
+  "lock_recipe": {
+   "register": true,
+   "run": false,
+   "signature": "lock_recipe(id, unlock)"
   },
   "add_to_tag": {
    "register": true,
@@ -2565,6 +2575,11 @@
    "run": true,
    "signature": "recipes.get(id)"
   },
+  "recipes.locked": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.locked(player, id)"
+  },
   "recipes.for_item": {
    "register": false,
    "run": true,
@@ -3813,25 +3828,35 @@
   "climate_wind",
   "clothing",
   "connected_hull",
+  "crops",
   "curve_tool_sneak_use",
   "effective_temperature",
   "explosions",
+  "extend_waits",
   "formed_clip_states",
+  "frame_plan",
   "fx_screen_shapes",
   "io_catalog",
+  "io_chests",
   "job_build_fetch",
   "job_carry",
   "job_dig",
   "job_machine_stores",
   "key_item_context",
+  "machine_generates",
+  "machine_tag_fuel",
   "mob_labels",
   "mob_say",
+  "mob_sneak_food",
   "modify_block_heat",
   "nav_prefer",
   "nav_request",
   "npc_build_options",
   "npc_doors",
   "npc_yaw",
+  "player_effect_modifiers",
+  "recipe_locks",
+  "road_tag",
   "signal_faces",
   "spawn_light",
   "spawn_safe_zones",

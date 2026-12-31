@@ -13,4 +13,5 @@ r("powered_rail", { { "base:gold_ingot", 1 }, { "base:copper_ingot", 2 }, { "bas
 r("brake_rail", { { "base:iron_ingot", 2 }, { "base:stick", 1 } }, 4)
 r("detector_rail", { { "base:iron_ingot", 1 }, { "base:copper_ingot", 1 }, { "base:stone", 1 } }, 4)
 r("chest_minecart", { { M .. "minecart", 1 }, { "base:chest", 1 } })
+r("switch_motor", { { "base:iron_ingot", 2 }, { "base:copper_ingot", 1 } })
 r("cart_hook", { { "base:iron_ingot", 2 } })

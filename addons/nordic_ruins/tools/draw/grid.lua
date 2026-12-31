@@ -1,5 +1,5 @@
 -- A box of cells that becomes a part of a place under the ground. One letter per cell: " " leaves the rock as it is, "." is air,
--- the rest are looked up in a palette (src/looks.lua). Run by tools/lag_data.py, never in the game: the game reads src/drawn_*.lua.
+-- the rest are looked up in a palette (src/depths/looks.lua). Run by tools/lag_data.py, never in the game: the game reads src/depths/drawn_*.lua.
 -- Everything is drawn from hash(), never from a random generator, so a part is the same in every world and on every machine.
 local G = {}
 G.__index = G
@@ -128,7 +128,7 @@ function G:layers()
   return out
 end
 
--- The part as text for src/drawn_*.lua: layers from below, rows from north to south.
+-- The part as text for src/depths/drawn_*.lua: layers from below, rows from north to south.
 function G:text()
   local layers, marks = {}, {}
   for i, l in ipairs(self:layers()) do layers[i] = table.concat(l, "/") end

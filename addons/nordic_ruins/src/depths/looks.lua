@@ -1,10 +1,10 @@
 -- What the letters of the parts are made of. Blocks from other addons are used only when the addon is loaded; without them the
--- place is built from the base game and the blocks of Nordic Depths.
+-- place is built from the base game and the blocks of Nordic Ruins.
 local function has(mod) return tnx.mods.is_loaded(mod) end
 local BUILD, BIOMES = has("nordic_building_blocks"), has("nordic_biomes")
 local function bb(name, other) return BUILD and "nordic_building_blocks:" .. name or other end
 local function nb(name, other) return BIOMES and "nordic_biomes:" .. name or other end
-local function own(name) return "nordic_depths:" .. name end
+local function own(name) return "nordic_ruins:" .. name end
 
 local function with(base, more)
   local out = {}

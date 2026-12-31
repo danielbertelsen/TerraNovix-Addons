@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-BB, NF, NS, ND, NL, NB = ("nordic_%s:" % n for n in ("building_blocks", "farming", "smithing", "depths", "logistics", "biomes"))
+BB, NF, NS, ND, NL, NB = ("nordic_%s:" % n for n in ("building_blocks", "farming", "smithing", "ruins", "logistics", "biomes"))
 V = "nordic_villages:"
 AIR = "."
 FANCY = {  # short name: (block of another addon, ..., without them). Materials take _slab and _stair too.

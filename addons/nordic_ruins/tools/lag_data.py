@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Lager delene (tools/draw/ -> src/drawn_*.lua), blocks.json, språkfilene og plassholderteksturene til Nordic Depths.
+"""Lager delene (tools/draw/ -> src/depths/drawn_*.lua), blocks.json, språkfilene og plassholderteksturene til stedene under jorden.
 Kjør: python3 tools/lag_data.py (trenger pillow og lupa)"""
 import json, os, random
 from PIL import Image
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 STONE, WOOD = {"sound": "stone", "tool": "pickaxe"}, {"sound": "wood", "tool": "axe", "flammable": 10}
-BONE, GOLD, RUST = "nordic_depths:bone", "nordic_depths:gold", "nordic_depths:rust"
+BONE, GOLD, RUST = "nordic_ruins:bone", "nordic_ruins:gold", "nordic_ruins:rust"
 
 
 def boxes(*b):
@@ -32,18 +32,18 @@ B = {
     "rune_stone": ("Runestein", "Rune stone", {**STONE, "hardness": 2.5, "color": "#5f6670", "shape_full": "base:granite", "textures": {"all": "base:stone"}, "rotates": True, "place": "face_player",
                    "light": 5, "emissive": 1,
                    **boxes([.15, 0, .3, .85, .8, .7], [.25, .8, .34, .75, 1, .66], [.3, .2, .7, .36, .75, .72], [.36, .6, .7, .5, .66, .72], [.36, .4, .7, .46, .46, .72], [.58, .2, .7, .64, .75, .72], [.64, .5, .7, .74, .56, .72], [.52, .3, .7, .58, .36, .72]),
-                   **looks(None, None, *["nordic_depths:rune"] * 6)}),
+                   **looks(None, None, *["nordic_ruins:rune"] * 6)}),
     "fire_bowl": ("Ildfat", "Fire bowl", {**STONE, "hardness": 1.5, "color": "#4c4540", "light": 13, "emissive": 2, "shape_full": "base:stone", "textures": {"all": RUST},
                   **boxes([.42, 0, .42, .58, .45, .58], [.3, 0, .3, .7, .08, .7], [.18, .45, .18, .82, .62, .82], [.26, .62, .26, .74, .7, .74], [.36, .7, .36, .64, .95, .64]),
-                  **looks(None, None, None, "nordic_depths:embers", "nordic_depths:embers")}),
+                  **looks(None, None, None, "nordic_ruins:embers", "nordic_ruins:embers")}),
     "fire_pit": ("Bål", "Fire pit", {**WOOD, "hardness": 1.0, "color": "#c05a1c", "light": 14, "emissive": 2, "shape_full": "base:oak_log", "textures": {"all": "base:oak_log_side"},
                  **boxes([0, 0, .1, 1, .2, .34], [0, 0, .66, 1, .2, .9], [.1, .2, 0, .34, .4, 1], [.66, .2, 0, .9, .4, 1], [.34, 0, .34, .66, .85, .66], [.05, 0, .36, .95, .14, .64]),
-                 **looks(None, None, None, None, "nordic_depths:embers", "nordic_depths:embers")}),
-    "embers": ("Glør", "Embers", {**STONE, "hardness": 0.4, "color": "#d2551a", "light": 7, "emissive": 1, "shape_full": "base:basalt", "textures": {"all": "nordic_depths:embers"},
+                 **looks(None, None, None, None, "nordic_ruins:embers", "nordic_ruins:embers")}),
+    "embers": ("Glør", "Embers", {**STONE, "hardness": 0.4, "color": "#d2551a", "light": 7, "emissive": 1, "shape_full": "base:basalt", "textures": {"all": "nordic_ruins:embers"},
                **boxes([.1, 0, .2, .4, .1, .5], [.5, 0, .1, .85, .13, .4], [.3, 0, .6, .75, .1, .9])}),
     "hanging_lantern": ("Gruvelykt", "Mine lantern", {**STONE, "hardness": 0.6, "color": "#e0a552", "light": 12, "emissive": 2, "shape_full": "base:stone", "textures": {"all": RUST},
                         **boxes([.47, .7, .47, .53, 1, .53], [.32, .62, .32, .68, .7, .68], [.32, .2, .32, .68, .28, .68], [.37, .28, .37, .63, .62, .63]),
-                        **looks(None, None, None, "nordic_depths:embers")}),
+                        **looks(None, None, None, "nordic_ruins:embers")}),
     "prop": ("Gruvestokk", "Mine prop", {**WOOD, "hardness": 1.5, "color": "#6b4a2b", "shape_full": "base:oak_log", "textures": {"side": "base:oak_log_side", "top": "base:oak_log_top", "bottom": "base:oak_log_top"},
              **boxes([.28, 0, .28, .72, 1, .72])}),
     "beam": ("Gruvebjelke", "Mine beam", {**WOOD, "hardness": 1.5, "color": "#8a6238", "shape_full": "base:oak_planks", "rotates": True, "textures": {"all": "base:planks_warm"},
@@ -58,8 +58,8 @@ B = {
                **boxes([.05, 0, .1, .55, .35, .6], [.5, 0, .35, .95, .28, .9], [.15, 0, .55, .5, .22, .95], [.55, 0, .05, .85, .2, .4], [.3, .3, .25, .6, .5, .55])}),
     "gold_heap": ("Gullhaug", "Heap of gold", {**STONE, "hardness": 0.5, "color": "#e3b23c", "drops": "base:gold_ingot", "shape_full": "base:gold_ore", "textures": {"all": GOLD},
                   **boxes([.05, 0, .1, .95, .14, .9], [.15, .14, .2, .8, .28, .8], [.3, .28, .3, .65, .4, .65])}),
-    "cobweb": ("Spindelvev", "Cobweb", {"sound": "wood", "hardness": 0.3, "drops": [], "color": "#dcdcdc", "shape": "cross", "sway": 0, "transparent": "cutout", "textures": {"all": "nordic_depths:cobweb"}}),
-    "fur_bed": ("Skinnfell", "Fur bed", {"sound": "wood", "hardness": 0.4, "color": "#7a5b3e", "shape_full": "base:dirt", "textures": {"all": "nordic_depths:fur"}, **boxes([0, 0, 0, 1, .25, 1])}),
+    "cobweb": ("Spindelvev", "Cobweb", {"sound": "wood", "hardness": 0.3, "drops": [], "color": "#dcdcdc", "shape": "cross", "sway": 0, "transparent": "cutout", "textures": {"all": "nordic_ruins:cobweb"}}),
+    "fur_bed": ("Skinnfell", "Fur bed", {"sound": "wood", "hardness": 0.4, "color": "#7a5b3e", "shape_full": "base:dirt", "textures": {"all": "nordic_ruins:fur"}, **boxes([0, 0, 0, 1, .25, 1])}),
     "hanging_meat": ("Hengende kjøtt", "Hanging meat", {"sound": "wood", "hardness": 0.4, "drops": "base:raw_meat", "color": "#9b4338", "shape_full": "base:clay", "textures": {"all": "base:clay"}, "tint": "#a3483c",
                      **boxes([.47, .7, .47, .53, 1, .53], [.3, .1, .36, .7, .72, .64], [.38, 0, .42, .62, .1, .58]), **looks(RUST, None, None)}),
     "bars": ("Gammelt gitter", "Old bars", {**STONE, "hardness": 2.5, "color": "#5f5349", "shape_full": "base:stone", "rotates": True, "textures": {"all": RUST},
@@ -79,8 +79,8 @@ def texture(name, base, spread, extra=None):
             im.putpixel((x, y), tuple(max(0, min(255, c + k)) for c in base) + (255,))
     if extra:
         extra(im, rnd)
-    os.makedirs(os.path.join(SRC, "textures", "nordic_depths"), exist_ok=True)
-    p = os.path.join(SRC, "textures", "nordic_depths", name + ".png")
+    os.makedirs(os.path.join(SRC, "textures", "nordic_ruins"), exist_ok=True)
+    p = os.path.join(SRC, "textures", "nordic_ruins", name + ".png")
     if not os.path.exists(p): im.save(p)  # ferdige teksturer skrives ikke over
 
 
@@ -128,7 +128,7 @@ def draw():
                 grid.take = take
                 part = parts[name]()
                 out.append(f'D.{name}{"_b" if take else ""} = {part.text(part)}')
-        with open(os.path.join(SRC, f"drawn_{kind}.lua"), "w", encoding="utf-8") as f:
+        with open(os.path.join(SRC, "depths", f"drawn_{kind}.lua"), "w", encoding="utf-8") as f:
             f.write("-- Made by tools/lag_data.py from tools/draw/, do not edit. Each part: its doors, then its layers from below.\nlocal D = {}\n" + "\n".join(out) + "\nreturn D\n")
 
 
@@ -141,12 +141,12 @@ def main():
             for l in f["box_looks"]:
                 if l and l["textures"]["all"] == "base:coal_block_dark":
                     l["textures"]["all"] = "base:basalt"
-        out.append({"id": "nordic_depths:" + name, "category": "nordic_depths:depths", **f})
+        out.append({"id": "nordic_ruins:" + name, "category": "nordic_ruins:depths", **f})
     with open(os.path.join(SRC, "blocks.json"), "w", encoding="utf-8") as f:
         f.write('{ "format": 1, "blocks": [\n  ' + ",\n  ".join(json.dumps(b, ensure_ascii=False) for b in out) + "\n] }\n")
     for i, lang in enumerate(("nb", "en")):
-        s = {"itemcat.nordic_depths.depths": ("Under bakken", "Under the ground")[i]}
-        s.update({"block.nordic_depths." + n: v[i] for n, v in B.items()})
+        s = {"itemcat.nordic_ruins.depths": ("Under bakken", "Under the ground")[i]}
+        s.update({"block.nordic_ruins." + n: v[i] for n, v in B.items()})
         with open(os.path.join(SRC, "lang", lang + ".json"), "w", encoding="utf-8") as f:
             json.dump({"format": 1, "locale": lang, "strings": s}, f, ensure_ascii=False, indent=2)
             f.write("\n")

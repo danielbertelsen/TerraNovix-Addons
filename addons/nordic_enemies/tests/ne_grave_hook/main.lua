@@ -5,7 +5,7 @@ tnx.on("tick", function()
   if done then return end
   local p = tnx.players.list()[1]
   if not p then return end
-  for _, s in ipairs(tnx.structures.find(p.x, p.z, 1000, { mod = "nordic_depths", limit = 256 })) do
+  for _, s in ipairs(tnx.structures.find(p.x, p.z, 1000, { mod = "nordic_ruins", limit = 256 })) do
     if s.id:find(":grave_") then
       for _, m in ipairs(s.markers or {}) do
         local great = ({ king = 1, ship = 1, throne = 1 })[(m.piece or ""):match("_(%a+)$") or ""]

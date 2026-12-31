@@ -129,6 +129,7 @@ local function greet(id, l, n, players)
   if near and not l.near and l.quiet == 0 and not asleep(l) then
     l.quiet = QUIET
     say(id, greeting(id, l.who), l.name)
+    tnx.play_sound(P .. "greet_" .. l.sex, n.x, n.y + 1.6, n.z)
   end
   l.near = near
 end
@@ -201,7 +202,7 @@ local function appear(w, hour, day)
   if p == w.square then p = w.home end -- the well stands in the middle of the square
   if not tnx.world.get_block(math.floor(p.x), math.floor(p.y), math.floor(p.z)) then return false end -- not loaded yet
   tnx.npcs.create(w.id, P .. w.job .. "_" .. sex, p.x, p.y, p.z, name)
-  live[w.id] = { who = w, name = name, gen = gen, tries = 0 }
+  live[w.id] = { who = w, name = name, sex = sex, gen = gen, tries = 0 }
   return true
 end
 

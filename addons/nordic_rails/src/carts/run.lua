@@ -75,7 +75,11 @@ local function locate(id, nose, prefer)
   return best
 end
 
+-- Skinnelyden følger den første vogna så lenge turen varer. `pcall`: er effektkvoten full, ruller den bare stille.
+local function quiet(lead) pcall(tnx.fx.remove, "c" .. lead) end
+
 local function stop(r)
+  quiet(r.lead)
   local g = T.get(r.lead)
   if g and g.follow then
     last[r.lead] = { nose = r.nose, curve = (Route.where(r.route, g.follow.at) or {}).id }
@@ -112,6 +116,10 @@ local function go(r, fresh)
   local route = cur and Route.build(r.path, cur, tail, members)
   if not route then stop(r) return false end
   r.route = route
+  if not r.heard then
+    r.heard = true
+    pcall(tnx.fx.set, "c" .. r.lead, { x = 0, y = 0, z = 0, frame = r.lead }, { sound = "nordic_rails:rolling", volume = 0.5, range = 48 })
+  end
   -- Stans ved den første bremsen, eller der farten fra drivskinna tar slutt når ingen kjører.
   local halt = not r.key and r.roll or nil
   for _, p in ipairs(route.plates) do
@@ -188,6 +196,7 @@ local function stopped(e)
   if not r or not r.route or e.path ~= r.path then return end
   last[e.id] = { nose = r.nose, curve = (Route.where(r.route, e.distance) or {}).id }
   runs[e.id] = nil
+  quiet(e.id)
 end
 for _, name in ipairs({ "subgrid_path_end", "subgrid_path_blocked", "subgrid_path_stop" }) do tnx.on(name, stopped) end
 

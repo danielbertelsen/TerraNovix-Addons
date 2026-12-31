@@ -122,7 +122,7 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 
 ## Skript og test
 - `tools/draw_buildings.py` tegnet førsteutkastene. Det skriver bare filer som ikke finnes. Vil du ha et utkast tegnet på nytt, slett fila først.
-- `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua` og sjekker formatet. `structures/` leses bare.
+- `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua`, sjekker formatet og at innbyggerne finner veien ut av hvert bygg (et teppe rett innenfor døra stenger den). `structures/` leses bare.
 - Med Nordic Biomes bytter `src/main.lua` basens bjørk og furu med Biomes sine.
 - `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
 - `TEST=nc_town_test.gd` prøver en by med 200 innbyggere: større land, kokker, og tiden når spilleren har vært borte.

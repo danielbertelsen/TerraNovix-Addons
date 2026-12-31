@@ -27,6 +27,7 @@
         "area": "Koloni",
         "back": "Kolonien klarte seg mens du var borte i {minutes} minutter. Innbyggerne spiste {meals} måltider, og avling og ved ligger i kistene.",
         "back_hungry": "Maten tok slutt mens du var borte i {minutes} minutter. Innbyggerne spiste {meals} måltider og er snart sultne igjen.",
+        "builder_no_path": "Byggmesteren finner ikke veien til byggeplassen. Se om noe sperrer, eller om plassen ligger for høyt eller for lavt.",
         "building": {
           "builder": "Byggmesterhytte",
           "farm": "Gård",

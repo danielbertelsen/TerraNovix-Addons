@@ -27,6 +27,7 @@
         "area": "Colony",
         "back": "The colony managed while you were away for {minutes} minutes. The citizens ate {meals} meals, and crops and wood are in the chests.",
         "back_hungry": "The food ran out while you were away for {minutes} minutes. The citizens ate {meals} meals and will soon be hungry again.",
+        "builder_no_path": "The builder finds no way to the building site. See if something blocks it, or if the site lies too high or too low.",
         "building": {
           "builder": "Builder's hut",
           "farm": "Farm",

@@ -146,13 +146,24 @@ tnx.on("job_done", function(e)
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)
 
+tnx.on("npc_build_started", function(e) -- they got there
+  local job = tnx.jobs.of("npc:" .. e.id)
+  local _, b = of_job(job and job.id)
+  if b and not b.again then b.fails = nil end
+end)
+
 -- Going over a level again, the builder cannot get to work (no way there, time and again): it is given up, and the town hall
 -- shows what the house lacks, so that it does not stand as "being built" for ever.
 tnx.on("job_released", function(e)
   local c, b = of_job(e.job)
-  if not c or not b.again or (e.reason ~= "no_path" and e.reason ~= "timeout" and e.reason ~= "stuck") then return end
+  if not c or (e.reason ~= "no_path" and e.reason ~= "timeout" and e.reason ~= "stuck") then return end
   b.fails = (b.fails or 0) + 1
-  if b.fails < 3 then return end
+  if b.fails % 3 ~= 0 then return end
+  if not b.again then -- a new building: the builder may be shut in somewhere, so they start again from the town hall
+    tnx.entities.teleport({ npc = e.worker:sub(5) }, c.x + 0.5, c.y + 1.6, c.z + 0.5)
+    if b.fails == 6 then tnx.players.message(c.owner, M .. "builder_no_path") end -- that did not help: the owner must look
+    return
+  end
   b.job, b.want, b.missing, b.lacks, b.skipped, b.again, b.fails = nil, nil, nil, b.skipped or b.last or {}, nil, nil, nil
   colony.save(c)
   tnx.jobs.cancel(e.job)

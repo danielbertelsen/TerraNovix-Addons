@@ -6,6 +6,8 @@
 - **Når du er borte:** er du langt unna, står kolonien stille, og tiden regnes ut når du kommer tilbake: avling, ved, matlaging og det innbyggerne har spist. Ingen dør eller flytter mens du er borte, og det kommer ikke noe angrep den første natta. Bygging og gruvedrift venter.
 - Byggmesterhytta gir like mange byggmestere som nivået (før alltid én).
 - Jevnere server i store byer: skogshoggerhytter, gårder og lagerhus ses over litt om gangen, ikke alle i samme øyeblikk.
+- **Rådhuset stengte innbyggerne inne:** teppet rett innenfor døra gjorde at de ikke fant veien ut igjen, og byggmesteren kom aldri til neste bygg. Teppet er flyttet i alle tre nivåene, og `tools/pack.py` sjekker nå at det går an å komme ut av alle byggene.
+- En byggmester som ikke finner veien til byggeplassen tre ganger på rad, flyttes til rådhuset og prøver derfra. Hjelper ikke det, får eieren beskjed.
 - Bøndene sår flere ruter samtidig på større gårder.
 - Innbyggerne er spredt foran byggene i stedet for at alle står ved rådhuset. Vaktene går ved vakttårnene.
 - Beskjeden om sultne innbyggere kommer høyst én gang i minuttet.

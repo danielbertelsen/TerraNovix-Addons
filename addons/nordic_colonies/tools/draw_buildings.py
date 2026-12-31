@@ -56,8 +56,8 @@ def townhall(lvl):
     h.put(-1, 1, 1, "books"), h.put(1, 1, 1, "books"), h.put(-1, 2, 1, "candle"), h.put(0, 3, 1, "wool_red")
     h.put(0, 1, 3, "v:table"), h.put(-1, 1, 3, "v:stool"), h.put(1, 1, 3, "v:stool"), h.put(0, 2, 3, "candle")
     h.put(w - 1, 1, 1, "chest"), h.put(-w + 1, 1, 1, "v:shelf")
-    for z in range(2, d - 1):
-        h.put(0, 1, z + 1 if z >= 3 else z, "carpet_red") if z != 2 else None
+    for z in range(4, d - 1):  # not the cell inside the door: the game takes a carpet for a step up, and then the door is too low
+        h.put(0, 1, z, "carpet_red")
     if lvl > 1:  # benches for the meeting along the walls
         for z in range(3, d - 1):
             h.put(-w + 1, 1, z, "v:stool"), h.put(w - 1, 1, z, "v:stool")

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T00:03:27Z",
+  "generated": "2026-12-31T08:07:03Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -483,22 +483,34 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.6.3",
-      "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. Everything connects on all six sides and to other addons' machines, chests and tanks.",
-      "api": "1.179",
-      "requires": [],
+      "version": "0.7.0",
+      "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, and tank walls build a big tank in the size you want. Everything connects on all six sides and to other addons' machines, chests and tanks.",
+      "api": "1.267",
+      "requires": [
+        "transport_orders",
+        "multiblocks",
+        "multiblock_hatches",
+        "frame_plan",
+        "build_aid",
+        "containers",
+        "areas",
+        "components",
+        "ui_windows"
+      ],
       "depends": [
         "base",
         "nordic_machines"
       ],
       "optional_depends": [],
       "permissions": [
-        "world.edit"
+        "world.edit",
+        "players.items",
+        "events.cancel"
       ],
-      "size": 26157,
-      "url": "releases/nordic_logistics/nordic_logistics-0.6.3.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.6.3/nordic_logistics-0.6.3.zip",
-      "sha256": "de68ee31d8aef93cdf3ef74d2ea61f7540cf53373b244e515cff46e6712e9cc3",
+      "size": 42224,
+      "url": "releases/nordic_logistics/nordic_logistics-0.7.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.7.0/nordic_logistics-0.7.0.zip",
+      "sha256": "d88d37da79d53bfd490cf28f757529dcff573a6db97eefd199685d3fe622c9b0",
       "validated_api": "1.268",
       "versions": [
         "0.3.0",
@@ -507,7 +519,8 @@
         "0.6.0",
         "0.6.1",
         "0.6.2",
-        "0.6.3"
+        "0.6.3",
+        "0.7.0"
       ]
     },
     {

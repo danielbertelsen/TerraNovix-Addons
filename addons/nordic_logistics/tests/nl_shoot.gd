@@ -112,7 +112,9 @@ func _start() -> void:
 		Engine.time_scale = 0.2 # the picture machine is slow: let the game wait for it
 		await _shot("autocrafting", k + Vector3(6.8, 2.1, 6.0), k + Vector3(7.2, 1.0, 0.5), 66.0)
 		await _shot("autocrafting_film", k + Vector3(6.8, 2.1, 6.0), k + Vector3(7.2, 1.0, 0.5), 66.0, 90)
+		await _shot("autocrafting_naer", k + Vector3(8.4, 1.9, 3.3), k + Vector3(8.4, 1.15, 0.5), 62.0, 90)
 		Engine.time_scale = 1.0
+		await _window(Vector3i(k) + Vector3i(14, 1, 0))
 	if only != "":
 		return quit()
 	await _shot("skuffer", c + Vector3(3.5, 2.3, 5.2), c + Vector3(3.4, 1.4, 0.5))
@@ -142,3 +144,40 @@ func _craft_line(at: Vector3i) -> void:
 	_put(at + Vector3i(4, 0, 1), "base:furnace")
 	_put(at + Vector3i(14, 1, 0), P + "order_terminal")
 	_put(at + Vector3i(14, 0, 0), "base:chest")
+
+
+## The page "Craft" of the terminal, as a player sees it: the plan for ten picks, and then the job.
+func _window(at: Vector3i) -> void:
+	_put(at + Vector3i(0, -2, 3), "base:gravel") # nl_hook moves the player here
+	await _until(func() -> bool: return main.player.body.pos.distance_to(Vector3(at)) < 5.0, 10.0)
+	await _until(func() -> bool: return false, 1.0)
+	for n in root.find_children("*", "CanvasLayer", true, false):
+		n.visible = true
+	main.player.block_used.emit(P + "order_terminal", at, "", 0)
+	var win = load("res://ui/addon_window.gd").current
+	if not await _until(func() -> bool: return win._windows.has(P + "order_terminal"), 10.0):
+		return print("no block: the terminal did not open")
+	var id := P + "order_terminal"
+	var ui = load("res://scripts/mod_ui.gd")
+	root.disable_3d = false
+	ui.answer(1, { "window": id, "changed": "page", "values": { "page": "craft" } })
+	await _until(func() -> bool: return false, 1.5)
+	ui.answer(1, { "window": id, "changed": "amount", "values": { "amount": "10" } })
+	await _until(func() -> bool: return false, 1.5)
+	_screen("lag_liste")
+	for w in win._windows[id]["def"]["widgets"]:
+		if w["id"] == "craft":
+			for r in w["rows"]:
+				if r["item"] == "base:iron_pickaxe":
+					ui.answer(1, { "window": id, "button": "craft", "row": r["id"], "values": {} })
+	await _until(func() -> bool: return false, 2.0)
+	_screen("lag_plan")
+	ui.answer(1, { "window": id, "button": "craft_start", "values": {} })
+	await _until(func() -> bool: return false, 2.0)
+	_screen("lag_jobb")
+	root.disable_3d = true
+
+
+func _screen(name: String) -> void:
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	print("picture ", name)

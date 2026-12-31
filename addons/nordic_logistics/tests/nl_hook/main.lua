@@ -30,6 +30,7 @@ end
 local KINDS = { [L .. "drawer_1"] = 1, [L .. "drawer_2"] = 2, [L .. "drawer_4"] = 4, [L .. "barrel"] = 1 }
 local todo, n, ends, store, filled = {}, 0, {}, nil, 0
 tnx.on("block_changed", function(e)
+  if e.new == "base:gravel" then tnx.players.teleport(tnx.players.list()[1].id, e.x + 0.5, e.y + 1.05, e.z + 0.5) end
   if e.new == L .. "crafting_bench" then benches[#benches + 1] = { e.x, e.y, e.z } end
   if KINDS[e.new] then todo[#todo + 1] = { e.x, e.y, e.z, KINDS[e.new] } end
   if e.new == L .. "storage_controller" then store = { e.x, e.y, e.z } end

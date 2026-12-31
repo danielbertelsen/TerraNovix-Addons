@@ -6,6 +6,7 @@
 - **Ovner og maskiner på veien:** en benk inntil en ovn eller en maskin lærer det den lager, legger inn råvarene og tar ut det ferdige.
 - **Hold fylt** kan lage varene når de ikke finnes på lager.
 - Stoppes en jobb eller brytes en benk, går tingene tilbake til lageret eller til spilleren.
+- Klarere glass i rørene, så små ting som pinner og hakker synes like godt som blokker.
 - Plassholderteksturer på benken.
 
 ## 0.10.0 (punkt 807, krever API 1.279)

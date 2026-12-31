@@ -446,7 +446,7 @@ func tick() -> void:
 	var b: Dictionary = FrameBudget.last
 	var vp := root.get_viewport_rid()
 	var extra := ",,,,,"
-	if ms > 12.0: # get_stats koster selv, så den leses bare i de trege bildene
+	if ms > 12.0 or float(b.get("gdscript_ms", 0.0)) > 3.5: # get_stats koster selv, så den leses bare i de trege bildene og skripttoppene (852)
 		var w: Dictionary = world.get_stats()
 		var top := PackedStringArray()
 		var by := _top(probes, 6, 1.0)

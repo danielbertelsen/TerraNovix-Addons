@@ -91,7 +91,8 @@ end
 
 local function build(player, pos, cells)
   if tnx.rules.get("mode", pos.frame) ~= "creative" then
-    return tnx.build.place(cells, { from = "player:" .. player }).done
+    -- 256 is the most one call sets; the default 64 is less than the walls of a big boiler.
+    return tnx.build.place(cells, { from = "player:" .. player, max = 256 }).done
   end
   local done = true
   for _, cell in ipairs(cells) do

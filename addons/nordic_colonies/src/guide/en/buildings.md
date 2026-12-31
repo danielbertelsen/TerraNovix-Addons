@@ -27,4 +27,7 @@ If something is missing, it is listed in the **Buildings** tab of the town hall.
 - **Mine**: digs a tunnel from the bottom of the shaft.
 - **Watchtower**: [guards](raids).
 
+## Who does what
+Everyone has six skills from 1 to 10, and each trade uses two of them. The colony gives a job to the free citizen who suits it best. To choose yourself, press a citizen in the town hall, or right-click them outside. Those who suit their trade work faster, and everyone gets better with time.
+
 Each work building gives work to as many as its level. All chests on the land are storage. The builder only works while you are nearby.

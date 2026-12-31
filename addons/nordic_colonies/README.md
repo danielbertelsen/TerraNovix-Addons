@@ -34,6 +34,9 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
+## Versjon 0.14.0: evner
+`src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
+
 ## Versjon 0.11.0: 200 innbyggere
 - **Landet** er 65 blokker bredt når rådhuset settes ut, og 81, 97 og 129 når et rådhus er bygd med byggeplassen til nivå 1, 2 og 3 (`LAND` i `src/colony.lua`). 200 senger er 34 boliger på nivå 3.
 - **Kjøkkenet** gir én kokk per nivå. En kokk lager en rett på åtte sekunder av det som ligger i kistene (`work.dishes`: alt en ovn lager som innbyggerne spiser, også av det deigen er laget av). Ett kjøkken på nivå 3 dekker omtrent 150 innbyggere, for kokkene sover om natta.

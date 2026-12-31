@@ -5,6 +5,7 @@ local colony = require("colony")
 local needs = require("needs")
 local work = require("work")
 local hands = require("hands")
+local skills = require("skills")
 local M = "mod.nordic_colonies."
 local A = {}
 local LEAST = 120       -- seconds alone that are not worth working out
@@ -101,7 +102,7 @@ function A.back(c, now)
     dt = math.min(dt, MOST * now.day_length)
     local at_work = {}
     for _, who in ipairs(c.people) do
-      if who.job then at_work[who.job] = (at_work[who.job] or 0) + 1 end
+      if who.job then at_work[who.job] = (at_work[who.job] or 0) + skills.pace(who, who.job) end
     end
     local made = {}
     local function add(item, n) made[item] = (made[item] or 0) + n end

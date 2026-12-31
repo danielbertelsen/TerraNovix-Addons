@@ -37,6 +37,8 @@ local colony = require("colony")
 local citizens = require("citizens")
 local buildings = require("buildings")
 local screen = require("screen")
+citizens.on_used = screen.citizen
+screen.citizens = citizens
 
 tnx.on("world_started", function()
   colony.load()
@@ -48,7 +50,7 @@ tnx.on("block_used", function(e)
   if (e.block ~= colony.TOWNHALL and e.block ~= buildings.SITE) or (e.frame or 0) ~= 0 then return end
   local c = colony.at(e.x, e.y, e.z)
   if e.block == colony.TOWNHALL then
-    if c then screen.open(e.player, c, citizens) end
+    if c then screen.open(e.player, c) end
   elseif c and c.owner == e.player then
     screen.site(e.player, c, e.x, e.y, e.z)
   else

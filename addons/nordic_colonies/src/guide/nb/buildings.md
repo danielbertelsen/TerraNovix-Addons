@@ -27,4 +27,7 @@ Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der f
 - **Gruve**: graver en gang fra bunnen av sjakta.
 - **Vakttårn**: [vakter](raids).
 
+## Hvem gjør hva
+Alle har seks evner fra 1 til 10, og hvert yrke bruker to av dem. Kolonien gir jobben til den ledige som passer best. Vil du velge selv, trykker du på en innbygger i rådhuset, eller høyreklikker på dem ute. De som passer godt, arbeider fortere, og alle blir bedre med tiden.
+
 Hvert arbeidsbygg gir arbeid til like mange som nivået. Alle kister på landet er lager. Byggmesteren arbeider bare mens du er i nærheten.

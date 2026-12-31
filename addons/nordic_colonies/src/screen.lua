@@ -4,13 +4,17 @@ local colony = require("colony")
 local needs = require("needs")
 local buildings = require("buildings")
 local preview = require("preview")
+local skills = require("skills")
 local S = {}
 local open = {} -- player -> colony id
 -- player -> { colony, x, y, z, kind, at (where the door will be), rot, ahead (the way the player looked), top }: the building site
 -- they are at. Kept when the window is closed, so that they can walk around the preview and come back to it.
 local site = {}
 
-function S.open(player, c, citizens)
+local person = {} -- player -> { colony, n }: the citizen whose window is open
+
+function S.open(player, c)
+  local citizens = S.citizens -- main.lua
   open[player] = c.id
   local now = tnx.calendar.get()
   local asleep = citizens.asleep(now.hour + (now.minute or 0) / 60)
@@ -18,7 +22,7 @@ function S.open(player, c, citizens)
   for i, who in ipairs(c.people) do
     local worst = needs.worst(who)
     people[i] = { id = tostring(who.n), text = M .. (who.job and "person_" .. who.job or "row_citizen"), args = { name = who.name },
-      note = M .. (worst and "row_" .. worst or asleep and "row_asleep" or "row_awake"), enabled = false }
+      note = M .. (worst and "row_" .. worst or asleep and "row_asleep" or "row_awake"), enabled = c.owner == player }
   end
   local happy = citizens.happiness(c)
   local mine = c.owner == player
@@ -38,7 +42,8 @@ function S.open(player, c, citizens)
     { type = "label", tab = "colony", text = M .. (needs.climate() and "climate_on" or "climate_off") },
     { type = "text", id = "name", tab = "colony", value = c.name, max_length = 40 },
     { type = "button", id = "rename", tab = "colony", text = M .. "rename", enabled = mine },
-    { type = "list", id = "people", tab = "people", rows = people, height = 320, search = true },
+    { type = "label", tab = "people", text = M .. "hint_people" },
+    { type = "list", id = "people", tab = "people", rows = people, height = 300, search = true, press = true },
     { type = "label", tab = "buildings", text = M .. "hint_site" },
     { type = "list", id = "buildings", tab = "buildings", rows = built, height = #missing > 0 and 160 or 280, press = true },
   }
@@ -47,6 +52,37 @@ function S.open(player, c, citizens)
     widgets[#widgets + 1] = { type = "list", id = "missing", tab = "buildings", rows = missing, height = 120 }
   end
   tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 560, widgets = widgets })
+end
+
+-- The window of a citizen: what they are good at, and which trade they shall have.
+function S.citizen(player, c, who)
+  person[player] = { colony = c.id, n = who.n }
+  local widgets = { { type = "label", text = who.job and M .. "job_" .. who.job or M .. "no_job", size = 20 } }
+  for i, s in ipairs(skills.ALL) do
+    widgets[#widgets + 1] = { type = "label", text = M .. "skill_" .. s, args = { n = skills.of(who)[i] }, inline = i % 3 ~= 1 }
+  end
+  local held, rows = {}, {}
+  for _, o in ipairs(c.people) do
+    if o.job and o.chosen and o ~= who then held[o.job] = (held[o.job] or 0) + 1 end
+  end
+  for trade, places in pairs(S.citizens.places(c)) do
+    if places > 0 then
+      local n, full = skills.suits(who, trade), (held[trade] or 0) >= places
+      rows[#rows + 1] = { id = trade, text = M .. "job_" .. trade, count = math.floor(n + 0.5), enabled = not full and not (who.job == trade and who.chosen),
+        note = M .. (who.job == trade and "suits_now" or full and "suits_full" or n >= 7 and "suits_best" or n >= 5 and "suits_well" or n >= 3 and "suits_fair" or "suits_badly") }
+    end
+  end
+  table.sort(rows, function(a, b) return a.count > b.count or a.count == b.count and a.id < b.id end)
+  widgets[#widgets + 1] = { type = "label", text = M .. (who.chosen and "hint_chosen" or "hint_auto") }
+  widgets[#widgets + 1] = { type = "list", id = "trade", rows = rows, height = 240, press = true }
+  widgets[#widgets + 1] = { type = "button", id = "auto", text = M .. "auto", enabled = who.chosen == true }
+  tnx.ui.open(player, "citizen", { title = who.name, width = 460, widgets = widgets })
+end
+
+local function by_number(c, n)
+  for _, who in ipairs(c and c.people or {}) do
+    if who.n == n then return who end
+  end
 end
 
 -- The window beside the preview: move it, turn it and order it.
@@ -115,11 +151,23 @@ local function pressed(c, s, e)
 end
 
 tnx.on("ui_action", function(e)
-  local s = e.window == "site" and site[e.player]
+  local s = e.window == "site" and site[e.player] or e.window == "citizen" and person[e.player] or nil
   local c = colony.all()[s and s.colony or open[e.player] or 0]
   if not c or c.owner ~= e.player then return end
-  if s then
+  if e.window == "citizen" then
+    local who = s and by_number(c, s.n)
+    if not who then return end
+    if e.button == "auto" then S.citizens.employ(c, who, nil)
+    elseif e.button == "trade" and skills.TRADES[e.row] then S.citizens.employ(c, who, e.row) end
+    S.citizen(e.player, c, who)
+  elseif s then
     pressed(c, s, e)
+  elseif e.window == "townhall" and e.button == "people" then
+    local who = by_number(c, tonumber(e.row))
+    if who then
+      tnx.ui.close(e.player, "townhall")
+      S.citizen(e.player, c, who)
+    end
   elseif e.window == "townhall" and e.button == "buildings" then
     buildings.upgrade(c, tonumber(e.row), e.player)
     tnx.ui.close(e.player, "townhall")
@@ -131,6 +179,7 @@ tnx.on("ui_action", function(e)
 end)
 tnx.on("ui_closed", function(e)
   if e.window == "townhall" then open[e.player] = nil end
+  if e.window == "citizen" then person[e.player] = nil end
 end)
 tnx.on("ui_changed", function(e)
   local s = e.window == "site" and e.field == "top" and site[e.player]

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T08:07:03Z",
+  "generated": "2026-12-31T08:08:09Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -849,9 +849,9 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.17.0",
-      "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench. With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
-      "api": "1.170",
+      "version": "0.18.0",
+      "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench, and cast cobalt, titanium and tungsten tools with Nordic Ores. Press plates, rods and wire with the trip hammer (Nordic Machines). With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
+      "api": "1.182",
       "requires": [],
       "depends": [
         "base"
@@ -868,10 +868,10 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 251274,
-      "url": "releases/nordic_smithing/nordic_smithing-0.17.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.17.0/nordic_smithing-0.17.0.zip",
-      "sha256": "a30325fa7081ff176ee483d8178565cee0c8427467145e0efd0eebda6c0a7b75",
+      "size": 281635,
+      "url": "releases/nordic_smithing/nordic_smithing-0.18.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.18.0/nordic_smithing-0.18.0.zip",
+      "sha256": "4b2fd2fc40472cdb3cda7ccc8d442f2b1fec9d4be9fa51c67e2ecdd82c575292",
       "validated_api": "1.268",
       "versions": [
         "0.1.0",
@@ -897,7 +897,8 @@
         "0.16.4",
         "0.16.5",
         "0.16.6",
-        "0.17.0"
+        "0.17.0",
+        "0.18.0"
       ]
     },
     {

@@ -1,6 +1,7 @@
 -- Logikkporter og forsinker (som gates i Red Power): flate plater med inngang på sidene og baksiden og utgang foran.
 -- Kjernen regner portene i C++ (signalnettet, API 1.195, role = "gate"): ingen Lua eller PLS per port, og utgangen kommer
--- ett steg (0,2 s) etter inngangene.
+-- ett steg (0,2 s) etter inngangene. En port kan også sitte på en vegg: klikk på veggen, og utgangen peker mot kanten av
+-- ruta du siktet nærmest.
 local U = require("util")
 local M = U.M
 
@@ -27,24 +28,62 @@ local function turn(b, suf)
 end
 
 local GATES = {} -- blokk-id uten dreining -> port
-local function register(kind, name, logic, extra)
-  local id = M .. name
-  GATES[id] = kind
-  for _, suf in ipairs(U.SUFFIX) do
-    local boxes = { { 0, 0, 0, 1, 0.125, 1 }, TAB[suf] }
-    local looks
-    if extra then -- pinnen har sin egen tekstur, så den synes mot plata
-      boxes[3] = turn(extra, suf)
-      local plate = { textures = { all = M .. kind .. suf } }
-      looks = { plate, plate, { textures = { all = M .. "delay_pin" } } }
+
+-- en dreining av en port: blokka og gatenoden. faces = flatenavnene, tex = hvilken av de fire teksturene
+local function variant(kind, name, logic, suf, tex, boxes, faces)
+  local looks
+  if boxes[3] then -- pinnen har sin egen tekstur, så den synes mot plata
+    local plate = { textures = { all = M .. kind .. tex } }
+    looks = { plate, plate, { textures = { all = M .. "delay_pin" } } }
+  end
+  tnx.register_block({ id = M .. name .. suf, shape = "boxes", boxes = boxes, box_looks = looks, hardness = 0.3, sound = "stone",
+    category = M .. "circuits", textures = { all = M .. kind .. tex }, placeable = name == kind and suf == "",
+    inventory = (name ~= kind or suf:sub(1, 2) == "_w") and "none" or nil, drops = { { item = M .. kind } },
+    interact = kind == "delay" and "mod" or nil }) -- høyreklikk stiller tiden, setter ikke en blokk
+  local def = logic(faces)
+  def.block, def.role, def.channel, def.max, def.output = M .. name .. suf, "gate", "*", 15, faces.front
+  tnx.register_signal_node(def)
+end
+
+-- Vegg: normalen ut fra veggen plata ligger mot (samme side som i navnet).
+local WALLS = { { "n", { 0, 0, 1 } }, { "e", { -1, 0, 0 } }, { "s", { 0, 0, -1 } }, { "w", { 1, 0, 0 } } }
+local NAMES = { ["1,0,0"] = "east", ["-1,0,0"] = "west", ["0,1,0"] = "up", ["0,-1,0"] = "down",
+  ["0,0,1"] = "south", ["0,0,-1"] = "north" }
+local function name_of(v, s) return NAMES[string.format("%.0f,%.0f,%.0f", s * v[1] + 0, s * v[2] + 0, s * v[3] + 0)] end
+
+-- en boks fra gulvet (utgang mot sør) lagt på veggen: x langs e, y ut fra veggen (n), z mot utgangen (o)
+local function on_wall(b, e, n, o)
+  local out = { 1, 1, 1, 0, 0, 0 }
+  for _, x in ipairs({ b[1], b[4] }) do
+    for _, y in ipairs({ b[2], b[5] }) do
+      for _, z in ipairs({ b[3], b[6] }) do
+        for i = 1, 3 do
+          local v = 0.5 + (x - 0.5) * e[i] + (y - 0.5) * n[i] + (z - 0.5) * o[i]
+          out[i], out[i + 3] = math.min(out[i], v), math.max(out[i + 3], v)
+        end
+      end
     end
-    tnx.register_block({ id = id .. suf, shape = "boxes", boxes = boxes, box_looks = looks, hardness = 0.3, sound = "stone",
-      category = M .. "circuits", textures = { all = M .. kind .. suf }, placeable = name == kind and suf == "",
-      inventory = name ~= kind and "none" or nil, drops = { { item = M .. kind } },
-      interact = kind == "delay" and "mod" or nil }) -- høyreklikk stiller tiden, setter ikke en blokk
-    local def = logic(U.FACES[suf])
-    def.block, def.role, def.channel, def.max, def.output = id .. suf, "gate", "*", 15, U.FACES[suf].front
-    tnx.register_signal_node(def)
+  end
+  return out
+end
+
+local function register(kind, name, logic, extra)
+  GATES[M .. name] = kind
+  for _, suf in ipairs(U.SUFFIX) do
+    variant(kind, name, logic, suf, suf, { { 0, 0, 0, 1, 0.125, 1 }, TAB[suf], extra and turn(extra, suf) }, U.FACES[suf])
+  end
+  for _, w in ipairs(WALLS) do
+    local side, n = w[1], w[2]
+    local r = { n[3], 0, -n[1] } -- høyre for den som ser på plata
+    -- utgangen, og teksturen som har utgangen samme vei
+    for _, d in ipairs({ { "u", { 0, 1, 0 }, "_rn" }, { "d", { 0, -1, 0 }, "" }, { "l", { -r[1], 0, -r[3] }, "_rw" },
+      { "r", r, "_re" } }) do
+      local o = d[2]
+      local e = { n[2] * o[3] - n[3] * o[2], n[3] * o[1] - n[1] * o[3], n[1] * o[2] - n[2] * o[1] } -- n x o
+      variant(kind, name, logic, "_w" .. side .. d[1], d[3],
+        { on_wall({ 0, 0, 0, 1, 0.125, 1 }, e, n, o), on_wall(TAB[""], e, n, o), extra and on_wall(extra, e, n, o) },
+        { front = name_of(o, 1), back = name_of(o, -1), left = name_of(e, 1), right = name_of(e, -1) })
+    end
   end
 end
 for kind, logic in U.sorted(LOGIC) do register(kind, kind, logic) end
@@ -74,7 +113,16 @@ end
 tnx.on("block_changed", function(e)
   local base, suf = U.split(e.new or "")
   if not GATES[base] or suf ~= "" or (e.player or 0) <= 0 or GATES[U.split(e.old or "")] then return end
-  local want = toward_player(e)
+  local side, hit = U.wall_aimed(e.player, e.x, e.y, e.z)
+  local want
+  if side then -- utgangen mot kanten av ruta spilleren siktet nærmest
+    local along = ({ n = hit.x, e = hit.z, s = -hit.x, w = -hit.z })[side] -- mot høyre
+    local dir = along > 0 and "r" or "l"
+    if math.abs(hit.y) >= math.abs(along) then dir = hit.y > 0 and "u" or "d" end
+    want = "_w" .. side .. dir
+  else
+    want = toward_player(e)
+  end
   if want and want ~= "" then tnx.world.set_block(e.x, e.y, e.z, base .. want) end
 end, { blocks = { "nordic_circuits:*" } })
 

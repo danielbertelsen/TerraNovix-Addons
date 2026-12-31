@@ -272,6 +272,61 @@ func _main() -> void:
 		else:
 			check("pinnen ble kastet ut", not q.handle({ "op": "drops_list", "x": front.x, "y": front.y, "z": front.z, "radius": 8, "max": 10 }).get("items", []).is_empty())
 
+	# 9) porter på vegg (798): alle porter og vegger finnes; på hver vegg går spak -> flateledning -> IKKE -> ledning -> lampe
+	var missing := []
+	for kind in ["and_gate", "or_gate", "not_gate", "rs_latch", "delay", "delay_2", "delay_3", "delay_4", "delay_5"]:
+		for side in "nesw":
+			for dir in "udlr":
+				if world.find_block(M + kind + "_w" + side + dir) <= 0:
+					missing.append(kind + "_w" + side + dir)
+	check("alle veggporter er registrert %s" % str(missing), missing.is_empty())
+	var sides := { "n": [Vector3i(0, 0, -1), "_f20"], "e": [Vector3i(1, 0, 0), "_f01"], "s": [Vector3i(0, 0, 1), "_f10"], "w": [Vector3i(-1, 0, 0), "_f02"] }
+	var wg := Vector3i(X - 2, top + 8, X + 2)
+	for side in sides:
+		var back: Vector3i = sides[side][0]
+		var wire: String = M + "wire" + sides[side][1]
+		var right := Vector3i(-back.z, 0, back.x) # høyre for den som ser på veggen
+		for dir in [["u", Vector3i(0, 1, 0)], ["d", Vector3i(0, -1, 0)], ["l", -right], ["r", right]]:
+			var o: Vector3i = dir[1]
+			for d in range(-2, 3):
+				put(wg + o * d + back, "base:stone")
+			put(wg + o * -2, M + "lever")
+			put(wg - o, wire)
+			put(wg, M + "not_gate_w" + side + dir[0])
+			put(wg + o, wire)
+			put(wg + o * 2, M + "lamp_yellow")
+			var far: Vector3i = wg + o * 2
+			var on := await _until(func(): return lit(far, "yellow"), 4000)
+			use(wg + o * -2)
+			var off := await _until(func(): return not lit(far, "yellow"), 4000)
+			check("vegg %s, utgang %s: IKKE virker" % [side, dir[0]], on and off)
+			for d in range(-2, 3):
+				put(wg + o * d, "base:air")
+				put(wg + o * d + back, "base:air")
+			await _until(func(): return _name(wg) == "base:air", 3000)
+
+	# 10) plassering: spilleren sikter fra øyet (1,62 over føttene) gjennom ruta mot blokka det klikkes på
+	var here := Vector3(wg)
+	var place := func(block: String, eye: Vector3, at: Vector3, want: String) -> void:
+		put(wg, "base:air")
+		await _until(func(): return _name(wg) == "base:air", 3000)
+		put(wg, M + block)
+		var d := (at - eye).normalized()
+		host.set_game_state({ "players": { "1": { "yaw": atan2(-d.x, -d.z), "pitch": asin(d.y) } } })
+		world.viewer_position = here + eye - Vector3(0, 1.62, 0) # verdenen sender dette som spiller 1
+		host.emit_event("block_changed", { "x": wg.x, "y": wg.y, "z": wg.z, "old": "base:air", "new": M + block, "player": 1 })
+		check("satt %s -> %s" % [block, want], await _until(func(): return _name(wg) == M + want, 3000))
+	put(wg + Vector3i(0, 0, -1), "base:stone")
+	put(wg + Vector3i(1, 0, 0), "base:stone")
+	put(wg + Vector3i(0, -1, 0), "base:stone")
+	var south := Vector3(0.5, 0.5, 3.5)
+	await place.call("and_gate", south, Vector3(0.5, 0.85, 0), "and_gate_wnu")
+	await place.call("and_gate", south, Vector3(0.5, 0.15, 0), "and_gate_wnd")
+	await place.call("and_gate", south, Vector3(0.85, 0.5, 0), "and_gate_wnr")
+	await place.call("delay", south, Vector3(0.15, 0.5, 0), "delay_wnl")
+	await place.call("and_gate", Vector3(0.5, 2.5, 1.5), Vector3(0.5, 0, 0.5), "and_gate") # gulvet: snus mot spilleren som før
+	await place.call("lever", Vector3(-2.0, 0.5, 1.5), Vector3(1, 0.5, 0.5), "lever_rw") # skrått mot østveggen
+
 	world.stop()
 	world.queue_free()
 	print("FEIL: %d" % failures if failures else "ALT OK")

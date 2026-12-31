@@ -7,12 +7,11 @@ local C = M .. "circuits"
 
 local function emitter(id) tnx.register_signal_node({ block = id, role = "emitter", channel = "*", max = 15, rotates = true }) end
 
--- Spak og knapp sitter på veggen spilleren klikker på: baksiden (nord i grunnstillingen) mot veggen. Knappen (up_down) også
--- på gulv og tak.
+-- Spak og knapp sitter på veggen, gulvet eller taket spilleren klikker på: baksiden (nord i grunnstillingen) mot flaten.
 local LEVER_OFF = { { 0.3, 0.25, 0, 0.7, 0.75, 0.125 }, { 0.44, 0.2, 0.125, 0.56, 0.5, 0.5 } }
 local LEVER_ON = { { 0.3, 0.25, 0, 0.7, 0.75, 0.125 }, { 0.44, 0.5, 0.125, 0.56, 0.8, 0.5 } }
 for _, v in ipairs({ { "lever", LEVER_OFF, true }, { "lever_on", LEVER_ON, false } }) do
-  tnx.register_block({ id = M .. v[1], shape = "boxes", boxes = v[2], rotates = true, hardness = 0.5, sound = "wood",
+  tnx.register_block({ id = M .. v[1], shape = "boxes", boxes = v[2], rotates = true, up_down = true, hardness = 0.5, sound = "wood",
     color = "#6b5a44", category = C, interact = "mod", placeable = v[3], drops = { { item = M .. "lever" } }, textures = { all = M .. "lever" } })
   emitter(M .. v[1])
 end
@@ -41,6 +40,16 @@ for id, p in U.sorted(PLATES) do
     textures = { all = p.tex }, color = "#8a8a8a" })
   tnx.register_signal_node({ block = M .. id, role = "emitter", channel = "*", max = 15 })
 end
+
+-- rotates snur spak og knapp etter blikkretningen; på skrå mot en vegg kunne de da havne på feil side og henge i lufta
+local ON_WALL = { n = "", e = "_rw", s = "_rn", w = "_re" }
+tnx.on("block_changed", function(e)
+  local base, suf = U.split(e.new or "")
+  if (base ~= M .. "lever" and base ~= M .. "stone_button" and base ~= M .. "wood_button") or (e.player or 0) <= 0
+    or U.split(e.old or "") == base then return end
+  local side = U.wall_aimed(e.player, e.x, e.y, e.z)
+  if side and ON_WALL[side] ~= suf then tnx.world.set_block(e.x, e.y, e.z, base .. ON_WALL[side]) end
+end, { blocks = { "nordic_circuits:*" } })
 
 local function key(e) return e.x .. "," .. e.y .. "," .. e.z end
 local inside = {} -- hvem som står på hver plate nå (ref -> true); går tapt ved omstart, og da teller neste kontakt på nytt

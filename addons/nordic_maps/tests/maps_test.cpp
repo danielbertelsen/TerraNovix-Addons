@@ -2,13 +2,30 @@
 // the layers, what cheats and the options of the world open and close, and teleporting.
 #include "grid_test_world.h"
 
+struct TrainWorld : FakeWorld {
+	int grids = 0;
+	SubgridInfo train;
+	std::vector<int> subgrids() override {
+		std::vector<int> out;
+		for (int i = 0; i < grids; i++) out.push_back(1001 + i);
+		return out;
+	}
+	const SubgridInfo *subgrid(int frame) override {
+		train.frame = frame;
+		train.mod = "nordic_trains", train.tag = "nordic_trains:car";
+		train.pose.x = 60, train.pose.y = 64, train.pose.z = 60 + frame - 1001;
+		return &train;
+	}
+};
+
 struct Game {
 	ModManager mm;
-	FakeWorld w;
+	TrainWorld w;
 	std::map<std::string, ModValue> hud, windows; // "<player>:<id>" -> the last one sent
 	std::vector<ModAction> teleports;
 	int messages = 0;
 	double x2 = 40;
+	int crowd = 0;
 
 	static ModValue parse(const std::string &text) {
 		ModValue v;
@@ -22,8 +39,10 @@ struct Game {
 	}
 	void publish() {
 		mm.set_players({ ModPlayer{ 1, 0, 64, 0, 0 }, ModPlayer{ 2, x2, 64, 10, 0 } });
+		std::string herd; // a crowd listed before the near cow
+		for (int i = 0; i < crowd; i++) herd += "{ \"uid\": " + std::to_string(100 + i) + ", \"id\": \"base:cow\", \"x\": 30, \"y\": 64, \"z\": 30, \"frame\": 0 }, ";
 		mm.set_game_state(parse(R"({ "players": { "1": { "name": "Ola", "yaw": 0 }, "2": { "name": "Kari", "yaw": 1.5707963 } },
-			"mobs": [ { "uid": 5, "id": "base:cow", "x": 10, "y": 64, "z": 10, "frame": 0 }, { "uid": 6, "id": "base:cow", "x": 4000, "y": 64, "z": 10, "frame": 0 } ] })"));
+			"mobs": [ )" + herd + R"({ "uid": 5, "id": "base:cow", "x": 10, "y": 64, "z": 10, "frame": 0 }, { "uid": 6, "id": "base:cow", "x": 4000, "y": 64, "z": 10, "frame": 0 } ] })"));
 	}
 	void take() {
 		for (const ModAction &a : mm.take_actions()) {
@@ -108,6 +127,16 @@ int main(int argc, char **argv) {
 	CHECK(g.hud.count("1:nordic_maps:minimap") && g.hud.count("2:nordic_maps:minimap"));
 	CHECK(g.on_minimap(1, "player:2") && !g.on_minimap(1, "player:1"));
 	CHECK(g.on_minimap(1, "mob:5") && !g.on_minimap(1, "mob:6"));
+
+	std::printf("trangt på minikartet: kjøretøy først, så det nærmeste\n");
+	g.crowd = 60;
+	g.w.grids = 2;
+	g.seconds(2);
+	CHECK(g.on_minimap(1, "player:2") && g.on_minimap(1, "grid:1001") && g.on_minimap(1, "grid:1002") && g.on_minimap(1, "mob:5"));
+	CHECK(g.hud["1:nordic_maps:minimap"].find("markers")->items().size() == 32);
+	g.crowd = 0;
+	g.w.grids = 0;
+	g.seconds(2);
 
 	std::printf("kartet: tåke, ingen «vis alt» og ingen teleport uten juks\n");
 	g.key(1);

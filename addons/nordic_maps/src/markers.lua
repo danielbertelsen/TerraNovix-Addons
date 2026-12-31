@@ -96,9 +96,17 @@ function K.list(s, p, most, reach, all)
   end
   local shown = {}
   for _, l in ipairs(R.layers) do shown[l.id] = R.shown(p.id, l.id) end
-  for _, t in ipairs(s.things) do
+  local found = {} -- when there is not room for all: vehicles first, then the nearest
+  for i, t in ipairs(s.things) do
+    if shown[t.layer] and t.frame == frame and near(t) then
+      found[#found + 1] = { t = t, i = i, far = t.layer == "vehicles" and -1 or (t.x - p.x) ^ 2 + (t.z - p.z) ^ 2 }
+    end
+  end
+  table.sort(found, function(a, b) return a.far < b.far or a.far == b.far and a.i < b.i end)
+  for _, f in ipairs(found) do
+    local t = f.t
     if #out >= most then break end
-    if shown[t.layer] and t.frame == frame and near(t) and (all or tnx.map.explored(ref, t.x, t.z, frame)) then
+    if (all or tnx.map.explored(ref, t.x, t.z, frame)) then
       out[#out + 1] = { id = t.id, x = t.x, z = t.z, color = t.color, shape = t.shape }
     end
   end

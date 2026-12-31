@@ -94,10 +94,11 @@ function C.edge(c, dx, dz)
   return math.min(x, z)
 end
 
--- Whether another colony than `c` has land in x0, z0, x1, z1.
+-- Whether another colony than `c` has land in x0, z0, x1, z1, or will have with its town hall full grown.
 local function taken(c, x0, z0, x1, z1)
   for _, o in pairs(all) do
     local a0, b0, a1, b1 = land(o)
+    a0, b0, a1, b1 = math.min(a0, o.x - WIDEST), math.min(b0, o.z - WIDEST), math.max(a1, o.x + WIDEST), math.max(b1, o.z + WIDEST)
     if o ~= c and x0 <= a1 and x1 >= a0 and z0 <= b1 and z1 >= b0 then return true end
   end
 end
@@ -158,9 +159,6 @@ end
 -- Why a town hall cannot stand here (a language key), or nil.
 local function refused(e)
   if C.of(e.player) then return M .. "has_colony" end
-  for _, c in pairs(all) do
-    if math.max(math.abs(e.x - c.x), math.abs(e.z - c.z)) <= 2 * WIDEST then return M .. "too_close" end -- the lands would overlap when both are full grown
-  end
   if taken(nil, e.x - WIDEST, e.z - WIDEST, e.x + WIDEST, e.z + WIDEST) then return M .. "too_close" end
 end
 

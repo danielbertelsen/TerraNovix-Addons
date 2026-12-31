@@ -24,9 +24,11 @@ local PLACES = {
   fort = { 3, nil, 3 }, gamme = { 5, { "#cold", "#forest" }, 4 }, chapel = { 5, { "#temperate", "#cold" }, 3 },
   hayloft = { 6, { "#grassland", "#temperate" }, 4 }, manor = { 7, TEMPERATE, 5 }, runestone = { 5, nil, 4 },
 }
--- The big ones are rare (squares of 1024 blocks) and get a levelled plot, so the gate is never buried or hanging.
+-- Every ruin gets its ground levelled, and the land slopes softly down to it (`blend` blocks). The big ones are rare (squares of
+-- 1024 blocks) and may move more ground, so the gate is never buried or hanging.
 local GRAND, GRAND_SPACING = { "#temperate", "#forest", "#grassland" }, 1024
-local GRAND_PLOT = { max_cut = 8, max_fill = 8, margin = 4 }
+local PLOT = { max_cut = 4, max_fill = 4, margin = 1, blend = 8 }
+local GRAND_PLOT = { max_cut = 8, max_fill = 8, margin = 4, blend = 20 }
 for kind, chance in pairs({ mansion = 40, castle = 45, abbey = 45 }) do
   PLACES[kind] = { chance, GRAND, 8, spacing = GRAND_SPACING, plot = GRAND_PLOT }
 end
@@ -39,7 +41,7 @@ for _, h in ipairs(require("ruins")) do
   local place = PLACES[h.id:match("^(%a+)_%d")]
   if place then
     def.placement = { spacing = place.spacing or SPACING, chance = place[1], biomes = place[2], max_slope = place[3],
-      check_footprint = true, plot = place.plot }
+      check_footprint = true, plot = place.plot or PLOT }
     if h.id:match("^farm_") then -- the farm has its outbuildings around the house
       def.placement.children = {
         { structure = P .. "barn", count = { 1, 1 }, radius = { 14, 20 } },

@@ -14,10 +14,12 @@ Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der f
 ## Byggene
 
 - **Bolig**: 2, 4 og 6 senger.
-- **Byggmesterhytte**: én byggmester til.
+- **Byggmesterhytte**: 1, 2 og 3 byggmestere til.
+- **Rådhus**: hvert nivå gjør landet større.
 - **Lagerhus**: lager, og et bud som tømmer arbeidskistene og mater maskiner.
 - **Skogshoggerhytte**: feller trær i nærheten.
 - **Gård**: høster og sår hvete og vekstene fra Nordic Farming. Legg frø eller røtter i en kiste første gang. Bonden sår en blanding av det som ligger i kistene.
+- **Kjøkken**: kokker lager mat av det som ligger i kistene, som brød av hvete og stekt kjøtt.
 - **Gruve**: graver en gang fra bunnen av sjakta.
 - **Vakttårn**: [vakter](raids).
 

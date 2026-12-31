@@ -113,6 +113,7 @@ local function scan_cell(cell)
     local k = key(pos)
     local before = old[k]
     tracks[k] = before and before.block == pos.block and before or pos
+    tracks[k].checked = nil -- the blocks around it may have changed without a word (an explosion)
   end
   cell.tracks = tracks
   -- Chunks that are not loaded yet: look again soon, not after 20 s.
@@ -295,7 +296,10 @@ return function(blocks)
     cells = {}
     tnx.timers.every(.5, "shaft_animation")
   end)
-  tnx.on("block_changed", note_block_change)
+  -- Our own blocks, and whatever a player does next to a shaft or cable (a wall that held it). The rest, like an explosion that takes the
+  -- wall, is seen when the cell is scanned again: hearing about every block of a crater took a second and more.
+  tnx.on("block_changed", note_block_change, { blocks = { "nordic_power:*" } })
+  tnx.on("block_changed", note_block_change, { player = true })
   -- Blocks that move with a subgrid or a region give no block_changed: forget what we knew.
   tnx.on("region_moved", function() cells = {} end)
   tnx.on("timer", function(e)

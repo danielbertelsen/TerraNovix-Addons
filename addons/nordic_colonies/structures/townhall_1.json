@@ -13,7 +13,6 @@
         "H": "base:chest",
         "I": "nordic_villages:stool",
         "J": "nordic_villages:table",
-        "K": "nordic_building_blocks:carpet_red",
         "L": "nordic_building_blocks:door_oak",
         "M": "nordic_villages:window_rn",
         "N": "nordic_building_blocks:candle",
@@ -45,7 +44,7 @@
           " EFG.GHE ",
           " E.....E ",
           " E.IJI.E ",
-          " E..K..E ",
+          " E.....E ",
           " EEELEEE ",
           " ....... ",
           "         "

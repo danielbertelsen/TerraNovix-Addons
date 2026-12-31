@@ -40,7 +40,7 @@ tnx.on("projectile_hit", function(e)
   if k and e.kind == "entity" and e.entity:find("^player:") then
     tnx.damage.deal(e.entity, k.damage, P .. d.kind)
   end
-  if d.kind == "boulder" then tnx.fx.play(e.point, { effect = "dust", amount = 12, size = 0.3, color = "#8a8a84" }) end
+  if d.kind == "boulder" then tnx.fx.play(e.point, { effect = "dust", amount = 12, size = 0.6, color = "#8a8a84" }) end
 end)
 
 tnx.on("mob_removed", function(e) waits[e.uid] = nil end)

@@ -420,8 +420,8 @@ static void test_signals(const char *src) {
 	Game t(src);
 	for (int x = 0; x < 48; x += 8) CHECK(t.lay(x + 0.5, 0.5, x + 8.5, 0.5));
 	CHECK(t.lay(20.5, 0.5, 44.5, 8.5)); // a switch
-	t.put("powered_rail_off", 6), t.put("brake_rail", 10), t.put("switch_motor", 20, 11, 2);
-	const int senders[3][2] = { { 6, 1 }, { 10, 1 }, { 20, 3 } };
+	t.put("powered_rail_off", 6), t.put("brake_rail", 10), t.put("switch_motor", 20, 11, -3); // 3 blocks from the switch, as far as the guide says
+	const int senders[3][2] = { { 6, 1 }, { 10, 1 }, { 20, -4 } };
 	for (const auto &s : senders) t.put("detector_rail", s[0], 11, s[1]);
 	const auto press = [&](bool on) {
 		for (const auto &s : senders) {

@@ -121,7 +121,10 @@ local function run(id, t)
     end
     t.dir = t.notch > 0 and t.face or -t.face
   end
-  if not t.load or t.load.cars ~= #train.cars or v < 0.05 then t.load = P.weigh(train) end
+  -- Lasten endres bare mens toget står. Et tog uten fører som venter på rødt, veies hvert femte sekund.
+  if not t.load or t.load.cars ~= #train.cars or v < 0.05 and not (t.auto and t.ticks < (t.weighed or 0) + 10) then
+    t.load, t.weighed = P.weigh(train), t.ticks
+  end
   if train.drives == 0 then
     t.notch = 0
     halt(id)

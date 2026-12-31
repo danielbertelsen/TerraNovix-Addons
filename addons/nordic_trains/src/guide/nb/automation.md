@@ -16,5 +16,7 @@ Sett det ved sporet og gi stasjonen et navn. Toget uten fører stopper med front
 2. Velg minst to stasjoner i den rekkefølgen toget skal kjøre dem.
 3. Velg hvor lenge toget skal stå på hver, og trykk **Start**.
 
-Toget finner veien selv, stiller sporvekslene og følger signalene. Det snur bare på stasjoner. Startet i survival trenger det brensel eller strøm.
+Toget finner veien selv, stiller sporvekslene og følger signalene. Startet i survival trenger det brensel eller strøm.
+
+Toget kan også snu mellom stasjoner. Går begge sporene ut fra samme side av en veksel, kjører det forbi vekselen, stopper og tar det andre sporet tilbake. Sporet bak vekselen må være minst 5 blokker lengre enn toget.
 {recipe nordic_trains:train_computer}

@@ -34,15 +34,15 @@
 - Et tog holder av hele strekningen det kjører på (`claims`), ikke bare der vognene står. Ellers slipper et signal i den andre enden inn et tog imot.
 - Blokker satt med `world.set_block` om bord er på plass først i neste steg. Derfor venter «ta opp vogn» litt før kjøretøyet løses opp.
 - Væskeluka er et lite lager i `tnx:fluid`-nettet om bord. Prioriteten byttes ved rampa: -50 under lasting (tankene trekker fra luka), 50 under lossing. Nye tanker i Logistics virker uten endring her så lenge de er lager i `tnx:fluid`.
-- Vekta er `subgrids.body(id, { gravity = false })` som gir massen og slås av igjen med en gang. En tom tabell avvises. Egne blokker har `density` 250, ellers er bare dekket på 15 blokker over 110 tonn. Vekta leses når toget starter eller kobles om, ikke mens det kjører.
+- Vekta er `subgrids.body(id, { gravity = false })` som gir massen og slås av igjen med en gang. En tom tabell avvises. Egne blokker har `density` 250, ellers er bare dekket på 15 blokker over 110 tonn. Vekta leses når toget starter eller kobles om, ikke mens det kjører. Innholdet (`cargo` i `power.lua`) er 5 kg per ting, siden API-et ikke lar en addon lese `weight` på en gjenstand, og tettheten for væske. Hvilke blokker som kan ha noe i seg, huskes i `holds`.
 - Testene kjører i kreativ (`look(yaw, false)` er survival). Kistene om bord bor på den interne serveren (`main._host.game.containers_net`).
 - Et tog uten fører langt fra spillere må holde chunkene selv (`tnx.chunks.hold`), ellers sier `follow` `not_loaded` og toget står. Budsjettet er 64 chunker for hele addonen.
-- `Route.plan` snur ikke underveis. Veksler med mer enn to veier videre støttes ikke av computeren.
+- `Route.plan` kan snu underveis: den gir da bare veien til snupunktet (`turn = true`), og resten finnes når toget står der. Hele toget må forbi vekselen med 5 blokkers klaring (`SWITCH_ROOM` + 2). En veksel toget står over, gir bare den veien den ligger. Veksler med mer enn to veier videre støttes ikke av computeren.
 - Veggene er samme grå tekstur med `tint` per farge (`B.PAINT` i `blocks.lua`): en ny farge er én linje i tabellen, navn i `lang` og ingen ny tekstur.
 - Registrer aldri blokker i en `pairs()`-løkke: rekkefølgen må være lik hos server og klient, ellers får ingen koblet seg til. `test_order` sjekker det.
 - Mateskapet er kontrolleren i en multiblokk og et lager i `tnx:power` med port bare opp, og virker bare når stasjonen er formet. Hele delen finnes bare når Nordic Power er lastet. Toget tar energi ved å skrive `level` i `tnx:grid_node`. Nivået huskes i `tnx.data`, for `grid.info` er `nil` i ulastet land.
-- `tests/kjor_tester.sh` kjører testen i fire deler samtidig. Godot-testen bruker også `nordic_power`.
+- `tests/kjor_tester.sh` kjører testen i fem deler samtidig. Godot-testen bruker også `nordic_power`.
 
-**Ikke laget ennå:** vekt på innholdet i kister, klokkeslett i ruta, tog som snur mellom stasjoner, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
+**Ikke laget ennå:** klokkeslett i ruta, synlig koblingsstang, vogner på dimensjoner utenom hovedverdenen.
 
 **Teksturer:** plassholdere, 16x16 (`wheel` 32x32), `textures/nordic_trains/{blocks,items}/<navn>.png`, oppført i artifacten «Missing textures».

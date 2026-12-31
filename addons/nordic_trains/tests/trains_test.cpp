@@ -97,6 +97,16 @@ struct Game {
 		mm.set_game_query([this](const ModValue &q) {
 			ModValue a = ModValue::map();
 			const std::string op = q.get_string("op"), item = q.get_string("item");
+			if (op == "containers_list") { // the box, and nothing in a block that holds nothing
+				std::string id;
+				access->get_block({ int(q.get_int("x")), int(q.get_int("y")), int(q.get_int("z")), int(q.get_int("frame")) }, id);
+				const bool holds = id == "nordic_trains:cargo_hatch" || id == "nordic_trains:fuel_box";
+				a.set("ok", ModValue::boolean(holds));
+				if (!holds) return a.set("reason", ModValue::string("no_container")), a;
+				ModValue items = ModValue::map();
+				for (const auto &kv : box) if (kv.second) items.set(kv.first, ModValue::integer(kv.second));
+				return a.set("items", items), a;
+			}
 			int &have = box[item];
 			a.set("ok", ModValue::boolean(true));
 			if (op == "containers_count") return a.set("count", ModValue::integer(have)), a;
@@ -582,6 +592,16 @@ static void test_load(const char *src) {
 	const auto light = start();
 	t.press(-1, false, 2);
 	t.run(25);
+	// What lies in the chests weighs too: 54 stacks of stone in a hatch.
+	t.access->set_block({ 7, 2, 4, wagon }, "nordic_trains:cargo_hatch");
+	t.box["base:stone"] = 54 * 64;
+	t.run(0.5);
+	start();
+	CHECK_MSG(near(tons(), empty + 17.5, 1.1), std::to_string(tons()));
+	t.box.clear();
+	t.access->set_block({ 7, 2, 4, wagon }, "base:air");
+	t.press(-1, false, 2);
+	t.run(25);
 	for (int x = 1; x < 14; x++) for (int y = 2; y < 6; y++) for (int z = 0; z < 4; z++) t.access->set_block({ x, y, z, wagon }, "base:stone");
 	t.run(0.5);
 	const auto heavy = start();
@@ -737,12 +757,22 @@ static void test_fluid(const char *src) {
 	t.run(15);
 	std::printf("fluid: ramp %.2f, hatch %.2f, tank %.2f\n", tank(ramp, 0), tank(hatch, 0), tank(inside, 0));
 	CHECK(tank(inside, 0) > 9 && near(tank(ramp, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	const auto tons = [&] { // as the driver reads it
+		t.seat(car, 1);
+		const double out = t.hud["load"].find("args")->get_number("tons");
+		t.leave(car, 1);
+		t.run(1);
+		return out;
+	};
+	const double full = tons();
 	t.access->set_block(ramp, "base:air");
 	t.run(0.5);
 	t.access->set_block(ramp, "nordic_trains:fluid_unloader");
 	t.run(15);
 	std::printf("fluid: ramp %.2f, hatch %.2f, tank %.2f\n", tank(ramp, 0), tank(hatch, 0), tank(inside, 0));
 	CHECK(tank(ramp, 0) > 9 && near(tank(ramp, 0) + tank(hatch, 0) + tank(inside, 0), 10, 0.01));
+	const double empty = tons();
+	CHECK_MSG(near(full - empty, 9.5, 1.6), std::to_string(full) + " " + std::to_string(empty)); // a tonne per m3 of water
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
@@ -872,6 +902,69 @@ static void test_auto(const char *src) {
 	t.answer("auto", "go");
 	t.run(15);
 	CHECK(t.speed(car) == 0);
+}
+
+// Two stations on tracks that both leave the switch westwards: the train must run past the switch, turn, and go back the other way.
+// `cars` wagons; `stub`: the length of the track behind the switch. Gives where it stood, in order.
+static std::string turn_run(const char *src, int cars, double stub, bool astride, bool signals) {
+	Game t(src);
+	CHECK(t.lay(-119.5, 0.5, 0.5, 0.5));
+	CHECK(t.lay(0.5, 0.5, 0.5 + stub, 0.5));
+	CHECK(t.lay(0.5, 0.5, -99.5, 40.5));
+	double end[3], dir[3];
+	const auto &side = t.set->curve(t.set->curve_ids().back())->geom;
+	side.at(side.length - 6, end, dir);
+	const int sx = int(std::floor(end[0] + 4 * dir[2])), sz = int(std::floor(end[2] - 4 * dir[0]));
+	t.access->set_block({ -110, 11, -4, 0 }, "nordic_trains:station");
+	t.access->set_block({ sx, 11, sz, 0 }, "nordic_trains:station");
+	if (signals) t.access->set_block({ -30, 11, -4, 0 }, "nordic_trains:signal_rw"); // guards the switch and the stub
+	t.run(0.2);
+	const int x = astride ? 2 : -60; // astride: it starts on top of the switch
+	t.stand(x, 11, 3);
+	t.use("frame_11", x, 1);
+	const int car = t.cars()[0];
+	if (cars > 1) {
+		t.use("frame_11", x - 12, 1);
+		CHECK(t.cars().size() == 2);
+		t.click(car, 0, 1, 2, "coupler");
+		CHECK_MSG(t.told("nordic_trains.couple.on"), all(t.said));
+	}
+	t.use("drive_bogie", x + 3, 2);
+	t.access->set_block({ 5, 2, 2, car }, "nordic_trains:train_computer");
+	t.run(0.2);
+	t.click(car, 5, 2, 2, "train_computer");
+	std::string to[2] = { "st:-110:11:-4", "st:" + std::to_string(sx) + ":11:" + std::to_string(sz) };
+	if (astride) std::swap(to[0], to[1]); // first to the track it does not stand on
+	for (const std::string &s : to) t.answer("auto", "add", "", 5, s);
+	t.answer("auto", "go");
+	std::string seen;
+	bool stood = false;
+	for (int i = 0; i < 20 * 200; i++) {
+		std::this_thread::sleep_for(std::chrono::milliseconds(2));
+		t.run(0.05);
+		const SubgridInfo c = t.g(car);
+		const bool still = t.speed(car) == 0;
+		if (still && !stood && i > 40) {
+			const std::string at = c.pose.x > -10 ? "t" : c.pose.z > 20 ? "S" : c.pose.x < -70 ? "W" : "?";
+			std::printf("turn: %4.0f s stands at x %.2f z %.2f %s\n", i / 20.0, c.pose.x, c.pose.z, at.c_str());
+			seen += at;
+		}
+		stood = still;
+	}
+	CHECK_MSG(t.worst_bogie < 0.35, std::to_string(t.worst_bogie));
+	CHECK_MSG(t.errors.empty(), all(t.errors));
+	return seen;
+}
+
+static void test_turn(const char *src) {
+	std::string seen = turn_run(src, 1, 40, false, false);
+	CHECK_MSG(seen.rfind("WtStWtS", 0) == 0, seen);
+	seen = turn_run(src, 2, 32, false, true); // 23 blocks of train and 5 of room: just long enough
+	CHECK_MSG(seen.rfind("WtStWtS", 0) == 0, seen);
+	seen = turn_run(src, 1, 40, true, false);
+	CHECK_MSG(seen.rfind("tStWtS", 0) == 0, seen);
+	seen = turn_run(src, 2, 24, false, false); // too short to turn on: it never gets to the other station
+	CHECK_MSG(seen.find('S') == std::string::npos && seen.find('t') == std::string::npos, seen);
 }
 
 // Laying track, a joint, a switch, coupling, backing and picking up.
@@ -1046,12 +1139,13 @@ static void test_effect_limit(const char *src) {
 
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
-	// Part 1 to 4 can run at the same time (kjor_tester.sh); without a number everything runs.
+	// Part 1 to 5 can run at the same time (kjor_tester.sh); without a number everything runs.
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
 	if (!part || part == 2) test_electric(src), test_fluid(src), test_signals(src);
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src), test_tunnel(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
+	if (!part || part == 5) test_turn(src);
 	return failures ? 1 : 0;
 }

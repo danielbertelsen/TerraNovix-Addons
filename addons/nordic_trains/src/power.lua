@@ -6,6 +6,7 @@ local GRIP, POWER = 200, 1600   -- per drivboggi: det hjulene får tak til, og m
 local BOGIE = 5                 -- tonn per boggi
 local BRAKES = 250              -- bremsekraft per vogn
 local BRAKE_MIN, BRAKE_MAX, PULL_MAX = 0.8, 2.5, 2
+local ITEM = 0.005               -- tonn per ting i kister og kasser: en full lasteluke (54 stabler à 64) er ca. 17 tonn
 local GRAVITY, DRAG = 9.81, 0.02
 local IDLE = 5                  -- kW en elmotor bruker så lenge den har pådrag
 local BURN = 0.5                -- sekunder ovnsbrensel per sekund, per trinn og drivboggi: en kull går 320 blokker med to drivboggier i toppfart
@@ -21,6 +22,26 @@ local function save() tnx.data.set("fire", fire) end
 tnx.on("world_started", function() fire = tnx.data.get("fire") or {} end)
 tnx.on("world_stopping", save)
 
+local holds = {}                -- blokk -> false når den ikke kan ha noe i seg
+
+-- Tonn i en kiste, kasse, tank eller maskin om bord, eller nil når blokka ikke har plass til noe. Væske veier det den veier per m³.
+-- shortcut: alle ting veier likt, til API-et lar en addon lese `weight` på en gjenstand.
+local function cargo(at)
+  local r = tnx.containers.list(at)
+  local items = r.ok and (r.items or {})
+  if not items then
+    local c = tnx.transport.contents(at)
+    items = c and c.items
+  end
+  if not items then return nil end
+  local sum = 0
+  for id, n in pairs(items) do
+    local fluid = tnx.fluids.get(id)
+    sum = sum + n * (fluid and (fluid.density or 0) / 1000 or ITEM)
+  end
+  return sum
+end
+
 -- Leses når toget starter eller kobles om: { cars, mass, brake, boxes, electric }.
 function P.weigh(train)
   local l = { cars = #train.cars, mass = 0, boxes = {} }
@@ -29,10 +50,15 @@ function P.weigh(train)
     local r = tnx.subgrids.body(id, { gravity = false }) -- bare for å få massen: slås av igjen med en gang
     tnx.subgrids.body(id, false)
     l.mass = l.mass + (r.mass or 0) / 1000 + BOGIE * #C.bogies(id)
-    local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { blocks = { B.FUEL, B.ELECTRIC } })
+    local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y + 3, z = g.size.z - 1, frame = id }, { positions = true, max = 4096 })
     for _, p in ipairs(s.positions or {}) do
       local at = { x = p.x, y = p.y, z = p.z, frame = id }
-      if tnx.world.get_block(at) == B.ELECTRIC then l.electric = true else l.boxes[#l.boxes + 1] = at end
+      if p.block == B.ELECTRIC then l.electric = true elseif p.block == B.FUEL then l.boxes[#l.boxes + 1] = at end
+      if holds[p.block] ~= false then
+        local tons = cargo(at)
+        holds[p.block] = tons ~= nil
+        l.mass = l.mass + (tons or 0)
+      end
     end
   end
   l.brake = math.max(BRAKE_MIN, math.min(BRAKE_MAX, BRAKES * l.cars / l.mass))

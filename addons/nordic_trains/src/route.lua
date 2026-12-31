@@ -3,7 +3,9 @@
 local rails = require("rails")
 local STEP = 2      -- blokker mellom punktene i banen
 local LOOK = 8      -- hvor langt inn i et spor vi ser for å finne hvilken gren som går rettest fram
-local Route = {}
+local SWITCH_ROOM = 3 -- så nær en veksel kan ingen vogn stå når den stilles (auto.lua)
+local TURN = 40     -- blokker omvei toget heller tar enn å snu underveis
+local Route = { SWITCH_ROOM = SWITCH_ROOM }
 
 -- Punktene langs vogna der den står på sporet: bak, midt, foran. Nesa er +x.
 function Route.points(id, g)
@@ -80,11 +82,76 @@ end
 -- Sporet som kommer etter enden av `curve` slik vekselen står nå, eller nil: { id, sign, s }.
 function Route.next(curve, sign) return pick(Route.branches(curve, sign)) end
 
--- Korteste vei fra (curve, s) i retning `sign` til punktet `goal_s` på sporet `goal`, minst `least` blokker unna. Gir en liste
+-- Veivalgene videre fra enden av sporet `n`. En veksel toget står over eller for nær til å stille, gir bare den veien den ligger.
+local function onward(n, ext)
+  local list, p = Route.branches(n.id, n.sign)
+  local cost = n.cost + math.abs(n.stop - n.s)
+  local only = not n.turn and #list > 1 and cost < ext.ahead + SWITCH_ROOM and pick(list, p, ext.points)
+  local out = {}
+  for i = 1, math.min(2, #list) do
+    local b = list[i]
+    if not only or b == only then
+      out[#out + 1] = { id = b.id, sign = b.sign, s = b.s, cost = cost, prev = n, p = p, turn = n.turn, flip = n.flip,
+        stop = b.sign > 0 and tnx.curves.get(b.id).length or 0, want = #list > 1 and (i == 2 and "branch" or "straight") or nil }
+    end
+  end
+  return out
+end
+
+-- Veien `left` blokker videre fra `n`, uten å bruke et spor i `used`: sporene etter `n`, og punktet den slutter i.
+local function room(n, left, ext, used)
+  local d = math.abs(n.stop - n.s)
+  if d >= left then return {}, n.s + n.sign * left end
+  used[n.id] = true
+  for _, b in ipairs(onward(n, ext)) do
+    if not used[b.id] then
+      local way, goal = room(b, left - d, ext, used)
+      if way then
+        table.insert(way, 1, b)
+        return way, goal
+      end
+    end
+  end
+  used[n.id] = nil
+end
+
+local function chain(n)
+  local out = {}
+  while n do table.insert(out, 1, n) n = n.prev end
+  return out
+end
+
+-- Vekslene toget kan snu bak: { list, p, cost, from }. Er `n` starten, er det de toget står over eller nettopp har passert.
+local function behind(n, ext)
+  local out = {}
+  if n.prev then
+    out[1] = { id = n.id, sign = -n.sign, cost = n.cost, from = n.prev.id }
+  elseif not n.turn then
+    local cur, cost, used = { id = n.id, sign = -n.sign, s = n.s }, 0, {}
+    while cur and not used[cur.id] do
+      used[cur.id] = true
+      cost = cost - math.abs((cur.sign > 0 and tnx.curves.get(cur.id).length or 0) - cur.s)
+      if cost < -(ext.behind + SWITCH_ROOM) then break end
+      local list, p = Route.branches(cur.id, cur.sign)
+      local on = pick(list, p, ext.points)
+      out[#out + 1] = { id = cur.id, sign = cur.sign, cost = cost, from = on and on.id }
+      cur = on
+    end
+    out.used = used
+  end
+  for _, b in ipairs(out) do b.list, b.p = Route.branches(b.id, b.sign) end
+  return out
+end
+
+-- Korteste vei fra (curve, s) i retning `sign` til punktet `goal_s` på sporet `goal`, minst `least` blokker unna. `ext`: hvor langt
+-- toget rekker foran og bak (ahead, behind), og punktene det står på (points). Toget kan snu underveis: det kjører til hele toget er
+-- forbi en veksel det kom gjennom bakfra, og tilbake den andre veien. Gir en liste
 -- { id, sign, s = der toget kommer inn, want = stillingen til vekselen foran, p = vekselen } med `length` og `goal`, eller nil.
-function Route.plan(curve, s, sign, goal, goal_s, least)
+-- Må toget snu, er lista bare veien dit (`turn` = true, og `goal` er der fronten skal stå); resten finnes når det står der.
+function Route.plan(curve, s, sign, goal, goal_s, least, ext)
   local len = tnx.curves.get(curve).length
-  local queue, seen = { { id = curve, sign = sign, s = s, cost = 0, stop = sign > 0 and len or 0 } }, {}
+  local total = ext.ahead + ext.behind + SWITCH_ROOM + 2
+  local queue, seen = { { id = curve, sign = sign, s = s, cost = 0, flip = 1, stop = sign > 0 and len or 0 } }, {}
   while #queue > 0 do
     local bi = 1
     for i, n in ipairs(queue) do
@@ -92,24 +159,42 @@ function Route.plan(curve, s, sign, goal, goal_s, least)
     end
     local n = table.remove(queue, bi)
     if n.done then
-      local out = { length = n.cost, goal = goal_s }
-      n = n.done
-      while n do table.insert(out, 1, n) n = n.prev end
+      local out = n.done.turn or chain(n.done)
+      out.length, out.goal = n.cost, out.goal or goal_s
       return out
     end
-    local k = n.id .. n.sign
+    local k = n.id .. "/" .. n.sign .. "/" .. n.flip
     if not seen[k] then
-      seen[k] = n.prev ~= nil -- det første sporet kan nås igjen rundt en sløyfe
+      seen[k] = n.prev ~= nil or n.turn ~= nil -- det første sporet kan nås igjen rundt en sløyfe
       local d = (goal_s - n.s) * n.sign
-      if n.id == goal and d >= 0 and n.cost + d >= least then
+      if n.id == goal and d >= 0 and (n.turn or n.cost + d >= least) then
         queue[#queue + 1] = { cost = n.cost + d, done = n }
       else
-        local cost = n.cost + math.abs(n.stop - n.s)
-        local list, p = Route.branches(n.id, n.sign)
-        for i = 1, math.min(2, #list) do
-          local b = list[i]
-          queue[#queue + 1] = { id = b.id, sign = b.sign, s = b.s, cost = cost, prev = n, p = p,
-            stop = b.sign > 0 and tnx.curves.get(b.id).length or 0, want = #list > 1 and (i == 2 and "branch" or "straight") or nil }
+        for _, b in ipairs(onward(n, ext)) do queue[#queue + 1] = b end
+      end
+      local back = behind(n, ext)
+      for _, b in ipairs(back) do
+        local used = {}
+        for id in pairs(back.used or {}) do used[id] = true end
+        for _, c in ipairs(chain(n)) do used[c.id] = true end
+        local way, stop
+        if #b.list > 1 then way, stop = room(n, total + b.cost - n.cost, ext, used) end
+        if way then
+          local turn = n.turn
+          if not turn then
+            turn = chain(n)
+            for _, c in ipairs(way) do turn[#turn + 1] = c end
+            turn.turn, turn.goal = true, stop
+          end
+          -- Midten av vogna kjører forbi vekselen og tilbake til den.
+          local past = (n.flip > 0 and ext.behind or ext.ahead) + SWITCH_ROOM + 2
+          for i = 1, 2 do
+            local c = b.list[i]
+            if c.id ~= b.from then
+              queue[#queue + 1] = { id = c.id, sign = c.sign, s = c.s, cost = b.cost + 2 * past + TURN, flip = -n.flip, turn = turn,
+                stop = c.sign > 0 and tnx.curves.get(c.id).length or 0 }
+            end
+          end
         end
       end
     end

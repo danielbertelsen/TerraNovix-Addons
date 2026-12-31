@@ -37,7 +37,7 @@
   "nordic_trains.auto.close": "Lukk",
   "nordic_trains.hud.station": "Står på stasjonen",
   "nordic_trains.hud.switch": "Venter på en sporveksel",
-  "nordic_trains.hud.no_way": "Finner ikke veien til neste stasjon. Toget snur bare på stasjoner.",
+  "nordic_trains.hud.no_way": "Finner ikke veien til neste stasjon. Skal toget snu bak en veksel, må sporet der være 5 blokker lengre enn toget.",
   "nordic_trains.hud.no_stops": "Ruta er tom",
   "block.nordic_trains.wagon_wall_red": "Vognvegg, rød",
   "block.nordic_trains.wagon_wall_green": "Vognvegg, grønn",

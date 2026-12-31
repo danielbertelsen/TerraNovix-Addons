@@ -1,5 +1,10 @@
 # Nordic Trains
 
+## 0.13.0
+- **Tog uten fører kan snu mellom stasjoner:** må toget via en veksel det kommer gjennom bakfra, kjører det forbi, snur og tar det andre sporet. Sporet bak vekselen må være minst 5 blokker lengre enn toget. Toget tar heller en omvei på opptil 40 blokker enn å snu.
+- **Lasten veier:** hver ting i kister, brenselkasser, luker og maskiner om bord veier 5 kg, og væske i tanker veier det den veier i virkeligheten (vann: 1 tonn per m³). En full lasteluke er ca. 17 tonn. Et lastet tog starter saktere, bremser lenger og bruker mer strøm, og kan trenge en drivboggi til i bakkene.
+- **Rettet:** et tog som sto over en veksel, eller tett ved en, kunne vente på den for alltid.
+
 ## 0.12.4
 - **Lange og mange tog:** opptil 96 boggier (før 24) og 24 eksosrør (før 8) har effekter. Skjermen viser fortsatt hjul som snurrer på de 24 nærmeste boggiene. Krever en ny core (punkt 819).
 

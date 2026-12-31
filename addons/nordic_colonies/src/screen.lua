@@ -27,14 +27,27 @@ function S.open(player, c)
   end
   local happy = citizens.happiness(c)
   local mine = c.owner == player
+  local pieces, raise, low, wip, wall_topic = 0, false, 9, false, nil
   for i, b in ipairs(c.buildings) do
     local k = buildings.kind(b.kind)
     local topic = k and not b.job and not b.lacks and b.level < #k.levels and research.lock(c, b.kind, b.level + 1)
     local more = k and not b.job and not topic and (b.level < #k.levels or b.lacks)
     built[i] = { id = tostring(i), text = k and k.name_key or b.kind, count = b.level, enabled = mine and more or false,
       note = M .. (b.job and (b.missing and "row_missing" or "row_building") or b.lacks and "row_lacking" or topic and "locked_" .. topic or more and "row_upgrade" or "row_done") }
+    if buildings.is_wall(b.kind) then -- the pieces of the wall share a row
+      built[i], pieces = nil, pieces + 1
+      raise = raise or mine and more
+      low, wip = math.min(low, b.level), wip or b.job ~= nil
+      wall_topic = wall_topic or topic
+    end
     lacking = lacking or (b.lacks ~= nil and not b.missing)
     for item, n in pairs(b.missing or b.lacks or {}) do missing[#missing + 1] = { id = i .. item, item = item, count = n, enabled = false } end
+  end
+  local rows = {} -- without the gaps where the walls were
+  for i = 1, #c.buildings do rows[#rows + 1] = built[i] end
+  if pieces > 0 then
+    rows[#rows + 1] = { id = "walls", text = M .. "row_walls", args = { pieces = pieces }, count = low, enabled = raise,
+      note = M .. (raise and "row_upgrade" or wip and "row_building" or wall_topic and "locked_" .. wall_topic or "row_done") }
   end
   local widgets = {
     { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" }, { id = "research", text = M .. "tab_research" } } },
@@ -47,7 +60,7 @@ function S.open(player, c)
     { type = "label", tab = "people", text = M .. "hint_people" },
     { type = "list", id = "people", tab = "people", rows = people, height = 300, search = true, press = true },
     { type = "label", tab = "buildings", text = M .. "hint_site" },
-    { type = "list", id = "buildings", tab = "buildings", rows = built, height = #missing > 0 and 160 or 280, press = true },
+    { type = "list", id = "buildings", tab = "buildings", rows = rows, height = #missing > 0 and 160 or 280, press = true },
   }
   if #missing > 0 then
     widgets[#widgets + 1] = { type = "label", tab = "buildings", text = M .. (lacking and "lacking" or "missing") }
@@ -95,6 +108,20 @@ local function by_number(c, n)
   end
 end
 
+-- Where a building of this kind begins: at the site, or for a piece of a wall after the last one.
+local function begin(player, s, kind)
+  s.kind, s.at, s.rot = kind, { s.x, s.y, s.z }, buildings.facing(player, s.x, s.z)
+  local n = s.next
+  if n and buildings.is_wall(kind) then
+    for r = 0, 3 do -- turned so that its right side is the way the wall goes: the insides then all face the same way
+      local dx, _, dz = buildings.world({ x = 0, y = 0, z = 0, rot = r }, 1, 0, 0)
+      if dx == n.dx and dz == n.dz then s.rot = r end
+    end
+    local b = buildings.new(kind, n.x, n.y, n.z, s.rot) -- as far behind n as the door is in front of the anchor
+    s.at = { 2 * n.x - b.x, n.y, 2 * n.z - b.z }
+  end
+end
+
 -- The window beside the preview: move it, turn it and order it.
 local function place(player, c, s)
   local b = buildings.new(s.kind, s.at[1], s.at[2], s.at[3], s.rot)
@@ -103,7 +130,7 @@ local function place(player, c, s)
   preview.show(player, b, s.top and #k.levels or 1, s)
   local function button(id, inline) return { type = "button", id = id, text = M .. "place_" .. id, inline = inline } end
   tnx.ui.open(player, "site", { title = k.name_key, side = "right", width = 340, widgets = {
-    { type = "label", text = M .. "place_hint" },
+    { type = "label", text = M .. (buildings.is_wall(s.kind) and "place_wall" or "place_hint") },
     button("turn"), button("up", true), button("down", true),
     button("ahead"), button("back", true), button("left", true), button("right", true),
     { type = "toggle", id = "top", text = M .. "place_top", value = s.top or false, notify = true },
@@ -117,7 +144,7 @@ end
 function S.site(player, c, x, y, z)
   local s = site[player]
   if s and s.kind and s.x == x and s.y == y and s.z == z then return place(player, c, s) end
-  site[player] = { colony = c.id, x = x, y = y, z = z }
+  site[player] = { colony = c.id, x = x, y = y, z = z, next = s and s.x == x and s.y == y and s.z == z and s.next or nil }
   local rows = {}
   for i, k in ipairs(buildings.kinds()) do
     local topic = research.lock(c, k.id, 1)
@@ -135,8 +162,8 @@ local MOVES = { ahead = { 0, 0, -1 }, back = { 0, 0, 1 }, left = { -1, 0, 0 }, r
 local function pressed(c, s, e)
   local move = MOVES[e.button]
   if e.button == "kind" and buildings.kind(e.row) and not research.lock(c, e.row, 1) then
-    s.kind, s.at, s.rot = e.row, { s.x, s.y, s.z }, buildings.facing(e.player, s.x, s.z)
-    s.ahead = s.rot
+    s.ahead = buildings.facing(e.player, s.x, s.z)
+    begin(e.player, s, e.row)
   elseif not s.kind then return
   elseif move then
     local x, y, z = buildings.world({ x = s.at[1], y = s.at[2], z = s.at[3], rot = s.ahead }, move[1], move[2], move[3])
@@ -146,6 +173,14 @@ local function pressed(c, s, e)
   elseif e.button == "build" then
     local b = buildings.new(s.kind, s.at[1], s.at[2], s.at[3], s.rot)
     if buildings.refused(c, b, s.at[1], s.at[2], s.at[3]) then return place(e.player, c, s) end
+    if buildings.is_wall(s.kind) then -- the site stays, and the next piece is shown beside this one
+      buildings.order(c, b, e.player)
+      local dx, _, dz = buildings.world({ x = 0, y = 0, z = 0, rot = s.rot }, 1, 0, 0)
+      if s.next then dx, dz = s.next.dx, s.next.dz end
+      s.next = buildings.after(b, dx, dz)
+      begin(e.player, s, s.kind)
+      return place(e.player, c, s)
+    end
     preview.clear(e.player)
     tnx.ui.close(e.player, "site")
     site[e.player] = nil
@@ -156,8 +191,9 @@ local function pressed(c, s, e)
     return buildings.order(c, b, e.player)
   elseif e.button == "other" or e.button == "cancel" then
     preview.clear(e.player)
-    site[e.player] = nil
+    s.kind = nil
     if e.button == "other" then return S.site(e.player, c, s.x, s.y, s.z) end
+    site[e.player] = nil
     return tnx.ui.close(e.player, "site")
   end
   place(e.player, c, s)
@@ -182,7 +218,7 @@ tnx.on("ui_action", function(e)
       S.citizen(e.player, c, who)
     end
   elseif e.window == "townhall" and e.button == "buildings" then
-    buildings.upgrade(c, tonumber(e.row), e.player)
+    if e.row == "walls" then buildings.upgrade_walls(c, e.player) else buildings.upgrade(c, tonumber(e.row), e.player) end
     tnx.ui.close(e.player, "townhall")
   elseif e.window == "townhall" and e.button == "topics" then
     research.start(c, e.row)

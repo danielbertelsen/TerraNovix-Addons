@@ -92,7 +92,7 @@ function G.tick(c, people, now, pace) -- pace: the looks of two seconds since th
   end
   local towers = {}
   for _, b in ipairs(c.buildings) do
-    if b.kind == "watchtower" and b.level > 0 then towers[#towers + 1] = b end
+    if (b.kind == "watchtower" or b.kind == "wall_tower") and b.level > 0 then towers[#towers + 1] = b end
   end
   local threats, raiders, kinds = {}, {}, nil
   for _, m in ipairs(tnx.mobs.list()) do

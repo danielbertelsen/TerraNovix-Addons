@@ -77,7 +77,7 @@ local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 local function workplace(c, who, trade)
   local list = {}
   for _, b in ipairs(c.buildings) do
-    if b.level > 0 and buildings.plan(b) and (not trade or work.TRADES[b.kind] == trade) then list[#list + 1] = b end
+    if b.level > 0 and not buildings.is_wall(b.kind) and buildings.plan(b) and (not trade or work.TRADES[b.kind] == trade) then list[#list + 1] = b end
   end
   return list[trade and #list > 0 and who.n % #list + 1 or who.n % (#list + 1)]
 end

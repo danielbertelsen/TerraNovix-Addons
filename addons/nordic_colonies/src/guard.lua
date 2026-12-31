@@ -3,6 +3,7 @@
 -- and what other addons put in the register nordic_colonies:enemy. The world option `raids` says how often (off, rare, often).
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
+local colony = require("colony")
 local G = {}
 local NEAR = 20      -- blocks from a watchtower where wolves and bears are not let be
 local REACH = 48     -- blocks a guard goes after something
@@ -68,7 +69,7 @@ function G.raid(c)
     if who.job == "guard" then guards = guards + 1 end
   end
   for _ = 1, #kinds > 0 and math.min(1 + math.floor(#c.people / 10) + math.floor(guards / 2), 12) or 0 do
-    local at = ground(c, 30) or ground(c, 26)
+    local at = ground(c, colony.radius(c) - 2) or ground(c, 26)
     if at then
       local e = kinds[math.random(#kinds)]
       tnx.mobs.spawn(e.mob, at.x, at.y, at.z, { data = { raid = c.id } })

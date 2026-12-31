@@ -3,7 +3,7 @@
   "id": "nordic_colonies",
   "name": "Nordic Colonies",
   "version": "0.11.1",
-  "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
+  "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. Other addons can offer workplaces, buildings, food and enemies to the colony.",
   "api": "1.213",
   "category": "gameplay",
   "runtime": "lua",
@@ -27,7 +27,7 @@
     "nordic_farming"
   ],
   "settings": [
-    { "id": "max_citizens", "type": "slider", "min": 10, "max": 200, "step": 10, "int": true, "default": 100 }
+    { "id": "max_citizens", "type": "slider", "min": 10, "max": 200, "step": 10, "int": true, "default": 200 }
   ],
   "world_options": [
     { "id": "climate", "type": "toggle", "default": true },

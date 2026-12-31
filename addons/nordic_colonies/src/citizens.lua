@@ -8,9 +8,10 @@ local clothes = require("clothes")
 local buildings = require("buildings")
 local work = require("work")
 local guard = require("guard")
+local away_time = require("away")
 local Z = {}
 
-local NEAR, FAR = 72, 104     -- blocks from a player to the town hall: figures are made within, taken away outside
+local NEAR, FAR = 40, 72      -- blocks from a player to the land of the colony: figures are made within, taken away outside
 local ROOM = 230              -- NPCs in the world before we stop making figures (the game holds 256, and the villages want some)
 local WAIT = 30               -- ticks of two seconds between two who move in
 local TICK = 2                -- seconds between two looks at everyone, twice that when there are more than BIG
@@ -37,11 +38,13 @@ tnx.register_goal_set({ id = P .. "life", rules = {
   { goal = P .. "miner", when = { { memory = WORK .. "miner" } }, act = { work = work.BOARDS.miner } },
   { goal = P .. "courier", when = { { memory = WORK .. "courier" } }, act = { work = work.BOARDS.courier } },
   { goal = P .. "guard", when = { { memory = WORK .. "guard" } }, act = { wander = 10, around = WORK .. "guard", pause = 4 } },
+  { goal = P .. "cook", when = { { memory = WORK .. "cook" } }, act = { wander = 3, around = WORK .. "cook", pause = 5 } },
   { goal = P .. "stroll", when = { { memory = AROUND } }, act = { wander = 8, around = AROUND, pause = 6 } },
 } })
 
-local TRADES = { "builder", "guard", "forester", "farmer", "miner", "courier" }
+local TRADES = { "builder", "guard", "forester", "farmer", "cook", "miner", "courier" }
 local looks = {} -- colony id -> ticks, for what is done now and then
+local told = {} -- colony id -> the look when the owner may be told again that someone is hungry
 local steps, done, phase = nil, 0, 0 -- the round under way (nil until the world has started)
 local pace = 1 -- the looks of two seconds one round stands for: every count of "ticks" below goes up by this
 local fresh, old_figures -- the first round after the world started: the figures the game saved are taken over first
@@ -57,7 +60,18 @@ end
 
 local function npc_id(c, who) return P .. "c" .. c.id .. "_" .. who.n end
 
-local SEED_KEPT = 8 -- so many potatoes and the like are left in a chest for the farmer to sow
+-- Where a citizen spends the day: in front of one of the buildings, or at the town hall (they are spread over the town, for two
+-- hundred in one place stand on top of each other). With a trade: in front of a building with that trade.
+local function spot(c, who, trade)
+  local list = {}
+  for _, b in ipairs(c.buildings) do
+    if b.level > 0 and buildings.plan(b) and (not trade or work.TRADES[b.kind] == trade) then list[#list + 1] = b end
+  end
+  local b = list[trade and #list > 0 and who.n % #list + 1 or who.n % (#list + 1)]
+  if not b then return { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 } end
+  local x, y, z = buildings.world(b, 0, 0, buildings.plan(b).front)
+  return { x = x + 0.5, y = y, z = z + 0.5 }
+end
 
 local function bed_of(c, i) return colony.place(c.beds[i]) end
 
@@ -80,7 +94,7 @@ local function larder(c)
     local best
     for item, n in pairs(got and got.items or {}) do
       local f = food[item]
-      if f and (not best or f.food > best.food) and not (seed[item] and n <= SEED_KEPT) then
+      if f and (not best or f.food > best.food) and not (seed[item] and n <= work.SEED_KEPT) then
         best = { at = at, x = x, y = y, z = z, item = item, food = f.food, leftover = f.leftover }
       end
     end
@@ -118,7 +132,7 @@ local function move_in(c)
   local cap = math.min(#c.beds, tnx.settings.get("max_citizens") or 50)
   local happy = Z.happiness(c)
   waited[c.id] = (waited[c.id] or WAIT) + (happy >= 80 and 2 or 1) * pace
-  c.sad = happy < 25 and (c.sad or 0) + pace or nil
+  c.sad = happy < 25 and not c.left and (c.sad or 0) + pace or nil -- nobody leaves while the colony is alone
   if c.sad and c.sad > UNHAPPY and #c.people > 0 then -- the one who came last goes first
     c.sad = nil
     local who = c.people[#c.people]
@@ -166,8 +180,8 @@ local function look(r, k, who, i)
   local l = live[id]
   if l and away > FAR then
     drop(id)
-  elseif not l and away < NEAR and r.count < ROOM then
-    local at = (night and not shooed[id] and bed_of(c, i)) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+  elseif not l and away < NEAR and not c.left and r.count < ROOM then
+    local at = (night and not shooed[id] and bed_of(c, i)) or not shooed[id] and spot(c, who) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
     tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
     live[id], r.count = { colony = c.id, n = who.n }, r.count + 1
   elseif l then
@@ -177,7 +191,7 @@ local function look(r, k, who, i)
         l.ready = true
         tnx.goals.assign(ref, P .. "life")
         needs.give(ref, who)
-        tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })
+        tnx.memory.remember(ref, AROUND, spot(c, who))
         if not l.kept then
           for item, count in pairs(who.sack or {}) do tnx.npcs.give(id, item, count) end -- what they carried when the figure was taken away
           n.items = who.sack or n.items
@@ -228,7 +242,10 @@ local function look(r, k, who, i)
           end
           who.starved = nil
         else
-          if not who.starved then tnx.players.message(c.owner, M .. "hungry", { name = who.name }) end
+          if not who.starved and looks[c.id] >= (told[c.id] or 0) then -- once a minute, not a line for each of two hundred
+            told[c.id] = looks[c.id] + 30
+            tnx.players.message(c.owner, M .. "hungry", { name = who.name })
+          end
           who.starved = (who.starved or 0) + pace
           if who.starved > STARVE then k.gone[#k.gone + 1] = { id = id, n = who.n } end
         end
@@ -245,8 +262,12 @@ local function look(r, k, who, i)
         local go = food and food.at or state == "home" and bed
         if go then tnx.memory.remember(ref, GO, go) else tnx.memory.forget(ref, GO) end
         if who.job then
-          if state == "work" then tnx.memory.remember(ref, WORK .. who.job, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 }) else tnx.memory.forget(ref, WORK .. who.job) end
+          if state == "work" then tnx.memory.remember(ref, WORK .. who.job, spot(c, who, who.job)) else tnx.memory.forget(ref, WORK .. who.job) end
         end
+      end
+      if state == "work" and who.job == "cook" then
+        k.seeds = k.seeds or work.seeds(c)
+        if work.cook(c, l, TICK * pace, k.seeds) then k.food = nil end -- there is food now, if there was none
       end
       -- Stuck: in water, or on the way somewhere without ever getting there. Only getting there starts the count again, so a
       -- night that is shorter than LOST still counts.
@@ -323,6 +344,14 @@ local function round()
         if colony.all()[c.id] == c then f() end
       end
     end
+    local away = math.huge
+    for _, p in ipairs(players) do away = math.min(away, colony.away(c, p.x, p.z)) end
+    if away > FAR and not c.left then
+      c.left = away_time.now(now)
+      colony.save(c)
+    elseif away < NEAR and c.left then
+      step(function() away_time.back(c, now) end) -- before the citizens: their figures are made when it is done
+    end
     move_in(c)
     local want, orders = work.wanted(c), false
     local lacking = false
@@ -331,9 +360,6 @@ local function round()
       if who.job then want[who.job] = (want[who.job] or 0) - 1 end
     end
     looks[c.id] = (looks[c.id] or 0) + pace
-    if looks[c.id] % 5 < pace then -- new jobs for the buildings every ten seconds
-      for _, b in ipairs(c.buildings) do step(function() work.building(c, b) end) end
-    end
     for _, who in ipairs(c.people) do -- those without work take the trades the colony lacks
       for _, trade in ipairs(TRADES) do
         if not who.job and (want[trade] or 0) > 0 then
@@ -342,18 +368,27 @@ local function round()
         end
       end
     end
-    local away = math.huge
-    for _, p in ipairs(players) do away = math.min(away, ((p.x - c.x) ^ 2 + (p.z - c.z) ^ 2) ^ 0.5) end
     -- food = nil: not looked yet, false: nothing to eat. stock: the chests as clothes.lua read them in this round.
     local k = { c = c, want = want, orders = orders, lacking = lacking, away = away, gone = {}, out = {} } -- out: the live citizens, for the guards
-    for _, who in ipairs(c.people) do
+    -- new jobs for the buildings every ten seconds, one here and one there between the citizens: looking over a wood or all the
+    -- chests is work enough for one tick
+    local due = looks[c.id] % 5 < pace and not c.left and c.buildings or {}
+    local apart, given = math.max(math.floor(#c.people / (#due + 1)), 1), 0
+    local function give()
+      given = given + 1
+      local b = due[given]
+      if b then step(function() work.building(c, b) end) end
+    end
+    for n, who in ipairs(c.people) do
+      if n % apart == 0 then give() end
       step(function()
         for i, other in ipairs(c.people) do -- where they stand now: the list may have changed since the round began
           if other == who then return look(r, k, who, i) end
         end
       end)
     end
-    step(function() finish(r, k) end)
+    while given < #due do give() end
+    if not c.left then step(function() finish(r, k) end) end
   end
   return steps
 end

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T10:01:10Z",
+  "generated": "2026-12-31T13:42:09Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -290,8 +290,8 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.10.0",
-      "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Other addons can offer workplaces, buildings, food and enemies to the colony.",
+      "version": "0.11.0",
+      "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
         "npc_build_options",
@@ -322,10 +322,10 @@
         "data.store",
         "world.edit"
       ],
-      "size": 146332,
-      "url": "releases/nordic_colonies/nordic_colonies-0.10.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.10.0/nordic_colonies-0.10.0.zip",
-      "sha256": "f42e966646e3ad629328ea0671073e748822b919c8beca7fee2335600f40a5af",
+      "size": 152952,
+      "url": "releases/nordic_colonies/nordic_colonies-0.11.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.11.0/nordic_colonies-0.11.0.zip",
+      "sha256": "b93354ce267d8a25b14fb180bd5e202b9574034af1b4ccfe98905fcd36197106",
       "validated_api": "1.271",
       "versions": [
         "0.1.0",
@@ -345,7 +345,8 @@
         "0.9.6",
         "0.9.7",
         "0.9.8",
-        "0.10.0"
+        "0.10.0",
+        "0.11.0"
       ]
     },
     {
@@ -824,7 +825,7 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [
@@ -842,14 +843,15 @@
         "nordic_smithing"
       ],
       "permissions": [],
-      "size": 55727,
-      "url": "releases/nordic_ruins/nordic_ruins-0.2.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.2.0/nordic_ruins-0.2.0.zip",
-      "sha256": "f65b6a346ec13bfcd4f9618635e1cdec1bdf6ffbe22b1e0edc55d67bc81523fa",
+      "size": 55797,
+      "url": "releases/nordic_ruins/nordic_ruins-0.3.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.3.0/nordic_ruins-0.3.0.zip",
+      "sha256": "198d882aa606ec84547fe353311ba58d3a86c200a5f911cd7bbbac132b56c43e",
       "validated_api": "1.271",
       "versions": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ]
     },
     {

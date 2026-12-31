@@ -1,5 +1,9 @@
 # Nordic Ruins
 
+## 0.3.0
+- Terrenget rundt ruinene er glattere: tomta går mykt over i landet rundt, i stedet for å ende i en skarp firkant (trenger en core med `plot.blend`, punkt 768; eldre core gir skarp kant).
+- De små ruinene får også jevnet tomt, så ingen vegger står halvt nede i en skråning.
+
 ## 0.2.0
 - Egne sider i guideboka (`P`): hvor ruinene ligger, og om kister og gjemmesteder.
 - Vindmøllene har spiss hette og tydelige vinger.

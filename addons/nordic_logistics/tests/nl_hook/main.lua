@@ -2,13 +2,41 @@
 local L = "nordic_logistics:"
 local THINGS = { "base:iron_ingot", "base:coal", "base:gold_ingot", "base:diamond", "base:oak_log", "base:stone", "base:bread", "base:stick",
   "nordic_machines:gear_iron", "nordic_machines:plate_iron", "nordic_machines:wire_copper", "base:glass", "base:grass", "base:apple", "base:leather", "base:copper_ingot" }
+-- The line that makes picks (_craft_line in nl_shoot.gd): what each bench learns, in the order they are set down.
+local LEARN = { { "base:iron_ingot", "base:oak_planks" }, { "base:stick" }, { "base:iron_pickaxe" } }
+local benches, terminal, taught = {}, nil, false
+local function teach()
+  for i, b in ipairs(benches) do
+    local v = {}
+    for k, item in ipairs(LEARN[i]) do
+      for _, r in ipairs(tnx.recipes.for_item(item)) do
+        if not v["r" .. k] and (item ~= "base:iron_ingot" or r.type == "smelting") then
+          v["r" .. k], v["i" .. k], v["m" .. k] = r.id, item, r.type == "smelting" and "furnace" or ""
+        end
+      end
+      print("nl_hook: bench " .. i .. " learns " .. tostring(v["r" .. k]))
+    end
+    tnx.components.set_block(b[1], b[2], b[3], L .. "bench_recipes", v)
+  end
+  local b, t = benches[1], terminal
+  for i, item in ipairs({ "base:oak_log", "base:iron_ore", "base:iron_ingot", "base:oak_planks" }) do -- the four drawers
+    local x, y = b[1] - 4 + (i - 1) % 2, b[2] + (i - 1) // 2
+    for id, n in pairs(tnx.transport.contents(x, y, b[3]).items) do tnx.transport.extract(x, y, b[3], id, n) end
+    tnx.transport.insert(x, y, b[3], item, ({ 200, 200, 40, 4 })[i])
+  end
+  print("nl_hook: fuel " .. tostring(tnx.containers.insert(b[1], b[2], b[3] + 1, "base:coal", 32, { slot = 2 }).ok))
+  tnx.components.set_block(t[1], t[2], t[3], L .. "keep_stocked", { i1 = "base:iron_pickaxe", n1 = 40 })
+end
 local KINDS = { [L .. "drawer_1"] = 1, [L .. "drawer_2"] = 2, [L .. "drawer_4"] = 4, [L .. "barrel"] = 1 }
 local todo, n, ends, store, filled = {}, 0, {}, nil, 0
 tnx.on("block_changed", function(e)
+  if e.new == L .. "crafting_bench" then benches[#benches + 1] = { e.x, e.y, e.z } end
   if KINDS[e.new] then todo[#todo + 1] = { e.x, e.y, e.z, KINDS[e.new] } end
   if e.new == L .. "storage_controller" then store = { e.x, e.y, e.z } end
   if e.new == L .. "crate" then ends.from = { e.x, e.y, e.z } end
-  if e.new == L .. "order_terminal" then ends.to = { e.x, e.y, e.z } end
+  if e.new == L .. "order_terminal" then
+    if ends.to then terminal = { e.x, e.y, e.z } else ends.to = { e.x, e.y, e.z } end
+  end
 end)
 tnx.on("world_started", function() tnx.timers.every(0.5, "nl_hook:go") end)
 local turn = 0
@@ -22,6 +50,7 @@ tnx.on("timer", function(e)
     end
   end
   todo = {}
+  if terminal and #benches == 3 and not taught then taught = true teach() end
   if store and (filled or 0) < 20 then -- the big storage: only a whole one takes them
     filled = (filled or 0) + 1
     for i, id in ipairs(THINGS) do

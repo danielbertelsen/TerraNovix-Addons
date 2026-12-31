@@ -30,7 +30,8 @@ func _put(at: Vector3i, id: String) -> void:
 	world.set_block(at, b)
 
 
-func _shot(name: String, from: Vector3, at: Vector3, fov := 55.0) -> void:
+## With `frames` it takes that many pictures of what moves, one after the other: name_00, name_01 ..
+func _shot(name: String, from: Vector3, at: Vector3, fov := 55.0, frames := 0) -> void:
 	for n in root.find_children("*", "CanvasLayer", true, false):
 		n.visible = false
 	var cam := Camera3D.new()
@@ -42,6 +43,10 @@ func _shot(name: String, from: Vector3, at: Vector3, fov := 55.0) -> void:
 	for i in 20:
 		await process_frame
 	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	for i in frames:
+		for k in 2:
+			await process_frame
+		root.get_texture().get_image().save_png(out.path_join("%s_%02d.png" % [name, i]))
 	print("picture ", name)
 	root.disable_3d = true
 	cam.queue_free()
@@ -94,12 +99,22 @@ func _start() -> void:
 	for w in way:
 		_put(q + w, P + "vacuum_pipe")
 	_put(q + Vector3i(9, 0, 0), P + "order_terminal")
+	_craft_line(o + Vector3i(30, 0, 0))
 	await _until(func() -> bool: return false, 3.0)
 	var info = main._host.game.entities.npcs.blocks # set_block does not join the pipes, as a player's click does
 	for at in pipes:
 		world.set_block(at, info.connect_id(P + "vacuum_pipe", at, func(p: Vector3i) -> int: return world.get_block(p)))
 	await _until(func() -> bool: return false, 5.0)
 	var c := Vector3(o)
+	var only := args[args.find("--bare") + 1] if "--bare" in args else ""
+	if only == "" or only == "autocrafting":
+		var k := c + Vector3(30, 0, 0)
+		Engine.time_scale = 0.2 # the picture machine is slow: let the game wait for it
+		await _shot("autocrafting", k + Vector3(6.8, 2.1, 6.0), k + Vector3(7.2, 1.0, 0.5), 66.0)
+		await _shot("autocrafting_film", k + Vector3(6.8, 2.1, 6.0), k + Vector3(7.2, 1.0, 0.5), 66.0, 90)
+		Engine.time_scale = 1.0
+	if only != "":
+		return quit()
 	await _shot("skuffer", c + Vector3(3.5, 2.3, 5.2), c + Vector3(3.4, 1.4, 0.5))
 	await _shot("skuffer_naer", c + Vector3(1.8, 1.9, 2.6), c + Vector3(1.6, 1.5, 0.5))
 	await _shot("kister", c + Vector3(-0.6, 1.9, 3.6), c + Vector3(-1.6, 0.9, 0.5))
@@ -107,3 +122,23 @@ func _start() -> void:
 	await _shot("ror", Vector3(q) + Vector3(2.5, 3.0, 5.6), Vector3(q) + Vector3(4.8, 1.0, 0.5))
 	await _shot("ror_naer", Vector3(q) + Vector3(4.2, 1.9, 2.4), Vector3(q) + Vector3(3.9, 1.6, 0.5))
 	quit()
+
+
+## A line that makes iron picks: drawers with logs, ore and planks, three benches under the pipe (the first with a furnace), the terminal.
+## nl_hook fills it, teaches the benches and asks the terminal to keep picks stocked.
+func _craft_line(at: Vector3i) -> void:
+	for x in range(-3, 18):
+		for z in range(-1, 9):
+			_put(at + Vector3i(x, -1, z), "base:stone_bricks")
+		for y in 4: # something dark behind the glass
+			_put(at + Vector3i(x, y, -2), "base:slate")
+	for x in 2:
+		for y in 2:
+			_put(at + Vector3i(x, y, 0), P + "drawer_1")
+	for x in range(2, 14):
+		_put(at + Vector3i(x, 1, 0), P + "vacuum_pipe")
+	for x in [4, 7, 10]:
+		_put(at + Vector3i(x, 0, 0), P + "crafting_bench")
+	_put(at + Vector3i(4, 0, 1), "base:furnace")
+	_put(at + Vector3i(14, 1, 0), P + "order_terminal")
+	_put(at + Vector3i(14, 0, 0), "base:chest")

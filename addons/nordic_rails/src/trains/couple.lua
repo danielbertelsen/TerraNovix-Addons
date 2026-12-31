@@ -22,9 +22,12 @@ tnx.on("block_used", function(e)
   if C.speed(e.frame) > 0.05 then return C.say(e.player, "car.moving") end
   if C.links(e.frame)[name].other then
     tnx.subgrids.decouple(e.frame, name)
+    tnx.play_sound("nordic_rails:couple", g.x, g.y + 0.5, g.z)
     return C.say(e.player, "couple.off")
   end
-  C.say(e.player, K.join(e.frame, name) and "couple.on" or "couple.none")
+  local joined = K.join(e.frame, name)
+  if joined then tnx.play_sound("nordic_rails:couple", g.x, g.y + 0.5, g.z) end
+  C.say(e.player, joined and "couple.on" or "couple.none")
 end)
 
 -- Den nærmeste sporvekselen i et togspor (sporvekselnøkkelen), eller nil.

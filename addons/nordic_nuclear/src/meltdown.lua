@@ -51,6 +51,7 @@ reactor.on_melt = function(r, s)
     return
   end
   reactor.tell(r, "melted")
+  reactor.sound(r, "alarm")
   reactor.forget(r)
   local mid = { x = (r.min.x + r.max.x) // 2, y = (r.min.y + r.max.y) // 2, z = (r.min.z + r.max.z) // 2 }
   local inside = how == "reactor" and hall(r)

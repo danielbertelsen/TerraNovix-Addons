@@ -1,5 +1,8 @@
 # Nordic Nuclear: endringer
 
+## 0.4.1 (punkt 780)
+- Lyd: sentrifugen, dampgeneratoren, summing fra en reaktor i drift, alarm ved nødstopp, lekkasje og nedsmelting, og hvesing når ventilen slipper damp.
+
 ## 0.4.0 (punkt 856)
 - **Vannreaktor:** en tryggere reaktor uten grafitt, med eget styringspanel. Blir den for varm eller mangler vann, avtar reaksjonen av seg selv. Ettervarmen må fortsatt kjøles bort, og nødstoppen er fortsatt din. En kjerne på 5 × 3 × 5 gir rundt 3 MW, nok til dampturbinen på 1 MW.
 - **Dampgenerator** i valgfri størrelse med rørbunter inni (125 kW hver). Vannet fra kjernen går i en lukket krets og blandes aldri med dampen. Ett varmtvannsrør holder til den største reaktoren.

@@ -264,7 +264,7 @@ base.define({
         local m = metals.by_id[id]
         return m and m.ingot, math.floor(n * BARS + 1e-6)
     end,
-    fx = { working = { effect = "sparks", amount = 8, color = "#ffd27a", lifetime = 0.5, offset = { y = 3.6 } } },
+    fx = { working = { effect = "sparks", amount = 8, color = "#ffd27a", lifetime = 0.5, offset = { y = 3.6 }, sound = PREFIX .. "arc", range = 32 } },
 })
 
 return {

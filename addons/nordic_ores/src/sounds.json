@@ -1,0 +1,24 @@
+{
+  "sounds": {
+    "nordic_ores:crusher": {
+      "file": "crusher.ogg",
+      "volume": 0.6,
+      "loop": true
+    },
+    "nordic_ores:washer": {
+      "file": "washer.ogg",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_ores:drill": {
+      "file": "drill.ogg",
+      "volume": 0.55,
+      "loop": true
+    },
+    "nordic_ores:arc": {
+      "file": "arc.ogg",
+      "volume": 0.5,
+      "loop": true
+    }
+  }
+}

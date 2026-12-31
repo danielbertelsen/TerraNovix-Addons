@@ -25,7 +25,7 @@ tnx.register_machine({
   buffers = { [COMB] = { capacity = MAX_COMBS, port = "out" } },
   slots = { swarm = { accepts = { SWARM }, capacity = 1, port = "none" } },
   update = { away = 30, wake = true },
-  fx = { working = { effect = "nordic_farming:bee", rate = 1.5, offset = { y = 0.3 } } },
+  fx = { working = { effect = "nordic_farming:bee", rate = 1.5, offset = { y = 0.3 }, sound = "nordic_farming:bees", range = 16 } },
 })
 tnx.register_machine_recipe({ id = "nordic_farming:make_honeycomb", machine = HIVE, time = SECONDS, needs = { swarm = 1 }, outputs = { [COMB] = 1 } })
 tnx.register_update({ block = HIVE, near = 10, away = 60, wake = true })

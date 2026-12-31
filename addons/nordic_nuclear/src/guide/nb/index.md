@@ -13,7 +13,7 @@ En reaktor lager damp til turbinene i Nordic Power uten kull. En kjerne på 5 ×
 4. Gi hver **kjølepumpe** strøm: 230 V, 2 kW.
 5. Fyll vann, legg brenselsstaver i brenselsluka, og løft styrestavene litt om gangen i vinduet.
 
-Les mer om [kjernen](core), [sikkerhet](safety), [brukte staver](waste) og [stråling](radiation).
+Les mer om [kjernen](core), [vannreaktoren](water), [sikkerhet](safety), [brukte staver](waste) og [stråling](radiation).
 
 Uten pumper går det litt vann rundt av seg selv. Det holder til å starte på lav kraft og lage strømmen til pumpene.
 

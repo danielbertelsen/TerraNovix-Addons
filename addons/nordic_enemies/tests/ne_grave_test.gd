@@ -1,5 +1,5 @@
 extends SceneTree
-## The haugbonde in a real grave of Nordic Depths: he is there, stands still, and comes when a chest in the grave is opened.
+## The haugbonde in a real grave of Nordic Ruins: he is there, stands still, and comes when a chest in the grave is opened.
 ## Run: TEST=ne_grave_test.gd bash tests/kjor_godot_test.sh <core>. Slow: it makes real terrain.
 const ID := "nordic_enemies:barrow_dweller"
 var failures := 0
@@ -27,7 +27,7 @@ func _until(test: Callable, secs: float) -> bool:
 func _start() -> void:
 	var w = root.get_node("Worlds")
 	w.selected = w.create("ne_grave", "4711", { "mode": "survival", "cheats": true, "mobs_hostile": true, "day_speed": 0.0, "hunger": 0.0 },
-		{ "enabled_folders": { "base": true, "nordic_enemies": true, "nordic_depths": true, "ne_grave_hook": true } })
+		{ "enabled_folders": { "base": true, "nordic_enemies": true, "nordic_ruins": true, "ne_grave_hook": true } })
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame

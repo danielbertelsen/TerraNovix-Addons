@@ -24,7 +24,7 @@ MK
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
 g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/nuclear_test.cpp" "$LIB/libtnx.a" -o "$LIB/nuclear_test" -lpthread
 OUT=$(mktemp -d)
-for part in 1 2 3 4 5 6 7 8 9; do ("$LIB/nuclear_test" "$CORE" "$REPO" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
+for part in 1 2 3 4 5 6 7 8 9 10 11; do ("$LIB/nuclear_test" "$CORE" "$REPO" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
 wait
-for part in 1 2 3 4 5 6 7 8 9; do cat "$OUT/$part"; done
+for part in 1 2 3 4 5 6 7 8 9 10 11; do cat "$OUT/$part"; done
 ! ls "$OUT"/*.feil >/dev/null 2>&1

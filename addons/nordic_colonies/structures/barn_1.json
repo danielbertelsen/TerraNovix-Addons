@@ -1,0 +1,169 @@
+{
+  "structures": [
+    {
+      "id": "barn_1",
+      "palette": {
+        "A": "base:grass",
+        "B": "nordic_building_blocks:cobblestone",
+        "C": "base:spruce_planks",
+        "D": "base:gravel",
+        "E": "nordic_villages:fence",
+        "F": "base:spruce_log",
+        "G": "nordic_building_blocks:hay_bale",
+        "H": "base:chest",
+        "I": "nordic_villages:barrel",
+        "J": "nordic_building_blocks:door_oak",
+        "K": "nordic_building_blocks:gate_oak",
+        "L": "nordic_villages:window_rn",
+        "M": "nordic_villages:window_rw",
+        "N": "nordic_villages:window_re",
+        "O": "nordic_villages:window",
+        "P": "nordic_building_blocks:door_oak_unlc",
+        "Q": "base:spruce_planks_stair_s",
+        "R": "nordic_villages:turf_stair_s",
+        "S": "base:spruce_planks_stair",
+        "T": "nordic_villages:turf_stair"
+      },
+      "layers": [
+        [
+          "        AAAAAAAA",
+          " BBBBBBBAAAAAAAA",
+          " BCCCCCBAAAAAAAA",
+          " BCCCCCBAAAAAAAA",
+          " BCCCCCBAAAAAAAA",
+          " BCCCCCBAAAAAAAA",
+          " BBBBBBBAAAAAAAA",
+          " AADDDAA        ",
+          "   DDD          "
+        ],
+        [
+          "        .EEEEEEE",
+          " FFFFFFF.E....GE",
+          " F.H.G.F.E.....E",
+          " FI...GF.E.....E",
+          " F.....F.E.....E",
+          " F.....F.E.....E",
+          " FFFJFFF.EEEKEEE",
+          " .......        ",
+          "                "
+        ],
+        [
+          "        ........",
+          " FLFFFLF........",
+          " F.....F........",
+          " M.....N........",
+          " F.....F........",
+          " F.....F........",
+          " FOFPFOF........",
+          " .......        ",
+          "                "
+        ],
+        [
+          "QRRRRRRRQ.......",
+          " FFFFFFF........",
+          " F.....F........",
+          " F.....F........",
+          " F.....F........",
+          " F.....F........",
+          " FFFFFFF........",
+          "STTTTTTTS       ",
+          "                "
+        ],
+        [
+          "                ",
+          "QRRRRRRRQ       ",
+          " F.....F        ",
+          " F.....F        ",
+          " F.....F        ",
+          " F.....F        ",
+          "STTTTTTTS       ",
+          "                ",
+          "                "
+        ],
+        [
+          "                ",
+          "                ",
+          "QRRRRRRRQ       ",
+          " F.....F        ",
+          " F.....F        ",
+          "STTTTTTTS       ",
+          "                ",
+          "                ",
+          "                "
+        ],
+        [
+          "                ",
+          "                ",
+          "                ",
+          "QRRRRRRRQ       ",
+          "STTTTTTTS       ",
+          "                ",
+          "                ",
+          "                ",
+          "                "
+        ]
+      ],
+      "anchor": [
+        4,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            4,
+            1,
+            7
+          ],
+          "dir": "s"
+        },
+        {
+          "type": "hut",
+          "at": [
+            4,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "barn"
+        },
+        {
+          "type": "field",
+          "at": [
+            10,
+            1,
+            1
+          ],
+          "dir": "s",
+          "name": "a"
+        },
+        {
+          "type": "field",
+          "at": [
+            14,
+            1,
+            5
+          ],
+          "dir": "s",
+          "name": "b"
+        },
+        {
+          "type": "work",
+          "at": [
+            8,
+            1,
+            2
+          ],
+          "dir": "s",
+          "name": "herder"
+        }
+      ]
+    }
+  ]
+}

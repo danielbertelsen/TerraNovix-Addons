@@ -3,5 +3,5 @@
 return function(id)
   local mod, name = id:match("^(.-):(.+)$")
   if mod == "base" and (name:find("^birch_") or name:find("^pine_")) and tnx.mods.is_loaded("nordic_biomes") then return "nordic_biomes:" .. name end
-  return (mod == "base" or tnx.mods.is_loaded(mod)) and id or nil
+  return (mod == "base" or mod == "nordic_ruins" or tnx.mods.is_loaded(mod)) and id or nil
 end

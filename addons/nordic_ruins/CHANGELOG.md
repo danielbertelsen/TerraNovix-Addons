@@ -1,5 +1,8 @@
 # Nordic Ruins
 
+## 0.4.0
+- Nordic Depths er slått inn her: gravkammer, forlatte gruver og trollhaller under jorden. Blokkene heter nå `nordic_ruins:...`, så gamle verdener mister dem. Fjern Nordic Depths hvis den er installert.
+
 ## 0.3.0
 - Terrenget rundt ruinene er glattere: tomta går mykt over i landet rundt, i stedet for å ende i en skarp firkant (trenger en core med `plot.blend`, punkt 768; eldre core gir skarp kant).
 - De små ruinene får også jevnet tomt, så ingen vegger står halvt nede i en skråning.
@@ -15,3 +18,8 @@
 - To herskapshus, tre slott og en klosterruin: flere etasjer, tårn, kjellere, fangehull og gjenmurte skattkamre. De er sjeldne, og tomta jevnes så porten alltid kan nås.
 - Loot i kistene; i flere av dem ligger det noe gjemt under gulvet.
 - Hver hovedbygning har en `lair`-markør (`structures.find`), til senere fiende-addons.
+
+## Fra Nordic Depths (før sammenslåingen)
+- 0.1.2: side i guideboka.
+- 0.1.1: ferdige teksturer i 64×64.
+- 0.1.0: gravkammer, forlatte gruver og trollhaller, satt sammen av deler på nytt hver gang, med 20 egne blokker og seks byttetabeller.

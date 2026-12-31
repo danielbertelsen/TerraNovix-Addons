@@ -83,5 +83,15 @@
   "navn": "workwood",
   "mappe": "blocks",
   "beskrivelse": "Arbeidstre til stenhoggerbenk, rokk og lesepult: slitt eik med synlige årer og skjøter. Gråtoner nå."
+ },
+ {
+  "navn": "lamp_glass",
+  "mappe": "blocks",
+  "beskrivelse": "Lysende glass: tett (ingen gjennomsiktighet), nesten hvitt, lett kant og et glimt øverst til venstre. Gråtoner."
+ },
+ {
+  "navn": "paper",
+  "mappe": "blocks",
+  "beskrivelse": "Lampepapir: lyst, jevnt papir med svake fibre. Gråtoner."
  }
 ]

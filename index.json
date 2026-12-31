@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:46:43Z",
+  "generated": "2026-12-31T21:56:21Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -188,7 +188,7 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, lanterns, glowing glass in 16 colours, light panels, paper lamps, beds and banners in 16 colours, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.243",
       "requires": [],
@@ -203,10 +203,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 106621,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.6.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.6.0/nordic_building_blocks-0.6.0.zip",
-      "sha256": "a5b04530dad7aaa9e97456afb7af6f60e9063834a6e7e34dd941154e40770cd0",
+      "size": 117313,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.6.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.6.1/nordic_building_blocks-0.6.1.zip",
+      "sha256": "2154a3f568e21d8a110ab7a1d39f8c00e8bda3100ba4279d2e64c2f59765ba01",
       "validated_api": "1.277",
       "versions": [
         "0.1.9",
@@ -219,13 +219,14 @@
         "0.4.4",
         "0.4.5",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, I/O ports that read and run machines and multiblocks, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.217",
       "requires": [
@@ -269,10 +270,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 334512,
-      "url": "releases/nordic_circuits/nordic_circuits-0.8.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.8.0/nordic_circuits-0.8.0.zip",
-      "sha256": "5e43f558a0a98f14c9aa39d327ce1b7dbd7489baa0bc13ab9f80db5ec871fa6d",
+      "size": 351394,
+      "url": "releases/nordic_circuits/nordic_circuits-0.8.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.8.1/nordic_circuits-0.8.1.zip",
+      "sha256": "3a64e075b925da802d0a06f2e96e8231b0596f977b5586e70a735193d5e00e70",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
@@ -288,7 +289,8 @@
         "0.7.2",
         "0.7.3",
         "0.7.4",
-        "0.8.0"
+        "0.8.0",
+        "0.8.1"
       ]
     },
     {
@@ -451,7 +453,7 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey and beeswax, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, a fishing rod with six fish, and 16 dyes made from the plants.",
       "api": "1.168",
       "requires": [
@@ -479,10 +481,10 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 580417,
-      "url": "releases/nordic_farming/nordic_farming-0.5.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.5.1/nordic_farming-0.5.1.zip",
-      "sha256": "b5cac9630e1d24fed9256c89212a827b034bfd6d52b20e11d48c1e6bf009e37b",
+      "size": 908762,
+      "url": "releases/nordic_farming/nordic_farming-0.5.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.5.2/nordic_farming-0.5.2.zip",
+      "sha256": "b37be8fa7b1e39af7727589c527ca7c3f37801eb329afa9cd9a85e70b75e568a",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
@@ -501,7 +503,8 @@
         "0.4.0",
         "0.4.1",
         "0.5.0",
-        "0.5.1"
+        "0.5.1",
+        "0.5.2"
       ]
     },
     {
@@ -620,7 +623,7 @@
     {
       "id": "nordic_nuclear",
       "name": "Nordic Nuclear",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "Two reactors you lay out yourself in a shell of any size, with fuel, control rods, water channels and pumps that need electricity: one of graphite that runs on natural uranium and boils its own steam, and a safer one of water that needs uranium from the centrifuge and a steam generator. The steam drives the turbines in Nordic Power. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, a pool of water and lead casks for the spent fuel, and a meltdown you choose the size of per world.",
       "api": "1.275",
       "requires": [
@@ -649,15 +652,16 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 70016,
-      "url": "releases/nordic_nuclear/nordic_nuclear-0.4.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.4.0/nordic_nuclear-0.4.0.zip",
-      "sha256": "f53085d327cac2dc0ce04b528b0aea2fcf49fd4a3f8e3535893ab56d4ec970df",
+      "size": 330737,
+      "url": "releases/nordic_nuclear/nordic_nuclear-0.4.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.4.1/nordic_nuclear-0.4.1.zip",
+      "sha256": "81306de6d8f574707cff4f1cbb8649b461cf726e9821694ab28c52eaf7d33d09",
       "validated_api": "1.277",
       "versions": [
         "0.2.0",
         "0.3.0",
-        "0.4.0"
+        "0.4.0",
+        "0.4.1"
       ]
     },
     {
@@ -700,7 +704,7 @@
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
       "api": "1.186",
       "requires": [],
@@ -718,10 +722,10 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2724609,
-      "url": "releases/nordic_ores/nordic_ores-0.13.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.13.0/nordic_ores-0.13.0.zip",
-      "sha256": "4b294a38653325ac9b390fce0e4e2d50ffaa4de3a8c544d735fe47fc8cd46b9a",
+      "size": 2894209,
+      "url": "releases/nordic_ores/nordic_ores-0.13.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.13.1/nordic_ores-0.13.1.zip",
+      "sha256": "67d746e929ac194b5eac7f31f0ce0c722e1fd0242b0608a93b48a248f2b69e9b",
       "validated_api": "1.277",
       "versions": [
         "0.1.3",
@@ -741,7 +745,8 @@
         "0.12.1",
         "0.12.2",
         "0.12.3",
-        "0.13.0"
+        "0.13.0",
+        "0.13.1"
       ]
     },
     {

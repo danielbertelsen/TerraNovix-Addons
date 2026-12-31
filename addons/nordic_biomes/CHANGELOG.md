@@ -1,5 +1,11 @@
 # Nordic Biomes: endringer
 
+## 0.17.0
+- **Fjord med kystklipper (punkt 867):** en lang fjord inn fra havet, med stup, fire bekkefosser og ei elv innerst.
+- **Skjærgård (punkt 868):** holmer og skjær i eget biom, «Svaberg»: bar gneis med gress og lyng i sprekkene.
+- **Rauker, steinbuer og tafjell (punkt 869):** kalksteinskyst med rauker og tre steinbuer, og bratte platåfjell i innlandet.
+- Krever core med `coast_stamps` og `stamp_biomes`. Gjelder land som lages etter oppdateringen.
+
 ## 0.16.0
 - **Naturlyder (punkt 783):** fugler i skogen, gresshopper på enga, myrlyder, ugle om natta, vind på fjellet og vidda (og i skogen om vinteren) og drypp i huler. Stille når det regner eller snør. Styrken følger «Lydeffekter».
 - **Ville bærbusker** på slåtteenga, seterbeitet, bjørkelia, eikelunden og furumoen. Med Nordic Farming 0.4.0 vokser det også ville urter, fargeplanter og korn der. Gjelder land som lages etter oppdateringen.

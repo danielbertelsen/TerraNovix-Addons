@@ -11,6 +11,8 @@ for id, color in pairs({
   birch_hillside = "#e0f0c0",         -- lys bjørkeli
   oak_grove = "#d0e8b8",
   hay_meadow = "#fff4b0",             -- gyllen slåtteeng
+  skerries = "#dcd8b0",               -- vindtørt gress i sprekkene
+  limestone_coast = "#ece4b4",
   hill_pasture = "#f0f4c8",
 }) do
   tnx.register_biome_color({ id = P .. id, color = color })

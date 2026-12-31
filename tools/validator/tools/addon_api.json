@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 277
+  "minor": 278
  },
  "functions": {
   "register_animation": {
@@ -3883,6 +3883,7 @@
   "climate_precipitation",
   "climate_wind",
   "clothing",
+  "coast_stamps",
   "connected_hull",
   "crops",
   "curve_tool_sneak_use",
@@ -3928,6 +3929,7 @@
   "spawn_light",
   "spawn_safe_zones",
   "spawn_underground",
+  "stamp_biomes",
   "steady_push",
   "translated_args",
   "ui_catalog",

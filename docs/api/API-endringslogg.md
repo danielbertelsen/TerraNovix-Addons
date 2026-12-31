@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.277 (2026-12-31, Forurensingen synes (punkt 854))
+- **`look`** i `register_pollutant` og `pollution.configure`: `{ haze, plants, water }`, hver `{ from, full, color }`. Spilleren ser dis der hen står, gress, løv og avlinger som blir brune, og farget vann. Blokkene er de samme.
+- Ny pakke `S_POLLUTION` fra serveren: et kart på 64 × 64 ruter rundt hver spiller, bare når det er endret.
+- Ny innstilling under Avansert: **Forurensing synes**.
+- Test: `native/bench/pollution_test.cpp` og `game/tools/test_pollution_view.gd`. Demo: `/api_test_smog`.
+- Egenskaper: `pollution_look`.
+
 ## 1.276 (2026-12-31, Forurensing ute (punkt 854))
 - **`register_pollutant`**: en addon lager et slag forurensing (sot, sur gass, støv) med halveringstid i luft og bakke, styrke, spredning, vind, regn og skog. Høyst 8 slag i en verden. Kjernen har ingen selv.
 - **Blokkfeltet `pollution`** (enheter i minuttet per slag) i `register_block` og `modify_block`: aktive blokker slipper ut, etter samme regel som varmen.

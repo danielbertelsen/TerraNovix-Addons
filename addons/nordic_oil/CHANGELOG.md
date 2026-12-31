@@ -1,5 +1,9 @@
 # Nordic Oil: endringer
 
+## 0.4.0 (punkt 780)
+- **Lyd:** pumpejakken, borerigger, bensin- og dieselmotorer, raffineriet og kjemiverket høres når de går.
+- Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).
+
 ## 0.3.1 (punkt 846)
 - **Ingenting gror på oljedammene** lenger (blomster, gress, kvister). Gjelder land som ikke er laget ennå.
 

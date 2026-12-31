@@ -38,6 +38,7 @@ local function step(def, x, y, z, dt)
     if e.on ~= on or e.rpm ~= rpm then -- also the first time after a restart
         tnx.grid.set(out, { enabled = on, max_torque = max_torque(def.watts, rpm) })
     end
+    if e.on ~= on then tnx.machines.set_state(x, y, z, not on and "still" or nil) end -- `still` is silent
     e.flow, e.rpm, e.on = 0, rpm, on
     if on then
         e.flow = grid.enabled ~= false and math.abs(grid.flow or 0) or 0
@@ -74,6 +75,7 @@ for _, def in ipairs(ENGINES) do
         buffers = { [def.fuel] = { capacity = def.tank, port = "in" } },
         hatches = { { block = hatch, buffers = { def.fuel }, mode = "in" } },
         step = step, status = status, on_action = on_action,
+        states = { "still" }, fx = { idle = { sound = P .. def.id, range = 32 } },
     })
     -- a shaft block on its own gives nothing
     tnx.on("block_changed", function(e)

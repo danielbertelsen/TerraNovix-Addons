@@ -8,3 +8,6 @@
 | Create og BuildCraft (0.6.0) | som over | Bare tanken om at gjenstandene synes på båndet og i glassrøret, at væske synes i røret og går i flytretningen, og at tanken viser væsken. Ingen kode, modeller eller teksturer lest eller brukt. |
 
 Lisensene sjekket 2026-12-18. Alt i addonen er skrevet av oss; teksturene er enkle plassholdere laget av `tools/lag_data.py`.
+| Metal Creak 3 (ingudios, Freesound) | https://freesound.org/people/ingudios/sounds/119467/ | CC0 | Lyden i `src/sounds/valve.ogg`. |
+| Notification (Fupicat, Freesound) | https://freesound.org/people/Fupicat/sounds/538149/ | CC0 | Lyden i `src/sounds/order.ogg`. |
+| hit - metallic - natural gas tank 01 (Anthousai, Freesound) | https://freesound.org/people/Anthousai/sounds/406554/ | CC0 | Lyden i `src/sounds/tank_clank.ogg`. |

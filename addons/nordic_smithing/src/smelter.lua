@@ -82,7 +82,7 @@ tnx.register_machine({
     drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = BURN,
                  min_temp = M.MIN_TEMP, full_temp = M.FULL_TEMP, max_temp = M.MAX_TEMP,
                  heat_time = 20, cool_time = 90, power = 20000 } },
-    fx = { working = { effect = "flame", amount = 3, color = "#ff8a3a", lifetime = 0.6, offset = { y = 0.9 } } },
+    fx = { working = { effect = "flame", amount = 3, color = "#ff8a3a", lifetime = 0.6, offset = { y = 0.9 }, sound = "nordic_smithing:smelter_fire" } },
 })
 
 -- Other addons' metals: tnx.extend("nordic_smithing:melts", "<their recipe id>", { metal, units, ingot, color }).

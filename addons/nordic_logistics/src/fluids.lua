@@ -41,5 +41,6 @@ tnx.on("block_used", function(e)
     local s = tnx.components.get_block(e.x, e.y, e.z, "tnx:grid_node") or {}
     local open = s.enabled == false -- closed now: open it
     tnx.components.set_block(e.x, e.y, e.z, "tnx:grid_node", { enabled = open })
+    tnx.play_sound("nordic_logistics:valve", e.x + 0.5, e.y + 0.5, e.z + 0.5)
     tnx.players.message(e.player, TEXT .. (open and "valve_open" or "valve_closed"))
 end)

@@ -59,7 +59,8 @@ function R.junction_key(x, y, z) return string.format("sw:%d:%d:%d", math.floor(
 -- Delingspunktet nærmest punktet, høyst 3 blokker unna (vekseldrevet).
 function R.junction(x, y, z)
   local best, bd
-  for _, r in ipairs(R.near(x, y, z, 3)) do
+  -- R.near måler også høyden fra midten av blokka ned til skinna, så den må søke litt lenger enn 3.
+  for _, r in ipairs(R.near(x, y, z, 4)) do
     local points = tnx.curves.get(r.id).points
     for _, p in ipairs(points and { points[1], points[#points] } or {}) do
       local d = (p.x - x) ^ 2 + (p.z - z) ^ 2

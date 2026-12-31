@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T18:59:11Z",
+  "generated": "2026-12-31T19:36:52Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -641,7 +641,7 @@
     {
       "id": "nordic_minecarts",
       "name": "Nordic Minecarts",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Rails and minecarts: one-block-wide 3D rails with real curves, slopes and switches; powered, brake and detector rails that work with signals; a switch motor; minecarts you drive with W and S, minecarts with a chest, and carts hooked together into trains.",
       "api": "1.206",
       "requires": [
@@ -670,10 +670,10 @@
         "players.move",
         "data.store"
       ],
-      "size": 106572,
-      "url": "releases/nordic_minecarts/nordic_minecarts-0.6.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_minecarts-0.6.0/nordic_minecarts-0.6.0.zip",
-      "sha256": "0cdfd615084ef20c3e92fe5e00f6af7e1d0bff8c74c0083c91c8fdfdc8cc1bac",
+      "size": 106625,
+      "url": "releases/nordic_minecarts/nordic_minecarts-0.6.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_minecarts-0.6.1/nordic_minecarts-0.6.1.zip",
+      "sha256": "f363ae8c73a7045754694dc5b234f0adfcb5452eb7bff53545627879b33fbcb8",
       "validated_api": "1.276",
       "versions": [
         "0.1.0",
@@ -686,7 +686,8 @@
         "0.3.0",
         "0.4.0",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {

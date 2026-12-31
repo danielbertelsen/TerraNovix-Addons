@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.8.1 (punkt 780)
+- Lyd: klikk på spak, knapp, trykkplate og dispenser, og hvesing fra stempelet.
+
 ## 0.8.0
 - **Porter på vegger** (punkt 798): OG, ELLER, IKKE, RS-lås og forsinker kan settes på en vegg. Klikk på veggen, og sikt mot kanten utgangen skal peke mot (opp, ned, venstre eller høyre).
 - **Spak på gulv og i tak**, ikke bare på vegg. Spak og knapp havner alltid på veggen du sikter på, også når du står på skrå.

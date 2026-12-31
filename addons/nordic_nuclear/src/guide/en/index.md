@@ -13,7 +13,7 @@ A reactor makes steam for the turbines in Nordic Power without coal. A core of 5
 4. Give each **coolant pump** electricity: 230 V, 2 kW.
 5. Fill it with water, put fuel rods in the fuel port, and raise the control rods a little at a time in the window.
 
-Read more about [the core](core), [safety](safety), [spent rods](waste) and [radiation](radiation).
+Read more about [the core](core), [the water reactor](water), [safety](safety), [spent rods](waste) and [radiation](radiation).
 
 Without pumps some water moves around by itself. That is enough to start at low power and make the electricity for the pumps.
 

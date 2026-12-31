@@ -16,6 +16,21 @@
       "shield": 0.9
     },
     {
+      "id": "nordic_nuclear:water_reactor_control",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#1e344e",
+      "textures": {
+        "all": "nordic_nuclear:water_reactor_control"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
       "id": "nordic_nuclear:reactor_wall",
       "shape": "cube",
       "hardness": 3,
@@ -140,6 +155,34 @@
         "all": "nordic_nuclear:water_port"
       },
       "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:hot_port",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#c44a34",
+      "textures": {
+        "all": "nordic_nuclear:hot_port"
+      },
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:return_port",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#5c96d6",
+      "textures": {
+        "all": "nordic_nuclear:return_port"
+      },
       "shield": 0.9
     },
     {
@@ -270,6 +313,49 @@
         "all": "nordic_nuclear:water_channel"
       },
       "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:steam_generator",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#566068",
+      "textures": {
+        "all": "nordic_nuclear:steam_generator"
+      },
+      "interact": "mod",
+      "shield": 0.9
+    },
+    {
+      "id": "nordic_nuclear:tube_bundle",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#b0784e",
+      "textures": {
+        "all": "nordic_nuclear:tube_bundle"
+      },
+      "shield": 0
+    },
+    {
+      "id": "nordic_nuclear:centrifuge",
+      "shape": "cube",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1,
+      "category": "nordic_nuclear:nuclear",
+      "sound": "metal",
+      "color": "#8c96a0",
+      "textures": {
+        "all": "nordic_nuclear:centrifuge"
+      },
+      "interact": "mod"
     },
     {
       "id": "nordic_nuclear:fuel_rack",

@@ -159,7 +159,7 @@ func _item(id: String, cell: Vector3i, on_block := true) -> void:
 
 
 func _lay(from: Vector3, to: Vector3) -> void:
-	const LAYER := "nordic_trains:track_layer"
+	const LAYER := "nordic_rails:track_layer"
 	player.inventory.set_stack(player.selected, null)
 	player.inventory.add(LAYER, 1, 0, player.selected, player.selected + 1)
 	await wait(0.5)

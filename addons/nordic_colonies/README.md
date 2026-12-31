@@ -109,7 +109,7 @@ Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme 
 | Gruve | `mine_1` til `_3` | Hytte over en sjakt på 6, 12 og 18 blokker |
 | Smie | `smithy_1` til `_3` | Ett ildsted per smed |
 | Verksted | `workshop_1` til `_3` | Benker og stabler med planker |
-| Fjøs | `barn_1` til `_3` | Hytte med innhegning og grind |
+| Fjøs | `barn_1` til `_3` | Hytte med innhegning og dør. Gjerdet er to høyt, for dyr hopper over ett |
 | Fiskerhytte | `fishery_1` til `_3` | Hytte med tørkestativ |
 
 Nivå 1 er tømmer under torvtak, nivå 2 er bordkledning under skifer, nivå 3 er større med høyere vegger. Byggene bruker blokker fra base, Nordic Villages og Nordic Building Blocks.
@@ -145,6 +145,7 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 - `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua`, sjekker formatet og at innbyggerne finner veien ut av hvert bygg (et teppe rett innenfor døra stenger den). `structures/` leses bare.
 - Med Nordic Biomes bytter `src/main.lua` basens bjørk og furu med Biomes sine.
 - `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
+- `TEST=nc_barn_test.gd` ser at dyrene blir i innhegningen i fjøs på nivå 1, 2 og 3.
 - `TEST=nc_hands_test.gd` prøver smed, snekker, fjøsrøkter og fisker, og at alt byggene er laget av, har en oppskrift.
 - `TEST=nc_town_test.gd` prøver en by med 200 innbyggere: større land, kokker, og tiden når spilleren har vært borte.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

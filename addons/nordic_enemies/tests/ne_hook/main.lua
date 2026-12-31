@@ -5,7 +5,7 @@ tnx.on("tick", function()
   if done then return end
   local p = tnx.players.list()[1]
   if not p then return end
-  for _, s in ipairs(tnx.structures.find(p.x, p.z, 3000, { mod = "nordic_ruins", limit = 256 })) do
+  for _, s in ipairs(tnx.structures.find(p.x, p.z, 500, { mod = "nordic_ruins", limit = 256 })) do
     if KINDS[s.id:match(":(%a+)_") or ""] then
       for _, m in ipairs(s.markers or {}) do
         if m.type == "lair" and (math.floor(m.x) * 31 + math.floor(m.z) * 17) % 5 < 2 then

@@ -47,7 +47,21 @@ static const char *DRIVER = R"(
 	tnx.register_grid_node({ block = "drv:spent", resource = "tnx:items", role = "source", rate = 2, item = "nordic_nuclear:spent_fuel_rod" })
 	tnx.register_block({ id = "drv:box", shape = "cube" })
 	tnx.register_grid_node({ block = "drv:box", resource = "tnx:items", role = "storage", rate = 8, capacity = 100 })
-	loop, taken = false, 0
+	loop, taken, boiler = false, 0, nil
+	-- a pipe through these corners, block by block
+	function pipe(id, corners)
+		local p = corners[1]
+		local x, y, z = p[1], p[2], p[3]
+		tnx.world.set_block(x, y, z, id)
+		for i = 2, #corners do
+			local q = corners[i]
+			while x ~= q[1] or y ~= q[2] or z ~= q[3] do
+				local function to(a, b) return a < b and a + 1 or a > b and a - 1 or a end
+				x, y, z = to(x, q[1]), to(y, q[2]), to(z, q[3])
+				tnx.world.set_block(x, y, z, id)
+			end
+		end
+	end
 	C = { x = 0, y = 77, z = 5 }
 	STATE = "nordic_nuclear:reactor"
 	function state() return tnx.components.get_block(C, STATE) end
@@ -60,9 +74,10 @@ static const char *DRIVER = R"(
 	tnx.on("world_started", function() tnx.timers.every(1, "loop") end)
 	tnx.on("timer", function(e)
 		if e.name ~= "loop" or not loop then return end
-		local n = tnx.machines.extract(C, "tnx:steam", 1000)
+		local at = boiler or C
+		local n = tnx.machines.extract(at, "tnx:steam", 1000)
 		taken = taken + n
-		tnx.machines.insert(C, "tnx:water", n / 100)
+		tnx.machines.insert(at, "tnx:water", n / 100)
 	end)
 	tnx.on("command", function(e)
 		if e.name ~= "run" then return end
@@ -84,6 +99,7 @@ struct Rig {
 	std::map<std::string, int> bag;
 	std::string held;
 	int held_count = 0;
+	std::string opened; // the window the player has open, as it was last drawn
 	double health = 20, hurt = 0;
 	int clicks = 0;
 
@@ -195,6 +211,7 @@ struct Rig {
 			while (pool->queued() || pool->running()) std::this_thread::sleep_for(std::chrono::microseconds(50));
 			for (const ModAction &a : mm.take_actions()) {
 				if (has(to_json(a.args), "pool_0_72_0")) lamps.insert(to_json(a.args));
+				if (a.key == "ui_open") opened = to_json(a.args);
 				if (a.key == "player_damage") hurt += a.args.get_number("amount");
 				if (has(a.key, "nordic_nuclear.")) texts += a.key + " ";
 				if (to_json(a.args).find("nordic_nuclear:geiger") != std::string::npos) clicks++;
@@ -242,10 +259,10 @@ struct Rig {
 		mm.dispatch("ui_action", e);
 	}
 	// The texts of the window that is open now; each of them is in both language files.
-	std::string window() {
+	std::string window(int x = 0, int y = 77, int z = 5) {
 		static const std::string nb = slurp(ROOT + "/addons/nordic_nuclear/src/lang/nb.json"), en = slurp(ROOT + "/addons/nordic_nuclear/src/lang/en.json");
 		mm.take_actions();
-		use(0, 77, 5);
+		use(x, y, z);
 		std::string shown;
 		const std::function<void(const ModValue &)> keys = [&](const ModValue &v) {
 			for (const ModValue &x : v.items()) keys(x);
@@ -263,8 +280,8 @@ struct Rig {
 		return shown;
 	}
 	// The control at (0, 77, 5), the player south of it, a 5 x 3 x 5 inside to the north with the ready-made core.
-	void build(int x = 5, int y = 3, int z = 5) {
-		put(0, 77, 5, N + "reactor_control");
+	void build(int x = 5, int y = 3, int z = 5, const std::string &control = "reactor_control") {
+		put(0, 77, 5, N + control);
 		step(3);
 		CHECK(has(window(), "unformed"));
 		ModValue v = ModValue::map();
@@ -694,11 +711,110 @@ static void test_dose() {
 	CHECK_MSG(r.clicks > 2, std::to_string(r.clicks));
 }
 
+static void test_enrich() {
+	std::printf("sentrifuge\n");
+	Rig r;
+	r.pz = 4.5;
+	r.run("tnx.world.set_block(0, 77, 0, 'nordic_nuclear:centrifuge')");
+	r.step(5);
+	const auto has_n = [&](const std::string &item) { return r.number("tnx.machines.info(0, 77, 0).buffers['" + item + "'].amount"); };
+	r.run("tnx.machines.insert(0, 77, 0, 'nordic_ores:uranium_ingot', 10)");
+	r.seconds(70);
+	CHECK_MSG(has_n(N + "enriched_uranium") == 0 && has(r.window(0, 77, 0), "no_power"), r.run("local i = tnx.machines.info(0, 77, 0) return i.state .. ' ' .. tostring(i.reason) .. ' ' .. tostring(tnx.grid.info(0, 77, 0).supply)") + r.window(0, 77, 0));
+	r.put(1, 77, 0, "drv:power");
+	r.seconds(5);
+	CHECK_MSG(has(r.opened, "centrifuge.working"), r.opened);
+	r.seconds(125);
+	CHECK_MSG(has_n(N + "enriched_uranium") == 2, std::to_string(has_n(N + "enriched_uranium")));
+	CHECK_MSG(has(r.opened, "centrifuge.empty"), r.opened);
+}
+
+// The water reactor with a steam generator 20 blocks away, joined with real pipes. `loop` is the turbine.
+static void water_plant(Rig &r) {
+	r.build(5, 3, 5, "water_reactor_control");
+	const std::string cold = r.window();
+	CHECK_MSG(has(cold, "cold") && !has(cold, "no_") && !has(cold, "few_rods"), cold);
+	r.px = 20.5;
+	r.put(20, 77, 5, N + "steam_generator");
+	r.step(3);
+	CHECK(has(r.window(20, 77, 5), "unformed"));
+	ModValue v = ModValue::map();
+	v.set("core", ModValue::boolean(true));
+	r.press("build", v);
+	r.step(30);
+	const std::string made = r.window(20, 77, 5);
+	CHECK_MSG(has(made, "no_water") && !has(made, "no_water_port") && !has(made, "no_steam_port") && !has(made, "no_hot") && !has(made, "no_return") && !has(made, "no_tubes") && !has(made, "unformed"), made);
+	r.px = 0.5;
+	CHECK_MSG(r.at(-1, 80, 1) == N + "hot_port" && r.at(1, 80, 3) == N + "return_port", r.at(-1, 80, 1) + " " + r.at(1, 80, 3));
+	r.run("local p = 'nordic_logistics:fluid_pipe' "
+		  "pipe(p, { { -1, 81, 1 }, { -1, 84, 1 }, { -1, 84, 6 }, { 17, 84, 6 }, { 17, 77, 6 }, { 19, 77, 6 } }) "
+		  "pipe(p, { { 19, 79, 6 }, { 19, 86, 6 }, { 1, 86, 6 }, { 1, 86, 3 }, { 1, 81, 3 } }) "
+		  "boiler = { x = 20, y = 77, z = 5 } tnx.machines.insert(boiler, 'tnx:water', 2) "
+		  "tnx.machines.insert(C, 'nordic_nuclear:enriched_fuel_rod', 100) tnx.machines.insert(C, 'tnx:water', 100)");
+	r.step(12);
+	r.run("tnx.machines.insert(C, 'nordic_nuclear:enriched_fuel_rod', 100) tnx.machines.insert(C, 'tnx:water', 100)");
+	r.power_pumps(true);
+	r.run("loop = true change('rods', 0)");
+	r.seconds(600);
+}
+static double worst(Rig &r, int seconds) { // the highest temperature on the way
+	double most = 0;
+	for (int i = 0; i < seconds; i += 5) r.seconds(5), most = std::max(most, r.state("temperature"));
+	return most;
+}
+
+static void test_water() {
+	std::printf("vannreaktor med dampgenerator\n");
+	Rig r;
+	water_plant(r);
+	const double rods = r.number("amount('nordic_nuclear:enriched_fuel_rod')");
+	r.run("taken = 0");
+	r.seconds(100);
+	const double heat = r.state("heat"), steam = r.number("taken") / 100 * 5e5;
+	std::printf("  %.0f staver, full kraft: %.0f kW, %.0f grader, damp for %.0f kW\n", rods, heat / 1000, r.state("temperature"), steam / 1000);
+	CHECK(rods == 30 && heat > 2.8e6 && r.state("temperature") > 230 && r.state("temperature") < 340);
+	CHECK_MSG(std::fabs(steam - heat) < heat * .1, "varmen blir damp");
+	CHECK_MSG(r.number("amount('tnx:water') + amount('nordic_nuclear:hot_water')") > 20, "trykkvannet går i ring");
+	r.px = 20.5;
+	CHECK(has(r.window(20, 77, 5), "working"));
+	r.px = 0.5;
+	const std::string runs = r.window();
+	CHECK_MSG(has(runs, "running") && has(runs, "hot "), runs);
+	r.run("loop = false"); // the turbine stops and nobody does anything
+	const double stopped = worst(r, 1200);
+	std::printf("  turbinen stopper: høyest %.0f grader, varme etterpå %.0f kW\n", stopped, r.state("heat") / 1000);
+	CHECK(stopped > 320 && stopped < 600 && r.state("heat") < heat * .05);
+	r.run("loop = true");
+	r.seconds(400);
+	CHECK_MSG(r.state("heat") > heat * .9, "kommer i gang igjen av seg selv");
+	r.power_pumps(false);
+	const double dead = worst(r, 1200);
+	std::printf("  uten pumper: høyest %.0f grader, varme etterpå %.0f kW\n", dead, r.state("heat") / 1000);
+	CHECK(dead < 600 && r.state("heat") < heat * .2);
+	r.run("change('burned', 6e9 - 1)");
+	r.seconds(3);
+	CHECK(r.number("amount('nordic_nuclear:spent_fuel_rod')") == 1);
+
+	std::printf("  tomt for vann midt i full kraft, den største kjernen\n");
+	Rig s;
+	s.build(7, 6, 7, "water_reactor_control");
+	for (int i = 0; i < 2; i++) s.run("tnx.machines.insert(C, 'nordic_nuclear:enriched_fuel_rod', 400) tnx.machines.insert(C, 'tnx:water', 200)"), s.step(12);
+	s.power_pumps(true);
+	s.run("change('rods', 0) tnx.on('timer', function(e) if e.name == 'loop' and not dry then local n = tnx.machines.extract(C, 'nordic_nuclear:hot_water', 10) tnx.machines.insert(C, 'nordic_nuclear:cooled_water', n) end end)");
+	s.seconds(600);
+	std::printf("  %.0f kW, %.0f grader\n", s.state("heat") / 1000, s.state("temperature"));
+	CHECK(s.state("heat") > 1e7);
+	s.run("dry = true tnx.machines.extract(C, 'tnx:water', 200) tnx.machines.extract(C, 'nordic_nuclear:hot_water', 200)");
+	const double empty = worst(s, 1500);
+	std::printf("  høyest %.0f grader\n", empty);
+	CHECK_MSG(empty < 1200 && s.number("(count('corium'))") == 0, "smelter ikke av seg selv");
+}
+
 int main(int argc, char **argv) {
 	CORE = argv[1], ROOT = argv[2];
-	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes, test_hand, test_own_power, test_waste };
+	void (*tests[])() = { test_run, test_melt, test_options, test_hall, test_dose, test_pipes, test_hand, test_own_power, test_waste, test_enrich, test_water };
 	const int part = argc > 3 ? std::atoi(argv[3]) : 0;
-	for (int i = 0; i < 9; i++)
+	for (int i = 0; i < 11; i++)
 		if (!part || part == i + 1) tests[i]();
 	std::printf(failures ? "%d feil\n" : "alt i orden\n", failures);
 	return failures ? 1 : 0;

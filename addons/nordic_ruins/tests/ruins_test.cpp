@@ -26,6 +26,8 @@ int main(int argc, char **argv) {
 	m.folder = "nordic_ruins";
 	for (const auto &e : std::filesystem::recursive_directory_iterator(dir))
 		if (e.is_regular_file()) m.files.push_back({ e.path().string().substr(dir.size()), slurp(e.path().string()) });
+	for (ModFile &f : m.files)
+		if (f.path == "main.lua") f.data = "require(\"surface\")"; // the places under the ground have depths_test
 	// Every base block the buildings name (slabs, stairs and turned blocks are made by the game; here they are stubs).
 	const std::string text = slurp(dir + "ruins.lua");
 	std::set<std::string> ids;

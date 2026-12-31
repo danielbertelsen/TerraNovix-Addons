@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "nx_dump",
+  "name": "Recipe dump hook",
+  "version": "0.0.1",
+  "description": "Only for tools/oppskrifter: logs every item, block, recipe, mob and loot table as JSON. Not shipped.",
+  "api": "1.213",
+  "category": "gameplay",
+  "runtime": "lua",
+  "main": "main.lua",
+  "depends": ["base"],
+  "optional_depends": ["nordic_recipes"]
+}

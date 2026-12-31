@@ -145,9 +145,21 @@ func _start() -> void:
 	var texts := _texts()
 	check("evnene står der %s" % str(texts), texts.has("Styrke: 8") and texts.has("Kløkt: 2"))
 	var before: Vector3 = _body("Innbygger 4").body.pos
+	var gone := [0]
+	var jump := [0.0]
+	var last := [before]
+	var watch := func() -> void:
+		var m = _body("Innbygger 4")
+		if m == null:
+			gone[0] += 1
+			return
+		jump[0] = maxf(jump[0], m.body.pos.distance_to(last[0]))
+		last[0] = m.body.pos
+	process_frame.connect(watch)
 	_window()._row_pressed("cook", P + "citizen", "trade")
 	check("innbygger 4 er kokk nå", await _until(func() -> bool: return _has("Innbygger 4", "cook"), 20.0))
-	print("  figuren flyttet seg %.1f blokker" % _body("Innbygger 4").body.pos.distance_to(before))
+	check("figuren ble aldri borte (%d bilder) og hoppet ikke (%.2f blokker)" % [gone[0], jump[0]], gone[0] <= 1 and jump[0] < 0.4)
+	process_frame.disconnect(watch)
 	check("den gamle kokken er uten arbeid", await _until(func() -> bool: return _has("Innbygger 3", ""), 20.0))
 	_window()._answer(P + "citizen", "auto")
 	check("kolonien velger selv igjen, og tar den beste", await _until(func() -> bool: return _has("Innbygger 3", "cook"), 20.0))

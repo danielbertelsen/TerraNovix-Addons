@@ -1,0 +1,6 @@
+{
+  "categories": [
+    { "id": "nordic_rails:carts", "icon": "nordic_rails:rail", "order": 40 },
+    { "id": "nordic_rails:trains", "icon": "nordic_rails:frame_11", "order": 41 }
+  ]
+}

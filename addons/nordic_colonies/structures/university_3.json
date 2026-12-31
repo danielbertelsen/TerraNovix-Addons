@@ -26,7 +26,8 @@
         "U": "nordic_building_blocks:slate_tiles_stair_s",
         "V": "nordic_villages:hanging_lantern",
         "W": "base:birch_planks_stair",
-        "X": "nordic_building_blocks:slate_tiles_stair"
+        "X": "nordic_building_blocks:slate_tiles_stair",
+        "Y": "base:spruce_log"
       },
       "layers": [
         [
@@ -95,10 +96,10 @@
           " A.........A ",
           " A.........A ",
           " A.........A ",
-          " A....V....A ",
+          " A..V...V..A ",
           " A.........A ",
           " A.........A ",
-          " A....V....A ",
+          " A..V...V..A ",
           " A.........A ",
           " EAAAAAAAAAE ",
           "WXXXXXXXXXXXW",
@@ -110,10 +111,10 @@
           " A.........A ",
           " A.........A ",
           " A.........A ",
+          " AYYYYYYYYYA ",
           " A.........A ",
           " A.........A ",
-          " A.........A ",
-          " A.........A ",
+          " AYYYYYYYYYA ",
           " A.........A ",
           "WXXXXXXXXXXXW",
           "             ",

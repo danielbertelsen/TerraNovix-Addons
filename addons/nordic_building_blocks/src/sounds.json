@@ -1,0 +1,12 @@
+{
+  "sounds": {
+    "nordic_building_blocks:creak": {
+      "file": "creak.ogg",
+      "volume": 0.6,
+      "pitch": [
+        0.9,
+        1.1
+      ]
+    }
+  }
+}

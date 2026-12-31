@@ -7,8 +7,6 @@ local S = {}
 local SOAK = 3
 local SUNK = 1200              -- kg per blokk når ripa har vært under vann: treverket trekker vann, og båten går til bunns
 local KEEL, KEEL_ACROSS = { x = 0.3, y = 1, z = 3 }, { x = 3, y = 1, z = 0.3 } -- den andre når baugen er langs z
--- Kjernen tar en kanalvegg ved siden av en båt på skrå for grunn under den, og bremset den til den sto. Motor og årer virker ikke på land uansett.
-local SLIP = { x = 0.02, z = 0.02 }
 local SCRAP = 0.2              -- sekunder til blokkene som ble satt til luft, er borte
 
 local setups = {}              -- subgrid-id -> { x, y, z, yaw } mens båten settes ut, eller true mens den tas bort
@@ -63,7 +61,7 @@ end
 -- Gjør båten til en kropp, eller gir den ny vekt. Strømmen i ei elv tar den med seg når den ikke er fortøyd.
 local function body(id, mass)
   local own = S.own[id]
-  return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, friction = SLIP, mass = mass, current = not S.moored(id) })
+  return tnx.subgrids.body(id, { drag = own and own.heading % 180 ~= 0 and KEEL_ACROSS or KEEL, angular_drag = 2, mass = mass, current = not S.moored(id) })
 end
 
 -- Er blokkene i begge ender av båten lastet? Når verdenen åpnes, kommer de litt etter addonen.
@@ -203,6 +201,7 @@ end
 local function bail(player, g)
   if (tnx.subgrids.pump(g.id, -1).moved or 0) == 0 then return say(player, "bail.dry") end
   S.soak(g.id)
+  tnx.play_sound(M .. "bail", g.x, g.y + 1, g.z)
   say(player, "bail.left", { water = string.format("%.1f", tnx.subgrids.get(g.id).water) })
 end
 

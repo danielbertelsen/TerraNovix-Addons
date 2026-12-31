@@ -1,5 +1,15 @@
 # Nordic Nuclear: endringer
 
+## 0.4.1 (punkt 780)
+- Lyd: sentrifugen, dampgeneratoren, summing fra en reaktor i drift, alarm ved nødstopp, lekkasje og nedsmelting, og hvesing når ventilen slipper damp.
+
+## 0.4.0 (punkt 856)
+- **Vannreaktor:** en tryggere reaktor uten grafitt, med eget styringspanel. Blir den for varm eller mangler vann, avtar reaksjonen av seg selv. Ettervarmen må fortsatt kjøles bort, og nødstoppen er fortsatt din. En kjerne på 5 × 3 × 5 gir rundt 3 MW, nok til dampturbinen på 1 MW.
+- **Dampgenerator** i valgfri størrelse med rørbunter inni (125 kW hver). Vannet fra kjernen går i en lukket krets og blandes aldri med dampen. Ett varmtvannsrør holder til den største reaktoren.
+- **Sentrifuge:** 4 uranbarrer blir 1 anriket uran på ett minutt (230 V, 3 kW). To av dem blir en anriket brenselsstav på 6 GJ, tre ganger så mye som en vanlig.
+- Side i guideboka. Åtte nye teksturer er plassholdere.
+- Tester: del 10 (sentrifuge) og del 11 (vannreaktor med dampgenerator og ekte rør, turbin som stopper, pumper uten strøm, tom for vann).
+
 ## 0.3.0 (punkt 752)
 - **Kjølebasseng:** brukte staver kjøles i **brenselsstativer** med minst to blokker vann over. Bassenget graver spilleren selv. Fem minutter per stav, plass til 16 i hvert stativ, og stavene lyser blått gjennom vannet mens det kjøler. Hver blokk vann stopper 60 % av strålingen, og et tørt stativ kjøler ingenting.
 - **Avfallsbeholder** for 64 avkjølte staver. Der stråler de ikke.

@@ -46,6 +46,7 @@ base.define({
         { id = P .. "make_asphalt", time = 10, inputs = { [HEAVY] = 1, [GRAVEL] = 16 }, outputs = { [ASPHALT] = 16 } },
     },
     status = status,
+    fx = { working = { sound = P .. "chemical_plant", range = 32 } },
 })
 
 tnx.on("before_machine_remove", function(e)

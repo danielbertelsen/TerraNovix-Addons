@@ -120,8 +120,20 @@ function B.new(kind, x, y, z, rot)
   return b
 end
 
+-- The cell one stands in on the ground at x, z, looked for a few blocks up and down from y, or nil.
+-- shortcut: plants and trees are known by their names, until an addon can ask the game whether a block is solid.
+local PLANTS = { "air", "water", "tall_grass", "flower", "fern", "bush", "leaves", "log", "needle", "mushroom", "reed" }
+local function ground(x, y, z)
+  for h = y + 4, y - 4, -1 do
+    local b, open = tnx.world.get_block(x, h - 1, z) or "air", false
+    for _, name in ipairs(PLANTS) do open = open or b:find(name, 1, true) ~= nil end
+    if not open then return h < y + 4 and h or nil end -- nil: still inside the hill
+  end
+end
+
 -- The next piece of a wall after `b`, which was set going the way `dx`, `dz`: where its anchor is, and the way it goes. A corner
 -- comes from one of its arms (to the left and to the front in its file) and goes on along the other.
+-- It stands on the ground there, so the wall goes up and down with the land.
 function B.after(b, dx, dz)
   if b.kind == "wall_corner" then
     local arms = {}
@@ -132,7 +144,8 @@ function B.after(b, dx, dz)
     local out = arms[1][1] == -dx and arms[1][2] == -dz and arms[2] or arms[2][1] == -dx and arms[2][2] == -dz and arms[1]
     if out then dx, dz = out[1], out[2] end
   end
-  return { x = b.x + dx * B.PIECE, y = b.y, z = b.z + dz * B.PIECE, dx = dx, dz = dz }
+  local x, z = b.x + dx * B.PIECE, b.z + dz * B.PIECE
+  return { x = x, y = ground(x, b.y, z) or b.y, z = z, dx = dx, dz = dz }
 end
 
 -- Why the building cannot stand there (the key of a text), or nil.

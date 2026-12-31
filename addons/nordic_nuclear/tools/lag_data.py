@@ -28,6 +28,7 @@ def hot(light, emissive, color):
 # id: (bokmål, engelsk, farge, merke, ingredienser, antall, ekstra felt)
 BLOCKS = {
     "reactor_control": ("Reaktorstyring", "Reactor control", DARK, "screen", [(WALL, 2), (M + "circuit_board_t3", 1), (M + "display_panel", 1), (M + "pressure_gauge", 1)], 1, {**MOD, **SHIELD}),
+    "water_reactor_control": ("Styring til vannreaktor", "Water reactor control", (30, 52, 78), "screen", [(WALL, 2), (M + "circuit_board_t3", 1), (M + "display_panel", 1), (M + "sensor", 2)], 1, {**MOD, **SHIELD}),
     "reactor_wall": ("Reaktorvegg", "Reactor wall", SHELL, "frame", [(M + "plate_steel", 2), (O + "lead_ingot", 2), ("#base:building_stone", 2)], 8, SHIELD),
     "reactor_wall_hot1": ("Reaktorvegg, varm", "Reactor wall, hot", (116, 40, 30), "frame", None, 1, hot(4, 1, "#a02010")),
     "reactor_wall_hot2": ("Reaktorvegg, rødglødende", "Reactor wall, red-hot", (206, 44, 18), "frame", None, 1, hot(10, 2, "#ff3a18")),
@@ -35,6 +36,8 @@ BLOCKS = {
     "reactor_glass": ("Blyglass", "Lead glass", (196, 206, 150), "glass", [(M + "reinforced_glass", 1), (O + "lead_ingot", 1)], 2, {**SHIELD, "transparent": "blend", "sound": "glass"}),
     "steam_port": ("Dampluke til reaktor", "Reactor steam port", (212, 214, 216), "port", [(WALL, 1), (M + "valve", 1), (M + "pipe_segment", 1)], 1, SHIELD),
     "water_port": ("Vannluke til reaktor", "Reactor water port", (58, 116, 190), "port", [(WALL, 1), (M + "valve", 1), (M + "seal", 1)], 1, {**MOD, **SHIELD}),
+    "hot_port": ("Varmtvannsluke", "Hot water port", (196, 74, 52), "port", [(WALL, 1), (M + "valve", 1), (M + "seal", 2)], 1, SHIELD),
+    "return_port": ("Returvannsluke", "Return water port", (92, 150, 214), "port", [(WALL, 1), (M + "valve", 1), (M + "seal", 1), (M + "pipe_segment", 1)], 1, SHIELD),
     "fuel_port": ("Brenselsluke", "Fuel port", (196, 164, 40), "port", [(WALL, 1), (M + "plate_steel", 2), (O + "lead_ingot", 2)], 1, {**MOD, **SHIELD}),
     "coolant_pump": ("Kjølepumpe", "Coolant pump", (64, 104, 128), "pump", [(WALL, 1), (M + "pump_impeller", 2), (M + "electric_motor_medium", 1)], 1, SHIELD),
     "scram_button": ("Nødstopp", "Scram button", (206, 170, 40), "button", [(WALL, 1), (M + "circuit_board_t1", 1)], 1, {**MOD, **SHIELD}),
@@ -44,6 +47,9 @@ BLOCKS = {
     "graphite_moderator": ("Grafittsøyle", "Graphite moderator", (52, 52, 56), "bricks", [(O + "graphite", 4)], 1, CORE),
     "control_rod": ("Styrestav", "Control rod", (126, 130, 140), "rod", [(M + "rod_steel", 2), (O + "lead_ingot", 1), (M + "gear_steel", 1)], 1, CORE),
     "water_channel": ("Vannkanal", "Water channel", (70, 130, 170), "pipe", [(M + "pipe_segment", 4)], 1, CORE),
+    "steam_generator": ("Dampgenerator", "Steam generator", (86, 96, 104), "gauge", [(WALL, 1), (M + "pressure_gauge", 1), (M + "valve", 2)], 1, {**MOD, **SHIELD}),
+    "tube_bundle": ("Rørbunt", "Tube bundle", (176, 120, 78), "pipe", [(M + "pipe_segment", 4), (M + "plate_steel", 1)], 2, CORE),
+    "centrifuge": ("Sentrifuge", "Centrifuge", (140, 150, 160), "drum", [(M + "electric_motor_medium", 1), (M + "rod_steel", 2), (M + "plate_steel", 4), (M + "circuit_board_t1", 1)], 1, MOD),
     "fuel_rack": ("Brenselsstativ", "Fuel rack", (66, 92, 116), "rack", [(M + "rod_steel", 4), (M + "plate_steel", 2), (O + "lead_ingot", 1)], 1, {**MOD, "shield": 0}),
     "waste_cask": ("Avfallsbeholder", "Waste cask", (120, 122, 112), "cask", [(O + "lead_ingot", 12), (M + "plate_steel", 4), ("#base:building_stone", 4)], 1, {**MOD, **SHIELD}),
     # Molten fuel: it stays there and radiates until somebody in a suit digs it out.
@@ -52,6 +58,8 @@ BLOCKS = {
 SUIT = {"stack": 1}
 ITEMS = {
     "fuel_rod": ("Brenselsstav", "Fuel rod", (96, 140, 84), "rod", [(O + "uranium_ingot", 4), (M + "pipe_segment", 1)], 1, {"stack": 16}),
+    "enriched_uranium": ("Anriket uran", "Enriched uranium", (128, 196, 84), "box", None, 1, {"stack": 64}),
+    "enriched_fuel_rod": ("Anriket brenselsstav", "Enriched fuel rod", (124, 200, 92), "rod", [(P + "enriched_uranium", 2), (M + "pipe_segment", 1)], 1, {"stack": 16}),
     "spent_fuel_rod": ("Brukt brenselsstav", "Spent fuel rod", (92, 78, 60), "rod", None, 1, {"stack": 16}),
     "cooled_fuel_rod": ("Avkjølt brenselsstav", "Cooled fuel rod", (74, 82, 92), "rod", None, 1, {"stack": 16}),
     "geiger_counter": ("Geigerteller", "Geiger counter", (206, 176, 52), "box", [(M + "circuit_board_t1", 1), (M + "sensor", 1), (M + "plate_iron", 2)], 1, {"stack": 1}),
@@ -63,13 +71,14 @@ ITEMS = {
     "suit_boots": ("Vernestøvler", "Hazard boots", (60, 58, 52), "box", [(O + "lead_ingot", 1), ("base:leather", 2)], 1, {**SUIT, "equip": "feet", "worn": {"color": "#3c3a34", "parts": ["leg_r", "leg_l"]}}),
 }
 
-R, D, W = "nordic_nuclear.reactor.", "nordic_nuclear.dose.", "nordic_nuclear.waste."
+R, D, W, C = "nordic_nuclear.reactor.", "nordic_nuclear.dose.", "nordic_nuclear.waste.", "nordic_nuclear.centrifuge."
 TEXT = {
     R + "unformed": ("Ikke bygd ferdig. Velg størrelsen på innsiden.", "Not built yet. Choose the size of the inside."),
     R + "size_x": ("Bredde", "Width"),
     R + "size_y": ("Høyde", "Height"),
     R + "size_z": ("Dybde", "Depth"),
     R + "core": ("Ta med en ferdig kjerne", "Include a ready-made core"),
+    R + "tubes": ("Ta med rørbunter", "Include tube bundles"),
     R + "show": ("Vis byggehjelp", "Show build guide"),
     R + "build": ("Bygg", "Build"),
     R + "plan": ("Mangler {missing} blokker, {wrong} i veien.", "{missing} blocks missing, {wrong} in the way."),
@@ -83,6 +92,7 @@ TEXT = {
     R + "cooling": ("Kjøling: {kw} kW, {pumps} av {all} pumper har strøm", "Cooling: {kw} kW, {pumps} of {all} pumps have power"),
     R + "water": ("Vann: {n} av {max} m³", "Water: {n} of {max} m³"),
     R + "steam": ("Damp: {n} av {max} m³", "Steam: {n} of {max} m³"),
+    R + "hot": ("Varmt trykkvann: {n} av {max} m³", "Hot pressurised water: {n} of {max} m³"),
     R + "fuel": ("Brenselsstaver: {n} av {max}, brukte: {spent}", "Fuel rods: {n} of {max}, spent: {spent}"),
     R + "burn": ("Neste stav er brukt opp om {hours} timer", "The next rod is used up in {hours} hours"),
     R + "position": ("Styrestavene står {n} % nede", "The control rods are {n} % down"),
@@ -99,6 +109,8 @@ TEXT = {
     R + "few_rods": ("For få styrestaver: de holder bare {percent} % av kjernen.", "Too few control rods: they hold only {percent} % of the core."),
     R + "no_core": ("Ingen brenselssøyler. Bygg kjernen inni.", "No fuel columns. Build the core inside."),
     R + "no_steam_port": ("Mangler dampluke i veggen", "No steam port in the wall"),
+    R + "no_hot_port": ("Mangler varmtvannsluke i veggen", "No hot water port in the wall"),
+    R + "no_return_port": ("Mangler returvannsluke i veggen", "No return water port in the wall"),
     R + "no_water_port": ("Mangler vannluke i veggen", "No water port in the wall"),
     R + "no_fuel_port": ("Mangler brenselsluke i veggen", "No fuel port in the wall"),
     R + "no_relief_valve": ("Ingen avblåsingsventil: stopper turbinen, blir det ikke kjølt", "No relief valve: if the turbine stops, nothing cools it"),
@@ -107,10 +119,23 @@ TEXT = {
     R + "not_built": ("Reaktoren er ikke bygd ferdig.", "The reactor is not built yet."),
     R + "full": ("Fullt.", "Full."),
     R + "need_fuel": ("Hold en brenselsstav for å fylle.", "Hold a fuel rod to load it."),
+    R + "need_enriched": ("Hold en anriket brenselsstav. Vannreaktoren går ikke på vanlige staver.", "Hold an enriched fuel rod. The water reactor does not run on ordinary rods."),
+    R + "boil.working": ("Lager damp", "Making steam"),
+    R + "boil.no_heat": ("Venter på varmt trykkvann fra reaktoren", "Waiting for hot pressurised water from the reactor"),
+    R + "boil.no_water": ("Mangler vann fra turbinen. Fyll litt i vannluka.", "No water from the turbine. Put some in the water port."),
+    R + "boil.full": ("Fullt: dampen eller returvannet kommer ikke ut.", "Full: the steam or the return water cannot get out."),
+    R + "boil.no_tubes": ("Ingen rørbunter inni", "No tube bundles inside"),
+    R + "boil.size": ("Rørbunter: {tubes}, tar opptil {kw} kW", "Tube bundles: {tubes}, take up to {kw} kW"),
     R + "need_water": ("Hold en bøtte med vann, eller koble til et rør.", "Hold a bucket of water, or connect a pipe."),
     R + "pressed": ("Nødstopp! Alle stavene går ned.", "Scram! All the rods go down."),
     R + "melted": ("Reaktoren har smeltet. Hold avstand og bruk drakt.", "The reactor has melted down. Keep away and wear a suit."),
     R + "leak": ("Skallet lekker stråling!", "The shell is leaking radiation!"),
+    C + "working": ("Anriker: {n} uranbarrer blir 1 anriket uran på {seconds} sekunder", "Enriching: {n} uranium ingots become 1 enriched uranium in {seconds} seconds"),
+    C + "empty": ("Klar. Trenger {n} uranbarrer om gangen.", "Ready. Needs {n} uranium ingots at a time."),
+    C + "no_power": ("Mangler strøm: 230 V, 3 kW", "No power: 230 V, 3 kW"),
+    C + "full": ("Fullt: ta ut det anrikede uranet.", "Full: take out the enriched uranium."),
+    C + "uranium": ("Uranbarrer", "Uranium ingots"),
+    C + "enriched": ("Anriket uran", "Enriched uranium"),
     W + "rack.dry": ("For tørt: stativet trenger {n} blokker vann over seg.", "Too dry: the rack needs {n} blocks of water above it."),
     W + "rack.cooling": ("Kjøler én stav om gangen, {minutes} minutter hver.", "Cooling one rod at a time, {minutes} minutes each."),
     W + "rack.full": ("Fullt: ta ut de avkjølte stavene.", "Full: take out the cooled rods."),
@@ -134,6 +159,8 @@ TEXT = {
     "nordic_nuclear.io.scram": ("Nødstopp", "Scram"),
     "nordic_nuclear.io.vent": ("Avblåsing", "Relief valve"),
     "itemcat.nordic_nuclear.nuclear": ("Kjernekraft", "Nuclear power"),
+    "fluid.nordic_nuclear.hot_water": ("Varmt trykkvann", "Hot pressurised water"),
+    "fluid.nordic_nuclear.cooled_water": ("Returvann", "Return water"),
     "fluid.nordic_nuclear.fallout": ("Radioaktiv gass", "Radioactive gas"),
     "setting.meltdown.label": ("Nedsmelting", "Meltdown"),
     "setting.meltdown.description": ("Hva som skjer når en reaktor blir for varm.", "What happens when a reactor gets too hot."),
@@ -200,6 +227,11 @@ def draw(name, color, mark, folder):
         for x in range(8, 56, 17):
             for y in range(8, 56, 17):
                 d.ellipse([x, y, x + 13, y + 13], fill=(18, 22, 28), outline=light, width=2)
+    elif mark == "drum":
+        for x, shade in ((8, dark), (16, color), (24, light), (32, light), (40, color), (48, dark)):
+            d.rectangle([x, 8, x + 8, 55], fill=shade)
+        for y in (8, 30, 52):
+            d.rectangle([6, y, 58, y + 3], fill=DARK)
     elif mark == "cask":
         for x in range(6, 60, 10):
             d.rectangle([x, 4, x + 4, 59], fill=light, outline=dark)

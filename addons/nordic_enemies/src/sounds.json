@@ -1,0 +1,196 @@
+{
+  "sounds": {
+    "nordic_enemies:viper_idle": {
+      "file": "viper_idle",
+      "volume": 0.25,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:viper_hurt": {
+      "file": "viper_hurt",
+      "volume": 0.4,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:lynx_idle": {
+      "file": "lynx_idle",
+      "volume": 0.4,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:lynx_hurt": {
+      "file": "lynx_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:draug_idle": {
+      "file": "draug_idle",
+      "volume": 0.45,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:draug_hurt": {
+      "file": "draug_hurt",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:barrow_dweller_idle": {
+      "file": "barrow_dweller_idle",
+      "volume": 0.45,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:barrow_dweller_hurt": {
+      "file": "barrow_dweller_hurt",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:nokken_idle": {
+      "file": "nokken_idle",
+      "volume": 0.4,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:nokken_hurt": {
+      "file": "nokken_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:robber_idle": {
+      "file": "robber_idle",
+      "volume": 0.3,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:robber_hurt": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:viper_die": {
+      "file": "viper_hurt",
+      "volume": 0.4,
+      "pitch": [
+        0.7,
+        0.75
+      ]
+    },
+    "nordic_enemies:lynx_die": {
+      "file": "lynx_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.7,
+        0.75
+      ]
+    },
+    "nordic_enemies:draug_die": {
+      "file": "draug_hurt",
+      "volume": 0.6,
+      "pitch": [
+        0.7,
+        0.75
+      ]
+    },
+    "nordic_enemies:barrow_dweller_die": {
+      "file": "barrow_dweller_hurt",
+      "volume": 0.6,
+      "pitch": [
+        0.7,
+        0.75
+      ]
+    },
+    "nordic_enemies:nokken_die": {
+      "file": "nokken_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.7,
+        0.75
+      ]
+    },
+    "nordic_enemies:robber_die": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    },
+    "nordic_enemies:archer_idle": {
+      "file": "robber_idle",
+      "volume": 0.3,
+      "pitch": [
+        1.05,
+        1.15
+      ]
+    },
+    "nordic_enemies:archer_hurt": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        1.05,
+        1.15
+      ]
+    },
+    "nordic_enemies:archer_die": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        1.05,
+        1.15
+      ]
+    },
+    "nordic_enemies:chief_idle": {
+      "file": "robber_idle",
+      "volume": 0.3,
+      "pitch": [
+        0.8,
+        0.85
+      ]
+    },
+    "nordic_enemies:chief_hurt": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.8,
+        0.85
+      ]
+    },
+    "nordic_enemies:chief_die": {
+      "file": "robber_hurt",
+      "volume": 0.55,
+      "pitch": [
+        0.8,
+        0.85
+      ]
+    }
+  }
+}

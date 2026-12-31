@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:14:49Z",
+  "generated": "2026-12-31T21:15:21Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -353,39 +353,10 @@
       ]
     },
     {
-      "id": "nordic_depths",
-      "name": "Nordic Depths",
-      "version": "0.1.2",
-      "description": "Places under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time from many rooms and looks. For worlds of the type base:regions.",
-      "api": "1.202",
-      "requires": [
-        "worldgen_places",
-        "loot_tables"
-      ],
-      "depends": [
-        "base"
-      ],
-      "optional_depends": [
-        "nordic_biomes",
-        "nordic_building_blocks"
-      ],
-      "permissions": [],
-      "size": 102743,
-      "url": "releases/nordic_depths/nordic_depths-0.1.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_depths-0.1.2/nordic_depths-0.1.2.zip",
-      "sha256": "228fc2f68ef5252e77d27caa7ddc76b54a3ba16bb256feb382abaaa0d04d00ab",
-      "validated_api": "1.277",
-      "versions": [
-        "0.1.0",
-        "0.1.1",
-        "0.1.2"
-      ]
-    },
-    {
       "id": "nordic_enemies",
       "name": "Nordic Enemies",
-      "version": "0.5.2",
-      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the sea, the nøkk in the lakes, a werewolf at full moon, the haugbonde in his grave (with Nordic Depths), and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
+      "version": "0.5.3",
+      "description": "More to fear in the north: wild boar, wolverine, lynx, musk ox and adder that go for you, robbers who roam at night and camp in ruins (with Nordic Ruins), forest and mountain trolls that turn to stone in daylight, the draug by the sea, the nøkk in the lakes, a werewolf at full moon, the haugbonde in his grave (with Nordic Ruins), and hordes in the night (off unless turned on). Robbers raid villages (with Nordic Villages). Trolls and the draug leave materials for better gear (with Nordic Smithing). Torches keep them away. Robbers and trolls can be turned off for each world.",
       "api": "1.213",
       "requires": [
         "mob_attack",
@@ -405,7 +376,6 @@
       "optional_depends": [
         "nordic_animals",
         "nordic_ruins",
-        "nordic_depths",
         "nordic_colonies"
       ],
       "permissions": [
@@ -416,10 +386,10 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 1221069,
-      "url": "releases/nordic_enemies/nordic_enemies-0.5.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.5.2/nordic_enemies-0.5.2.zip",
-      "sha256": "b68b8f3adbc7b8e1a309ab6d15d93626ef3f354c1c57f8ac1aa0eea0f2925a8b",
+      "size": 1221053,
+      "url": "releases/nordic_enemies/nordic_enemies-0.5.3.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.5.3/nordic_enemies-0.5.3.zip",
+      "sha256": "b1f734fa7f39d4326c74a43aff4ec4da2ee69b71f3706e6985e203c5bd6c31fb",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
@@ -428,7 +398,8 @@
         "0.4.0",
         "0.5.0",
         "0.5.1",
-        "0.5.2"
+        "0.5.2",
+        "0.5.3"
       ]
     },
     {
@@ -956,10 +927,11 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.3.0",
-      "description": "Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Uses blocks of the other Nordic addons when they are installed.",
-      "api": "1.198",
+      "version": "0.4.0",
+      "description": "Places to explore, over and under the ground. Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time (in worlds of the type base:regions). Uses blocks of the other Nordic addons when they are installed.",
+      "api": "1.202",
       "requires": [
+        "worldgen_places",
         "loot_tables"
       ],
       "depends": [
@@ -968,21 +940,21 @@
       "optional_depends": [
         "nordic_biomes",
         "nordic_building_blocks",
-        "nordic_depths",
         "nordic_farming",
         "nordic_ores",
         "nordic_smithing"
       ],
       "permissions": [],
-      "size": 55797,
-      "url": "releases/nordic_ruins/nordic_ruins-0.3.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.3.0/nordic_ruins-0.3.0.zip",
-      "sha256": "198d882aa606ec84547fe353311ba58d3a86c200a5f911cd7bbbac132b56c43e",
+      "size": 158613,
+      "url": "releases/nordic_ruins/nordic_ruins-0.4.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.0/nordic_ruins-0.4.0.zip",
+      "sha256": "2f1fdb2c92b6f6ed0ab8e7bd45ac0eeb4f2228f24e01918c26e5f08bac8f14f0",
       "validated_api": "1.277",
       "versions": [
         "0.1.0",
         "0.2.0",
-        "0.3.0"
+        "0.3.0",
+        "0.4.0"
       ]
     },
     {
@@ -1184,7 +1156,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade, and run inside when robbers raid the village (with Nordic Enemies). In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -1195,7 +1167,7 @@
         "nordic_animals",
         "nordic_biomes",
         "nordic_building_blocks",
-        "nordic_depths",
+        "nordic_ruins",
         "nordic_enemies",
         "nordic_farming",
         "nordic_logistics",
@@ -1209,10 +1181,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 128653,
-      "url": "releases/nordic_villages/nordic_villages-0.8.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.0/nordic_villages-0.8.0.zip",
-      "sha256": "232d9cd06ba2e018353827b27b4c3e78eb46a30c2f98fb8d374284ba7315a6ca",
+      "size": 128652,
+      "url": "releases/nordic_villages/nordic_villages-0.8.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.1/nordic_villages-0.8.1.zip",
+      "sha256": "e51c0642240632d433784f603dfdbad4b21820de9d6ca3ac116326de926b7a20",
       "validated_api": "1.277",
       "versions": [
         "0.1.7",
@@ -1228,7 +1200,8 @@
         "0.7.3",
         "0.7.4",
         "0.7.5",
-        "0.8.0"
+        "0.8.0",
+        "0.8.1"
       ]
     }
   ]

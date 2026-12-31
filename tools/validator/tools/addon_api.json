@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 279
+  "minor": 280
  },
  "functions": {
   "register_animation": {
@@ -3920,6 +3920,7 @@
   "nav_prefer",
   "nav_request",
   "night_vision",
+  "node_sound",
   "npc_build_options",
   "npc_doors",
   "npc_yaw",

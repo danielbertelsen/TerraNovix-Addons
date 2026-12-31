@@ -275,7 +275,7 @@ func _start() -> void:
 		player._use_held()
 		Input.action_release(action)
 		await _wait(0.6)
-		var tons := func() -> int: return main.addon_hud.element_text("nordic_trains:load").to_int()
+		var tons := func() -> int: return main.player_hud.addon_hud.element_text("nordic_trains:load").get_slice(" ", 0).to_int()
 		var empty: int = tons.call()
 		world.subgrid_set_block(car, Vector3i(6, 2, 1), world.find_block("base:chest"))
 		await _wait(0.5)

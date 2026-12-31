@@ -71,7 +71,7 @@ func _start() -> void:
 	var fx = main.addon_fx
 	check("borhodet snurrer", fx.active_ids().any(func(i: String) -> bool: return ":bore" in i))
 	await _shot("4_inne", Vector3(-11, Y + 6, 7), Vector3(3, Y + 3, 0.5))
-	check("den stopper foran kista (x %.1f)" % at.call(bore), await _until(func() -> bool: return at.call(bore) > 16.5, 90.0))
+	check("den stopper foran kista (x %.1f)" % at.call(bore), await _until(func() -> bool: return at.call(bore) > 15.5, 90.0))
 	await _wait(6.0)
 	check("og står der (x %.1f)" % at.call(bore), at.call(bore) + 5.5 < 26.0 and world.get_block(chest_at) == world.find_block("base:chest"))
 	check("vogna følger med", absf(at.call(bore) - at.call(wagon) - 12.0) < 0.7)

@@ -3,7 +3,7 @@
   "id": "nordic_rails",
   "name": "Nordic Rails",
   "version": "0.15.0",
-  "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps trains without a driver, and a tunnel borer.",
+  "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps, trains without a driver, and a tunnel borer.",
   "api": "1.271",
   "category": "technology",
   "runtime": "lua",

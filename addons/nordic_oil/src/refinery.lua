@@ -52,4 +52,5 @@ base.define({
     },
     recipes = { { id = P .. "distil", time = 20, inputs = { [OIL] = 10 }, outputs = { [DIESEL] = 4, [PETROL] = 3, [HEAVY] = 2 } } },
     step = step, status = status,
+    fx = { working = { sound = P .. "refinery", range = 32 } },
 })

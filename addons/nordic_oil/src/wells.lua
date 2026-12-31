@@ -235,6 +235,7 @@ for _, def in ipairs(WELLS) do
         drives = { { id = "shaft", kind = "shaft", rpm = 60, torque = def.torque, min_rpm = 20 } },
         recipes = { { id = P .. def.id .. "_stroke", time = def.time, outputs = { [STROKE] = 1 } } },
         step = step, status = status,
+        fx = { working = { sound = P .. (def.field and "drill" or "pumpjack"), range = 32 } },
     })
 end
 

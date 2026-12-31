@@ -68,7 +68,7 @@ tnx.on("block_used", function(e)
     if e.block ~= P .. "repair_bench" or (e.frame or 0) ~= 0 then return end
     local result = repair(e.player, e.item)
     if result == "repaired" then
-        tnx.play_sound("base:block_break_stone", e.x + 0.5, e.y + 0.5, e.z + 0.5, 0.5, 1.6)
+        tnx.play_sound("nordic_smithing:anvil", e.x + 0.5, e.y + 0.5, e.z + 0.5, 0.8, 1.0)
     end
     tnx.players.message(e.player, TEXT .. result)
 end)

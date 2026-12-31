@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T08:08:09Z",
+  "generated": "2026-12-31T08:08:44Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -687,8 +687,8 @@
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.8.1",
-      "description": "Water wheels, windmills, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
+      "version": "0.9.0",
+      "description": "Water wheels, windmills, a large wind turbine, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
       "api": "1.267",
       "requires": [
         "resource_grid",
@@ -745,10 +745,10 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 1751630,
-      "url": "releases/nordic_power/nordic_power-0.8.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.8.1/nordic_power-0.8.1.zip",
-      "sha256": "aca9c2d9def3af4c937050a3cf648f48bdb7bcf967f77de5bf2688014bcb852e",
+      "size": 1771852,
+      "url": "releases/nordic_power/nordic_power-0.9.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.9.0/nordic_power-0.9.0.zip",
+      "sha256": "8408ec94c94cffc28c7710f7ba40dc37dcbb47881e4dfb6e0fcda505d9f1337e",
       "validated_api": "1.268",
       "versions": [
         "0.2.4",
@@ -767,7 +767,8 @@
         "0.6.2",
         "0.7.0",
         "0.8.0",
-        "0.8.1"
+        "0.8.1",
+        "0.9.0"
       ]
     },
     {

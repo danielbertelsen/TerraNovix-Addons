@@ -10,6 +10,7 @@ local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
+local EDGE, TOWER = 16, 24 -- the land reaches so far out from a building, and from a tower with 8 more for each level
 local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery", "school", "university", "wall", "wall_corner", "wall_gate", "wall_tower" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
@@ -213,6 +214,7 @@ tnx.on("job_done", function(e)
   b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
   if b.kind == "townhall" then colony.grow(c, b.level) end
+  colony.reach(c, b.x, b.z, (b.kind == "watchtower" or b.kind == "wall_tower") and TOWER + 8 * b.level or EDGE)
   if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)

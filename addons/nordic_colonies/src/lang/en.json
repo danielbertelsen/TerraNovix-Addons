@@ -102,7 +102,7 @@
         "job_smith": "Smith",
         "job_teacher": "Teacher",
         "lacking": "These blocks could not be set. Press the building to try again:",
-        "land_grown": "The land of the colony is now {size} blocks wide.",
+        "land_grown": "The land of the colony is now {width} × {depth} blocks.",
         "learned_architecture": "The colony knows architecture. Now every building can reach level 3.",
         "learned_husbandry": "The colony can keep animals. Now you can build a barn.",
         "learned_learning": "The colony is ready for higher learning. Now you can build a university.",

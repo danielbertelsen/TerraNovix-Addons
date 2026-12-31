@@ -102,7 +102,7 @@
         "job_smith": "Smed",
         "job_teacher": "Lærer",
         "lacking": "Disse blokkene kom ikke på plass. Trykk på bygget for å prøve igjen:",
-        "land_grown": "Koloniens land er nå {size} blokker bredt.",
+        "land_grown": "Koloniens land er nå {width} × {depth} blokker.",
         "learned_architecture": "Kolonien kan byggekunst. Nå kan alle bygg få nivå 3.",
         "learned_husbandry": "Kolonien kan holde husdyr. Nå kan du bygge fjøs.",
         "learned_learning": "Kolonien er klar for høyere lærdom. Nå kan du bygge universitet.",

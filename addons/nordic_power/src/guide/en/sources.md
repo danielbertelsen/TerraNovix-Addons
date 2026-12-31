@@ -22,3 +22,10 @@ Up to about 2.5 kW. It does better high up, and it needs clear air in front of t
 {recipe nordic_power:windmill_cap}
 {recipe nordic_power:windmill_sail}
 {recipe nordic_power:windmill_hub}
+
+## Large wind turbine
+Up to 25 kW, all a slow shaft carries. A tower with three blades, 23 blocks tall. Place the turbine base, press {key:place} and build from there. The shaft connects straight to the base. It wants to stand high and free.
+{recipe nordic_power:wind_turbine}
+{recipe nordic_power:wind_tower}
+{recipe nordic_power:wind_blade}
+{recipe nordic_power:windmill_hub}

@@ -1,5 +1,10 @@
 # Nordic Power: endringer
 
+## 0.9.0 (punkt 795)
+- **Stor vindturbin:** opptil 25 kW (4000 N·m, 60 o/min), alt en aksling tåler i sakte fart. Tårn på bakken med tre blader, 23 blokker høy. Bygges fra turbinfoten, og akslingen kobles rett på den. Den følger vinden, høyden og fri plass foran bladene, som vindmølla.
+- **Elmotor 22 kV, 250 kW:** multiblokk 5×3×3 med klemme på taket til en luftlinje og rask akseluke (600 o/min). Over 20 % for høy spenning stopper den, som de andre motorene.
+- Oppskrifter og tekst i guideboka. Modellene og to teksturer er plassholdere.
+
 ## 0.8.1 (punkt 844)
 - **Bygg setter hele den store kjelen med ett trykk** (før høyst 64 blokker per trykk).
 

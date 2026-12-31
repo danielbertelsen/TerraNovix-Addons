@@ -239,6 +239,23 @@ func _steam(at: Vector3i) -> void:
 		await _close()
 
 
+# Den store vindturbinen og 22 kV-motoren: bygges fra vinduet.
+func _big(at: Vector3i) -> void:
+	_put(P + "wind_turbine", at)
+	await _stand(Vector3(at.x + 0.5, Y + 0.1, at.z + 3.5))
+	await _press(at, "build1")
+	check("den store vindturbinen er bygget", await _formed(at))
+	check("vinden driver turbinen", await _until(func() -> bool: return _state(at, "tnx:machine").get("state") == "idle", 8.0))
+	await _shot("8_vindturbin", Vector3(at.x + 16, Y + 8, at.z - 26), Vector3(at.x, Y + 13, at.z - 2))
+	await _shot("9_vindturbin_bak", Vector3(at.x + 9, Y + 4, at.z + 12), Vector3(at.x, Y + 11, at.z - 2))
+	var motor := Vector3i(at.x + 16, Y, at.z)
+	_put(P + "motor_22000", motor)
+	await _stand(Vector3(motor.x + 0.5, Y + 0.1, motor.z + 3.5))
+	await _press(motor, "build1")
+	check("22 kV-motoren er bygget", await _formed(motor))
+	await _shot("10_motor_22kv", Vector3(motor.x + 4.5, Y + 4.5, motor.z + 5), Vector3(motor.x, Y + 1.2, motor.z - 1))
+
+
 func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
@@ -322,6 +339,7 @@ func _start() -> void:
 	await _shot("6_blokker", Vector3(-1.5, Y + 2.5, 38), Vector3(-1.5, Y + 1.2, 30))
 	await _hydro(Vector3i(60, Y, 0))
 	await _steam(Vector3i(100, Y, 0))
+	await _big(Vector3i(140, Y, 0))
 	if out != "":
 		await _stand(Vector3(3.5, Y + 0.1, 5.5))
 		player.target = { "hit": true, "block": hub, "normal": Vector3i.BACK, "distance": 2.0, "point": Vector3(hub) + Vector3(0.5, 0.5, 1.0) }

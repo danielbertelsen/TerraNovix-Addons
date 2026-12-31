@@ -14,3 +14,7 @@ En elmotor gjør strøm om til mekanisk kraft: kabel inn, aksling ut i 60 omdrei
 {recipe nordic_power:motor_1000}
 
 Turtallet følger spenningen: får motoren for lite, går den saktere, og en 1 kV-motor på 230 V går for sakte til å drive noe. Får den over 20 % mer enn den er laget for, stopper den. Ved overlast går akslingen saktere. Trykk {key:place} på motoren for å se spenning og turtall.
+
+## Elmotor 22 kV, 250 kW
+5 × 3 × 3 blokker, med klemme på taket rett til en luftlinje og rask akseluke. Den dreier akslingen i 600 omdreininger, ikke 60: bruk en girkasse til maskiner som går sakte.
+{recipe nordic_power:motor_22000}

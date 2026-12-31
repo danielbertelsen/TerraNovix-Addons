@@ -14,3 +14,7 @@ One block. The cable connects on one side and the shaft on the opposite one.
 {recipe nordic_power:motor_1000}
 
 The speed follows the voltage: with too little the motor turns slower, and a 1 kV motor on 230 V is too slow to drive anything. More than 20 % above its rating stops it. When overloaded the shaft turns slower. Press {key:place} on the motor to see voltage and speed.
+
+## Electric motor 22 kV, 250 kW
+5 × 3 × 3 blocks, with a terminal on the roof straight to an overhead line and a fast shaft socket. It turns the shaft at 600 rpm, not 60: use a gearbox for slow machines.
+{recipe nordic_power:motor_22000}

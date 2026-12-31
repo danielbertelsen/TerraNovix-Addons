@@ -23,6 +23,10 @@ r("windmill_cap", { { planks, 3 } }, 4)
 r("windmill_sail", { { "base:wool", 1 }, { "base:stick", 4 } }, 2)
 r("windmill_hub", { { planks, 2 }, { M .. "gear_iron", 1 }, { M .. "bolts", 4 } })
 
+r("wind_turbine", { { M .. "machine_casing_t1", 1 }, { M .. "gear_steel", 4 }, { M .. "bearing", 4 }, { M .. "circuit_board_t1", 1 } })
+r("wind_tower", { { M .. "plate_steel", 2 }, { M .. "bolts", 2 } }, 8)
+r("wind_blade", { { M .. "plate_iron", 1 }, { "base:wool", 1 }, { M .. "rod_steel", 1 } }, 4)
+
 -- Gearbox, dynamo and battery
 r("gearbox", { { M .. "machine_casing_t1", 1 }, { M .. "gear_steel", 2 } })
 r("gear_socket_slow", { { M .. "machine_casing_t1", 1 }, { M .. "bearing", 1 }, { M .. "gear_steel", 1 } })
@@ -58,6 +62,8 @@ r("steam_turbine_large", { { M .. "machine_casing_t1", 2 }, { M .. "pump_impelle
 r("motor", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 }, { M .. "magnet", 2 }, { M .. "gear_steel", 1 } })
 r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 4 }, { M .. "magnet", 4 }, { M .. "circuit_board_t1", 1 } })
 
+r("motor_22000", { { M .. "machine_casing_t1", 2 }, { M .. "coil_copper", 8 }, { M .. "magnet", 8 }, { M .. "circuit_board_t1", 2 } })
+
 -- Transformers
 r("transformer_230_1", { { M .. "machine_casing_t1", 1 }, { M .. "coil_copper", 2 } })
 r("transformer_frame", { { M .. "machine_casing_t1", 1 }, { M .. "plate_iron", 1 } }, 2)
@@ -84,6 +90,8 @@ if tnx.mods.is_loaded("nordic_ores") then
   register = tnx.replace_recipe
   r("battery_cell", { { M .. "battery_cell", 2 }, { M .. "plate_copper", 1 } })
   r("motor_1000", { { M .. "machine_casing_t1", 1 }, { M .. "electric_motor_medium", 2 }, { M .. "circuit_board_t1", 1 } })
+  r("motor_22000", { { M .. "machine_casing_t3", 1 }, { M .. "electric_motor_large", 2 }, { M .. "circuit_board_t3", 1 } })
+  r("wind_turbine", { { M .. "machine_casing_t3", 1 }, { M .. "gear_steel", 4 }, { M .. "bearing", 4 }, { M .. "circuit_board_t3", 1 } })
   r("generator_22000", { { M .. "machine_casing_t3", 1 }, { M .. "magnet", 8 }, { M .. "circuit_board_t3", 1 }, { M .. "pressure_gauge", 1 } })
   r("steam_turbine_large", { { M .. "machine_casing_t3", 1 }, { M .. "pump_impeller", 8 }, { M .. "rod_steel", 4 }, { M .. "circuit_board_t3", 1 } })
   r("transformer_22_132_station_control", { { M .. "machine_casing_t4", 1 }, { M .. "circuit_board_t4", 1 },

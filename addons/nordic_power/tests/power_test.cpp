@@ -21,6 +21,8 @@ static ModFiles driver() {
 	d.files.push_back({ "main.lua", R"(
 		tnx.register_grid_node({ block = "base:stone", resource = "tnx:shaft", role = "consumer", torque = 900 })
 		tnx.add_to_tag("base:logs", { "base:oak_log" }) -- the base tags are not in this test
+		tnx.register_block({ id = "drv:hv", color = "#ffffff", shape = "cube" })
+		tnx.register_grid_node({ block = "drv:hv", resource = "tnx:power", role = "source", voltage = 22000, rate = 300000 })
 		-- another addon's steam (a reactor): 2 m3/s
 		tnx.register_block({ id = "drv:reactor", color = "#ffffff", shape = "cube" })
 		tnx.register_grid_node({ block = "drv:reactor", resource = "tnx:gas", role = "source", rate = 2, item = "tnx:steam" })
@@ -443,6 +445,38 @@ static std::string window(Env &e, int x, int y, int z, const std::string &block)
 	return out;
 }
 
+// The large wind turbine: the same wind as the windmill, ten times the torque, and a wall in front of the blades takes some of it.
+static void test_wind_turbine() {
+	std::printf("stor vindturbin: 25 kW på akslingen, og 22 kV-motoren gir 250 kW i 600 omdr/min\n");
+	Env e;
+	load(e);
+	wind(e, 1);
+	const int n = build(e, "nordic_power:wind_turbine", 0, 128, 0, 2);
+	CHECK_MSG(n == 104, std::to_string(n));
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info true idle 4000.0 60.0") == 0, info(e, 0, 128, 0));
+	for (int x = -8; x <= 8; x++)
+		for (int y = 136; y <= 150; y++) e.w.place(e.mm, x, y, 6, "base:stone");
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info true idle 4000.0") != 0, "vegg foran: " + info(e, 0, 128, 0));
+	e.w.place(e.mm, 0, 133, 1, "base:air"); // a hole in the tower
+	e.run(60);
+	CHECK_MSG(info(e, 0, 128, 0).find("info false") == 0, "hull i tårnet: " + info(e, 0, 128, 0));
+	no_errors(e);
+
+	Env m;
+	load(m);
+	CHECK(build(m, "nordic_power:motor_22000", 0, 20, 0) == 33);
+	m.w.place(m.mm, -3, 20, -1, "nordic_power:test_shaft"); // the fast socket's outer side
+	m.w.place(m.mm, 1, 23, -1, "drv:hv"); // on the terminal on the roof
+	m.w.place(m.mm, -4, 20, -1, "nordic_power:mechanical_consumer");
+	m.run(40);
+	CHECK_MSG(info(m, -3, 20, -1).find(" 600.0 ") != std::string::npos, "22 kV: " + info(m, -3, 20, -1));
+	const std::string w = window(m, 0, 20, 0, "nordic_power:motor_22000");
+	CHECK_MSG(w.find("drive.volts value=22000;") != std::string::npos && w.find("drive.rpm value=600;") != std::string::npos, w);
+	no_errors(m);
+}
+
 static void test_motors() {
 	std::printf("elmotorer: strøm inn, 60 omdr/min på akslingen, og vinduene viser turtallet\n");
 	Env e;
@@ -762,6 +796,7 @@ int main(int argc, char **argv) {
 	test_grid();
 	test_water_wheel();
 	test_windmill();
+	test_wind_turbine();
 	test_gearbox_battery();
 	test_hydro();
 	test_generator();

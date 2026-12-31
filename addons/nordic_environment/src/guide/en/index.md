@@ -17,7 +17,7 @@ Copper, zinc and lead give sour gas when their ore is smelted.
 3. **Unhealthy air:** your lungs wear out. A dust mask or a tight house helps.
 4. **Toxic air:** plants stand still, animals are hurt, and you must get away.
 
-Plants never disappear. They grow on when the air is clean. The smoke drifts with the wind, rain washes it into the soil, and a **forest** takes up a good part. An **air meter** shows the numbers where you stand.
+You can see it too: haze in the air, plants turning brown, and yellow-green water where the soil is sour. Plants never disappear. They grow on when the air is clean. The smoke drifts with the wind, rain washes it into the soil, and a **forest** takes up a good part. An **air meter** shows the numbers where you stand.
 
 ## Chimney and filter
 Build a chimney as a column next to the machine. The higher it is, up to 32 blocks, the thinner the smoke is spread. Put a **chimney filter** anywhere in the column: it takes 80 %. The filter collects soot, and when it is full it lets everything through. Empty it by hand, or with a hopper or a pipe. Four soot make one coal.

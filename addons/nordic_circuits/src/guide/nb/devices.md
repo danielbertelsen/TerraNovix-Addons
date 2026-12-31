@@ -5,7 +5,7 @@ order: 2
 ---
 ## Brytere
 
-Spak, knapper, trykkplater og snubletråd gir signal.
+Spak, knapper, trykkplater og snubletråd gir signal. Spak og knapper kan sitte på vegg, gulv og i tak.
 
 {recipe nordic_circuits:lever}
 {recipe nordic_circuits:stone_button}

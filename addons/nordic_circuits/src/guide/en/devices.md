@@ -5,7 +5,7 @@ order: 2
 ---
 ## Switches
 
-Levers, buttons, pressure plates and tripwire give a signal.
+Levers, buttons, pressure plates and tripwire give a signal. Levers and buttons can sit on walls, floors and ceilings.
 
 {recipe nordic_circuits:lever}
 {recipe nordic_circuits:stone_button}

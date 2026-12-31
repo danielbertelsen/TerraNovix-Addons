@@ -133,10 +133,10 @@ def levende_by(citizens=100, ground=None):
 
     town.update(world=generated(), stand=[0, g + 40, 0], steps=steps, patch=patch, edits=[
         # Colonies samler alle ved rådhuset; i benchmarken har hver sitt sted i gatene. Bare kopien benchmarken kjører.
-        ["nordic_colonies", "citizens.lua", "tnx.memory.remember(ref, AROUND, { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })",
-         "tnx.memory.remember(ref, AROUND, c.stroll and c.stroll[who.n % #c.stroll + 1] or { x = c.x + 0.5, y = c.y, z = c.z + 0.5 })"],
-        ["nordic_colonies", "citizens.lua", "or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }",
-         "or c.stroll and c.stroll[who.n % #c.stroll + 1] or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }"]])
+        ["nordic_colonies", "citizens.lua", "tnx.memory.remember(ref, AROUND, spot(c, who))",
+         "tnx.memory.remember(ref, AROUND, c.stroll and c.stroll[who.n % #c.stroll + 1] or spot(c, who))"],
+        ["nordic_colonies", "citizens.lua", "or not shooed[id] and spot(c, who) or",
+         "or c.stroll and c.stroll[who.n % #c.stroll + 1] or not shooed[id] and spot(c, who) or"]])
     return town
 
 

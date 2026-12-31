@@ -15,7 +15,7 @@ Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598)
 Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, og de som fryser eller er for varme, går hjem. Regn alene sender ingen hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
 
 ## Versjon 0.3.0: byggmester og lager
-Lag en **byggeplass** (2 planker + 2 pinner på arbeidsbenken gir 2), sett den der døra til bygget skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg. Den første ledige innbyggeren blir byggmester, og kolonien får én byggmester til for hver byggmesterhytte. Byggmesteren henter materialene fra kistene på koloniens land (alle kistene er lager), rydder tomta og legger grunnmur av stein der bakken mangler. Fanen Bygg i rådhuset viser nivået og hva som mangler, og et trykk på et bygg bestiller neste nivå. Byggmesteren arbeider bare mens en spiller er i nærheten. En bestilling kan ikke avbrytes ennå.
+Lag en **byggeplass** (2 planker + 2 pinner på arbeidsbenken gir 2), sett den der døra til bygget skal være, høyreklikk og velg bygg. Bygget reiser seg bort fra deg. Den første ledige innbyggeren blir byggmester, og kolonien får like mange til som nivået på hver byggmesterhytte. Byggmesteren henter materialene fra kistene på koloniens land (alle kistene er lager), rydder tomta og legger grunnmur av stein der bakken mangler. Fanen Bygg i rådhuset viser nivået og hva som mangler, og et trykk på et bygg bestiller neste nivå. Byggmesteren arbeider bare mens en spiller er i nærheten. En bestilling kan ikke avbrytes ennå.
 
 ## Versjon 0.4.0: yrker
 Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledige innbyggere tar yrkene selv. `src/work.lua` sier bare HVA som skal gjøres (jobber på spillets jobbtavler); spillet lar innbyggerne gå, hogge, grave, så og bære.
@@ -25,9 +25,17 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 | Skogshoggerhytte | Skogshogger | Feller trær (stammer med løv eller bar på toppen) innen 16 blokker fra hytta. Planter ikke nytt: spillet har ikke stiklinger ennå. |
 | Gård | Bonde | Høster det som er modent i åkeren og sår på nytt med en blanding av frøene som ligger i kistene: hvete, og vekstene fra Nordic Farming når den er med. Trenger frø (eller poteter og andre røtter) i ei kiste den første gangen. |
 | Gruve | Gruvearbeider | Driver en gang (3 × 3) fra bunnen av sjakta, 16 blokker per nivå av gruva. |
+| Kjøkken | Kokk | Lager mat av det som ligger i kistene (fra 0.11.0). |
 | Lagerhus | Bud | Tømmer kistene i arbeidshyttene inn i lagerhuset, og betjener maskiner fra andre addons. |
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
+
+## Versjon 0.11.0: 200 innbyggere
+- **Landet** er 65 blokker bredt når rådhuset settes ut, og 81, 97 og 129 når et rådhus er bygd med byggeplassen til nivå 1, 2 og 3 (`LAND` i `src/colony.lua`). 200 senger er 34 boliger på nivå 3.
+- **Kjøkkenet** gir én kokk per nivå. En kokk lager en rett på åtte sekunder av det som ligger i kistene (`work.dishes`: alt en ovn lager som innbyggerne spiser, også av det deigen er laget av). Ett kjøkken på nivå 3 dekker omtrent 150 innbyggere, for kokkene sover om natta.
+- **Mat til 200** er omtrent 16 brød i minuttet (48 hvete). Det krever flere gårder på nivå 3, og et lager til vinteren: da vokser ingenting.
+- **Uten spiller i nærheten** (mer enn 72 blokker fra landet) er figurene borte og ingen jobber deles ut. `src/away.lua` regner ut tiden i snitt når noen er nærmere enn 40 blokker igjen. Bygging og gruvedrift er ikke med.
+- Spillet holder høyst 256 NPC-er i hele verdenen, og kolonien stopper på 230. To kolonier med 200 innbyggere får derfor ikke alle figurene samtidig når begge har spillere.
 
 ## Trivsel
 Rådhuset viser et tall fra 0 til 100: halvparten for dem som er mette, halvparten for dem som ikke mangler noe annet (søvn, varme, tørre klær). Under 50 flytter ingen inn, over 80 kommer de dobbelt så fort, og er tallet under 25 i fem minutter, flytter den som kom sist. Den som ikke har fått noe å spise på ti minutter, forlater kolonien. Sulter flere samtidig, går de én om gangen med et minutt mellom, så du rekker å skaffe mat.
@@ -81,6 +89,7 @@ Byggene til kolonien ligger i `structures/`, én fil per bygg og nivå, i samme 
 | Lagerhus | `warehouse_1` til `_3` | 4, 10 og 28 kister |
 | Skogshogger | `forester_1` til `_3` | Hytte med tømmerstabel |
 | Gård | `farm_1` til `_3` | Hytte med inngjerdet åker |
+| Kjøkken | `kitchen_1` til `_3` | Ildsteder, bord og kister |
 | Gruve | `mine_1` til `_3` | Hytte over en sjakt på 6, 12 og 18 blokker |
 
 Nivå 1 er tømmer under torvtak, nivå 2 er bordkledning under skifer, nivå 3 er større med høyere vegger. Byggene bruker blokker fra base, Nordic Villages og Nordic Building Blocks.
@@ -116,4 +125,5 @@ Kopier de endrede filene fra `Dokumenter\TerraNovix\Strukturer\nordic_colonies\`
 - `tools/pack.py <utmappe>` samler mappa til `structures.lua` og `plans.lua` og sjekker formatet. `structures/` leses bare.
 - Med Nordic Biomes bytter `src/main.lua` basens bjørk og furu med Biomes sine.
 - `TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix>` prøver kolonien i det ekte spillet: rådhus, et rådhus til som nektes, senger, innflytting, vinduet, natt og nedlegging.
+- `TEST=nc_town_test.gd` prøver en by med 200 innbyggere: større land, kokker, og tiden når spilleren har vært borte.
 - `tests/kjor_godot_test.sh <terranovix>` setter alle byggene inn i Byggeverkstedet i det ekte spillet og sammenligner hver celle med fila.

@@ -1,15 +1,19 @@
 -- The trades. A building that stands gives work to as many citizens as its level: the forester's hut a forester, the farm a
--- farmer, the mine a miner and the warehouse a courier. Here we only say WHAT is to be done, as jobs on the boards of the game;
+-- farmer, the mine a miner, the kitchen a cook and the warehouse a courier. Here we only say WHAT is to be done, as jobs on the boards of the game;
 -- the game makes the citizens walk, chop, dig, sow, carry and put away (C++), also in and out of machines of other addons.
 local P = "nordic_colonies:"
 local colony = require("colony")
 local buildings = require("buildings")
+local needs = require("needs")
 local W = {}
-W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", watchtower = "guard" } -- building -> trade
+W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", kitchen = "cook", watchtower = "guard" } -- building -> trade
 W.BOARDS = { builder = buildings.BOARD, forester = P .. "forest", farmer = P .. "farm", miner = P .. "mine", courier = P .. "haul" }
 local REACH = 16      -- blocks from a forester's hut to the trees it fells
 local TUNNEL = 8      -- blocks of tunnel in one job of a miner
-local SOW = 6         -- sowing jobs a farm has out at a time
+local SOW = 6         -- sowing jobs a farm has out at a time for each of its farmers
+local LOOK = 12       -- chests a cook looks in at a time
+W.COOKING = 8         -- seconds a cook takes for a dish (as a furnace takes for a bread)
+W.SEED_KEPT = 8       -- so many potatoes and the like are left in a chest for the farmer to sow
 
 -- How many of each trade the colony wants now.
 function W.wanted(c)
@@ -39,16 +43,13 @@ local function post(c, b, job)
   if id then b.jobs[#b.jobs + 1] = id end
 end
 
-local function xyz(key)
-  local at = colony.place(key)
-  return math.floor(at.x), at.y, math.floor(at.z)
-end
+local xyz = colony.cell
+W.building_at = buildings.at
 
 local function cell(p) return p.x or p[1], p.y or p[2], p.z or p[3], p.block or p[5] end
 
--- The nearest tree: a trunk with leaves or needles on top (so houses of logs are left alone), felled from the top down.
-local function forester(c, b)
-  if open(b) > 0 then return end
+-- The nearest tree to a hut: a trunk with leaves or needles on top (so houses of logs are left alone), { x, z, low, top, block }, or nil.
+function W.tree(c, b)
   -- two looks: what stands there, then where the logs are (a scan for "#base:logs" itself finds nothing in the game as it is)
   local x0, y0, z0, x1, y1, z1 = b.x - REACH, b.y - 4, b.z - REACH, b.x + REACH, b.y + 24, b.z + REACH
   local logs = {}
@@ -74,7 +75,12 @@ local function forester(c, b)
   end
   if not best then return end
   local x, z = best:match("^(-?%d+),(-?%d+)$")
-  post(c, b, { board = W.BOARDS.forester, x = x + 0, y = low[best], z = z + 0, dig = { x = x + 0, y = top[best], z = z + 0 }, only = kind[best] })
+  return { x = x + 0, z = z + 0, low = low[best], top = top[best], block = kind[best] }
+end
+
+local function forester(c, b) -- felled from the top down
+  local t = open(b) == 0 and W.tree(c, b)
+  if t then post(c, b, { board = W.BOARDS.forester, x = t.x, y = t.low, z = t.z, dig = { x = t.x, y = t.top, z = t.z }, only = t.block }) end
 end
 
 -- What the farmer grows: wheat, and the crops of Nordic Farming (empty when it is off).
@@ -89,6 +95,20 @@ function W.seeds(c)
   local out = {}
   if W.wanted(c).farmer then
     for _, k in ipairs(crops()) do out[k.seed] = true end
+  end
+  return out
+end
+
+-- What stands in the field of a farm: the item it gives when it is cut -> how many plants (base:wheat_2 gives base:wheat).
+function W.growing(b)
+  local plan, out = buildings.plan(b), {}
+  if not plan or not plan.field then return out end
+  local known = {}
+  for _, k in ipairs(crops()) do known[k.ripe:gsub("_%d+$", "")] = true end
+  local x0, y0, z0, x1, y1, z1 = buildings.span(b, plan.field)
+  for block, n in pairs((tnx.world.scan(x0, y0, z0, x1, y1, z1) or {}).counts or {}) do
+    local item = block:gsub("_%d+$", "")
+    if known[item] then out[item] = (out[item] or 0) + n end
   end
   return out
 end
@@ -117,7 +137,7 @@ local function farmer(c, b)
   end
   local bare = {}
   for _, s in ipairs(soil) do
-    if not grows[s.x .. "," .. s.z] and #bare < SOW then bare[#bare + 1] = s end
+    if not grows[s.x .. "," .. s.z] and #bare < SOW * b.level then bare[#bare + 1] = s end
   end
   if #bare == 0 then return end
   local have, sow = {}, {}
@@ -198,6 +218,66 @@ local function courier(c, b)
     local cx, cy, cz = xyz(ck)
     if (tnx.containers.count(cx, cy, cz, item).count or 0) > 0 then
       return post(c, b, { board = W.BOARDS.courier, carry = item, amount = 16, from = { x = cx, y = cy, z = cz }, to = { x = x, y = y, z = z }, expires = 120 })
+    end
+  end
+end
+
+-- What the cooks can make, the most filling first: { needs = { item -> count }, item, count }. Read from the recipes of the game:
+-- everything a furnace makes that citizens eat, straight from the raw ware, or from what its dough is made of.
+local dishes
+function W.dishes()
+  if dishes then return dishes end
+  dishes = {}
+  local food = needs.food()
+  local function add(ware, item, count)
+    local raw = 0
+    for w, n in pairs(ware) do raw = raw + (food[w] and food[w].food or 0) * n end
+    if food[item].food * count > raw then dishes[#dishes + 1] = { needs = ware, item = item, count = count } end
+  end
+  for _, r in ipairs(tnx.recipes.list({ type = "smelting" })) do
+    local out, count = r.result.item, r.result.count or 1
+    if food[out] and r.input:sub(1, 1) ~= "#" then
+      add({ [r.input] = 1 }, out, count)
+      for _, d in ipairs(tnx.recipes.for_item(r.input)) do
+        local ware, plain = {}, d.type ~= "smelting"
+        for _, i in ipairs(d.ingredients or {}) do
+          plain = plain and i.item:sub(1, 1) ~= "#"
+          ware[i.item] = (ware[i.item] or 0) + (i.count or 1)
+        end
+        if plain and next(ware) then add(ware, out, count * (d.result.count or 1)) end
+      end
+    end
+  end
+  table.sort(dishes, function(a, b)
+    local x, y = food[a.item].food, food[b.item].food
+    if x ~= y then return x > y end
+    return a.item < b.item
+  end)
+  return dishes
+end
+
+-- A cook at work for `dt` seconds (`l`: what is known of the figure): makes food of what lies in a chest, into the same chest.
+-- They look in a few chests at a time and stay with the one that has something to cook.
+-- shortcut: needs no fuel, and the figure only walks about at the kitchen; carry jobs to a real furnace if it should be seen
+function W.cook(c, l, dt, seeds)
+  l.cooking = math.min((l.cooking or 0) + dt, 2 * W.COOKING)
+  if l.cooking < W.COOKING or #c.chests == 0 then return end
+  local as = { as = "player:" .. c.owner, all = true }
+  for _ = 1, math.min(LOOK, #c.chests) do
+    l.pot = (l.pot or 0) % #c.chests + 1
+    local x, y, z = xyz(c.chests[l.pot])
+    local got = tnx.containers.list(x, y, z)
+    for _, d in ipairs(got and got.items and next(got.items) and W.dishes() or {}) do
+      local able = true
+      for item, n in pairs(d.needs) do able = able and (got.items[item] or 0) - (seeds[item] and W.SEED_KEPT or 0) >= n end
+      if able then
+        for item, n in pairs(d.needs) do tnx.containers.extract(x, y, z, item, n, as) end
+        if tnx.containers.insert(x, y, z, d.item, d.count, as).ok then
+          l.pot, l.cooking = l.pot - 1, l.cooking - W.COOKING -- the same chest next time
+          return true
+        end
+        for item, n in pairs(d.needs) do tnx.containers.insert(x, y, z, item, n, { as = as.as }) end -- a full chest: put back
+      end
     end
   end
 end

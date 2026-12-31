@@ -9,7 +9,7 @@ local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "mine", "watchtower" }
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
@@ -62,11 +62,11 @@ function B.at(c, x, y, z)
   end
 end
 
--- How many builders the colony keeps: one, and one more for each builder's hut that stands.
+-- How many builders the colony keeps: one, and as many more as the level of each builder's hut.
 function B.builders(c)
   local n = 1
   for _, b in ipairs(c.buildings) do
-    if b.kind == "builder" and b.level > 0 then n = n + 1 end
+    if b.kind == "builder" then n = n + b.level end
   end
   return n
 end
@@ -137,6 +137,7 @@ tnx.on("job_done", function(e)
   -- still lacking after that: the house counts as built, the town hall shows what it lacks, and a press there tries again
   b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
+  if b.kind == "townhall" then colony.grow(c, b.level) end
   if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)

@@ -17,7 +17,7 @@ House, AIR = hs.House, hs.AIR
 ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the buildings may use
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
-         "forester": "spruce_planks", "farm": "v:red_boards", "mine": "v:tarred_planks", "watchtower": "stone_bricks"}
+         "forester": "spruce_planks", "farm": "v:red_boards", "kitchen": "birch_planks", "mine": "v:tarred_planks", "watchtower": "stone_bricks"}
 
 
 def block(b):
@@ -141,6 +141,19 @@ def farm(lvl):
     return h
 
 
+def kitchen(lvl):
+    """Where the cooks work: as many hearths as the level, a table to knead on, and chests."""
+    h, w, d = shell("kitchen", lvl)
+    hut(h, 0, 1, "kitchen")
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "v:grain_sack"), h.put(1, 2, 1, "v:lantern")
+    for i in range(lvl):
+        h.put(-w + 1, 1, 2 + 2 * i, "furnace")
+        h.put(w - 1, 1, 2 + 2 * i, "v:table")
+    h.put(w - 1, 1, d - 1, "v:barrel"), h.put(-w + 1, 1, d - 1, "v:grain_sack")
+    h.markers.append(("work", "cook", (0, 1, 2)))
+    return h
+
+
 def mine(lvl):
     h, w, d = shell("mine", lvl)
     hut(h, -w + 1, 1, "mine")
@@ -195,7 +208,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, mine, watchtower):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

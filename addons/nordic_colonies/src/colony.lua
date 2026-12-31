@@ -2,7 +2,9 @@
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local C = { TOWNHALL = P .. "townhall" }
-local RADIUS, DOWN, UP = 32, 16, 48 -- the land: blocks from the town hall to each side, below and above
+local DOWN, UP = 16, 48 -- the land: blocks below and above the town hall
+local LAND = { [0] = 32, 40, 48, 64 } -- and to each side: when it is founded, and with the town hall built to level 1, 2 and 3
+local WIDEST = LAND[#LAND]
 
 local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
 
@@ -56,9 +58,35 @@ end
 
 function C.all() return all end
 
-local function inside(c, x, y, z, grow)
-  local r = RADIUS + (grow or 0)
-  return math.abs(x - c.x) <= r and math.abs(z - c.z) <= r and (grow or (y >= c.y - DOWN and y <= c.y + UP))
+local function radius(c) return c.r or LAND[0] end
+C.radius = radius
+
+local function inside(c, x, y, z)
+  local r = radius(c)
+  return math.abs(x - c.x) <= r and math.abs(z - c.z) <= r and y >= c.y - DOWN and y <= c.y + UP
+end
+
+-- How far from the edge of the land x, z is (0 on the land).
+function C.away(c, x, z)
+  local r = radius(c)
+  return (math.max(math.abs(x - c.x) - r, 0) ^ 2 + math.max(math.abs(z - c.z) - r, 0) ^ 2) ^ 0.5
+end
+
+local function corners(c)
+  local r = radius(c)
+  return { x = c.x - r, y = c.y - DOWN, z = c.z - r }, { x = c.x + r, y = c.y + UP, z = c.z + r }
+end
+
+-- The town hall is built to `level`: the land grows (never shrinks). Beds and chests are kept in the colony when they are set
+-- down, so those that stood on the new land before do not count, as when the colony was founded.
+function C.grow(c, level)
+  local r = LAND[math.min(level, #LAND)]
+  if r <= radius(c) then return end
+  c.r = r
+  local from, to = corners(c)
+  tnx.areas.update(c.area, { from = from, to = to })
+  C.save(c)
+  tnx.players.message(c.owner, M .. "land_grown", { size = r * 2 + 1 })
 end
 
 -- The colony whose land the cell is on.
@@ -74,6 +102,12 @@ function C.place(key)
   return x and { x = x + 0.5, y = y + 0, z = z + 0.5 }
 end
 
+-- The same as the whole numbers x, y, z of the cell.
+function C.cell(key)
+  local at = C.place(key)
+  return math.floor(at.x), at.y, math.floor(at.z)
+end
+
 function C.of(player)
   for _, c in pairs(all) do
     if c.owner == player then return c end
@@ -84,7 +118,7 @@ end
 local function refused(e)
   if C.of(e.player) then return M .. "has_colony" end
   for _, c in pairs(all) do
-    if inside(c, e.x, e.y, e.z, RADIUS) then return M .. "too_close" end -- the lands would overlap
+    if math.max(math.abs(e.x - c.x), math.abs(e.z - c.z)) <= 2 * WIDEST then return M .. "too_close" end -- the lands would overlap when both are full grown
   end
 end
 
@@ -92,11 +126,11 @@ local function found(e)
   local id = (tnx.data.get("next") or 0) + 1
   tnx.data.set("next", id)
   local c = { id = id, owner = e.player, name = "", x = e.x, y = e.y, z = e.z, beds = {}, chests = {}, people = {}, buildings = {}, machines = {}, serial = 0 }
-  c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" },
-    from = { x = e.x - RADIUS, y = e.y - DOWN, z = e.z - RADIUS }, to = { x = e.x + RADIUS, y = e.y + UP, z = e.z + RADIUS } })
+  local from, to = corners(c)
+  c.area = tnx.areas.create("player:" .. e.player, { name_key = M .. "area", protect = { "build", "break", "open" }, from = from, to = to })
   all[id] = c
   C.save(c)
-  tnx.players.message(e.player, M .. "founded", { size = RADIUS * 2 + 1 })
+  tnx.players.message(e.player, M .. "founded", { size = LAND[0] * 2 + 1 })
 end
 
 -- The hooks citizens.lua sets: the colony is gone, a bed is gone.

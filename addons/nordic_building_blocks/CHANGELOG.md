@@ -1,5 +1,12 @@
 # Nordic Building Blocks: endringer
 
+## 0.6.0 (punkt 857)
+- **Lysblokker uten strøm eller signal**, i den nye kategorien «Nordiske lys» (lys 14):
+  - **Lysende glass** i 16 farger, med lys i samme farge (tette blokker; svart blir fiolett «svartlys»). 4 fargede glassblokker og en fakkel.
+  - **Lyspanel**, varmt og hvitt: tynn plate på vegg, gulv eller i tak. 3 glass, 2 jernbarrer og en fakkel (gir 4); varmt og hvitt gjøres om 1 til 1.
+  - **Papirlampe** i hvert treslag: 6 planker, 2 ull og en fakkel (gir 2).
+- Krever API 1.243 (lysfarge).
+
 ## 0.5.0 (punkt 792)
 - **Senger i 16 farger:** to-delt seng med retning, som basens. Lages av 3 ullblokker i fargen og 3 planker. Du sover i dem og starter der, som i basens seng.
 - **Bannere i 16 farger:** stående på stang (6 ullblokker og en kvist) og veggbanner som henger flatt mot veggen (lages 1 til 1 av det stående, og tilbake). Uten bilde eller tekst: det trenger core.

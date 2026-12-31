@@ -21,4 +21,6 @@ Place them within 4 blocks of the workbench.
 - Beds (3 wool of one colour and 3 planks) work like ordinary beds.
 - A banner stands on a pole, or hangs on the wall once turned into a wall banner.
 - The lantern is made from iron and a torch, the hanging one from a chain and a lantern.
+- Glowing glass, light panels and paper lamps shine without power. Make the glass from stained glass and a torch.
+{recipe nordic_building_blocks:light_panel_warm}
 - Framed windows face the way you stand. A stick adds muntins, a slab adds a sill.

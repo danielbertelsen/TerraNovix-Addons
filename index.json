@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2026-12-31T21:15:43Z",
+  "generated": "2026-12-31T21:17:23Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -51,7 +51,7 @@
     {
       "id": "nordic_biomes",
       "name": "Nordic Biomes",
-      "version": "0.16.0",
+      "version": "0.16.1",
       "description": "Nordic forests, bogs, mountains, summer pastures and wildflower meadows.",
       "api": "1.202",
       "requires": [
@@ -76,10 +76,10 @@
       "permissions": [
         "world.edit"
       ],
-      "size": 2477916,
-      "url": "releases/nordic_biomes/nordic_biomes-0.16.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_biomes-0.16.0/nordic_biomes-0.16.0.zip",
-      "sha256": "a8da3f958fe41c26dc9b423456f888e5c153977550a052b2b422a3664e5327a7",
+      "size": 2247484,
+      "url": "releases/nordic_biomes/nordic_biomes-0.16.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_biomes-0.16.1/nordic_biomes-0.16.1.zip",
+      "sha256": "413423d1463d660ed4e083335e1dc4e7c73f671fd197833d960f2965a5d2d599",
       "validated_api": "1.277",
       "versions": [
         "0.3.7",
@@ -107,7 +107,8 @@
         "0.15.5",
         "0.15.6",
         "0.15.7",
-        "0.16.0"
+        "0.16.0",
+        "0.16.1"
       ]
     },
     {

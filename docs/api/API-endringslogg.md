@@ -4,6 +4,19 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.279 (2026-12-31, Lyd på pumper, kompressorer og bånd (punkt 873))
+- `sound` i `register_grid_node` går som en løkke nær spilleren så lenge noden fører noe. Høyst fire løkker om gangen, valgt i C++.
+- Test: `native/bench/near_sounds_test.cpp`, `game/tools/test_belt_item_game.gd`.
+- Egenskaper: `node_sound`.
+
+## 1.278 (2026-12-31, Stempler ved kysten og stempler med eget biom (punkt 867 og 868))
+- **`"coast": true`** i `register_stamp` / `stamps`: stempelet legges over en strandlinje, med høyder over havet i stedet for over landet rundt. Kjernen velger sted og dreining der land og sjø langs kanten passer med kartet. For fjorder, skjærgårder og klippekyst.
+- **`"biome": "mymod:svaberg"`**: biomet på det tørre landet i stempelet, også lavt ved sjøen. Før fikk lave holmer alltid kystbiomet (sand).
+- `rarity` på et biom kan være 0: da finnes det bare på stempler som ber om det.
+- Stempler uten feltene gir samme land som før.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `coast_stamps`, `stamp_biomes`.
+
 ## 1.277 (2026-12-31, Forurensingen synes (punkt 854))
 - **`look`** i `register_pollutant` og `pollution.configure`: `{ haze, plants, water }`, hver `{ from, full, color }`. Spilleren ser dis der hen står, gress, løv og avlinger som blir brune, og farget vann. Blokkene er de samme.
 - Ny pakke `S_POLLUTION` fra serveren: et kart på 64 × 64 ruter rundt hver spiller, bare når det er endret.

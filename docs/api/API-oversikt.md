@@ -99,10 +99,10 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Trådløse signaler (kanal, rekkevidde, forsinkelse) | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.73 | `wireless` | F40 |
 | 1.74 | Dra-plasser i vinduer: elementet `slots`, hendelsen `ui_move` |
 | Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56, 1.114, 1.125, 1.158, 1.162 | `machines`, `fuel_drive`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual`, `machine_facing`, `machine_states`, `machine_screen`, `machine_capacity` | F43, F45 |
-| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top` | F18 |
+| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top`, `multiblock_tags` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
-| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus` | F46, A14 |
+| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus`, `bus_hatch`, `io_fill` | F46, A14 |
 | Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105, 1.119 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear` | F26, F27, F28 |
 | NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19, 1.109 | `npcs`, `npc_use` | F26, F44 |
 | Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |

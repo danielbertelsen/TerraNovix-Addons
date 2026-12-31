@@ -13,10 +13,13 @@
 | `src/plc.lua` | PLS (0.5.0): blokkene, strømmen (omformer 230 V → eget 24 V-nett `nordic_circuits:dc`), bussrollene og navn på nye porter. Alt som regnes, går i kjernen (`docs/PLS.md`, `docs/IO-og-buss.md` i spillet). |
 | `src/plc_window.lua` | Editoren (fanene FBD og Lua) og navnevinduet. Lua-fanen tegnes på nytt én gang i sekundet; FBD-fanen får bare nye verdier (`ui.live`, fire ganger i sekundet), siden et nytt vindu bygger skjemaet på nytt. I `tnx.data`: kladden (`draft:x,y,z`) og skjemaet (`fbd:x,y,z`). |
 | `src/screen.lua` | Skjermen (0.7.0). Feltene er en komponent (`nordic_circuits:screen`) som vises på bussen med `register_io`, så PLS-en skriver dem uten Lua her. `component_changed` tegner skjermen på nytt med `fx.set`, høyst fire ganger i sekundet. Stedene ligger i `tnx.data` (`screens`), siden effekter ikke lagres. Høyst 512. |
+| `src/hatch.lua` | Signalluka (0.9.0): en bussport uten buss (`ports = {}`) med eget program, så kjernen gjør alt per steg. Vinduet med farger og funksjoner. Merkelappen `tnx:control_hatch` = I/O-porten (heter PLS-luke i spillet) og signalluka; andre addoner skriver `"#tnx:control_hatch"` i veggene sine. |
+| `src/hatch_program.lua` | Oppsettet til programmet og tilbake. Hver farge er en linje `--@ farge\|retning\|…` øverst i programmet, så det finnes bare ett sted. Test: `lua5.4 tests/test_hatch.lua`. |
 | `src/fbd_kinds.lua` | Blokkene i FBD: porter, felt og farger. Valgene i inn- og utblokkene kommer fra bussen. |
 | `src/fbd_compile.lua` | Skjema til Lua (`compile`), og fra en feil i Lua tilbake til blokka (`find_error`). Verdiene ligger i `out.v`, tilstanden til timere og låser i `mem.s`. Test: `lua5.4 tests/test_fbd.lua`. |
 | `src/recipes.lua` | Arbeidsbenk; lampefarger bare med Nordic Farming. |
 | `tests/plc_spill_test.gd` | PLS-en i det ekte spillet med Nordic Power og Nordic Farming: kvern styrt fra en spak, først i Lua og så i FBD, og så en skjerm med knapp over to bussradioer. Kjør `bash tests/kjor_plc_test.sh <terranovix> [mappe for bilder]`. |
+| `tests/hatch_spill_test.gd` | Begge lukene i veggen på reaktoren i Nordic Nuclear, satt opp i vinduet. `TEST=hatch_spill_test bash tests/kjor_plc_test.sh <terranovix> [mappe for bilder]`. |
 | `tests/nc_godot_test.gd` | Ekte verden i Godot: ledning, spak, knapp, plate, porter, forsinker, stempel, plassering opp/ned, dispenser. Kjør `bash tests/kjor_godot_test.sh <terranovix>` (trenger `tools/godot_oppsett.sh` og `godot --import` først). |
 
 **Retninger:** dreide blokker heter `<id>` (forside sør), `_rw`, `_rn`, `_re`, og for knapp, stempel og dispenser `_ru` (opp) og `_rd` (ned). Venstre/høyre er sett fra porten mot utgangen (`util.lua`).

@@ -60,6 +60,7 @@ for _, control in ipairs(ORDER) do
   tnx.register_io({ block = control, functions = io })
   local own = { WALL, WALLS[1], WALLS[2], WALLS[3], GLASS, PUMP, SCRAM, VALVE, GAUGE }
   for _, port in ipairs(t.ports) do own[#own + 1] = port end
+  own[#own + 1] = "#tnx:control_hatch"  -- the control hatches of Nordic Circuits, when it is there
   local hatches = { { block = t.ports[1], buffers = { t.out }, mode = "out" }, { block = WATER_PORT, buffers = { WATER }, mode = "in" },
     { block = FUEL_PORT, buffers = { t.fresh, SPENT }, mode = "both" } }
   local buffers = { [WATER] = { capacity = TANK, port = "in" }, [t.out] = { capacity = t.tank, port = "out" },

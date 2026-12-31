@@ -1,5 +1,8 @@
 # Nordic Nuclear: endringer
 
+## 0.5.0 (punkt 877)
+- **Styringsluker i veggen:** PLS-luka og signalluka fra Nordic Circuits kan stå hvor som helst i skallet på begge reaktorene, i stedet for en veggblokk.
+
 ## 0.4.1 (punkt 780)
 - Lyd: sentrifugen, dampgeneratoren, summing fra en reaktor i drift, alarm ved nødstopp, lekkasje og nedsmelting, og hvesing når ventilen slipper damp.
 

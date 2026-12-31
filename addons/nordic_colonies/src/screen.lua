@@ -74,7 +74,7 @@ function S.open(player, c)
   end
   widgets[#widgets + 1] = { type = "label", tab = "research", text = M .. "hint_research" }
   widgets[#widgets + 1] = { type = "list", id = "topics", tab = "research", rows = topics, height = 300, press = true }
-  tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 560, widgets = widgets })
+  tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 640, widgets = widgets })
 end
 
 -- The window of a citizen: what they are good at, and which trade they shall have.

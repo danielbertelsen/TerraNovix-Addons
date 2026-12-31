@@ -111,7 +111,7 @@ func _start() -> void:
 	world.set_block(site, world.find_block(P + "site"))
 	await _until(func() -> bool: return false, 2.0)
 	check("vinduet åpnes", await _open(site))
-	for kind in ["barn", "residence", "smithy", "mine", "fishery"]:
+	for kind in ["workshop", "residence", "kitchen", "mine", "fishery"]:
 		_window()._row_pressed(kind, P + "site", "kind")
 		await _until(func() -> bool: return false, 1.0)
 		var bad := []
@@ -127,7 +127,7 @@ func _start() -> void:
 			await _press("turn")
 		check("%s vises slik det blir bygd, alle fire veier %s" % [kind, str(bad.slice(0, 4)) if not bad.is_empty() else ""], bad.is_empty())
 		await _press("other")
-	_window()._row_pressed("barn", P + "site", "kind")
+	_window()._row_pressed("workshop", P + "site", "kind")
 	await _until(func() -> bool: return false, 1.0)
 	_window().close_all()
 	await _until(func() -> bool: return false, 0.5)
@@ -137,7 +137,7 @@ func _start() -> void:
 		await _press(b)
 	# the player looks towards +z, so their left is +x
 	var door := site + Vector3i(2, 0, 1)
-	var moved := _expected("barn_1", door, 2)
+	var moved := _expected("workshop_1", door, 2)
 	var off := _ghost().keys().filter(func(c) -> bool: return c.y >= door.y and not moved.has(c))
 	check("bygget flyttes %s" % (str(off.slice(0, 5)) if not off.is_empty() else ""), off.is_empty() and moved.keys().all(func(c) -> bool: return _ghost().has(c)))
 	_window()._in_view(P + "site", func() -> void: _window()._controls["top"].button_pressed = true)

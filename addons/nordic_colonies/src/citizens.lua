@@ -59,7 +59,6 @@ local pace = 1 -- the looks of two seconds one round stands for: every count of 
 local fresh, old_figures -- the first round after the world started: the figures the game saved are taken over first
 local shooed = {} -- npc id -> looks left away from the bed: it stood where the builder was to put a block
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
-local again = {} -- npc id -> where the figure stood when it was taken away for a new trade
 local waited = {} -- colony id -> ticks since someone moved in
 
 local function same(a, b)
@@ -192,11 +191,17 @@ function Z.places(c)
   return out
 end
 
--- Another trade, or none: the figure is made anew where it stands, without the jobs and the things of the old trade.
+-- The figure of a citizen, with the feet at x, y, z.
+local function make(c, who, x, y, z, yaw)
+  local id = npc_id(c, who)
+  tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, x, y, z, who.name, "player:" .. c.owner, yaw)
+  live[id] = { colony = c.id, n = who.n }
+end
+
+-- Another trade, or none: the figure is made anew at once where it stands, without the jobs and the things of the old trade.
 local function change(c, who, trade)
   local id = npc_id(c, who)
   local n = live[id] and tnx.npcs.get(id)
-  again[id] = n and { x = n.x, y = n.y, z = n.z } or nil
   if live[id] then drop(id) end
   who.job = trade
   for _, at in ipairs(who.sack and chests(c) or {}) do
@@ -206,6 +211,7 @@ local function change(c, who, trade)
       who.sack[item] = left > 0 and left or nil
     end
   end
+  if n and n.alive and n.x then make(c, who, n.x, n.y, n.z, n.yaw) end
 end
 
 -- The player gives a citizen a trade, which they keep, or nil: they take what the colony lacks, as everyone does. When all
@@ -244,10 +250,9 @@ local function look(r, k, who, i)
   if l and away > FAR then
     drop(id)
   elseif not l and away < NEAR and not c.left and r.count < ROOM then
-    local at = again[id] or (night and not shooed[id] and bed_of(c, i)) or not shooed[id] and spot(c, who) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
-    again[id] = nil
-    tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
-    live[id], r.count = { colony = c.id, n = who.n }, r.count + 1
+    local at = (night and not shooed[id] and bed_of(c, i)) or not shooed[id] and spot(c, who) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+    make(c, who, at.x, at.y + 0.6, at.z)
+    r.count = r.count + 1
   elseif l then
     local n = r.npcs[id]
     if n and n.alive and n.uid >= 0 then
@@ -513,7 +518,7 @@ function old_figures()
 end
 
 function Z.start()
-  live, waited, again = {}, {}, {}
+  live, waited = {}, {}
   fresh = true
   steps, done, phase = {}, 0, 1 -- the first round begins two seconds after the start
 end

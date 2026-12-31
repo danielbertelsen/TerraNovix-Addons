@@ -1,5 +1,12 @@
 # Endringer
 
+## 0.16.0
+- **Bymur (punkt 860):** mur, hjørne, port og murtårn i tre nivåer: palisade, steinmur og høy mur av murstein. Alle delene er sju blokker brede og passer sammen uansett hvordan de er snudd.
+- **Bygg muren på rad:** trykk **Bygg her**, og neste del står klar ved siden av. Bytt til hjørne, port eller tårn underveis. Hjørnet svinger mot innsiden, og kan snus for å svinge utover.
+- Porten har tre dører, som innbyggerne åpner selv. Tårnet har stige til taket, og fra nivå 2 en vei ut på muren. Vaktene holder ulv og bjørn unna rundt murtårn også.
+- Rådhuset samler hele muren i én rad, og ett trykk bestiller neste nivå for alle delene.
+- Nytt emne på skolen: Murverk, som låser opp bymuren.
+
 ## 0.15.0
 - **Skole og universitet (punkt 859):** to nye bygg i tre nivåer, med lærere og lærde. I den nye fanen Forskning i rådhuset velger du hva de skal arbeide med, og betaler med noe fra kistene. Et emne tar omtrent 4 til 12 minutter for én innbygger, og kortere tid når flere eller flinkere arbeider med det.
 - **Noen bygg må læres først:** skolen låser opp fjøset, smia og universitetet. Universitetet låser opp nivå 3 for alle bygg. Alt en ny koloni trenger, er åpent fra start.

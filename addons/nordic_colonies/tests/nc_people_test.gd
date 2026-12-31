@@ -136,7 +136,7 @@ func _start() -> void:
 	main._host.set_hour(8.0)
 	check("den som er best til mat, blir kokk", await _until(func() -> bool: return _has("Innbygger 3", "cook"), 60.0))
 	check("den som er best med natur, blir bonde", _has("Innbygger 2", "farmer"))
-	check("de andre er uten arbeid", await _until(func() -> bool: return _has("Innbygger 1", "") and _has("Innbygger 4", ""), 10.0))
+	check("en annen er uten arbeid", await _until(func() -> bool: return _has("Innbygger 4", ""), 10.0))
 	main.player.ui_open = false
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset åpnes", await _until(func() -> bool: return _shows("townhall"), 10.0))

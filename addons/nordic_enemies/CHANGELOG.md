@@ -2,7 +2,7 @@
 
 ## 0.6.0 (punkt 780)
 - **Lyd:** gaupe, hoggorm, draug, haugbonde, nøkk og røvere var stumme og har nå lyd.
-- Lydene er foreløpige, laget av `tools/lag_lyder.py`.
+- Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).
 
 ## 0.5.2
 - Støvet når troll blir til stein og når steiner treffer, har riktig størrelse etter at core tegner partikler så store som addonen ber om (punkt 847).

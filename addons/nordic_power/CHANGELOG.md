@@ -2,7 +2,7 @@
 
 ## 0.11.0 (punkt 780)
 - **Lyd:** vannhjul, vindmølle, stor vindturbin, vannturbin, dampmaskin, dampturbiner og kjel høres når de går. Motorer, generatorer, transformatorer og gir summer når det går strøm eller kraft gjennom dem.
-- Lydene er foreløpige, laget av `tools/lag_lyder.py`.
+- Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).
 
 ## 0.10.0 (punkt 752)
 - **Dampturbin 1 MW** (7×4×3, 3000 o/min) med fire dampkoblinger, for reaktoren i Nordic Nuclear eller flere store kjeler. Den trenger 3 MW varme.

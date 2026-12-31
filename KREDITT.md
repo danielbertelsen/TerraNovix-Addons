@@ -20,7 +20,7 @@ Hvilken enkeltfil som kommer fra hvilket opptak (geit, ulv, småfugl m.fl.) er i
 
 Naturlydene i `addons/nordic_biomes/src/sounds/` er CC0 fra [Freesound](https://freesound.org); kildene står i `addons/nordic_biomes/Inspirasjon.md`.
 
-Maskin- og fiendelydene i Nordic Power, Smithing, Logistics, Oil og Enemies er foreløpige og syntetisert av `tools/lag_lyder.py` (ingen opptak).
+Maskin- og fiendelydene i Nordic Power, Smithing, Logistics, Oil og Enemies er CC0 fra [Freesound](https://freesound.org); kildene står i hver addons `Inspirasjon.md` og samlet i `docs/Lyder.md`.
 
 ## Teksturer og modeller
 Laget av Daniel Bertelsen for prosjektet, med bildegenerator (ChatGPT) og egne skript i `addons/*/tools/`. Ingen tredjeparts tekstur eller modell er kopiert.

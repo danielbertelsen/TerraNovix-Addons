@@ -1,5 +1,35 @@
 # Nordic Logistics: endringer
 
+## 0.12.0 (punkt 877)
+- **Styringsluker** fra Nordic Circuits i veggen på den store tanken og det store lageret. Tanken melder hvor full den er, hvor mye og hvilken væske. Lageret melder hvor mye som ligger der, også per vare.
+
+## 0.11.0 (punkt 875, krever API 1.284)
+- **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
+- En jobb fortsetter der den var når verdenen lagres og lastes igjen, uten at noe blir borte.
+- **Ny terminal:** et større vindu med alt på lager og alt som kan lages i ett rutenett med søk. Klikk på en vare og velg hvor mange. Det som er på lager hentes, resten lages, og det som mangler vises før du bestiller.
+- **Svært store lagre:** med over 1000 slag sier terminalen hvor mange som ikke får plass, og **Søk i hele lageret** finner alle. Det samme gjelder filteret under Ruter, over 200 slag.
+- Er rørene fulle, samler benkene varene og sender dem sammen, i stedet for å stille stadig flere sendinger i kø.
+- **Alt reiser synlig gjennom rørene:** ingredienser, mellomledd og ferdig vare går fra lager til benk til benk til terminal. Vanlige bestillinger og «Hold fylt» reiser på samme måte nå, så de kommer ikke lenger med en gang.
+- **Ovner og maskiner på veien:** en benk inntil en ovn eller en maskin lærer det den lager, legger inn råvarene og tar ut det ferdige.
+- **Hold fylt** kan lage varene når de ikke finnes på lager.
+- Stoppes en jobb eller brytes en benk, går tingene tilbake til lageret eller til spilleren.
+- Klarere glass i rørene, så små ting som pinner og hakker synes like godt som blokker.
+- **Store nett:** terminalen henter det den viser én gang, ikke rør for rør, og bare jobber som har endret seg lagres. Det benkene gjør av og til, er spredt utover i stedet for å skje samtidig. Måles med `logistics_test <core> <repo> load [linjer] [lengde] [bestillinger]`.
+- Plassholderteksturer på benken.
+
+## 0.10.0 (punkt 807, krever API 1.283)
+- **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
+- **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.
+- Skuffer inntil hverandre er ett lager, og rørene finner skuffa som har varen. **Skuffestyringen** legger inn i alle fra ett sted.
+- **Stålkiste** (54 plasser) og **titankiste** (108 plasser).
+- **Stort lager:** hul boks av lagervegger, 1 til 7 blokker inni hver vei, 64 slag og 4096 ting per blokk. Rør kobles til hvor som helst på veggen.
+- Skuffer, tønner, lagerkassa, kistene og det store lageret er med i merkelappen `tnx:chest`, så NPC-er i andre addoner kan hente fra dem.
+- **Lagerkassa** slipper innholdet når den brytes (det forsvant før), og samler samme vare i samme kasse.
+- Plassholderteksturer på de nye blokkene.
+
+## 0.9.1 (punkt 780)
+- Lyd: båndene, pumpa og kompressoren høres når de fører noe. Krever en spillversjon med punkt 873.
+
 ## 0.9.0 (punkt 780)
 - **Lyd:** stengeventilen skrus med et klunk, bestillinger fra terminalen gir et lite signal og en ferdig stor tank klinger. Pumper, kompressorer og bånd er ikke med ennå (spillet mangler en måte å sette lyd på dem).
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

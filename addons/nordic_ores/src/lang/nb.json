@@ -814,6 +814,11 @@
     "block.nordic_ores.drill_head_1": "Borehode av jern",
     "block.nordic_ores.drill_head_2": "Borehode av kromstål",
     "block.nordic_ores.drill_head_3": "Borehode med diamant",
-    "block.nordic_ores.drill_pipe": "Borerør"
+    "block.nordic_ores.drill_pipe": "Borerør",
+    "nordic_ores.io.depth": "Høyden boret er på, -1 = ikke begynt",
+    "nordic_ores.io.arrived": "Sant: boret er framme",
+    "nordic_ores.io.stop": "Hvorfor boret venter, tom = ingenting i veien",
+    "nordic_ores.io.program": "Hva ovnen lager: pure, bronze, brass, steel eller stainless_steel",
+    "nordic_ores.io.melt": "Hvor full smeltetanken er, 0 til 1"
   }
 }

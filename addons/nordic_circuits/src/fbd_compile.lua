@@ -65,7 +65,7 @@ local MAKE = {
   in_bit = function(p) local d = source(p, "source") return d and "b(g(" .. q(d[1]) .. "," .. q(d[2]) .. "))", "no_source" end,
   in_num = function(p) local d = source(p, "source") return d and "n(g(" .. q(d[1]) .. "," .. q(d[2]) .. "))", "no_source" end,
   in_text = function(p) local d = source(p, "source") return d and "g(" .. q(d[1]) .. "," .. q(d[2]) .. ")==" .. q(p.is), "no_source" end,
-  in_content = function(p) local d = source(p, "source") return d and "n((g(" .. q(d[1]) .. ",'contents')or{})[" .. q(p.item) .. "])", "no_source" end,
+  in_content = function(p) local d = source(p, "source") return d and "n((g(" .. q(d[1]) .. "," .. q(d[2] or "contents") .. ")or{})[" .. q(p.item) .. "])", "no_source" end,
   in_button = function(p, _, _, id) local d = source(p, "source") return d and "press(" .. id .. ",n(g(" .. q(d[1]) .. "," .. q(d[2]) .. ")))", "no_source" end,
   const_bit = function(p) return tostring(p.on == true) end,
   const_num = function(p) return num(p.value) end,

@@ -1,0 +1,61 @@
+{
+  "structures": [
+    {
+      "id": "wall_1",
+      "palette": {
+        "A": "base:gravel",
+        "B": "nordic_building_blocks:cobblestone",
+        "C": "base:spruce_log",
+        "D": "nordic_villages:post"
+      },
+      "layers": [
+        [
+          "AAAAAAA",
+          "BBBBBBB",
+          "AAAAAAA"
+        ],
+        [
+          ".......",
+          "CCCCCCC",
+          "......."
+        ],
+        [
+          ".......",
+          "CCCCCCC",
+          "......."
+        ],
+        [
+          ".......",
+          "CCCCCCC",
+          "......."
+        ],
+        [
+          ".......",
+          ".D.D.D.",
+          "......."
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            3
+          ],
+          "dir": "s"
+        }
+      ]
+    }
+  ]
+}

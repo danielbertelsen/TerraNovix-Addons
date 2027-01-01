@@ -21,6 +21,9 @@ Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.p
 | logistics | valve | [Metal Creak 3 (ingudios, Freesound)](https://freesound.org/people/ingudios/sounds/119467/) |
 | logistics | order | [Notification (Fupicat, Freesound)](https://freesound.org/people/Fupicat/sounds/538149/) |
 | logistics | tank_clank | [hit - metallic - natural gas tank 01 (Anthousai, Freesound)](https://freesound.org/people/Anthousai/sounds/406554/) |
+| logistics | conveyor | [Industrial Conveyor Belt (Kinoton, Freesound)](https://freesound.org/people/Kinoton/sounds/519027/) |
+| logistics | pump | [waterpumpentertainmentfontain.wav (vumseplutten1709, Freesound)](https://freesound.org/people/vumseplutten1709/sounds/324106/) |
+| logistics | compressor | [COMPRESSOR.WAV (smokum, Freesound)](https://freesound.org/people/smokum/sounds/83224/) |
 | oil | pumpjack | [An oil pump is squeaking in an industrial oil field (felix.blume, Freesound)](https://freesound.org/people/felix.blume/sounds/203990/) |
 | oil | drill | [Robot arm, drill machine (misjoc, Freesound)](https://freesound.org/people/misjoc/sounds/401968/) |
 | oil | petrol_engine | [Gas Generator (Robo9418, Freesound)](https://freesound.org/people/Robo9418/sounds/840332/) |
@@ -63,9 +66,15 @@ Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.p
 | boats | bail | [Water Pouring Out of Bucket (Breviceps, Freesound)](https://freesound.org/people/Breviceps/sounds/508178/) |
 | rails | switch | [Pulling a lever.mp3 (A_Kuha, Freesound)](https://freesound.org/people/A_Kuha/sounds/676412/) |
 | rails | couple | [Clank1.wav (BMacZero, Freesound)](https://freesound.org/people/BMacZero/sounds/94127/) |
+| colonies | bell | [Church bell.wav (Audeption, Freesound)](https://freesound.org/people/Audeption/sounds/425172/) |
+| colonies | learned | [Short Success Sound Glockenspiel Treasure Video Game.mp3 (FunWithSound, Freesound)](https://freesound.org/people/FunWithSound/sounds/456965/) |
+| colonies | horn | [Viking Horn in D.wav (roemergruft, Freesound)](https://freesound.org/people/roemergruft/sounds/704440/) |
+| colonies | greet | [hmm oh.wav (esperar, Freesound)](https://freesound.org/people/esperar/sounds/170778/) |
+| survival | fire | [Fire burning loop (HenKonen, Freesound)](https://freesound.org/people/HenKonen/sounds/757203/) |
+| survival | gulp | [Water Bottle Gulp (qubodup, Freesound)](https://freesound.org/people/qubodup/sounds/792933/) |
+| survival | bandage | [Cloth Rip Uneven Long (Rudmer_Rotteveel, Freesound)](https://freesound.org/people/Rudmer_Rotteveel/sounds/591525/) |
 
 **Grense for like maskiner:** spillet spiller høyst 8 løkker samtidig (de nærmeste). Summingen i Nordic Power settes på
 høyst 24 omformere.
 
-**Ikke med:** pumper, kompressorer og bånd i Logistics. De er nettblokker uten maskintilstand, og mod-API-et kan ikke
-liste dem. Det trengs en lyd på nettblokken (i core) før de kan få lyd.
+Bånd, pumpe og kompressor i Logistics summer bare mens de fører noe (høyst fire løkker om gangen).

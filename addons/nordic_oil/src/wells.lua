@@ -14,6 +14,7 @@ local REACH, DEPTH = 10, 8 -- how far around the pipe's end a pumpjack draws
 tnx.register_component_type({ id = STATE, fields = {
     y = { type = "integer", unit = "1", default = -1 }, arrived = { type = "boolean", default = false },
     owner = { type = "integer", unit = "1", default = 0 },
+    stop = { type = "string", default = "" }, -- why it waits, for automation (a key under nordic_oil.well)
 } })
 tnx.register_grid_node({ block = INLET, resource = "tnx:shaft", role = "conductor", max_torque = 1000 })
 
@@ -124,7 +125,7 @@ local function hold_deep(k, heads, state)
     return r.ok and "unloaded" or "no_hold"
 end
 
-local function step(def, x, y, z)
+local function work(def, x, y, z)
     local pos = { x = x, y = y, z = z }
     local k = key(pos)
     local well = well_at(k)
@@ -203,6 +204,14 @@ local function step(def, x, y, z)
     end
 end
 
+local function step(def, x, y, z)
+    work(def, x, y, z)
+    local pos = { x = x, y = y, z = z }
+    local well = well_at(key(pos))
+    local state = state_of(well, pos)
+    if state and state.stop ~= (well.reason or "") then set_state(well, pos, { stop = well.reason or "" }) end
+end
+
 local function status(add, s, info)
     local well = well_at(key(s))
     local state = state_of(well, { x = s.x, y = s.y, z = s.z }) or {}
@@ -225,11 +234,16 @@ for _, def in ipairs(WELLS) do
     local controller = P .. def.id .. "_controller"
     def.head = P .. (def.field and "drill_head" or "pump_head")
     tnx.set_components(controller, { components = { [STATE] = {} } })
+    tnx.register_io({ block = controller, functions = {
+        { name = "depth", component = STATE, field = "y", text = "nordic_oil.io.depth" },
+        { name = "arrived", component = STATE, field = "arrived", text = "nordic_oil.io.arrived" },
+        { name = "stop", component = STATE, field = "stop", text = "nordic_oil.io.stop" },
+    } })
     tnx.register_grid_node({ block = controller, resource = "tnx:shaft", role = "consumer", torque = def.torque, ports = { down = "both" } })
     base.define({
         id = P .. def.id, controller = controller, head = def.head, field = def.field, barrel = def.barrel, torque = def.torque,
         pattern = def.pattern,
-        key = { C = controller, S = INLET, H = def.head, R = FRAME, F = { FRAME, HATCH } },
+        key = { C = controller, S = INLET, H = def.head, R = FRAME, F = { FRAME, HATCH, base.CONTROL } },
         buffers = { [STROKE] = { capacity = 2, port = "none" }, [OIL] = { capacity = def.tank, port = "out" } },
         hatches = { { block = HATCH, buffers = { OIL }, mode = "out" } },
         drives = { { id = "shaft", kind = "shaft", rpm = 60, torque = def.torque, min_rpm = 20 } },

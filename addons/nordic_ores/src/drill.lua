@@ -25,6 +25,7 @@ for _, ore in ipairs(require("catalog").ores) do raw[ore.id], metal[ore.id] = or
 tnx.register_component_type({ id = STATE, fields = {
     y = { type = "integer", unit = "1", default = -1 }, arrived = { type = "boolean", default = false },
     owner = { type = "integer", unit = "1", default = 0 },
+    stop = { type = "string", default = "" }, -- why it waits, for automation (a key under nordic_ores.drill.reason)
 } })
 
 local LEGS2, TOP2 = { "F  F", "    ", "    ", "F  F" }, { "FFFF", "FFFF", "FFFF", "FFFF" }
@@ -182,7 +183,7 @@ local function bore(tier, rig, info, state, heads, outs, stones, pos)
     return why
 end
 
-local function step(def, x, y, z)
+local function work(def, x, y, z)
     local tier, pos = def.tier, { x = x, y = y, z = z }
     local k = key(pos)
     local rig = rig_at(k)
@@ -211,6 +212,13 @@ local function step(def, x, y, z)
         rig.reason = stop
         if ok then rig.credit = rig.credit - 1 end
     end
+end
+
+local function step(def, x, y, z)
+    work(def, x, y, z)
+    local pos = { x = x, y = y, z = z }
+    local state, stop = tnx.components.get_block(pos, STATE), rig_at(key(pos)).reason or ""
+    if state and state.stop ~= stop then tnx.components.set_block(pos, STATE, { stop = stop }) end
 end
 
 local function state_of(s) return tnx.components.get_block({ x = s.x, y = s.y, z = s.z }, STATE) or {} end
@@ -242,6 +250,11 @@ for i, tier in ipairs(TIERS) do
     local controller = PREFIX .. "drill_controller_" .. i
     tier.head = PREFIX .. "drill_head_" .. i
     tnx.set_components(controller, { components = { [STATE] = {} } })
+    tnx.register_io({ block = controller, functions = {
+        { name = "depth", component = STATE, field = "y", text = "nordic_ores.io.depth" },
+        { name = "arrived", component = STATE, field = "arrived", text = "nordic_ores.io.arrived" },
+        { name = "stop", component = STATE, field = "stop", text = "nordic_ores.io.stop" },
+    } })
     base.define({
         id = PREFIX .. "drill_" .. i,
         tier = tier,
@@ -250,7 +263,7 @@ for i, tier in ipairs(TIERS) do
         controller = controller,
         shaft_inlet = INLET,
         pattern = tier.pattern,
-        key = { C = controller, S = INLET, H = tier.head, R = FRAME, F = { FRAME, base.OUTPUT_HATCH, STONE_HATCH } },
+        key = { C = controller, S = INLET, H = tier.head, R = FRAME, F = { FRAME, base.OUTPUT_HATCH, STONE_HATCH, base.CONTROL } },
         buffers = { [STROKE] = { capacity = 2, port = "none" } },
         recipes = { { id = PREFIX .. "drill_stroke_" .. i, time = tier.time, outputs = { [STROKE] = 1 } } },
         shaft = tier.shaft,

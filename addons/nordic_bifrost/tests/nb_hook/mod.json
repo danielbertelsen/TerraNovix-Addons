@@ -1,0 +1,2 @@
+{ "format": 1, "id": "nb_hook", "name": "Nordic Bifrost picture hook", "version": "0.0.1", "description": "Only for tests/nb_shoot.gd: fills the hall. Not shipped.",
+  "api": "1.280", "category": "gameplay", "runtime": "lua", "main": "main.lua", "permissions": ["world.edit", "players.move"], "depends": ["base", "nordic_bifrost"] }

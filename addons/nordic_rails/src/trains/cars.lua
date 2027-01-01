@@ -7,7 +7,7 @@ local tracks = require("tracks")
 local M = "nordic_rails:"
 local CAR, BOGIE = M .. "car", M .. "bogie"
 local GAP = 1 -- blokker mellom to koblede vogner
-local C = { GAP = GAP, links = tracks.links } -- links: front, rear, b1, b2
+local C = { GAP = GAP, links = tracks.links, working = {} } -- links: front, rear, b1, b2. working: borene i arbeid (bore.lua)
 
 local setups = {}  -- vogn-id -> { length, bogies, waiting, x, y, z, yaw }
 local part_of = {} -- subgrid-id -> vogn-id mens vogna settes ut
@@ -151,7 +151,7 @@ local function place_car(e, length)
   -- flyttes rett på skinnene i neste steg (finish). Der den lages, trenger den ikke ha plass (`overlap`): i en tunnel eller en
   -- bratt skråning har den det bare langs sporet, og det er alt sjekket over.
   local x, y, z = math.floor(a.x), math.floor(a.y + rails.RIDE), math.floor(a.z)
-  local r = tnx.subgrids.spawn(M .. "frame_" .. length, x, y, z, 0, CAR, true)
+  local r = tnx.subgrids.spawn(e.item, x, y, z, 0, CAR, true)
   if not r.ok then return say(e.player, "car.blocked") end
   local axle = B.AXLE[length]
   local set = { length = length, waiting = 3, bogies = {}, x = a.x, y = a.y + rails.RIDE, z = a.z, yaw = math.deg(math.atan(-dz, dx)) }
@@ -275,13 +275,20 @@ end)
 -- Skiftenøkkel på en vogn: ta den opp, når spilleren ikke har bygd noe på den.
 local function pick_up(player, id)
   local g = tnx.subgrids.get(id)
-  if C.speed(id) > 0.05 then return say(player, "car.moving") end
+  if C.speed(id) > 0.05 or C.working[id] then return say(player, "car.moving") end
   local links = C.links(id)
   if links.front.other or links.rear.other then return say(player, "car.coupled") end
-  local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = id })
-  for name in pairs(s.counts) do
-    if not B.FRAME_BLOCKS[name] then return say(player, "car.not_empty") end
+  local s = tnx.world.scan({ x = 0, y = 0, z = 0, frame = id }, { x = g.size.x - 1, y = g.size.y - 1, z = g.size.z - 1, frame = id }, { positions = true, max = 4096 })
+  local bore = s.counts[B.CONTROL]
+  for _, p in ipairs(s.positions) do
+    if not (B.FRAME_BLOCKS[p.block] or bore and B.BORE_BLOCKS[p.block]) then return say(player, "car.not_empty") end
+    local at = { x = p.x, y = p.y, z = p.z, frame = id }
+    if B.BORE_BLOCKS[p.block] == "holds" and next(tnx.containers.list(at).items or {}) then
+      return say(player, "bore.not_empty")
+    end
   end
+  -- Steinen som er igjen i boren når lukene er fulle.
+  for item, n in pairs(bore and (tnx.transport.contents({ x = 6, y = 3, z = 2, frame = id }) or {}).items or {}) do tnx.inventory.give(player, item, n) end
   local drives = 0
   for _, b in ipairs(C.bogies(id)) do
     if C.driven(b) then drives = drives + 1 end
@@ -289,7 +296,7 @@ local function pick_up(player, id)
   end
   remove_grid(id)
   tnx.paths.remove("nordic_rails:r" .. id)
-  tnx.inventory.give(player, M .. "frame_" .. g.size.x, 1)
+  tnx.inventory.give(player, bore and B.BORE or M .. "frame_" .. g.size.x, 1)
   if drives > 0 then tnx.inventory.give(player, M .. "drive_bogie", drives) end
 end
 
@@ -307,6 +314,7 @@ end
 
 local LENGTH_OF = {}
 for _, n in ipairs(B.LENGTHS) do LENGTH_OF[M .. "frame_" .. n] = n end
+LENGTH_OF[B.BORE] = 11
 
 tnx.on("item_used", function(e)
   if not e.has_target then return end

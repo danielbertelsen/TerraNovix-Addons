@@ -4,6 +4,7 @@
 #   bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
 #   BIOMES=1 TEST=nc_biomes_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   alle byggene finnes med Nordic Biomes (og uten BIOMES)
 #   FARMING=1 TEST=nc_farm_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   bonden med Nordic Farming (og uten FARMING); nc_colony_test.gd prøver maten
+#   LOGISTICS=1 TEST=nc_storage_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   maten ligger i en skuff fra Nordic Logistics (ADDONS=mappe: hent den derfra)
 #   TEST=nc_colony_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>   kolonien: rådhus, senger, innflytting, natt
 # Bruker sin egen hjemmemappe, så verdener, innstillinger og strukturer på maskinen røres ikke.
 set -euo pipefail
@@ -21,6 +22,7 @@ mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"
 for id in nordic_villages nordic_building_blocks nordic_colonies; do cp -r "$HERE/../../$id/src" "$MODS/$id"; done
 if [ "${BIOMES:-}" = 1 ]; then cp -r "$HERE/../../nordic_biomes/src" "$MODS/nordic_biomes"; fi
 if [ "${FARMING:-}" = 1 ]; then cp -r "$HERE/../../nordic_farming/src" "$MODS/nordic_farming"; fi
+if [ "${LOGISTICS:-}" = 1 ]; then for id in nordic_machines nordic_logistics; do cp -r "${ADDONS:-$HERE/../..}/$id/src" "$MODS/$id"; done; fi
 cp -r "$HERE/nc_hook" "$MODS/nc_hook" # bare for kolonitesten: gjør innbyggerne sultne eller kalde
 RUN=("$GODOT" --headless)
 EXTRA=()

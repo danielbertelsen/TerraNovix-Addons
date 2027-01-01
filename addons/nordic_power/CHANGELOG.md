@@ -1,5 +1,12 @@
 # Nordic Power: endringer
 
+## 0.13.0 (punkt 877, krever core med `io_converters`)
+- **Styringsluker:** kjelen, turbinene, generatorene, trafoene, girkassa, de store motorene, vanninntaket, vindmølla og vindturbinen tar PLS-luka og signalluka fra Nordic Circuits i veggen. På vannhjul, batteribank, dynamo og liten motor står luka inntil.
+- En luke kobler maskinen ut og inn, og melder effekt, spenning, turtall eller lagret strøm. Vinduet sier fra når en luke har stoppet den.
+
+## 0.12.0 (punkt 864, krever core med `pollution_kinds`)
+- Kjelen slipper ut røyk, og sur gass når den går på kull eller olje. Samme mengder som før; tallene står nå i oppskriftene her og ikke i Nordic Environment.
+
 ## 0.11.0 (punkt 780)
 - **Lyd:** vannhjul, vindmølle, stor vindturbin, vannturbin, dampmaskin, dampturbiner og kjel høres når de går. Motorer, generatorer, transformatorer og gir summer når det går strøm eller kraft gjennom dem.
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

@@ -33,3 +33,5 @@ Lin blir til tråd.
 - **Innhøsteren** høster modne planter inntil 4 blokker unna, sår på nytt og samler avlingen. Åpne den for å ta ut, eller la rør hente.
 - En **bikube** med sverm inntil 6 blokker unna gir ekstra avling.
 - Sett vanningsanlegget og innhøsteren i samme høyde som plantene.
+
+En styringsluke fra Nordic Circuits inntil innhøsteren kan stoppe den, og melde hvor full den er.

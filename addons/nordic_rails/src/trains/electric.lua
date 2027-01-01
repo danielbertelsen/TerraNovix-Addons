@@ -14,7 +14,7 @@ if B.POWERED then
   local P = "nordic_power:"
   tnx.register_multiblock({ id = B.CABINET, controller = B.CABINET,
     pattern = { { "FFF", "FFF" }, { "FFF", "FCF" }, { "   ", " H " } },
-    key = { C = B.CABINET, F = B.HOUSING, H = { P .. "line_terminal_22000", P .. "bushing_22000", P .. "bushing_22000_west", P .. "bushing_22000_north", P .. "bushing_22000_east" } } })
+    key = { C = B.CABINET, F = { B.HOUSING, "#tnx:control_hatch" }, H = { P .. "line_terminal_22000", P .. "bushing_22000", P .. "bushing_22000_west", P .. "bushing_22000_north", P .. "bushing_22000_east" } } })
   tnx.register_grid_node({ block = B.CABINET, resource = "tnx:power", role = "storage", rate = CHARGE, discharge_rate = 0.001, capacity = CAPACITY,
     ports = { up = "both" } })
 end
@@ -61,7 +61,7 @@ local function level(c)
   local n = tnx.grid.info(c.x, c.y, c.z)
   if n and n.level then
     local m = tnx.multiblock.info(c.x, c.y, c.z)
-    c.level, c.formed = n.level, m and m.formed or false
+    c.level, c.formed = n.level, m and m.formed and n.enabled ~= false or false -- en styringsluke kan slå skapet av
   end
   return c.formed and c.level or 0, n ~= nil
 end

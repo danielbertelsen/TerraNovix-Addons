@@ -4,6 +4,82 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.287 (2027-01-01, Styringsluker på generatorer, motorer og trafoer (punkt 877))
+- **`run` fra en PLS eller styringsluke stopper blokka i nettet:** en kilde, et lager eller en multiblokk-omformer er ute av nettet så lenge `run` er usant, også når maskinen bare viser en tilstand. Blokkas egen bryter røres ikke.
+- **Omformere kan leses:** `power` (W ut), `rpm` og `voltage` (`voltage_b` når begge sidene er strøm).
+- Maskiner uten oppskrifter og drivverk viser ikke lenger `speed`, `recipe`, `select_recipe`, `progress` og `cycles` i lista over det de kan.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_converters`.
+
+## 1.286 (2027-01-01, Dreide og tilkoblede blokker i multiblokker, tekstfelt som følger tastene (punkt 876))
+- En blokk i `walls`, `corners`, `inside`, `key` eller `hatches` gjelder nå også variantene spillet lager av den: dreide (`rotates`) og tilkoblede (`connects`). Før passet bare blokka slik den er skrevet, og en addon kan ikke føre opp variantene selv. Nå kan en boks ha skap, terminaler og kabler i seg.
+- Test: `native/bench/multiblock_frame_test.cpp`.
+- **Tekstfelt med `notify`** i addon-vinduer melder nå også 0,35 sekunder etter siste tast, ikke bare ved Enter eller når feltet mister fokus. Svaret fra addonen tar verken markøren eller det spilleren har skrevet imens. Antallsvinduet i Logistics og Bifrost regner dermed planen ut av tallet som står der. Test: `game/tools/test_addon_list.gd`.
+- **Tom egen server:** `calendar.get()` ga `nil` til første spiller kom, fordi været ble pauset før det hadde publisert klokka. Den publiseres nå når serveren settes opp.
+- Egenskaper: `multiblock_variants`.
+
+## 1.285 (2027-01-01, Flere biomer i ett stempel (punkt 870))
+- **`biomes` og `biome_file`** på et stempel: en rå fil med én byte per punkt sier hvilket biom som ligger hvor (0 = det klimaet gir). En isbre får is på breen, grus foran og vanlig skog utenfor.
+- **`cliff`** på et biom: blokken i de bratte sidene i stedet for stein (is i isveggen, basalt i lavakanten). Gjelder `base:regions`.
+- `patches` virker nå også på et biom som kommer fra et stempel, og `dip` kan være 0 (gress i berget uten en grop).
+- `"cold": false` på et biom holder det snøfritt også over snøgrensa.
+- Basens vulkankjegler legges ikke lenger på et stempel.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `stamp_biome_map`.
+
+## 1.284 (2026-12-31, Varer som reiser i rørene, og utregning av mellomledd (punkt 875))
+- **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.
+- **`recipes.plan`**: hva som må lages, i hvilken rekkefølge, for å få et antall av en ting, med alle mellomledd, merkelapper, maskinoppskrifter, låste oppskrifter, det som tas fra lageret, det som mangler og det som blir til overs. Den vet ingenting om rør.
+- **`transport.transfers`** har `travel` og `sent`.
+- **`cell`** på en liste i et vindu (`ui.open`): radene blir ruter i et rutenett med bilde og antall, opptil 1000, med samme søk og klikk.
+- Et vindu som ligger under et annet, husker søket og rullingen til det kommer fram igjen.
+- **Rettet:** `transport.send` til og fra en luke i en multiblokk flyttet ingenting, fordi reservasjonen lå på luka og ikke på styringen.
+- `S_MOD_UI` kan være `parcels` (varene på vei). En klient som ikke kjenner det, ser bort fra det.
+- **`grid.members`** kan gi bare én ressurs (`resource`), og maskinene av en type som står inntil nettet (`machines`), så en addon slipper å gå gjennom hvert rør.
+- **Raskere:** et stort rørnett i ro koster 13 % av før i nettsteget (3060 rør: 13,4 til 1,8 ms). Hvem som står inntil rørene, huskes til noe endres, og rørene leses ikke på nytt. Maskiner der alt har `port = "none"`, er ikke med i den automatiske fordelingen.
+- Minnet om naboene kastes bare når en blokk inntil nettet endres, og kontrollen hvert tiende sekund er delt på to steg.
+- **Jevnere bilder på klienten:** glassrørene (`pipe_view.gd`) leste hvert rør to ganger i sekundet, også de tomme: 15 ms med 2016 rør. `find_block_states` har fått `carrying` (bare noder som fører noe), og det samme koster nå 0,4 ms.
+- Varene på vei tegnes av `ParcelField` (C++): bare der varen er nå, med modellen innen 24 blokker, som en liten kloss i varens farge til 72, og ikke lenger unna. 2000 varer: 2,6 millioner trekanter ned til 55 000. Måles med `game/tools/bench_parcels.gd`.
+- `flow` på rørene teller ikke lenger pakker på vei (`travel`): de tegnes for seg selv, og hvert rør i nettet slipper å skrives på nytt. `delivered` på nettet teller dem fortsatt.
+- **Rettet:** varer på vei falt på bakken når verdenen ble lastet igjen, eller når en spiller kom tilbake, fordi kartet og nettet kommer inn litt etter litt. De venter nå og leter på nytt til rørene er på plass.
+- Test: `native/bench/parcel_test.cpp`, `native/bench/craft_plan_test.cpp`, `game/tools/test_parcel_view.gd`.
+- Egenskaper: `transport_travel`, `recipe_plan`, `ui_list_grid`, `grid_members_machines`.
+
+## 1.283 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
+- **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.
+- **`gather = true`** på et lager: av lagre med lik prioritet får det som alt har slaget, resten av det.
+- **`contents_view = true`**: varene og antallene tegnes på forsiden (1, 2 eller 4 slag). Alt er ett tegnekall.
+- **`slot_capacity`** følger med når `grid.set` endrer `capacity`.
+- **Lagre er kister:** `containers.*`, jobbkøen (NPC-er som henter og leverer) og ruter virker på lagre i et typet nett for gjenstander, med `kind = "storage"`. En node med **`access = "network"`** svarer for alle lagrene i nettet sitt.
+- **`front_hit = true`** i `register_block` og hendelsen **`block_hit`**: et slag på forsiden går til addonen og graver ikke. Sniking graver som vanlig.
+- **`block_used`** har `face`, `u` og `v`: hvor på blokka spilleren klikket.
+- **Rettet:** `inventory.take_slot` synes i `get`, `list` og `held` med en gang. To raske klikk kunne ta samme stabel to ganger.
+- Test: `native/bench/drawers_test.cpp`, `game/tools/test_drawers.gd`.
+- Egenskaper: `grid_drawers`, `block_hit`, `storage_chests`.
+
+## 1.282 (2026-12-31, Forurensing med ferdige følger (punkt 864))
+- **Kjernen har røyk (`tnx:smoke`) og sur gass (`tnx:sour_gas`) selv**, med følger for planter, dyr, vann og spilleren: varsel i fire trinn, lunger som slites (`tnx:lungs`), hoste, og surt vann som svir.
+- **To verdensinnstillinger:** hvor sterkt det virker (`pollution`: av, mild, vanlig, streng) og hvor lenge det varer (`pollution_time`).
+- **Egne slag med egne følger:** `toxic`, `acid`, `radiation` og `effect` i `register_pollutant`.
+- **`pollution` i maskinoppskrifter:** enheter per runde. Hver addon sier hva dens egne maskiner slipper ut. Den vanlige ovnen gir litt røyk.
+- **Piper og filtre:** `pollution.set_block` virker også på maskinene og på `pollution.emit` uten `height`, og hendelsen `pollution_sources` sier hvert 10. sekund hva som slapp ut og hva filteret tok.
+- `pollution.at` har fått `level` og `bad_water`, og klær (`tnx:clothing`) feltet `air` for masker.
+- **Brudd:** addonene kan ha seks egne slag til sammen, ikke åtte. `pollution.emit` uten `height` følger filteret og pipa på blokka.
+- Test: `native/bench/pollution_life_test.cpp`.
+- Egenskaper: `pollution_kinds`.
+
+## 1.281 (2026-12-31, Arbeidstempo for NPC-er (punkt 872))
+- **`npcs.set_pace(id, factor)`**: hvor fort en NPC går, bygger og graver, fra 0,5 til 2 (1 er vanlig). Lagres med NPC-en.
+- Egenskaper: `npc_pace`.
+
+## 1.280 (2026-12-31, Styringsluker i maskiner og multiblokker (punkt 877))
+- **`"#merkelapp"` i `register_multiblock`** (`key`, `walls`, `corners`, `inside`) godtar alle blokkene i merkelappen. `#tnx:control_hatch` er styringslukene, så en maskinaddon tar imot dem uten å kreve addonen som har dem. En `formed_model` skjuler dem ikke.
+- **En programmerbar blokk som også er en `port`** ser maskinen den står ved fra sitt eget program. Med `ports = {}` er den ikke på noen buss.
+- **`fill`** på maskiner: hvor full hver buffer er, 0 til 1.
+- Flate ikoner (ledninger, planter og ting på bakken) får fargetonen til blokka (`tint`); de 16 isolerte ledningene var alle hvite.
+- Test: `native/bench/plc_io_test.cpp`, `game/tools/test_formed_models.gd`, `game/tools/test_block_icons.gd`.
+- Egenskaper: `multiblock_tags`, `bus_hatch`, `io_fill`.
+
 ## 1.279 (2026-12-31, Lyd på pumper, kompressorer og bånd (punkt 873))
 - `sound` i `register_grid_node` går som en løkke nær spilleren så lenge noden fører noe. Høyst fire løkker om gangen, valgt i C++.
 - Test: `native/bench/near_sounds_test.cpp`, `game/tools/test_belt_item_game.gd`.

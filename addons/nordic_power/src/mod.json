@@ -2,9 +2,9 @@
   "format": 1,
   "id": "nordic_power",
   "name": "Nordic Power",
-  "version": "0.11.0",
+  "version": "0.13.0",
   "description": "Water wheels, windmills, a large wind turbine, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
-  "api": "1.267",
+  "api": "1.287",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
@@ -15,6 +15,9 @@
     "nordic_ores"
   ],
   "requires": [
+    "multiblock_tags",
+    "io_catalog",
+    "io_converters",
     "resource_grid",
     "standard_resources",
     "ui_windows",
@@ -55,7 +58,8 @@
     "machine_fluid_tanks",
     "machine_capacity",
     "machine_generates",
-    "frame_plan"
+    "frame_plan",
+    "pollution_kinds"
   ],
   "permissions": [
     "world.edit",

@@ -514,6 +514,10 @@
     "nordic_power.steam.need_water": "Hold a bucket of water.",
     "nordic_power.steam.need_fuel": "Hold coal, logs or a bucket of liquid fuel.",
     "nordic_power.steam.full": "There is no room for more.",
-    "nordic_power.steam.not_built": "The boiler is not finished."
+    "nordic_power.steam.not_built": "The boiler is not finished.",
+    "nordic_power.station.held": "Stopped by a control hatch or PLC",
+    "nordic_power.io.water": "The water that goes through now",
+    "nordic_power.io.power": "The power it gives now",
+    "nordic_power.io.rpm": "Speed of the shaft"
   }
 }

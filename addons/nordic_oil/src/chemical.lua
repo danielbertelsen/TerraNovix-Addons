@@ -7,6 +7,7 @@ local FLUID_IN, ITEM_IN, ITEM_OUT = P .. "chemical_hatch", P .. "item_input_hatc
 local PETROL, HEAVY, COAL, GRAVEL = P .. "petrol", P .. "heavy_oil", "base:coal", "base:gravel"
 local RUBBER, PLASTIC, ASPHALT = P .. "rubber", P .. "plastic", P .. "asphalt"
 local TEXT = "nordic_oil.chemical."
+local FUMES = { ["tnx:smoke"] = 1 / 3, ["tnx:sour_gas"] = 4 / 3 } -- per run
 
 tnx.register_grid_node({ block = CTRL, resource = "tnx:power", role = "consumer", rate = 10000, accepts = { min = 200, max = 1100 } })
 
@@ -28,7 +29,7 @@ local function item(port) return { capacity = 64, port = port } end
 base.define({
     id = ID, controller = CTRL,
     pattern = { { "FLF", "FFF", "FCF" }, { "FFF", "F F", "FFF" }, { "TTT", "TTT", "TTT" } },
-    key = { C = CTRL, L = FLUID_IN, F = { CASING, ITEM_IN, ITEM_OUT }, T = P .. "tower_casing" },
+    key = { C = CTRL, L = FLUID_IN, F = { CASING, ITEM_IN, ITEM_OUT, base.CONTROL }, T = P .. "tower_casing" },
     buffers = {
         [PETROL] = { capacity = 8, port = "in" }, [HEAVY] = { capacity = 8, port = "in" },
         [COAL] = item("in"), [GRAVEL] = item("in"),
@@ -41,9 +42,9 @@ base.define({
     },
     drives = { { id = "electric", kind = "grid", resource = "tnx:power" } },
     recipes = {
-        { id = P .. "make_rubber", time = 10, inputs = { [PETROL] = 1, [COAL] = 1 }, outputs = { [RUBBER] = 8 } },
-        { id = P .. "make_plastic", time = 10, inputs = { [PETROL] = 1 }, outputs = { [PLASTIC] = 8 } },
-        { id = P .. "make_asphalt", time = 10, inputs = { [HEAVY] = 1, [GRAVEL] = 16 }, outputs = { [ASPHALT] = 16 } },
+        { id = P .. "make_rubber", time = 10, inputs = { [PETROL] = 1, [COAL] = 1 }, outputs = { [RUBBER] = 8 }, pollution = FUMES },
+        { id = P .. "make_plastic", time = 10, inputs = { [PETROL] = 1 }, outputs = { [PLASTIC] = 8 }, pollution = FUMES },
+        { id = P .. "make_asphalt", time = 10, inputs = { [HEAVY] = 1, [GRAVEL] = 16 }, outputs = { [ASPHALT] = 16 }, pollution = FUMES },
     },
     status = status,
     fx = { working = { sound = P .. "chemical_plant", range = 32 } },

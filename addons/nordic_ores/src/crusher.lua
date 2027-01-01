@@ -29,7 +29,7 @@ base.define({
     },
     key = {
         C = PREFIX .. "crusher_controller", S = PREFIX .. "crusher_shaft_inlet", R = FRAME,
-        F = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH },
+        F = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH, base.CONTROL },
     },
     input_tag = "#nordic_ores:crushable",
     output_tag = "#nordic_ores:crushed_materials",

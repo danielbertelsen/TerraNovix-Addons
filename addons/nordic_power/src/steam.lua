@@ -9,7 +9,8 @@ local BOILER, WALL = prefix .. "boiler", prefix .. "boiler_wall"
 local STEAM_PORT, WATER_PORT, FUEL_PORT = prefix .. "steam_port", prefix .. "water_port", prefix .. "fuel_port"
 local HEAT, WATER_PER_STEAM = 5e5, .01      -- J and m3 of water in 1 m3 of steam
 local CELL = 25000                          -- W of heat per block of room in the boiler
-local FUEL = { { COAL, .1 }, { LOGS, .5 }, { OIL, .01 } }  -- burned per m3 of steam (coal 5 MJ, a log 1 MJ, oil 50 MJ/m3)
+-- Burned per m3 of steam (coal 5 MJ, a log 1 MJ, oil 50 MJ/m3), and what 1 MJ of heat lets out: smoke and sour gas.
+local FUEL = { { COAL, .1, 5 / 3, 1 / 3 }, { LOGS, .5, 5 / 6, 0 }, { OIL, .01, 2 / 3, .5 } }
 local PERIOD, WARM_UP, COOL_DOWN, COLD = 2, 60, 300, .1  -- seconds; a cold boiler gives a tenth
 local TANK = 8
 local BATCH = .5  -- m3 of steam per cycle: the engine runs at most 8 cycles a second, and the biggest boiler makes 4 m3
@@ -173,7 +174,7 @@ return function(blocks, block)
   block(STEAM_PORT, { texture = "steam_port", visible = true })
 
   tnx.register_multiblock({ id = BOILER, controller = BOILER,
-    frame = { walls = { WALL, FUEL_PORT, WATER_PORT, STEAM_PORT }, min = { x = 1, y = 2, z = 1 }, max = { x = 4, y = 5, z = 4 } },
+    frame = { walls = { WALL, FUEL_PORT, WATER_PORT, STEAM_PORT, station.CONTROL }, min = { x = 1, y = 2, z = 1 }, max = { x = 4, y = 5, z = 4 } },
     hatches = { { block = FUEL_PORT, buffers = { COAL, LOGS, OIL }, mode = "in" }, { block = WATER_PORT, buffers = { WATER }, mode = "in" },
       { block = STEAM_PORT, buffers = { STEAM }, mode = "out" } } })
   tnx.register_machine({ id = BOILER, block = BOILER, multiblock = BOILER, screen = false,
@@ -182,7 +183,8 @@ return function(blocks, block)
     fx = { working = { light = { color = "#ff9a4a", energy = 1.2, range = 6, flicker = .3 }, sound = "nordic_power:boiler_fire" } } })
   for _, f in ipairs(FUEL) do
     tnx.register_machine_recipe({ id = BOILER .. "_" .. f[1]:match("(%w+)$"), machine = BOILER, time = HEAT / CELL * BATCH,
-      inputs = { [WATER] = WATER_PER_STEAM * BATCH, [f[1]] = f[2] * BATCH }, outputs = { [STEAM] = BATCH } })
+      inputs = { [WATER] = WATER_PER_STEAM * BATCH, [f[1]] = f[2] * BATCH }, outputs = { [STEAM] = BATCH },
+      pollution = { ["tnx:smoke"] = f[3] * HEAT * BATCH / 1e6, ["tnx:sour_gas"] = f[4] * HEAT * BATCH / 1e6 } })
   end
   station.add(BOILER, { title = "block.nordic_power.boiler", plans = { { id = BOILER } }, status = boiler_status, prepare = with_ports,
     size = { { "x", 1, 4, 2 }, { "y", 2, 5, 3 }, { "z", 1, 4, 2 } },
@@ -194,7 +196,7 @@ return function(blocks, block)
     blocks[id] = { mechanical = true }
     tnx.register_grid_node({ block = id, resource = "tnx:shaft", role = "source", rpm = e.rpm, max_torque = e.watts / (e.rpm * 2 * math.pi / 60) })
     tnx.register_multiblock({ id = id, controller = id, mirror = false, pattern = e.pattern,
-      key = { C = id, T = casing, P = STEAM_PORT, W = WATER_PORT, S = socket },
+      key = { C = id, T = { casing, station.CONTROL }, P = STEAM_PORT, W = WATER_PORT, S = socket },
       hatches = { { block = STEAM_PORT, buffers = { STEAM }, mode = "in" }, { block = WATER_PORT, buffers = { WATER }, mode = "out" } },
       formed_model = { id = id, texture = prefix .. "machinery", hide = { "C", "T", "S" }, clips = { working = "ccw", unloaded = "ccw" } } })
     local per_second = e.watts / e.efficiency / HEAT

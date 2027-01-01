@@ -1,5 +1,49 @@
 # Endringer
 
+## 0.19.1 (punkt 780)
+- Lyd: klokke når kolonien grunnlegges og vokser, klang når noe er forsket ferdig, horn ved angrep, og innbyggerne hilser med stemme.
+
+## 0.19.0
+- **Skuffer og store lagre er kister (punkt 807):** innbyggerne henter mat, varer og materialer fra skuffer, tønner, kasser, større kister og det store lageret i Nordic Logistics 0.10, og legger fra seg der, som i en vanlig kiste. Det gjelder alle blokker en addon har lagt i merkelappen `tnx:chest`. En skuffestyring er ikke selv et lager; skuffene inntil er med hver for seg.
+
+## 0.18.0
+- **Evnene gir fart til alle yrkene (punkt 872):** en flink byggmester, skogshogger, bonde, gruvearbeider eller et flinkt bud går fortere og bruker kortere tid på hver blokk. En som passer dårlig, bruker lengre tid. Bedre verktøy fra universitetet virker også på dem.
+- Krever et spill med punkt 872. I et eldre spill arbeider de som før.
+- **Rettet:** senger, kister og arbeidsplasser som sto på landet før rådhuset ble satt, eller før landet vokste, regnes nå med i byen.
+- **Rettet:** navnene i forskningslista kuttes ikke lenger, og fjøset på nivå 1 har en lykt.
+
+## 0.17.0
+- **Landet vokser med byen (punkt 863):** hvert ferdige bygg gir land 16 blokker ut fra seg, og et vakttårn eller murtårn 32, 40 og 48 blokker på nivå 1, 2 og 3. Bygg ved kanten for å utvide dit du vil, opptil 128 blokker fra rådhuset til hver side (257 blokker bredt). Rådhuset gir fortsatt land som før.
+- Landet kan ikke vokse inn i en annen koloni, og en ny koloni kan ikke grunnlegges på land som er tatt.
+- Fiender som angriper, kommer fra kanten av landet, også når det er stort.
+- **Muren følger bakken:** neste del av bymuren står på bakken der den kommer, inntil tre blokker høyere eller fire lavere.
+- **Dyrene blir i fjøset:** gjerdet er to blokker høyt, og døra står mellom stolper. Et fjøs som alt er bygd, får det nye gjerdet når det bygges til neste nivå.
+- **Lysere hus:** lamper under takbjelkene på nivå 2 og 3 i rådhuset, smia, verkstedet, fjøset, fiskerhytta, skolen og universitetet, og mer innredning på nivå 3.
+- **Rettet:** en innbygger som bytter yrke, forsvinner ikke et øyeblikk. Tekstene i forskningslista kuttes ikke. Steinhelle av brostein har fått oppskrift, så snekkeren kan lage den til bymuren.
+
+## 0.16.0
+- **Bymur (punkt 860):** mur, hjørne, port og murtårn i tre nivåer: palisade, steinmur og høy mur av murstein. Alle delene er sju blokker brede og passer sammen uansett hvordan de er snudd.
+- **Bygg muren på rad:** trykk **Bygg her**, og neste del står klar ved siden av. Bytt til hjørne, port eller tårn underveis. Hjørnet svinger mot innsiden, og kan snus for å svinge utover.
+- Porten har tre dører, som innbyggerne åpner selv. Tårnet har stige til taket, og fra nivå 2 en vei ut på muren. Vaktene holder ulv og bjørn unna rundt murtårn også.
+- Rådhuset samler hele muren i én rad, og ett trykk bestiller neste nivå for alle delene.
+- Nytt emne på skolen: Murverk, som låser opp bymuren.
+
+## 0.15.0
+- **Skole og universitet (punkt 859):** to nye bygg i tre nivåer, med lærere og lærde. I den nye fanen Forskning i rådhuset velger du hva de skal arbeide med, og betaler med noe fra kistene. Et emne tar omtrent 4 til 12 minutter for én innbygger, og kortere tid når flere eller flinkere arbeider med det.
+- **Noen bygg må læres først:** skolen låser opp fjøset, smia og universitetet. Universitetet låser opp nivå 3 for alle bygg. Alt en ny koloni trenger, er åpent fra start.
+- Universitetet kan også gi bedre verktøy, bedre læremåter og sterkere vakter.
+- En skole med lærer gjør at alle innbyggerne lærer yrkene sine fortere.
+
+## 0.14.0
+- **Innbyggerne har evner (punkt 862):** styrke, håndlag, natur, matlaging, rask til beins og kløkt, fra 1 til 10. Hvert yrke bruker to av dem. Den som passer godt, arbeider opptil halvannen gang så fort, og den som passer dårlig, bruker litt lengre tid. De blir bedre av å arbeide.
+- **Velg folk til jobber:** trykk på en innbygger i rådhuset, eller høyreklikk på dem ute, for å se evnene og velge yrke. Er alle plassene tatt, bytter du ut den som passer dårligst.
+- Velger du ikke selv, gir kolonien hver jobb til den ledige som passer best.
+- Evnene virker foreløpig ikke på farten til byggmester, skogshogger, bonde, gruvearbeider og bud. Det kommer når spillet kan endre farten til en innbygger (punkt 872).
+
+## 0.13.0
+- **Se bygget før du bestiller (punkt 861):** når du velger bygg på byggeplassen, står det gjennomsiktig i verden. Du kan flytte det, heve det, snu det og se hvor stort det blir på høyeste nivå. Rødt er blokker byggmesteren fjerner. Lukker du vinduet, blir bygget stående så du kan gå rundt det. Trykk **Bygg her** når det står rett.
+- Et bygg kan ikke lenger bestilles oppå et annet. Før rev byggmesteren det som sto der.
+
 ## 0.12.0
 Fire nye bygg i tre nivåer, med arbeid til like mange som nivået (punkt 858):
 - **Verksted og snekker:** lager det byggmesteren mangler av det som ligger i kistene, også i flere steg (tømmer til planker til trapper).

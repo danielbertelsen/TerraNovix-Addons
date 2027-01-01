@@ -1,5 +1,13 @@
 # Nordic Survival: endringer
 
+## 0.5.1 (punkt 780)
+- Lyd: bålet og ildstedet spraker, det gulper når du drikker, og bandasjen høres.
+
+## 0.5.0 (punkt 864, krever core med `pollution_kinds`)
+- **Støvmaske og luftmåler** er flyttet hit fra Nordic Environment, som er borte. Lungene, varslene og hosten ligger nå i core og virker uten noen addon.
+- Bål og ildsted gir litt røyk ute, og surt vann må kokes, uansett hvilke addons som er på.
+- Ny side i guideboka: Skitten luft.
+
 ## 0.4.1 (punkt 854)
 - Med **Nordic Environment**: der jorda er sur av gass fra fabrikker, blir du alltid syk av vann som ikke er kokt. Bål og ildsted slipper ut litt sot ute.
 

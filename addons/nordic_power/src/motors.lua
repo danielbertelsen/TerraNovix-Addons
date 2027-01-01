@@ -48,7 +48,7 @@ return function(blocks, block)
   local shaft, terminal = prefix .. "gear_socket_slow", prefix .. "line_terminal_1000"
   tnx.register_multiblock({ id = BIG, controller = BIG, mirror = false,
     pattern = { { "SKO", "GCG" }, { "GKG", "GKG" } },
-    key = { C = BIG, G = prefix .. "transformer_frame", K = prefix .. "transformer_core", S = shaft, O = terminal },
+    key = { C = BIG, G = { prefix .. "transformer_frame", station.CONTROL }, K = prefix .. "transformer_core", S = shaft, O = terminal },
     formed_model = { id = BIG, texture = prefix .. "machinery", hide = { "C", "G", "K", "S" } } })
   tnx.register_grid_node({ id = BIG, multiblock = BIG, role = "converter", rate = 20000, efficiency = .94, ratio = 60 / 1000,
     reversible = false, ranges = { ratio = { min = STOPPED, max = 1 } }, a = { block = terminal, resource = "tnx:power" }, b = { block = shaft, resource = "tnx:shaft" } })
@@ -60,7 +60,7 @@ return function(blocks, block)
   local fast, line = prefix .. "gear_socket_fast", prefix .. "line_terminal_22000"
   tnx.register_multiblock({ id = HUGE, controller = HUGE, mirror = false,
     pattern = { { "GGGGG", "SKKKG", "GGCGG" }, { "GGGGG", "GKKKG", "GGGGG" }, { "     ", " GGO ", "     " } },
-    key = { C = HUGE, G = prefix .. "transformer_frame", K = prefix .. "transformer_core", S = fast, O = line },
+    key = { C = HUGE, G = { prefix .. "transformer_frame", station.CONTROL }, K = prefix .. "transformer_core", S = fast, O = line },
     formed_model = { id = HUGE, texture = prefix .. "machinery", hide = { "C", "G", "K", "S" } } })
   tnx.register_grid_node({ id = HUGE, multiblock = HUGE, role = "converter", rate = 250000, efficiency = .96, ratio = 600 / 22000,
     reversible = false, ranges = { ratio = { min = STOPPED, max = 1 } }, a = { block = line, resource = "tnx:power" }, b = { block = fast, resource = "tnx:shaft" } })

@@ -5,6 +5,8 @@ local colony = require("colony")
 local needs = require("needs")
 local work = require("work")
 local hands = require("hands")
+local skills = require("skills")
+local research = require("research")
 local M = "mod.nordic_colonies."
 local A = {}
 local LEAST = 120       -- seconds alone that are not worth working out
@@ -101,7 +103,7 @@ function A.back(c, now)
     dt = math.min(dt, MOST * now.day_length)
     local at_work = {}
     for _, who in ipairs(c.people) do
-      if who.job then at_work[who.job] = (at_work[who.job] or 0) + 1 end
+      if who.job then at_work[who.job] = (at_work[who.job] or 0) + skills.pace(who, who.job) * research.tools(c) end
     end
     local made = {}
     local function add(item, n) made[item] = (made[item] or 0) + n end
@@ -118,6 +120,7 @@ function A.back(c, now)
     for _, s in ipairs(chests) do
       for item, n in pairs(s.items) do was[item] = (was[item] or 0) + n end
     end
+    for trade in pairs(research.PLACE) do research.work(c, trade, (at_work[trade] or 0) * AWAKE * dt) end
     hands.unseen(c, at_work, AWAKE * dt, was, made)
     for item, n in pairs(was) do is[item] = n end
     for item in pairs(work.seeds(c)) do kept[item] = work.SEED_KEPT end

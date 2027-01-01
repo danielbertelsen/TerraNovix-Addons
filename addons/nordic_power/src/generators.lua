@@ -27,7 +27,7 @@ return function(_, block)
     block(id, { texture = "generator_control", visible = true })
     local shaft, terminal = prefix .. "gear_socket_fast", prefix .. "line_terminal_" .. d.volts
     tnx.register_multiblock({ id = id, controller = id, mirror = false, pattern = d.pattern,
-      key = { C = id, G = prefix .. "transformer_frame", K = prefix .. "transformer_core", S = shaft, O = terminal },
+      key = { C = id, G = { prefix .. "transformer_frame", station.CONTROL }, K = prefix .. "transformer_core", S = shaft, O = terminal },
       formed_model = { id = id, texture = prefix .. "machinery", hide = { "C", "G", "K", "S" } } })
     tnx.register_grid_node({ id = id, multiblock = id, role = "converter", rate = d.rate, efficiency = d.efficiency, ratio = d.volts / (d.rpm or 600),
       reversible = false, a = { block = shaft, resource = "tnx:shaft" }, b = { block = terminal, resource = "tnx:power" } })

@@ -11,7 +11,7 @@ local BATCH = 4         -- m3 of steam per cycle: the biggest makes eight cycles
 local label, BAD = builder.label, builder.BAD
 
 tnx.register_multiblock({ id = ID, controller = ID,
-  frame = { walls = { WALL, P .. "reactor_glass", HOT_PORT, RETURN_PORT, WATER_PORT, STEAM_PORT }, inside = { "base:air", TUBES },
+  frame = { walls = { WALL, P .. "reactor_glass", HOT_PORT, RETURN_PORT, WATER_PORT, STEAM_PORT, "#tnx:control_hatch" }, inside = { "base:air", TUBES },
     min = { x = 1, y = 2, z = 1 }, max = { x = 5, y = 5, z = 5 } },
   hatches = { { block = HOT_PORT, buffers = { HOT }, mode = "in" }, { block = RETURN_PORT, buffers = { COOLED }, mode = "out" },
     { block = WATER_PORT, buffers = { WATER }, mode = "in" }, { block = STEAM_PORT, buffers = { STEAM }, mode = "out" } } })

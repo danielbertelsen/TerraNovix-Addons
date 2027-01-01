@@ -142,13 +142,11 @@ local function wind_push(pos, mill, orientation)
   return math.min(1, wind.strength * height) * free / total
 end
 
--- Turning either way (idle, off) sounds; `still` has no effect, so it is silent.
+-- Turning either way (idle, cw) sounds; `still`, and `off` when a control hatch stops it, have no effect, so they are silent.
 local sounds = { [HUB] = prefix .. "water_wheel", [MILL] = prefix .. "windmill", [TURBINE] = prefix .. "wind_turbine" }
--- formed_model.clips only knows the engine's own machine states, so: idle turns ccw, off turns cw, and our own `still` has no clip.
-local clips = { idle = "ccw", off = "cw" }
+local clips = { idle = "ccw", cw = "cw" }
 local function animate(pos, state)
-  tnx.machines.set_state(pos.x, pos.y, pos.z, not state and "still" or nil)
-  tnx.machines.configure(pos.x, pos.y, pos.z, { enabled = state ~= "cw" })
+  tnx.machines.set_state(pos.x, pos.y, pos.z, not state and "still" or state == "cw" and "cw" or nil)
 end
 
 local set = {}  -- controller -> { torque, state } last written, so an unchanged source costs no write
@@ -160,7 +158,7 @@ local function update(pos, id, orientation)
   if tnx.world.get_block(pos) == nil then return end
   if wheel then push = water_push(pos, wheel, orientation) else push = wind_push(pos, mills[id], orientation) end
   local torque = math.floor(math.abs(push) * 20 + .5) / 20 * full
-  local state = torque > 0 and (push > 0 and "ccw" or "cw") or nil
+  local state = torque > 0 and not station.held(pos) and (push > 0 and "ccw" or "cw") or nil  -- held: the engine gives no power, it only has to look still
   local old = set[key(pos)]
   if old and old.torque == torque and old.state == state then return end
   if tnx.grid.set(pos, torque > 0 and { enabled = true, max_torque = torque } or { enabled = false }).ok then
@@ -195,7 +193,7 @@ return function(blocks, block)
       ranges = { max_torque = { min = 1, max = (mills[id] or mills[MILL]).torque } } })
     -- The machine only carries the state that picks the animation, and keeps the click for our own window.
     local loop = { sound = sounds[id], range = 32 }
-    tnx.register_machine({ id = id, block = id, screen = false, states = { "still" }, fx = { idle = loop, off = loop },
+    tnx.register_machine({ id = id, block = id, screen = false, states = { "still", "cw" }, fx = { idle = loop, cw = loop },
       buffers = { ["base:stone"] = { capacity = 1, port = "none" } } })
   end
   block(prefix .. "water_wheel_paddle", { texture = "wheel_paddle", visible = true })
@@ -216,11 +214,11 @@ return function(blocks, block)
     key = { P = key_wheel.P, C = HUB }, pattern = { { "PPP" }, { "PCP" }, { "PPP" } },
     formed_model = { id = prefix .. "water_wheel_small", texture = prefix .. "machinery", clips = clips } })
   tnx.register_multiblock({ id = prefix .. "windmill", controller = MILL, mirror = false, pattern = mill_pattern(),
-    key = { C = MILL, T = prefix .. "windmill_wall", K = prefix .. "windmill_cap", S = prefix .. "windmill_sail", H = prefix .. "windmill_hub" },
+    key = { C = MILL, T = { prefix .. "windmill_wall", station.CONTROL }, K = prefix .. "windmill_cap", S = prefix .. "windmill_sail", H = prefix .. "windmill_hub" },
     formed_model = { id = prefix .. "windmill_rotor", texture = prefix .. "machinery", hide = { "S", "H" }, clips = clips } })
 
   tnx.register_multiblock({ id = TURBINE, controller = TURBINE, mirror = false, pattern = turbine_pattern(),
-    key = { C = TURBINE, K = prefix .. "wind_tower", S = prefix .. "wind_blade", H = prefix .. "windmill_hub" },
+    key = { C = TURBINE, K = { prefix .. "wind_tower", station.CONTROL }, S = prefix .. "wind_blade", H = prefix .. "windmill_hub" },
     formed_model = { id = prefix .. "wind_turbine_rotor", texture = prefix .. "machinery", hide = { "S", "H" }, clips = clips } })
 
   station.add(HUB, { title = "block.nordic_power.water_wheel_hub", status = status, plans = {

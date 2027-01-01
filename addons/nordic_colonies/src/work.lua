@@ -1,5 +1,5 @@
 -- The trades. A building that stands gives work to as many citizens as its level: the forester's hut a forester, the farm a
--- farmer, the mine a miner, the kitchen a cook and the warehouse a courier (smith, carpenter, herder and fisher: hands.lua). Here we only say WHAT is to be done, as jobs on the boards of the game;
+-- farmer, the mine a miner, the kitchen a cook and the warehouse a courier (smith, carpenter, herder and fisher: hands.lua, teacher and scholar: research.lua). Here we only say WHAT is to be done, as jobs on the boards of the game;
 -- the game makes the citizens walk, chop, dig, sow, carry and put away (C++), also in and out of machines of other addons.
 local P = "nordic_colonies:"
 local colony = require("colony")
@@ -8,7 +8,7 @@ local needs = require("needs")
 local hands = require("hands")
 local W = {}
 W.TRADES = { forester = "forester", farm = "farmer", mine = "miner", warehouse = "courier", kitchen = "cook", watchtower = "guard",
-  smithy = "smith", workshop = "carpenter", barn = "herder", fishery = "fisher" } -- building -> trade
+  smithy = "smith", workshop = "carpenter", barn = "herder", fishery = "fisher", school = "teacher", university = "scholar" } -- building -> trade
 W.BOARDS = { builder = buildings.BOARD, forester = P .. "forest", farmer = P .. "farm", miner = P .. "mine", courier = P .. "haul" }
 local REACH = 16      -- blocks from a forester's hut to the trees it fells
 local TUNNEL = 8      -- blocks of tunnel in one job of a miner

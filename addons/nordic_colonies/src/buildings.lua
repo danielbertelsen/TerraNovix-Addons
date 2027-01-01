@@ -4,12 +4,14 @@
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local colony = require("colony")
+local research = require("research")
 local plans = require("plans") -- structure id -> { front (blocks from the anchor at the back wall out to the door), box, field, dig }
 local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery" }
+local EDGE, TOWER = 16, 24 -- the land reaches so far out from a building, and from a tower with 8 more for each level
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery", "school", "university", "wall", "wall_corner", "wall_gate", "wall_tower" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
@@ -33,6 +35,10 @@ function B.kind(id)
   if not by_id then B.kinds() end
   return by_id[id]
 end
+
+-- The pieces of the town wall fit each other: 7 blocks square round the anchor, set side by side.
+B.PIECE = 7
+function B.is_wall(kind) return kind:sub(1, 4) == "wall" end
 
 -- What pack.py wrote of the level that stands (nil for a building of another addon or one not built yet).
 function B.plan(b)
@@ -95,27 +101,76 @@ function B.water(x, y, z)
   return n >= 30
 end
 
--- A new building with its door at x, y, z (the building site), its back away from the player.
-function B.order(c, kind, x, y, z, player)
-  local k = B.kind(kind)
-  if not k then return end
+-- The quarter turn that points the front of a building (+z in its file) from its door at x, z to the player.
+function B.facing(player, x, z)
   local dx, dz = 0, 1
   for _, p in ipairs(tnx.players.list()) do
     if p.id == player and p.x then dx, dz = p.x - (x + 0.5), p.z - (z + 0.5) end
   end
-  -- the quarter turn that points the front of the structure (+z) at the player, as the game turns structures
-  local rot, fx, fz
-  if math.abs(dz) >= math.abs(dx) then
-    rot, fx, fz = dz >= 0 and 0 or 2, 0, dz >= 0 and 1 or -1
-  else
-    rot, fx, fz = dx < 0 and 1 or 3, dx < 0 and -1 or 1, 0
-  end
+  if math.abs(dz) >= math.abs(dx) then return dz >= 0 and 0 or 2 end
+  return dx < 0 and 1 or 3
+end
+
+-- A new building of this kind with its door at x, y, z and its front that way: not in the colony yet.
+function B.new(kind, x, y, z, rot)
+  local k = B.kind(kind)
   local d = k.front or (plans[k.levels[1]:sub(#P + 1)] or {}).front or 6
-  local b = { kind = kind, level = 0, x = x - fx * d, y = y, z = z - fz * d, rot = rot }
-  if colony.at(b.x, b.y, b.z) ~= c then return tnx.players.message(player, M .. "site_outside") end
-  if kind == "fishery" and not B.water(x, y, z) then return tnx.players.message(player, M .. "site_no_water") end
+  local b = { kind = kind, level = 0, x = x, y = y, z = z, rot = rot }
+  b.x, b.y, b.z = B.world(b, 0, 0, -d)
+  return b
+end
+
+-- The cell one stands in on the ground at x, z, looked for a few blocks up and down from y, or nil.
+-- shortcut: plants and trees are known by their names, until an addon can ask the game whether a block is solid.
+local PLANTS = { "air", "water", "tall_grass", "flower", "fern", "bush", "leaves", "log", "needle", "mushroom", "reed" }
+local function ground(x, y, z)
+  for h = y + 4, y - 4, -1 do
+    local b, open = tnx.world.get_block(x, h - 1, z) or "air", false
+    for _, name in ipairs(PLANTS) do open = open or b:find(name, 1, true) ~= nil end
+    if not open then return h < y + 4 and h or nil end -- nil: still inside the hill
+  end
+end
+
+-- The next piece of a wall after `b`, which was set going the way `dx`, `dz`: where its anchor is, and the way it goes. A corner
+-- comes from one of its arms (to the left and to the front in its file) and goes on along the other.
+-- It stands on the ground there, so the wall goes up and down with the land.
+function B.after(b, dx, dz)
+  if b.kind == "wall_corner" then
+    local arms = {}
+    for i, a in ipairs({ { -1, 0 }, { 0, 1 } }) do
+      local x, _, z = B.world({ x = 0, y = 0, z = 0, rot = b.rot }, a[1], 0, a[2])
+      arms[i] = { x, z }
+    end
+    local out = arms[1][1] == -dx and arms[1][2] == -dz and arms[2] or arms[2][1] == -dx and arms[2][2] == -dz and arms[1]
+    if out then dx, dz = out[1], out[2] end
+  end
+  local x, z = b.x + dx * B.PIECE, b.z + dz * B.PIECE
+  return { x = x, y = ground(x, b.y, z) or b.y, z = z, dx = dx, dz = dz }
+end
+
+-- Why the building cannot stand there (the key of a text), or nil.
+function B.refused(c, b, x, y, z)
+  local topic = research.lock(c, b.kind, 1)
+  if topic then return "locked_" .. topic end
+  if colony.at(b.x, b.y, b.z) ~= c then return "site_outside" end
+  if b.kind == "fishery" and not B.water(x, y, z) then return "site_no_water" end
+  local p = plans[B.kind(b.kind).levels[1]:sub(#P + 1)]
+  if not p then return end
+  local x0, y0, z0, x1, y1, z1 = B.span(b, p.box)
+  for _, o in ipairs(c.buildings) do -- the builder clears the site: that must not be another building
+    local k = B.kind(o.kind)
+    local q = k and plans[(k.levels[math.max(o.want or o.level, 1)] or ""):sub(#P + 1)]
+    if q then
+      local a0, b0, c0, a1, b1, c1 = B.span(o, q.box)
+      if x0 <= a1 and x1 >= a0 and y0 <= b1 and y1 >= b0 and z0 <= c1 and z1 >= c0 then return "site_overlap" end
+    end
+  end
+end
+
+-- Orders `b` (from B.new).
+function B.order(c, b, player)
   c.buildings[#c.buildings + 1] = b
-  post(c, b, k)
+  post(c, b, B.kind(b.kind))
   tnx.players.message(player, M .. "ordered")
 end
 
@@ -124,9 +179,24 @@ function B.upgrade(c, i, player)
   local b = c.buildings[i]
   local k = b and B.kind(b.kind)
   if not k or b.job or (b.level >= #k.levels and not b.lacks) then return end
+  local topic = not b.lacks and research.lock(c, b.kind, b.level + 1)
+  if topic then return tnx.players.message(player, M .. "locked_" .. topic) end
   post(c, b, k, b.lacks ~= nil)
   b.lacks = nil
   tnx.players.message(player, M .. "ordered")
+end
+
+-- The next level of every piece of the wall that can have it.
+function B.upgrade_walls(c, player)
+  local n = 0
+  for _, b in ipairs(c.buildings) do
+    local k = B.is_wall(b.kind) and not b.job and B.kind(b.kind)
+    if k and (b.lacks or b.level < #k.levels and not research.lock(c, b.kind, b.level + 1)) then
+      post(c, b, k, b.lacks ~= nil)
+      b.lacks, n = nil, n + 1
+    end
+  end
+  if n > 0 then tnx.players.message(player, M .. "ordered_walls", { count = n }) end
 end
 
 local function of_job(job)
@@ -157,6 +227,7 @@ tnx.on("job_done", function(e)
   b.want, b.missing, b.lacks, b.skipped, b.again, b.last, b.fails = nil, nil, b.skipped, nil, nil, nil, nil
   colony.save(c)
   if b.kind == "townhall" then colony.grow(c, b.level) end
+  colony.reach(c, b.x, b.z, (b.kind == "watchtower" or b.kind == "wall_tower") and TOWER + 8 * b.level or EDGE)
   if b.lacks then return tnx.players.message(c.owner, M .. "built_lacking") end
   tnx.players.message(c.owner, M .. (b.kind:find(":") and "built" or "built_" .. b.kind), { level = b.level }) -- a text for each of ours: a name cannot be put into a text
 end)

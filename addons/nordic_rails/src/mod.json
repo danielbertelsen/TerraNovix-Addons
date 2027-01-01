@@ -2,14 +2,14 @@
   "format": 1,
   "id": "nordic_rails",
   "name": "Nordic Rails",
-  "version": "0.14.1",
-  "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps and trains without a driver.",
-  "api": "1.271",
+  "version": "0.16.0",
+  "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps, trains without a driver, and a tunnel borer.",
+  "api": "1.280",
   "category": "technology",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base" ],
   "optional_depends": [ "nordic_logistics", "nordic_power", "nordic_oil" ],
-  "requires": [ "item_weight", "curves", "curve_tool", "curve_tool_sneak_use", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "vehicle_clearance", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "signals", "block_contact", "world_scan", "hud", "fx", "fx_models", "vehicle_fx", "chunk_holds", "ui_windows", "addon_keys", "grid_storage", "multiblocks", "build_aid", "components" ],
+  "requires": [ "multiblock_tags", "item_weight", "curves", "curve_tool", "curve_tool_sneak_use", "curve_ride", "subgrids", "subgrid_paths", "subgrid_couple", "vehicle_clearance", "path_keep_facing", "seats", "vehicle_blocks", "containers", "timers", "signals", "block_contact", "world_scan", "hud", "fx", "fx_models", "vehicle_fx", "chunk_holds", "ui_windows", "addon_keys", "grid_storage", "multiblocks", "build_aid", "components", "digging" ],
   "permissions": [ "world.edit", "players.items", "players.move", "data.store", "events.cancel", "chunks.hold" ]
 }

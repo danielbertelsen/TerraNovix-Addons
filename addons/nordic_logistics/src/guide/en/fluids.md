@@ -27,3 +27,5 @@ Gas needs its own pipes and tanks, and a **compressor** instead of a pump.
 {recipe nordic_logistics:gas_pipe}
 {recipe nordic_logistics:compressor}
 {recipe nordic_logistics:gas_tank}
+
+A control hatch from Nordic Circuits in the wall of the big tank reports how full it is and what is in it.

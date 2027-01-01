@@ -47,7 +47,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Landskapet i «Ny generator» (elver, fjell, landmasse …) i `terrain_profile` | [[docs/Terrengprofil\|Terrengprofil]] | 1.207 | `worldgen_landscape` | F08 |
 | Lootabeller (kister i strukturer) og forekomster med prospektering | [[docs/Loot-og-prospektering\|Loot og prospektering]] | 1.72 | `loot_tables`, `deposits` | F10, F13 |
 | Vær, kalender, vind og temperatur | [[docs/Miljo\|Miljo]] | 1.0, 1.46 | `environment` | F11, F12 |
-| Forurensing ute: ruter med myke kanter, vind, regn og skog, utslipp fra blokker og rom | [[docs/Forurensing\|Forurensing]] | punkt 854 | `pollution` | F12 |
+| Forurensing ute: ruter med myke kanter, vind, regn og skog, utslipp fra blokker, maskiner og rom, følger for planter, dyr, vann og spilleren | [[docs/Forurensing\|Forurensing]] | punkt 854, 864 | `pollution`, `pollution_kinds` | F12 |
 | Dimensjoner (flere verdener) | [[docs/Dimensjoner\|Dimensjoner]] | 1.29, 1.31, 1.61, 1.86, 1.118 | `frames`, `dimensions`, `entity_worlds`, `dimension_life`, `dimension_sky`, `dimension_clock`, `world_border`, `dimension_sky_look`, `created_dimensions`, `dimension_travel`, `dimension_containers`, `dimension_retrogen` | F07, F49 |
 | Heis og tog (blokksteg) og kjøretøy med eget rutenett | [[docs/Subgrids\|Subgrids]] | 1.30, 1.32, 1.204 | `moving_structures`, `subgrids`, `vehicle_blocks` | F19 |
 | Kjøretøyfysikk: helning og krenging, miljø (friksjon, tetthet, motstand, `physics.*`), kropp med krefter og oppdrift (`subgrids.body/push`), baner med boggier (`paths.*`, `subgrids.follow`), koblinger og ledd (`subgrids.couple`) | [[docs/Kjoretoyfysikk\|Kjøretøyfysikk]] | 1.102 | `subgrid_tilt`, `physics_env`, `subgrid_body`, `subgrid_paths`, `subgrid_couple`, `path_keep_facing` | F20, F22-F25 |
@@ -92,6 +92,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Temperatur, blanding og faseendring i væsker | [[docs/Væsketemperatur\|Væsketemperatur]] | 1.75 | `fluid_heat` | F39 |
 | Ressurser og nett (energi, væske, ting) | [[docs/Energi-og-nett\|Energi og nett]] | 1.6, 1.12, 1.16, 1.123 | `resource_grid`, `standard_resources`, `grid_storage`, `grid_ports`, `grid_priority` | F33, F36, F37, F38 |
 | Transport i nettet og transportoppdrag | [[docs/Transport-i-nettet\|Transport i nettet]] | 1.16, 1.20, 1.21, 1.52 | `grid_transport`, `transport_orders`, `filter_tags` | F35, F48, F51 |
+| Skuffer og store lagre: mange slag, varer og antall på fronten, slag på forsiden, lagre som kister for NPC-er | [[docs/Transport-i-nettet\|Transport i nettet]] | punkt 807 | `grid_drawers`, `block_hit`, `storage_chests` | F35 |
 | Signaler | [[docs/Signal-og-data\|Signal og data]] | 1.14 | `signals` | F40 |
 | Romdeteksjon: lukkede rom, dører og hull, ankre, lagring, naborom, lekkasje | [[docs/Romdeteksjon\|Romdeteksjon]] | 1.78, 1.84, 1.88 | `rooms`, `room_persistence`, `room_neighbors`, `room_tools`, `room_wall_events`, `room_frame_links` | F14 |
 | Atmosfære: gass og temperatur per rom, luft ute per verden, isolasjon, varme og gass fra blokker, strømmer, ventiler, grenser | [[docs/Atmosfære\|Atmosfære]] | 1.92, 1.93 | `atmosphere`, `atmosphere_flows` | F12 |
@@ -99,10 +100,10 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Trådløse signaler (kanal, rekkevidde, forsinkelse) | [[docs/Trådløse-signaler\|Trådløse signaler]] | 1.73 | `wireless` | F40 |
 | 1.74 | Dra-plasser i vinduer: elementet `slots`, hendelsen `ui_move` |
 | Maskiner, drivverk og produksjonsplan | [[docs/Maskiner-og-produksjon\|Maskiner og produksjon]] | 1.14, 1.41, 1.43, 1.48, 1.54, 1.56, 1.114, 1.125, 1.158, 1.162 | `machines`, `fuel_drive`, `production_planning`, `safe_dismantle`, `universal_machines`, `drive_train`, `machine_manual`, `machine_facing`, `machine_states`, `machine_screen`, `machine_capacity` | F43, F45 |
-| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top` | F18 |
+| Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top`, `multiblock_tags` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
-| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus` | F46, A14 |
+| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus`, `bus_hatch`, `io_fill`, `io_converters` | F46, A14 |
 | Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105, 1.119 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear` | F26, F27, F28 |
 | NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19, 1.109 | `npcs`, `npc_use` | F26, F44 |
 | Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |
@@ -260,6 +261,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.recipes.get(id)`
 - `tnx.recipes.for_item(item)`
 - `tnx.recipes.uses(item)` (API 1.67)
+- `tnx.recipes.plan(request)`: mellomledd, rekkefølge og det som mangler (punkt 875)
 - `tnx.recipes.locked(player, id)`
 
 **Verdensgenerering: terreng, biomer, malm, strukturer, veier** ([[docs/Moddutvikling|Moddutvikling]]):
@@ -654,6 +656,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.npcs.remove(id)` (mobs.control)
 - `tnx.npcs.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
 - `tnx.npcs.set_yaw(id, yaw)` (mobs.control), punkt 583
+- `tnx.npcs.set_pace(id, factor)` (mobs.control), punkt 872
 - `tnx.npcs.cancel(id)` (mobs.control)
 - `tnx.npcs.give(id, item, count)` (mobs.control)
 - `tnx.npcs.take(id, item, count)` (mobs.control)

@@ -814,6 +814,11 @@
     "block.nordic_ores.drill_head_1": "Iron drill head",
     "block.nordic_ores.drill_head_2": "Chrome steel drill head",
     "block.nordic_ores.drill_head_3": "Diamond drill head",
-    "block.nordic_ores.drill_pipe": "Drill pipe"
+    "block.nordic_ores.drill_pipe": "Drill pipe",
+    "nordic_ores.io.depth": "The height the bit is at, -1 = not started",
+    "nordic_ores.io.arrived": "True: the bit has reached the bottom",
+    "nordic_ores.io.stop": "Why the rig waits, empty = nothing in the way",
+    "nordic_ores.io.program": "What the furnace makes: pure, bronze, brass, steel or stainless_steel",
+    "nordic_ores.io.melt": "How full the melt tank is, 0 to 1"
   }
 }

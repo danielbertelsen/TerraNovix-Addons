@@ -12,7 +12,7 @@ local function fire(name, times, capacity, height, size)
   buffers[BOILED] = { capacity = 4, port = "out" }
   tnx.register_machine({
     id = id, block = id, buffers = buffers,
-    fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 } } },
+    fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 }, sound = prefix .. "fire", range = 16 } },
   })
   for _, b in ipairs(BOIL) do
     tnx.register_machine_recipe({ id = id .. "_boil_" .. b[1]:gsub("^#?base:", ""), machine = id, time = b[3], inputs = { [RAW] = 1, [b[1]] = b[2] }, outputs = { [BOILED] = 1 } })
@@ -25,7 +25,5 @@ end
 fire("campfire", 1, 8, -0.25, 0.7)
 fire("hearth", 2, 16, -0.25, 0.45) -- steinen holder på varmen: dobbelt så lenge på samme ved
 
--- Nordic Environment: litt sot ute mens de brenner (enheter i minuttet).
-if tnx.mods.is_loaded("nordic_environment") then
-  for _, id in ipairs({ "nordic_survival:campfire", "nordic_survival:hearth" }) do tnx.modify_block(id, { pollution = { ["nordic_environment:soot"] = 1 } }) end
-end
+-- Litt røyk ute mens de brenner (enheter i minuttet).
+for _, id in ipairs({ prefix .. "campfire", prefix .. "hearth" }) do tnx.modify_block(id, { pollution = { ["tnx:smoke"] = 1 } }) end

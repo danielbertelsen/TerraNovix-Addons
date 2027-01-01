@@ -124,8 +124,10 @@ struct Game {
 			have -= n;
 			return a.set("moved", ModValue::integer(n)), a;
 		});
-		saved = (std::filesystem::temp_directory_path() / ("trains_test_" + std::to_string(getpid()) + ".json")).string();
-		std::filesystem::remove(saved);
+		// A folder of its own: the areas, chunk holds and entities of the world are saved beside the file.
+		const std::filesystem::path dir = std::filesystem::temp_directory_path() / ("trains_test_" + std::to_string(getpid()));
+		std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+		saved = (dir / "mods.json").string();
 		mm.open_addon_data(saved);
 		mm.start_world(4, access.get());
 		set->set_listener(&mm);
@@ -226,7 +228,7 @@ struct Game {
 		run(0.2);
 		click(car, x, 2, 2, "driver_seat" + way);
 	}
-	~Game() { mm.stop_world(), std::filesystem::remove(saved); }
+	~Game() { mm.stop_world(), std::filesystem::remove_all(std::filesystem::path(saved).parent_path()); }
 	// The world is closed and opened again: the Lua side starts from nothing but the saved data.
 	void reopen() {
 		mm.stop_world();

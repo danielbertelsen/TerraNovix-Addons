@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.11.2 (punkt 881)
+- **Hjort og rein hopper over vanlige gjerder** (`"jump": 10.5`). De andre dyrene stoppes. Krever et spillbygg med punkt 881.
+
 ## 0.11.1 (punkt 832)
 - **Salen synes:** rein, hjort og elg får sal med dekken, sete og stigbøyler på ryggen når du legger den på. En unge har ikke sal før den er voksen.
 - **Bjørnen i hi har lukkede øyne** som synes (før lå de skjult inni hodet).

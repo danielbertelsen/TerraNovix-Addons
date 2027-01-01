@@ -239,6 +239,7 @@
     },
     {
       "id": "nordic_animals:red_deer",
+      "jump": 10.5,
       "type": "passive",
       "health": 20,
       "width": 0.78,
@@ -781,6 +782,7 @@
     },
     {
       "id": "nordic_animals:reindeer",
+      "jump": 10.5,
       "type": "passive",
       "health": 23,
       "width": 0.8,

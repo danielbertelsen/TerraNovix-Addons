@@ -4,6 +4,15 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.285 (2027-01-01, Flere biomer i ett stempel (punkt 870))
+- **`biomes` og `biome_file`** på et stempel: en rå fil med én byte per punkt sier hvilket biom som ligger hvor (0 = det klimaet gir). En isbre får is på breen, grus foran og vanlig skog utenfor.
+- **`cliff`** på et biom: blokken i de bratte sidene i stedet for stein (is i isveggen, basalt i lavakanten). Gjelder `base:regions`.
+- `patches` virker nå også på et biom som kommer fra et stempel, og `dip` kan være 0 (gress i berget uten en grop).
+- `"cold": false` på et biom holder det snøfritt også over snøgrensa.
+- Basens vulkankjegler legges ikke lenger på et stempel.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `stamp_biome_map`.
+
 ## 1.284 (2026-12-31, Varer som reiser i rørene, og utregning av mellomledd (punkt 875))
 - **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.
 - **`recipes.plan`**: hva som må lages, i hvilken rekkefølge, for å få et antall av en ting, med alle mellomledd, merkelapper, maskinoppskrifter, låste oppskrifter, det som tas fra lageret, det som mangler og det som blir til overs. Den vet ingenting om rør.

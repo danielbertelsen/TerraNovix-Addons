@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.19.1 (punkt 780)
+- Lyd: klokke når kolonien grunnlegges og vokser, klang når noe er forsket ferdig, horn ved angrep, og innbyggerne hilser med stemme.
+
 ## 0.19.0
 - **Skuffer og store lagre er kister (punkt 807):** innbyggerne henter mat, varer og materialer fra skuffer, tønner, kasser, større kister og det store lageret i Nordic Logistics 0.10, og legger fra seg der, som i en vanlig kiste. Det gjelder alle blokker en addon har lagt i merkelappen `tnx:chest`. En skuffestyring er ikke selv et lager; skuffene inntil er med hver for seg.
 

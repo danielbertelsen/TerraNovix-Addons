@@ -1,0 +1,36 @@
+{
+  "sounds": {
+    "nordic_colonies:bell": {
+      "file": "bell.ogg",
+      "volume": 0.6,
+      "cooldown": 5
+    },
+    "nordic_colonies:learned": {
+      "file": "learned.ogg",
+      "volume": 0.6
+    },
+    "nordic_colonies:horn": {
+      "file": "horn.ogg",
+      "volume": 0.7,
+      "cooldown": 30
+    },
+    "nordic_colonies:greet_m": {
+      "file": "greet.ogg",
+      "volume": 0.55,
+      "pitch": [
+        0.85,
+        1.05
+      ],
+      "cooldown": 1
+    },
+    "nordic_colonies:greet_f": {
+      "file": "greet.ogg",
+      "volume": 0.55,
+      "pitch": [
+        1.45,
+        1.65
+      ],
+      "cooldown": 1
+    }
+  }
+}

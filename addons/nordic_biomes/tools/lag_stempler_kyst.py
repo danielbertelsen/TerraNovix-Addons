@@ -198,15 +198,18 @@ def arch(sid, L, W, H, ow, oh, seed):
 ARCHES = [arch('rock_arch_big', 31, 11, 20, 13, 13, 1), arch('rock_arch', 21, 8, 14, 9, 9, 2), arch('rock_arch_small', 15, 6, 10, 7, 6, 3)]
 
 def per(n, **kw): return [{"block": k if ':' in k else "nordic_biomes:" + k, n: v} for k, v in kw.pop('d').items()]
-# få fremmede blokker i berget: de blandes inn blokk for blokk, og mange av dem ser urolig ut på avstand
+def patch(block, scale, amount, kind="pool", rim=None, dip=0): return {"kind": kind, "block": block, "rim": rim or block, "scale": scale, "amount": amount, "dip": dip}
+# berget ligger i store flekker i gresset (patches), ikke blokk for blokk (speckle): det så urolig ut på avstand
 # rarity 0: finnes bare på stemplene
 BIOMES = [
-    {"id": "nordic_biomes:skerries", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "nordic_biomes:gneiss", "fill": "nordic_biomes:gneiss", "depth": 4,
-     "speckle": per("per256", d={"lichen_floor": 20, "base:grass": 14, "base:stone": 10}),
+    {"id": "nordic_biomes:skerries", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "base:grass", "fill": "nordic_biomes:gneiss", "cliff": "nordic_biomes:gneiss", "depth": 4,
+     "speckle": per("per256", d={"nordic_biomes:lichen_floor": 8}),
+     "patches": [patch("nordic_biomes:gneiss", 0.03, 0.6), patch("nordic_biomes:gneiss", 0.055, 0.4), patch("nordic_biomes:lichen_floor", 0.06, 0.1)],
      "plants": per("per256", d={"heather": 12, "short_meadow_grass": 14, "moss_campion": 6, "harebell": 4, "yarrow": 3, "base:tall_grass": 6}),
      "trees": [{"structure": "nordic_biomes:" + k, "per4096": v} for k, v in {"juniper_0": 4, "juniper_1": 3, "mountain_birch": 3, "pine_0": 1, "rowan_0": 1}.items()]},
-    {"id": "nordic_biomes:limestone_coast", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "nordic_biomes:limestone", "fill": "nordic_biomes:limestone", "depth": 4,
-     "speckle": per("per256", d={"base:grass": 20, "base:gravel": 14, "nordic_biomes:lichen_floor": 6}),
+    {"id": "nordic_biomes:limestone_coast", "tags": ["temperate", "open", "coast"], "rarity": 0, "top": "base:grass", "fill": "nordic_biomes:limestone", "cliff": "nordic_biomes:limestone", "depth": 12, "under": "nordic_biomes:limestone", "under_depth": 20,
+     "speckle": per("per256", d={"nordic_biomes:lichen_floor": 6}),
+     "patches": [patch("nordic_biomes:limestone", 0.03, 0.6), patch("nordic_biomes:limestone", 0.055, 0.35), patch("base:gravel", 0.05, 0.12)],
      "plants": per("per256", d={"short_meadow_grass": 20, "moss_campion": 7, "yarrow": 5, "harebell": 5, "thistle": 3, "base:tall_grass": 5, "oxeye_daisy": 3}),
      "trees": [{"structure": "nordic_biomes:" + k, "per4096": v} for k, v in {"juniper_0": 5, "juniper_1": 4, "pine_0": 1}.items()]}]
 
@@ -216,27 +219,38 @@ STAMPS = [  # id, form, lo, hi, felter
     ('rauker', rauker, -20.0, 60.0, dict(coast=True, biome='nordic_biomes:limestone_coast', weight=0.4, spacing=4000, land_min=1, land_max=50, blend=32)),
     ('tafjell', tafjell, -15.0, 150.0, dict(weight=1.0, spacing=2000, land_min=2, land_max=90, blend=64))]
 
-if __name__ == '__main__':
+def save(stamps, structures, biomes):
+    """Skriver stempelfilene og innslagene i worldgen.json (bytter ut egne innslag, resten av fila er urørt)."""
     here = os.path.dirname(os.path.abspath(__file__))
     ent, shapes = [], {}
-    for sid, fn, lo, hi, kw in STAMPS:
-        g, h, links = fn()
+    for sid, fn, lo, hi, kw in stamps:
+        g, h, links, *mask = fn()
         shapes[sid], shapes['res_' + sid] = h.astype(np.float32), g.res
         print(sid, h.shape, round(float(h.min()), 1), round(float(h.max()), 1), 'land %.0f %%' % (100 * (h > 0).mean()))
         e = stamp_entry(g, sid, lo, hi, links, **kw)
+        if mask:                                                                       # hvilket biom som ligger hvor: 0 = det klimaet gir, 1 = det første i lista ...
+            e["biome_file"] = "stamps/%s_biomes.bin" % sid
+            shapes['biom_' + sid] = mask[0].astype(np.uint8)
+            if '--npz' not in sys.argv: open(os.path.join(here, '..', 'src', e["biome_file"]), 'wb').write(mask[0].astype(np.uint8).tobytes())
         if '--npz' not in sys.argv: write(g, h, e, lo, hi, here); ent.append(e)
     if '--npz' in sys.argv:
-        np.savez(sys.argv[sys.argv.index('--npz') + 1], **shapes); sys.exit()
+        np.savez(sys.argv[sys.argv.index('--npz') + 1], **shapes); return
     path = os.path.join(here, '..', 'src', 'worldgen.json')
     text = open(path, encoding='utf-8').read()
-    for key, new in (('structures', ARCHES), ('biomes', BIOMES), ('stamps', ent)):         # bytter ut egne innslag, resten av fila er urørt
-        at = text.index('[', text.index('\n  "%s"' % key)); old, end = json.JSONDecoder().raw_decode(text[at:])
-        for e in new:
+    for key, new in (('structures', structures), ('biomes', biomes), ('stamps', ent)):
+        for e in (new[::-1] if key == 'stamps' else new):
+            at = text.index('[', text.index('\n  "%s"' % key)); old, end = json.JSONDecoder().raw_decode(text[at:])
             line = json.dumps(e, ensure_ascii=False)
             was = next((x for x in old if x["id"] == e["id"]), None)
             if was == e: continue
-            if was is not None: raise SystemExit('%s er endret: ta bort det gamle innslaget i worldgen.json og kjør på nytt' % e["id"])
+            if was is not None:
+                a = json.dumps(was, ensure_ascii=False)
+                if text.count(a) != 1: raise SystemExit('%s står ikke på én linje i worldgen.json: ta det bort og kjør på nytt' % e["id"])
+                text = text.replace(a, line); continue
+            if key == 'stamps':                                                        # først i lista: de første får plass først, og de nye er store
+                text = text[:at + 1] + '\n    ' + line + ',' + text[at + 1:]; continue
             close = at + end - 1
-            head = text[:close].rstrip(); text = head + ',\n    ' + line + '\n  ' + text[close:]
-            end = len(head) + len(',\n    ' + line + '\n  ') + 1 - at
+            text = text[:close].rstrip() + ',\n    ' + line + '\n  ' + text[close:]
     json.loads(text); open(path, 'w', encoding='utf-8').write(text)
+
+if __name__ == '__main__': save(STAMPS, ARCHES, BIOMES)

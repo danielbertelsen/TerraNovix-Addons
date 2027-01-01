@@ -1,0 +1,25 @@
+{
+  "sounds": {
+    "nordic_survival:fire": {
+      "file": "fire.ogg",
+      "volume": 0.5,
+      "loop": true
+    },
+    "nordic_survival:gulp": {
+      "file": "gulp.ogg",
+      "volume": 0.6,
+      "pitch": [
+        0.9,
+        1.1
+      ]
+    },
+    "nordic_survival:bandage": {
+      "file": "bandage.ogg",
+      "volume": 0.6,
+      "pitch": [
+        0.95,
+        1.05
+      ]
+    }
+  }
+}

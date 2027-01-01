@@ -1,5 +1,12 @@
 # Nordic Biomes: endringer
 
+## 0.18.0
+- **Tre nye landformer (punkt 870):** isbre med isvegg og bresjø, vulkansk land med lavamark, askekjegler og lavakratre, og canyon med terrasser og elv.
+- **Ny biom, urskog:** små skoger med svære trær, døde stammer og veltede stammer med mose. Kan slås av i Opprett verden.
+- Landformene har egne biomer, som bare finnes der: isbre, breforland, lavamark, askekjegle, lavakrater og canyon.
+- Svaberg og kalksteinskyst har nå store sammenhengende gressflekker mellom berget, og stup av samme stein.
+- Krever core med `stamp_biome_map`. Gjelder land som lages etter oppdateringen.
+
 ## 0.17.0
 - **Fjord med kystklipper (punkt 867):** en lang fjord inn fra havet, med stup, fire bekkefosser og ei elv innerst.
 - **Skjærgård (punkt 868):** holmer og skjær i eget biom, «Svaberg»: bar gneis med gress og lyng i sprekkene.

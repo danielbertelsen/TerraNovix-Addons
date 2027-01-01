@@ -5,7 +5,7 @@ local EVERY, TIMER, FADE = 2, B .. "soundscape", 4
 
 local DAY = {
   [B .. "pine_heath"] = "forest", [B .. "bilberry_spruce_forest"] = "forest", [B .. "birch_hillside"] = "forest",
-  [B .. "oak_grove"] = "forest", [B .. "hay_meadow"] = "meadow", [B .. "hill_pasture"] = "meadow",
+  [B .. "oak_grove"] = "forest", [B .. "old_forest"] = "forest", [B .. "hay_meadow"] = "meadow", [B .. "hill_pasture"] = "meadow",
   [B .. "bog"] = "bog",
 }
 

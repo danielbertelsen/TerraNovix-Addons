@@ -128,7 +128,7 @@
     "close_right_panel": {"needs": ["inventory"], "note": "lukker høyrepanelet"}
   },
   "nav_screens": {
-    "menu": ["world_select", "server_select", "workshop", "addons", "settings"],
+    "menu": ["world_select", "server_select", "workshop", "addons", "settings", "profile"],
     "game": ["settings"]
   }
 }

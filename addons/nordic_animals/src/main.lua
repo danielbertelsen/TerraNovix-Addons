@@ -29,7 +29,7 @@ end
 for _, name in ipairs({ "ptarmigan", "magpie", "bullfinch", "common_gull" }) do
     animated(name, { walk = "Walk", run = "Run", fly = "Fly", hurt = "Hit", death = "Death" })
 end
-for _, name in ipairs({ "cod", "squid", "humpback" }) do
+for _, name in ipairs({ "cod", "herring", "salmon", "squid", "humpback" }) do
     animated(name, { walk = "Swim", swim = "Swim", hurt = "Hit", death = "Death" })
 end
 animated("sleeping_bear", {})

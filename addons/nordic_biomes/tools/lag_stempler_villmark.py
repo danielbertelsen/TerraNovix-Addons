@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lager stemplene «isbre», «vulkanland», «urskog» og «canyon» (punkt 870) for Nordic Biomes, med biomene, kjempetrærne og stammene på bakken.
+"""Lager stemplene «isbre», «vulkanland» og «canyon» (punkt 870) for Nordic Biomes med biomene deres, og den vanlige biomen urskog med kjempetrærne og stammene på bakken.
 Høyde 0 = landet rundt. Vann, elver og bresjøen regnes av kjernen. Isbreen og vulkanlandet har flere biomer i samme stempel ("biome_file" i kjernen).
 Bruk: python3 tools/lag_stempler_villmark.py [--npz fil]   (som lag_stempler_kyst.py)"""
 import json, os, sys
@@ -129,30 +129,6 @@ def vulkanland():
     h = h * S(0, 50, e) + 1.5 * (1 - S(0, 50, e))
     return g, h, [], bi
 
-def urskog():
-    """1200 x 1200 blokker: koller med bergskrenter, en bekkekløft, et tjern og store flyttblokker. Trærne er biomet."""
-    g = grid(1200, 1200, 2); X, Z = g.X, g.Z
-    rng = np.random.default_rng(871); e = rim(g)
-    side = S(0, 190, e - 90 * g.fbm(200, 11))
-    roll = 30 * g.fbm(230, 21) + 12 * bump(g, 80, 31)
-    crag = 11 * S(0.50, 0.53, g.fbm(120, 41)) + 9 * S(0.60, 0.625, g.fbm(95, 51))         # bergskrenter
-    h = 4 + side * (roll + crag - 8)
-    c = curve([(560, 250, 22), (610, 380, 19), (540, 520, 16), (600, 640, 13.5), (700, 760, 9.5), (660, 900, 7), (700, 1040, 4.5), (690, 1230, 2)])
-    G = grid(1200, 1200, 2); G.X, G.Z = X + 22 * bump(g, 70, 61), Z + 22 * bump(g, 70, 71)
-    d, v = to_line(G, c)
-    h = np.where(Z > 235, np.minimum(h, np.maximum(v + 0.05 * d, v + 0.9 * (d - 12))), h)   # kløfta
-    h = np.maximum(h, np.where(Z > 235, v + 0.04 * np.minimum(d, 30), 0) * S(60, 10, d))
-    q = np.hypot((G.X - 560) / 100, (G.Z - 250) / 74)                                       # tjernet bekken kommer fra
-    h = np.where(q < 1.5, np.minimum(np.maximum(h, 24.5), 8 + 17 * np.clip(q, 0.35, 1.5) ** 2.4), h)
-    for _ in range(190):
-        x, z = rng.uniform(140, 1060), rng.uniform(140, 1060); i, j = int(x / 2), int(z / 2)
-        if d[j, i] < 26 or q[j, i] < 1.5: continue
-        r = rng.uniform(3.0, 7.5); w = np.s_[max(0, j - 7):j + 8, max(0, i - 7):i + 8]
-        rr = np.hypot(X[w] - x, (Z[w] - z) * rng.uniform(0.7, 1.4)) / r
-        h[w] += r * rng.uniform(0.6, 1.1) * S(1.1, 0.5, rr)
-    h = h * S(0, 50, e) + 2 * (1 - S(0, 50, e))
-    return g, h, [{"kind": "water_in", "at": g.pt(560, 250), "flow": 500}, {"kind": "water_out", "at": [345, g.H - 1]}], np.where(side > 0.3, 1, 0)
-
 def canyon():
     """1500 x 2000 blokker: et platå på rundt 90 som elva har skåret en svingete canyon gjennom, med trappetrinn i veggene, sidekløfter og frittstående tårn."""
     g = grid(1500, 2000, 2); X, Z = g.X, g.Z
@@ -261,7 +237,7 @@ BIOMES = [
      "patches": [patch("nordic_biomes:gabbro", 0.03, 0.4)]},
     {"id": "nordic_biomes:lava_vent", "tags": ["hot", "volcanic"], "rarity": 0, "cold": False, "top": "base:obsidian", "fill": BAS, "cliff": "base:obsidian", "depth": 6, "under": BAS, "under_depth": 20,
      "patches": [patch("base:lava", 0.05, 0.6, rim="base:obsidian", dip=2)]},
-    {"id": "nordic_biomes:old_forest", "tags": ["forest", "temperate"], "rarity": 0, "cold": False, "top": "nordic_biomes:moss_floor", "fill": "base:dirt", "depth": 2,
+    {"id": "nordic_biomes:old_forest", "tags": ["forest", "temperate"], "temperature": [0.28, 0.72], "humidity": [0.42, 0.92], "rarity": 0.25, "scale": 0.0035, "height": {"base": 7, "amp": 16}, "priority": 12, "top": "nordic_biomes:moss_floor", "fill": "base:dirt", "depth": 2,
      "patches": [patch("nordic_biomes:needle_floor", 0.05, 0.25)],
      "plants": per("per256", d={"base:fern": 62, "bilberry": 26, "spruce_litter": 12, "lily_of_the_valley": 6, "wood_anemone": 8, "chanterelle": 2, "porcini": 2, "fly_agaric": 1, "orange_bolete": 1}),
      "trees": trees(old_spruce_0=7, old_spruce_1=8, old_oak_0=5, old_oak_1=4, old_snag=3, fallen_big=4, fallen_small=4, young_spruce_1=6, young_spruce_0=5, rowan_0=2)},
@@ -273,7 +249,6 @@ def many(*ids): return ["nordic_biomes:" + i for i in ids]
 STAMPS = [  # id, form, lo, hi, felter
     ('isbre', isbre, -30.0, 330.0, dict(biomes=many('glacier', 'glacier_foreland', 'highlands'), weight=0.65, spacing=2600, land_min=2, land_max=90, blend=64)),
     ('vulkanland', vulkanland, -10.0, 170.0, dict(biomes=many('lava_field', 'ash_cone', 'lava_vent'), weight=0.35, spacing=2200, land_min=3, land_max=90, blend=48)),
-    ('urskog', urskog, -10.0, 90.0, dict(biomes=many('old_forest'), weight=0.35, spacing=2400, land_min=2, land_max=90, blend=64)),
     ('canyon', canyon, -10.0, 170.0, dict(biomes=many('canyon'), weight=1.0, spacing=2600, land_min=2, land_max=90, blend=64))]
 
 if __name__ == '__main__': save(STAMPS, TREES, BIOMES)

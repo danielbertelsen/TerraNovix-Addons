@@ -32,6 +32,12 @@
       "tab": "addons"
     },
     {
+      "id": "nordic_biomes_old_forest",
+      "type": "toggle",
+      "default": true,
+      "tab": "addons"
+    },
+    {
       "id": "nordic_biomes_bog",
       "type": "toggle",
       "default": true,

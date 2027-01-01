@@ -3700,6 +3700,7 @@
           "nordic_biomes:bilberry_spruce_forest",
           "nordic_biomes:birch_hillside",
           "nordic_biomes:oak_grove",
+          "nordic_biomes:old_forest",
           "nordic_biomes:bog",
           "nordic_biomes:hill_pasture",
           "nordic_biomes:hay_meadow"
@@ -6784,7 +6785,7 @@
     {"id": "nordic_biomes:lava_field", "tags": ["dry", "open", "volcanic"], "rarity": 0, "cold": false, "top": "base:basalt", "fill": "base:basalt", "cliff": "base:basalt", "depth": 12, "under": "base:basalt", "under_depth": 20, "patches": [{"kind": "pool", "block": "base:moss", "rim": "base:moss", "scale": 0.014, "amount": 0.3, "dip": 0}, {"kind": "pool", "block": "nordic_biomes:gabbro", "rim": "nordic_biomes:gabbro", "scale": 0.04, "amount": 0.2, "dip": 0}], "trees": [{"structure": "nordic_biomes:juniper_1", "per4096": 1}]},
     {"id": "nordic_biomes:ash_cone", "tags": ["dry", "open", "volcanic"], "rarity": 0, "cold": false, "top": "nordic_biomes:tuff", "fill": "nordic_biomes:tuff", "cliff": "nordic_biomes:gabbro", "depth": 8, "under": "base:basalt", "under_depth": 20, "patches": [{"kind": "pool", "block": "nordic_biomes:gabbro", "rim": "nordic_biomes:gabbro", "scale": 0.03, "amount": 0.4, "dip": 0}]},
     {"id": "nordic_biomes:lava_vent", "tags": ["hot", "volcanic"], "rarity": 0, "cold": false, "top": "base:obsidian", "fill": "base:basalt", "cliff": "base:obsidian", "depth": 6, "under": "base:basalt", "under_depth": 20, "patches": [{"kind": "pool", "block": "base:lava", "rim": "base:obsidian", "scale": 0.05, "amount": 0.6, "dip": 2}]},
-    {"id": "nordic_biomes:old_forest", "tags": ["forest", "temperate"], "rarity": 0, "cold": false, "top": "nordic_biomes:moss_floor", "fill": "base:dirt", "depth": 2, "patches": [{"kind": "pool", "block": "nordic_biomes:needle_floor", "rim": "nordic_biomes:needle_floor", "scale": 0.05, "amount": 0.25, "dip": 0}], "plants": [{"block": "base:fern", "per256": 62}, {"block": "nordic_biomes:bilberry", "per256": 26}, {"block": "nordic_biomes:spruce_litter", "per256": 12}, {"block": "nordic_biomes:lily_of_the_valley", "per256": 6}, {"block": "nordic_biomes:wood_anemone", "per256": 8}, {"block": "nordic_biomes:chanterelle", "per256": 2}, {"block": "nordic_biomes:porcini", "per256": 2}, {"block": "nordic_biomes:fly_agaric", "per256": 1}, {"block": "nordic_biomes:orange_bolete", "per256": 1}], "trees": [{"structure": "nordic_biomes:old_spruce_0", "per4096": 7}, {"structure": "nordic_biomes:old_spruce_1", "per4096": 8}, {"structure": "nordic_biomes:old_oak_0", "per4096": 5}, {"structure": "nordic_biomes:old_oak_1", "per4096": 4}, {"structure": "nordic_biomes:old_snag", "per4096": 3}, {"structure": "nordic_biomes:fallen_big", "per4096": 4}, {"structure": "nordic_biomes:fallen_small", "per4096": 4}, {"structure": "nordic_biomes:young_spruce_1", "per4096": 6}, {"structure": "nordic_biomes:young_spruce_0", "per4096": 5}, {"structure": "nordic_biomes:rowan_0", "per4096": 2}]},
+    {"id": "nordic_biomes:old_forest", "tags": ["forest", "temperate"], "temperature": [0.28, 0.72], "humidity": [0.42, 0.92], "rarity": 0.25, "scale": 0.0035, "height": {"base": 7, "amp": 16}, "priority": 12, "top": "nordic_biomes:moss_floor", "fill": "base:dirt", "depth": 2, "patches": [{"kind": "pool", "block": "nordic_biomes:needle_floor", "rim": "nordic_biomes:needle_floor", "scale": 0.05, "amount": 0.25, "dip": 0}], "plants": [{"block": "base:fern", "per256": 62}, {"block": "nordic_biomes:bilberry", "per256": 26}, {"block": "nordic_biomes:spruce_litter", "per256": 12}, {"block": "nordic_biomes:lily_of_the_valley", "per256": 6}, {"block": "nordic_biomes:wood_anemone", "per256": 8}, {"block": "nordic_biomes:chanterelle", "per256": 2}, {"block": "nordic_biomes:porcini", "per256": 2}, {"block": "nordic_biomes:fly_agaric", "per256": 1}, {"block": "nordic_biomes:orange_bolete", "per256": 1}], "trees": [{"structure": "nordic_biomes:old_spruce_0", "per4096": 7}, {"structure": "nordic_biomes:old_spruce_1", "per4096": 8}, {"structure": "nordic_biomes:old_oak_0", "per4096": 5}, {"structure": "nordic_biomes:old_oak_1", "per4096": 4}, {"structure": "nordic_biomes:old_snag", "per4096": 3}, {"structure": "nordic_biomes:fallen_big", "per4096": 4}, {"structure": "nordic_biomes:fallen_small", "per4096": 4}, {"structure": "nordic_biomes:young_spruce_1", "per4096": 6}, {"structure": "nordic_biomes:young_spruce_0", "per4096": 5}, {"structure": "nordic_biomes:rowan_0", "per4096": 2}]},
     {"id": "nordic_biomes:canyon", "tags": ["temperate", "open", "dry"], "rarity": 0, "cold": false, "top": "base:grass", "fill": "base:dirt", "depth": 2, "patches": [{"kind": "pool", "block": "base:gravel", "rim": "base:gravel", "scale": 0.04, "amount": 0.3, "dip": 0}, {"kind": "pool", "block": "nordic_biomes:lichen_floor", "rim": "nordic_biomes:lichen_floor", "scale": 0.05, "amount": 0.15, "dip": 0}], "plants": [{"block": "nordic_biomes:short_meadow_grass", "per256": 26}, {"block": "base:tall_grass", "per256": 10}, {"block": "nordic_biomes:harebell", "per256": 4}, {"block": "nordic_biomes:rosebay_willowherb", "per256": 5}, {"block": "nordic_biomes:yarrow", "per256": 3}], "trees": [{"structure": "nordic_biomes:pine_0", "per4096": 4}, {"structure": "nordic_biomes:juniper_0", "per4096": 5}, {"structure": "nordic_biomes:juniper_1", "per4096": 5}, {"structure": "nordic_biomes:mountain_birch", "per4096": 4}, {"structure": "nordic_biomes:aspen_0", "per4096": 1}]}
   ],
   "rocks": [
@@ -6897,6 +6898,15 @@
       "off": {
         "disable_biomes": [
           "nordic_biomes:oak_grove"
+        ]
+      }
+    },
+    {
+      "option": "nordic_biomes_old_forest",
+      "default": true,
+      "off": {
+        "disable_biomes": [
+          "nordic_biomes:old_forest"
         ]
       }
     },
@@ -7109,6 +7119,7 @@
         "nordic_biomes:bilberry_spruce_forest",
         "nordic_biomes:birch_hillside",
         "nordic_biomes:oak_grove",
+        "nordic_biomes:old_forest",
         "nordic_biomes:bog",
         "nordic_biomes:hill_pasture",
         "nordic_biomes:hay_meadow"
@@ -7195,6 +7206,7 @@
         "nordic_biomes:bilberry_spruce_forest",
         "nordic_biomes:birch_hillside",
         "nordic_biomes:oak_grove",
+        "nordic_biomes:old_forest",
         "nordic_biomes:bog",
         "nordic_biomes:highlands",
         "nordic_biomes:hill_pasture",
@@ -7209,7 +7221,6 @@
   "stamps": [
     {"id": "nordic_biomes:isbre", "file": "stamps/isbre.bin", "width": 750, "height": 1000, "res": 2, "lo": -30.0, "hi": 330.0, "rotation": "free", "weight": 0.65, "land_min": 2, "land_max": 90, "blend": 64, "links": [{"kind": "water_in", "at": [385.0, 700.0], "flow": 1800}, {"kind": "water_out", "at": [380, 999]}], "biomes": ["nordic_biomes:glacier", "nordic_biomes:glacier_foreland", "nordic_biomes:highlands"], "spacing": 2600, "biome_file": "stamps/isbre_biomes.bin"},
     {"id": "nordic_biomes:vulkanland", "file": "stamps/vulkanland.bin", "width": 1020, "height": 1020, "res": 1, "lo": -10.0, "hi": 170.0, "rotation": "free", "weight": 0.35, "land_min": 3, "land_max": 90, "blend": 48, "links": [], "biomes": ["nordic_biomes:lava_field", "nordic_biomes:ash_cone", "nordic_biomes:lava_vent"], "spacing": 2200, "biome_file": "stamps/vulkanland_biomes.bin"},
-    {"id": "nordic_biomes:urskog", "file": "stamps/urskog.bin", "width": 600, "height": 600, "res": 2, "lo": -10.0, "hi": 90.0, "rotation": "free", "weight": 0.35, "land_min": 2, "land_max": 90, "blend": 64, "links": [{"kind": "water_in", "at": [280.0, 125.0], "flow": 500}, {"kind": "water_out", "at": [345, 599]}], "biomes": ["nordic_biomes:old_forest"], "spacing": 2400, "biome_file": "stamps/urskog_biomes.bin"},
     {"id": "nordic_biomes:canyon", "file": "stamps/canyon.bin", "width": 750, "height": 1000, "res": 2, "lo": -10.0, "hi": 170.0, "rotation": "free", "weight": 1.0, "land_min": 2, "land_max": 90, "blend": 64, "links": [{"kind": "water_in", "at": [372.5, 30.0], "flow": 5000}, {"kind": "water_out", "at": [380, 999]}, {"kind": "water_in", "at": [645.0, 280.0], "flow": 300}, {"kind": "water_in", "at": [135.0, 350.0], "flow": 300}], "biomes": ["nordic_biomes:canyon"], "spacing": 2600, "biome_file": "stamps/canyon_biomes.bin"},
     {
       "id": "nordic_biomes:alpedal",

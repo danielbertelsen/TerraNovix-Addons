@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
 			for (const auto &[k, v] : shares(w.gen(), 8000, 32)) sum[k] += v / 3.0;
 		}
 		for (const auto &[k, v] : sum) std::printf("  %-40s %5.2f %%\n", k.c_str(), v);
-		for (const char *k : { "pine_heath", "bilberry_spruce_forest", "birch_hillside", "oak_grove", "bog", "highlands", "hill_pasture",
+		for (const char *k : { "pine_heath", "bilberry_spruce_forest", "birch_hillside", "oak_grove", "old_forest", "bog", "highlands", "hill_pasture",
 					 "hay_meadow", "mountain_plateau", "vidda" })
 			CHECK_MSG(sum[N(k)] >= 0.8, std::string(k) + " er nesten borte");
 		CHECK_MSG(sum["base:tundra"] == 0 && sum["base:desert"] == 0 && sum["base:forest"] == 0 && sum["base:peaks"] == 0,
@@ -354,9 +354,9 @@ int main(int argc, char **argv) {
 		std::printf("  %d steinbuer, svaberg %.1f %%, kalksteinskyst %.1f %% av landet\n", arches, wild.count(N("skerries")) ? wild.at(N("skerries")) : 0, wild.count(N("limestone_coast")) ? wild.at(N("limestone_coast")) : 0);
 	}
 
-	std::printf("isbre, vulkansk land, urskog og canyon\n");
+	std::printf("isbre, vulkansk land, canyon og urskog\n");
 	{
-		const std::map<std::string, std::vector<std::string>> parts = { { N("isbre"), { N("glacier"), N("glacier_foreland") } }, { N("vulkanland"), { N("lava_field"), N("ash_cone"), N("lava_vent") } }, { N("urskog"), { N("old_forest") } }, { N("canyon"), { N("canyon") } } };
+		const std::map<std::string, std::vector<std::string>> parts = { { N("isbre"), { N("glacier"), N("glacier_foreland") } }, { N("vulkanland"), { N("lava_field"), N("ash_cone"), N("lava_vent") } }, { N("canyon"), { N("canyon") } } };
 		std::map<std::string, int> seen;
 		long ice = 0, lava = 0, trees = 0;
 		for (uint32_t seed : { 70756036u, 2005793709u }) {
@@ -379,10 +379,11 @@ int main(int argc, char **argv) {
 						lava += count_block(r, w.s->id("base:lava"));
 					}
 				for (const std::string &b : it->second) CHECK_MSG(biomes[b] > 0, t.id + " mangler " + b);
-				if (t.id != N("urskog")) continue;
-				const Region r = make_region(w.gen(), floor_div(t.x, CHUNK_SIZE) - 2, floor_div(t.z, CHUNK_SIZE) - 2, 5, 5, 14, 0, true);
-				trees += count_block(r, w.s->id("base:spruce_log"));
 			}
+			for (int z = -3000; z < 3000 && trees == 0; z += 32)
+				for (int x = -3000; x < 3000 && trees == 0; x += 32)
+					if (w.gen().biome_name(w.gen().sample(x, z).biome) == N("old_forest") && w.gen().biome_name(w.gen().sample(x + 64, z + 64).biome) == N("old_forest"))
+						trees = count_block(make_region(w.gen(), floor_div(x, CHUNK_SIZE), floor_div(z, CHUNK_SIZE), 3, 3, 14, 0, true), w.s->id("base:spruce_log"));
 		}
 		for (const auto &[k, l] : parts) CHECK_MSG(seen[k] > 0, k + " finnes ikke");
 		std::printf("  is under breen %ld, lava %ld, stammeblokker %ld\n", ice, lava, trees);

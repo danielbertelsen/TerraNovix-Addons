@@ -23,7 +23,8 @@ local function open(id)
   local v = tnx.settings.get(id)
   return v == "always" or (v == "cheats" and tnx.rules.get("cheats") == true)
 end
-function R.may_show_all() return open("show_all") end
+-- All the land, also where the player has not been: the player's own setting, unless the world says no.
+function R.shows_all(player) return tnx.settings.get("show_all") ~= "never" and tnx.settings.get("all_land", player) == true end
 function R.may_teleport() return open("teleport") end
 function R.may_minimap() return tnx.settings.get("minimap") end
 

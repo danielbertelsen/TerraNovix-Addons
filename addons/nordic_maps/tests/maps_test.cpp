@@ -176,12 +176,28 @@ int main(int argc, char **argv) {
 	CHECK(g.answer(1, R"({ "window": "nordic_maps:side", "changed": "minimap", "values": { "minimap": false } })"));
 	CHECK(!g.hud.count("1:nordic_maps:minimap") && g.hud.count("2:nordic_maps:minimap"));
 
-	std::printf("juks på: vis alt og teleport, og av igjen\n");
+	std::printf("vis alt landet: spillerens egen innstilling, uten juks, også på minikartet, og bare for den spilleren\n");
+	const auto fog = [&](int player) { return g.hud[std::to_string(player) + ":nordic_maps:minimap"].get_bool("fog", false); };
+	CHECK(g.answer(1, R"({ "window": "nordic_maps:side", "changed": "minimap", "values": { "minimap": true } })"));
+	CHECK(fog(1) && fog(2));
+	g.mm.set_player_settings(1, Game::parse(R"({ "nordic_maps": { "all_land": true } })"));
+	g.seconds(2);
+	CHECK(!fog(1) && fog(2));
+	g.key(1), g.key(1); // closed and opened again
+	CHECK(g.widget(1, "map", "map") && !g.widget(1, "map", "map")->get_bool("fog", true) && g.on_map(1, "mob:6") && !g.widget(1, "side", "all") && !g.widget(1, "side", "teleport"));
+	g.rules(false, R"({ "show_all": "cheats" })"); // a world from 0.1.0: as the default
+	g.seconds(2);
+	CHECK(!fog(1));
+	g.rules(false, R"({ "show_all": "never" })"); // the world says no
+	g.seconds(2);
+	g.key(1), g.key(1);
+	CHECK(fog(1) && g.widget(1, "map", "map") && g.widget(1, "map", "map")->get_bool("fog", false) && !g.on_map(1, "mob:6"));
+
+	std::printf("juks på: teleport, og av igjen\n");
 	g.rules(true);
 	g.seconds(2);
-	CHECK(g.widget(1, "side", "all") && g.widget(1, "side", "teleport"));
-	CHECK(g.answer(1, R"({ "window": "nordic_maps:side", "changed": "all", "values": { "all": true } })"));
-	CHECK(g.widget(1, "map", "map") && !g.widget(1, "map", "map")->get_bool("fog", false) && g.on_map(1, "mob:6"));
+	CHECK(g.answer(1, R"({ "window": "nordic_maps:map", "button": "map", "x": 500, "z": 30, "y": 70 })"));
+	CHECK(g.widget(1, "side", "teleport"));
 	CHECK(g.answer(1, R"({ "window": "nordic_maps:side", "button": "teleport" })"));
 	CHECK(g.teleports.size() == 1 && !g.windows.count("1:nordic_maps:map") && !g.windows.count("1:nordic_maps:side"));
 	if (g.teleports.size() == 1) CHECK_MSG(std::fabs(g.teleports[0].x - 500.5) < 0.01 && std::fabs(g.teleports[0].y - 70.1) < 0.01, std::to_string(g.teleports[0].y));
@@ -191,18 +207,18 @@ int main(int argc, char **argv) {
 	CHECK(g.teleports.size() == 1 && g.messages == 1);
 	g.rules(false);
 	g.seconds(2);
-	CHECK(g.widget(1, "map", "map") && g.widget(1, "map", "map")->get_bool("fog", false) && !g.widget(1, "side", "all") && !g.widget(1, "side", "teleport"));
+	CHECK(g.widget(1, "map", "map") && !g.widget(1, "side", "teleport"));
 
 	std::printf("lukk det ene, og det andre følger med\n");
 	CHECK(g.answer(1, R"({ "window": "nordic_maps:map", "closed": true })"));
 	CHECK(!g.windows.count("1:nordic_maps:side"));
 
-	std::printf("serveren bestemmer: ingen spillere, ikke noe minikart, alltid vis alt, aldri teleport\n");
-	g.rules(true, R"({ "show_players": false, "minimap": false, "show_all": "always", "teleport": "never" })");
+	std::printf("serveren bestemmer: ingen spillere, ikke noe minikart, aldri vis alt, aldri teleport\n");
+	g.rules(true, R"({ "show_players": false, "minimap": false, "show_all": "never", "teleport": "never" })");
 	g.seconds(2);
 	CHECK(!g.hud.count("2:nordic_maps:minimap"));
 	g.key(1);
-	CHECK(!g.on_map(1, "player:2") && !g.widget(1, "side", "layer_players") && !g.widget(1, "side", "minimap") && g.widget(1, "side", "all"));
+	CHECK(!g.on_map(1, "player:2") && !g.widget(1, "side", "layer_players") && !g.widget(1, "side", "minimap") && g.widget(1, "map", "map")->get_bool("fog", false));
 	CHECK(g.answer(1, R"({ "window": "nordic_maps:map", "button": "map", "x": 20, "z": 30, "y": 65 })"));
 	CHECK(!g.widget(1, "side", "teleport"));
 

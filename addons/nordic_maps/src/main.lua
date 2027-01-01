@@ -11,9 +11,9 @@ tnx.register_key({ id = "map", key = "M", text = T .. "key.map" })
 
 local function minimap(p, snapshot)
   if not R.may_minimap() or not tnx.map.layer_shown("player:" .. p.id, M .. "minimap") then return tnx.hud.remove(p.id, "minimap") end
-  local radius = tnx.settings.get("minimap_radius", p.id)
-  tnx.hud.set(p.id, "minimap", { type = "map", terrain = true, fog = true, radius = radius, width = tnx.settings.get("minimap_width", p.id),
-    anchor = tnx.settings.get("minimap_corner", p.id), order = -100, curves = K.curves(p.id), markers = K.list(snapshot, p, HUD_MARKS, radius, false) })
+  local radius, all = tnx.settings.get("minimap_radius", p.id), R.shows_all(p.id)
+  tnx.hud.set(p.id, "minimap", { type = "map", terrain = true, fog = not all, radius = radius, width = tnx.settings.get("minimap_width", p.id),
+    anchor = tnx.settings.get("minimap_corner", p.id), order = -100, curves = K.curves(p.id), markers = K.list(snapshot, p, HUD_MARKS, radius, all) })
 end
 
 local SEEN, STEP = 128, 32 -- blocks: how far around a player the land is explored (the game's own 48 is less than you see), and how often

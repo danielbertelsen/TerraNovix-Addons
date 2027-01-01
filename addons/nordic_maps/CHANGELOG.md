@@ -1,5 +1,10 @@
 # Nordic Maps: endringer
 
+## 0.2.0
+- **«Vis alt landet»** er flyttet fra kartet til innstillingene til addonen, én per spiller, og krever ikke juks lenger. Gjelder fra neste gang du går inn i en verden.
+- Minikartet viser også alt landet når den er på.
+- Verdensvalget er nå «Alltid» (standard) eller «Aldri», så en server kan nekte det. Teleportering krever juks som før.
+
 ## 0.1.0 (punkt 853, krever core med `map_terrain`)
 Første versjon.
 - **Minikart** på skjermen og et **stort kart** på tasten M: landet sett ovenfra, med vann, veier og skinner. Dra og zoom.

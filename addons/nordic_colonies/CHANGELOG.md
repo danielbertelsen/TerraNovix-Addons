@@ -3,6 +3,7 @@
 ## 0.18.0
 - **Evnene gir fart til alle yrkene (punkt 872):** en flink byggmester, skogshogger, bonde, gruvearbeider eller et flinkt bud går fortere og bruker kortere tid på hver blokk. En som passer dårlig, bruker lengre tid. Bedre verktøy fra universitetet virker også på dem.
 - Krever et spill med punkt 872. I et eldre spill arbeider de som før.
+- **Rettet:** senger, kister og arbeidsplasser som sto på landet før rådhuset ble satt, eller før landet vokste, regnes nå med i byen.
 - **Rettet:** navnene i forskningslista kuttes ikke lenger, og fjøset på nivå 1 har en lykt.
 
 ## 0.17.0

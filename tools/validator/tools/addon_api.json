@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 283
+  "minor": 284
  },
  "functions": {
   "register_animation": {
@@ -3930,6 +3930,7 @@
   "modify_block_heat",
   "multiblock_fill",
   "multiblock_tags",
+  "multiblock_variants",
   "nav_prefer",
   "nav_request",
   "night_vision",

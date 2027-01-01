@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T09:17:40Z",
+  "generated": "2027-01-01T09:19:29Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -830,8 +830,8 @@
     {
       "id": "nordic_rails",
       "name": "Nordic Rails",
-      "version": "0.14.1",
-      "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps and trains without a driver.",
+      "version": "0.15.0",
+      "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps, trains without a driver, and a tunnel borer.",
       "api": "1.271",
       "requires": [
         "item_weight",
@@ -861,7 +861,8 @@
         "grid_storage",
         "multiblocks",
         "build_aid",
-        "components"
+        "components",
+        "digging"
       ],
       "depends": [
         "base"
@@ -879,14 +880,15 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 399235,
-      "url": "releases/nordic_rails/nordic_rails-0.14.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.14.1/nordic_rails-0.14.1.zip",
-      "sha256": "e4ce6620f4dae1b9fd9eaad0826ad3e4628823d764545ac7725f36d138b065fd",
+      "size": 464043,
+      "url": "releases/nordic_rails/nordic_rails-0.15.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.15.0/nordic_rails-0.15.0.zip",
+      "sha256": "f5db4bab30c3ec1c856e98fd0ede2f98b6cc78ba4a5b9d6d0bfb735c6f0d7dc3",
       "validated_api": "1.282",
       "versions": [
         "0.14.0",
-        "0.14.1"
+        "0.14.1",
+        "0.15.0"
       ]
     },
     {

@@ -207,7 +207,10 @@ local function remove(c)
   tnx.players.message(c.owner, M .. "removed")
 end
 
-local function chest(block) return type(block) == "string" and block:sub(1, 10) == "base:chest" end
+local stores = {} -- block -> true: what other addons say is a chest too (the tag tnx:chest: drawers, large storage)
+local function chest(block)
+  return type(block) == "string" and (block:sub(1, 10) == "base:chest" or stores[(block:gsub("_r[nesw]$", ""))] == true)
+end
 local function bed_foot(block) return block == "base:bed" or (type(block) == "string" and block:sub(1, 10) == "base:bed_f") end
 
 tnx.on("before_block_change", function(e)
@@ -311,6 +314,10 @@ end
 -- which counts when an explosion takes hundreds of thousands.
 function C.listen()
   local ids = { C.TOWNHALL, "base:bed*", "base:chest*" }
+  for _, b in ipairs(tnx.blocks.list({ tag = "tnx:chest" })) do
+    stores[(b.id:gsub("_r[nesw]$", ""))] = true
+    ids[#ids + 1] = b.id .. "*"
+  end
   for _, e in ipairs(tnx.extensions.list("nordic_colonies:workplace")) do ids[#ids + 1] = e.data.block end
   tnx.on("block_changed", block_changed, { blocks = ids })
   tnx.on("tick", search)

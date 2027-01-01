@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.19.0
+- **Skuffer og store lagre er kister (punkt 807):** innbyggerne henter mat, varer og materialer fra skuffer, tønner, kasser, større kister og det store lageret i Nordic Logistics 0.10, og legger fra seg der, som i en vanlig kiste. Det gjelder alle blokker en addon har lagt i merkelappen `tnx:chest`. En skuffestyring er ikke selv et lager; skuffene inntil er med hver for seg.
+
 ## 0.18.0
 - **Evnene gir fart til alle yrkene (punkt 872):** en flink byggmester, skogshogger, bonde, gruvearbeider eller et flinkt bud går fortere og bruker kortere tid på hver blokk. En som passer dårlig, bruker lengre tid. Bedre verktøy fra universitetet virker også på dem.
 - Krever et spill med punkt 872. I et eldre spill arbeider de som før.

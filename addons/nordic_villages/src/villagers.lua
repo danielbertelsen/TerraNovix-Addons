@@ -21,6 +21,7 @@ for _, job in ipairs(JOBS) do
   for _, sex in ipairs({ "m", "f" }) do
     tnx.register_mob({ id = P .. job .. "_" .. sex, type = "passive", health = 20, width = 0.6, height = 1.8, speed = 1.7, chase_speed = 4, habitat = { biomes = {} }, behaviors = {},
       pass_through = { "nordic_building_blocks:door_*" }, -- they do not open doors, so they walk through
+      crosses_fences = true, -- the farmer gets into the fenced field (animals do not get out of it)
       drops = {},
       model = { id = P .. "villager", texture = P .. job .. "_" .. sex, walk_speed = 4, animations = { idle = "Idle", walk = "Walk", run = "Sprint", hurt = "Hit", death = "Death" }, clips = { lie = "Lie", wave = "Wave" } } })
   end

@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.8.5 (punkt 881)
+- Folk kommer over gjerder også når gjerder stopper dyr, så bonden kommer inn på den inngjerdede åkeren (`crosses_fences`).
+
 ## 0.8.4
 - Smeden selger Nordic Machines sin stålbarre når den er på, så den kan brukes i maskindeler.
 

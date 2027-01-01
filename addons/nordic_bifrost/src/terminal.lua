@@ -8,7 +8,7 @@ local assembler = require("assembler")
 local ports = require("ports")
 local pick = require("pick")
 local P, TEXT = rules.P, rules.L .. "terminal."
-local M = { BLOCK = P .. "terminal", ACCESS = P .. "access_point", TABLET = P .. "tablet", MAX_TILES = 1000 }
+local M = { BLOCK = P .. "terminal", ACCESS = P .. "access_point", TABLET = P .. "tablet", MAX_TILES = 1000 } -- the tiles in one window, the bag too
 hall.endpoint(M.BLOCK, true)
 hall.endpoint(M.ACCESS)
 
@@ -23,25 +23,36 @@ end
 local function heading(add, text, args) add({ type = "label", text = TEXT .. text, args = args, size = 15, color = rules.DIM }) end
 
 -- Everything there is and everything that can be made, as tiles. A green corner: it can be made. What is only made has no number.
-local function goods(add, s, net)
-    local tiles, had = {}, {}
+-- More kinds than the window takes: those with their own data first (only a tile can name them), then what can be made, then as the racks come.
+-- The search is then the game's own over every item, in the player's language, so the rest is found too.
+local function goods(add, s, net, most)
+    local stock, had = nets.stock(net)
     local makes = select(2, assembler.recipes(net))
-    for _, e in ipairs((nets.stock(net))) do
-        had[e.key] = true
-        local can = makes[e.item] and not e.data
-        tiles[#tiles + 1] = { key = e.key, item = e.item, count = e.count, color = can and rules.GREEN or nil,
-            note = (e.data and TEXT .. "own_state") or (can and TEXT .. "can_make") or nil }
+    local own, can, rest, tiles = {}, {}, {}, {}
+    for _, e in ipairs(stock) do
+        local group = e.data and own or makes[e.item] and can or rest
+        group[#group + 1] = e
     end
     for item in pairs(makes) do
-        if not had[item] then tiles[#tiles + 1] = { key = item, item = item, color = rules.GREEN, note = TEXT .. "can_make" } end
+        if not had[item] then can[#can + 1] = { key = item, item = item } end
     end
-    if #tiles == 0 then return add({ type = "label", text = TEXT .. "empty", color = rules.WARN }) end
-    if #tiles > M.MAX_TILES then add({ type = "label", text = TEXT .. "too_many", args = { n = M.MAX_TILES, all = #tiles }, color = rules.WARN }) end
+    for _, group in ipairs({ own, can, rest }) do
+        for i = 1, math.min(#group, most - #tiles) do
+            local e = group[i]
+            tiles[#tiles + 1] = { key = e.key, item = e.item, count = e.count, color = group == can and rules.GREEN or nil,
+                note = group == own and TEXT .. "own_state" or group == can and TEXT .. "can_make" or nil }
+        end
+    end
+    local all = #own + #can + #rest
+    if all == 0 then return add({ type = "label", text = TEXT .. "empty", color = rules.WARN }) end
+    if all > #tiles then
+        add({ type = "label", text = TEXT .. "too_many", args = { n = all - #tiles, all = all }, color = rules.WARN })
+        add({ type = "button", id = "find", text = TEXT .. (s.find and "find_back" or "find") })
+        if s.find then return add({ type = "catalog", id = "all", rows = 5, cell = 52 }) end
+    end
     table.sort(tiles, function(a, b) return a.key < b.key end)
-    for i = #tiles, 1, -1 do
-        if i > M.MAX_TILES then tiles[i] = nil else tiles[i].id, tiles[i].key = rules.row_id(s, "goods", tiles[i].key), nil end
-    end
-    add({ type = "list", id = "goods", rows = tiles, cell = 52, height = 290, search = true, press = true, placeholder = TEXT .. "search" })
+    for _, t in ipairs(tiles) do t.id, t.key = rules.row_id(s, "goods", t.key), nil end
+    add({ type = "list", id = "goods", rows = tiles, cell = 52, height = 290, search = all == #tiles, press = true, placeholder = TEXT .. "search" })
 end
 
 local function jobs(add, s, net)
@@ -97,10 +108,10 @@ local window = rules.window("terminal", {
             heading(add, "locked")
         else
             heading(add, "help")
-            goods(add, s, net)
-            jobs(add, s, net)
             local rows = bag_rows(player, s)
-            if #rows > 0 then
+            goods(add, s, net, M.MAX_TILES - #rows)
+            jobs(add, s, net)
+            if #rows > 0 and not s.find then -- the search needs the height
                 heading(add, "bag")
                 add({ type = "list", id = "bag", rows = rows, cell = 52, height = 124, press = true })
                 add({ type = "button", id = "store_all", text = TEXT .. "store_all" })
@@ -112,7 +123,11 @@ local window = rules.window("terminal", {
         local net = nets.of(s)
         if not net or not net.on then return end
         local value = s.ids and s.ids[e.row]
-        if e.button == "goods" and value then
+        if e.button == "find" then s.find = not s.find
+        elseif e.button == "all" and e.item and not nets.has(net, e.item) and not select(2, assembler.recipes(net))[e.item] then
+            rules.say(player, "terminal.none", { item = rules.name(e.item) })
+        elseif e.button == "all" and e.item or e.button == "goods" and value then
+            value = e.button == "all" and e.item or value
             local t = tnx.items.split_key(value)
             amount.open(player, { x = s.x, y = s.y, z = s.z, block = s.block, remote = s.remote, key = value, item = t.item, data = t.data, n = 1 })
         elseif e.button == "jobs" and value then crafting.cancel(tonumber(value))

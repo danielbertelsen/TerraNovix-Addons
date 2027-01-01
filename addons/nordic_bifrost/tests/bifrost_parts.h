@@ -349,5 +349,46 @@ static void test_big() {
 	terminal(e);
 	CHECK_MSG(rows("goods").size() == 200, "slag: " + S(rows("goods").size()));
 	time("terminalen åpen");
+	ui = ModValue();
+	stand(e, 300, 10, 300);
+	lua(e, "for i = 200, 3999 do tnx.containers.insert(3, 11, 0, 'base:thing_' .. i, 50) end return 1");
+	time("4000 slag, i ro");
+	stand(e, 3, 10, -2);
+	terminal(e);
+	CHECK_MSG(ui.get_string("id") == N("terminal"), "terminalen åpner seg med 4000 slag");
+	time("4000 slag, terminalen åpen");
+	// More kinds than a window takes, and a bag with something in every place: the list is cut, and the game's own search finds the rest.
+	for (auto &b : bag) b = { COAL, 1 };
+	run(e, 2);
+	CHECK_MSG(rows("goods").size() + rows("bag").size() == 1000 && rows("bag").size() == bag.size(), "ruter: " + S(rows("goods").size()) + " + " + S(rows("bag").size()));
+	CHECK_MSG(says("terminal.too_many") && !part("goods")->get_bool("search", false), shown());
+	const auto pick = [&](const std::string &item) {
+		ModValue a = ModValue::map();
+		a.set("button", ModValue::string("all")), a.set("item", ModValue::string(item));
+		answer(e, "all", a);
+	};
+	CHECK_MSG(row("goods", "base:thing_3998").empty(), "et slag uten plass i lista");
+	press(e, "find");
+	CHECK_MSG(part("all") && !part("goods"), shown());
+	said.clear();
+	pick(PICK);
+	CHECK_MSG(ui.get_string("id") == N("terminal") && said.size() == 1, "ingen på lager");
+	bag.assign(36, { "", 0 });
+	pick("base:thing_3998");
+	CHECK_MSG(ui.get_string("id") == N("amount"), "søket finner det: " + shown());
+	change(e, "amount", ModValue::string("7"));
+	press(e, "go");
+	CHECK(have("base:thing_3998") == 7);
+	press(e, "find");
+	CHECK(part("goods") && !part("all"));
+	// A port chooses among the same kinds.
+	e.w.place(e.mm, 1, 10, 17, N("panel"));
+	e.w.place(e.mm, 1, 10, 18, N("exporter"));
+	run(e, 2);
+	stand(e, 1, 10, 20);
+	click(e, N("exporter"), 1, 10, 18);
+	CHECK_MSG(part("all") != nullptr, shown());
+	pick("base:thing_3998");
+	CHECK_MSG(!row("chosen", "base:thing_3998").empty(), "porten: " + shown());
 	no_errors(e, "stor hall");
 }

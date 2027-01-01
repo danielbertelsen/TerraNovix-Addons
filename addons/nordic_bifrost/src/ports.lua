@@ -170,19 +170,20 @@ local window = rules.window("port", {
         else
             local more, done = {}, {}
             for _, e in ipairs((nets.stock(net))) do
-                if #more < 1000 and not chosen[e.item] and not done[e.item] then
+                if not chosen[e.item] and not done[e.item] then
                     done[e.item] = true
                     more[#more + 1] = { id = rules.row_id(s, "item", e.item), item = e.item }
                 end
             end
-            if #more > 0 then
+            if #more + #rows > 1000 then widgets[#widgets + 1] = { type = "catalog", id = "all", rows = 4, cell = 52 } -- too many for a window: any item in the game
+            elseif #more > 0 then
                 widgets[#widgets + 1] = { type = "list", id = "more", rows = more, cell = 52, height = 220, search = true, press = true, placeholder = rules.L .. "terminal.search" }
             end
         end
         return { title = "block.nordic_bifrost." .. s.block:sub(#P + 1), width = 520, widgets = widgets }
     end,
     press = function(player, s, e)
-        local item = e.button == "held" and s.held or s.ids and s.ids[e.row]
+        local item = e.button == "held" and s.held or e.button == "all" and e.item or s.ids and s.ids[e.row]
         if item then toggle(player, s, item) end
     end,
     change = function(_, s, e) if e.field == "keep" then write(s, read(s), math.floor(e.value)) end end,

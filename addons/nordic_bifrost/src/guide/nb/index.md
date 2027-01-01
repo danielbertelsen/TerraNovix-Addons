@@ -11,6 +11,8 @@ Lager og autocrafting i digital form. Alt du eier, ligger på disker i en **data
 3. Sett **diskskap** og **regneskap** inni. Trykk {key:place} på dem med en disk eller prosessor i hånda.
 4. Koble strøm til strøminntaket. Trykk {key:place} på terminalen, og klikk på tingene i sekken for å legge dem inn.
 
+Er det flere slag enn lista har plass til (rundt tusen), står det hvor mange som ikke vises. Trykk da **Søk i hele lageret**.
+
 {recipe nordic_bifrost:hall_controller}
 {recipe nordic_bifrost:panel}
 {recipe nordic_bifrost:disk_rack}

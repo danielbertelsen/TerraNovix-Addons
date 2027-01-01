@@ -11,6 +11,8 @@ Storage and autocrafting in digital form. Everything you own lies on disks in a 
 3. Put **disk racks** and **compute racks** inside. Press {key:place} on them with a disk or a processor in hand.
 4. Join power to the inlet. Press {key:place} on the terminal, and click the things in your bag to store them.
 
+With more kinds than the list takes (about a thousand), the window says how many are left out. Then press **Search the whole storage**.
+
 {recipe nordic_bifrost:hall_controller}
 {recipe nordic_bifrost:panel}
 {recipe nordic_bifrost:disk_rack}

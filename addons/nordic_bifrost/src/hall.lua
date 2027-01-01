@@ -112,7 +112,7 @@ local function outside(h)
     return h.y > h.max.y and "up" or "down"
 end
 local function gauge_id(h) return ("hall_" .. h.x .. "_" .. h.y .. "_" .. h.z):gsub("-", "m") .. "" end
-function M.used(h)
+local function used(h)
     local sum, kinds = 0, 0
     for _, d in ipairs(h.disks) do
         local stacks, n = racks.held(d)
@@ -120,12 +120,17 @@ function M.used(h)
     end
     return sum, kinds
 end
+local function held(h) -- only how many things: the engine has counted them
+    local sum = 0
+    for _, d in ipairs(h.disks) do sum = sum + ((tnx.grid.info(d.x, d.y, d.z) or {}).level or 0) end
+    return sum
+end
 local function kw(w) return w >= 1e6 and string.format("%.2f MW", w / 1e6) or string.format("%.1f kW", w / 1000) end
 local function show(h)
     local shapes = { { kind = "rect", x = 0, y = 0, w = 230, h = 12, width = 0, fill = h.on and "#48c9a5" or "#d9634c" } }
     local function line(y, size, text, args) shapes[#shapes + 1] = { kind = "text", x = 14, y = y, size = size, text = L .. text, args = args } end
     if h.on then
-        line(30, 44, "gauge_used", { percent = h.size > 0 and math.floor(100 * M.used(h) / h.size) or 0 })
+        line(30, 44, "gauge_used", { percent = h.size > 0 and math.floor(100 * held(h) / h.size) or 0 })
         line(100, 24, "gauge_jobs", { n = h.running or 0, max = h.jobs })
         line(140, 24, "gauge_power", { watts = free and "-" or kw(h.got) })
     else line(50, 26, h.why) end
@@ -191,7 +196,7 @@ local window = rules.window("hall", {
             label(h.on and "online" or h.why or "loading", nil, h.on and rules.GREEN or rules.WARN)
             if free then label("free") else label("power", { got = kw(h.got or 0), idle = kw(h.idle), most = kw(h.idle + h.work) }) end
             if h.tier >= rules.HV_TIER and not free then label("hv_note") end
-            local sum, kinds = M.used(h)
+            local sum, kinds = used(h)
             label("storage", { racks = #h.disks, n = sum, max = h.size, kinds = kinds, most = #h.disks * rules.KINDS })
             label("computing", { racks = h.cpus, n = h.running or 0, jobs = h.jobs, speed = string.format("%.1f", h.speed * (h.on and h.share or 1)) })
             if h.on and h.share < 0.95 then label("slow", nil, rules.WARN) end

@@ -11,5 +11,5 @@
   "depends": [ "base", "nordic_machines" ],
   "optional_depends": [ "nordic_ores", "nordic_power", "nordic_logistics" ],
   "permissions": [ "world.edit", "players.items", "data.store", "events.cancel" ],
-  "requires": [ "recipe_plan", "storage_chests", "grid_capacity", "grid_members", "frame_plan", "multiblock_variants", "ui_list_grid", "fx_screen_shapes" ]
+  "requires": [ "recipe_plan", "storage_chests", "grid_capacity", "grid_members", "frame_plan", "multiblock_variants", "ui_list_grid", "ui_catalog", "fx_screen_shapes" ]
 }

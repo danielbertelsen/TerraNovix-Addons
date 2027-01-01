@@ -8,8 +8,9 @@ local MOST = 0
 for _, d in pairs(rules.DISKS) do MOST = math.max(MOST, d.size * rules.CARDS) end
 
 -- The data resource is for things, so a hall is a chest to everyone else. Nothing may flow by itself, though (a machine beside a cable would be
--- filled with ore): so next to nothing a second is let through, and Lua moves things straight in and out.
-M.NO_FLOW = 1e-9
+-- filled with ore): so next to nothing a second is let through, and Lua moves things straight in and out. So little that it never adds up to what
+-- the engine counts as something (1e-9): then it would look through every kind in every rack in each step, for nothing.
+M.NO_FLOW = 1e-30
 tnx.register_resource({ id = rules.DATA, kind = "item", unit = "1/s", typed = true })
 tnx.register_grid_node({ block = M.DISK, resource = rules.DATA, role = "storage", rate = M.NO_FLOW, rotates = true, capacity = 1, slots = rules.KINDS,
                          gather = true, ranges = { capacity = { min = 1, max = MOST } } })

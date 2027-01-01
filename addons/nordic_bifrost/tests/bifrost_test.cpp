@@ -244,7 +244,7 @@ static void load(Env &e, std::vector<std::string> with = {}, bool plant = false)
 	};
 	for (const std::string &id : ids) add(id, true);
 	for (const char *id : { IRON, STICK, PICK, COAL, PLANKS }) add(id, false);
-	for (int i = 0; i < 200; i++) add("base:thing_" + S(i), false);
+	for (int i = 0; i < 4000; i++) add("base:thing_" + S(i), false);
 	cat.set("items", list);
 	e.mm.set_catalog(cat);
 	e.mm.set_game_query(query);

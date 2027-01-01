@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "generated": "2027-01-01T21:07:41Z",
+  "generated": "2027-01-01T21:08:09Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.12.1",
-      "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
+      "version": "0.13.0",
+      "description": "19 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
       "depends": [],
@@ -20,10 +20,10 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 1911935,
-      "url": "releases/nordic_animals/nordic_animals-0.12.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.12.1/nordic_animals-0.12.1.zip",
-      "sha256": "f3fddfbe3fc4cbf8fc3017ced68e5b938bdedc3158ec49faa1e6a9a13555b905",
+      "size": 2011738,
+      "url": "releases/nordic_animals/nordic_animals-0.13.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.13.0/nordic_animals-0.13.0.zip",
+      "sha256": "2f6742f15180ee124689adf4d583486e07dfb4fd4cb9c83950bcd746b61d5d7d",
       "validated_api": "1.288",
       "versions": [
         "0.2.7",
@@ -47,7 +47,8 @@
         "0.11.0",
         "0.11.1",
         "0.12.0",
-        "0.12.1"
+        "0.12.1",
+        "0.13.0"
       ]
     },
     {
@@ -165,8 +166,8 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.7.1",
-      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink.",
+      "version": "0.8.0",
+      "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink. A fishing rod catches six kinds of fish, from the shore or from a boat.",
       "api": "1.266",
       "requires": [
         "subgrids",
@@ -202,8 +203,11 @@
         "base"
       ],
       "optional_depends": [
+        "nordic_animals",
+        "nordic_farming",
         "nordic_logistics",
-        "nordic_oil"
+        "nordic_oil",
+        "nordic_survival"
       ],
       "permissions": [
         "data.store",
@@ -212,10 +216,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 297469,
-      "url": "releases/nordic_boats/nordic_boats-0.7.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.7.1/nordic_boats-0.7.1.zip",
-      "sha256": "51e22303c64f04c78f77e03c628fbc5a6a1d830b78c82bc32e4278f5b3318c48",
+      "size": 340654,
+      "url": "releases/nordic_boats/nordic_boats-0.8.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.8.0/nordic_boats-0.8.0.zip",
+      "sha256": "0e82f0899d8f82e156bdc50fd03c04ad93a746a884631abb6b20bb93a28e5838",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -236,7 +240,8 @@
         "0.6.4",
         "0.6.5",
         "0.7.0",
-        "0.7.1"
+        "0.7.1",
+        "0.8.0"
       ]
     },
     {
@@ -361,7 +366,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.21.0",
+      "version": "0.21.1",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. A smith and a carpenter make what the builder lacks, a barn and a fisher's hut give meat, milk, wool and fish. Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -384,6 +389,7 @@
       "optional_depends": [
         "nordic_animals",
         "nordic_biomes",
+        "nordic_boats",
         "nordic_farming"
       ],
       "permissions": [
@@ -393,10 +399,10 @@
         "data.store",
         "world.edit"
       ],
-      "size": 308946,
-      "url": "releases/nordic_colonies/nordic_colonies-0.21.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.21.0/nordic_colonies-0.21.0.zip",
-      "sha256": "5b03126bb3593d775d3f632a3b055faa741b88be67202e4d24204792f5ce5d96",
+      "size": 309056,
+      "url": "releases/nordic_colonies/nordic_colonies-0.21.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.21.1/nordic_colonies-0.21.1.zip",
+      "sha256": "8753851a60f9697f068e79d93ee3a15f9256118917ddf9dd3f25642e45dc3f5b",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -429,7 +435,8 @@
         "0.19.1",
         "0.20.0",
         "0.20.1",
-        "0.21.0"
+        "0.21.0",
+        "0.21.1"
       ]
     },
     {
@@ -487,8 +494,8 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.8.0",
-      "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey, beeswax and mead, a drying rack, meals with a lasting effect, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, a fishing rod with six fish, and 16 dyes made from the plants.",
+      "version": "0.9.0",
+      "description": "Farming, kitchen and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey, beeswax and mead, a drying rack, meals with a lasting effect, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, and 16 dyes made from the plants.",
       "api": "1.280",
       "requires": [
         "io_catalog",
@@ -518,10 +525,10 @@
         "players.affect",
         "events.cancel"
       ],
-      "size": 997071,
-      "url": "releases/nordic_farming/nordic_farming-0.8.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.8.0/nordic_farming-0.8.0.zip",
-      "sha256": "d104bee4a4b1738ed3b53de1eb09366da7a6ce9fd431d60dfe27680174ca4a36",
+      "size": 954892,
+      "url": "releases/nordic_farming/nordic_farming-0.9.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.9.0/nordic_farming-0.9.0.zip",
+      "sha256": "072afc93889057d17b3a333da33f55cd51a415f83afce3dd62c5931ca44e8088",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -545,7 +552,8 @@
         "0.6.0",
         "0.7.0",
         "0.7.1",
-        "0.8.0"
+        "0.8.0",
+        "0.9.0"
       ],
       "older": [
         {
@@ -1227,7 +1235,7 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. A dust mask and an air meter for the air around big factories. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.282",
       "requires": [
@@ -1262,10 +1270,10 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 275933,
-      "url": "releases/nordic_survival/nordic_survival-0.6.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.6.1/nordic_survival-0.6.1.zip",
-      "sha256": "c103f8b760f59d1db2f12308f5cdcfc2830f364f37f95a490ef96823c2bc7170",
+      "size": 275958,
+      "url": "releases/nordic_survival/nordic_survival-0.6.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.6.2/nordic_survival-0.6.2.zip",
+      "sha256": "042e4ec4dade0526e2e3e287dc79facac0df572c6441313b306d77e21c774b11",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -1279,7 +1287,8 @@
         "0.5.0",
         "0.5.1",
         "0.6.0",
-        "0.6.1"
+        "0.6.1",
+        "0.6.2"
       ]
     },
     {

@@ -94,7 +94,8 @@ local function power(h)
     h.got = info and info.flow or 0
     h.on = h.got >= h.idle * 0.95
     h.share = h.on and h.busy and h.work > 0 and math.max(0, math.min(1, (h.got - h.idle) / h.work)) or h.on and 1 or 0
-    h.why = not h.on and (info and (info.status == "under" or info.status == "over") and "bad_voltage" or "no_power") or nil
+    local live = info and info.network and (info.network.voltage or 0) > 0 -- a dead network is no power, not the wrong voltage
+    h.why = not h.on and (live and (info.status == "under" or info.status == "over") and "bad_voltage" or "no_power") or nil
 end
 
 -- The disk racks answer only while their hall is whole and has power.

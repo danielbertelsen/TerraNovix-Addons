@@ -181,7 +181,7 @@ static void test_power() {
 	load(e, {}, true);
 	hall(e, 1, 1, true);
 	terminal(e);
-	CHECK_MSG(says("hall.no_power") || says("hall.bad_voltage"), shown());
+	CHECK_MSG(says("hall.no_power"), shown());
 	CHECK(lua(e, "return tnx.containers.insert(4, 11, 0, 'base:coal', 5).moved or 0") == "0");
 	e.w.place(e.mm, 1, 8, 0, "drv:low");
 	run(e, 3);
@@ -269,7 +269,7 @@ static void test_together() {
 	load(e, { "nordic_ores", "nordic_power", "nordic_logistics" });
 	hall(e, 1, 1, true);
 	terminal(e);
-	CHECK_MSG(says("hall.no_power") || says("hall.bad_voltage"), "Nordic Power lager strøm, så hallen trenger den: " + shown());
+	CHECK_MSG(says("hall.no_power"), "Nordic Power lager strøm, så hallen trenger den: " + shown());
 	// Crate - pipe - dock: the pipes of Logistics fill the dock.
 	e.w.place(e.mm, 20, 10, 0, "nordic_logistics:crate");
 	e.w.place(e.mm, 21, 10, 0, "nordic_logistics:vacuum_pipe");

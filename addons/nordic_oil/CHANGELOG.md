@@ -1,5 +1,9 @@
 # Nordic Oil: endringer
 
+## 0.7.2 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+- Boretårnrammen er gjennomsiktig i åpningene.
+
 ## 0.7.1 (punkt 898)
 - Nye teksturer.
 

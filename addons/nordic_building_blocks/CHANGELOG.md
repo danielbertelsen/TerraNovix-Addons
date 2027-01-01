@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.8.1 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+
 ## 0.8.0 (punkt 808)
 - **Skilt og veggskilt** i alle treslag: høyreklikk, skriv teksten og velg farge.
 - **Maleri og stort maleri:** høyreklikk bytter mellom seks motiver (bildene er plassholdere).

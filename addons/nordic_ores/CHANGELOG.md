@@ -1,5 +1,8 @@
 # Nordic Ores: endringer
 
+## 0.15.1 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+
 ## 0.15.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Borhode nivå 1 lages nå av jernboret (som før ikke ble brukt til noe) og 2 jern. Borestyring nivå 2 og 3: 3 av hver del i stedet for 4.

@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.9.1 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+
 ## 0.9.0 (punkt 809)
 - **Fisket er flyttet til Nordic Boats.** Med begge på kan fisken fortsatt røykes, tørkes og kokes til suppe, og lintråd virker som snøre. Uten Nordic Boats vises ikke fiskeoppskriftene.
 

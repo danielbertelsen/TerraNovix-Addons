@@ -138,7 +138,8 @@
       "on_demand": true,
       "textures": {
         "all": "nordic_machines:reinforced_glass"
-      }
+      },
+      "transparent": "cutout"
     },
     {
       "id": "nordic_machines:pipe_casing",

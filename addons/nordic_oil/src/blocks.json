@@ -11,7 +11,8 @@
       "color": "#7e5238",
       "textures": {
         "all": "nordic_oil:derrick_frame"
-      }
+      },
+      "transparent": "cutout"
     },
     {
       "id": "nordic_oil:oil_hatch",

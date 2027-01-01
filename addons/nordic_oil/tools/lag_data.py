@@ -14,7 +14,7 @@ CAT = P + "oil"
 STEEL, DARK, RUST, TOWER, ENGINE = (112, 116, 122), (44, 44, 48), (126, 82, 56), (168, 170, 174), (74, 96, 84)
 # id: (bokmål, engelsk, farge, merke, ingredienser, antall, ekstra felt)
 BLOCKS = {
-    "derrick_frame": ("Borerigg-stål", "Derrick steel", RUST, "frame", [("#base:building_stone", 2), ("base:iron_ingot", 2)], 8, {}),
+    "derrick_frame": ("Borerigg-stål", "Derrick steel", RUST, "frame", [("#base:building_stone", 2), ("base:iron_ingot", 2)], 8, {"transparent": "cutout"}),
     "oil_hatch": ("Oljeluke", "Oil hatch", RUST, "drop", [(P + "derrick_frame", 1), (M + "valve", 1)], 1, {"interact": "mod"}),
     "shaft_inlet": ("Akselinntak til oljepumpe", "Oil well shaft inlet", STEEL, "shaft", [(P + "derrick_frame", 1), (M + "gear_iron", 2)], 1, {}),
     "well_pipe": ("Oljerør", "Well pipe", STEEL, "pipe", None, 1, {"placeable": False, "inventory": "none", "drops": []}),

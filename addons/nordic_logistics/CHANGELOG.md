@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.13.3 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+
 ## 0.13.2 (punkt 912)
 - Bestillingsterminalen viser hvem som bestilte (punkt 912).
 

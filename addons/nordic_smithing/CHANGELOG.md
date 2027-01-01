@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.22.2 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+
 ## 0.22.1 (punkt 898)
 - Nye teksturer.
 

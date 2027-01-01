@@ -1,0 +1,1 @@
+{ "format": 1, "id": "chimney_probe", "name": "Chimney probe", "version": "0.0.1", "api": "1.276", "runtime": "lua", "main": "main.lua", "depends": [ "nordic_machines" ], "permissions": [ "world.edit" ] }

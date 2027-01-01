@@ -1,7 +1,7 @@
 extends SceneTree
-## Nordic Environment i det ekte spillet (main.tscn, intern server, flat verden): en ovn med skorstein og filter, sot i filteret, og trinnene på
-## skjermen til spilleren. Tallene prøves i environment_test.cpp. Kjør: bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
-const P := "nordic_environment:"
+## Skorstein og filter i det ekte spillet (main.tscn, intern server, flat verden): sot i filteret, maska og luftmåleren fra Nordic Survival, og
+## trinnene på skjermen til spilleren. Tallene prøves i chimney_test.cpp. Kjør: bash tests/kjor_godot_test.sh <terranovix-checkout> [mappe for bilder]
+const P := "nordic_machines:"
 const Y := 8 # overflaten i den flate verdenen
 var failures := 0
 var out := ""
@@ -86,7 +86,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_environment", "environment_probe"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_machines", "nordic_survival", "chimney_probe"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -99,8 +99,8 @@ func _start() -> void:
 	player = main.player
 	server = main._host.game.containers_net.world
 	await _until(func() -> bool: return player.body.on_ground and not world.is_busy(), 90.0)
-	for item: String in ["chimney", "chimney_filter", "soot_pile", "mask", "air_meter"]:
-		check("gjenstanden %s finnes" % item, player.registry.has_item(P + item))
+	for item: String in ["nordic_machines:chimney", "nordic_machines:chimney_filter", "nordic_machines:soot_pile", "nordic_survival:mask", "nordic_survival:air_meter"]:
+		check("gjenstanden %s finnes" % item, player.registry.has_item(item))
 	var foot := Vector3i(0, Y, 0)
 	_put("base:furnace", foot + Vector3i(-1, 0, 0))
 	for y in 6:

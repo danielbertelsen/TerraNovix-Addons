@@ -11,7 +11,7 @@ Stråling gir deg en dose fra 0 til 100. Den synker av seg selv, 60 poeng i time
 
 ## Vern deg
 - **Avstand og vegger.** Jord og stein stopper halvparten per blokk, betong 75 %, bly og reaktorvegg 90 %. Dører stopper ingenting.
-- **Vernedrakt:** hele drakten stopper 90 %. Hver del hjelper litt.
+- **Vernedrakt:** hele drakten stopper 90 %. Hver del hjelper litt. Hetta verner også lungene mot skitten luft, like godt som ei støvmaske.
 - **Blykasse:** én kasse i sekken tar fire brukte brenselsstaver.
 - **Jodtabletter:** senker dosen med 25. Høyreklikk, én i minuttet.
 - **Geigerteller:** ha den i sekken. Den viser strålingen og knitrer fortere jo mer det er. Grønt er trygt.

@@ -7,7 +7,10 @@
 --
 -- This file opens the register nordic_machines:parts (tier, family and kind of every part), so another addon can ask
 -- for "the casing for tier 3" without hard-coding ids, and adds /nm_orders (cheats on) to show what is ordered.
+--
+-- chimneys.lua holds the chimney and its filter, which are always there.
 local catalog = require("catalog")
+require("chimneys")
 local PREFIX = "nordic_machines:"
 
 tnx.register_extension_point({

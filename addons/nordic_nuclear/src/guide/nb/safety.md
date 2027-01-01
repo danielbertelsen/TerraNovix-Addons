@@ -17,7 +17,8 @@ Normal temperatur er rundt 300 °C. Den stiger når varmen ikke kommer ut: pumpe
 ## Bygg ditt eget sikkerhetssystem
 - **Temperaturmåleren** sender et signal: 1 for hver 100 °C, altså 4 ved 400 °C.
 - **Nødstoppen** og **avblåsingsventilen** tar imot signal.
-- En programmerbar styring fra Nordic Circuits kan lese `temperature`, `heat`, `water` og `steam` på reaktorstyringen, og sette `rods`, `scram` og `vent`.
+- **Signalluka** fra Nordic Circuits kan stå i skallet i stedet for en veggblokk. Der velger du hva hver farge i en buntkabel gjør, for eksempel nødstopp på rød og et varsel på blå når det er over 400 °C.
+- **PLS-luka** kan også stå i skallet. En programmerbar styring kan lese `temperature`, `heat`, `water` og `steam` på reaktorstyringen, og sette `rods`, `scram` og `vent`.
 - Et nødaggregat, for eksempel en dieselmotor fra Nordic Oil med generator, holder pumpene i gang når strømmen går.
 
 ## Når den smelter

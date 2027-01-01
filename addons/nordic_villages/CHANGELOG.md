@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.8.4
+- Smeden selger Nordic Machines sin stålbarre når den er på, så den kan brukes i maskindeler.
+
 ## 0.8.3 (punkt 780)
 - Lyd: folk hilser med stemme, mynter klirrer ved handel, og et horn lyder når røvere angriper.
 

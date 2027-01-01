@@ -79,4 +79,31 @@ function U.empty(id)
   return id == "base:air" or id == nil
 end
 
+-- Rekker spilleren blokka `s` = { x, y, z, block }, og har den lov til `right` der?
+local REACH2 = 64
+function U.can_use(player, s, right)
+  if U.split(U.block(s.x, s.y, s.z)) ~= s.block then return false end
+  for _, p in ipairs(tnx.players.list()) do
+    if p.id == player and (p.frame or 0) == 0 then
+      local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
+      return dx * dx + dy * dy + dz * dz <= REACH2 and tnx.areas.can("player:" .. player, right, { x = s.x, y = s.y, z = s.z }).allowed
+    end
+  end
+  return false
+end
+
+-- En verdi som kort tekst: tabeller (innhold, signaler) som «navn 3, navn 4», uten det som er 0.
+function U.show(v)
+  if type(v) == "number" then return (string.format("%.2f", v):gsub("%.?0+$", "")) end
+  if type(v) ~= "table" then return v == nil and "-" or tostring(v) end
+  local parts = {}
+  for k, x in U.sorted(v) do
+    local text = U.show(x)
+    if text ~= "0" and text ~= "-" then parts[#parts + 1] = tostring(k):gsub("^.*:", "") .. " " .. (type(x) == "table" and "(" .. text .. ")" or text) end
+  end
+  return #parts == 0 and "-" or table.concat(parts, ", ")
+end
+
+function U.cut(s, n) return #s <= n and s or s:sub(1, utf8.offset(s, 0, n) - 1) .. "…" end
+
 return U

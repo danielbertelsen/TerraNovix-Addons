@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 280
+  "minor": 283
  },
  "functions": {
   "register_animation": {
@@ -1399,6 +1399,11 @@
    "register": false,
    "run": true,
    "signature": "npcs.set_yaw(id, yaw)"
+  },
+  "npcs.set_pace": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.set_pace(id, factor)"
   },
   "npcs.move_to": {
    "register": false,
@@ -3884,6 +3889,7 @@
   "block_light_range",
   "block_radiation",
   "bus",
+  "bus_hatch",
   "catalog_drops",
   "climate_at_many",
   "climate_felt",
@@ -3907,6 +3913,7 @@
   "held_light",
   "io_catalog",
   "io_chests",
+  "io_fill",
   "item_weight",
   "job_build_fetch",
   "job_carry",
@@ -3922,11 +3929,14 @@
   "mob_sneak_food",
   "modify_block_heat",
   "multiblock_fill",
+  "multiblock_tags",
   "nav_prefer",
   "nav_request",
   "night_vision",
+  "node_sound",
   "npc_build_options",
   "npc_doors",
+  "npc_pace",
   "npc_yaw",
   "player_effect_modifiers",
   "pollution",

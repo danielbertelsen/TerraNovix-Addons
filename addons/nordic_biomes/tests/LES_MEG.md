@@ -9,6 +9,7 @@
 - at pynten står riktig (istapp og røtter under fast tak, dryppstein inntil fast stein, hulemose med luft eller pynt over);
 - at trollskatten (kiste) og bjørnehiet finnes i hulene;
 - (0.7.0) at alle nye blokker, trær, flora, bergarter og vannplanter finnes i riktige biomer, og at valget «Vannplanter» av gir ingen;
+- (0.17.0) at fjord, skjærgård, rauker og tafjell finnes, at steinbuene står der med åpning, og at svaberg og kalksteinskyst dekker sine steder;
 - at samme verden blir lik uansett rekkefølgen chunkene lages i, og hvor mye hulene koster.
 
 Kjør fra repo-roten (bare g++, ca. 2 minutter første gang, så under ett minutt):

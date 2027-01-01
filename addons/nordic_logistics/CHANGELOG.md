@@ -1,6 +1,6 @@
 # Nordic Logistics: endringer
 
-## 0.11.0 (punkt 875)
+## 0.11.0 (punkt 875, krever API 1.283)
 - **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
 - **Ny terminal:** et større vindu med alt på lager og alt som kan lages i ett rutenett med søk. Klikk på en vare og velg hvor mange. Det som er på lager hentes, resten lages, og det som mangler vises før du bestiller.
 - **Alt reiser synlig gjennom rørene:** ingredienser, mellomledd og ferdig vare går fra lager til benk til benk til terminal. Vanlige bestillinger og «Hold fylt» reiser på samme måte nå, så de kommer ikke lenger med en gang.
@@ -10,7 +10,7 @@
 - Klarere glass i rørene, så små ting som pinner og hakker synes like godt som blokker.
 - Plassholderteksturer på benken.
 
-## 0.10.0 (punkt 807, krever API 1.279)
+## 0.10.0 (punkt 807, krever API 1.282)
 - **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
 - **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.
 - Skuffer inntil hverandre er ett lager, og rørene finner skuffa som har varen. **Skuffestyringen** legger inn i alle fra ett sted.
@@ -19,6 +19,9 @@
 - Skuffer, tønner, lagerkassa, kistene og det store lageret er med i merkelappen `tnx:chest`, så NPC-er i andre addoner kan hente fra dem.
 - **Lagerkassa** slipper innholdet når den brytes (det forsvant før), og samler samme vare i samme kasse.
 - Plassholderteksturer på de nye blokkene.
+
+## 0.9.1 (punkt 780)
+- Lyd: båndene, pumpa og kompressoren høres når de fører noe. Krever en spillversjon med punkt 873.
 
 ## 0.9.0 (punkt 780)
 - **Lyd:** stengeventilen skrus med et klunk, bestillinger fra terminalen gir et lite signal og en ferdig stor tank klinger. Pumper, kompressorer og bånd er ikke med ennå (spillet mangler en måte å sette lyd på dem).

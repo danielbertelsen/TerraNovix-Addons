@@ -18,7 +18,7 @@ import re
 from validate_skjema import _linje, _tabell, _toppfelt
 
 EFFEKTER = {"sparks", "flame", "bubbles", "splash", "mist", "dust", "chips", "foam", "smoke", "smoke_thin"}
-FELT = {"effect", "sound", "volume", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
+FELT = {"effect", "sound", "volume", "pitch", "muffle", "color", "end_color", "amount", "lifetime", "speed", "size", "gravity", "spread", "offset", "light", "model", "range", "rate", "seconds", "follow", "screen"}
 SKJERM_FELT = {"text", "args", "face", "color", "background", "size", "width", "height", "align", "image", "shapes", "pixels", "press"}  # image: API 1.183, shapes: punkt 593
 DEL_FELT = {"id", "texture", "spin", "slide", "swing", "animation", "speed", "pivot", "offset", "turn", "scale", "follow_drive", "light"}
 DEL_TALL = {"speed": (0, 8), "scale": (0.1, 4), "turn": (0, 3)}
@@ -26,7 +26,7 @@ BEVEGELSE = {"spin": ("rpm", -600, 600), "slide": ("distance", -2, 2), "swing": 
 PARTIKKEL_FELT = {"id", "texture", "frames", "amount", "lifetime", "speed", "spread", "gravity", "size", "color", "end_color", "alpha", "additive", "drag", "rotate", "grow", "area"}
 PARTIKKEL_TALL = {"amount": (1, 64), "frames": (1, 16), "lifetime": (0.1, 5), "speed": (0, 20), "size": (0.02, 2), "gravity": (-30, 30), "spread": (0, 180),
                   "alpha": (0, 1), "drag": (0, 20), "rotate": (0, 720), "grow": (0, 8), "area": (0, 2)}
-TALL = {"volume": (0, 4), "amount": (1, 64), "lifetime": (0.1, 5), "speed": (0, 20), "size": (0.02, 2), "gravity": (-30, 30), "spread": (0, 180),
+TALL = {"volume": (0, 4), "pitch": (0.25, 4), "amount": (1, 64), "lifetime": (0.1, 5), "speed": (0, 20), "size": (0.02, 2), "gravity": (-30, 30), "spread": (0, 180),
         "range": (4, 96), "rate": (0.2, 10), "seconds": (0, 3600)}
 LYS_TALL = {"energy": (0.1, 4), "range": (1, 12), "flicker": (0, 1)}
 TILSTANDER = {"off", "unformed", "idle", "unloaded", "working", "blocked", "unpowered"}

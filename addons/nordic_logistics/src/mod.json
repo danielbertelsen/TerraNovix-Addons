@@ -5,7 +5,7 @@
   "version": "0.11.0",
   "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
   "category": "machines",
-  "api": "1.280",
+  "api": "1.283",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
@@ -18,5 +18,5 @@
     "data.store",
     "events.cancel"
   ],
-  "requires": [ "grid_drawers", "block_hit", "storage_chests", "grid_members", "multiblock_fill", "grid_network_fill", "transport_orders", "transport_travel", "recipe_plan", "multiblocks", "multiblock_hatches", "frame_plan", "build_aid", "containers", "areas", "components", "ui_windows", "ui_lists", "ui_list_grid" ]
+  "requires": [ "grid_drawers", "block_hit", "storage_chests", "grid_members", "multiblock_fill", "grid_network_fill", "transport_orders", "transport_travel", "recipe_plan", "multiblocks", "multiblock_hatches", "frame_plan", "build_aid", "containers", "areas", "components", "ui_windows", "ui_lists", "ui_list_grid", "node_sound" ]
 }

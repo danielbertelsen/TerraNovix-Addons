@@ -1,0 +1,2 @@
+{ "format": 1, "id": "nl_hook", "name": "Nordic Logistics picture hook", "version": "0.0.1", "description": "Only for tests/nl_shoot.gd: fills the storages. Not shipped.",
+  "api": "1.279", "category": "gameplay", "runtime": "lua", "main": "main.lua", "permissions": ["world.edit"], "depends": ["base", "nordic_logistics"] }

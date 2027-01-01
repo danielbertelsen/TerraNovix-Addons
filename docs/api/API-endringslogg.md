@@ -4,6 +4,18 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.283 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
+- **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.
+- **`gather = true`** på et lager: av lagre med lik prioritet får det som alt har slaget, resten av det.
+- **`contents_view = true`**: varene og antallene tegnes på forsiden (1, 2 eller 4 slag). Alt er ett tegnekall.
+- **`slot_capacity`** følger med når `grid.set` endrer `capacity`.
+- **Lagre er kister:** `containers.*`, jobbkøen (NPC-er som henter og leverer) og ruter virker på lagre i et typet nett for gjenstander, med `kind = "storage"`. En node med **`access = "network"`** svarer for alle lagrene i nettet sitt.
+- **`front_hit = true`** i `register_block` og hendelsen **`block_hit`**: et slag på forsiden går til addonen og graver ikke. Sniking graver som vanlig.
+- **`block_used`** har `face`, `u` og `v`: hvor på blokka spilleren klikket.
+- **Rettet:** `inventory.take_slot` synes i `get`, `list` og `held` med en gang. To raske klikk kunne ta samme stabel to ganger.
+- Test: `native/bench/drawers_test.cpp`, `game/tools/test_drawers.gd`.
+- Egenskaper: `grid_drawers`, `block_hit`, `storage_chests`.
+
 ## 1.282 (2026-12-31, Forurensing med ferdige følger (punkt 864))
 - **Kjernen har røyk (`tnx:smoke`) og sur gass (`tnx:sour_gas`) selv**, med følger for planter, dyr, vann og spilleren: varsel i fire trinn, lunger som slites (`tnx:lungs`), hoste, og surt vann som svir.
 - **To verdensinnstillinger:** hvor sterkt det virker (`pollution`: av, mild, vanlig, streng) og hvor lenge det varer (`pollution_time`).

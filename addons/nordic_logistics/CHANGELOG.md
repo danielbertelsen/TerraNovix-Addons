@@ -1,5 +1,15 @@
 # Nordic Logistics: endringer
 
+## 0.10.0 (punkt 807, krever API 1.283)
+- **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
+- **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.
+- Skuffer inntil hverandre er ett lager, og rørene finner skuffa som har varen. **Skuffestyringen** legger inn i alle fra ett sted.
+- **Stålkiste** (54 plasser) og **titankiste** (108 plasser).
+- **Stort lager:** hul boks av lagervegger, 1 til 7 blokker inni hver vei, 64 slag og 4096 ting per blokk. Rør kobles til hvor som helst på veggen.
+- Skuffer, tønner, lagerkassa, kistene og det store lageret er med i merkelappen `tnx:chest`, så NPC-er i andre addoner kan hente fra dem.
+- **Lagerkassa** slipper innholdet når den brytes (det forsvant før), og samler samme vare i samme kasse.
+- Plassholderteksturer på de nye blokkene.
+
 ## 0.9.1 (punkt 780)
 - Lyd: båndene, pumpa og kompressoren høres når de fører noe. Krever en spillversjon med punkt 873.
 

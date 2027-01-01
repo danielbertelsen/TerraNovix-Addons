@@ -1,0 +1,109 @@
+extends SceneTree
+## Pictures of Nordic Logistics in the real game: drawers and barrels, the larger chests, the big storage and things on their way through
+## the pipes. Not a test. Run: bash tests/nl_shoot.sh <terranovix-checkout> <folder for the pictures>
+const P := "nordic_logistics:"
+var main
+var world
+var out := ""
+var pipes: Array[Vector3i] = []
+
+
+func _initialize() -> void:
+	process_frame.connect(_start, CONNECT_ONE_SHOT)
+
+
+func _until(test: Callable, secs: float) -> bool:
+	var end := Time.get_ticks_msec() + int(secs * 1000.0)
+	while Time.get_ticks_msec() < end:
+		if test.call():
+			return true
+		await process_frame
+	return test.call()
+
+
+func _put(at: Vector3i, id: String) -> void:
+	var b: int = world.find_block(id)
+	if id == P + "vacuum_pipe":
+		pipes.append(at)
+	if b <= 0:
+		print("no block ", id)
+	world.set_block(at, b)
+
+
+func _shot(name: String, from: Vector3, at: Vector3, fov := 55.0) -> void:
+	for n in root.find_children("*", "CanvasLayer", true, false):
+		n.visible = false
+	var cam := Camera3D.new()
+	root.add_child(cam)
+	cam.fov = fov
+	cam.look_at_from_position(from, at)
+	cam.make_current()
+	root.disable_3d = false
+	for i in 20:
+		await process_frame
+	root.get_texture().get_image().save_png(out.path_join(name + ".png"))
+	print("picture ", name)
+	root.disable_3d = true
+	cam.queue_free()
+
+
+func _start() -> void:
+	var args := OS.get_cmdline_user_args()
+	out = args[args.find("--bilder") + 1]
+	var ww = load("res://scripts/workshop_world.gd")
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_machines", "nordic_building_blocks", "nordic_logistics", "nl_hook"])
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	world = main.world
+	root.disable_3d = true
+	await _until(func() -> bool: return main.player != null, 200.0)
+	await _until(func() -> bool: return main.player.body.on_ground and not world.is_busy(), 180.0)
+	main.structure_window.close()
+	main._host.set_hour(11.0)
+	var o := Vector3i(main.player.body.pos.floor()) + Vector3i(-6, 0, -9)
+	if world.get_block(o) != 0:
+		o.y += 1
+	for x in range(-3, 27):
+		for z in range(-7, 12):
+			_put(o + Vector3i(x, -1, z), "base:stone_bricks")
+	# the wall of drawers, with the controller in the middle, barrels at the side
+	for x in 6:
+		for y in 3:
+			_put(o + Vector3i(x, y, 0), P + "drawer_controller" if x == 3 and y == 1 else P + ["drawer_1", "drawer_4", "drawer_2"][(x + y) % 3])
+	for y in 2:
+		_put(o + Vector3i(7, y, 0), P + "barrel")
+		_put(o + Vector3i(8, y, 0), P + "barrel")
+	_put(o + Vector3i(-2, 0, 0), P + "steel_chest")
+	_put(o + Vector3i(-2, 1, 0), P + "titanium_chest")
+	_put(o + Vector3i(-3, 0, 0), "base:chest")
+	# the big storage: 3 blocks inside each way, the controller in front, a pipe into the side
+	var b := o + Vector3i(12, 0, -5)
+	for x in 5:
+		for y in 5:
+			for z in 5:
+				var edge := int(x in [0, 4]) + int(y in [0, 4]) + int(z in [0, 4])
+				if edge > 0:
+					_put(b + Vector3i(x, y, z), P + "storage_controller" if x == 2 and y == 1 and z == 4 else "base:glass" if edge == 1 and y == 4 else P + "storage_wall")
+	for x in range(5, 8):
+		_put(b + Vector3i(x, 1, 2), P + "vacuum_pipe")
+	# the pipes: a crate, a way with corners, the terminal
+	var q := o + Vector3i(12, 0, 5)
+	_put(q, P + "crate")
+	var way := [Vector3i(1, 0, 0), Vector3i(2, 0, 0), Vector3i(3, 0, 0), Vector3i(3, 1, 0), Vector3i(3, 2, 0), Vector3i(4, 2, 0), Vector3i(5, 2, 0), Vector3i(6, 2, 0), Vector3i(6, 1, 0), Vector3i(6, 0, 0), Vector3i(7, 0, 0), Vector3i(8, 0, 0)]
+	for w in way:
+		_put(q + w, P + "vacuum_pipe")
+	_put(q + Vector3i(9, 0, 0), P + "order_terminal")
+	await _until(func() -> bool: return false, 3.0)
+	var info = main._host.game.entities.npcs.blocks # set_block does not join the pipes, as a player's click does
+	for at in pipes:
+		world.set_block(at, info.connect_id(P + "vacuum_pipe", at, func(p: Vector3i) -> int: return world.get_block(p)))
+	await _until(func() -> bool: return false, 5.0)
+	var c := Vector3(o)
+	await _shot("skuffer", c + Vector3(3.5, 2.3, 5.2), c + Vector3(3.4, 1.4, 0.5))
+	await _shot("skuffer_naer", c + Vector3(1.8, 1.9, 2.6), c + Vector3(1.6, 1.5, 0.5))
+	await _shot("kister", c + Vector3(-0.6, 1.9, 3.6), c + Vector3(-1.6, 0.9, 0.5))
+	await _shot("stort_lager", Vector3(b) + Vector3(8.0, 3.4, 9.0), Vector3(b) + Vector3(3.6, 1.9, 2.5))
+	await _shot("ror", Vector3(q) + Vector3(2.5, 3.0, 5.6), Vector3(q) + Vector3(4.8, 1.0, 0.5))
+	await _shot("ror_naer", Vector3(q) + Vector3(4.2, 1.9, 2.4), Vector3(q) + Vector3(3.9, 1.6, 0.5))
+	quit()

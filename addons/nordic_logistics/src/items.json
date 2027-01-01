@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "nordic_logistics:storage_upgrade_iron",
+      "color": "#c9ced3",
+      "category": "nordic_logistics:logistics",
+      "texture": "nordic_logistics:storage_upgrade_iron",
+      "stack": 16
+    },
+    {
+      "id": "nordic_logistics:storage_upgrade_steel",
+      "color": "#5b6470",
+      "category": "nordic_logistics:logistics",
+      "texture": "nordic_logistics:storage_upgrade_steel",
+      "stack": 16
+    },
+    {
+      "id": "nordic_logistics:storage_upgrade_titanium",
+      "color": "#a9b4c4",
+      "category": "nordic_logistics:logistics",
+      "texture": "nordic_logistics:storage_upgrade_titanium",
+      "stack": 16
+    }
+  ]
+}

@@ -29,6 +29,7 @@ r("plc_cpu", { { "base:iron_ingot", 4 }, { "base:glass", 1 }, { M .. "and_gate",
 r("plc_psu", { { "base:iron_ingot", 4 }, { "base:copper_ingot", 4 }, { WIRE, 2 } })
 r("io_module", { { "base:iron_ingot", 2 }, { M .. "or_gate", 1 }, { M .. "bundled", 1 } })
 r("io_port", { { "base:iron_ingot", 2 }, { M .. "or_gate", 1 }, { WIRE, 1 } })
+r("signal_hatch", { { "base:iron_ingot", 2 }, { M .. "and_gate", 1 }, { M .. "bundled", 1 } })
 r("bus_connector", { { "base:iron_ingot", 1 }, { M .. "bus_cable", 2 } })
 r("bus_radio", { { "base:iron_ingot", 2 }, { "base:copper_ingot", 2 }, { M .. "bus_connector", 1 } })
 r("screen", { { "base:iron_ingot", 2 }, { "base:glass", 2 }, { WIRE, 2 } })

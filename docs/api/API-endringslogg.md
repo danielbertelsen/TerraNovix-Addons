@@ -4,6 +4,14 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.280 (2026-12-31, Styringsluker i maskiner og multiblokker (punkt 877))
+- **`"#merkelapp"` i `register_multiblock`** (`key`, `walls`, `corners`, `inside`) godtar alle blokkene i merkelappen. `#tnx:control_hatch` er styringslukene, så en maskinaddon tar imot dem uten å kreve addonen som har dem. En `formed_model` skjuler dem ikke.
+- **En programmerbar blokk som også er en `port`** ser maskinen den står ved fra sitt eget program. Med `ports = {}` er den ikke på noen buss.
+- **`fill`** på maskiner: hvor full hver buffer er, 0 til 1.
+- Flate ikoner (ledninger, planter og ting på bakken) får fargetonen til blokka (`tint`); de 16 isolerte ledningene var alle hvite.
+- Test: `native/bench/plc_io_test.cpp`, `game/tools/test_formed_models.gd`, `game/tools/test_block_icons.gd`.
+- Egenskaper: `multiblock_tags`, `bus_hatch`, `io_fill`.
+
 ## 1.279 (2026-12-31, Lyd på pumper, kompressorer og bånd (punkt 873))
 - `sound` i `register_grid_node` går som en løkke nær spilleren så lenge noden fører noe. Høyst fire løkker om gangen, valgt i C++.
 - Test: `native/bench/near_sounds_test.cpp`, `game/tools/test_belt_item_game.gd`.

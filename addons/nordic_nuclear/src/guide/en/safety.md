@@ -17,7 +17,8 @@ The **relief valve** lets steam out when the turbine stands still. It cools, but
 ## Build your own safety system
 - The **temperature gauge** sends a signal: 1 for every 100 °C, so 4 at 400 °C.
 - The **scram button** and the **relief valve** take a signal.
-- A programmable controller from Nordic Circuits can read `temperature`, `heat`, `water` and `steam` on the reactor control, and set `rods`, `scram` and `vent`.
+- The **signal hatch** from Nordic Circuits can stand in the shell instead of a wall block. There you choose what each colour of a bundled cable does, for example the scram on red and a warning on blue above 400 °C.
+- The **PLC hatch** can stand in the shell too. A programmable controller can read `temperature`, `heat`, `water` and `steam` on the reactor control, and set `rods`, `scram` and `vent`.
 - A backup generator, such as a diesel engine from Nordic Oil with a generator, keeps the pumps going when the power fails.
 
 ## When it melts

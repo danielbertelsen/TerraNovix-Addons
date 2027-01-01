@@ -45,7 +45,7 @@ static ModFiles driver_mod() {
 	return drv;
 }
 
-static void load(Env &e) {
+static void load(Env &e, const std::string &file = "") {
 	ModValue v;
 	std::string perr;
 	CHECK_MSG(parse_json(slurp(std::string(getenv("TNX_CORE")) + "/game/mods/base/blocks.json"), v, perr), perr);
@@ -68,6 +68,7 @@ static void load(Env &e) {
 	}
 	CHECK_MSG(load_err.empty(), load_err);
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(!(l.level >= 2 && (l.mod == "nordic_logistics" || l.mod == "drv")), l.text);
+	if (!file.empty()) e.mm.open_addon_data(file);
 	e.mm.start_world(1, &e.w);
 	take_log(e.mm);
 }
@@ -594,6 +595,7 @@ int main(int argc, char **argv) {
 	test_big_storage();
 	test_crafting();
 	test_crafting_keep();
+	test_crafting_saved();
 	test_many_kinds();
 	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
 	return failures ? 1 : 0;

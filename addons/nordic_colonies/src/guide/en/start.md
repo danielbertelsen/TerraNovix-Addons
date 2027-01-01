@@ -13,7 +13,7 @@ order: 1
 Right-click the town hall to see citizens, buildings and happiness, and to name the colony.
 
 ## A large colony
-Build a town hall with the building site and upgrade it: the land grows to 81, 97 and 129 blocks. Then there is room for the homes of 200. Add builder's huts, farms and a kitchen as you grow. The fields stand still in winter, so keep a store.
+Build a town hall with the building site and upgrade it: the land grows to 81, 97 and 129 blocks. Buildings at the edge add land too, and watchtowers and wall towers add the most, up to 128 blocks from the town hall. Then there is room for the homes of 200. Add builder's huts, farms and a kitchen as you grow. The fields stand still in winter, so keep a store.
 
 ## While you are away
 When you go far away, the time is worked out when you come back: the farms have given crops, the foresters wood, and the citizens have eaten from the chests. Nobody dies or leaves while you are away. Building and mining wait for you.

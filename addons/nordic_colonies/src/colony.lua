@@ -5,6 +5,7 @@ local C = { TOWNHALL = P .. "townhall" }
 local DOWN, UP = 16, 48 -- the land: blocks below and above the town hall
 local LAND = { [0] = 32, 40, 48, 64 } -- and to each side: when it is founded, and with the town hall built to level 1, 2 and 3
 local WIDEST = LAND[#LAND]
+local MOST = 128 -- the farthest the buildings at the edge can push it, from the town hall
 
 local all = {} -- id -> { id, owner, name, x, y, z, area, beds = { "x,y,z", ... }, chests = { "x,y,z", ... }, people = { { n, name, sex, needs } }, serial }
 
@@ -61,35 +62,73 @@ function C.all() return all end
 -- Seconds since the world was made, by its own clock (`t`: calendar.get()).
 function C.seconds(t) return (t.day + t.time) * t.day_length end
 
-local function radius(c) return c.r or LAND[0] end
-C.radius = radius
+-- The land: x0, z0, x1, z1. A square round the town hall, and what the buildings at its edge have added (`c.wide`).
+local function land(c)
+  local r, w = c.r or LAND[0], c.wide
+  if not w then return c.x - r, c.z - r, c.x + r, c.z + r end
+  return math.min(c.x - r, w[1]), math.min(c.z - r, w[2]), math.max(c.x + r, w[3]), math.max(c.z + r, w[4])
+end
+C.land = land
 
 local function inside(c, x, y, z)
-  local r = radius(c)
-  return math.abs(x - c.x) <= r and math.abs(z - c.z) <= r and y >= c.y - DOWN and y <= c.y + UP
+  local x0, z0, x1, z1 = land(c)
+  return x >= x0 and x <= x1 and z >= z0 and z <= z1 and y >= c.y - DOWN and y <= c.y + UP
 end
 
 -- How far from the edge of the land x, z is (0 on the land).
 function C.away(c, x, z)
-  local r = radius(c)
-  return (math.max(math.abs(x - c.x) - r, 0) ^ 2 + math.max(math.abs(z - c.z) - r, 0) ^ 2) ^ 0.5
+  local x0, z0, x1, z1 = land(c)
+  return (math.max(x0 - x, x - x1, 0) ^ 2 + math.max(z0 - z, z - z1, 0) ^ 2) ^ 0.5
 end
 
 local function corners(c)
-  local r = radius(c)
-  return { x = c.x - r, y = c.y - DOWN, z = c.z - r }, { x = c.x + r, y = c.y + UP, z = c.z + r }
+  local x0, z0, x1, z1 = land(c)
+  return { x = x0, y = c.y - DOWN, z = z0 }, { x = x1, y = c.y + UP, z = z1 }
 end
 
--- The town hall is built to `level`: the land grows (never shrinks). Beds and chests are kept in the colony when they are set
--- down, so those that stood on the new land before do not count, as when the colony was founded.
-function C.grow(c, level)
-  local r = LAND[math.min(level, #LAND)]
-  if r <= radius(c) then return end
-  c.r = r
+-- How far it is from the town hall to the edge of the land the way dx, dz (of length 1).
+function C.edge(c, dx, dz)
+  local x0, z0, x1, z1 = land(c)
+  local x = dx > 0 and (x1 - c.x) / dx or dx < 0 and (x0 - c.x) / dx or math.huge
+  local z = dz > 0 and (z1 - c.z) / dz or dz < 0 and (z0 - c.z) / dz or math.huge
+  return math.min(x, z)
+end
+
+-- Whether another colony than `c` has land in x0, z0, x1, z1, or will have with its town hall full grown.
+local function taken(c, x0, z0, x1, z1)
+  for _, o in pairs(all) do
+    local a0, b0, a1, b1 = land(o)
+    a0, b0, a1, b1 = math.min(a0, o.x - WIDEST), math.min(b0, o.z - WIDEST), math.max(a1, o.x + WIDEST), math.max(b1, o.z + WIDEST)
+    if o ~= c and x0 <= a1 and x1 >= a0 and z0 <= b1 and z1 >= b0 then return true end
+  end
+end
+
+-- The new land is guarded too. Beds and chests are kept in the colony when they are set down, so those that stood on it before
+-- do not count, as when the colony was founded.
+local function grown(c)
   local from, to = corners(c)
   tnx.areas.update(c.area, { from = from, to = to })
   C.save(c)
-  tnx.players.message(c.owner, M .. "land_grown", { size = r * 2 + 1 })
+  tnx.players.message(c.owner, M .. "land_grown", { width = to.x - from.x + 1, depth = to.z - from.z + 1 })
+end
+
+-- The town hall is built to `level`: the land grows (never shrinks).
+function C.grow(c, level)
+  local r = LAND[math.min(level, #LAND)]
+  if r <= (c.r or LAND[0]) then return end
+  c.r = r
+  grown(c)
+end
+
+-- A building stands at x, z: the land reaches `n` blocks out from it, but no more than MOST from the town hall and not into the
+-- land of another colony.
+function C.reach(c, x, z, n)
+  local x0, z0, x1, z1 = land(c)
+  local w = { math.max(math.min(x0, x - n), c.x - MOST), math.max(math.min(z0, z - n), c.z - MOST),
+    math.min(math.max(x1, x + n), c.x + MOST), math.min(math.max(z1, z + n), c.z + MOST) }
+  if w[1] == x0 and w[2] == z0 and w[3] == x1 and w[4] == z1 or taken(c, w[1], w[2], w[3], w[4]) then return end
+  c.wide = w
+  grown(c)
 end
 
 -- The colony whose land the cell is on.
@@ -120,9 +159,7 @@ end
 -- Why a town hall cannot stand here (a language key), or nil.
 local function refused(e)
   if C.of(e.player) then return M .. "has_colony" end
-  for _, c in pairs(all) do
-    if math.max(math.abs(e.x - c.x), math.abs(e.z - c.z)) <= 2 * WIDEST then return M .. "too_close" end -- the lands would overlap when both are full grown
-  end
+  if taken(nil, e.x - WIDEST, e.z - WIDEST, e.x + WIDEST, e.z + WIDEST) then return M .. "too_close" end
 end
 
 local function found(e)

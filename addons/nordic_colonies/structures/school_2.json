@@ -24,8 +24,10 @@
         "S": "nordic_villages:lantern",
         "T": "base:birch_planks_stair_s",
         "U": "nordic_building_blocks:slate_tiles_stair_s",
-        "V": "base:birch_planks_stair",
-        "W": "nordic_building_blocks:slate_tiles_stair"
+        "V": "nordic_villages:hanging_lantern",
+        "W": "base:birch_planks_stair",
+        "X": "nordic_building_blocks:slate_tiles_stair",
+        "Y": "base:spruce_log"
       },
       "layers": [
         [
@@ -73,11 +75,11 @@
           " F.......F ",
           " F.......F ",
           " F.......F ",
-          " F.......F ",
+          " F...V...F ",
           " F.......F ",
           " F.......F ",
           " EFFFFFFFE ",
-          "VWWWWWWWWWV",
+          "WXXXXXXXXXW",
           "           "
         ],
         [
@@ -86,10 +88,10 @@
           " F.......F ",
           " F.......F ",
           " F.......F ",
+          " FYYYYYYYF ",
           " F.......F ",
           " F.......F ",
-          " F.......F ",
-          "VWWWWWWWWWV",
+          "WXXXXXXXXXW",
           "           ",
           "           "
         ],
@@ -101,7 +103,7 @@
           " F.......F ",
           " F.......F ",
           " F.......F ",
-          "VWWWWWWWWWV",
+          "WXXXXXXXXXW",
           "           ",
           "           ",
           "           "
@@ -113,7 +115,7 @@
           "TUUUUUUUUUT",
           " F.......F ",
           " F.......F ",
-          "VWWWWWWWWWV",
+          "WXXXXXXXXXW",
           "           ",
           "           ",
           "           ",
@@ -125,7 +127,7 @@
           "           ",
           "           ",
           "TUUUUUUUUUT",
-          "VWWWWWWWWWV",
+          "WXXXXXXXXXW",
           "           ",
           "           ",
           "           ",

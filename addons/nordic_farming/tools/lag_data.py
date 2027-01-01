@@ -151,6 +151,20 @@ item("smoked_meat", "Smoked meat", "Røkt kjøtt", category="food", food=10, col
 recipes.append({"id": M + "smoke_meat", "type": "process", "station": M + "smokehouse", "time": 20,
                 "ingredients": ["base:raw_meat", "#nordic_farming:smoking_wood"], "result": {"item": M + "smoked_meat"}})
 
+# ---- punkt 806: tørket mat (holder seg som niste: 64 i stabelen) og mjød
+for did, en, nb, food, col in (("dried_fish", "Stockfish", "Tørrfisk", 5, "#c8b48a"), ("dried_meat", "Cured meat", "Spekekjøtt", 7, "#7a2e22"),
+                               ("dried_apple", "Dried apple", "Tørket eple", 3, "#c8a050")):
+    item(did, en, nb, category="food", food=food, color=col)
+item("mead", "Mead", "Mjød", category="food", food=2, stack=16, color="#d89a28", leftover=M + "bowl")
+for rid, out, inp, secs in (("dry_fish", "dried_fish", "#nordic_farming:raw_fish", 90), ("dry_meat", "dried_meat", "base:raw_meat", 120),
+                            ("dry_apple", "dried_apple", "base:apple", 60)):
+    recipes.append({"id": M + rid, "type": "process", "station": M + "drying_rack", "time": secs, "ingredients": [inp], "result": {"item": M + out}})
+recipes.append({"id": M + "brew_mead", "type": "process", "station": M + "mead_barrel", "time": 300,
+                "ingredients": [{"item": M + "honey", "count": 2}, M + "bowl"], "result": {"item": M + "mead"}})
+# Varig virkning (src/meals.lua): ett måltid om gangen, mjøden kommer i tillegg.
+EFFECTS = {"porridge": "porridge", "vegetable_stew": "stew", "fish_soup": "fish_soup", "cabbage_soup": "cabbage_soup",
+           "pea_soup": "pea_soup", "mead": "mead"}
+
 # ---- lin og fiskestang, hakke
 item("linen_thread", "Linen thread", "Lintråd", color="#d8d0b0")
 recipes.append({"id": M + "linen_thread", "type": "process", "ingredients": [{"item": M + "flax", "count": 2}], "result": {"item": M + "linen_thread"}})
@@ -245,7 +259,9 @@ STAT = [("quern", "Quern", "Håndkvern", "#8a8a84", "base:stone"),
         ("kitchen", "Kitchen hearth", "Kjøkkenkjel", "#3a3a3e", "base:iron_ingot"),
         ("smokehouse", "Smokehouse", "Røykeovn", "#6a4a32", "base:oak_planks"),
         ("composter", "Composter", "Kompostbinge", "#5a4426", "base:oak_planks"),
-        ("loom", "Loom", "Vevstol", "#a8844a", "base:oak_planks")]
+        ("loom", "Loom", "Vevstol", "#a8844a", "base:oak_planks"),
+        ("drying_rack", "Drying rack", "Tørkestativ", "#b08a58", "base:oak_planks"),
+        ("mead_barrel", "Mead barrel", "Mjødtønne", "#8a5a30", "base:oak_planks")]
 for sid, en, nb, col, tex in STAT:
     blocks.append({"id": M + sid, "shape": "cube", "hardness": 2.0, "tool": "pickaxe" if tex in ("base:stone", "base:iron_ingot") else "axe", "category": M + "farming",
                    "sound": "stone" if tex in ("base:stone", "base:iron_ingot") else "wood", "color": col, "textures": {"all": f"{M}{sid}"}})
@@ -256,6 +272,17 @@ recipes += [
     {"id": M + "smokehouse", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}, "base:furnace"], "result": {"item": M + "smokehouse"}},
     {"id": M + "composter", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 6}], "result": {"item": M + "composter"}},
     {"id": M + "loom", "type": "process", "station": "base:workbench", "ingredients": [{"item": "#base:planks", "count": 4}, {"item": "base:stick", "count": 4}], "result": {"item": M + "loom"}},
+]
+
+RACK = next(b for b in blocks if b["id"] == M + "drying_rack")  # et åpent stativ, ikke en kloss
+RACK.update({"shape": "boxes", "shape_full": "base:oak_planks", "boxes": [[0.05, 0, 0.45, 0.15, 0.95, 0.55], [0.85, 0, 0.45, 0.95, 0.95, 0.55],
+             [0.0, 0.85, 0.42, 1.0, 0.95, 0.58], [0.15, 0.45, 0.47, 0.85, 0.52, 0.53], [0.25, 0.52, 0.47, 0.35, 0.85, 0.53],
+             [0.45, 0.52, 0.47, 0.55, 0.85, 0.53], [0.65, 0.52, 0.47, 0.75, 0.85, 0.53]]})
+recipes += [
+    {"id": M + "drying_rack", "type": "shaped", "station": "base:workbench", "result": {"item": M + "drying_rack"},
+     "pattern": ["AAA", "B B"], "key": {"A": "base:stick", "B": "#base:planks"}},
+    {"id": M + "mead_barrel", "type": "shaped", "station": "base:workbench", "result": {"item": M + "mead_barrel"},
+     "pattern": ["ABA", "A A", "ABA"], "key": {"A": "#base:planks", "B": "base:iron_ingot"}},
 ]
 
 STATION_IDS = {M + s[0] for s in STAT}
@@ -294,7 +321,11 @@ for w in tags["nordic_farming:wild_seeds"]:
 lua += "  },\n  food = {\n"
 for i in items:
     if "food" in i:
-        lua += '    { id = "%s", food = %d%s },\n' % (i["id"], i["food"], ', leftover = "%s"' % i["leftover"] if "leftover" in i else "")
+        name = i["id"].split(":")[1]
+        extra = ', leftover = "%s"' % i["leftover"] if "leftover" in i else ""
+        extra += ', effect = "%s"' % EFFECTS[name] if name in EFFECTS else ""
+        extra += ", drink = true" if name == "mead" else ""  # ikke mat for innbyggerne (src/registers.lua)
+        lua += '    { id = "%s", food = %d%s },\n' % (i["id"], i["food"], extra)
 lua += "  },\n  recipes = {\n"
 for r in machine_recipes:
     ing = [(i, 1) if isinstance(i, str) else (i["item"], i["count"]) for i in r["ingredients"]]

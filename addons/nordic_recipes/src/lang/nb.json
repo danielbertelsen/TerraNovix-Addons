@@ -1,5 +1,6 @@
 { "format": 1, "locale": "nb", "strings": {
   "nordic_recipes.back": "Tilbake",
+  "nordic_recipes.button": "Gjenstander",
   "nordic_recipes.drops": "Drops",
   "nordic_recipes.favorite_add": "Lagre",
   "nordic_recipes.favorite_remove": "Fjern",

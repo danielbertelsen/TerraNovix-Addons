@@ -1,5 +1,10 @@
 # Nordic Farming: endringer
 
+## 0.8.0 (punkt 806)
+- **Tørkestativ:** tørker fisk, kjøtt og epler til niste (tørrfisk, spekekjøtt, tørket eple). Står mens det regner på det.
+- **Mjødtønne:** 2 honning og en trebolle blir mjød.
+- **Måltider som varer:** grøt, gryte, supper og mjød gir en virkning i noen minutter. Ett måltid om gangen, mjøden i tillegg. Ny tillatelse: `players.affect`.
+
 ## 0.7.1 (punkt 898)
 - Nye teksturer.
 

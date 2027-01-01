@@ -2,6 +2,7 @@
 local data = require("data")
 local window = require("window")
 local art = require("art")
+local sky = require("sky")
 local prefix = "nordic_farming:"
 local TEXT = window.TEXT
 local CAPACITY = 64
@@ -17,6 +18,7 @@ local FX = {
   smokehouse = { effect = "smoke", rate = 2, sound = prefix .. "smokehouse" },
   composter = { effect = "dust", amount = 1, rate = 0.5, size = 0.3, color = "#6a5a32", offset = { y = 0.6 } },
   loom = { sound = prefix .. "loom" },
+  mead_barrel = { effect = "dust", amount = 1, rate = 0.5, size = 0.15, color = "#f0d890", offset = { y = 0.7 } },
 }
 local by_id = {}
 
@@ -87,4 +89,14 @@ local function define(name)
   window.define(id, { window = "station", width = 860, render = render, action = action })
 end
 
-for _, name in ipairs({ "quern", "kitchen", "smokehouse", "composter", "loom" }) do define(name) end
+for _, name in ipairs({ "quern", "kitchen", "smokehouse", "composter", "loom", "drying_rack", "mead_barrel" }) do define(name) end
+
+-- Tørkestativet står mens det regner på det.
+local RACK = prefix .. "drying_rack"
+tnx.register_update({ block = RACK, near = 10, away = 60, wake = true })
+tnx.on("block_update", function(e)
+  if e.block ~= RACK or (e.frame or 0) ~= 0 then return end
+  local info = tnx.machines.info(e.x, e.y, e.z)
+  local dry = not sky.raining(e)
+  if info and info.enabled ~= dry then tnx.machines.configure(e.x, e.y, e.z, { enabled = dry }) end
+end)

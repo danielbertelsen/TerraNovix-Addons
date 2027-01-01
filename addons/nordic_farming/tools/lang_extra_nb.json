@@ -35,5 +35,11 @@
   "nordic_farming.swarm_found": "Du fant en bisverm! Sett den i en bikube.",
   "nordic_farming.machine.any_plant": "Frø, avlinger, epler, bær og løv kan brukes.",
   "nordic_farming.harvester.hint": "Høster modne vekster inntil 4 blokker unna og sår på nytt. Rør kan hente ut avlingen.",
-  "nordic_farming.harvester.store": "Avling"
+  "nordic_farming.harvester.store": "Avling",
+  "nordic_farming.meal.porridge": "Grøt i magen: du graver raskere i 5 minutter.",
+  "nordic_farming.meal.stew": "En mektig gryte: mer helse i 8 minutter.",
+  "nordic_farming.meal.fish_soup": "Varm fiskesuppe: helsen kommer sakte tilbake i 3 minutter.",
+  "nordic_farming.meal.cabbage_soup": "Kålsuppe: du går litt raskere i 5 minutter.",
+  "nordic_farming.meal.pea_soup": "Ertesuppe: du hopper høyere i 5 minutter.",
+  "nordic_farming.meal.mead": "Mjøden gir mot: du slår hardere i 3 minutter."
 }

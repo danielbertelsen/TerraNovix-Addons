@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.288 (2027-01-01, Addon-taster og knapper i inventaret, ovnen og benken (punkt 890))
+- **`register_key`** har `context = "any"`: tasten virker i spillet og med inventaret, en kiste, ovnen, en arbeidsbenk eller et maskin- eller addon-vindu åpent. I et tekstfelt er den en vanlig bokstav.
+- **`button`** (bare med `context = "any"`) setter en knapp over de vinduene som gjør det samme som tasten.
+- Sidepanelene fra addons legger seg nå også ved blokkskjermen for nett og maskiner.
+- Test: `game/tools/test_addon_menu_keys.gd`, `native/bench/ui_window_test.cpp`.
+- Egenskaper: `menu_keys`.
+
 ## 1.287 (2027-01-01, Styringsluker på generatorer, motorer og trafoer (punkt 877))
 - **`run` fra en PLS eller styringsluke stopper blokka i nettet:** en kilde, et lager eller en multiblokk-omformer er ute av nettet så lenge `run` er usant, også når maskinen bare viser en tilstand. Blokkas egen bryter røres ikke.
 - **Omformere kan leses:** `power` (W ut), `rpm` og `voltage` (`voltage_b` når begge sidene er strøm).

@@ -1,1 +1,0 @@
-{ "format": 1, "id": "environment_probe", "name": "Environment probe", "version": "0.0.1", "api": "1.276", "runtime": "lua", "main": "main.lua", "depends": [ "nordic_environment" ], "permissions": [ "world.edit" ] }

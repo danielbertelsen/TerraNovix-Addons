@@ -51,6 +51,11 @@
     "mod.nordic_survival.smoky": "Rommet fylles med røyk fra bålet. Åpne døra eller lag et hull i taket. Et ildsted av stein ryker ikke inne.",
     "setting.smoke.label": "Røyk",
     "setting.smoke.description": "Bålet fyller et lukket rom med røyk. Ildstedet av stein gjør ikke det.",
-    "death.cause.nordic_survival:smoke_death": "Du ble kvalt av røyk"
+    "death.cause.nordic_survival:smoke_death": "Du ble kvalt av røyk",
+    "item.nordic_survival.air_meter": "Luftmåler",
+    "item.nordic_survival.mask": "Støvmaske",
+    "mod.nordic_survival.meter": "{level}. Røyk {smoke}, sur gass {sour}. I jord og vann: {ground}. {water}",
+    "mod.nordic_survival.water_bad": "Vannet må kokes.",
+    "mod.nordic_survival.water_good": "Vannet er greit."
   }
 }

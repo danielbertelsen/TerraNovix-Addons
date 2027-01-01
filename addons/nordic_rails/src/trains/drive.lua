@@ -248,7 +248,7 @@ end)
 
 function A.busy(id)
   for _, other in ipairs(C.train(id).cars) do
-    if trains[other] then return true end
+    if trains[other] or C.working[other] then return true end
   end
   return false
 end

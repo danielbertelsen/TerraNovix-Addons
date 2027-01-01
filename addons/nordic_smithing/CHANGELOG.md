@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.22.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.22.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Presseambolt: 5 jern.

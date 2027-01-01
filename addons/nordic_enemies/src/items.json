@@ -1,6 +1,6 @@
 {
   "items": [
-    { "id": "nordic_enemies:troll_hide", "category": "materials", "color": "#6f7a5a", "icon": "hide" },
-    { "id": "nordic_enemies:draug_iron", "category": "materials", "color": "#4f8f86", "icon": "ingot" }
+    { "id": "nordic_enemies:troll_hide", "texture": "nordic_enemies:troll_hide", "category": "materials", "color": "#6f7a5a", "icon": "hide" },
+    { "id": "nordic_enemies:draug_iron", "texture": "nordic_enemies:draug_iron", "category": "materials", "color": "#4f8f86", "icon": "ingot" }
   ]
 }

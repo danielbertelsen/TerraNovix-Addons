@@ -1,5 +1,8 @@
 # Nordic Rails
 
+## 0.17.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.17.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Sporvekselnøkkelen har fått et eget mønster (to jern ved siden av to pinner), så den ikke krasjer med jernhakka fra Nordic Farming.

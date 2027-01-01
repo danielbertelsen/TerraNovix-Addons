@@ -15,7 +15,7 @@ local PIECES = {
 }
 for _, p in ipairs(PIECES) do
     local id = P .. "troll_hide_" .. p.name
-    tnx.register_item({ id = id, category = "combat", color = HIDE, icon = "generic", equip = p.equip, armor = p.armor,
+    tnx.register_item({ id = id, texture = id, category = "combat", color = HIDE, icon = "generic", equip = p.equip, armor = p.armor,
         worn = { color = HIDE, parts = p.parts }, stack = 1, durability = LIFE })
     tnx.register_recipe({ id = id, type = "shaped", station = P .. "armor_bench", pattern = p.pattern,
         key = { H = "nordic_enemies:troll_hide", S = "#" .. P .. "steel_ingots" }, result = { item = id } })

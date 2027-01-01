@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.13.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.13.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Skuffer: 7 og 6 planker. Tønne: 4 stokker og 2 jernplater.

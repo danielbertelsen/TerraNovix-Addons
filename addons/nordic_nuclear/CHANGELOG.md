@@ -1,5 +1,8 @@
 # Nordic Nuclear: endringer
 
+## 0.7.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.7.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Blybeholder: 7 bly og 2 bolter. Avfallsbeholder: blyblokk, 3 bly, 3 stålplater og 2 bygningsstein.

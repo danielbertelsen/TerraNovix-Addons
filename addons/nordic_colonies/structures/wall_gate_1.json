@@ -1,0 +1,70 @@
+{
+  "structures": [
+    {
+      "id": "wall_gate_1",
+      "palette": {
+        "A": "base:gravel",
+        "B": "nordic_building_blocks:cobblestone",
+        "C": "base:spruce_log",
+        "D": "nordic_building_blocks:door_oak",
+        "E": "nordic_building_blocks:door_oak_unlc",
+        "F": "base:oak_log",
+        "G": "nordic_villages:post",
+        "H": "nordic_villages:lantern"
+      },
+      "layers": [
+        [
+          "AAAAAAA",
+          "BBBBBBB",
+          "AAAAAAA"
+        ],
+        [
+          ".......",
+          "CCDDDCC",
+          "......."
+        ],
+        [
+          ".......",
+          "CCEEECC",
+          "......."
+        ],
+        [
+          ".......",
+          "CCFFFCC",
+          "......."
+        ],
+        [
+          ".......",
+          ".F.G.F.",
+          "......."
+        ],
+        [
+          "       ",
+          " H   H ",
+          "       "
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            3
+          ],
+          "dir": "s"
+        }
+      ]
+    }
+  ]
+}

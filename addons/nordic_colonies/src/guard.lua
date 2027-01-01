@@ -46,10 +46,12 @@ end)
 
 local function far(a, b) return ((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2) ^ 0.5 end
 
--- A place to stand `away` blocks from the town hall: the ground there, looked for 12 blocks up and down.
+-- A place to stand `away` blocks from the town hall (without it: just inside the edge of the land): the ground there, looked for 12 blocks up and down.
 local function ground(c, away)
   local a = math.random() * 2 * math.pi
-  local x, z = math.floor(c.x + math.cos(a) * away), math.floor(c.z + math.sin(a) * away)
+  local dx, dz = math.cos(a), math.sin(a)
+  away = away or colony.edge(c, dx, dz) - 2
+  local x, z = math.floor(c.x + dx * away), math.floor(c.z + dz * away)
   for y = c.y + 12, c.y - 12, -1 do
     local b = tnx.world.get_block(x, y, z)
     if b and b ~= "base:air" and b ~= "" then
@@ -69,7 +71,7 @@ function G.raid(c)
     if who.job == "guard" then guards = guards + 1 end
   end
   for _ = 1, #kinds > 0 and math.min(1 + math.floor(#c.people / 10) + math.floor(guards / 2), 12) or 0 do
-    local at = ground(c, colony.radius(c) - 2) or ground(c, 26)
+    local at = ground(c) or ground(c, 26)
     if at then
       local e = kinds[math.random(#kinds)]
       tnx.mobs.spawn(e.mob, at.x, at.y, at.z, { data = { raid = c.id } })
@@ -92,7 +94,7 @@ function G.tick(c, people, now, pace) -- pace: the looks of two seconds since th
   end
   local towers = {}
   for _, b in ipairs(c.buildings) do
-    if b.kind == "watchtower" and b.level > 0 then towers[#towers + 1] = b end
+    if (b.kind == "watchtower" or b.kind == "wall_tower") and b.level > 0 then towers[#towers + 1] = b end
   end
   local threats, raiders, kinds = {}, {}, nil
   for _, m in ipairs(tnx.mobs.list()) do
@@ -133,7 +135,7 @@ function G.tick(c, people, now, pace) -- pace: the looks of two seconds since th
         if far(m, p) < at then best, at = m, far(m, p) end
       end
       if best and (p.l.target ~= best.uid or c.looks % 10 < pace) then
-        tnx.mobs.attack("npc:" .. p.id, "mob:" .. best.uid, { damage = 5, range = 1.6, cooldown = 1.0, chase = REACH, give_up = 40 })
+        tnx.mobs.attack("npc:" .. p.id, "mob:" .. best.uid, { damage = 5 * p.guard, range = 1.6, cooldown = 1.0, chase = REACH, give_up = 40 })
       end
       p.l.target = best and best.uid or nil
     end

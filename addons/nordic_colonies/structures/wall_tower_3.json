@@ -1,0 +1,147 @@
+{
+  "structures": [
+    {
+      "id": "wall_tower_3",
+      "palette": {
+        "A": "base:stone_bricks",
+        "B": "base:spruce_planks",
+        "C": "nordic_villages:barrel",
+        "D": "base:ladder",
+        "E": "nordic_villages:lantern",
+        "F": "nordic_building_blocks:door_oak",
+        "G": "nordic_building_blocks:door_oak_unlc"
+      },
+      "layers": [
+        [
+          "AAAAAAA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "AC.D.EA",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "AAAFAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "AAAGAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "ABBDBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          ".......",
+          "A.....A",
+          "A.....A",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          ".......",
+          "A.....A",
+          "A.....A",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A..D..A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "ABBDBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "ABBBBBA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A.....A",
+          "A....EA",
+          "AAAAAAA"
+        ],
+        [
+          "A.A.A.A",
+          ".......",
+          "A.....A",
+          ".......",
+          "A.....A",
+          ".......",
+          "A.A.A.A"
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        3
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks",
+        "nordic_villages"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            7
+          ],
+          "dir": "s"
+        }
+      ]
+    }
+  ]
+}

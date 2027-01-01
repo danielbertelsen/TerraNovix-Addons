@@ -12,6 +12,6 @@
  "recipes": [
   {"id": "reactor_spent_rod", "out": {"nordic_nuclear:spent_fuel_rod": 1}, "in": {"nordic_nuclear:fuel_rod": 1}, "station": "nordic_nuclear:reactor_control"},
   {"id": "reactor_hot_water", "out": {"nordic_nuclear:hot_water": 1}, "in": {"tnx:water": 1}, "station": "nordic_nuclear:water_reactor_control"},
-  {"id": "chimney_soot", "out": {"nordic_environment:soot_pile": 1}, "in": {"base:coal": 4}, "station": "nordic_environment:chimney_filter"}
+  {"id": "chimney_soot", "out": {"nordic_machines:soot_pile": 1}, "in": {"base:coal": 4}, "station": "nordic_machines:chimney_filter"}
  ]
 }

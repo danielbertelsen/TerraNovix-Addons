@@ -25,7 +25,5 @@ end
 fire("campfire", 1, 8, -0.25, 0.7)
 fire("hearth", 2, 16, -0.25, 0.45) -- steinen holder på varmen: dobbelt så lenge på samme ved
 
--- Nordic Environment: litt sot ute mens de brenner (enheter i minuttet).
-if tnx.mods.is_loaded("nordic_environment") then
-  for _, id in ipairs({ "nordic_survival:campfire", "nordic_survival:hearth" }) do tnx.modify_block(id, { pollution = { ["nordic_environment:soot"] = 1 } }) end
-end
+-- Litt røyk ute mens de brenner (enheter i minuttet).
+for _, id in ipairs({ prefix .. "campfire", prefix .. "hearth" }) do tnx.modify_block(id, { pollution = { ["tnx:smoke"] = 1 } }) end

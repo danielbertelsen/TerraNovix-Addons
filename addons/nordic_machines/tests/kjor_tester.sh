@@ -7,6 +7,7 @@ CORE=$(cd "${1:?gi stien til TerraNovix}" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
 LIB=/tmp/tnxlib
+python3 "$CORE/tools/versjon.py" --skriv > /dev/null  # version.gen.h and api_version.gen.h
 mkdir -p "$LIB"
 cat > "$LIB/Makefile" <<MK
 SRC=$CORE/native
@@ -21,5 +22,11 @@ obj/%.o: \$(SRC)/%.c
 	@mkdir -p \$(dir \$@); gcc -O1 -I\$(SRC)/lua -c \$< -o \$@
 MK
 make -s -C "$LIB" -j"$(nproc)" libtnx.a
-g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/parts_test.cpp" "$LIB/libtnx.a" -o "$LIB/parts_test" -lpthread
-"$LIB/parts_test" "$REPO"
+OUT=$(mktemp -d)
+build() { g++ -std=c++17 -O1 -DTNX_BENCH -I"$CORE/native/src" -I"$CORE/native/lua" -I"$CORE/native/bench" "$HERE/$1.cpp" "$LIB/libtnx.a" -o "$LIB/$1" -lpthread; }
+(build parts_test && "$LIB/parts_test" "$REPO" >"$OUT/0" 2>&1 || touch "$OUT/0.feil") &
+build chimney_test
+for part in 1 2; do ("$LIB/chimney_test" "$CORE" "$REPO" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
+wait
+cat "$OUT"/[012]
+! ls "$OUT"/*.feil >/dev/null 2>&1

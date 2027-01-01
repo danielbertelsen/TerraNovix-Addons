@@ -42,11 +42,10 @@ body.steps[#body.steps + 1] = function(p, alive)
   body.hurt(id, value, DRY)
 end
 
--- Nordic Environment (den krever selv en core med tnx.pollution): surt vann fra fabrikkene gjør deg alltid syk når det ikke er kokt.
+-- Surt vann fra fabrikkene gjør deg alltid syk når det ikke er kokt.
 local function sour_water(id)
-  if not tnx.mods.is_loaded("nordic_environment") then return false end
   for _, p in ipairs(tnx.players.list()) do
-    if p.id == id then return tnx.pollution.at({ x = p.x, y = p.y, z = p.z, frame = p.frame }).ground["nordic_environment:sour_gas"] >= 60 end
+    if p.id == id then return tnx.pollution.at({ x = p.x, y = p.y, z = p.z, frame = p.frame }).bad_water end
   end
   return false
 end

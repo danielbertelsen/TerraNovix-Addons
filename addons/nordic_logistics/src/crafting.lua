@@ -180,8 +180,23 @@ local function under_way()
     return live
 end
 
+-- The pipes carry only so much a second. While one load of a thing waits for its turn between two blocks, the next ones are kept in the
+-- books and go together later: else a full network gets a longer queue every second.
+local queue -- what waits, found once a round; nil = not looked yet
+local function way(from, to, item) return key(from) .. ">" .. key(to) .. item end
+local function waits(from, to, item)
+    if not queue then
+        queue = {}
+        for _, tr in ipairs(tnx.transport.transfers()) do
+            if (tr.sent or tr.moved) < tr.amount then queue[way(tr.from, tr.to, tr.item)] = true end
+        end
+    end
+    return queue[way(from, to, item)]
+end
+
 -- Sends things that lie at a bench through the pipes. Gives how many went.
 local function send(from, to, item, n)
+    if n <= 0 or waits(from, to, item) then return 0 end
     local at = tnx.machines.insert(from.x, from.y, from.z, item, n)
     if at <= 0 then return 0 end
     local r = tnx.transport.send({ from = { from.x, from.y, from.z }, to = { to.x, to.y, to.z }, id = item, amount = at, travel = orders.TRAVEL })
@@ -353,7 +368,7 @@ tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
     if elapsed < M.STEP then return end
     local dt, d = elapsed, data()
-    elapsed, round = 0, round + 1
+    elapsed, round, queue = 0, round + 1, nil
     local at, job_of = {}, {} -- the steps by bench, and the job of each
     for _, job in ipairs(d.jobs) do
         for _, s in ipairs(job.steps) do

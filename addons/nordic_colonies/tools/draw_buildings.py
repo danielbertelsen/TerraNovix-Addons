@@ -18,7 +18,7 @@ ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the build
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
          "forester": "spruce_planks", "farm": "v:red_boards", "kitchen": "birch_planks", "mine": "v:tarred_planks", "watchtower": "stone_bricks",
-         "smithy": "cobble", "workshop": "oak_planks", "barn": "v:red_boards", "fishery": "v:tarred_planks"}
+         "smithy": "cobble", "workshop": "oak_planks", "barn": "v:red_boards", "fishery": "v:tarred_planks", "school": "v:ochre_boards", "university": "stone_bricks"}
 
 
 def block(b):
@@ -46,6 +46,14 @@ def shell(name, lvl):
     return h, w, d
 
 
+def beams(h, w, lvl):
+    """Tie beams under the open roof with lanterns: the high rooms of levels 2 and 3 are dark even by day without them."""
+    for z in (4,) if lvl == 2 else (4, 7) if lvl == 3 else ():
+        h.box(-w + 1, w - 1, 2 + lvl, 2 + lvl, z, z, "spruce_log")
+        for x in (0,) if lvl == 2 else (-2, 2):
+            h.put(x, 1 + lvl, z, "v:hanging_lantern")
+
+
 def hut(h, x, z, name):
     """Where the addon sets the block of the building (the cell is left free)."""
     h.markers.append(("hut", name, (x, 1, z)))
@@ -63,8 +71,9 @@ def townhall(lvl):
         for z in range(3, d - 1):
             h.put(-w + 1, 1, z, "v:stool"), h.put(w - 1, 1, z, "v:stool")
     if lvl == 3:
-        h.put(-w + 1, 1, 2, "books"), h.put(w - 1, 1, 2, "v:shelf"), h.put(0, 4, 4, "v:hanging_lantern"), h.put(0, 4, 7, "v:hanging_lantern")
+        h.put(-w + 1, 1, 2, "books"), h.put(w - 1, 1, 2, "v:shelf")
         h.put(-2, 1, d + 1, "v:planter"), h.put(2, 1, d + 1, "v:planter")
+    beams(h, w, lvl)
     h.markers.append(("work", "chief", (0, 1, 2)))
     return h
 
@@ -193,6 +202,10 @@ def smithy(lvl):
     for i in range(lvl):
         h.put(-w + 1, 1, 2 + 2 * i, "furnace"), h.put(-w + 1, 1, 3 + 2 * i, "stone_slab")
         h.put(w - 1, 1, 2 + 2 * i, "crafting_table" if i == 0 else "v:table")
+    if lvl == 3:  # a long bench in the middle, and the coal and the ore by the door
+        h.put(-1, 1, 5, "stone_slab"), h.put(0, 1, 5, "crafting_table"), h.put(1, 1, 5, "stone_slab")
+        h.put(-w + 1, 1, d - 1, "v:barrel"), h.put(w - 1, 1, d - 1, "v:barrel"), h.put(w - 1, 2, d - 1, "v:barrel"), h.put(w - 1, 1, 1, "v:shelf")
+    beams(h, w, lvl)
     h.markers.append(("work", "smith", (0, 1, 2)))
     return h
 
@@ -206,24 +219,34 @@ def workshop(lvl):
         h.put(w - 1, 1, 2 + 2 * i, "v:table")
         h.put(-w + 1, 1, 3 + 2 * i, "oak_planks" if i % 2 == 0 else "spruce_planks")
     h.put(w - 1, 2, 2, "candle"), h.put(-w + 1, 2, 3, "oak_planks_slab")
+    if lvl == 3:  # a bench to work at from both sides, and the finished wares
+        h.put(-1, 1, 5, "v:table"), h.put(0, 1, 5, "stonecutter"), h.put(1, 1, 5, "v:table")
+        h.box(-w + 1, -w + 1, 2, 2, 5, 7, "oak_planks_slab"), h.put(-w + 1, 1, d - 1, "v:stool"), h.put(w - 1, 1, d - 1, "v:barrel"), h.put(w - 1, 1, 1, "v:shelf")
+    beams(h, w, lvl)
     h.markers.append(("work", "carpenter", (0, 1, 2)))
     return h
 
 
 def barn(lvl):
-    """The hut of the herder and a pen of grass beside it, with a gate in front. The colony puts the animals there."""
+    """The hut of the herder and a pen of grass beside it, with a door in front. The colony puts the animals there: the fence is two
+    high, for they hop over one, and nothing in the pen can be stepped up on. The door stands between posts, for a fence does not
+    join a door, and a hen slips through the gap."""
     h, w, d = shell("barn", lvl)
     hut(h, 0, 1, "barn")
-    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "hay"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay"), h.put(w - 1, 2, 2, "hay") if lvl > 1 else None
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "hay"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(-w + 1, 2, 2, "v:lantern"), h.put(w - 1, 1, 2, "hay"), h.put(w - 1, 2, 2, "hay") if lvl > 1 else None
     x0, x1, z0, z1 = w + 3, w + 5 + 2 * lvl, 0, 2 + 2 * lvl
     hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
     h.box(x0, x1, 1, 2, z0, z1, AIR)
     for x in range(x0 - 1, x1 + 2):
         for z in range(z0 - 1, z1 + 2):
             if x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
-                h.put(x, 1, z, "v:fence")
-    h.put((x0 + x1) // 2, 1, z1 + 1, "nordic_building_blocks:gate_oak")
-    h.put(x1, 1, z0, "hay")
+                h.box(x, x, 1, 2, z, z, "v:fence")
+    mid = (x0 + x1) // 2
+    h.box(mid - 1, mid + 1, 1, 3, z1 + 1, z1 + 1, "spruce_log"), h.door(mid, 1, z1 + 1)
+    h.put(w + 1, 1, z0 + 2, "hay")
+    if lvl == 3:  # winter fodder, and a table for the herder
+        h.box(-w + 1, -w + 1, 1, 2, 4, 6, "hay"), h.put(w - 1, 1, 5, "v:table"), h.put(w - 1, 1, 6, "v:stool"), h.put(w - 1, 1, d - 1, "v:barrel")
+    beams(h, w, lvl)
     h.markers += [("field", "a", (x0, 1, z0)), ("field", "b", (x1, 1, z1)), ("work", "herder", (w + 1, 1, z0 + 1))]
     return h
 
@@ -238,7 +261,120 @@ def fishery(lvl):
         z = 1 + 2 * i
         h.box(w + 2, w + 2, 1, 2, z, z, "v:post"), h.put(w + 3, 1, z, "v:barrel")
     h.box(w + 2, w + 2, 3, 3, 1, 2 * lvl - 1, "spruce_planks_slab")
+    if lvl > 1:  # the catch in barrels, and a table to gut it at
+        h.put(-w + 1, 1, 4, "v:barrel"), h.put(-w + 1, 1, 5, "v:barrel"), h.put(w - 1, 1, 4, "v:shelf")
+    if lvl == 3:
+        h.box(-1, 1, 1, 1, 5, 5, "v:table"), h.put(0, 1, 6, "v:stool"), h.put(0, 2, 5, "candle"), h.put(-w + 1, 2, 4, "v:barrel")
+        h.put(-w + 1, 1, d - 1, "v:shelf"), h.put(w - 1, 1, 6, "v:barrel"), h.put(w - 1, 1, d - 1, "chest")
+    beams(h, w, lvl)
     h.markers.append(("work", "fisher", (w + 1, 1, 1)))
+    return h
+
+
+def school(lvl):
+    """A lectern for the teacher and benches for the pupils."""
+    h, w, d = shell("school", lvl)
+    hut(h, 0, 1, "school")
+    h.put(-1, 1, 1, "lectern"), h.put(-w + 1, 1, 1, "books"), h.put(w - 1, 1, 1, "chest"), h.put(-w + 1, 2, 1, "candle")
+    for z in range(3, d - 1, 2):  # a table and a stool on both sides of the aisle
+        for x in (-w + 1, w - 1):
+            h.put(x, 1, z, "v:table"), h.put(x, 1, z + 1, "v:stool")
+    if lvl == 3:
+        h.put(-w + 1, 2, 3, "candle"), h.put(w - 1, 2, 3, "candle")
+    beams(h, w, lvl)
+    h.markers.append(("work", "teacher", (0, 1, 2)))
+    return h
+
+
+def university(lvl):
+    """Books along the walls, tables to read at and benches for the experiments."""
+    h, w, d = shell("university", lvl)
+    hut(h, 0, 1, "university")
+    h.put(-1, 1, 1, "lectern"), h.put(1, 1, 1, "chest"), h.put(-w + 1, 1, 1, "books"), h.put(w - 1, 1, 1, "books")
+    h.put(-w + 1, 2, 1, "books"), h.put(w - 1, 2, 1, "books")
+    for z in range(2, d - 1):
+        h.put(-w + 1, 1, z, "books" if z % 2 == 0 else "v:table")
+        h.put(w - 1, 1, z, "v:table" if z % 2 == 0 else "v:stool")
+    h.put(w - 1, 2, 2, "candle"), h.put(-w + 1, 2, 3, "v:lantern")
+    if lvl == 3:
+        h.put(w - 1, 1, d - 1, "furnace")
+    beams(h, w, lvl)
+    h.markers.append(("work", "scholar", (0, 1, 2)))
+    return h
+
+
+# The town wall: pieces of 7 x 7 round the anchor, so that they fit each other on every side whichever way they are turned.
+# `mid` is the line the wall follows, and the wall is a block thick on both sides of it (a palisade only stands on the line).
+def rampart(name, lvl, mid):
+    h = House("%s_%d" % (name, lvl))
+    for x, z in {(x + i, z + k) for x, z in mid for i in (-1, 0, 1) for k in (-1, 0, 1)}:
+        if max(abs(x), abs(z)) > 3:
+            continue
+        on = (x, z) in mid
+        if lvl == 1:
+            h.box(x, x, 1, 4, z, z, AIR)
+            if on:
+                h.put(x, 0, z, "cobble"), h.box(x, x, 1, 3, z, z, "spruce_log")
+                if (x + z) % 2 == 0:
+                    h.put(x, 4, z, "v:post")
+            else:
+                h.put(x, 0, z, "gravel")
+            continue
+        wall, top = ("cobble", 3) if lvl == 2 else ("stone_bricks", 4)
+        h.box(x, x, 0, top, z, z, wall)
+        h.box(x, x, top + 1, top + 2, z, z, AIR)
+        if not on:  # the parapet, with gaps to look through
+            h.put(x, top + 1, z, wall)
+            if (x + z) % 2 == 1:
+                h.put(x, top + 2, z, wall + "_slab" if lvl == 2 else wall)
+    h.markers.append(("entrance", "", (0, 1, max(z for _, z in mid) + (1 if (0, 3) in mid else 2))))
+    return h
+
+
+def wall(lvl):
+    return rampart("wall", lvl, {(x, 0) for x in range(-3, 4)})
+
+
+def wall_corner(lvl):
+    """From the left side to the front."""
+    return rampart("wall_corner", lvl, {(x, 0) for x in range(-3, 1)} | {(0, z) for z in range(4)})
+
+
+def wall_gate(lvl):
+    """Three doors side by side under a beam, which the citizens open and beasts do not."""
+    h = rampart("wall_gate", lvl, {(x, 0) for x in range(-3, 4)})
+    for x in (-1, 0, 1):
+        for z in (-1, 0, 1):
+            h.put(x, 0, z, "gravel"), h.box(x, x, 1, 2, z, z, AIR)
+        h.put(x, 0, 0, "cobble"), h.door(x, 1, 0), h.put(x, 3, 0, "oak_log")
+    for x in (-2, 2):
+        h.put(x, 5 if lvl == 1 else 3 + lvl, 0, "v:lantern")
+        if lvl == 1:
+            h.put(x, 4, 0, "oak_log")
+    return h
+
+
+def wall_tower(lvl):
+    """A tower to look out from, with a ladder up and, from level 2, a way out on the wall on both sides."""
+    h = House("wall_tower_%d" % lvl)
+    wall = ("spruce_log", "cobble", "stone_bricks")[lvl - 1]
+    way, deck = (0, 5) if lvl == 1 else (2 + lvl, 3 + 2 * lvl)  # where one stands on the wall, and the floor on top
+    h.box(-3, 3, 0, deck, -3, 3, wall), h.box(-2, 2, 1, deck - 1, -2, 2, AIR)
+    h.box(-2, 2, 0, 0, -2, 2, "spruce_planks"), h.box(-2, 2, deck, deck, -2, 2, "spruce_planks")
+    h.box(-3, 3, deck + 1, deck + 2, -3, 3, AIR)
+    for x in range(-3, 4):
+        for z in range(-3, 4):
+            if max(abs(x), abs(z)) == 3:
+                h.put(x, deck + 1, z, wall if lvl > 1 else "v:fence")
+                if lvl > 1 and (x + z) % 2 == 0:
+                    h.put(x, deck + 2, z, wall)
+    if way:
+        h.box(-2, 2, way - 1, way - 1, -2, 2, "spruce_planks")
+        for x in (-3, 3):
+            h.box(x, x, way, way + 1, 0, 0, AIR)
+    h.box(0, 0, 1, deck, -2, -2, "ladder")
+    h.door(0, 1, 3), h.put(-2, 1, -2, "v:barrel"), h.put(2, 1, -2, "v:lantern"), h.put(2, deck + 1, 2, "v:lantern")
+    h.markers.append(("entrance", "", (0, 1, 4)))
     return h
 
 
@@ -266,7 +402,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery, school, university, wall, wall_corner, wall_gate, wall_tower):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

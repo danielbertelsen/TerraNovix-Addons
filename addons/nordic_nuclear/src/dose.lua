@@ -5,6 +5,7 @@ local P, L = "nordic_nuclear:", "nordic_nuclear.dose."
 local NEED, SICK, WEAK, CAUSE = P .. "resistance", P .. "sick", P .. "weak", P .. "radiation"
 local SPENT, COOLED, CASE, GEIGER, TABLETS = P .. "spent_fuel_rod", P .. "cooled_fuel_rod", P .. "lead_case", P .. "geiger_counter", P .. "iodine_tablets"
 local SUIT = { head = { P .. "suit_helmet", .2 }, chest = { P .. "suit_jacket", .35 }, legs = { P .. "suit_trousers", .25 }, feet = { P .. "suit_boots", .1 } }
+tnx.set_components(P .. "suit_helmet", { components = { ["tnx:clothing"] = { air = .9 } } }) -- as good as a dust mask in dirty air (docs/Forurensing.md in the game repo)
 local HEAL = 60                      -- points per hour the body gets rid of, so below 60 units per hour nothing happens
 local PER_ROD, PER_COOLED, PER_CASE = 400, 40, 4  -- units per hour from a spent and a cooled rod in the bag, and the rods one case takes
 local PER_KPA = 300                  -- units per hour in radioactive gas

@@ -231,6 +231,80 @@ static void test_crafting_keep() {
 	no_errors(e, "tolv jobber");
 }
 
+// The world is saved in the middle of two jobs and loaded again, all at once or one chunk at a time in every order: everything comes.
+static void test_crafting_saved() {
+	std::printf("autocrafting: lagret midt i to jobber og lastet igjen, alt på en gang eller litt etter litt\n");
+	const int T = 70, at[] = { 0, 20, 40, T };
+	const std::string dir = (std::filesystem::temp_directory_path() / "nl_saved").string();
+	for (int when : { 3, 10, 24, 40 }) {
+		for (std::vector<int> order : std::vector<std::vector<int>>{ {}, { 0, 1, 2 }, { 2, 1, 0 }, { 1, 2, 0 }, { 0, 2, 1 } }) {
+			std::filesystem::remove_all(dir);
+			std::filesystem::create_directories(dir);
+			dropped.clear(), given.clear();
+			FakeWorld kept;
+			ModValue book;
+			std::string err;
+			CHECK_MSG(parse_json(BOOK, book, err), err);
+			const auto begin = [&](Env &e) {
+				load(e, dir + "/addon_data.json");
+				e.mm.set_recipe_book(book);
+				e.mm.set_game_query(craft_query);
+			};
+			{
+				Env e;
+				begin(e);
+				e.w.place(e.mm, 0, 10, 0, "nordic_logistics:crate");
+				for (int x = 1; x < T; x++) e.w.place(e.mm, x, 10, 0, "nordic_logistics:vacuum_pipe");
+				e.w.place(e.mm, T, 10, 0, TERMINAL);
+				for (int x : { 20, 40 }) e.w.place(e.mm, x, 11, 0, BENCH);
+				e.run(2);
+				for (int b = 0; b < 2; b++) {
+					click(e, BENCH, b ? 40 : 20, 11, 0);
+					for (const char *i : b ? std::vector<const char *>{ PICK } : std::vector<const char *>{ PLANKS, STICK }) press(e, "learn", row("learn", i));
+				}
+				e.cmd("x_insert", { "0", "10", "0", LOG, "40" }, "insert");
+				e.cmd("x_insert", { "0", "10", "0", IRON, "60" }, "insert");
+				click(e, TERMINAL, T, 10, 0);
+				press(e, "order", row("order", PICK));
+				choose(e, "16");
+				press(e, "order", row("order", STICK));
+				choose(e, "40");
+				e.run(when);
+				no_errors(e, "før lagring");
+				e.mm.stop_world();
+				kept = e.w;
+			}
+			Env e;
+			e.w = kept;
+			for (int c : order) e.w.unloaded_chunks.insert({ c, 0, 0 });
+			begin(e);
+			for (int c : order) {
+				e.run(7);
+				e.w.unloaded_chunks.erase({ c, 0, 0 });
+			}
+			e.run(500);
+			const auto all = [&](const char *item) {
+				int n = 0;
+				for (int x : at) n += std::stoi(held(e, x, x == 0 || x == T ? 10 : 11, 0, item));
+				return n;
+			};
+			std::string name = "lagret etter " + S(when) + " steg, kart";
+			for (int c : order) name += " " + S(c);
+			CHECK_MSG(held(e, T, 10, 0, PICK) == "16" && held(e, T, 10, 0, STICK) == "40", name + ": " + held(e, T, 10, 0, PICK) + " hakker, " + held(e, T, 10, 0, STICK) + " pinner");
+			CHECK_MSG(all(IRON) == 12, name + ", barrer igjen: " + S(all(IRON)));
+			const int wood = 8 * all(LOG) + 2 * all(PLANKS) + all(STICK) + 2 * all(PICK); // in sticks
+			CHECK_MSG(wood == 320, name + ", ved: " + S(wood) + " av 320");
+			int fell = 0;
+			for (const auto &d : dropped) fell += d.second;
+			CHECK_MSG(fell == 0, name + ", på bakken: " + S(fell));
+			click(e, TERMINAL, T, 10, 0);
+			CHECK_MSG(jobs() == 0, name + ", jobber igjen: " + S(jobs()));
+			no_errors(e, "etter lasting");
+		}
+	}
+	std::filesystem::remove_all(dir);
+}
+
 // More kinds than the window takes: the list is cut and says so, and the game's own search reaches the rest.
 static void test_many_kinds() {
 	std::printf("terminal: over 1000 slag, søk i hele lageret\n");

@@ -1,5 +1,11 @@
 # Nordic Biomes: endringer
 
+## 0.17.0
+- **Fjord med kystklipper (punkt 867):** en lang fjord inn fra havet, med stup, fire bekkefosser og ei elv innerst.
+- **Skjærgård (punkt 868):** holmer og skjær i eget biom, «Svaberg»: bar gneis med gress og lyng i sprekkene.
+- **Rauker, steinbuer og tafjell (punkt 869):** kalksteinskyst med rauker og tre steinbuer, og bratte platåfjell i innlandet.
+- Krever core med `coast_stamps` og `stamp_biomes`. Gjelder land som lages etter oppdateringen.
+
 ## 0.16.1
 - Vindlyden er tatt bort: spillet har nå egen vindlyd som følger været, og de to lå oppå hverandre.
 

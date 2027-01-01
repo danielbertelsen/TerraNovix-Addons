@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.20.2
+- Hakkene (jord) av bronse, stål, kobolt, titan, wolfram og draugjern kan lages igjen: av barrer og pinner på verktøybenken.
+
 ## 0.20.1
 - Rustningsbenken og oppskriftene viser «Stålbarrer» i stedet for «Steel Ingots» (punkt 836).
 

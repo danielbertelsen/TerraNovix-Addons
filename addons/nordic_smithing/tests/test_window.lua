@@ -38,7 +38,7 @@ tnx = {
     },
     multiblock = { info = function() return structure end, list = function() return { { x = 1, y = 2, z = 3 } } end },
     players = { list = function() return { { id = 7, x = -1.5, y = 2, z = 3.5, frame = 0 } } end, message = function() end },
-    world = { get_block = function(p, y, z) if type(p) == "number" then p = { x = p, y = y, z = z } end return blocks[p.x .. "," .. p.y .. "," .. p.z] or (p.x == 1 and p.y == 2 and p.z == 3 and CTRL) or "base:air" end },
+    world = { has_tag = function(id, tag) return tag == "#base:logs" and id:match("_log$") ~= nil end, get_block = function(p, y, z) if type(p) == "number" then p = { x = p, y = y, z = z } end return blocks[p.x .. "," .. p.y .. "," .. p.z] or (p.x == 1 and p.y == 2 and p.z == 3 and CTRL) or "base:air" end },
     areas = { can = function() return { allowed = true } end },
     inventory = { count = function(p, id) return id == "base:iron_ore" and 5 or 0 end,
                   give = function(p, id, n) given[id] = (given[id] or 0) + n end },
@@ -100,7 +100,7 @@ check(find(w, function(x) return x.text == "nordic_smithing.smelter.state.tank_f
 local input = find(w, function(x) return x.id == "input" end)
 local fuel = find(w, function(x) return x.id == "fuel" end)
 check(input and input.size == 1 and input.machine.buffers[1] == "#nordic_smithing:smeltable", "én inngangsplass bundet til merkelappen")
-check(fuel and fuel.size == 1 and #fuel.machine.buffers == 5, "én brenselplass bundet til de fem brenselbufferne")
+check(fuel and fuel.size == 1 and #fuel.machine.buffers == 2, "én brenselplass bundet til maskinens brenselbuffere (kull og stokk)")
 check(find(w, function(x) return x.id == "output" end) == nil, "ingen utgangsplasser")
 local bag = find(w, function(x) return x.id == "bag" end)
 check(bag and bag.inventory == "all" and bag.size == nil and bag.accepts == nil, "hele hotbaren og sekken vises (inventory = \"all\")")

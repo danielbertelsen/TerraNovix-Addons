@@ -1,4 +1,4 @@
--- The colonies: where the town hall stands, the land around it (an area that only the owner builds in) and the beds and chests on that land.
+-- The colonies: where the town hall stands, the land around it (an area where the owner and the friends build, friends.lua) and the beds and chests on that land.
 local P = "nordic_colonies:"
 local M = "mod.nordic_colonies."
 local C = { TOWNHALL = P .. "townhall" }
@@ -216,6 +216,14 @@ end
 local function bed_foot(block) return block == "base:bed" or (type(block) == "string" and block:sub(1, 10) == "base:bed_f") end
 
 tnx.on("before_block_change", function(e)
+  -- friends build on the land too, but only the owner takes the town hall down: the colony goes with it
+  if e.old == C.TOWNHALL and e.player ~= 0 and (e.frame or 0) == 0 then
+    local c = C.at(e.x, e.y, e.z)
+    if c and e.player ~= c.owner and e.x == c.x and e.y == c.y and e.z == c.z then
+      tnx.players.message(e.player, M .. "hall_owner")
+      return { cancel = true, reason = M .. "hall_owner" }
+    end
+  end
   if e.new ~= C.TOWNHALL or e.player == 0 or (e.frame or 0) ~= 0 then return end
   local why = refused(e)
   if why then

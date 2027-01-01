@@ -54,6 +54,6 @@ tnx.on("block_used", function(e)
   elseif c and c.owner == e.player then
     screen.site(e.player, c, e.x, e.y, e.z)
   else
-    tnx.players.message(e.player, "mod.nordic_colonies.site_outside")
+    tnx.players.message(e.player, "mod.nordic_colonies." .. (c and "site_owner" or "site_outside"))
   end
 end)

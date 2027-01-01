@@ -219,7 +219,7 @@ rcp("rock_wall", type="shaped", station=WB, pattern=["SSS", "SSS"], key={"S": "#
 INH = ["hardness", "flammable", "tool"]
 blk("hatch", "Trapdoor", "Falluke", category=CAT_WOOD, sound="wood", hardness=2, tool="axe", trapdoor={"thickness": 0.1875},
     material_variants={"tag": "#base:planks", "inherit": INH}, textures={"all": "{material}"})
-blk("gate", "Fence gate", "Grind", category=CAT_WOOD, sound="wood", hardness=2, tool="axe", door={"thickness": 0.125, "height": 1},
+blk("gate", "Fence gate", "Grind", category=CAT_WOOD, sound="wood", hardness=2, tool="axe", door={"gate": True, "height": 1},
     material_variants={"tag": "#base:planks", "inherit": INH}, textures={"all": "{material}"})
 blk("stripped_log", "Stripped log", "Avbarket stokk", category=CAT_WOOD, sound="wood", hardness=2, tool="axe",
     material_variants={"tag": "#base:logs", "inherit": INH}, textures={"all": "{material:top}"})

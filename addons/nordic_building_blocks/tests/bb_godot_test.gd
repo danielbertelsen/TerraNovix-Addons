@@ -47,6 +47,8 @@ func _run() -> void:
 		_check(tpl.get("variants", {}).size() == 4, t + ": fire treslag: " + str(tpl.get("variants", {}).keys()))
 	for n in ["hatch_oak", "hatch_spruce", "gate_birch", "gate_pine", "stripped_log_oak", "stripped_log_pine", "bark_block_spruce"]:
 		_check(ids.call(n) != 0, "finnes: " + n)
+	var grind = blocks.get_info(ids.call("gate_birch")) # punkt 900
+	_check(grind != null and grind.gate and grind.boxes.size() > 1, "grinda er en grind, ikke en dør")
 	var sl := blocks.get_info(ids.call("stripped_log_oak"))
 	var lg := blocks.get_info(blocks.name_to_id("base:oak_log"))
 	if sl != null and lg != null:

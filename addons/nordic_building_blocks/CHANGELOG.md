@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.7.2 (punkt 900)
+- **Grinda ser ut som en grind:** midt i cella, med stolper og bord, og den åpner i to halvdeler. Gjerder og murer kobler seg til den på begge sider, også gjerdene i landsbyene. Trenger core med punkt 900; på eldre core ser den ut som før.
+
 ## 0.7.1 (punkt 898)
 - Nye teksturer.
 

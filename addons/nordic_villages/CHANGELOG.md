@@ -1,5 +1,9 @@
 # Nordic Villages: endringer
 
+## 0.9.2 (punkt 902 og 903)
+- De som sover ligger samme vei som senga, med hodet på puta, også i senger som vender øst og vest eller som du har snudd.
+- Er senga borte, legger de seg ikke på gulvet eller gresset: de holder seg hjemme om natta til senga er tilbake.
+
 ## 0.9.1 (punkt 881)
 - Folk åpner dører og grinder og lukker dem etter seg, også fra andre addons (`opens_doors`). Før gikk de gjennom lukkede dører.
 - Åkeren bak gårdshuset har fått en grind ut mot landet. Et gjerde stopper folk også, så de bruker grinda eller huset.

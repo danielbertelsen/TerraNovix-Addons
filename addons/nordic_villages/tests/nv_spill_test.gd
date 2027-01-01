@@ -187,6 +187,18 @@ func _start() -> void:
 	for n in _people():
 		var m = n["mob"]
 		print("  ", n["type"], " ", m.body.pos, " ", m.clip.get("clip", "oppe"), " yaw ", snappedf(m.yaw, 0.01), " under: ", world.block_name(world.net_block(Vector3i((m.body.pos - Vector3(0, 0.1, 0)).floor()), 0)))
+	var head_of := func(m) -> Vector3i: return Vector3i((m.body.pos + Vector3(sin(m.yaw), 0.1, cos(m.yaw))).floor())
+	var on_pillow := _lying().filter(func(n) -> bool: return world.block_name(world.net_block(head_of.call(n["mob"]), 0)).begins_with("base:bed_h"))
+	check("hodet ligger mot hodeenden av senga (%d av %d)" % [on_pillow.size(), _lying().size()], on_pillow.size() == _lying().size())
+	# Uten seng legger man seg ikke på gulvet: hodeblokka og foten brytes, og den som lå der står opp og blir hjemme.
+	var robbed: Dictionary = _lying()[0]
+	var head: Vector3i = head_of.call(robbed["mob"])
+	var foot := Vector3i((robbed["mob"].body.pos + Vector3(0, 0.1, 0)).floor())
+	world.set_block(head, 0)
+	world.set_block(foot, 0)
+	check("uten seng står hen opp", await _until(func() -> bool: return not _lying().any(func(n) -> bool: return n["id"] == robbed["id"]), 20.0))
+	await _wait(10.0)
+	check("og legger seg ikke igjen", not _lying().any(func(n) -> bool: return n["id"] == robbed["id"]))
 	if out != "":
 		await _wait(2.0)
 		var i := 0

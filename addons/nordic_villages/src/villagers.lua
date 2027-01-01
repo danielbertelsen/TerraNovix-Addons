@@ -95,6 +95,16 @@ local function plan(w, hour, day)
 end
 
 local HEAD = { n = { 0, -1 }, s = { 0, 1 }, e = { 1, 0 }, w = { -1, 0 } }
+local SHIFT = 0.45 -- from the middle of the foot block towards the head: the head lands on the pillow
+
+-- Where the head of their bed points now ("n" "e" "s" "w"), or nil when the bed is gone. The foot of any bed counts, also one a
+-- player has set there or turned. nil from get_block is a chunk that is not loaded: then the house says.
+local function bed_dir(w)
+  local b = tnx.world.get_block(math.floor(w.bed.x), w.bed.y, math.floor(w.bed.z))
+  if not b then return w.dir or "n" end
+  if not (b:match(":bed$") or b:match(":bed_")) or b:match("_h[nesw]$") then return nil end
+  return b:match("_f([nesw])$") or "n"
+end
 
 local function remember(ref, key, value, seconds)
   if value then tnx.memory.remember(ref, key, value, seconds) else tnx.memory.forget(ref, key) end
@@ -117,7 +127,7 @@ local function greeting(id, w)
   return "mod.nordic_villages.talk." .. job .. "_" .. hash(id .. today) % 3
 end
 
-local function asleep(l) return l.state == "asleep" or l.state == "in_bed" or l.state == "turning" end
+local function asleep(l) return l.state == "asleep" or l.state == "in_bed" end
 
 -- A greeting when a player comes close to one who is up, at most every other minute.
 local function greet(id, l, n, players)
@@ -148,27 +158,24 @@ local function step(id, l, hour, day, players)
   local state, at, around = plan(w, hour, day)
   if state == "hide" and asleep(l) then return end -- in bed is indoors
   if w.job == "guard" and raid.on(w.village) then raid.fight(id, w.village, n) end
-  if state == "sleep" and not w.bed then state, around = "stroll", w.home end
-  if state ~= "sleep" and (l.state == "asleep" or l.state == "in_bed" or l.state == "turning") then
+  local dir = state == "sleep" and w.bed and bed_dir(w)
+  if state == "sleep" and not dir then state, at = "rest", w.home end -- no bed: they stay at home, on their feet
+  if state ~= "sleep" and (l.state == "asleep" or l.state == "in_bed") then
     tnx.mobs.stop_clip(n.uid)
     tnx.entities.teleport(ref, w.home.x, w.home.y, w.home.z)
     remember(ref, STILL)
   end
   if state == "sleep" then
     if l.state == "asleep" then return end
-    if l.state == "in_bed" then -- on the pillow: a step towards the foot turns them the right way (an NPC cannot be told where to look)
-      tnx.npcs.move_to(id, w.bed.x, w.bed.y + 0.6, w.bed.z, 0.6)
-      l.state = "turning"
-      return
-    end
-    if l.state == "turning" then
+    if l.state == "in_bed" then
       tnx.mobs.play_clip(n.uid, "lie", { loop = true })
       l.state = "asleep"
       return
     end
     if l.state == "home" and (far2(n, w.home) < 2.6 or l.tries > 20) then -- at the bed, or lost on the way for 40 seconds
-      local h = HEAD[w.dir] or HEAD.n
-      tnx.entities.teleport(ref, w.bed.x + h[1], w.bed.y + 0.6, w.bed.z + h[2])
+      local h = HEAD[dir]
+      tnx.entities.teleport(ref, w.bed.x + h[1] * SHIFT, w.bed.y + 0.6, w.bed.z + h[2] * SHIFT)
+      tnx.npcs.set_yaw(id, math.atan(h[1], h[2])) -- the figure lies with its head behind it
       remember(ref, STILL, true)
       remember(ref, GO)
       l.state = "in_bed"

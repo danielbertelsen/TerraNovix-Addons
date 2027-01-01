@@ -474,6 +474,39 @@
       "color": "#8a4a2a"
     },
     {
+      "id": "nordic_farming:dried_fish",
+      "category": "food",
+      "texture": "nordic_farming:dried_fish",
+      "stack": 64,
+      "food": 5,
+      "color": "#c8b48a"
+    },
+    {
+      "id": "nordic_farming:dried_meat",
+      "category": "food",
+      "texture": "nordic_farming:dried_meat",
+      "stack": 64,
+      "food": 7,
+      "color": "#7a2e22"
+    },
+    {
+      "id": "nordic_farming:dried_apple",
+      "category": "food",
+      "texture": "nordic_farming:dried_apple",
+      "stack": 64,
+      "food": 3,
+      "color": "#c8a050"
+    },
+    {
+      "id": "nordic_farming:mead",
+      "category": "food",
+      "texture": "nordic_farming:mead",
+      "stack": 16,
+      "food": 2,
+      "color": "#d89a28",
+      "leftover": "nordic_farming:bowl"
+    },
+    {
       "id": "nordic_farming:linen_thread",
       "category": "nordic_farming:farming",
       "texture": "nordic_farming:linen_thread",

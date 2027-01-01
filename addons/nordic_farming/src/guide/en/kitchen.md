@@ -32,3 +32,16 @@ Flour becomes dough by hand, and the dough is baked in a furnace.
 ## Cakes and linen
 - **Cakes:** make batter from 2 wheat flour and a filling (apples and honey, berries and egg, or carrot and egg), and bake it in the furnace.
 - The **loom** weaves 3 linen thread into linen cloth.
+
+## Drying and mead
+- The **drying rack** dries raw fish, raw meat and apples. Dried food is easy to carry. It stops while it rains on it.
+- The **mead barrel** turns 2 honey and a wooden bowl into mead in 5 minutes.
+
+{recipe nordic_farming:drying_rack}
+{recipe nordic_farming:mead_barrel}
+
+## Lasting meals
+Porridge, stews and soups give an effect for a few minutes. Only one meal works at a time. Mead comes on top.
+
+- Oat porridge: faster digging. Vegetable stew: more health. Fish soup: slow healing.
+- Cabbage soup: faster walking. Pea soup: higher jumps. Mead: harder hits.

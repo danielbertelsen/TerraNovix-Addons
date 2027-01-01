@@ -35,5 +35,11 @@
   "nordic_farming.swarm_found": "You found a bee swarm! Put it in a beehive.",
   "nordic_farming.machine.any_plant": "Seeds, crops, apples, berries and leaves all work.",
   "nordic_farming.harvester.hint": "Harvests ripe crops within 4 blocks and sows them again. Pipes can take the harvest out.",
-  "nordic_farming.harvester.store": "Harvest"
+  "nordic_farming.harvester.store": "Harvest",
+  "nordic_farming.meal.porridge": "Porridge in your belly: you dig faster for 5 minutes.",
+  "nordic_farming.meal.stew": "A hearty stew: more health for 8 minutes.",
+  "nordic_farming.meal.fish_soup": "Warm fish soup: you slowly regain health for 3 minutes.",
+  "nordic_farming.meal.cabbage_soup": "Cabbage soup: you walk a little faster for 5 minutes.",
+  "nordic_farming.meal.pea_soup": "Pea soup: you jump higher for 5 minutes.",
+  "nordic_farming.meal.mead": "Mead warms your courage: you hit harder for 3 minutes."
 }

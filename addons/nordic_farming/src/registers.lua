@@ -10,7 +10,7 @@ tnx.register_extension_point({ id = CROP, description = "A crop: the item that i
   fields = { seed = "string", plant = "string", ripe = "string" } })
 
 for _, f in ipairs(data.food) do
-  tnx.extend(FOOD, f.id, { item = f.id, food = f.food, leftover = f.leftover })
+  if not f.drink then tnx.extend(FOOD, f.id, { item = f.id, food = f.food, leftover = f.leftover }) end
 end
 for _, c in ipairs(data.crops) do
   local id = "nordic_farming:" .. c.id

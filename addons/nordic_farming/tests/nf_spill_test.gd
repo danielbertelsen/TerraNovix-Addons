@@ -162,7 +162,7 @@ func _start() -> void:
 		return _machine(hive).get("state") == "working" and not player.inventory.slots.any(func(s) -> bool: return s != null and s.id == P + "bee_swarm"), 6.0))
 	await _wait(2.0)
 	await _shot("6_bikube")
-	for extra in [["composter", "station", 12], ["loom", "station", 15], ["harvester", "harvester", 18]]:
+	for extra in [["composter", "station", 12], ["loom", "station", 15], ["harvester", "harvester", 18], ["drying_rack", "station", 21], ["mead_barrel", "station", 24]]:
 		var cell := Vector3i(extra[2], Y, 0)
 		_put(P + extra[0], cell)
 		await _wait(1.0)
@@ -171,6 +171,22 @@ func _start() -> void:
 		await _shot("8_" + extra[0])
 	_window().close_all()
 	player.ui_open = false
+	# Punkt 806: et måltid gir en virkning (gryta gir mer helse), gjennom det ekte spisesteget. Serveren eier helsa.
+	var vitals = main._host.game.vitals_net
+	var lives: Array = vitals.lives.values()
+	for life in lives:
+		life["v"].creative = false
+		life["v"].hunger = 5.0
+	player.inventory.slots[0] = null
+	player.inventory.add(P + "vegetable_stew", 1)
+	player.selected = 0
+	await _wait(3.0)
+	var creative: bool = player.creative
+	player.creative = false
+	player.vitals.hunger = 5.0
+	check("gryta blir spist", player._eat_held())
+	check("gryta gir mer helse", await _until(func() -> bool: return lives[0]["v"].max_health > 21.0, 5.0))
+	player.creative = creative
 	# Veksten (crops.json) går i motoren: hopp fram i tid, som når en natt soves bort, til rekka er moden.
 	for x in 5:
 		_put("base:farmland", Vector3i(x, Y, -6))

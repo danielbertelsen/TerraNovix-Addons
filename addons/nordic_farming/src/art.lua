@@ -102,6 +102,34 @@ function draw.loom(s, percent, on)
   s.rect(176, 128, 148, 10, "#8a6230")
 end
 
+function draw.drying_rack(s, percent, on)
+  s.rect(166, 14, 8, 128, "#a8784a", "#5a3a20")
+  s.rect(326, 14, 8, 128, "#a8784a", "#5a3a20")
+  s.rect(160, 20, 180, 10, "#8a6230")
+  -- det som henger, krymper og mørkner mens det tørker
+  local t = on and percent / 100 or 0
+  local col = string.format("#%02x%02x%02x", math.floor(176 - 40 * t), math.floor(170 - 78 * t), math.floor(160 - 100 * t))
+  local w = 10 - 4 * t
+  for i = 0, 4 do
+    local x = 192 + i * 29
+    s.line({ x, 30, x, 42 }, "#d8d0b0", 1)
+    s.poly({ x - w / 2, 42, x + w / 2, 42, x + w, 66, x + w / 2, 104, x, 110, x - w / 2, 104, x - w, 66 }, col)
+  end
+  if on then for i = 0, 3 do s.line({ 120 + (percent * 3 + i * 17) % 40, 40 + i * 24, 150 + (percent * 3 + i * 17) % 40, 40 + i * 24 }, "#dfe8f060", 2) end end
+end
+
+function draw.mead_barrel(s, percent, on)
+  s.poly({ 198, 24, 302, 24, 322, 70, 302, 132, 198, 132, 178, 70 }, "#8a5a30", "#3e2a1a")
+  for _, y in ipairs({ 40, 104 }) do s.rect(188, y, 124, 7, "#4c4c52") end
+  s.circle(250, 78, 10, "#3a2612", "#dcb468")
+  if on then
+    for i = 0, 5 do
+      local up = (percent * 3 + i * 9) % 40
+      s.circle(220 + i * 12, 24 - up * 0.5, 2 + up / 14, "#f0d89080")
+    end
+  end
+end
+
 -- Framdriften som en stolpe nederst.
 function M.draw(name, percent, on)
   local s = sheet("art", W, H + 14)

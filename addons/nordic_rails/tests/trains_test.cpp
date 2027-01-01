@@ -42,8 +42,10 @@ struct Game {
 		pkg.mods[0].folder = "nordic_rails";
 		ModFiles oil; // only its name: the fuel box takes its jerry cans when it is there
 		oil.folder = "nordic_oil";
-		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":1,"main":"main.lua"})" });
-		oil.files.push_back({ "main.lua", "" });
+		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":"1.206","main":"main.lua","permissions":["entities.edit"]})" });
+		oil.files.push_back({ "main.lua", R"(tnx.on("command", function(e) -- land that belongs to player 2
+			if e.name == "area" then tnx.areas.create("player:2", { from = { x = e.x, y = 0, z = -20 }, to = { x = e.x + 20, y = 40, z = 20 }, protect = { "break" } }) end
+		end))" });
 		pkg.mods.push_back(oil);
 		if (logistics) {
 			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
@@ -1425,6 +1427,22 @@ static void test_bore_stops(const char *src) {
 	t.clean("stops");
 }
 
+// The land of another player: it stops at the border, and not one block inside is touched.
+static void test_bore_area(const char *src) {
+	BoreGame t(src);
+	if (!t.bore) return;
+	ModValue e = xyz(20, 0, 0);
+	e.set("name", ModValue::string("area")), t.mm.dispatch("command", e);
+	t.choose("speed", "s3");
+	t.press_button("start");
+	for (int i = 0; i < 100 && !has(t.said, "nordic_rails.bore.protected"); i++) t.run(0.5);
+	std::printf("bore area: x %.1f%s", t.x(), all(t.said).c_str());
+	CHECK(has(t.said, "nordic_rails.bore.protected") && t.speed(t.bore) == 0 && t.x() > 8 && t.x() + 5.5 < 20);
+	for (int z = -2; z <= 2; z++) for (int y = 11; y <= 17; y++) CHECK_MSG(t.at(20, y, z) == "base:stone", t.at(20, y, z));
+	CHECK(t.at(18, 13, 0) == "base:air");
+	t.clean("area");
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	// Part 1 to 6 can run at the same time (kjor_tester.sh); without a number everything runs.
@@ -1435,6 +1453,6 @@ int main(int argc, char **argv) {
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src), test_tunnel(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	if (!part || part == 5) test_turn(src), test_both(src);
-	if (!part || part == 6) test_bore(src), test_bore_needs(src), test_bore_stops(src);
+	if (!part || part == 6) test_bore(src), test_bore_needs(src), test_bore_stops(src), test_bore_area(src);
 	return failures ? 1 : 0;
 }

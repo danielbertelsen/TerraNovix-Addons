@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.9.3 (punkt 924)
+- Folk som snakker til deg, stopper og ser på deg i 20 sekunder, så du rekker å lese. Ikke under røverangrep.
+
 ## 0.9.2 (punkt 902 og 903)
 - De som sover ligger samme vei som senga, med hodet på puta, også i senger som vender øst og vest eller som du har snudd.
 - Er senga borte, legger de seg ikke på gulvet eller gresset: de holder seg hjemme om natta til senga er tilbake.

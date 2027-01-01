@@ -1668,7 +1668,7 @@
       "hardness": 2,
       "tool": "axe",
       "door": {
-        "thickness": 0.125,
+        "gate": true,
         "height": 1
       },
       "material_variants": {

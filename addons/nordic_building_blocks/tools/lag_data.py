@@ -46,10 +46,32 @@ def blk(id_, en, nb, **kw):
     return d
 
 
+GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+
+
+def grid(d):
+    """Benkoppskrifter legges i rutenettet (punkt 889): fritt i rutene, eller i mønsteret fra rutenett.json ([ganger, rader],
+    bokstavene følger ingrediensene) når to oppskrifter ellers ville brukt de samme rutene."""
+    if d.get("type") != "process":
+        return d
+    scale, pat = GRID.get(d["id"], (1, None))
+    out = {}
+    for k, v in d.items():
+        if k == "type":
+            v = "shaped" if pat else "shapeless"
+        if k == "ingredients" and pat:
+            out["pattern"], out["key"] = pat, {chr(65 + i): e["item"] for i, e in enumerate(v)}
+        elif k == "result":
+            out[k] = dict(v, count=v.get("count", 1) * scale)
+        elif k != "time":
+            out[k] = v
+    return out
+
+
 def rcp(id_, **kw):
     d = {"id": M + id_, "_gen": 1}
     d.update(kw)
-    recipes.append(d)
+    recipes.append(grid(d))
 
 
 WB = "base:workbench"
@@ -263,7 +285,7 @@ for did, den, dnb, col in DYES:
         "concrete": ([S("base:sand", 4), S("base:gravel", 4), S(D)], 8),
     }
     for kid, (ing, n) in base.items():
-        dye_recipes.append({"id": f"{M}dye_{kid}_{did}", "type": "process", "station": WB, "ingredients": ing, "result": S(f"{M}{kid}_{did}", n)})
+        dye_recipes.append(grid({"id": f"{M}dye_{kid}_{did}", "type": "process", "station": WB, "ingredients": ing, "result": S(f"{M}{kid}_{did}", n)}))
 # utgangspunkt uten fargestoff: ull fra ullgjenstanden, glass av base:glass, terrakotta av leire, teppe av ull
 rcp("wool_white", type="process", station=WB, ingredients=[S("base:wool", 4)], result=S(M + "wool_white", 4))
 rcp("carpet_white", type="process", station=WB, ingredients=[S(M + "wool_white", 2)], result=S(M + "carpet_white", 3))
@@ -344,7 +366,6 @@ for sid in ("polished_stone", "polished_granite", "polished_slate", "polished_ba
     src = {"polished_stone": "base:stone", "polished_granite": "base:granite", "polished_slate": "base:slate", "polished_basalt": "base:basalt",
            "granite_bricks": "base:granite", "basalt_bricks": "base:basalt", "cut_sandstone": "base:sandstone", "slate_tiles": "base:slate"}[sid]
     rcp("cut_" + sid, type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S(src)], result=S(M + sid))
-rcp("cut_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S(M + "bricks"))
 rcp("cut_stone_bricks", type="process", station=WB, needs=["stonecutting"], time=1, ingredients=[S("base:stone")], result=S("base:stone_bricks"))
 
 # ------------------------------------------------------------------ 792: senger, bannere og lykter

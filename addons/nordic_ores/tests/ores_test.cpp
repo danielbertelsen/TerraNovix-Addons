@@ -158,7 +158,8 @@ int main(int argc, char **argv) {
 			const std::string type = r.find("type") ? r.find("type")->as_string() : "";
 			std::vector<std::string> parts;
 			if (const ModValue *in = r.find("ingredients"); in && type == "shapeless")
-				for (const ModValue &x : in->items()) parts.push_back(x.as_string());
+				for (const ModValue &x : in->items()) // "id" or { item, count }
+					parts.push_back(x.find("item") ? x.find("item")->as_string() + "*" + std::to_string(x.find("count") ? int(x.find("count")->as_number()) : 1) : x.as_string());
 			if (parts.empty()) continue;
 			std::sort(parts.begin(), parts.end());
 			std::string key;

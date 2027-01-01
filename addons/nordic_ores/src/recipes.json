@@ -333,18 +333,16 @@
     },
     {
       "id": "nordic_ores:hand_crank",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        },
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "BA",
+        " A"
       ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_ores:hand_crank",
         "count": 1
@@ -352,18 +350,16 @@
     },
     {
       "id": "nordic_ores:prospectors_hammer",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 2
-        },
-        {
-          "item": "base:stick",
-          "count": 1
-        }
+      "pattern": [
+        "AA",
+        " B"
       ],
+      "key": {
+        "A": "base:iron_ingot",
+        "B": "base:stick"
+      },
       "result": {
         "item": "nordic_ores:prospectors_hammer",
         "count": 1
@@ -371,7 +367,7 @@
     },
     {
       "id": "nordic_ores:ore_detector",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -394,7 +390,7 @@
     },
     {
       "id": "nordic_ores:geological_scanner",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -417,7 +413,7 @@
     },
     {
       "id": "nordic_ores:item_input_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -436,7 +432,7 @@
     },
     {
       "id": "nordic_ores:item_output_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -455,7 +451,7 @@
     },
     {
       "id": "nordic_ores:stone_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -474,7 +470,7 @@
     },
     {
       "id": "nordic_ores:pack_iron",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -489,7 +485,7 @@
     },
     {
       "id": "nordic_ores:pack_iron_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:iron_block"
@@ -502,7 +498,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_iron",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -517,7 +513,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_iron_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_iron_block"
@@ -530,7 +526,7 @@
     },
     {
       "id": "nordic_ores:pack_copper",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -545,7 +541,7 @@
     },
     {
       "id": "nordic_ores:pack_copper_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:copper_block"
@@ -558,7 +554,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_copper",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -573,7 +569,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_copper_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_copper_block"
@@ -586,7 +582,7 @@
     },
     {
       "id": "nordic_ores:pack_gold",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -601,7 +597,7 @@
     },
     {
       "id": "nordic_ores:pack_gold_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:gold_block"
@@ -614,7 +610,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_gold",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -629,7 +625,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_gold_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_gold_block"
@@ -642,7 +638,7 @@
     },
     {
       "id": "nordic_ores:pack_tin",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -657,7 +653,7 @@
     },
     {
       "id": "nordic_ores:pack_tin_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:tin_block"
@@ -670,7 +666,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_tin",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -685,7 +681,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_tin_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_tin_block"
@@ -698,7 +694,7 @@
     },
     {
       "id": "nordic_ores:pack_zinc",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -713,7 +709,7 @@
     },
     {
       "id": "nordic_ores:pack_zinc_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:zinc_block"
@@ -726,7 +722,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_zinc",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -741,7 +737,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_zinc_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_zinc_block"
@@ -754,7 +750,7 @@
     },
     {
       "id": "nordic_ores:pack_lead",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -769,7 +765,7 @@
     },
     {
       "id": "nordic_ores:pack_lead_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:lead_block"
@@ -782,7 +778,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_lead",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -797,7 +793,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_lead_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_lead_block"
@@ -810,7 +806,7 @@
     },
     {
       "id": "nordic_ores:pack_silver",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -825,7 +821,7 @@
     },
     {
       "id": "nordic_ores:pack_silver_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:silver_block"
@@ -838,7 +834,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_silver",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -853,7 +849,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_silver_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_silver_block"
@@ -866,7 +862,7 @@
     },
     {
       "id": "nordic_ores:pack_aluminium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -881,7 +877,7 @@
     },
     {
       "id": "nordic_ores:pack_aluminium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:aluminium_block"
@@ -894,7 +890,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_aluminium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -909,7 +905,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_aluminium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_aluminium_block"
@@ -922,7 +918,7 @@
     },
     {
       "id": "nordic_ores:pack_nickel",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -937,7 +933,7 @@
     },
     {
       "id": "nordic_ores:pack_nickel_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:nickel_block"
@@ -950,7 +946,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_nickel",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -965,7 +961,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_nickel_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_nickel_block"
@@ -978,7 +974,7 @@
     },
     {
       "id": "nordic_ores:pack_titanium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -993,7 +989,7 @@
     },
     {
       "id": "nordic_ores:pack_titanium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:titanium_block"
@@ -1006,7 +1002,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_titanium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1021,7 +1017,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_titanium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_titanium_block"
@@ -1034,7 +1030,7 @@
     },
     {
       "id": "nordic_ores:pack_tungsten",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1049,7 +1045,7 @@
     },
     {
       "id": "nordic_ores:pack_tungsten_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:tungsten_block"
@@ -1062,7 +1058,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_tungsten",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1077,7 +1073,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_tungsten_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_tungsten_block"
@@ -1090,7 +1086,7 @@
     },
     {
       "id": "nordic_ores:pack_uranium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1105,7 +1101,7 @@
     },
     {
       "id": "nordic_ores:pack_uranium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:uranium_block"
@@ -1118,7 +1114,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_uranium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1133,7 +1129,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_uranium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_uranium_block"
@@ -1146,7 +1142,7 @@
     },
     {
       "id": "nordic_ores:pack_lithium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1161,7 +1157,7 @@
     },
     {
       "id": "nordic_ores:pack_lithium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:lithium_block"
@@ -1174,7 +1170,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_lithium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1189,7 +1185,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_lithium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_lithium_block"
@@ -1202,7 +1198,7 @@
     },
     {
       "id": "nordic_ores:pack_cobalt",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1217,7 +1213,7 @@
     },
     {
       "id": "nordic_ores:pack_cobalt_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:cobalt_block"
@@ -1230,7 +1226,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_cobalt",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1245,7 +1241,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_cobalt_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_cobalt_block"
@@ -1258,7 +1254,7 @@
     },
     {
       "id": "nordic_ores:pack_platinum",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1273,7 +1269,7 @@
     },
     {
       "id": "nordic_ores:pack_platinum_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:platinum_block"
@@ -1286,7 +1282,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_platinum",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1301,7 +1297,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_platinum_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_platinum_block"
@@ -1314,7 +1310,7 @@
     },
     {
       "id": "nordic_ores:pack_chromium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1329,7 +1325,7 @@
     },
     {
       "id": "nordic_ores:pack_chromium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:chromium_block"
@@ -1342,7 +1338,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_chromium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1357,7 +1353,7 @@
     },
     {
       "id": "nordic_ores:pack_raw_chromium_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:raw_chromium_block"
@@ -1370,7 +1366,7 @@
     },
     {
       "id": "nordic_ores:unpack_copper_block_exposed",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:copper_block_exposed"
@@ -1383,7 +1379,7 @@
     },
     {
       "id": "nordic_ores:unpack_copper_block_weathered",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:copper_block_weathered"
@@ -1396,7 +1392,7 @@
     },
     {
       "id": "nordic_ores:unpack_copper_block_oxidized",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:copper_block_oxidized"
@@ -1409,7 +1405,7 @@
     },
     {
       "id": "nordic_ores:pack_coal",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1424,7 +1420,7 @@
     },
     {
       "id": "nordic_ores:pack_coal_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:coal_block"
@@ -1437,7 +1433,7 @@
     },
     {
       "id": "nordic_ores:pack_sulfur",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1452,7 +1448,7 @@
     },
     {
       "id": "nordic_ores:pack_sulfur_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:sulfur_block"
@@ -1465,7 +1461,7 @@
     },
     {
       "id": "nordic_ores:pack_salt",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1480,7 +1476,7 @@
     },
     {
       "id": "nordic_ores:pack_salt_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:salt_block"
@@ -1493,7 +1489,7 @@
     },
     {
       "id": "nordic_ores:pack_quartz",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1508,7 +1504,7 @@
     },
     {
       "id": "nordic_ores:pack_quartz_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:quartz_block"
@@ -1521,7 +1517,7 @@
     },
     {
       "id": "nordic_ores:pack_graphite",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1536,7 +1532,7 @@
     },
     {
       "id": "nordic_ores:pack_graphite_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:graphite_block"
@@ -1549,7 +1545,7 @@
     },
     {
       "id": "nordic_ores:pack_limestone",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1564,7 +1560,7 @@
     },
     {
       "id": "nordic_ores:pack_limestone_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:limestone_block"
@@ -1577,7 +1573,7 @@
     },
     {
       "id": "nordic_ores:pack_phosphate",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1592,7 +1588,7 @@
     },
     {
       "id": "nordic_ores:pack_phosphate_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:phosphate_block"
@@ -1605,7 +1601,7 @@
     },
     {
       "id": "nordic_ores:pack_potash",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1620,7 +1616,7 @@
     },
     {
       "id": "nordic_ores:pack_potash_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:potash_block"
@@ -1633,7 +1629,7 @@
     },
     {
       "id": "nordic_ores:pack_fluorite",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1648,7 +1644,7 @@
     },
     {
       "id": "nordic_ores:pack_fluorite_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:fluorite_block"
@@ -1661,7 +1657,7 @@
     },
     {
       "id": "nordic_ores:pack_diamond",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1676,7 +1672,7 @@
     },
     {
       "id": "nordic_ores:pack_diamond_unpack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "nordic_ores:diamond_block"
@@ -1689,7 +1685,7 @@
     },
     {
       "id": "nordic_ores:quartz_bricks",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1941,13 +1937,157 @@
         "count": 1
       }
     },
-    {"id": "nordic_ores:craft_metal_faucet", "type": "shapeless", "ingredients": ["base:iron_ingot", "base:iron_ingot", "base:stone"], "result": {"item": "nordic_ores:metal_faucet", "count": 1}},
-    {"id": "nordic_ores:craft_ingot_mould_basin", "type": "shapeless", "ingredients": ["base:stone", "base:stone", "base:stone", "base:clay", "base:clay"], "result": {"item": "nordic_ores:ingot_mould_basin", "count": 1}},
-    {"id": "nordic_ores:drill_controller_1", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:machine_frame", "count": 1}, {"item": "base:iron_ingot", "count": 4}, {"item": "base:copper_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_controller_1", "count": 1}},
-    {"id": "nordic_ores:drill_controller_2", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:drill_controller_1", "count": 1}, {"item": "nordic_ores:nickel_ingot", "count": 4}, {"item": "base:gold_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_controller_2", "count": 1}},
-    {"id": "nordic_ores:drill_controller_3", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:drill_controller_2", "count": 1}, {"item": "nordic_ores:titanium_ingot", "count": 4}, {"item": "nordic_ores:cobalt_ingot", "count": 4}], "result": {"item": "nordic_ores:drill_controller_3", "count": 1}},
-    {"id": "nordic_ores:drill_head_1", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 6}], "result": {"item": "nordic_ores:drill_head_1", "count": 1}},
-    {"id": "nordic_ores:drill_head_2", "type": "process", "station": "base:workbench", "ingredients": [{"item": "base:iron_ingot", "count": 2}, {"item": "nordic_ores:chromium_ingot", "count": 2}], "result": {"item": "nordic_ores:drill_head_2", "count": 1}},
-    {"id": "nordic_ores:drill_head_3", "type": "process", "station": "base:workbench", "ingredients": [{"item": "nordic_ores:tungsten_ingot", "count": 2}, {"item": "base:diamond", "count": 1}], "result": {"item": "nordic_ores:drill_head_3", "count": 1}}
+    {
+      "id": "nordic_ores:craft_metal_faucet",
+      "type": "shapeless",
+      "ingredients": [
+        "base:iron_ingot",
+        "base:iron_ingot",
+        "base:stone"
+      ],
+      "result": {
+        "item": "nordic_ores:metal_faucet",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:craft_ingot_mould_basin",
+      "type": "shapeless",
+      "ingredients": [
+        "base:stone",
+        "base:stone",
+        "base:stone",
+        "base:clay",
+        "base:clay"
+      ],
+      "result": {
+        "item": "nordic_ores:ingot_mould_basin",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_controller_1",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:machine_frame",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 4
+        },
+        {
+          "item": "base:copper_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:drill_controller_1",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_controller_2",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:drill_controller_1",
+          "count": 1
+        },
+        {
+          "item": "nordic_ores:nickel_ingot",
+          "count": 4
+        },
+        {
+          "item": "base:gold_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:drill_controller_2",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_controller_3",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:drill_controller_2",
+          "count": 1
+        },
+        {
+          "item": "nordic_ores:titanium_ingot",
+          "count": 4
+        },
+        {
+          "item": "nordic_ores:cobalt_ingot",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:drill_controller_3",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_head_1",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AAA",
+        "A A",
+        " A "
+      ],
+      "key": {
+        "A": "base:iron_ingot"
+      },
+      "result": {
+        "item": "nordic_ores:drill_head_1",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_head_2",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "nordic_ores:chromium_ingot",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:drill_head_2",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_ores:drill_head_3",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ores:tungsten_ingot",
+          "count": 2
+        },
+        {
+          "item": "base:diamond",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ores:drill_head_3",
+        "count": 1
+      }
+    }
   ]
 }

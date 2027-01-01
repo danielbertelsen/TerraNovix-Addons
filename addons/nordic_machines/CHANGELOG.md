@@ -1,5 +1,9 @@
 # Endringer i Nordic Machines base
 
+## 0.5.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Middels og stor motor, mikrobrikke, prosessor og gullspoleblokk koster litt mindre, så de får plass i ni ruter. Stor motor bygges av en middels.
+
 ## 0.4.0 (punkt 864, krever core med `pollution_kinds`)
 - **Skorstein, skorsteinsfilter og sot** er flyttet hit fra Nordic Environment, som er borte. De virker nå på alle maskiner som slipper ut noe, uansett addon. Filteret begynner å virke innen 10 sekunder etter at det er satt opp.
 - Tester: `tests/chimney_test.cpp` og `tests/kjor_godot_test.sh`.

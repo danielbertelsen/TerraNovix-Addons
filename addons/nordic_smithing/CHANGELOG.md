@@ -1,5 +1,9 @@
 # Nordic Smithing: endringer
 
+## 0.22.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Presseambolt: 5 jern.
+
 ## 0.21.0 (punkt 864, krever core med `pollution_kinds`)
 - Smelteverket slipper ut røyk og sur gass, mest når det smelter kobber-, sink- og blymalm. Samme mengder som før; tallene står nå i oppskriftene her og ikke i Nordic Environment.
 

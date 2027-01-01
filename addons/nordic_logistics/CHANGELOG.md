@@ -1,5 +1,10 @@
 # Nordic Logistics: endringer
 
+## 0.13.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Skuffer: 7 og 6 planker. Tønne: 4 stokker og 2 jernplater.
+- Uten Nordic Ores lages titankista og titanoppgraderingen med diamanter i stedet for titanplater.
+
 ## 0.12.0 (punkt 877)
 - **Styringsluker** fra Nordic Circuits i veggen på den store tanken og det store lageret. Tanken melder hvor full den er, hvor mye og hvilken væske. Lageret melder hvor mye som ligger der, også per vare.
 

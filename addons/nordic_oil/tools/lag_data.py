@@ -216,6 +216,11 @@ for iid, (nb, en, color, parts, count, extra) in ITEMS.items():
 
 dump("blocks.json", {"blocks": blocks})
 dump("items.json", {"items": items})
+# Rutenettet (punkt 889): tools/rutenett.json har det som skiller seg fra tabellen over (type, mønster, antall). null fjerner et felt.
+GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+for _r in recipes:
+    _r.update(GRID.get(_r["id"], {}))
+    for _k in [k for k in _r if _r[k] is None]: del _r[_k]
 dump("recipes.json", {"recipes": recipes})
 # rubber and plastic go into the parts of Nordic Machines
 dump("tags.json", {"tags": {M + "rubber": [P + "rubber"], M + "plastic": [P + "plastic"]}})

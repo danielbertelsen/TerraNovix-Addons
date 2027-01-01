@@ -1,5 +1,9 @@
 # Nordic Bifrost: endringer
 
+## 0.2.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Uten Nordic Ores: noen deler koster litt mindre, så de får plass i ni ruter.
+
 ## 0.1.0 (punkt 876, krever `multiblock_variants` i core)
 - **Datahallen:** en lukket boks av hallpaneler, gulv, lamper og glass, fra 1 til 16 blokker hver vei og 6 høy, med gangvei av stripeforheng. Inni står **diskskap** og **regneskap** i rader, som du vil.
 - **Lager:** disker i fire nivåer (4k, 16k, 64k og 256k ting), fire i hvert skap og 64 slag per skap. Et skap med ting i kan ikke brytes.

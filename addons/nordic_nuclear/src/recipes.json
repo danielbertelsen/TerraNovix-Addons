@@ -2,7 +2,7 @@
   "recipes": [
     {
       "id": "nordic_nuclear:reactor_control",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -29,7 +29,7 @@
     },
     {
       "id": "nordic_nuclear:water_reactor_control",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -56,7 +56,7 @@
     },
     {
       "id": "nordic_nuclear:reactor_wall",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -79,7 +79,7 @@
     },
     {
       "id": "nordic_nuclear:reactor_glass",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -98,7 +98,7 @@
     },
     {
       "id": "nordic_nuclear:steam_port",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -121,7 +121,7 @@
     },
     {
       "id": "nordic_nuclear:water_port",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -144,7 +144,7 @@
     },
     {
       "id": "nordic_nuclear:hot_port",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -167,7 +167,7 @@
     },
     {
       "id": "nordic_nuclear:return_port",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -194,7 +194,7 @@
     },
     {
       "id": "nordic_nuclear:fuel_port",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -217,7 +217,7 @@
     },
     {
       "id": "nordic_nuclear:coolant_pump",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -240,7 +240,7 @@
     },
     {
       "id": "nordic_nuclear:scram_button",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -259,7 +259,7 @@
     },
     {
       "id": "nordic_nuclear:relief_valve",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -282,7 +282,7 @@
     },
     {
       "id": "nordic_nuclear:gauge",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -305,7 +305,7 @@
     },
     {
       "id": "nordic_nuclear:fuel_column",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -324,7 +324,7 @@
     },
     {
       "id": "nordic_nuclear:graphite_moderator",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -339,7 +339,7 @@
     },
     {
       "id": "nordic_nuclear:control_rod",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -362,7 +362,7 @@
     },
     {
       "id": "nordic_nuclear:water_channel",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -377,7 +377,7 @@
     },
     {
       "id": "nordic_nuclear:steam_generator",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -400,7 +400,7 @@
     },
     {
       "id": "nordic_nuclear:tube_bundle",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -419,7 +419,7 @@
     },
     {
       "id": "nordic_nuclear:centrifuge",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -446,7 +446,7 @@
     },
     {
       "id": "nordic_nuclear:fuel_rack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -469,20 +469,24 @@
     },
     {
       "id": "nordic_nuclear:waste_cask",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
+          "item": "nordic_ores:lead_block",
+          "count": 1
+        },
+        {
           "item": "nordic_ores:lead_ingot",
-          "count": 12
+          "count": 3
         },
         {
           "item": "nordic_machines:plate_steel",
-          "count": 4
+          "count": 3
         },
         {
           "item": "#base:building_stone",
-          "count": 4
+          "count": 2
         }
       ],
       "result": {
@@ -492,7 +496,7 @@
     },
     {
       "id": "nordic_nuclear:fuel_rod",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -511,7 +515,7 @@
     },
     {
       "id": "nordic_nuclear:enriched_fuel_rod",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -530,7 +534,7 @@
     },
     {
       "id": "nordic_nuclear:geiger_counter",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -553,16 +557,16 @@
     },
     {
       "id": "nordic_nuclear:lead_case",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
           "item": "nordic_ores:lead_ingot",
-          "count": 8
+          "count": 7
         },
         {
           "item": "nordic_machines:bolts",
-          "count": 4
+          "count": 2
         }
       ],
       "result": {
@@ -572,7 +576,7 @@
     },
     {
       "id": "nordic_nuclear:iodine_tablets",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -591,7 +595,7 @@
     },
     {
       "id": "nordic_nuclear:suit_helmet",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -614,7 +618,7 @@
     },
     {
       "id": "nordic_nuclear:suit_jacket",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -633,7 +637,7 @@
     },
     {
       "id": "nordic_nuclear:suit_trousers",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -652,7 +656,7 @@
     },
     {
       "id": "nordic_nuclear:suit_boots",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {

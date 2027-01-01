@@ -1,5 +1,9 @@
 # Nordic Survival: endringer
 
+## 0.6.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Uten Nordic Biomes teller bær som urter, så urtete og bandasje kan lages.
+
 ## 0.5.1 (punkt 780)
 - Lyd: bålet og ildstedet spraker, det gulper når du drikker, og bandasjen høres.
 

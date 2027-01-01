@@ -4,7 +4,7 @@
   "name": "Nordic Power",
   "version": "0.13.0",
   "description": "Water wheels, windmills, a large wind turbine, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
-  "api": "1.285",
+  "api": "1.287",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [

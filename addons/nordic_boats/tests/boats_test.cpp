@@ -1042,6 +1042,30 @@ static void canal(const std::string &src, int half) {
 	w.done("kanal");
 }
 
+// Punkt 825: skrått inn i kanalveggen glir båten langs veggen i stedet for å bli stående.
+static void skew_canal(const std::string &src, double degrees) {
+	Game w(src);
+	const double yaw = -1.5708 - degrees / 57.2958; // eastwards, turned towards the wall
+	const int f = w.launch("rowboat", -50, yaw);
+	if (!f) return;
+	const int mid = int(std::floor(w.g(f).pose.z));
+	for (int x = -70; x <= 70; x++)
+		for (int z = -40; z <= 40; z++)
+			if (std::abs(z - mid) > 3)
+				for (int y = 6; y <= 10; y++) w.access->set_block({ x, y, z, 0 }, "base:stone");
+	w.click(f, 1, 1, 0), w.click(f, 2, 1, 1);
+	w.aboard = f;
+	w.keys(1, 0);
+	for (int i = 0; i < 8; i++) {
+		w.run(2);
+		const auto &p = w.g(f).pose;
+		std::printf("  %2d s: x %.2f z %.2f yaw %.1f fart %.2f\n", (i + 1) * 2, p.x, p.z, p.yaw, w.speed(f));
+	}
+	std::printf("skrå kanal %.0f grader: fart %.2f etter 16 s\n", degrees, w.speed(f));
+	CHECK(w.speed(f) > 0.5); // it slides on along the wall, slower the more it points into it
+	w.done("skrå kanal");
+}
+
 static void tow_route(const std::string &src, bool river) {
 	Game w(src);
 	if (river)
@@ -1089,6 +1113,7 @@ int main(int argc, char **argv) {
 	if (part == 14 || !part) canal(src, 4);
 	if (part == 15 || !part) tow_route(src, false);
 	if (part == 16 || !part) tow_route(src, true);
+	if (part == 17 || !part) skew_canal(src, 18), skew_canal(src, -33);
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

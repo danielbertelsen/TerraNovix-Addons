@@ -80,6 +80,7 @@ function R.work(c, trade, dt)
   c.known, c.study[where] = c.known or {}, nil
   c.known[s.id] = true
   colony.save(c)
+  tnx.play_sound("nordic_colonies:learned", c.x, c.y + 2, c.z)
   tnx.players.message(c.owner, M .. "learned_" .. s.id)
 end
 

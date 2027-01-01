@@ -88,11 +88,19 @@ func _start() -> void:
 	check("høyreklikk lager et merke som kan få navn", await _until(func() -> bool: return _side("name") != null, 5.0))
 	await _until(func() -> bool: return false, 2.0)
 	await _shot("3_merke")
-	_side("all").button_pressed = true
+	main._host.game.world.get_mod_host().set_player_settings(1, { "nordic_maps": { "all_land": true } })
+	check("minikartet viser alt landet", await _until(func() -> bool: return not _hud()[M + "minimap"]["node"]._def["fog"], 5.0))
+	for i in 2: # kartet lukkes og åpnes igjen
+		root.push_input(key)
+		await _until(func() -> bool: return false, 1.0)
 	check("«vis alt» tar bort tåka", await _until(func() -> bool: return win.control_of("map") != null and win.control_of("map") != m and not win.control_of("map")._def["fog"], 5.0))
 	win.control_of("map")._radius = 900.0
 	await _until(func() -> bool: return false, 12.0)
 	await _shot("4_vis_alt")
+	m = win.control_of("map")
+	m._radius = 256.0
+	_click(m, m.to_screen(spot), MOUSE_BUTTON_LEFT) # velger merket i det nye vinduet
+	check("et klikk velger merket", await _until(func() -> bool: return _side("name") != null, 5.0))
 	win._sides["right"]["box"].find_children("*", "Button", true, false).filter(func(b) -> bool: return b.text in ["Teleporter hit", "Teleport here"])[0].pressed.emit()
 	check("teleport til merket", await _until(func() -> bool: return absf(main.player.global_position.x - spot.x) < 1.5, 10.0))
 	check("og kartet er lukket", await _until(func() -> bool: return not win.is_open(), 5.0))

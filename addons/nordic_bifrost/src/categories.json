@@ -1,0 +1,9 @@
+{
+  "categories": [
+    {
+      "id": "nordic_bifrost:bifrost",
+      "icon": "nordic_bifrost:disk_rack",
+      "order": 78
+    }
+  ]
+}

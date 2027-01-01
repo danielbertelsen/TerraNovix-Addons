@@ -76,6 +76,7 @@ function G.raid(c)
       local e = kinds[math.random(#kinds)]
       tnx.mobs.spawn(e.mob, at.x, at.y, at.z, { data = { raid = c.id } })
       n = n + 1
+      if n == 1 then tnx.play_sound("nordic_colonies:horn", at.x, at.y + 2, at.z) end
     end
   end
   if n > 0 then tnx.players.message(c.owner, M .. "raid", { count = n }) end

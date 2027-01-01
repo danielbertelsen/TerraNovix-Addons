@@ -1,0 +1,300 @@
+{
+  "blocks": [
+    {
+      "id": "nordic_bifrost:panel",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#d5dbe0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:panel"
+      }
+    },
+    {
+      "id": "nordic_bifrost:floor_tile",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#a3adb6",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:floor_tile"
+      }
+    },
+    {
+      "id": "nordic_bifrost:ceiling_lamp",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#f6fbff",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:ceiling_lamp"
+      },
+      "light": 15,
+      "light_temperature": 6200,
+      "light_strength": 1.875,
+      "emissive": 3
+    },
+    {
+      "id": "nordic_bifrost:hall_glass",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "glass",
+      "color": "#aad7eb",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:hall_glass"
+      },
+      "transparent": "blend"
+    },
+    {
+      "id": "nordic_bifrost:strip_curtain",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#bee1eb",
+      "shape": "model",
+      "model": "strip_curtain",
+      "rotates": true,
+      "collision": [],
+      "hit": [
+        [
+          0,
+          0,
+          0.42,
+          1,
+          1,
+          0.58
+        ]
+      ],
+      "textures": {
+        "all": "nordic_bifrost:strip_curtain"
+      }
+    },
+    {
+      "id": "nordic_bifrost:data_cable",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#1aa37c",
+      "shape": "boxes",
+      "connects": {
+        "sides": 6,
+        "to": [
+          "self",
+          "grid"
+        ],
+        "post": [
+          0.38,
+          0.38,
+          0.38,
+          0.62,
+          0.62,
+          0.62
+        ],
+        "arm": [
+          0.4,
+          0.4,
+          0.0,
+          0.6,
+          0.6,
+          0.5
+        ]
+      },
+      "textures": {
+        "all": "nordic_bifrost:data_cable"
+      }
+    },
+    {
+      "id": "nordic_bifrost:hall_controller",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#2c343d",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:hall_controller"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:power_inlet",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#454f59",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:power_inlet"
+      }
+    },
+    {
+      "id": "nordic_bifrost:power_inlet_hv",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#8a7a3a",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:power_inlet_hv"
+      }
+    },
+    {
+      "id": "nordic_bifrost:disk_rack",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#171c22",
+      "shape": "cube",
+      "rotates": true,
+      "light": 3,
+      "emissive": 1,
+      "textures": {
+        "front": "nordic_bifrost:disk_rack_front",
+        "all": "nordic_bifrost:rack_side"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:compute_rack",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#171c22",
+      "shape": "cube",
+      "rotates": true,
+      "light": 3,
+      "emissive": 1,
+      "textures": {
+        "front": "nordic_bifrost:compute_rack_front",
+        "all": "nordic_bifrost:rack_side"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:assembler",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#2c343d",
+      "shape": "cube",
+      "textures": {
+        "top": "nordic_bifrost:assembler_top",
+        "all": "nordic_bifrost:assembler"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:terminal",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#1f5a6b",
+      "shape": "cube",
+      "rotates": true,
+      "light": 5,
+      "emissive": 1,
+      "textures": {
+        "front": "nordic_bifrost:terminal_front",
+        "all": "nordic_bifrost:steel"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:access_point",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#d5dbe0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:access_point"
+      }
+    },
+    {
+      "id": "nordic_bifrost:goods_hatch",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#3b4651",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:goods_hatch"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:importer",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#48e0b4",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:importer"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:exporter",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#ffb648",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:exporter"
+      },
+      "interact": "mod"
+    },
+    {
+      "id": "nordic_bifrost:pipe_dock",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 0,
+      "category": "nordic_bifrost:bifrost",
+      "sound": "metal",
+      "color": "#8fa2b0",
+      "shape": "cube",
+      "textures": {
+        "all": "nordic_bifrost:pipe_dock"
+      }
+    }
+  ]
+}

@@ -128,6 +128,7 @@ local function grown(c, x0, z0, x1, z1)
   local from, to = corners(c)
   tnx.areas.update(c.area, { from = from, to = to })
   C.save(c)
+  tnx.play_sound("nordic_colonies:bell", c.x, c.y + 3, c.z)
   tnx.players.message(c.owner, M .. "land_grown", { width = to.x - from.x + 1, depth = to.z - from.z + 1 })
 end
 
@@ -191,6 +192,7 @@ local function found(e)
   all[id] = c
   unseen(c)
   C.save(c)
+  tnx.play_sound("nordic_colonies:bell", c.x, c.y + 3, c.z)
   tnx.players.message(e.player, M .. "founded", { size = LAND[0] * 2 + 1 })
 end
 

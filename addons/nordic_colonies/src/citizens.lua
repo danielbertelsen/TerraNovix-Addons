@@ -379,6 +379,7 @@ local function look(r, k, who, i)
       if tnx.mobs.say and near and not in_bed and l.quiet == 0 and (not l.near or worst or l.lacking) then
         l.quiet = QUIET
         tnx.mobs.say(ref, line(l, worst), { name = who.name })
+        tnx.play_sound("nordic_colonies:greet_" .. who.sex, n.x, n.y + 1.6, n.z)
       end
       l.near = near
     end

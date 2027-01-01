@@ -4,7 +4,7 @@ icon: base:planks
 ---
 Press **M** to open the map. Drag to move it, and use the wheel to zoom.
 
-The map only shows what you have explored. With cheats on you can turn on **Show all the land**.
+The map only shows what you have explored. To see the rest as well, turn on **Show all the land** in the settings of the addon.
 
 - **Waypoints:** right-click the map to make a waypoint. Choose it in the list to give it a name and a colour, or to delete it. Waypoints are on the minimap too, at its edge when they are far away.
 - **Layers:** turn players, villages, trains and boats, rails, people, animals and enemies on and off.

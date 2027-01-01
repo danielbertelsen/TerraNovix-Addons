@@ -8,7 +8,7 @@ local COLORS = { "#e0913a", "#e0493a", "#f0d048", "#5fc85a", "#4aa8ff", "#b070f0
 local COLOR_NAMES = { "orange", "red", "yellow", "green", "blue", "purple", "white" }
 local MOST = 256
 
--- [player] = { center, radius, all, spot = { x, y, z }, marker = id }: only while the player is here
+-- [player] = { center, radius, spot = { x, y, z }, marker = id }: only while the player is here
 local state = {}
 
 local function find(player)
@@ -34,9 +34,10 @@ end
 local function draw_map(player, snapshot)
   local p, s = find(player), of(player)
   if not p then return end
-    tnx.ui.open(player, "map", { title = T .. "title", width = 940, widgets = {
-    { type = "map", id = "map", terrain = true, press = true, fog = not s.all, frame = p.frame, center = s.center, radius = s.radius,
-      width = 900, size = 640, curves = K.curves(player), markers = K.list(snapshot or K.snapshot(), p, MOST, nil, s.all) },
+  local all = R.shows_all(player)
+  tnx.ui.open(player, "map", { title = T .. "title", width = 940, widgets = {
+    { type = "map", id = "map", terrain = true, press = true, fog = not all, frame = p.frame, center = s.center, radius = s.radius,
+      width = 900, size = 640, curves = K.curves(player), markers = K.list(snapshot or K.snapshot(), p, MOST, nil, all) },
   } })
 end
 
@@ -57,7 +58,6 @@ local function draw_side(player)
     if l.mod ~= "nordic_maps" and n < 16 then toggle("other_" .. i, l.label_key ~= "" and l.label_key or l.label, tnx.map.layer_shown(ref, l.id)) end
   end
   if R.may_minimap() then toggle("minimap", T .. "minimap", tnx.map.layer_shown(ref, M .. "minimap")) end
-  if R.may_show_all() then toggle("all", T .. "all", s.all == true) end
 
   local p = find(player)
   local rows = {}
@@ -106,17 +106,16 @@ end
 -- New marks on the open maps, once per round. When cheats go on or off the windows are made again, so nobody keeps what is no longer allowed.
 local may
 function W.refresh(snapshot)
-  local now = tostring(R.may_show_all()) .. tostring(R.may_teleport())
-  local changed = may and may ~= now
+  local now = R.may_teleport()
+  local changed = may ~= nil and may ~= now
   may = now
   for _, p in ipairs(snapshot.players) do
     local s = state[p.id]
-    if changed and s then s.all = s.all and R.may_show_all() end
     if s and s.open and changed then
       draw_map(p.id, snapshot)
       draw_side(p.id)
     elseif s and s.open then
-      tnx.ui.live(p.id, "map", "map", { markers = K.list(snapshot, p, MOST, nil, s.all) })
+      tnx.ui.live(p.id, "map", "map", { markers = K.list(snapshot, p, MOST, nil, R.shows_all(p.id)) })
     end
   end
 end
@@ -189,10 +188,7 @@ tnx.on("ui_changed", function(e)
   local player = e.player
   if e.window ~= "side" or not W.is_open(player) then return end
   local s, id, value = of(player), e.field, e.value
-  if id == "all" then
-    s.all = value == true and R.may_show_all()
-    draw_map(player)
-  elseif id == "minimap" then
+  if id == "minimap" then
     tnx.map.set_layer("player:" .. player, M .. "minimap", value == true)
     W.minimap_changed(player)
   elseif id == "name" or id == "color" then

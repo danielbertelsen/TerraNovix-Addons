@@ -1,6 +1,7 @@
 extends SceneTree
 ## Drawers from Nordic Logistics are chests to the citizens (the tag tnx:chest, punkt 807): the hungry ones eat from one, and a drawer
 ## that is gone is forgotten.
+## BEFORE=1: the drawer stands there before the town hall does.
 ## Run: LOGISTICS=1 TEST=nc_storage_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>
 const P := "nordic_colonies:"
 var failures := 0
@@ -46,14 +47,20 @@ func _start() -> void:
 	var hall: int = world.find_block(P + "townhall")
 	check("rådhusblokka finnes", hall > 0)
 	var o := Vector3i(main.player.body.pos.floor()) + Vector3i(4, 0, 4) # on the floor, near the player: figures are only made near one
+	var at := o + Vector3i(-3, 0, 0)
+	var drawer: int = world.find_block("nordic_logistics:drawer_1")
+	var before := OS.get_environment("BEFORE") == "1"
+	if before:
+		world.set_block(at, drawer)
+		await _until(func() -> bool: return false, 2.0)
 	world.set_block(o, hall)
 	await _until(func() -> bool: return false, 2.0)
 	check("rådhuset står", world.get_block(o) == hall)
 	world.set_block(o + Vector3i(3, 0, 0), world.find_block("base:bed"))
 	world.set_block(o + Vector3i(3, 0, -1), world.find_block("base:bed_hn"))
 	check("en innbygger flytter inn", await _until(func() -> bool: return _people().size() >= 1, 30.0))
-	var at := o + Vector3i(-3, 0, 0)
-	world.set_block(at, world.find_block("nordic_logistics:drawer_1"))
+	if not before:
+		world.set_block(at, drawer)
 	var bread := func() -> int: return int(world.get_block_state(at).get("tnx:grid_contents", {}).get("n0", 0))
 	check("brødet ligger i skuffa", await _until(func() -> bool: return bread.call() == 3, 10.0))
 	await _until(func() -> bool: return false, 3.0) # a new figure gets its needs on the first look at it, over the ones the hook sets

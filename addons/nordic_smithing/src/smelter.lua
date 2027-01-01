@@ -90,13 +90,16 @@ tnx.register_extension_point({ id = MELTS,
     description = "A smelter recipe of another addon: what it puts in the tank. data = { metal = 'mithril', units = 3, ingot = 'mymod:mithril_ingot', color = '#c8e0ff', name = 'Molten mithril' }" })
 
 M.melts = {} -- recipe id -> { metal, units }
-local function melt(id, time, inputs, metal, units)
+local SOUR = { copper = true, zinc = true, lead = true } -- their ore holds sulphur
+local function melt(id, time, inputs, metal, units, ore)
     M.melts[id] = { metal = metal, units = units }
-    tnx.register_machine_recipe({ id = id, machine = ID, time = time, inputs = inputs })
+    -- 8 smoke a minute, and 2 sour gas, or 10 from sour ore
+    tnx.register_machine_recipe({ id = id, machine = ID, time = time, inputs = inputs,
+        pollution = { ["tnx:smoke"] = 8 * time / 60, ["tnx:sour_gas"] = (ore and SOUR[metal] and 10 or 2) * time / 60 } })
 end
 for _, m in ipairs(metals.list) do
-    if m.raw then melt(P .. "smelt_" .. m.id, 8, { [m.raw] = 2 }, m.id, 3) end
-    if m.crushed then melt(P .. "smelt_crushed_" .. m.id, 4, { [m.crushed] = 1 }, m.id, 1) end
+    if m.raw then melt(P .. "smelt_" .. m.id, 8, { [m.raw] = 2 }, m.id, 3, true) end
+    if m.crushed then melt(P .. "smelt_crushed_" .. m.id, 4, { [m.crushed] = 1 }, m.id, 1, true) end
     melt(P .. "smelt_ingot_" .. m.id, 3, { [m.ingot] = 1 }, m.id, 1)
 end
 

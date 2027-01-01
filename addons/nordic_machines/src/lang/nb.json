@@ -82,6 +82,9 @@
     "nordic_machines.cmd.orders": "Viser hvilke maskindeler addonene bestiller",
     "nordic_machines.orders.summary": "Maskindeler: {ordered} av {total} er bestilt og vises. {hidden} er skjult.",
     "nordic_machines.orders.none": "Ingen addon bestiller maskindeler. Alle {total} er skjult (med juks på vises alt).",
-    "nordic_machines.orders.line": "{part}: {by}"
+    "nordic_machines.orders.line": "{part}: {by}",
+    "block.nordic_machines.chimney": "Skorstein",
+    "block.nordic_machines.chimney_filter": "Skorsteinsfilter",
+    "item.nordic_machines.soot_pile": "Sot"
   }
 }

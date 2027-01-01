@@ -16,4 +16,4 @@ Water goes from 100 to 0, and at 0 you take damage. From full to empty takes 40 
 2. Boil the water: put the waterskin in the campfire, hearth or furnace.
 3. Drink.
 
-Water straight from a lake gives you a stomach ache 1 time in 10. Boiled water is safe. Near big factories (Nordic Environment) the water can be sour, and then it always makes you ill unless you boil it.
+Water straight from a lake gives you a stomach ache 1 time in 10. Boiled water is safe. Near big factories the water can be sour, and then it always makes you ill unless you boil it.

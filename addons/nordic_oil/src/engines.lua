@@ -7,10 +7,10 @@ local TEXT = "nordic_oil.engine."
 local IDLE = 0.05
 
 local ENGINES = {
-    -- joules per m3 of fuel; the speeds the window switches between
-    { id = "petrol_engine", fuel = P .. "petrol", watts = 25000, joules = 4e7, tank = 4, speeds = { 600, 60 },
+    -- joules per m3 of fuel; what a m3 lets out; the speeds the window switches between
+    { id = "petrol_engine", fuel = P .. "petrol", watts = 25000, joules = 4e7, smoke = 160 / 3, sour = 160 / 3, tank = 4, speeds = { 600, 60 },
         pattern = { { "HCO" } } },
-    { id = "diesel_engine", fuel = P .. "diesel", watts = 250000, joules = 6e7, tank = 16, speeds = { 600 },
+    { id = "diesel_engine", fuel = P .. "diesel", watts = 250000, joules = 6e7, smoke = 60, sour = 48, tank = 16, speeds = { 600 },
         pattern = { { "HFF", "FFF", "FFF" }, { "FCO", "FFF", "FFF" } } },
 }
 
@@ -42,8 +42,10 @@ local function step(def, x, y, z, dt)
     e.flow, e.rpm, e.on = 0, rpm, on
     if on then
         e.flow = grid.enabled ~= false and math.abs(grid.flow or 0) or 0
-        local burnt = math.max(e.flow, def.watts * IDLE) * dt / def.joules
-        tnx.machines.extract(x, y, z, def.fuel, math.min(tank.amount, burnt))
+        local burnt = math.min(tank.amount, math.max(e.flow, def.watts * IDLE) * dt / def.joules)
+        tnx.machines.extract(x, y, z, def.fuel, burnt)
+        tnx.pollution.emit("tnx:smoke", x, y, z, burnt * def.smoke)
+        tnx.pollution.emit("tnx:sour_gas", x, y, z, burnt * def.sour)
     end
 end
 
@@ -70,7 +72,7 @@ for _, def in ipairs(ENGINES) do
     tnx.register_grid_node({ block = out, resource = "tnx:shaft", role = "source", rpm = def.speeds[1], max_torque = 1,
         ranges = { rpm = def.speeds, max_torque = { min = 1, max = max_torque(def.watts, def.speeds[#def.speeds]) } } })
     base.define({
-        id = P .. def.id, controller = controller, out = out, fuel = def.fuel, watts = def.watts, joules = def.joules, speeds = def.speeds,
+        id = P .. def.id, controller = controller, out = out, fuel = def.fuel, watts = def.watts, joules = def.joules, smoke = def.smoke, sour = def.sour, speeds = def.speeds,
         pattern = def.pattern, key = { C = controller, H = hatch, O = out, F = CASING },
         buffers = { [def.fuel] = { capacity = def.tank, port = "in" } },
         hatches = { { block = hatch, buffers = { def.fuel }, mode = "in" } },

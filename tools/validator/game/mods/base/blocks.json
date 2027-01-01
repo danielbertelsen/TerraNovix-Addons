@@ -144,7 +144,7 @@
 		{ "id": "base:crafting_table", "category": "mechanics", "sound": "wood", "sound": "wood", "flammable": 20, "burn": 5, "hardness": 2.5, "tool": "axe", "interact": "crafting_table", "color": "#b87a3e", "shape": "rounded",
 		  "edges": { "style": "chamfer", "radius": 0.06 },
 		  "textures": { "top": "base:crafting_table_top", "side": "base:crafting_table_side", "bottom": "base:planks_warm" } },
-		{ "id": "base:furnace", "heat": 4, "category": "mechanics", "sound": "stone", "sound": "stone", "hardness": 3.5, "tool": "pickaxe", "tier": 0, "interact": "furnace", "color": "#7c818e", "shape": "rounded",
+		{ "id": "base:furnace", "heat": 4, "pollution": { "tnx:smoke": 2 }, "category": "mechanics", "sound": "stone", "sound": "stone", "hardness": 3.5, "tool": "pickaxe", "tier": 0, "interact": "furnace", "color": "#7c818e", "shape": "rounded",
 		  "edges": { "style": "chamfer", "radius": 0.06 },
 		  "textures": { "top": "base:furnace_top", "side": "base:furnace_side", "bottom": "base:furnace_top" } },
 		{ "id": "base:fire", "heat": 3, "category": "natural", "sound": "fire", "sound": "fire", "_kommentar": "Ild. fire: true gjør den til ild (physics.h). fire_life: ildtrinn (0,5 s) den lever uten brensel. rain_extinguish: sjanse i prosent per trinn for å slukne i full regn. Brennbare blokker har flammable (hvor lett ilden tar) og burn (sjanse per trinn for å brenne opp). Lava har ignites. Ild er plantelignende, så vann skyller den bort.", "hardness": 0.0, "drops": [], "light": 13, "light_color": "#ff9a44", "emissive": 3, "fire": true, "fire_life": 4, "rain_extinguish": 60, "color": "#ff8a1f", "shape": "cross", "transparent": "cutout",

@@ -2,8 +2,9 @@
 """Lager stemplene «isbre», «vulkanland», «urskog» og «canyon» (punkt 870) for Nordic Biomes, med biomene, kjempetrærne og stammene på bakken.
 Høyde 0 = landet rundt. Vann, elver og bresjøen regnes av kjernen. Isbreen og vulkanlandet har flere biomer i samme stempel ("biome_file" i kjernen).
 Bruk: python3 tools/lag_stempler_villmark.py [--npz fil]   (som lag_stempler_kyst.py)"""
-import os, sys
+import json, os, sys
 import numpy as np
+from scipy import ndimage
 from scipy.ndimage import gaussian_filter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lag_stempler_kyst import grid, bump, to_line, curve, per, patch, save, S
@@ -188,9 +189,17 @@ def canyon():
     bi = np.where((side > 0.35) & ((h < plat - 7) | (d < half + 4)) & (plat > 30), 1, 0)
     return g, h, [{"kind": "water_in", "at": g.pt(745, 60), "flow": 5000}, {"kind": "water_out", "at": [380, g.H - 1]}] + falls, bi
 
+def crown(a, cap):
+    """Ingen kuttflate ovenfra (blad eller mose over hver stammetopp), og ingen blad som ikke henger sammen med stammen."""
+    for y, z, x in np.argwhere(a[:-1] == 'T'):
+        if y > 5 and not (a[y + 1:, z, x] != ' ').any(): a[y + 1, z, x] = cap
+    parts, n = ndimage.label(a != ' ')
+    a[~np.isin(parts, np.unique(parts[a == 'T']))] = ' '
+
 # ---- trær og stammer (13 x 13, høyst 28 høye) -------------------------------------------------------------------------------------------------
 def tree(sid, palette, H, put, deep=0):
     a = np.full((H, 13, 13), ' '); put(a)
+    if 'L' in palette or sid == 'old_snag': crown(a, 'L' if 'L' in palette else 'M')
     return {"id": "nordic_biomes:" + sid, "palette": palette, "anchor": [6, deep, 6], "rotate": True, "mode": "soft", "layers": [[''.join(r) for r in lay] for lay in a]}
 
 yy, zz, xx = np.mgrid[0:28, 0:13, 0:13]
@@ -201,7 +210,7 @@ def old_spruce(seed, H, lean=0):
         whorl = 1 - 0.34 * ((y + seed) % 3)                                                # greinkranser
         R = np.where(y < 6, 0, (6.3 * (1 - t) ** 0.8 + 0.6) * np.maximum(whorl, 0.35))
         a[(r <= R) & (n < 0.9)] = 'L'
-        a[:H - 3, 6:8, 6:8] = 'T'; a[0:2, 5, 6] = a[0:3, 8, 7] = a[0:2, 6, 8] = a[0:1, 7, 5] = 'T'   # rotbein
+        a[:H - 3, 6:8, 6:8] = 'T'; a[H - 3:H - 1, 6:8, 6:8] = a[H - 1, 6, 6] = 'L'; a[0:2, 5, 6] = a[0:3, 8, 7] = a[0:2, 6, 8] = a[0:1, 7, 5] = 'T'   # rotbein
         for _ in range(5): yb = rng.integers(3, 7); s = rng.integers(0, 4); dx, dz = [(1, 0), (-1, 0), (0, 1), (0, -1)][s]; a[yb, (5, 6, 8)[dz + 1], (5, 6, 8)[dx + 1]] = 'T'   # døde greinstumper
     return put
 def old_oak(seed, H):
@@ -216,7 +225,8 @@ def old_oak(seed, H):
     return put
 def snag(H):
     def put(a):
-        a[:H, 6:8, 6:8] = 'T'; a[H - 1, 6, 6] = a[H - 1, 7, 7] = a[H - 2, 6, 6] = ' '; a[H - 5, 6, 8] = a[H - 5, 6, 9] = a[H - 8, 8, 6] = a[H - 3, 5, 7] = 'T'; a[0:2, 5, 6] = a[0, 7, 8] = 'T'
+        for z, x, top in ((6, 6, H - 4), (6, 7, H - 1), (7, 6, H - 2), (7, 7, H - 3)): a[:top, z, x] = 'T'; a[top, z, x] = 'M'   # brukket, med mose i bruddet
+        a[H - 5, 6, 8] = a[H - 5, 6, 9] = a[H - 8, 8, 6] = a[H - 3, 5, 7] = 'T'; a[0:2, 5, 6] = a[0, 7, 8] = 'T'
     return put
 def fallen(n, two):
     def put(a):
@@ -227,9 +237,14 @@ def fallen(n, two):
             if (i * 7) % 5 < 3: a[top, 6 + (two and i % 2), i] = 'M'                       # mose på stammen
         a[1:5, 5:9, 0 if two else 1] = 'D'; a[4, 5, 0 if two else 1] = a[4, 8, 0 if two else 1] = ' '   # rotvelta
     return put
+def young(k):
+    """Granene fra granskogen, med blad over den nakne toppen (crown)."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'worldgen.json')) as f: s = next(s for s in json.load(f)["structures"] if s["id"] == "nordic_biomes:" + k)
+    def put(a): a[:] = np.array([[list(r) for r in lay] for lay in s["layers"]])
+    return len(s["layers"]), put
 SP = {"T": "base:spruce_log", "L": "nordic_biomes:spruce_needles"}; OA = {"T": "base:oak_log", "L": "nordic_biomes:oak_leaves"}
 TREES = [tree('old_spruce_0', SP, 27, old_spruce(1, 27)), tree('old_spruce_1', SP, 23, old_spruce(2, 23)), tree('old_oak_0', OA, 20, old_oak(3, 20)), tree('old_oak_1', OA, 17, old_oak(4, 17)),
-         tree('old_snag', SP, 14, snag(14)), tree('fallen_big', {"T": "base:spruce_log", "M": "nordic_biomes:cave_moss", "D": "nordic_biomes:coarse_dirt"}, 5, fallen(11, True), 1),
+         tree('young_spruce_0', SP, *young('spruce')), tree('young_spruce_1', SP, *young('spruce_1')), tree('old_snag', {"T": "base:spruce_log", "M": "nordic_biomes:cave_moss"}, 15, snag(15)), tree('fallen_big', {"T": "base:spruce_log", "M": "nordic_biomes:cave_moss", "D": "nordic_biomes:coarse_dirt"}, 5, fallen(11, True), 1),
          tree('fallen_small', {"T": "base:oak_log", "M": "nordic_biomes:cave_moss", "D": "nordic_biomes:coarse_dirt"}, 5, fallen(8, False), 1)]
 
 def trees(**kw): return [{"structure": "nordic_biomes:" + k, "per4096": v} for k, v in kw.items()]
@@ -249,7 +264,7 @@ BIOMES = [
     {"id": "nordic_biomes:old_forest", "tags": ["forest", "temperate"], "rarity": 0, "cold": False, "top": "nordic_biomes:moss_floor", "fill": "base:dirt", "depth": 2,
      "patches": [patch("nordic_biomes:needle_floor", 0.05, 0.25)],
      "plants": per("per256", d={"base:fern": 62, "bilberry": 26, "spruce_litter": 12, "lily_of_the_valley": 6, "wood_anemone": 8, "chanterelle": 2, "porcini": 2, "fly_agaric": 1, "orange_bolete": 1}),
-     "trees": trees(old_spruce_0=7, old_spruce_1=8, old_oak_0=5, old_oak_1=4, old_snag=3, fallen_big=4, fallen_small=4, spruce_1=6, spruce=5, rowan_0=2)},
+     "trees": trees(old_spruce_0=7, old_spruce_1=8, old_oak_0=5, old_oak_1=4, old_snag=3, fallen_big=4, fallen_small=4, young_spruce_1=6, young_spruce_0=5, rowan_0=2)},
     {"id": "nordic_biomes:canyon", "tags": ["temperate", "open", "dry"], "rarity": 0, "cold": False, "top": "base:grass", "fill": "base:dirt", "depth": 2,
      "patches": [patch("base:gravel", 0.04, 0.3), patch("nordic_biomes:lichen_floor", 0.05, 0.15)],
      "plants": per("per256", d={"short_meadow_grass": 26, "base:tall_grass": 10, "harebell": 4, "rosebay_willowherb": 5, "yarrow": 3}), "trees": trees(pine_0=4, juniper_0=5, juniper_1=5, mountain_birch=4, aspen_0=1)}]

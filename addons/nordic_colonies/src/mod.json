@@ -24,6 +24,7 @@
   "optional_depends": [
     "nordic_animals",
     "nordic_biomes",
+    "nordic_boats",
     "nordic_farming"
   ],
   "settings": [

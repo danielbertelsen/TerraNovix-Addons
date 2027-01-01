@@ -9,3 +9,4 @@ Boats that really float.
 - [Weight, holes and ropes](safety)
 - [Cargo and self-sailing boats](harbors)
 - [Sails](sail)
+- [Fishing](fishing)

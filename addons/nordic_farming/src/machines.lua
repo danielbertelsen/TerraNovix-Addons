@@ -8,7 +8,6 @@ local TEXT = window.TEXT
 local CAPACITY = 64
 -- En merkelapp vises som én av tingene i den, med en linje som sier at alle går.
 local ANY = {
-  ["#nordic_farming:raw_fish"] = { icon = "nordic_farming:herring", text = "machine.any_fish" },
   ["#nordic_farming:smoking_wood"] = { icon = "base:oak_log", text = "machine.any_wood" },
   ["#nordic_farming:compostable"] = { icon = "nordic_farming:turnip", text = "machine.any_plant" },
 }
@@ -21,6 +20,19 @@ local FX = {
   mead_barrel = { effect = "dust", amount = 1, rate = 0.5, size = 0.15, color = "#f0d890", offset = { y = 0.7 } },
 }
 local by_id = {}
+-- Fisken er Nordic Boats sin (punkt 809). Uten den finnes ingen å røyke, tørke eller koke, så oppskriftene vises ikke.
+-- Boats står ikke i optional_depends: Boats nevner Farming der, og avhengighetene ville gått i ring. Derfor er navnet satt
+-- sammen her, og det slås bare opp når vinduet tegnes (da er alle addoner lastet).
+local BOATS = "nordic_boats"
+ANY["#nordic_farming:raw_fish"] = { icon = BOATS .. ":herring", text = "machine.any_fish" }
+for _, f in ipairs({ "herring", "cod", "salmon", "trout", "pike", "perch" }) do ANY["#nordic_farming:smoke_" .. f] = { icon = BOATS .. ":" .. f } end
+
+local function has_fish(r)
+  for _, i in ipairs(r.inputs) do
+    if i[1] == "#nordic_farming:raw_fish" or i[1]:find("^#nordic_farming:smoke_") then return tnx.mods.is_loaded(BOATS) end
+  end
+  return true
+end
 
 local function define(name)
   local id = prefix .. name
@@ -40,6 +52,7 @@ local function define(name)
     for _, i in ipairs(r.inputs) do inputs[i[1]] = i[2] end
     tnx.register_machine_recipe({ id = prefix .. r.id, machine = id, time = r.time, inputs = inputs, outputs = r.outputs })
     rows[#rows + 1] = { id = r.id, item = r.item }
+    rows[#rows + 1] = { id = r.id, item = r.item }
   end
 
   local function render(s, info)
@@ -57,7 +70,12 @@ local function define(name)
     local percent = math.floor((info.progress or 0) * 100 + 0.5)
     local state = info.state
     add({ type = "label", id = "lab_recipes", text = TEXT .. "machine.recipes", size = 15, color = "#a99d8d" })
-    add({ type = "list", id = "recipes", rows = rows, height = 290, press = true, value = selected and selected.id or "auto" })
+    local shown_rows = {}
+    for _, row in ipairs(rows) do
+      local r = by_id[prefix .. row.id]
+      if not r or has_fish(r) then shown_rows[#shown_rows + 1] = row end
+    end
+    add({ type = "list", id = "recipes", rows = shown_rows, height = 290, press = true, value = selected and selected.id or "auto" })
     add(art.draw(name, state == "working" and percent or 0, state == "working"))
     add({ type = "label", id = "state", text = TEXT .. "state." .. (state == "working" and "working" or state == "blocked" and "blocked" or state == "off" and "off" or "idle"),
       args = { percent = percent }, size = 18, color = state == "working" and "#e7b36a" or state == "blocked" and "#ec957d" or "#dbc6a9" })

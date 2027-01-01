@@ -22,26 +22,12 @@
       "nordic_farming:turnip",
       "nordic_farming:onion"
     ],
-    "nordic_farming:raw_fish": [
-      "nordic_farming:herring",
-      "nordic_farming:cod",
-      "nordic_farming:salmon",
-      "nordic_farming:trout",
-      "nordic_farming:pike",
-      "nordic_farming:perch"
-    ],
     "nordic_farming:cooked_fish": [
-      "nordic_farming:cooked_herring",
       "nordic_farming:smoked_herring",
-      "nordic_farming:cooked_cod",
       "nordic_farming:smoked_cod",
-      "nordic_farming:cooked_salmon",
       "nordic_farming:smoked_salmon",
-      "nordic_farming:cooked_trout",
       "nordic_farming:smoked_trout",
-      "nordic_farming:cooked_pike",
       "nordic_farming:smoked_pike",
-      "nordic_farming:cooked_perch",
       "nordic_farming:smoked_perch"
     ],
     "nordic_farming:dyes": [

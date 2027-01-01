@@ -17,7 +17,7 @@ Tre maskiner som lages på arbeidsbenken.
 
 - Kverna maler korn til mel.
 - Kjøkkenet koker grøt, supper og gryter. De fleste trenger en skål.
-- Røykhuset røyker fisk og kjøtt, og bruker ved, planker eller pinner.
+- Røykhuset røyker fisk (fra Nordic Boats) og kjøtt, og bruker ved, planker eller pinner.
 
 {recipe nordic_farming:bowl}
 
@@ -34,7 +34,7 @@ Mel blir til deig for hånd, og deigen stekes i ovnen.
 - **Vevstolen** vever 3 lintråd til linduk.
 
 ## Tørking og mjød
-- **Tørkestativet** tørker rå fisk, rått kjøtt og epler. Tørket mat tar lite plass som niste. Det står når det regner på det.
+- **Tørkestativet** tørker rå fisk (fra Nordic Boats), rått kjøtt og epler. Tørket mat tar lite plass som niste. Det står når det regner på det.
 - **Mjødtønna** gjør 2 honning og en trebolle til mjød på 5 minutter.
 
 {recipe nordic_farming:drying_rack}

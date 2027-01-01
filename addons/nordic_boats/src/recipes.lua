@@ -57,3 +57,22 @@ r("row_corner", { { "#base:planks", 1 } }, 1, { "A" })
 r("row_end", { { "#base:planks", 1 } }, 2, { "A ", " A" })
 r("thwart", { { "#base:planks", 1 } }, 6, { "A ", "AA" })
 r("thwart_side", { { "#base:planks", 1 } }, 3, { "AA ", "  A" })
+-- Fiske. Koblingene til andre addoner står her, ikke hos dem: de har valgfrie avhengigheter i ring, så de kan ikke vente på
+-- Boats. Merkelapper er bare navn og virker uansett hvilke som er på: snøret er ull, lintråd (Farming) eller snor (Animals),
+-- og fisken teller hos Farming (tørking, suppe, røyking) og Survival (fisk i kostholdet).
+local FISH = { "herring", "cod", "salmon", "trout", "pike", "perch" }
+tnx.add_to_tag("nordic_boats:line", { "base:wool", "nordic_farming:linen_thread", "nordic_animals:string" })
+r("fishing_rod", { { "base:stick", 3 }, { "#nordic_boats:line", 2 } })
+for _, f in ipairs(FISH) do
+  tnx.register_recipe({ id = M .. "cook_" .. f, type = "smelting", input = M .. f, time = 8, result = { item = M .. "cooked_" .. f } })
+  tnx.add_to_tag("nordic_farming:raw_fish", { M .. f })
+  tnx.add_to_tag("nordic_farming:smoke_" .. f, { M .. f })
+  tnx.add_to_tag("nordic_farming:cooked_fish", { M .. "cooked_" .. f })
+  tnx.add_to_tag("nordic_survival:fish", { M .. f, M .. "cooked_" .. f })
+end
+-- Sild, torsk og laks i havet (Nordic Animals) gir samme fisken som stanga, ellers kjøtt.
+if tnx.mods.is_loaded("nordic_animals") then
+  for _, f in ipairs({ "herring", "cod", "salmon" }) do
+    tnx.modify_mob("nordic_animals:" .. f, { drops = { { item = M .. f, chance = 1.0, min = 1, max = 1 } } })
+  end
+end

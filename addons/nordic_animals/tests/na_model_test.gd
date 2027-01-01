@@ -4,7 +4,7 @@ extends SceneTree
 const P := "nordic_animals:"
 const LAND := ["fox", "hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear"]
 const BIRDS := ["ptarmigan", "magpie", "bullfinch", "common_gull"]
-const SEA := ["cod", "squid", "humpback"]
+const SEA := ["cod", "herring", "salmon", "squid", "humpback"]
 var failures := 0
 var main
 var sim

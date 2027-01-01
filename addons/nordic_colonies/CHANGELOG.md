@@ -1,5 +1,8 @@
 # Endringer
 
+## 0.21.1 (punkt 809)
+- Innbyggerne spiser fisken fra Nordic Boats.
+
 ## 0.21.0 (punkt 909)
 - **Venner i kolonien:** eieren kan i den nye fanen Venner i rådhuset gi andre spillere lov til å bygge og åpne kister på koloniens land, og ta lova tilbake. Vennen må være i verdenen når lova gis.
 - Bare eieren kan ta ned rådhuset, bestille bygg og bruke knappene i rådhuset.

@@ -5,7 +5,6 @@
   "nordic_farming:lefse_dough": {"type": "shapeless"},
   "nordic_farming:bowl": {"type": "shaped", "pattern": ["A  ", " AA"], "key": {"A": "#base:planks"}, "result": {"item": "nordic_farming:bowl", "count": 6}, "ingredients": null},
   "nordic_farming:linen_thread": {"type": "shapeless"},
-  "nordic_farming:fishing_rod": {"type": "shapeless"},
   "nordic_farming:make_dye_red": {"type": "shapeless"},
   "nordic_farming:make_dye_yellow": {"type": "shapeless"},
   "nordic_farming:make_dye_blue": {"type": "shapeless"},

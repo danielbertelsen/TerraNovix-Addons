@@ -98,6 +98,32 @@ func _click(id: int, cell: Vector3i) -> void:
 	await _wait(0.6)
 
 
+## Fiske fra setet i båten (punkt 809): kast mot vannet ved siden av, vent på napp og dra inn.
+func _fish() -> void:
+	await _hold(M + "fishing_rod")
+	player.yaw = 0.0
+	player.pitch = -0.6
+	var use := func() -> void:
+		player.target = { "hit": false }
+		var action: StringName = root.get_node("Controls").action("place")
+		Input.action_press(action)
+		player._repeat = 0.0
+		player._use_held()
+		Input.action_release(action)
+	await _wait(1.0)
+	use.call()
+	check("snella kastes fra båten: %s" % _said(), await _until(func() -> bool: return _said() == TranslationServer.translate("nordic_boats.fish.cast"), 4.0))
+	check("det napper", await _until(func() -> bool: return _said() == TranslationServer.translate("nordic_boats.fish.bite"), 20.0))
+	use.call()
+	var fish := func() -> int:
+		var n := 0
+		for f in ["herring", "cod", "salmon", "trout", "pike", "perch"]:
+			n += player.inventory.count(M + f)
+		return n
+	check("fisken havner i sekken", await _until(func() -> bool: return fish.call() == 1, 4.0))
+	await _hold("")
+
+
 func _keys(forward: float, strafe: float, sneak := false, jump := false) -> void:
 	load("res://scripts/mod_ui.gd").answer(1, { "seat": { "forward": forward, "strafe": strafe, "jump": jump, "sneak": sneak, "sprint": false } })
 	await _wait(0.2)
@@ -181,6 +207,7 @@ func _start() -> void:
 	check("årene vises", main.addon_fx.active_ids().any(func(i: String) -> bool: return ":a" in i))
 	await _shot_at("2_ror", row, Vector3(7.0, 3.6, 5.5), Vector3(2.4, 0.9, 1.5))
 	await _keys(0.0, 0.0)
+	await _fish()
 	await _keys(0.0, 0.0, true)
 	await _keys(0.0, 0.0)
 

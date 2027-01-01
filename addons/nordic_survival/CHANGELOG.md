@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.6.2 (punkt 809)
+- Fisken fra Nordic Boats teller som fisk i kostholdet.
+
 ## 0.6.1 (punkt 898)
 - Nye teksturer.
 

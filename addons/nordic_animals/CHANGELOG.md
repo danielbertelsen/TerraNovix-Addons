@@ -1,5 +1,9 @@
 # Nordic Animals: endringer
 
+## 0.13.0 (punkt 809)
+- **Sild og laks** svømmer i havet sammen med torsken, blekkspruten og knølhvalen.
+- Med Nordic Boats gir sild, torsk og laks fisk i stedet for kjøtt, og snor virker som snøre til fiskestanga (det ordner Nordic Boats).
+
 ## 0.12.1 (punkt 881)
 - **Hjort og rein hopper over vanlige gjerder** (`"jump": 10.5`). De andre dyrene stoppes. Krever et spillbygg med punkt 881.
 

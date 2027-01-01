@@ -174,43 +174,11 @@
       "block": "nordic_farming:weld_1"
     },
     {
-      "id": "nordic_farming:herring",
-      "category": "food",
-      "food": 1,
-      "color": "#9fb4c4",
-      "texture": "nordic_farming:herring",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_herring",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_herring",
-      "stack": 16
-    },
-    {
       "id": "nordic_farming:smoked_herring",
       "category": "food",
       "food": 7,
       "color": "#9a6a3a",
       "texture": "nordic_farming:smoked_herring",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cod",
-      "category": "food",
-      "food": 1,
-      "color": "#b8a47c",
-      "texture": "nordic_farming:cod",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_cod",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_cod",
       "stack": 16
     },
     {
@@ -222,43 +190,11 @@
       "stack": 16
     },
     {
-      "id": "nordic_farming:salmon",
-      "category": "food",
-      "food": 1,
-      "color": "#e0825a",
-      "texture": "nordic_farming:salmon",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_salmon",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_salmon",
-      "stack": 16
-    },
-    {
       "id": "nordic_farming:smoked_salmon",
       "category": "food",
       "food": 7,
       "color": "#9a6a3a",
       "texture": "nordic_farming:smoked_salmon",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:trout",
-      "category": "food",
-      "food": 1,
-      "color": "#a89a6a",
-      "texture": "nordic_farming:trout",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_trout",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_trout",
       "stack": 16
     },
     {
@@ -270,43 +206,11 @@
       "stack": 16
     },
     {
-      "id": "nordic_farming:pike",
-      "category": "food",
-      "food": 1,
-      "color": "#7f9a5a",
-      "texture": "nordic_farming:pike",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_pike",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_pike",
-      "stack": 16
-    },
-    {
       "id": "nordic_farming:smoked_pike",
       "category": "food",
       "food": 7,
       "color": "#9a6a3a",
       "texture": "nordic_farming:smoked_pike",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:perch",
-      "category": "food",
-      "food": 1,
-      "color": "#a8a05a",
-      "texture": "nordic_farming:perch",
-      "stack": 16
-    },
-    {
-      "id": "nordic_farming:cooked_perch",
-      "category": "food",
-      "food": 6,
-      "color": "#c98b5a",
-      "texture": "nordic_farming:cooked_perch",
       "stack": 16
     },
     {
@@ -512,14 +416,6 @@
       "texture": "nordic_farming:linen_thread",
       "stack": 64,
       "color": "#d8d0b0"
-    },
-    {
-      "id": "nordic_farming:fishing_rod",
-      "category": "tools",
-      "texture": "nordic_farming:fishing_rod",
-      "stack": 1,
-      "color": "#a8784a",
-      "icon": "generic"
     },
     {
       "id": "nordic_farming:dye_red",

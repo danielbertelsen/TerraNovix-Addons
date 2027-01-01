@@ -125,6 +125,24 @@
     "nordic_boats.auto.learned": "Styrecomputeren husker veien mellom {from} og {to}.",
     "nordic_boats.auto.too_long": "Veien er for lang til å huskes.",
     "nordic_boats.auto.far": "Kjør båten til en av havnene på ruta først.",
-    "nordic_boats.auto.ashore": "Styrecomputeren må stå om bord i en båt."
+    "nordic_boats.auto.ashore": "Styrecomputeren må stå om bord i en båt.",
+    "item.nordic_boats.fishing_rod": "Fiskestang",
+    "item.nordic_boats.herring": "Rå sild",
+    "item.nordic_boats.cooked_herring": "Stekt sild",
+    "item.nordic_boats.cod": "Rå torsk",
+    "item.nordic_boats.cooked_cod": "Stekt torsk",
+    "item.nordic_boats.salmon": "Rå laks",
+    "item.nordic_boats.cooked_salmon": "Stekt laks",
+    "item.nordic_boats.trout": "Rå ørret",
+    "item.nordic_boats.cooked_trout": "Stekt ørret",
+    "item.nordic_boats.pike": "Rå gjedde",
+    "item.nordic_boats.cooked_pike": "Stekt gjedde",
+    "item.nordic_boats.perch": "Rå abbor",
+    "item.nordic_boats.cooked_perch": "Stekt abbor",
+    "nordic_boats.fish.cast": "Du kaster snella. Vent på napp.",
+    "nordic_boats.fish.bite": "Napp! Dra inn nå!",
+    "nordic_boats.fish.lost": "Den slapp unna.",
+    "nordic_boats.fish.caught": "Du fikk fisk!",
+    "nordic_boats.fish.reeled": "Du drar inn tom snelle."
   }
 }

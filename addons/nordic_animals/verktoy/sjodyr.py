@@ -9,8 +9,17 @@ def swimmer(m, secs, swim, idle, hit, death, slow=2.4):
     m.clip("Death", 1.6, lambda t: death(ease(t, (0, 0), (0.7, 1), (1, 1)), t), 25)
 
 
-def cod(m):
-    side, back, belly, fin = "#8b8a66", "#5c6347", "#dcd3b8", "#6e6b4c"
+def herring(m):  # samme kropp som torsken, mindre og blank
+    m.k = 0.6
+    cod(m, "#b8c6d0", "#3f5f78", "#e8eef2", "#7d93a4")
+
+
+def salmon(m):
+    m.k = 1.1
+    cod(m, "#a9a6a4", "#46545c", "#e6d6cc", "#b06a58")
+
+
+def cod(m, side="#8b8a66", back="#5c6347", belly="#dcd3b8", fin="#6e6b4c"):
     y = 0.17
     m.joint("Tail", "Body", (0, y, 0.08)), m.joint("Fin", "Tail", (0, y, 0.27)), m.joint("Jaw", "Body", (0, y - 0.03, -0.24))
     m.tube("Body", [(0, y - 0.005, -0.36, 0.06, 0.05), (0, y + 0.005, -0.29, 0.11, 0.12), (0, y, -0.16, 0.155, 0.2), (0, y, 0.0, 0.14, 0.18), (0, y + 0.005, 0.15, 0.085, 0.11), (0, y + 0.01, 0.29, 0.035, 0.05)], side, "scale", belly=belly, back=back, bend=("Tail", 2, 0.0, 0.2))

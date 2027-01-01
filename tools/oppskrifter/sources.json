@@ -1,0 +1,17 @@
+{
+ "_comment": "What only scripts give the player (no recipe, drop or loot table). Checked by hand against the Lua; add a line when a new script hands something out.",
+ "sources": [
+  {"things": ["nordic_farming:cod", "nordic_farming:herring", "nordic_farming:salmon", "nordic_farming:trout", "nordic_farming:pike", "nordic_farming:perch"], "how": "fiske (nordic_farming/fishing.lua)"},
+  {"things": ["nordic_farming:bee_swarm"], "how": "slå ned blomster eller løv (nordic_farming/bees.lua)"},
+  {"things": ["nordic_survival:waterskin_water"], "how": "fyll vannskinnet (nordic_survival/thirst.lua)"},
+  {"things": ["base:egg"], "how": "høner legger egg (base/mobs.json lay)"},
+  {"things": ["base:milk_bucket"], "level": 2, "how": "melk ei ku med bøtte (base/mobs.json products)"},
+  {"things": ["nordic_colonies:raw_fish"], "how": "fiskeren i kolonien (nordic_colonies/hands.lua)"},
+  {"things": ["tnx:oil"], "level": 3, "how": "pumpebukk og borerigg (nordic_oil/wells.lua)"}
+ ],
+ "recipes": [
+  {"id": "reactor_spent_rod", "out": {"nordic_nuclear:spent_fuel_rod": 1}, "in": {"nordic_nuclear:fuel_rod": 1}, "station": "nordic_nuclear:reactor_control"},
+  {"id": "reactor_hot_water", "out": {"nordic_nuclear:hot_water": 1}, "in": {"tnx:water": 1}, "station": "nordic_nuclear:water_reactor_control"},
+  {"id": "chimney_soot", "out": {"nordic_machines:soot_pile": 1}, "in": {"base:coal": 4}, "station": "nordic_machines:chimney_filter"}
+ ]
+}

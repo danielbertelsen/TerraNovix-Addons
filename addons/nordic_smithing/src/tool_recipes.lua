@@ -30,6 +30,17 @@ for _, material in ipairs(materials) do
     end
 end
 
+-- Hoes have no cast head: all of them, also the levels above steel, are made of bars at the tool bench. The generated
+-- recipes asked for the processes smithing and forge, which nothing gives any more.
+local hoes = {}
+for _, material in ipairs(materials) do hoes[#hoes + 1] = material end
+for _, level in ipairs(require("gear_levels")) do hoes[#hoes + 1] = { name = level.name, ingredient = level.ingot } end
+for _, material in ipairs(hoes) do
+    local id = P .. material.name .. "_hoe"
+    tnx.replace_recipe({ id = id, type = "shaped", station = BENCH, pattern = { "MM", " S", " S" },
+        key = { M = material.ingredient, S = "#base:sticks" }, result = { item = id } })
+end
+
 -- A cast head and a handle. The levels above steel (gear_levels.lua) have no other recipe, so theirs takes the generated one's place.
 local cast_only = {}
 for _, level in ipairs(require("gear_levels")) do cast_only[level.name] = true end

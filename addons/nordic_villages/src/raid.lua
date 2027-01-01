@@ -10,6 +10,7 @@ tnx.extend("nordic_enemies:raid", "nordic_villages:village", { structure = "nord
 local raiders = {} -- square -> the robbers left there
 local kills = {}   -- square -> player -> copper earned. shortcut: not kept over a restart in the middle of a raid
 local thanked = {} -- square -> the day the thanks last
+local warned = {}  -- square -> the horn has sounded for the raid going on
 
 -- Once each tick, before the people are told what to do. day: today.
 function R.look(day)
@@ -20,6 +21,13 @@ function R.look(day)
       raiders[at] = raiders[at] or {}
       table.insert(raiders[at], m)
     end
+  end
+  for at, robbers in pairs(raiders) do
+    local m = robbers[1]
+    if not warned[at] then warned[at] = true; tnx.play_sound("nordic_villages:horn", m.x, m.y + 2, m.z) end
+  end
+  for at in pairs(warned) do
+    if not raiders[at] then warned[at] = nil end
   end
   for at, by in pairs(kills) do
     if not raiders[at] then

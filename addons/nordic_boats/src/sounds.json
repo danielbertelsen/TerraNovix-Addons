@@ -1,3 +1,19 @@
-{ "sounds": {
-  "nordic_boats:engine": { "file": "engine.ogg", "volume": 0.7, "loop": true }
-} }
+{
+  "sounds": {
+    "nordic_boats:engine": {
+      "file": "engine.ogg",
+      "volume": 0.7,
+      "loop": true
+    },
+    "nordic_boats:sail": {
+      "file": "sail.ogg",
+      "volume": 0.6,
+      "cooldown": 3
+    },
+    "nordic_boats:bail": {
+      "file": "bail.ogg",
+      "volume": 0.6,
+      "cooldown": 0.5
+    }
+  }
+}

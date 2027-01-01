@@ -1,5 +1,11 @@
 # Nordic Circuits: endringer
 
+## 0.9.0 (punkt 877)
+- **Signalluke:** en luke du setter på en maskin eller i veggen på en multiblokk, og kobler til buntkabel. Høyreklikk den og velg hva hver av de 16 fargene gjør: styre maskinen (start og stopp, fart, eller maskinens egne valg) eller melde fra om den (temperatur, fart, hvor full en tank er). Ingen PLS trengs.
+- **PLS-luke** er det nye navnet på I/O-porten. Den er den samme blokka, og går nå også i veggen på reaktorene i Nordic Nuclear.
+- PLS-en kan lese **hvor full** hver tank og hvert lager i en maskin er (`fill`, 0 til 1), både i Lua og FBD.
+- Teksturen på signalluka er en plassholder.
+
 ## 0.8.1 (punkt 780)
 - Lyd: klikk på spak, knapp, trykkplate og dispenser, og hvesing fra stempelet.
 

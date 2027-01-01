@@ -25,6 +25,7 @@ tnx.on("item_used", function(e)
   if wide and cars.near(p.x, p.y, p.z, 3) then return cars.say(e.player, "switch.busy") end
   local branch = not tracks.branch(p)
   tracks.set_branch(p, branch)
+  tnx.play_sound(M .. "switch", p.x + 0.5, p.y + 0.5, p.z + 0.5)
   cars.say(e.player, branch and "switch.branch" or "switch.straight")
   if wide then couple.changed() else run.changed() end
 end)

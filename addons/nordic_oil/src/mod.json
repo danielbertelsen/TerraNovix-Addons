@@ -5,7 +5,7 @@
   "version": "0.5.0",
   "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
   "category": "machines",
-  "api": "1.279",
+  "api": "1.282",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [ "base", "nordic_machines", "nordic_logistics", "nordic_power" ],

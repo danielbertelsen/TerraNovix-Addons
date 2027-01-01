@@ -4,7 +4,7 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.279 (2026-12-31, Forurensing med ferdige følger (punkt 864))
+## 1.282 (2026-12-31, Forurensing med ferdige følger (punkt 864))
 - **Kjernen har røyk (`tnx:smoke`) og sur gass (`tnx:sour_gas`) selv**, med følger for planter, dyr, vann og spilleren: varsel i fire trinn, lunger som slites (`tnx:lungs`), hoste, og surt vann som svir.
 - **To verdensinnstillinger:** hvor sterkt det virker (`pollution`: av, mild, vanlig, streng) og hvor lenge det varer (`pollution_time`).
 - **Egne slag med egne følger:** `toxic`, `acid`, `radiation` og `effect` i `register_pollutant`.
@@ -14,6 +14,23 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **Brudd:** addonene kan ha seks egne slag til sammen, ikke åtte. `pollution.emit` uten `height` følger filteret og pipa på blokka.
 - Test: `native/bench/pollution_life_test.cpp`.
 - Egenskaper: `pollution_kinds`.
+
+## 1.281 (2026-12-31, Arbeidstempo for NPC-er (punkt 872))
+- **`npcs.set_pace(id, factor)`**: hvor fort en NPC går, bygger og graver, fra 0,5 til 2 (1 er vanlig). Lagres med NPC-en.
+- Egenskaper: `npc_pace`.
+
+## 1.280 (2026-12-31, Styringsluker i maskiner og multiblokker (punkt 877))
+- **`"#merkelapp"` i `register_multiblock`** (`key`, `walls`, `corners`, `inside`) godtar alle blokkene i merkelappen. `#tnx:control_hatch` er styringslukene, så en maskinaddon tar imot dem uten å kreve addonen som har dem. En `formed_model` skjuler dem ikke.
+- **En programmerbar blokk som også er en `port`** ser maskinen den står ved fra sitt eget program. Med `ports = {}` er den ikke på noen buss.
+- **`fill`** på maskiner: hvor full hver buffer er, 0 til 1.
+- Flate ikoner (ledninger, planter og ting på bakken) får fargetonen til blokka (`tint`); de 16 isolerte ledningene var alle hvite.
+- Test: `native/bench/plc_io_test.cpp`, `game/tools/test_formed_models.gd`, `game/tools/test_block_icons.gd`.
+- Egenskaper: `multiblock_tags`, `bus_hatch`, `io_fill`.
+
+## 1.279 (2026-12-31, Lyd på pumper, kompressorer og bånd (punkt 873))
+- `sound` i `register_grid_node` går som en løkke nær spilleren så lenge noden fører noe. Høyst fire løkker om gangen, valgt i C++.
+- Test: `native/bench/near_sounds_test.cpp`, `game/tools/test_belt_item_game.gd`.
+- Egenskaper: `node_sound`.
 
 ## 1.278 (2026-12-31, Stempler ved kysten og stempler med eget biom (punkt 867 og 868))
 - **`"coast": true`** i `register_stamp` / `stamps`: stempelet legges over en strandlinje, med høyder over havet i stedet for over landet rundt. Kjernen velger sted og dreining der land og sjø langs kanten passer med kartet. For fjorder, skjærgårder og klippekyst.

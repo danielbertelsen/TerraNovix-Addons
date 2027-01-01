@@ -5,7 +5,7 @@
   "version": "0.21.0",
   "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench, and cast cobalt, titanium and tungsten tools with Nordic Ores. Press plates, rods and wire with the trip hammer (Nordic Machines). With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
   "category": "machines",
-  "api": "1.279",
+  "api": "1.282",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [

@@ -24,9 +24,11 @@ local function turn_of(id)
     return TURNS[id:sub(#FAUCET + 1)]
 end
 
--- The bar of a metal: our own, or Nordic Smithing's for the alloys we have no bar of.
+-- The bar of a metal: our own, or Nordic Smithing's for the alloys we have no bar of. Steel is Nordic Machines' bar when it
+-- is on (as in the smelter), so that there is one steel bar.
 local function bar(m)
     if m.ingot then return m.ingot end
+    if m.id == "steel" and tnx.mods.is_loaded("nordic_machines") then return "nordic_machines:steel_ingot" end
     return tnx.mods.is_loaded("nordic_smithing") and ("nordic_smithing:" .. m.id .. "_ingot") or nil
 end
 

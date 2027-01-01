@@ -5,7 +5,7 @@
   "version": "0.4.0",
   "description": "Shared machine parts for other addons: machine casings in tiers I-V, circuit boards, gears, motors, pipes, coils and wear parts. Only the parts other addons order are shown. Chimneys and filters for every machine that smokes.",
   "category": "machines",
-  "api": "1.279",
+  "api": "1.282",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [

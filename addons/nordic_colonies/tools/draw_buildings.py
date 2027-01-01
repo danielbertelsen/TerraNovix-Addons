@@ -18,7 +18,7 @@ ADDONS = ("base", "nordic_building_blocks", "nordic_villages")  # what the build
 CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&*+,-/:;<=>?@^_|~"
 WALLS = {"townhall": "v:red_boards", "residence": "v:ochre_boards", "builder": "oak_planks", "warehouse": "v:tarred_planks",
          "forester": "spruce_planks", "farm": "v:red_boards", "kitchen": "birch_planks", "mine": "v:tarred_planks", "watchtower": "stone_bricks",
-         "smithy": "cobble", "workshop": "oak_planks", "barn": "v:red_boards", "fishery": "v:tarred_planks"}
+         "smithy": "cobble", "workshop": "oak_planks", "barn": "v:red_boards", "fishery": "v:tarred_planks", "school": "v:ochre_boards", "university": "stone_bricks"}
 
 
 def block(b):
@@ -242,6 +242,36 @@ def fishery(lvl):
     return h
 
 
+def school(lvl):
+    """A lectern for the teacher and benches for the pupils."""
+    h, w, d = shell("school", lvl)
+    hut(h, 0, 1, "school")
+    h.put(-1, 1, 1, "lectern"), h.put(-w + 1, 1, 1, "books"), h.put(w - 1, 1, 1, "chest"), h.put(-w + 1, 2, 1, "candle")
+    for z in range(3, d - 1, 2):  # a table and a stool on both sides of the aisle
+        for x in (-w + 1, w - 1):
+            h.put(x, 1, z, "v:table"), h.put(x, 1, z + 1, "v:stool")
+    if lvl == 3:
+        h.put(-w + 1, 2, 3, "candle"), h.put(w - 1, 2, 3, "candle")
+    h.markers.append(("work", "teacher", (0, 1, 2)))
+    return h
+
+
+def university(lvl):
+    """Books along the walls, tables to read at and benches for the experiments."""
+    h, w, d = shell("university", lvl)
+    hut(h, 0, 1, "university")
+    h.put(-1, 1, 1, "lectern"), h.put(1, 1, 1, "chest"), h.put(-w + 1, 1, 1, "books"), h.put(w - 1, 1, 1, "books")
+    h.put(-w + 1, 2, 1, "books"), h.put(w - 1, 2, 1, "books")
+    for z in range(2, d - 1):
+        h.put(-w + 1, 1, z, "books" if z % 2 == 0 else "v:table")
+        h.put(w - 1, 1, z, "v:table" if z % 2 == 0 else "v:stool")
+    h.put(w - 1, 2, 2, "candle"), h.put(-w + 1, 2, 3, "v:lantern")
+    if lvl == 3:
+        h.put(0, 4, 4, "v:hanging_lantern"), h.put(0, 4, 7, "v:hanging_lantern"), h.put(w - 1, 1, d - 1, "furnace")
+    h.markers.append(("work", "scholar", (0, 1, 2)))
+    return h
+
+
 def export(h):
     """The house as the structure tool writes it."""
     c = h.c
@@ -266,7 +296,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery, school, university):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

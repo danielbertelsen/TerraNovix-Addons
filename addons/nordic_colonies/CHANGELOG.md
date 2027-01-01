@@ -1,5 +1,11 @@
 # Endringer
 
+## 0.15.0
+- **Skole og universitet (punkt 859):** to nye bygg i tre nivåer, med lærere og lærde. I den nye fanen Forskning i rådhuset velger du hva de skal arbeide med, og betaler med noe fra kistene. Et emne tar omtrent 4 til 12 minutter for én innbygger, og kortere tid når flere eller flinkere arbeider med det.
+- **Noen bygg må læres først:** skolen låser opp fjøset, smia og universitetet. Universitetet låser opp nivå 3 for alle bygg. Alt en ny koloni trenger, er åpent fra start.
+- Universitetet kan også gi bedre verktøy, bedre læremåter og sterkere vakter.
+- En skole med lærer gjør at alle innbyggerne lærer yrkene sine fortere.
+
 ## 0.14.0
 - **Innbyggerne har evner (punkt 862):** styrke, håndlag, natur, matlaging, rask til beins og kløkt, fra 1 til 10. Hvert yrke bruker to av dem. Den som passer godt, arbeider opptil halvannen gang så fort, og den som passer dårlig, bruker litt lengre tid. De blir bedre av å arbeide.
 - **Velg folk til jobber:** trykk på en innbygger i rådhuset, eller høyreklikk på dem ute, for å se evnene og velge yrke. Er alle plassene tatt, bytter du ut den som passer dårligst.

@@ -5,6 +5,7 @@ local needs = require("needs")
 local buildings = require("buildings")
 local preview = require("preview")
 local skills = require("skills")
+local research = require("research")
 local S = {}
 local open = {} -- player -> colony id
 -- player -> { colony, x, y, z, kind, at (where the door will be), rot, ahead (the way the player looked), top }: the building site
@@ -28,14 +29,15 @@ function S.open(player, c)
   local mine = c.owner == player
   for i, b in ipairs(c.buildings) do
     local k = buildings.kind(b.kind)
-    local more = k and not b.job and (b.level < #k.levels or b.lacks)
+    local topic = k and not b.job and not b.lacks and b.level < #k.levels and research.lock(c, b.kind, b.level + 1)
+    local more = k and not b.job and not topic and (b.level < #k.levels or b.lacks)
     built[i] = { id = tostring(i), text = k and k.name_key or b.kind, count = b.level, enabled = mine and more or false,
-      note = M .. (b.job and (b.missing and "row_missing" or "row_building") or b.lacks and "row_lacking" or more and "row_upgrade" or "row_done") }
+      note = M .. (b.job and (b.missing and "row_missing" or "row_building") or b.lacks and "row_lacking" or topic and "locked_" .. topic or more and "row_upgrade" or "row_done") }
     lacking = lacking or (b.lacks ~= nil and not b.missing)
     for item, n in pairs(b.missing or b.lacks or {}) do missing[#missing + 1] = { id = i .. item, item = item, count = n, enabled = false } end
   end
   local widgets = {
-    { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" } } },
+    { type = "tabs", id = "page", tabs = { { id = "colony", text = M .. "tab_colony" }, { id = "people", text = M .. "tab_people" }, { id = "buildings", text = M .. "tab_buildings" }, { id = "research", text = M .. "tab_research" } } },
     { type = "label", tab = "colony", text = M .. "summary", args = { people = #c.people, beds = #c.beds, max = tnx.settings.get("max_citizens") or 50 } },
     { type = "label", tab = "colony", text = M .. "happiness", args = { value = happy } },
     { type = "label", tab = "colony", text = M .. (happy < 50 and "hint_unhappy" or #c.beds > #c.people and "hint_wait" or "hint_beds") },
@@ -51,6 +53,14 @@ function S.open(player, c)
     widgets[#widgets + 1] = { type = "label", tab = "buildings", text = M .. (lacking and "lacking" or "missing") }
     widgets[#widgets + 1] = { type = "list", id = "missing", tab = "buildings", rows = missing, height = 120 }
   end
+  local topics = {}
+  for i, t in ipairs(research.ALL) do
+    local state, percent = research.state(c, t.id)
+    topics[i] = { id = t.id, text = M .. "topic_" .. t.id, item = t.item, count = t.count, enabled = mine and state == "ready", args = { percent = percent, level = t.level },
+      note = M .. "topic_" .. (state == "house" and t.where or state == "after" and "after_" .. t.after or state) }
+  end
+  widgets[#widgets + 1] = { type = "label", tab = "research", text = M .. "hint_research" }
+  widgets[#widgets + 1] = { type = "list", id = "topics", tab = "research", rows = topics, height = 300, press = true }
   tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 560, widgets = widgets })
 end
 
@@ -109,7 +119,10 @@ function S.site(player, c, x, y, z)
   if s and s.kind and s.x == x and s.y == y and s.z == z then return place(player, c, s) end
   site[player] = { colony = c.id, x = x, y = y, z = z }
   local rows = {}
-  for i, k in ipairs(buildings.kinds()) do rows[i] = { id = k.id, text = k.name_key } end
+  for i, k in ipairs(buildings.kinds()) do
+    local topic = research.lock(c, k.id, 1)
+    rows[i] = { id = k.id, text = k.name_key, enabled = not topic, note = topic and M .. "locked_" .. topic or nil }
+  end
   tnx.ui.open(player, "site", { title = M .. "site_title", width = 420, widgets = {
     { type = "label", text = M .. "site_hint" },
     { type = "list", id = "kind", rows = rows, height = 280, press = true },
@@ -121,7 +134,7 @@ local MOVES = { ahead = { 0, 0, -1 }, back = { 0, 0, 1 }, left = { -1, 0, 0 }, r
 -- A button in the window of a building site.
 local function pressed(c, s, e)
   local move = MOVES[e.button]
-  if e.button == "kind" and buildings.kind(e.row) then
+  if e.button == "kind" and buildings.kind(e.row) and not research.lock(c, e.row, 1) then
     s.kind, s.at, s.rot = e.row, { s.x, s.y, s.z }, buildings.facing(e.player, s.x, s.z)
     s.ahead = s.rot
   elseif not s.kind then return
@@ -171,6 +184,9 @@ tnx.on("ui_action", function(e)
   elseif e.window == "townhall" and e.button == "buildings" then
     buildings.upgrade(c, tonumber(e.row), e.player)
     tnx.ui.close(e.player, "townhall")
+  elseif e.window == "townhall" and e.button == "topics" then
+    research.start(c, e.row)
+    S.open(e.player, c)
   elseif e.window == "townhall" and e.button == "rename" then
     c.name = tostring(e.values and e.values.name or ""):sub(1, 40)
     colony.save(c)

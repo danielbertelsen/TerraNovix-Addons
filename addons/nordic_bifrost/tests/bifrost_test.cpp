@@ -7,6 +7,8 @@
 
 #include <algorithm>
 #include <chrono>
+#include <filesystem>
+#include <memory>
 
 static std::string ROOT, CORE;
 static std::string S(int64_t v) { return std::to_string(v); }
@@ -199,9 +201,9 @@ static std::string breaks(Env &e, const std::string &block, int x, int y, int z)
 }
 
 // ---- Setting up ------------------------------------------------------------------------------------------------------------------------------
-static void load(Env &e, std::vector<std::string> with = {}, bool plant = false) {
-	boxes.clear(), dropped.clear(), said.clear();
-	bag.assign(36, { "", 0 });
+// `data`: the file the addons save in. `again`: the same world, and what the chests and the player hold, after a restart.
+static void load(Env &e, std::vector<std::string> with = {}, bool plant = false, const std::string &data = "", bool again = false) {
+	if (!again) boxes.clear(), dropped.clear(), said.clear(), bag.assign(36, { "", 0 });
 	ui = ModValue();
 	ModValue v, book;
 	std::string err;
@@ -248,6 +250,7 @@ static void load(Env &e, std::vector<std::string> with = {}, bool plant = false)
 	cat.set("items", list);
 	e.mm.set_catalog(cat);
 	e.mm.set_game_query(query);
+	if (!data.empty()) e.mm.open_addon_data(data);
 	e.mm.start_world(1, &e.w);
 	no_errors(e, "start");
 }
@@ -307,7 +310,7 @@ int main(int argc, char **argv) {
 	std::setbuf(stdout, nullptr);
 	CORE = argv[1], ROOT = argv[2];
 	if (argc > 3) { // one of them: the number
-		void (*all[])() = { test_storage, test_crafting, test_machines, test_ports, test_power, test_tablet, test_together, test_cost, test_big };
+		void (*all[])() = { test_storage, test_crafting, test_machines, test_ports, test_power, test_tablet, test_together, test_cost, test_big, test_restart };
 		all[std::atoi(argv[3])]();
 		return std::printf(failures ? "%d FEIL\n" : "OK\n", failures), failures ? 1 : 0;
 	}
@@ -320,6 +323,7 @@ int main(int argc, char **argv) {
 	test_together();
 	test_cost();
 	test_big();
+	test_restart();
 	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
 	return failures ? 1 : 0;
 }

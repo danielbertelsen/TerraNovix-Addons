@@ -392,3 +392,66 @@ static void test_big() {
 	CHECK_MSG(!row("chosen", "base:thing_3998").empty(), "porten: " + shown());
 	no_errors(e, "stor hall");
 }
+
+// The world is saved and loaded again and again in the middle of a job with many steps, one of them in a furnace.
+static void test_restart() {
+	std::printf("omstart midt i jobber: alt kommer tilbake, jobbene blir ferdige, ingenting forsvinner eller dobles\n");
+	const std::string data = (std::filesystem::temp_directory_path() / "bifrost_restart.json").string();
+	std::filesystem::remove(data);
+	auto e = std::make_unique<Env>();
+	load(*e, {}, true, data);
+	hall(*e, 2, 2, true);
+	e->w.place(e->mm, 1, 8, 0, "drv:low");
+	run(*e, 3);
+	for (int x = 7; x <= 9; x++) e->w.place(e->mm, x, 11, 3, N("data_cable"));
+	e->w.place(e->mm, 10, 11, 3, N("assembler"));
+	box(*e, { 11, 11, 3 }, "furnace");
+	run(*e, 2);
+	give(N("recipe_card"), 4), publish(*e);
+	learn(*e, 3, 10, 3, { PLANKS, STICK, PICK });
+	click(*e, N("assembler"), 10, 11, 3);
+	change(*e, "from", ModValue::string("m0"));
+	press(*e, "learn", row("learn", IRON));
+	CHECK_MSG(!row("forget", IRON).empty(), shown());
+	put(*e, LOG, 200), put(*e, ORE, 600), put(*e, IRON, 30);
+	ask(*e, PICK, 40);
+	CHECK_MSG(says("plan_ok"), shown());
+	press(*e, "go");
+	ask(*e, PICK, 25), press(*e, "go");
+	ask(*e, STICK, 90), press(*e, "go");
+	ui = ModValue();
+	// Everything there is, wherever it is: in the racks, the furnace, the player's bag and on the ground. No job is left when it is asked.
+	const auto total = [&](const std::string &item) {
+		return stored(*e, item) + in_box({ 11, 11, 3 }, item) + have(item) + dropped[item];
+	};
+	int restarts = 0;
+	const auto jobs = [&] { terminal(*e); const size_t n = rows("jobs").size(); ui = ModValue(); stand(*e, 300, 10, 300); return n; };
+	CHECK_MSG(jobs() == 3, "jobber: " + S(jobs()));
+	for (int i = 0; i < 400 && jobs(); i++) {
+		for (int t = 0; t < 7; t++) { // a tick at a time, so the save comes everywhere in a step
+			e->mm.tick(TICK_STEP), play(*e);
+			auto &f = boxes[{ 11, 11, 3 }].slots; // the furnace: one ore in ten ticks
+			if (t == 3 && f.count(1)) {
+				const int n = std::min(4, f[1].second);
+				if ((f[1].second -= n) == 0) f.erase(1);
+				f[3] = { IRON, (f.count(3) ? f[3].second : 0) + n };
+			}
+		}
+		if (i % 3) continue;
+		const int before = stored(*e, LOG) + stored(*e, IRON) + stored(*e, ORE);
+		e->mm.stop_world();
+		auto next = std::make_unique<Env>();
+		next->w = e->w;
+		e = std::move(next);
+		load(*e, {}, true, data, true);
+		restarts++;
+		CHECK_MSG(stored(*e, LOG) + stored(*e, IRON) + stored(*e, ORE) == before, "diskene etter omstart " + S(restarts));
+		run(*e, 3);
+	}
+	std::printf("  %d omstarter\n", restarts);
+	CHECK_MSG(jobs() == 0, "jobbene ble ferdige");
+	CHECK_MSG(total(PICK) == 65, "hakker: " + S(total(PICK)));
+	CHECK_MSG(total(IRON) + total(ORE) + 3 * total(PICK) == 630, "jern: " + S(total(IRON)) + " + " + S(total(ORE)));
+	// A log is four planks or eight sticks.
+	CHECK_MSG(8 * total(LOG) + 2 * total(PLANKS) + total(STICK) + 2 * total(PICK) == 1600, "tre: " + S(total(LOG)) + ", " + S(total(PLANKS)) + ", " + S(total(STICK)));
+}

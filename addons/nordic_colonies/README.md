@@ -4,12 +4,12 @@ Din egen bosetting: sett ut et **rådhus**, og folk flytter inn etter hvert som 
 
 ## Versjon 0.1.0 (første del av punkt 601)
 - **Rådhuset** lages på arbeidsbenken (8 planker og 4 stein). Der du setter det, blir det en koloni: landet er 65 × 65 blokker rundt rådhuset, og bare du bygger, graver og åpner kister der. Én koloni per spiller, og ikke oppå en annen.
-- **Innflytting:** hver seng du setter på koloniens land etter at rådhuset står, gir plass til én innbygger. De kommer en om gangen, omtrent ett minutt mellom hver, opp til grensen i innstillingen «Høyeste antall innbyggere per koloni» (50 som standard).
+- **Innflytting:** hver seng på koloniens land gir plass til én innbygger. De kommer en om gangen, omtrent ett minutt mellom hver, opp til grensen i innstillingen «Høyeste antall innbyggere per koloni» (50 som standard).
 - **Dagen:** innbyggerne rusler rundt rådhuset om dagen og går til senga si om kvelden (kl. 21 til 6). Figurene finnes bare mens en spiller er i nærheten.
 - **Vinduet** (høyreklikk rådhuset): kolonien med navn, innbyggerne i en liste med søk, og byggene som kommer.
 - Tar du bort rådhuset, legges kolonien ned.
 
-Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598), yrker, lager og behov (punkt 602). Senger som sto der før rådhuset, telles ikke.
+Ikke med ennå: byggmester og bygging (venter på byggeordrer i core, punkt 598), yrker, lager og behov (punkt 602).
 
 ## Versjon 0.2.0: behov
 Innbyggerne har sult og søvn, og kulde, varme og væte når verdensvalget «Klima påvirker innbyggerne» er på (velges i «Opprett verden», standard på). Reglene og tallene står øverst i `src/needs.lua`: sulten etter ca. tjue minutter, fryser under 5 grader (dobbelt så fort når de er våte), for varme over 28 grader, våte i regn uten tak. Sultne spiser fra kister på koloniens land, og de som fryser eller er for varme, går hjem. Regn alene sender ingen hjem. Behovene står stille mens ingen spiller er i nærheten (figurene finnes ikke da).
@@ -35,6 +35,8 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
 ## Versjon 0.17.0: større land
+`src/colony.lua` `search()` leter opp senger, kister og arbeidsplasser som sto på landet før det ble koloniens: når rådhuset settes, og når landet vokser. Den tar en rute på 16 × 16 i hvert tikk, og venter med ruter som ikke er lastet (`c.unseen`). Prøves av `tests/nc_before_test.gd`.
+
 Landet er en firkant (`C.land` i `src/colony.lua`): kvadratet rådhuset gir, og det byggene ved kanten har lagt til (`c.wide`, `C.reach`). Tallene er `EDGE` og `TOWER` i `src/buildings.lua` og `MOST` i `src/colony.lua`. Prøves av `tests/nc_land_test.gd`.
 
 ## Versjon 0.16.0: bymur
@@ -44,7 +46,7 @@ Delene er 7 × 7 rundt ankeret, og muren følger midtlinjen (`rampart` i `tools/
 `src/research.lua` har alle emnene i én tabell: hvor de læres, hva de koster, hvor lang tid de tar og hva de åpner. `R.lock` sier hva et bygg venter på. Kolonien husker `known` (lært) og `study` (i gang, ett emne per hus). Prøves av `tests/nc_research_test.gd`.
 
 ## Versjon 0.14.0: evner
-`src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
+`src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. `src/citizens.lua` gir den farten til figuren med `npcs.set_pace`. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
 
 ## Versjon 0.11.0: 200 innbyggere
 - **Landet** er 65 blokker bredt når rådhuset settes ut, og 81, 97 og 129 når et rådhus er bygd med byggeplassen til nivå 1, 2 og 3 (`LAND` i `src/colony.lua`). 200 senger er 34 boliger på nivå 3.

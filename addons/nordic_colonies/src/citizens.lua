@@ -275,6 +275,11 @@ local function look(r, k, who, i)
         tnx.areas.set_role(c.area, ref, "member")
         if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
       end
+      local fast = who.job and speed(c, who, who.job) or 1
+      if tnx.npcs.set_pace and l.pace ~= fast then -- how fast they walk, build and dig: set again when they learn, or get better tools
+        l.pace = fast
+        tnx.npcs.set_pace(id, fast)
+      end
       guard.body(n.uid, id)
       k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard" and speed(c, who, "guard") * (research.known(c, "training") and 1.25 or 1), l = l }
       local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must

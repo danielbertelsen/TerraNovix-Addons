@@ -590,7 +590,7 @@ Områder: [`areas`](#areas), [`atmosphere`](#atmosphere), [`blocks`](#blocks), [
 | `tnx.npcs.protect_area(area, x1, y1, z1, x2, y2, z2 [, owner])` | K | mobs.control |
 | `tnx.npcs.remove(id)` | K | mobs.control |
 | `tnx.npcs.respawn(id [, x, y, z])` | K | mobs.control |
-| `tnx.npcs.set_pace(id, factor)` | K |  |
+| `tnx.npcs.set_pace(id, factor)` | K | mobs.control |
 | `tnx.npcs.set_yaw(id, yaw)` | K | mobs.control |
 | `tnx.npcs.take(id, item, count)` | K | mobs.control |
 | `tnx.npcs.unprotect_area(area)` | K | mobs.control |

@@ -72,6 +72,14 @@ func _body(who: String):
 	return null
 
 
+## How fast the figure with this name works (1 is the usual).
+func _pace(who: String) -> float:
+	for n in main._host.game.entities.npcs.npcs.values():
+		if String(n.get("name", "")) == who:
+			return float(n.get("pace", 1.0))
+	return 0.0
+
+
 ## Whether the figure with this name shows that trade over its head ("" = none).
 func _has(who: String, job: String) -> bool:
 	var m = _body(who)
@@ -137,6 +145,8 @@ func _start() -> void:
 	check("den som er best til mat, blir kokk", await _until(func() -> bool: return _has("Innbygger 3", "cook"), 60.0))
 	check("den som er best med natur, blir bonde", _has("Innbygger 2", "farmer"))
 	check("en annen er uten arbeid", await _until(func() -> bool: return _has("Innbygger 4", ""), 10.0))
+	check("den flinke bonden er rask (%.2f)" % _pace("Innbygger 2"), await _until(func() -> bool: return absf(_pace("Innbygger 2") - 1.17) < 0.01, 10.0))
+	check("den uten arbeid har vanlig fart (%.2f)" % _pace("Innbygger 4"), is_equal_approx(_pace("Innbygger 4"), 1.0))
 	main.player.ui_open = false
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset åpnes", await _until(func() -> bool: return _shows("townhall"), 10.0))
@@ -158,6 +168,7 @@ func _start() -> void:
 	process_frame.connect(watch)
 	_window()._row_pressed("cook", P + "citizen", "trade")
 	check("innbygger 4 er kokk nå", await _until(func() -> bool: return _has("Innbygger 4", "cook"), 20.0))
+	check("en dårlig kokk er treg", await _until(func() -> bool: return absf(_pace("Innbygger 4") - 0.837) < 0.01, 10.0))
 	check("figuren ble aldri borte (%d bilder) og hoppet ikke (%.2f blokker)" % [gone[0], jump[0]], gone[0] <= 1 and jump[0] < 0.4)
 	process_frame.disconnect(watch)
 	check("den gamle kokken er uten arbeid", await _until(func() -> bool: return _has("Innbygger 3", ""), 20.0))

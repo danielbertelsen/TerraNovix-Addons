@@ -4038,6 +4038,7 @@
   "mobs.flank": "mobs.control",
   "npcs.respawn": "mobs.control",
   "npcs.set_yaw": "mobs.control",
+  "npcs.set_pace": "mobs.control",
   "ents.set_yaw": "mobs.control",
   "pollution.emit": "world.edit",
   "pollution.set_block": "world.edit",

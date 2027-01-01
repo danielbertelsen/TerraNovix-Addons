@@ -654,6 +654,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.npcs.remove(id)` (mobs.control)
 - `tnx.npcs.move_to(id, x, y, z [, reach [, via]])` (mobs.control)
 - `tnx.npcs.set_yaw(id, yaw)` (mobs.control), punkt 583
+- `tnx.npcs.set_pace(id, factor)` (mobs.control), punkt 872
 - `tnx.npcs.cancel(id)` (mobs.control)
 - `tnx.npcs.give(id, item, count)` (mobs.control)
 - `tnx.npcs.take(id, item, count)` (mobs.control)

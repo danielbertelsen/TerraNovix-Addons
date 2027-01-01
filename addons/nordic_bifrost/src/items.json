@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "nordic_bifrost:disk_1",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:disk_1",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:disk_2",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:disk_2",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:disk_3",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:disk_3",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:disk_4",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:disk_4",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:processor_1",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:processor_1",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:processor_2",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:processor_2",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:processor_3",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:processor_3",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:processor_4",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:processor_4",
+      "stack": 16
+    },
+    {
+      "id": "nordic_bifrost:recipe_card",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:recipe_card",
+      "stack": 64
+    },
+    {
+      "id": "nordic_bifrost:tablet",
+      "category": "nordic_bifrost:bifrost",
+      "texture": "nordic_bifrost:tablet",
+      "stack": 1
+    }
+  ]
+}

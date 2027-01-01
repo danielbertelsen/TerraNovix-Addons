@@ -56,7 +56,7 @@
     },
     {
       "id": "nordic_farming:rye_dough",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         {
           "item": "nordic_farming:rye_flour",
@@ -78,7 +78,7 @@
     },
     {
       "id": "nordic_farming:barley_dough",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         {
           "item": "nordic_farming:barley_flour",
@@ -100,7 +100,7 @@
     },
     {
       "id": "nordic_farming:wheat_dough",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         {
           "item": "nordic_farming:wheat_flour",
@@ -140,7 +140,7 @@
     },
     {
       "id": "nordic_farming:lefse_dough",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:potato",
         "nordic_farming:potato",
@@ -153,19 +153,23 @@
     },
     {
       "id": "nordic_farming:bowl",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        "#base:planks"
+      "pattern": [
+        "A  ",
+        " AA"
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_farming:bowl",
-        "count": 2
+        "count": 6
       }
     },
     {
       "id": "nordic_farming:linen_thread",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         {
           "item": "nordic_farming:flax",
@@ -178,7 +182,7 @@
     },
     {
       "id": "nordic_farming:fishing_rod",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -196,7 +200,7 @@
     },
     {
       "id": "nordic_farming:make_dye_red",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:madder"
       ],
@@ -207,7 +211,7 @@
     },
     {
       "id": "nordic_farming:make_dye_yellow",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:weld"
       ],
@@ -218,7 +222,7 @@
     },
     {
       "id": "nordic_farming:make_dye_blue",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:woad"
       ],
@@ -229,7 +233,7 @@
     },
     {
       "id": "nordic_farming:make_dye_black",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "base:coal"
       ],
@@ -240,7 +244,7 @@
     },
     {
       "id": "nordic_farming:make_dye_white",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:wheat_flour"
       ],
@@ -251,7 +255,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_orange",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_red",
         "nordic_farming:dye_yellow"
@@ -263,7 +267,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_green",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_yellow",
         "nordic_farming:dye_blue"
@@ -275,7 +279,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_lime",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_green",
         "nordic_farming:dye_white"
@@ -287,7 +291,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_cyan",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_blue",
         "nordic_farming:dye_green"
@@ -299,7 +303,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_light_blue",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_blue",
         "nordic_farming:dye_white"
@@ -311,7 +315,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_purple",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_red",
         "nordic_farming:dye_blue"
@@ -323,7 +327,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_pink",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_red",
         "nordic_farming:dye_white"
@@ -335,7 +339,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_magenta",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_purple",
         "nordic_farming:dye_pink"
@@ -347,7 +351,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_brown",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_red",
         "nordic_farming:dye_green"
@@ -359,7 +363,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_gray",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_black",
         "nordic_farming:dye_white"
@@ -371,7 +375,7 @@
     },
     {
       "id": "nordic_farming:mix_dye_light_gray",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:dye_gray",
         "nordic_farming:dye_white"
@@ -383,7 +387,7 @@
     },
     {
       "id": "nordic_farming:beehive",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -401,7 +405,7 @@
     },
     {
       "id": "nordic_farming:honey_cake_dough",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         {
           "item": "nordic_farming:rye_flour",
@@ -424,7 +428,7 @@
     },
     {
       "id": "nordic_farming:beeswax_candle",
-      "type": "process",
+      "type": "shapeless",
       "ingredients": [
         "nordic_farming:beeswax",
         "nordic_farming:linen_thread"
@@ -436,7 +440,8 @@
     },
     {
       "id": "nordic_farming:apple_cake_batter",
-      "type": "process",
+      "type": "shapeless",
+      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:apple_cake_batter"
       },
@@ -466,7 +471,8 @@
     },
     {
       "id": "nordic_farming:berry_cake_batter",
-      "type": "process",
+      "type": "shapeless",
+      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:berry_cake_batter"
       },
@@ -496,7 +502,8 @@
     },
     {
       "id": "nordic_farming:carrot_cake_batter",
-      "type": "process",
+      "type": "shapeless",
+      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:carrot_cake_batter"
       },
@@ -526,7 +533,7 @@
     },
     {
       "id": "nordic_farming:harvester",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -548,7 +555,7 @@
     },
     {
       "id": "nordic_farming:sprinkler",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -567,7 +574,7 @@
     },
     {
       "id": "nordic_farming:quern",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -582,7 +589,7 @@
     },
     {
       "id": "nordic_farming:kitchen",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         "base:furnace",
@@ -597,7 +604,7 @@
     },
     {
       "id": "nordic_farming:smokehouse",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -612,21 +619,23 @@
     },
     {
       "id": "nordic_farming:composter",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 6
-        }
+      "pattern": [
+        "AAA",
+        "AA ",
+        "A  "
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_farming:composter"
       }
     },
     {
       "id": "nordic_farming:loom",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {

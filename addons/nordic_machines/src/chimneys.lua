@@ -20,7 +20,7 @@ tnx.register_recipe({ id = CHIMNEY, type = "shaped", station = "base:workbench",
     key = { B = "base:stone_bricks" }, result = { item = CHIMNEY, count = 4 } })
 tnx.register_recipe({ id = FILTER, type = "shaped", station = "base:workbench", pattern = { "IWI", "WCW", "IWI" },
     key = { I = "base:iron_ingot", W = "base:wool", C = CHIMNEY }, result = { item = FILTER } })
-tnx.register_recipe({ id = P .. "coal_from_soot", type = "process", ingredients = { { item = SOOT, count = 4 } }, result = { item = "base:coal", count = 1 } })
+tnx.register_recipe({ id = P .. "coal_from_soot", type = "shapeless", ingredients = { { item = SOOT, count = 4 } }, result = { item = "base:coal", count = 1 } })
 tnx.register_machine({ id = FILTER, block = FILTER, buffers = { [SOOT] = { capacity = 64, port = "out" } } })
 
 -- The chimney of a machine: a column of chimney blocks that touches it or stands on it. Answers its height, its filter and its top.

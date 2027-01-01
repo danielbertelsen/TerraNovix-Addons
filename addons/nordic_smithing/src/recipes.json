@@ -2,18 +2,16 @@
   "recipes": [
     {
       "id": "nordic_smithing:smelter_bricks",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:clay",
-          "count": 2
-        },
-        {
-          "item": "#base:building_stone",
-          "count": 2
-        }
+      "pattern": [
+        "AB",
+        "BA"
       ],
+      "key": {
+        "A": "base:clay",
+        "B": "#base:building_stone"
+      },
       "result": {
         "item": "nordic_smithing:smelter_bricks",
         "count": 4
@@ -21,18 +19,17 @@
     },
     {
       "id": "nordic_smithing:smelter_controller",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:furnace",
-          "count": 1
-        },
-        {
-          "item": "nordic_smithing:smelter_bricks",
-          "count": 4
-        }
+      "pattern": [
+        " B ",
+        "BAB",
+        " B "
       ],
+      "key": {
+        "A": "base:furnace",
+        "B": "nordic_smithing:smelter_bricks"
+      },
       "result": {
         "item": "nordic_smithing:smelter_controller",
         "count": 1
@@ -40,18 +37,15 @@
     },
     {
       "id": "nordic_smithing:smelter_tap",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "nordic_smithing:smelter_bricks",
-          "count": 2
-        },
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "ABA"
       ],
+      "key": {
+        "A": "nordic_smithing:smelter_bricks",
+        "B": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_smithing:smelter_tap",
         "count": 1
@@ -59,14 +53,15 @@
     },
     {
       "id": "nordic_smithing:casting_basin",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "nordic_smithing:smelter_bricks",
-          "count": 5
-        }
+      "pattern": [
+        "A A",
+        "AAA"
       ],
+      "key": {
+        "A": "nordic_smithing:smelter_bricks"
+      },
       "result": {
         "item": "nordic_smithing:casting_basin",
         "count": 1
@@ -74,14 +69,14 @@
     },
     {
       "id": "nordic_smithing:ingot_mould",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:clay",
-          "count": 3
-        }
+      "pattern": [
+        "AAA"
       ],
+      "key": {
+        "A": "base:clay"
+      },
       "result": {
         "item": "nordic_smithing:ingot_mould",
         "count": 1
@@ -89,7 +84,7 @@
     },
     {
       "id": "nordic_smithing:faucet",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -108,18 +103,17 @@
     },
     {
       "id": "nordic_smithing:item_hatch",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "nordic_smithing:smelter_bricks",
-          "count": 2
-        },
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "B",
+        "A"
       ],
+      "key": {
+        "A": "nordic_smithing:smelter_bricks",
+        "B": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_smithing:item_hatch",
         "count": 1
@@ -127,7 +121,7 @@
     },
     {
       "id": "nordic_smithing:fuel_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -146,7 +140,7 @@
     },
     {
       "id": "nordic_smithing:coke",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -161,7 +155,7 @@
     },
     {
       "id": "nordic_smithing:liquid_fuel_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -354,7 +348,7 @@
     },
     {
       "id": "nordic_smithing:smelter_window",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -376,7 +370,7 @@
     },
     {
       "id": "nordic_smithing:configurable_fluid_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -392,7 +386,7 @@
     },
     {
       "id": "nordic_smithing:configurable_item_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -408,7 +402,7 @@
     },
     {
       "id": "nordic_smithing:bellows",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -431,7 +425,7 @@
     },
     {
       "id": "nordic_smithing:steel_blower",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {

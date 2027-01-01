@@ -8,6 +8,8 @@ if tnx.mods.is_loaded("nordic_biomes") then
   local ids = {}
   for i, name in ipairs({ "dandelion", "red_clover", "rosebay_willowherb", "oxeye_daisy", "juniper_berry" }) do ids[i] = "nordic_biomes:" .. name end
   tnx.add_to_tag(HERBS, ids)
+else
+  tnx.add_to_tag(HERBS, { "base:berries" }) -- alone: the fern gives nothing when it is broken, so berries stand in
 end
 tnx.register_recipe({ id = prefix .. "bandage", type = "shaped", pattern = { "WW" }, key = { W = "base:wool" }, result = { item = prefix .. "bandage", count = 2 } })
 tnx.register_recipe({ id = prefix .. "herb_bandage", type = "shapeless", ingredients = { prefix .. "bandage", "#" .. HERBS }, result = { item = prefix .. "herb_bandage" } })

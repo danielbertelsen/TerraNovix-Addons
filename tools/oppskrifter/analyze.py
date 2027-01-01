@@ -2,6 +2,7 @@
 """Reads the game's own dump (dump.sh) and works out what everything costs, what cannot be got, loops that give more than they
 take, things nothing uses, and prices that stand out.   python3 analyze.py <terranovix-checkout> <log> <out folder>"""
 import collections, json, os, re, statistics, sys
+import grid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -321,7 +322,8 @@ with (OUT / "priser.csv").open("w", encoding="utf-8") as f:
             f.write("%s;%d;%d;%g;%g;%s;%s\n" % (t, items[t]["block"], level[t], round(count(t), 2), round(cost[t], 2), mats(t),
                                                best[t]["id"] if t in best else raw.get(t, ("", "", ""))[2]))
 report = {"things": len(items), "recipes": len(recipes), "missing": missing, "unused": unused, "loops": loops, "no_process": no_process, "early": early,
-          "yields": yields, "odd": sorted(odd, key=lambda x: x["family"]), "two_ways": two_ways}
+          "yields": yields, "odd": sorted(odd, key=lambda x: x["family"]), "two_ways": two_ways, "grid": grid.check(D["recipe"], tags)}
 (OUT / "funn.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 print("things", len(items), "recipes", len(recipes), "priced", sum(t in cost for t in items), "missing", len(missing),
-      "unused", len(unused), "loops", None if loops is None else len(loops), "odd", len(odd), "two ways", len(two_ways))
+      "unused", len(unused), "loops", None if loops is None else len(loops), "odd", len(odd), "two ways", len(two_ways),
+      "not in grid", len(report["grid"]["not_in_grid"]), "grid clashes", len(report["grid"]["clashes"]))

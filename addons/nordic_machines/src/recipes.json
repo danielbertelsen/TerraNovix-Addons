@@ -2,19 +2,16 @@
   "recipes": [
     {
       "id": "nordic_machines:steel_ingot",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 6,
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 2
-        },
-        {
-          "item": "base:coal",
-          "count": 2
-        }
+      "pattern": [
+        "AB",
+        "BA"
       ],
+      "key": {
+        "A": "base:iron_ingot",
+        "B": "base:coal"
+      },
       "result": {
         "item": "nordic_machines:steel_ingot",
         "count": 1
@@ -22,179 +19,169 @@
     },
     {
       "id": "nordic_machines:plate_iron",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_machines:plate_iron",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:plate_copper",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:copper_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "base:copper_ingot"
+      },
       "result": {
         "item": "nordic_machines:plate_copper",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:plate_steel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:steel_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "nordic_machines:steel_ingot"
+      },
       "result": {
         "item": "nordic_machines:plate_steel",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:plate_aluminium",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:aluminium",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "#nordic_machines:aluminium"
+      },
       "result": {
         "item": "nordic_machines:plate_aluminium",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:plate_titanium",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:titanium",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "#nordic_machines:titanium"
+      },
       "result": {
         "item": "nordic_machines:plate_titanium",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:plate_tungsten",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 4,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:tungsten",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "#nordic_machines:tungsten"
+      },
       "result": {
         "item": "nordic_machines:plate_tungsten",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:rod_iron",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_machines:rod_iron",
-        "count": 2
+        "count": 6
       }
     },
     {
       "id": "nordic_machines:rod_steel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:steel_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "nordic_machines:steel_ingot"
+      },
       "result": {
         "item": "nordic_machines:rod_steel",
-        "count": 2
+        "count": 6
       }
     },
     {
       "id": "nordic_machines:wire_copper",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:copper_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "AAA"
       ],
+      "key": {
+        "A": "base:copper_ingot"
+      },
       "result": {
         "item": "nordic_machines:wire_copper",
-        "count": 4
+        "count": 12
       }
     },
     {
       "id": "nordic_machines:wire_gold",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:gold_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "AAA"
       ],
+      "key": {
+        "A": "base:gold_ingot"
+      },
       "result": {
         "item": "nordic_machines:wire_gold",
-        "count": 4
+        "count": 12
       }
     },
     {
       "id": "nordic_machines:cable_insulated",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 2
-        },
-        {
-          "item": "#nordic_machines:rubber",
-          "count": 1
-        }
+      "pattern": [
+        "ABA"
       ],
+      "key": {
+        "A": "nordic_machines:wire_copper",
+        "B": "#nordic_machines:rubber"
+      },
       "result": {
         "item": "nordic_machines:cable_insulated",
         "count": 2
@@ -202,19 +189,15 @@
     },
     {
       "id": "nordic_machines:insulation",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:insulation_fibre",
-          "count": 2
-        },
-        {
-          "item": "base:clay",
-          "count": 1
-        }
+      "pattern": [
+        "ABA"
       ],
+      "key": {
+        "A": "#nordic_machines:insulation_fibre",
+        "B": "base:clay"
+      },
       "result": {
         "item": "nordic_machines:insulation",
         "count": 2
@@ -222,15 +205,14 @@
     },
     {
       "id": "nordic_machines:bolts",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "base:iron_ingot"
+      },
       "result": {
         "item": "nordic_machines:bolts",
         "count": 8
@@ -238,51 +220,51 @@
     },
     {
       "id": "nordic_machines:gear_iron",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_iron",
-          "count": 2
-        }
+      "pattern": [
+        " A ",
+        "A A",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:plate_iron"
+      },
       "result": {
         "item": "nordic_machines:gear_iron",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:gear_steel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 2
-        }
+      "pattern": [
+        " A ",
+        "A A",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel"
+      },
       "result": {
         "item": "nordic_machines:gear_steel",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_machines:gear_titanium",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 4,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_titanium",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:gear_steel",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "B",
+        "A"
       ],
+      "key": {
+        "A": "nordic_machines:plate_titanium",
+        "B": "nordic_machines:gear_steel"
+      },
       "result": {
         "item": "nordic_machines:gear_titanium",
         "count": 1
@@ -290,35 +272,33 @@
     },
     {
       "id": "nordic_machines:spring",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "nordic_machines:rod_iron"
+      },
       "result": {
         "item": "nordic_machines:spring",
-        "count": 2
+        "count": 6
       }
     },
     {
       "id": "nordic_machines:chain",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 2
-        }
+      "pattern": [
+        "AB",
+        "BA"
       ],
+      "key": {
+        "A": "nordic_machines:rod_iron",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:chain",
         "count": 1
@@ -326,15 +306,16 @@
     },
     {
       "id": "nordic_machines:drive_belt",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:rubber",
-          "count": 3
-        }
+      "pattern": [
+        "A",
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "#nordic_machines:rubber"
+      },
       "result": {
         "item": "nordic_machines:drive_belt",
         "count": 1
@@ -342,15 +323,14 @@
     },
     {
       "id": "nordic_machines:seal",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "#nordic_machines:rubber",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "#nordic_machines:rubber"
+      },
       "result": {
         "item": "nordic_machines:seal",
         "count": 4
@@ -358,39 +338,33 @@
     },
     {
       "id": "nordic_machines:pipe_segment",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_iron",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "nordic_machines:plate_iron"
+      },
       "result": {
         "item": "nordic_machines:pipe_segment",
-        "count": 2
+        "count": 4
       }
     },
     {
       "id": "nordic_machines:valve",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_copper",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:seal",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        }
+      "pattern": [
+        " C ",
+        "ABA"
       ],
+      "key": {
+        "A": "nordic_machines:plate_copper",
+        "B": "nordic_machines:seal",
+        "C": "nordic_machines:rod_iron"
+      },
       "result": {
         "item": "nordic_machines:valve",
         "count": 1
@@ -398,19 +372,15 @@
     },
     {
       "id": "nordic_machines:nozzle",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_copper",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 2
-        }
+      "pattern": [
+        "BAB"
       ],
+      "key": {
+        "A": "nordic_machines:plate_copper",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:nozzle",
         "count": 2
@@ -418,9 +388,8 @@
     },
     {
       "id": "nordic_machines:bearing",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:plate_steel",
@@ -438,23 +407,18 @@
     },
     {
       "id": "nordic_machines:piston",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:seal",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "B",
+        "C"
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel",
+        "B": "nordic_machines:rod_steel",
+        "C": "nordic_machines:seal"
+      },
       "result": {
         "item": "nordic_machines:piston",
         "count": 1
@@ -462,19 +426,15 @@
     },
     {
       "id": "nordic_machines:pump_impeller",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 1
-        }
+      "pattern": [
+        "ABA"
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel",
+        "B": "nordic_machines:rod_steel"
+      },
       "result": {
         "item": "nordic_machines:pump_impeller",
         "count": 1
@@ -482,9 +442,8 @@
     },
     {
       "id": "nordic_machines:pressure_gauge",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 2,
       "ingredients": [
         {
           "item": "nordic_machines:plate_copper",
@@ -506,19 +465,16 @@
     },
     {
       "id": "nordic_machines:magnet",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "base:iron_ingot",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 4
-        }
+      "pattern": [
+        "BAB",
+        "BAB"
       ],
+      "key": {
+        "A": "base:iron_ingot",
+        "B": "nordic_machines:wire_copper"
+      },
       "result": {
         "item": "nordic_machines:magnet",
         "count": 1
@@ -526,19 +482,17 @@
     },
     {
       "id": "nordic_machines:coil_copper",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 8
-        },
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        }
+      "pattern": [
+        "AAA",
+        "ABA",
+        "AAA"
       ],
+      "key": {
+        "A": "nordic_machines:wire_copper",
+        "B": "nordic_machines:rod_iron"
+      },
       "result": {
         "item": "nordic_machines:coil_copper",
         "count": 1
@@ -546,19 +500,17 @@
     },
     {
       "id": "nordic_machines:heating_element",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 4
-        },
-        {
-          "item": "base:clay",
-          "count": 1
-        }
+      "pattern": [
+        " A ",
+        "ABA",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:wire_copper",
+        "B": "base:clay"
+      },
       "result": {
         "item": "nordic_machines:heating_element",
         "count": 1
@@ -566,9 +518,8 @@
     },
     {
       "id": "nordic_machines:electric_motor_small",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "nordic_machines:coil_copper",
@@ -594,9 +545,8 @@
     },
     {
       "id": "nordic_machines:electric_motor_medium",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:coil_copper",
@@ -608,11 +558,11 @@
         },
         {
           "item": "nordic_machines:bearing",
-          "count": 2
+          "count": 1
         },
         {
           "item": "nordic_machines:plate_aluminium",
-          "count": 2
+          "count": 1
         },
         {
           "item": "nordic_machines:rod_steel",
@@ -626,20 +576,19 @@
     },
     {
       "id": "nordic_machines:electric_motor_large",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 8,
       "ingredients": [
         {
+          "item": "nordic_machines:electric_motor_medium",
+          "count": 1
+        },
+        {
           "item": "nordic_machines:coil_copper",
-          "count": 6
+          "count": 2
         },
         {
           "item": "nordic_machines:magnet",
-          "count": 4
-        },
-        {
-          "item": "nordic_machines:bearing",
           "count": 2
         },
         {
@@ -658,9 +607,8 @@
     },
     {
       "id": "nordic_machines:capacitor",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 2,
       "ingredients": [
         {
           "item": "nordic_machines:plate_aluminium",
@@ -682,9 +630,8 @@
     },
     {
       "id": "nordic_machines:battery_cell",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "#nordic_machines:lithium",
@@ -710,15 +657,14 @@
     },
     {
       "id": "nordic_machines:heat_sink",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_copper",
-          "count": 3
-        }
+      "pattern": [
+        "AAA"
       ],
+      "key": {
+        "A": "nordic_machines:plate_copper"
+      },
       "result": {
         "item": "nordic_machines:heat_sink",
         "count": 1
@@ -726,9 +672,8 @@
     },
     {
       "id": "nordic_machines:cooling_fan",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:plate_iron",
@@ -746,19 +691,15 @@
     },
     {
       "id": "nordic_machines:vacuum_tube",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:glass",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 2
-        }
+      "pattern": [
+        "BAB"
       ],
+      "key": {
+        "A": "base:glass",
+        "B": "nordic_machines:wire_copper"
+      },
       "result": {
         "item": "nordic_machines:vacuum_tube",
         "count": 2
@@ -766,9 +707,8 @@
     },
     {
       "id": "nordic_machines:pcb_blank",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 2,
       "ingredients": [
         {
           "item": "#nordic_machines:plastic",
@@ -786,9 +726,8 @@
     },
     {
       "id": "nordic_machines:transistor",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "#nordic_machines:quartz",
@@ -806,13 +745,12 @@
     },
     {
       "id": "nordic_machines:microchip",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:transistor",
-          "count": 8
+          "count": 6
         },
         {
           "item": "nordic_machines:wire_gold",
@@ -830,9 +768,8 @@
     },
     {
       "id": "nordic_machines:processor",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 8,
       "ingredients": [
         {
           "item": "nordic_machines:microchip",
@@ -840,7 +777,7 @@
         },
         {
           "item": "nordic_machines:wire_gold",
-          "count": 4
+          "count": 3
         },
         {
           "item": "nordic_machines:heat_sink",
@@ -858,9 +795,8 @@
     },
     {
       "id": "nordic_machines:aurora_crystal",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 10,
       "ingredients": [
         {
           "item": "base:diamond",
@@ -882,9 +818,8 @@
     },
     {
       "id": "nordic_machines:aurora_processor",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 12,
       "ingredients": [
         {
           "item": "nordic_machines:processor",
@@ -906,9 +841,8 @@
     },
     {
       "id": "nordic_machines:circuit_board_t1",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 2,
       "ingredients": [
         {
           "item": "#base:planks",
@@ -930,9 +864,8 @@
     },
     {
       "id": "nordic_machines:circuit_board_t2",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:circuit_board_t1",
@@ -954,9 +887,8 @@
     },
     {
       "id": "nordic_machines:circuit_board_t3",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "nordic_machines:pcb_blank",
@@ -982,9 +914,8 @@
     },
     {
       "id": "nordic_machines:circuit_board_t4",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:pcb_blank",
@@ -1010,9 +941,8 @@
     },
     {
       "id": "nordic_machines:circuit_board_t5",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 10,
       "ingredients": [
         {
           "item": "nordic_machines:pcb_blank",
@@ -1038,9 +968,8 @@
     },
     {
       "id": "nordic_machines:sensor",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:circuit_board_t2",
@@ -1062,9 +991,8 @@
     },
     {
       "id": "nordic_machines:display_panel",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "base:glass",
@@ -1090,9 +1018,8 @@
     },
     {
       "id": "nordic_machines:antenna",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:wire_copper",
@@ -1114,19 +1041,16 @@
     },
     {
       "id": "nordic_machines:drill_bit_iron",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_iron",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        }
+      "pattern": [
+        "A A",
+        " B "
       ],
+      "key": {
+        "A": "nordic_machines:plate_iron",
+        "B": "nordic_machines:rod_iron"
+      },
       "result": {
         "item": "nordic_machines:drill_bit_iron",
         "count": 1
@@ -1134,19 +1058,16 @@
     },
     {
       "id": "nordic_machines:drill_bit_steel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 4,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 1
-        }
+      "pattern": [
+        "A A",
+        " B "
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel",
+        "B": "nordic_machines:rod_steel"
+      },
       "result": {
         "item": "nordic_machines:drill_bit_steel",
         "count": 1
@@ -1154,9 +1075,8 @@
     },
     {
       "id": "nordic_machines:drill_bit_diamond",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:drill_bit_steel",
@@ -1174,9 +1094,8 @@
     },
     {
       "id": "nordic_machines:drill_bit_tungsten",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 8,
       "ingredients": [
         {
           "item": "nordic_machines:plate_tungsten",
@@ -1198,15 +1117,14 @@
     },
     {
       "id": "nordic_machines:saw_blade",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 2
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel"
+      },
       "result": {
         "item": "nordic_machines:saw_blade",
         "count": 1
@@ -1214,23 +1132,17 @@
     },
     {
       "id": "nordic_machines:grinding_wheel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "base:sand",
-          "count": 2
-        },
-        {
-          "item": "base:clay",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        }
+      "pattern": [
+        "ABA",
+        " C "
       ],
+      "key": {
+        "A": "base:sand",
+        "B": "base:clay",
+        "C": "nordic_machines:rod_iron"
+      },
       "result": {
         "item": "nordic_machines:grinding_wheel",
         "count": 1
@@ -1238,19 +1150,17 @@
     },
     {
       "id": "nordic_machines:filter_mesh",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 1
-        },
-        {
-          "item": "nordic_machines:wire_copper",
-          "count": 4
-        }
+      "pattern": [
+        " B ",
+        "BAB",
+        " B "
       ],
+      "key": {
+        "A": "nordic_machines:rod_iron",
+        "B": "nordic_machines:wire_copper"
+      },
       "result": {
         "item": "nordic_machines:filter_mesh",
         "count": 2
@@ -1258,19 +1168,16 @@
     },
     {
       "id": "nordic_machines:crusher_jaw",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 4,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_steel",
-          "count": 3
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 2
-        }
+      "pattern": [
+        "AAA",
+        "B B"
       ],
+      "key": {
+        "A": "nordic_machines:plate_steel",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:crusher_jaw",
         "count": 1
@@ -1278,19 +1185,16 @@
     },
     {
       "id": "nordic_machines:machine_casing_t1",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:plate_iron",
-          "count": 3
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 2
-        }
+      "pattern": [
+        "BAB",
+        "A A"
       ],
+      "key": {
+        "A": "nordic_machines:plate_iron",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:machine_casing_t1",
         "count": 2
@@ -1298,9 +1202,8 @@
     },
     {
       "id": "nordic_machines:machine_casing_t2",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t1",
@@ -1322,9 +1225,8 @@
     },
     {
       "id": "nordic_machines:machine_casing_t3",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 5,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t2",
@@ -1346,9 +1248,8 @@
     },
     {
       "id": "nordic_machines:machine_casing_t4",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t3",
@@ -1370,9 +1271,8 @@
     },
     {
       "id": "nordic_machines:machine_casing_t5",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 8,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t4",
@@ -1394,19 +1294,17 @@
     },
     {
       "id": "nordic_machines:machine_frame_t1",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_iron",
-          "count": 4
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 1
-        }
+      "pattern": [
+        " A ",
+        "ABA",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:rod_iron",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:machine_frame_t1",
         "count": 4
@@ -1414,19 +1312,17 @@
     },
     {
       "id": "nordic_machines:machine_frame_t2",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 4
-        },
-        {
-          "item": "nordic_machines:bolts",
-          "count": 1
-        }
+      "pattern": [
+        " A ",
+        "ABA",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:rod_steel",
+        "B": "nordic_machines:bolts"
+      },
       "result": {
         "item": "nordic_machines:machine_frame_t2",
         "count": 4
@@ -1434,19 +1330,17 @@
     },
     {
       "id": "nordic_machines:machine_frame_t3",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 3,
-      "ingredients": [
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 4
-        },
-        {
-          "item": "nordic_machines:plate_aluminium",
-          "count": 1
-        }
+      "pattern": [
+        " A ",
+        "ABA",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:rod_steel",
+        "B": "nordic_machines:plate_aluminium"
+      },
       "result": {
         "item": "nordic_machines:machine_frame_t3",
         "count": 4
@@ -1454,9 +1348,8 @@
     },
     {
       "id": "nordic_machines:heat_resistant_casing",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "base:clay",
@@ -1478,19 +1371,15 @@
     },
     {
       "id": "nordic_machines:reinforced_glass",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 2,
-      "ingredients": [
-        {
-          "item": "base:glass",
-          "count": 2
-        },
-        {
-          "item": "nordic_machines:rod_steel",
-          "count": 1
-        }
+      "pattern": [
+        "ABA"
       ],
+      "key": {
+        "A": "base:glass",
+        "B": "nordic_machines:rod_steel"
+      },
       "result": {
         "item": "nordic_machines:reinforced_glass",
         "count": 2
@@ -1498,9 +1387,8 @@
     },
     {
       "id": "nordic_machines:pipe_casing",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 3,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t1",
@@ -1522,9 +1410,8 @@
     },
     {
       "id": "nordic_machines:gearbox_casing",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t1",
@@ -1546,9 +1433,8 @@
     },
     {
       "id": "nordic_machines:vent_block",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 2,
       "ingredients": [
         {
           "item": "nordic_machines:machine_frame_t1",
@@ -1566,9 +1452,8 @@
     },
     {
       "id": "nordic_machines:radiator_block",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 4,
       "ingredients": [
         {
           "item": "nordic_machines:machine_casing_t2",
@@ -1590,19 +1475,17 @@
     },
     {
       "id": "nordic_machines:coil_block_copper",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "time": 4,
-      "ingredients": [
-        {
-          "item": "nordic_machines:coil_copper",
-          "count": 4
-        },
-        {
-          "item": "nordic_machines:machine_frame_t1",
-          "count": 1
-        }
+      "pattern": [
+        " A ",
+        "ABA",
+        " A "
       ],
+      "key": {
+        "A": "nordic_machines:coil_copper",
+        "B": "nordic_machines:machine_frame_t1"
+      },
       "result": {
         "item": "nordic_machines:coil_block_copper",
         "count": 1
@@ -1610,9 +1493,8 @@
     },
     {
       "id": "nordic_machines:coil_block_gold",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 6,
       "ingredients": [
         {
           "item": "nordic_machines:coil_block_copper",
@@ -1620,7 +1502,7 @@
         },
         {
           "item": "nordic_machines:wire_gold",
-          "count": 8
+          "count": 7
         },
         {
           "item": "nordic_machines:plate_aluminium",
@@ -1634,9 +1516,8 @@
     },
     {
       "id": "nordic_machines:coil_block_aurora",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
-      "time": 10,
       "ingredients": [
         {
           "item": "nordic_machines:coil_block_gold",

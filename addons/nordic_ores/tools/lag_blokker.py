@@ -61,9 +61,9 @@ def block(id_, hard, tier, color, tex, tint=None, **kw):
 
 
 def pack(id_, item, blk, count=9, extra_id=""):
-    recipes.append({"id": M + id_, "type": "process", "station": "base:workbench",
+    recipes.append({"id": M + id_, "type": "shapeless", "station": "base:workbench",
                     "ingredients": [{"item": item, "count": count}], "result": {"item": M + blk}, "_gen": True})
-    recipes.append({"id": M + id_ + "_unpack", "type": "process", "station": "base:workbench",
+    recipes.append({"id": M + id_ + "_unpack", "type": "shapeless", "station": "base:workbench",
                     "ingredients": [M + blk], "result": {"item": item, "count": count}, "_gen": True})
 
 
@@ -86,7 +86,7 @@ for i, st in enumerate(COPPER):
     block(st, 3.5, 1, COPPER_COL[i], st)
     tr(f"block.nordic_ores.{st}", COPPER_EN[i], COPPER_NB[i])
     if i:
-        recipes.append({"id": M + "unpack_" + st, "type": "process", "station": "base:workbench", "ingredients": [M + st],
+        recipes.append({"id": M + "unpack_" + st, "type": "shapeless", "station": "base:workbench", "ingredients": [M + st],
                         "result": {"item": "base:copper_ingot", "count": 9}, "_gen": True})
     need[st] = COPPER_EN[i] + " (kobber, " + ["rent", "grønne flekker", "halvt grønn", "helt turkis"][i] + ")"
 
@@ -101,7 +101,7 @@ need["gem_block"] = "Edelsteinblokk (fasetter, glans, gråtone; tint farger den)
 
 block("quartz_bricks", 3.0, 3, "#ebe6dc", "quartz_bricks", "#ebe6dc")
 tr("block.nordic_ores.quartz_bricks", "Quartz bricks", "Kvartsmurstein")
-recipes.append({"id": M + "quartz_bricks", "type": "process", "station": "base:workbench",
+recipes.append({"id": M + "quartz_bricks", "type": "shapeless", "station": "base:workbench",
                 "ingredients": [{"item": M + "quartz_block", "count": 4}], "result": {"item": M + "quartz_bricks", "count": 4}, "_gen": True})
 need["quartz_bricks"] = "Kvartsmurstein (murstein-mønster, gråtone; tint farger den)"
 tr("itemcat.nordic_ores.storage", "Metal and mineral blocks", "Metall- og mineralblokker")

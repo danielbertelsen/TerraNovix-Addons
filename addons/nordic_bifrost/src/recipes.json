@@ -2,7 +2,7 @@
   "recipes": [
     {
       "id": "nordic_bifrost:panel",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -21,7 +21,7 @@
     },
     {
       "id": "nordic_bifrost:floor_tile",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -40,7 +40,7 @@
     },
     {
       "id": "nordic_bifrost:ceiling_lamp",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -63,7 +63,7 @@
     },
     {
       "id": "nordic_bifrost:hall_glass",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "id": "nordic_bifrost:strip_curtain",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -105,7 +105,7 @@
     },
     {
       "id": "nordic_bifrost:data_cable",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "id": "nordic_bifrost:hall_controller",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -147,7 +147,7 @@
     },
     {
       "id": "nordic_bifrost:power_inlet",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -170,7 +170,7 @@
     },
     {
       "id": "nordic_bifrost:power_inlet_hv",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -179,11 +179,11 @@
         },
         {
           "item": "nordic_machines:coil_copper",
-          "count": 4
+          "count": 3
         },
         {
           "item": "nordic_machines:wire_gold",
-          "count": 4
+          "count": 3
         },
         {
           "item": "nordic_machines:plate_steel",
@@ -197,7 +197,7 @@
     },
     {
       "id": "nordic_bifrost:disk_rack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -210,7 +210,7 @@
         },
         {
           "item": "nordic_machines:wire_copper",
-          "count": 4
+          "count": 3
         }
       ],
       "result": {
@@ -220,7 +220,7 @@
     },
     {
       "id": "nordic_bifrost:compute_rack",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -243,7 +243,7 @@
     },
     {
       "id": "nordic_bifrost:assembler",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -270,7 +270,7 @@
     },
     {
       "id": "nordic_bifrost:terminal",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -293,7 +293,7 @@
     },
     {
       "id": "nordic_bifrost:access_point",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -316,7 +316,7 @@
     },
     {
       "id": "nordic_bifrost:goods_hatch",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -339,7 +339,7 @@
     },
     {
       "id": "nordic_bifrost:importer",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -362,7 +362,7 @@
     },
     {
       "id": "nordic_bifrost:exporter",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -389,7 +389,7 @@
     },
     {
       "id": "nordic_bifrost:pipe_dock",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -408,7 +408,7 @@
     },
     {
       "id": "nordic_bifrost:disk_1",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -431,7 +431,7 @@
     },
     {
       "id": "nordic_bifrost:disk_2",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -454,7 +454,7 @@
     },
     {
       "id": "nordic_bifrost:disk_3",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -481,7 +481,7 @@
     },
     {
       "id": "nordic_bifrost:disk_4",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -490,15 +490,15 @@
         },
         {
           "item": "nordic_machines:circuit_board_t2",
-          "count": 6
+          "count": 3
         },
         {
           "item": "base:diamond",
-          "count": 4
+          "count": 2
         },
         {
           "item": "base:gold_ingot",
-          "count": 6
+          "count": 2
         }
       ],
       "result": {
@@ -508,7 +508,7 @@
     },
     {
       "id": "nordic_bifrost:processor_1",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -531,7 +531,7 @@
     },
     {
       "id": "nordic_bifrost:processor_2",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -554,7 +554,7 @@
     },
     {
       "id": "nordic_bifrost:processor_3",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -581,7 +581,7 @@
     },
     {
       "id": "nordic_bifrost:processor_4",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -590,15 +590,15 @@
         },
         {
           "item": "nordic_machines:circuit_board_t2",
-          "count": 6
+          "count": 3
         },
         {
           "item": "base:diamond",
-          "count": 6
+          "count": 2
         },
         {
           "item": "base:gold_ingot",
-          "count": 6
+          "count": 2
         }
       ],
       "result": {
@@ -608,7 +608,7 @@
     },
     {
       "id": "nordic_bifrost:recipe_card",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -627,7 +627,7 @@
     },
     {
       "id": "nordic_bifrost:tablet",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {

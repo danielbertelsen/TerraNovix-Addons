@@ -5,6 +5,7 @@
   {"things": ["nordic_farming:bee_swarm"], "how": "slå ned blomster eller løv (nordic_farming/bees.lua)"},
   {"things": ["nordic_survival:waterskin_water"], "how": "fyll vannskinnet (nordic_survival/thirst.lua)"},
   {"things": ["base:egg"], "how": "høner legger egg (base/mobs.json lay)"},
+  {"things": ["base:wool"], "level": 2, "how": "klipp en sau med saks (base/mobs.json products)"},
   {"things": ["base:milk_bucket"], "level": 2, "how": "melk ei ku med bøtte (base/mobs.json products)"},
   {"things": ["nordic_colonies:raw_fish"], "how": "fiskeren i kolonien (nordic_colonies/hands.lua)"},
   {"things": ["tnx:oil"], "level": 3, "how": "pumpebukk og borerigg (nordic_oil/wells.lua)"}

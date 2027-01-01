@@ -20,6 +20,15 @@ local FACTOR = { [0] = 1, 2, 4, 8 }
 local LEVEL_OF = {}
 for i, id in ipairs(LEVELS) do LEVEL_OF[id] = i end
 
+-- Titanium comes from Nordic Ores. Without it diamonds take its place, so the largest chest and upgrade can still be made.
+if not tnx.mods.is_loaded("nordic_ores") then
+    for id, diamonds in pairs({ titanium_chest = 4, storage_upgrade_titanium = 2 }) do
+        local from = id == "titanium_chest" and "steel_chest" or "storage_upgrade_steel"
+        tnx.replace_recipe({ id = P .. id, type = "shapeless", station = "base:workbench", result = { item = P .. id, count = 1 },
+                             ingredients = { { item = P .. from, count = 1 }, { item = "base:diamond", count = diamonds } } })
+    end
+end
+
 tnx.register_component_type({ id = M.UPGRADE, fields = { level = { type = "integer", unit = "1", min = 0, max = #LEVELS, default = 0 } } })
 local chests = { P .. "crate", P .. "storage_controller", P .. "steel_chest", P .. "titanium_chest" }
 for id, s in pairs(STORES) do

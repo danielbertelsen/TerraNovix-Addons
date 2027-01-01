@@ -130,7 +130,7 @@ func _run() -> void:
 			if String(k).begins_with(M + r) or String(k).begins_with(M + "smelt_" + r):
 				found = true
 		_check(found, "oppskrift finnes: " + r)
-	for r in ["bed_red", "banner_red", "wall_banner_red", "lantern", "hanging_lantern", "table", "bench", "shelf", "bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "stonecutter_bench", "spinning_wheel", "lectern", "cut_polished_stone", "cut_bricks"]:
+	for r in ["bed_red", "banner_red", "wall_banner_red", "lantern", "hanging_lantern", "table", "bench", "shelf", "bookshelf", "hay_bale", "scaffolding", "iron_bars", "chain", "stonecutter_bench", "spinning_wheel", "lectern", "cut_polished_stone", "cut_stone_bricks"]:
 		var f2 := false
 		for k in recipes.recipes.keys():
 			if String(k).begins_with(M + r):

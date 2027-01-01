@@ -335,6 +335,11 @@ def main():
     recipes = []
     for rid, n, ing in RECIPES:
         recipes.append({"id": f"{MOD}:{rid}", "type": "process", "station": "base:workbench", "ingredients": ing, "result": r(f"{MOD}:{rid}", n)})
+    # Rutenettet (punkt 889): tools/rutenett.json har det som skiller seg fra tabellen over (type, mønster, antall). null fjerner et felt.
+    GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+    for _r in recipes:
+        _r.update(GRID.get(_r["id"], {}))
+        for _k in [k for k in _r if _r[k] is None]: del _r[_k]
     write(SRC / "recipes.json", {"recipes": recipes})
     (SRC / "lang").mkdir(exist_ok=True)
     for lang, d in LANG.items():

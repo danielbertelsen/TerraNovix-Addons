@@ -5,7 +5,7 @@ local P, M = require("rules").P, "nordic_machines:"
 local function build(result, ingredients)
     local list = {}
     for _, i in ipairs(ingredients) do list[#list + 1] = { item = i[1], count = i[2] } end
-    tnx.replace_recipe({ id = P .. result, type = "process", station = "base:workbench", ingredients = list, result = { item = P .. result, count = 1 } })
+    tnx.replace_recipe({ id = P .. result, type = "shapeless", station = "base:workbench", ingredients = list, result = { item = P .. result, count = 1 } })
 end
 build("disk_3", { { P .. "disk_2", 2 }, { M .. "circuit_board_t3", 1 }, { M .. "microchip", 2 }, { M .. "plate_aluminium", 2 } })
 build("disk_4", { { P .. "disk_3", 2 }, { M .. "circuit_board_t4", 1 }, { M .. "processor", 1 }, { M .. "plate_titanium", 2 } })

@@ -2,7 +2,7 @@
 return {
   {
     id = "nordic_building_blocks:dye_wool_red",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -21,7 +21,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_red",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -40,17 +40,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_red",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_red",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_red",
     },
     result = {
       item = "nordic_building_blocks:glass_red",
@@ -59,17 +57,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_red",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_red",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_red",
     },
     result = {
       item = "nordic_building_blocks:pane_red",
@@ -78,7 +74,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_red",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -97,7 +93,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_red",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -120,7 +116,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_orange",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -139,7 +135,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_orange",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -158,17 +154,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_orange",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_orange",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_orange",
     },
     result = {
       item = "nordic_building_blocks:glass_orange",
@@ -177,17 +171,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_orange",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_orange",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_orange",
     },
     result = {
       item = "nordic_building_blocks:pane_orange",
@@ -196,7 +188,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_orange",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -215,7 +207,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_orange",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -238,7 +230,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_yellow",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -257,7 +249,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_yellow",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -276,17 +268,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_yellow",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_yellow",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_yellow",
     },
     result = {
       item = "nordic_building_blocks:glass_yellow",
@@ -295,17 +285,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_yellow",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_yellow",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_yellow",
     },
     result = {
       item = "nordic_building_blocks:pane_yellow",
@@ -314,7 +302,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_yellow",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -333,7 +321,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_yellow",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -356,7 +344,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_lime",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -375,7 +363,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_lime",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -394,17 +382,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_lime",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_lime",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_lime",
     },
     result = {
       item = "nordic_building_blocks:glass_lime",
@@ -413,17 +399,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_lime",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_lime",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_lime",
     },
     result = {
       item = "nordic_building_blocks:pane_lime",
@@ -432,7 +416,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_lime",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -451,7 +435,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_lime",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -474,7 +458,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_green",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -493,7 +477,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_green",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -512,17 +496,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_green",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_green",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_green",
     },
     result = {
       item = "nordic_building_blocks:glass_green",
@@ -531,17 +513,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_green",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_green",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_green",
     },
     result = {
       item = "nordic_building_blocks:pane_green",
@@ -550,7 +530,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_green",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -569,7 +549,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_green",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -592,7 +572,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_cyan",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -611,7 +591,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_cyan",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -630,17 +610,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_cyan",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_cyan",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_cyan",
     },
     result = {
       item = "nordic_building_blocks:glass_cyan",
@@ -649,17 +627,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_cyan",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_cyan",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_cyan",
     },
     result = {
       item = "nordic_building_blocks:pane_cyan",
@@ -668,7 +644,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_cyan",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -687,7 +663,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_cyan",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -710,7 +686,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_light_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -729,7 +705,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_light_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -748,17 +724,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_light_blue",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_light_blue",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_light_blue",
     },
     result = {
       item = "nordic_building_blocks:glass_light_blue",
@@ -767,17 +741,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_light_blue",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_light_blue",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_light_blue",
     },
     result = {
       item = "nordic_building_blocks:pane_light_blue",
@@ -786,7 +758,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_light_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -805,7 +777,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_light_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -828,7 +800,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -847,7 +819,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -866,17 +838,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_blue",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_blue",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_blue",
     },
     result = {
       item = "nordic_building_blocks:glass_blue",
@@ -885,17 +855,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_blue",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_blue",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_blue",
     },
     result = {
       item = "nordic_building_blocks:pane_blue",
@@ -904,7 +872,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -923,7 +891,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_blue",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -946,7 +914,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_purple",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -965,7 +933,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_purple",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -984,17 +952,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_purple",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_purple",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_purple",
     },
     result = {
       item = "nordic_building_blocks:glass_purple",
@@ -1003,17 +969,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_purple",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_purple",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_purple",
     },
     result = {
       item = "nordic_building_blocks:pane_purple",
@@ -1022,7 +986,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_purple",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1041,7 +1005,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_purple",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1064,7 +1028,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_magenta",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1083,7 +1047,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_magenta",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1102,17 +1066,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_magenta",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_magenta",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_magenta",
     },
     result = {
       item = "nordic_building_blocks:glass_magenta",
@@ -1121,17 +1083,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_magenta",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_magenta",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_magenta",
     },
     result = {
       item = "nordic_building_blocks:pane_magenta",
@@ -1140,7 +1100,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_magenta",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1159,7 +1119,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_magenta",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1182,7 +1142,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_pink",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1201,7 +1161,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_pink",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1220,17 +1180,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_pink",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_pink",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_pink",
     },
     result = {
       item = "nordic_building_blocks:glass_pink",
@@ -1239,17 +1197,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_pink",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_pink",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_pink",
     },
     result = {
       item = "nordic_building_blocks:pane_pink",
@@ -1258,7 +1214,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_pink",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1277,7 +1233,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_pink",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1300,7 +1256,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_brown",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1319,7 +1275,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_brown",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1338,17 +1294,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_brown",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_brown",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_brown",
     },
     result = {
       item = "nordic_building_blocks:glass_brown",
@@ -1357,17 +1311,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_brown",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_brown",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_brown",
     },
     result = {
       item = "nordic_building_blocks:pane_brown",
@@ -1376,7 +1328,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_brown",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1395,7 +1347,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_brown",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1418,7 +1370,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_black",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1437,7 +1389,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_black",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1456,17 +1408,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_black",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_black",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_black",
     },
     result = {
       item = "nordic_building_blocks:glass_black",
@@ -1475,17 +1425,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_black",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_black",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_black",
     },
     result = {
       item = "nordic_building_blocks:pane_black",
@@ -1494,7 +1442,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_black",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1513,7 +1461,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_black",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1536,7 +1484,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1555,7 +1503,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1574,17 +1522,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_gray",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_gray",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_gray",
     },
     result = {
       item = "nordic_building_blocks:glass_gray",
@@ -1593,17 +1539,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_gray",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_gray",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_gray",
     },
     result = {
       item = "nordic_building_blocks:pane_gray",
@@ -1612,7 +1556,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1631,7 +1575,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1654,7 +1598,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_light_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1673,7 +1617,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_light_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1692,17 +1636,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_light_gray",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_light_gray",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_light_gray",
     },
     result = {
       item = "nordic_building_blocks:glass_light_gray",
@@ -1711,17 +1653,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_light_gray",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_light_gray",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_light_gray",
     },
     result = {
       item = "nordic_building_blocks:pane_light_gray",
@@ -1730,7 +1670,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_light_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1749,7 +1689,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_light_gray",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1772,7 +1712,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_wool_white",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1791,7 +1731,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_carpet_white",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1810,17 +1750,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_glass_white",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:glass",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_white",
-        count = 1,
-      },
+    pattern = {
+      "AAA",
+      "AB ",
+    },
+    key = {
+      A = "#nordic_building_blocks:glass",
+      B = "nordic_farming:dye_white",
     },
     result = {
       item = "nordic_building_blocks:glass_white",
@@ -1829,17 +1767,15 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_pane_white",
-    type = "process",
+    type = "shaped",
     station = "base:workbench",
-    ingredients = {
-      {
-        item = "#nordic_building_blocks:pane",
-        count = 4,
-      },
-      {
-        item = "nordic_farming:dye_white",
-        count = 1,
-      },
+    pattern = {
+      "BAA",
+      "AA ",
+    },
+    key = {
+      A = "#nordic_building_blocks:pane",
+      B = "nordic_farming:dye_white",
     },
     result = {
       item = "nordic_building_blocks:pane_white",
@@ -1848,7 +1784,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_terracotta_white",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {
@@ -1867,7 +1803,7 @@ return {
   },
   {
     id = "nordic_building_blocks:dye_concrete_white",
-    type = "process",
+    type = "shapeless",
     station = "base:workbench",
     ingredients = {
       {

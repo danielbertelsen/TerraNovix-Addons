@@ -709,9 +709,9 @@
       "block_tool": "shovel",
       "attack": 2,
       "pattern": [
-        "MM ",
-        " S ",
-        " S "
+        "MM",
+        " S",
+        " S"
       ]
     }
   }

@@ -109,6 +109,8 @@ func _start() -> void:
 	check("vinduet til byggeplassen åpnes", await _until(func() -> bool: return _window() != null and _window()._shown == P + "site", 8.0))
 	_window()._row_pressed("mine", P + "site", "kind")
 	await _until(func() -> bool: return false, 2.0)
+	_window()._answer(P + "site", "build") # as the preview shows it
+	await _until(func() -> bool: return false, 2.0)
 	_window().close_all()
 	main.player.ui_open = false
 	var mark := o + Vector3i(-8, 0, -6)

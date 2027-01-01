@@ -1,5 +1,9 @@
 # Endringer
 
+## 0.13.0
+- **Se bygget før du bestiller (punkt 861):** når du velger bygg på byggeplassen, står det gjennomsiktig i verden. Du kan flytte det, heve det, snu det og se hvor stort det blir på høyeste nivå. Rødt er blokker byggmesteren fjerner. Lukker du vinduet, blir bygget stående så du kan gå rundt det. Trykk **Bygg her** når det står rett.
+- Et bygg kan ikke lenger bestilles oppå et annet. Før rev byggmesteren det som sto der.
+
 ## 0.12.0
 Fire nye bygg i tre nivåer, med arbeid til like mange som nivået (punkt 858):
 - **Verksted og snekker:** lager det byggmesteren mangler av det som ligger i kistene, også i flere steg (tømmer til planker til trapper).

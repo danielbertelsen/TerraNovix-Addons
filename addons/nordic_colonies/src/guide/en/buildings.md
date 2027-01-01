@@ -6,7 +6,7 @@ order: 2
 {recipe nordic_colonies:site}
 
 1. Place the building site where the door of the building should be.
-2. Right-click it and choose a building. The building rises away from you.
+2. Right-click it and pick a building. You see it in the world, and can move and turn it. Red is blocks the builder clears away. Press **Build here** when it stands right.
 3. A free citizen becomes the builder and fetches materials from the chests on the land.
 
 If something is missing, it is listed in the **Buildings** tab of the town hall. Press a building there to order the next level. An order cannot be cancelled.

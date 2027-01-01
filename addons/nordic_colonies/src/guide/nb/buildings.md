@@ -6,7 +6,7 @@ order: 2
 {recipe nordic_colonies:site}
 
 1. Sett byggeplassen der døra til bygget skal være.
-2. Høyreklikk på den og velg bygg. Bygget reiser seg bort fra deg.
+2. Høyreklikk på den og velg bygg. Da ser du bygget i verden, og kan flytte og snu det. Rødt er blokker byggmesteren fjerner. Trykk **Bygg her** når det står rett.
 3. En ledig innbygger blir byggmester og henter materialene fra kistene på landet.
 
 Mangler det noe, står det i fanen **Bygg** i rådhuset. Trykk på et bygg der for å bestille neste nivå. En bestilling kan ikke avbrytes.

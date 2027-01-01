@@ -597,6 +597,7 @@ int main(int argc, char **argv) {
 	test_crafting_keep();
 	test_crafting_saved();
 	test_many_kinds();
+	test_busy();
 	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
 	return failures ? 1 : 0;
 }

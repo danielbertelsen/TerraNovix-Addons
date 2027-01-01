@@ -5,6 +5,7 @@
 - En jobb fortsetter der den var når verdenen lagres og lastes igjen, uten at noe blir borte.
 - **Ny terminal:** et større vindu med alt på lager og alt som kan lages i ett rutenett med søk. Klikk på en vare og velg hvor mange. Det som er på lager hentes, resten lages, og det som mangler vises før du bestiller.
 - **Svært store lagre:** med over 1000 slag sier terminalen hvor mange som ikke får plass, og **Søk i hele lageret** finner alle. Det samme gjelder filteret under Ruter, over 200 slag.
+- Er rørene fulle, samler benkene varene og sender dem sammen, i stedet for å stille stadig flere sendinger i kø.
 - **Alt reiser synlig gjennom rørene:** ingredienser, mellomledd og ferdig vare går fra lager til benk til benk til terminal. Vanlige bestillinger og «Hold fylt» reiser på samme måte nå, så de kommer ikke lenger med en gang.
 - **Ovner og maskiner på veien:** en benk inntil en ovn eller en maskin lærer det den lager, legger inn råvarene og tar ut det ferdige.
 - **Hold fylt** kan lage varene når de ikke finnes på lager.

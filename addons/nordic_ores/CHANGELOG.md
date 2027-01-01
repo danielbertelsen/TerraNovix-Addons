@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.13.2
+- Aluminium- og litiummalm krever nå jernhakke (før holdt det med steinhakke).
+- Tappekranen på lysbueovnen støper stål til samme barre som smelteverket (Nordic Machines sin når den er på).
+
 ## 0.13.1 (punkt 780)
 - Lyd: knuseren, vaskeren, boretårnet og lysbueovnen.
 

@@ -1,5 +1,8 @@
 # Nordic Ruins
 
+## 0.4.1
+- Stålbarren i kistene er Nordic Machines sin når den er på, så den kan brukes i maskindeler.
+
 ## 0.4.0
 - Nordic Depths er slått inn her: gravkammer, forlatte gruver og trollhaller under jorden. Blokkene heter nå `nordic_ruins:...`, så gamle verdener mister dem. Fjern Nordic Depths hvis den er installert.
 

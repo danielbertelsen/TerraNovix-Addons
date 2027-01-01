@@ -11,6 +11,8 @@ for id, c in pairs({
   pine_heath             = { 12, 0.7, 0.7, 0.45, 0.60 }, -- tørr furumo
   hill_pasture           = { 12, 1.0, 1.1, 0.55, 0.70 },
   hay_meadow             = { 15, 1.0, 1.0, 0.50, 0.65 },
+  skerries               = { 11, 0.8, 1.5, 0.70, 0.80 }, -- åpent mot havet
+  limestone_coast        = { 13, 0.6, 1.3, 0.60, 0.75 }, -- lite regn og mye vind
   oak_grove              = { 16, 0.9, 0.7, 0.60, 0.75 },
 }) do
   tnx.register_climate({ id = P .. id, temperature = c[1], precipitation = c[2], wind = c[3], humidity_day = c[4], humidity_night = c[5] })

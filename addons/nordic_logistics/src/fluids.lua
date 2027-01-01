@@ -10,7 +10,7 @@ tnx.register_grid_node({ block = "nordic_logistics:fluid_pipe", resource = F, ro
                          pipe_view = { speed = 1.5, radius = 0.2 } })
 
 -- Pump: one way (in at the back, out at the front, turns with the block), fills what is in front up to 300 kPa.
-tnx.register_grid_node({ block = "nordic_logistics:pump", resource = F, role = "valve", rate = 1, pressure = 300,
+tnx.register_grid_node({ block = "nordic_logistics:pump", resource = F, role = "valve", rate = 1, pressure = 300, sound = "nordic_logistics:pump",
                          ports = { south = "in", north = "out" }, rotates = true })
 
 -- Intake: takes source blocks from the world below it (reaches 8 blocks down through air, then takes the top source of the lake).
@@ -32,7 +32,7 @@ tnx.register_grid_node({ block = "nordic_logistics:shutoff_valve", resource = F,
 -- Gas: metal pipe (up to 1200 kPa), compressor (fills what is in front up to 600 kPa), gas tank (8 m3, full at 1000 kPa).
 tnx.register_grid_node({ block = "nordic_logistics:gas_pipe", resource = G, role = "conductor", rate = 2, max_pressure = 1200,
                          pipe_view = { speed = 2.0, radius = 0.18 } })
-tnx.register_grid_node({ block = "nordic_logistics:compressor", resource = G, role = "valve", rate = 0.5, pressure = 600,
+tnx.register_grid_node({ block = "nordic_logistics:compressor", resource = G, role = "valve", rate = 0.5, pressure = 600, sound = "nordic_logistics:compressor",
                          ports = { south = "in", north = "out" }, rotates = true })
 tnx.register_grid_node({ block = "nordic_logistics:gas_tank", resource = G, role = "storage", rate = 2, capacity = 8, pressure = 1000 })
 

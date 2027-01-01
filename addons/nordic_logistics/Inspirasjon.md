@@ -12,3 +12,6 @@ Lisensene sjekket 2026-12-18. Alt i addonen er skrevet av oss; teksturene er enk
 | Metal Creak 3 (ingudios, Freesound) | https://freesound.org/people/ingudios/sounds/119467/ | CC0 | Lyden i `src/sounds/valve.ogg`. |
 | Notification (Fupicat, Freesound) | https://freesound.org/people/Fupicat/sounds/538149/ | CC0 | Lyden i `src/sounds/order.ogg`. |
 | hit - metallic - natural gas tank 01 (Anthousai, Freesound) | https://freesound.org/people/Anthousai/sounds/406554/ | CC0 | Lyden i `src/sounds/tank_clank.ogg`. |
+| Industrial Conveyor Belt (Kinoton, Freesound) | https://freesound.org/people/Kinoton/sounds/519027/ | CC0 | Lyden i `src/sounds/conveyor.ogg`. |
+| waterpumpentertainmentfontain.wav (vumseplutten1709, Freesound) | https://freesound.org/people/vumseplutten1709/sounds/324106/ | CC0 | Lyden i `src/sounds/pump.ogg`. |
+| COMPRESSOR.WAV (smokum, Freesound) | https://freesound.org/people/smokum/sounds/83224/ | CC0 | Lyden i `src/sounds/compressor.ogg`. |

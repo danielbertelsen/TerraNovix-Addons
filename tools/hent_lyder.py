@@ -59,6 +59,9 @@ SOURCES = {
     508178: ("508/508178_9159316", "Water Pouring Out of Bucket", "Breviceps"),
     676412: ("676/676412_4962154", "Pulling a lever.mp3", "A_Kuha"),
     94127: ("94/94127_1554918", "Clank1.wav", "BMacZero"),
+    519027: ("519/519027_2247456", "Industrial Conveyor Belt", "Kinoton"),
+    324106: ("324/324106_3406193", "waterpumpentertainmentfontain.wav", "vumseplutten1709"),
+    83224: ("83/83224_1301491", "COMPRESSOR.WAV", "smokum"),
 }
 
 # addon: { fil: (kilde, start s, lengde s, sekunder krysstoning for løkker eller None for enkeltlyd) }
@@ -75,6 +78,7 @@ SOUNDS = {
     },
     "nordic_logistics": {
         "valve": (119467, 0, 2.1, None), "order": (538149, 0, 0.7, None), "tank_clank": (406554, 0, 2, None),
+        "conveyor": (519027, 5, 10, 1), "pump": (324106, 70, 12, 1), "compressor": (83224, 0.2, 5.3, 0.5),
     },
     "nordic_oil": {
         "pumpjack": (203990, 2.2, 13.2, 0.1), "drill": (401968, 17.3, 4.6, 0.5), "petrol_engine": (840332, 0, 5.2, 0.3),
@@ -182,8 +186,7 @@ def write_credits():
             doc.append(f"| {mod[7:]} | {name} | [{title}]({url}) |")
     doc += ["", "**Grense for like maskiner:** spillet spiller høyst 8 løkker samtidig (de nærmeste). Summingen i Nordic Power settes på",
             "høyst 24 omformere.", "",
-            "**Ikke med:** pumper, kompressorer og bånd i Logistics. De er nettblokker uten maskintilstand, og mod-API-et kan ikke",
-            "liste dem. Det trengs en lyd på nettblokken (i core) før de kan få lyd."]
+            "Bånd, pumpe og kompressor i Logistics summer bare mens de fører noe (høyst fire løkker om gangen)."]
     (ROOT / "docs" / "Lyder.md").write_text("\n".join(doc) + "\n")
 
 

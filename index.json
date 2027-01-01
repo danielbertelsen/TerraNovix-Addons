@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T09:19:29Z",
+  "generated": "2027-01-01T09:21:30Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -303,7 +303,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.16.0",
+      "version": "0.17.0",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. A smith and a carpenter make what the builder lacks, a barn and a fisher's hut give meat, milk, wool and fish. Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -335,10 +335,10 @@
         "data.store",
         "world.edit"
       ],
-      "size": 181596,
-      "url": "releases/nordic_colonies/nordic_colonies-0.16.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.16.0/nordic_colonies-0.16.0.zip",
-      "sha256": "4f5711f37660b2b5674702c2f95c4f58f293e527abba179398928176ded2f356",
+      "size": 183197,
+      "url": "releases/nordic_colonies/nordic_colonies-0.17.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.17.0/nordic_colonies-0.17.0.zip",
+      "sha256": "d093bf9f14de5a11fb90e385764edbf96eb34f47480e6efe0cb1cb98b65c46f1",
       "validated_api": "1.282",
       "versions": [
         "0.1.0",
@@ -364,7 +364,8 @@
         "0.12.0",
         "0.14.0",
         "0.15.0",
-        "0.16.0"
+        "0.16.0",
+        "0.17.0"
       ]
     },
     {

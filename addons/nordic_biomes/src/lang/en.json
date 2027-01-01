@@ -61,6 +61,8 @@
     "mod.name": "Nordic Biomes",
     "mod.description": "Nordic forests, bogs, mountains, vidda, summer pastures and wildflower meadows, with caves and great halls underground.",
     "biome.nordic_biomes.vidda": "Vidda",
+    "biome.nordic_biomes.skerries": "Skerries",
+    "biome.nordic_biomes.limestone_coast": "Limestone coast",
     "setting.nordic_biomes_vidda.label": "Vidda (instead of tundra)",
     "setting.nordic_biomes_no_desert.label": "Pine heath instead of desert",
     "setting.nordic_biomes_cave_mountain_hall.label": "Gravel and icicles in mountain caves",

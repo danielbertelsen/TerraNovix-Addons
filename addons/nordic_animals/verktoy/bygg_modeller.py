@@ -9,7 +9,7 @@ import sjodyr
 from sculpt import Model
 
 NAMES = {pattedyr: ["fox", "hare", "winter_hare", "red_deer", "goat", "cat", "dog", "squirrel", "reindeer", "wolf", "polar_bear", "sleeping_bear", "moose"],
-         fugler: ["ptarmigan", "magpie", "bullfinch", "common_gull"], sjodyr: ["cod", "squid", "humpback"]}
+         fugler: ["ptarmigan", "magpie", "bullfinch", "common_gull"], sjodyr: ["cod", "herring", "salmon", "squid", "humpback"]}
 
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "src/models"

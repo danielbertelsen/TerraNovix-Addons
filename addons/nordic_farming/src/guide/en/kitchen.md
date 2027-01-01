@@ -17,7 +17,7 @@ Three machines made at the workbench.
 
 - The quern grinds grain into flour.
 - The kitchen cooks porridge, soups and stews. Most of them need a bowl.
-- The smokehouse smokes fish and meat, and burns logs, planks or sticks.
+- The smokehouse smokes fish (from Nordic Boats) and meat, and burns logs, planks or sticks.
 
 {recipe nordic_farming:bowl}
 
@@ -34,7 +34,7 @@ Flour becomes dough by hand, and the dough is baked in a furnace.
 - The **loom** weaves 3 linen thread into linen cloth.
 
 ## Drying and mead
-- The **drying rack** dries raw fish, raw meat and apples. Dried food is easy to carry. It stops while it rains on it.
+- The **drying rack** dries raw fish (from Nordic Boats), raw meat and apples. Dried food is easy to carry. It stops while it rains on it.
 - The **mead barrel** turns 2 honey and a wooden bowl into mead in 5 minutes.
 
 {recipe nordic_farming:drying_rack}

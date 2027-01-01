@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.9.0 (punkt 809)
+- **Fisket er flyttet til Nordic Boats.** Med begge på kan fisken fortsatt røykes, tørkes og kokes til suppe, og lintråd virker som snøre. Uten Nordic Boats vises ikke fiskeoppskriftene.
+
 ## 0.8.0 (punkt 806)
 - **Tørkestativ:** tørker fisk, kjøtt og epler til niste (tørrfisk, spekekjøtt, tørket eple). Står mens det regner på det.
 - **Mjødtønne:** 2 honning og en trebolle blir mjød.

@@ -149,6 +149,7 @@ struct Game {
 		mm.set_game_state(state);
 		stand(px, py, pz);
 	}
+	std::string got; // the last item the addon gave
 	void stand(double x, double y, double z) { px = x, py = y, pz = z, mm.set_players({ { 1, x, y, z, 0 } }); }
 	static std::string own_id(const ModAction &a) { return a.args.get_string("id").substr(NB.size()); }
 	void collect() {
@@ -159,6 +160,7 @@ struct Game {
 			else if (a.key == "fx_remove") fx.erase(own_id(a));
 			else if (a.key == "hud_set") hud[own_id(a)] = a.args;
 			else if (a.key == "hud_remove") hud.erase(own_id(a));
+			else if (a.key == "give") got = a.args.get_string("item");
 		for (const std::string &t : take_texts(mm))
 			if (t.find("lua") != std::string::npos || t.find("error") != std::string::npos) errors.push_back(t);
 	}
@@ -1093,6 +1095,42 @@ static void tow_route(const std::string &src, bool river) {
 	w.done("slep på rute");
 }
 
+// Fishing (809): from land and from a seat in a boat. The sky gives nothing, the water a fish.
+static void fishing(const std::string &src) {
+	Game game(src);
+	auto until = [&](const char *key, double secs) { // runs until the addon has said it
+		for (int i = 0; i < int(secs * 2); i++) {
+			if (has(game.said, key)) return game.said.clear(), true;
+			game.run(0.5);
+		}
+		return false;
+	};
+	auto catch_one = [&](const std::string &where) {
+		game.said.clear(), game.got.clear();
+		game.use(NB + "fishing_rod");
+		CHECK_MSG(until("nordic_boats.fish.cast", 1), where + ": kastet");
+		CHECK_MSG(until("nordic_boats.fish.bite", 16), where + ": napp");
+		game.use(NB + "fishing_rod");
+		CHECK_MSG(until("nordic_boats.fish.caught", 1), where + ": fisk");
+		CHECK_MSG(game.got.rfind(NB, 0) == 0, where + ": " + game.got);
+		std::printf("  %s: %s\n", where.c_str(), game.got.c_str());
+	};
+	game.stand(0, 12, 0), game.look(0, 0.5); // up in the air: no cast
+	game.said.clear();
+	game.use(NB + "fishing_rod");
+	CHECK(!has(game.said, "nordic_boats.fish.cast"));
+	game.look(0, -0.7);
+	catch_one("fra land");
+	const int f = game.launch("rowboat", 20);
+	game.click(f, 2, 1, 3); // the middle thwart, as in rowboat()
+	game.look(1.57, -0.5);
+	catch_one("fra båt");
+	game.use(NB + "fishing_rod"); // cast again, and let it get away
+	CHECK(until("nordic_boats.fish.bite", 16));
+	CHECK(until("nordic_boats.fish.lost", 5));
+	game.done("fiske");
+}
+
 int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
@@ -1114,6 +1152,7 @@ int main(int argc, char **argv) {
 	if (part == 15 || !part) tow_route(src, false);
 	if (part == 16 || !part) tow_route(src, true);
 	if (part == 17 || !part) skew_canal(src, 18), skew_canal(src, -33);
+	if (part == 18 || !part) fishing(src);
 	std::printf(failures ? "%d FEIL\n" : "del %d OK\n", failures ? failures : part);
 	return failures ? 1 : 0;
 }

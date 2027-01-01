@@ -90,23 +90,15 @@ tags["nordic_farming:grains"] = [M + "barley", M + "rye", M + "oats", "base:whea
 tags["nordic_farming:wild_seeds"] = [M + c + "_seeds" for c in ("barley", "rye", "oats", "flax", "pea", "cabbage")] + [M + "turnip", M + "onion"]
 
 # ---- fisk
-FISH = [("herring", "Herring", "Sild", 30), ("cod", "Cod", "Torsk", 25), ("salmon", "Salmon", "Laks", 12),
-        ("trout", "Trout", "Ørret", 15), ("pike", "Pike", "Gjedde", 8), ("perch", "Perch", "Abbor", 10)]
-FISH_COL = {"herring": "#9fb4c4", "cod": "#b8a47c", "salmon": "#e0825a", "trout": "#a89a6a", "pike": "#7f9a5a", "perch": "#a8a05a"}
-tags["nordic_farming:raw_fish"] = []
-tags["nordic_farming:cooked_fish"] = []
-for fid, en, nb, _ in FISH:
-    items.append({"id": M + fid, "category": "food", "food": 1, "color": FISH_COL[fid], "texture": M + fid, "stack": 16})
-    items.append({"id": M + "cooked_" + fid, "category": "food", "food": 6, "color": "#c98b5a", "texture": M + "cooked_" + fid, "stack": 16})
+FISH = [("herring", "Herring", "Sild"), ("cod", "Cod", "Torsk"), ("salmon", "Salmon", "Laks"),
+        ("trout", "Trout", "Ørret"), ("pike", "Pike", "Gjedde"), ("perch", "Perch", "Abbor")]
+tags["nordic_farming:cooked_fish"] = []  # rå og stekt fisk og fiskestanga er Nordic Boats sine (punkt 809); her er det bare røykingen
+for fid, en, nb in FISH:
     items.append({"id": M + "smoked_" + fid, "category": "food", "food": 7, "color": "#9a6a3a", "texture": M + "smoked_" + fid, "stack": 16})
-    tr(f"item.nordic_farming.{fid}", f"Raw {en.lower()}", f"Rå {nb.lower()}")
-    tr(f"item.nordic_farming.cooked_{fid}", f"Cooked {en.lower()}", f"Stekt {nb.lower()}")
     tr(f"item.nordic_farming.smoked_{fid}", f"Smoked {en.lower()}", f"Røkt {nb.lower()}")
-    tags["nordic_farming:raw_fish"].append(M + fid)
-    tags["nordic_farming:cooked_fish"] += [M + "cooked_" + fid, M + "smoked_" + fid]
-    recipes.append({"id": M + "cook_" + fid, "type": "smelting", "input": M + fid, "time": 8, "result": {"item": M + "cooked_" + fid}})
+    tags["nordic_farming:cooked_fish"].append(M + "smoked_" + fid)
     recipes.append({"id": M + "smoke_" + fid, "type": "process", "station": M + "smokehouse", "time": 20,
-                    "ingredients": [M + fid, "#nordic_farming:smoking_wood"], "result": {"item": M + "smoked_" + fid}})
+                    "ingredients": ["#nordic_farming:smoke_" + fid, "#nordic_farming:smoking_wood"], "result": {"item": M + "smoked_" + fid}})
 
 # ---- mat og mel
 def item(id_, en, nb, **kw):
@@ -165,12 +157,9 @@ recipes.append({"id": M + "brew_mead", "type": "process", "station": M + "mead_b
 EFFECTS = {"porridge": "porridge", "vegetable_stew": "stew", "fish_soup": "fish_soup", "cabbage_soup": "cabbage_soup",
            "pea_soup": "pea_soup", "mead": "mead"}
 
-# ---- lin og fiskestang, hakke
+# ---- lin, hakke
 item("linen_thread", "Linen thread", "Lintråd", color="#d8d0b0")
 recipes.append({"id": M + "linen_thread", "type": "process", "ingredients": [{"item": M + "flax", "count": 2}], "result": {"item": M + "linen_thread"}})
-item("fishing_rod", "Fishing rod", "Fiskestang", stack=1, category="tools", color="#a8784a", icon="generic")
-recipes.append({"id": M + "fishing_rod", "type": "process", "station": "base:workbench",
-                "ingredients": [{"item": "base:stick", "count": 3}, {"item": M + "linen_thread", "count": 2}], "result": {"item": M + "fishing_rod"}})
 tr("tool.hoe", "Hoe", "Hakke")
 tr("itemcat.nordic_farming.farming", "Nordic Farming", "Nordic Farming")
 
@@ -312,9 +301,6 @@ NB.update(json.loads((SRC.parent / "tools" / "lang_extra_nb.json").read_text(enc
 lua = "-- Generert av tools/lag_data.py. Ikke rediger for hånd.\nreturn {\n  crops = {\n"
 for c in CROPS:
     lua += '    { id = "%s", seed = "%s", min = %d, max = %d },\n' % (c[0], M + c[0] + ("_seeds" if c[3] else ""), c[6][0], c[6][1])
-lua += "  },\n  fish = {\n"
-for f in FISH:
-    lua += '    { id = "%s", weight = %d },\n' % (f[0], f[3])
 lua += "  },\n  wild = {\n"
 for w in tags["nordic_farming:wild_seeds"]:
     lua += '    "%s",\n' % w
@@ -383,7 +369,7 @@ def blob(name, col, shape="round"):
 for it_ in items:
     n = it_["id"].split(":")[1]
     if (SRC / "textures" / "nordic_farming" / "items" / (n + ".png")).exists(): continue
-    if n in ("fishing_rod", "linen_thread") or "bowl" in n or n.startswith(("dye_", )):
+    if n == "linen_thread" or "bowl" in n or n.startswith(("dye_", )):
         blob(n, it_["color"], "bowl" if n == "bowl" else "round"); continue
     if any(n == f[0] or n.endswith("_" + f[0]) for f in FISH):
         blob(n, it_["color"], "fish"); continue

@@ -1237,6 +1237,70 @@
       ]
     },
     {
+      "id": "nordic_animals:herring",
+      "type": "passive",
+      "health": 2,
+      "width": 0.214,
+      "height": 0.218,
+      "speed": 2.1,
+      "chase_speed": 3,
+      "habitat": {
+        "biomes": [
+          "#ocean"
+        ],
+        "group": [4, 6],
+        "weight": 6,
+        "time": "any",
+        "water": true,
+        "min_depth": 4
+      },
+      "behaviors": [
+        {
+          "do": "swim"
+        }
+      ],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "nordic_animals:salmon",
+      "type": "passive",
+      "health": 5,
+      "width": 0.393,
+      "height": 0.4,
+      "speed": 2.4,
+      "chase_speed": 3,
+      "habitat": {
+        "biomes": [
+          "#ocean"
+        ],
+        "group": [1, 2],
+        "weight": 3,
+        "time": "any",
+        "water": true,
+        "min_depth": 5
+      },
+      "behaviors": [
+        {
+          "do": "swim"
+        }
+      ],
+      "drops": [
+        {
+          "item": "base:raw_meat",
+          "chance": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
       "id": "nordic_animals:squid",
       "type": "passive",
       "health": 8,

@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "id": "nordic_boats:fishing_rod",
+      "category": "nordic_boats:boats",
+      "texture": "nordic_boats:fishing_rod",
+      "stack": 1,
+      "color": "#a8784a"
+    },
+    {
+      "id": "nordic_boats:herring",
+      "category": "food",
+      "food": 1,
+      "color": "#9fb4c4",
+      "texture": "nordic_boats:herring",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_herring",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_herring",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cod",
+      "category": "food",
+      "food": 1,
+      "color": "#b8a47c",
+      "texture": "nordic_boats:cod",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_cod",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_cod",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:salmon",
+      "category": "food",
+      "food": 1,
+      "color": "#e0825a",
+      "texture": "nordic_boats:salmon",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_salmon",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_salmon",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:trout",
+      "category": "food",
+      "food": 1,
+      "color": "#a89a6a",
+      "texture": "nordic_boats:trout",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_trout",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_trout",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:pike",
+      "category": "food",
+      "food": 1,
+      "color": "#7f9a5a",
+      "texture": "nordic_boats:pike",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_pike",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_pike",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:perch",
+      "category": "food",
+      "food": 1,
+      "color": "#a8a05a",
+      "texture": "nordic_boats:perch",
+      "stack": 16
+    },
+    {
+      "id": "nordic_boats:cooked_perch",
+      "category": "food",
+      "food": 6,
+      "color": "#c98b5a",
+      "texture": "nordic_boats:cooked_perch",
+      "stack": 16
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.8.0 (punkt 809)
+- **Fiske:** fiskestang (3 pinner og 2 ull) med sild, torsk, laks, ørret, gjedde og abbor, fra land eller fra båt. Fisken stekes i ovnen. Flyttet hit fra Nordic Farming; gamle stenger og fisker i en verden forsvinner.
+
 ## 0.7.1 (punkt 898)
 - Nye teksturer.
 

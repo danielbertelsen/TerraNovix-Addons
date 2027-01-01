@@ -18,6 +18,9 @@ end
 local FOOD = { ["base:bread"] = { food = 45 }, ["base:cooked_meat"] = { food = 60 }, ["base:apple"] = { food = 25 }, ["base:berries"] = { food = 20 },
   ["base:milk_bucket"] = { food = 25, leftover = "base:bucket" }, ["base:raw_meat"] = { food = 15 },
   [P .. "cooked_fish"] = { food = 45 }, [P .. "raw_fish"] = { food = 15 } }
+for _, f in ipairs({ "herring", "cod", "salmon", "trout", "pike", "perch" }) do -- fisken fra Nordic Boats (punkt 809), om den er på
+  FOOD["nordic_boats:" .. f], FOOD["nordic_boats:cooked_" .. f] = { food = 15 }, { food = 45 }
+end
 local FILLS, LEAST = 7.5, 15 -- from the hunger food stills for a player to ours, as above: bread 6 -> 45, raw meat 2 -> 15
 function N.food()
   local out = {}

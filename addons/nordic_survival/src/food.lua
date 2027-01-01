@@ -11,7 +11,6 @@ local GROUPS_NEEDED = 3
 local HEAL_EVERY = 20 -- sekunder per helse i tillegg til den vanlige
 local GROUPS = { "meat", "fish", "grain", "vegetables", "fruit", "dairy" }
 
-local F = "nordic_farming:"
 local MEMBERS = { -- merkelapp -> addon -> mat
   meat = { base = { "raw_meat", "cooked_meat" }, nordic_farming = { "smoked_meat" } },
   fish = { nordic_farming = { "fish_soup" } }, -- og fiskene under
@@ -33,11 +32,10 @@ for tag, addons in pairs(MEMBERS) do
     end
   end
 end
+-- Røkt fisk er Nordic Farming sin. Rå og stekt fisk melder Nordic Boats inn selv.
 if tnx.mods.is_loaded("nordic_farming") then
   local ids = {}
-  for _, fish in ipairs({ "herring", "cod", "salmon", "trout", "pike", "perch" }) do
-    for _, kind in ipairs({ "", "cooked_", "smoked_" }) do ids[#ids + 1] = F .. kind .. fish end
-  end
+  for _, fish in ipairs({ "herring", "cod", "salmon", "trout", "pike", "perch" }) do ids[#ids + 1] = "nordic_farming:smoked_" .. fish end
   tnx.add_to_tag("nordic_survival:fish", ids)
 end
 

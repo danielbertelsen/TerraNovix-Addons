@@ -9,3 +9,4 @@ Båter som flyter på ordentlig.
 - [Vekt, hull og tau](safety)
 - [Last og båter som seiler selv](harbors)
 - [Seil](sail)
+- [Fiske](fishing)

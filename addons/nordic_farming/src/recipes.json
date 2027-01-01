@@ -1,60 +1,6 @@
 {
   "recipes": [
     {
-      "id": "nordic_farming:cook_herring",
-      "type": "smelting",
-      "input": "nordic_farming:herring",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_herring"
-      }
-    },
-    {
-      "id": "nordic_farming:cook_cod",
-      "type": "smelting",
-      "input": "nordic_farming:cod",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_cod"
-      }
-    },
-    {
-      "id": "nordic_farming:cook_salmon",
-      "type": "smelting",
-      "input": "nordic_farming:salmon",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_salmon"
-      }
-    },
-    {
-      "id": "nordic_farming:cook_trout",
-      "type": "smelting",
-      "input": "nordic_farming:trout",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_trout"
-      }
-    },
-    {
-      "id": "nordic_farming:cook_pike",
-      "type": "smelting",
-      "input": "nordic_farming:pike",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_pike"
-      }
-    },
-    {
-      "id": "nordic_farming:cook_perch",
-      "type": "smelting",
-      "input": "nordic_farming:perch",
-      "time": 8,
-      "result": {
-        "item": "nordic_farming:cooked_perch"
-      }
-    },
-    {
       "id": "nordic_farming:rye_dough",
       "type": "shapeless",
       "ingredients": [
@@ -178,24 +124,6 @@
       ],
       "result": {
         "item": "nordic_farming:linen_thread"
-      }
-    },
-    {
-      "id": "nordic_farming:fishing_rod",
-      "type": "shapeless",
-      "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:stick",
-          "count": 3
-        },
-        {
-          "item": "nordic_farming:linen_thread",
-          "count": 2
-        }
-      ],
-      "result": {
-        "item": "nordic_farming:fishing_rod"
       }
     },
     {

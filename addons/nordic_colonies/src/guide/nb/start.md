@@ -5,7 +5,7 @@ order: 1
 ---
 {recipe nordic_colonies:townhall}
 
-1. Sett ut rådhuset. Landet rundt, 65 × 65 blokker, blir ditt. Det må være minst 129 blokker til en annen koloni. Bare du bygger, graver og åpner kister der.
+1. Sett ut rådhuset. Landet rundt, 65 × 65 blokker, blir ditt. Det må være minst 129 blokker til en annen koloni. Bare du bygger, graver og åpner kister der, til du gir en venn lov i fanen Venner i rådhuset.
 2. Sett ut senger på landet, etter at rådhuset står. Hver seng gir plass til én innbygger.
 3. Vent. Innbyggerne kommer én om gangen, omtrent ett minutt mellom hver.
 4. Legg mat i en kiste på landet.

@@ -5,7 +5,7 @@ order: 1
 ---
 {recipe nordic_colonies:townhall}
 
-1. Place the town hall. The land around it, 65 × 65 blocks, becomes yours. It must be at least 129 blocks from another colony. Only you build, dig and open chests there.
+1. Place the town hall. The land around it, 65 × 65 blocks, becomes yours. It must be at least 129 blocks from another colony. Only you build, dig and open chests there, until you let a friend in on the Friends tab of the town hall.
 2. Place beds on the land, after the town hall is up. Each bed makes room for one citizen.
 3. Wait. Citizens arrive one at a time, about a minute apart.
 4. Put food in a chest on the land.

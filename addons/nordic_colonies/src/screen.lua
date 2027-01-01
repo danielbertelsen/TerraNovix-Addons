@@ -6,6 +6,7 @@ local buildings = require("buildings")
 local preview = require("preview")
 local skills = require("skills")
 local research = require("research")
+local friends = require("friends")
 local S = {}
 local open = {} -- player -> colony id
 -- player -> { colony, x, y, z, kind, at (where the door will be), rot, ahead (the way the player looked), top }: the building site
@@ -74,6 +75,12 @@ function S.open(player, c)
   end
   widgets[#widgets + 1] = { type = "label", tab = "research", text = M .. "hint_research" }
   widgets[#widgets + 1] = { type = "list", id = "topics", tab = "research", rows = topics, height = 300, press = true }
+  if mine then -- who may build and open chests here
+    table.insert(widgets[1].tabs, { id = "friends", text = M .. "tab_friends" })
+    local rows = friends.rows(c)
+    widgets[#widgets + 1] = { type = "label", tab = "friends", text = M .. (#rows > 0 and "hint_friends" or "no_friends") }
+    widgets[#widgets + 1] = { type = "list", id = "friends", tab = "friends", rows = rows, height = 300, press = true }
+  end
   tnx.ui.open(player, "townhall", { title = M .. "title", args = { name = c.name }, width = 780, widgets = widgets })
 end
 
@@ -220,6 +227,9 @@ tnx.on("ui_action", function(e)
   elseif e.window == "townhall" and e.button == "buildings" then
     if e.row == "walls" then buildings.upgrade_walls(c, e.player) else buildings.upgrade(c, tonumber(e.row), e.player) end
     tnx.ui.close(e.player, "townhall")
+  elseif e.window == "townhall" and e.button == "friends" then
+    friends.toggle(c, e.row)
+    S.open(e.player, c)
   elseif e.window == "townhall" and e.button == "topics" then
     research.start(c, e.row)
     S.open(e.player, c)

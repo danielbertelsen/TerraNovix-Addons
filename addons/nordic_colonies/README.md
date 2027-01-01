@@ -34,6 +34,9 @@ Hvert arbeidsbygg gir arbeid til like mange innbyggere som nivået sitt, og ledi
 
 Alle kistene på koloniens land er lager: arbeiderne legger fra seg i den nærmeste. Navn og status står over hodet på innbyggerne når spillet støtter det.
 
+## Versjon 0.21.0: venner
+Fanen Venner i rådhuset (bare for eieren) gir andre spillere rollen `member` i koloniens område, så de kan bygge og åpne kister (`src/friends.lua`). Rådhuset kan bare eieren ta ned. Prøvd med to klienter på en egen server.
+
 ## Versjon 0.17.0: større land
 `src/colony.lua` `search()` leter opp senger, kister og arbeidsplasser som sto på landet før det ble koloniens: når rådhuset settes, og når landet vokser. Den tar en rute på 16 × 16 i hvert tikk, og venter med ruter som ikke er lastet (`c.unseen`). Prøves av `tests/nc_before_test.gd`.
 

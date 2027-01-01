@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T17:43:45Z",
+  "generated": "2027-01-01T18:40:36Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -241,7 +241,7 @@
     {
       "id": "nordic_building_blocks",
       "name": "Nordic Building Blocks",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "description": "Nordic building pieces with sculpted terracotta roofs, ridge caps, eaves, timber brackets, connecting walls and panes, stone and brick blocks with slabs, stairs and walls, trapdoors, gates, stripped logs, and 16 dyed colours of wool, carpet, glass, panes, terracotta and concrete, furniture (table, bench, shelf, bookshelf, lectern), hay bales, scaffolding, iron bars, chains, candles, lanterns, glowing glass in 16 colours, light panels, paper lamps, beds and banners in 16 colours, and a stonecutter's bench and spinning wheel that work as workbench upgrades.",
       "api": "1.243",
       "requires": [],
@@ -256,10 +256,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 120592,
-      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.7.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.7.1/nordic_building_blocks-0.7.1.zip",
-      "sha256": "f5569ce9adf21c5d7ef1e1e7707e044f9fc20961a0f9f6454435690fae967db5",
+      "size": 120595,
+      "url": "releases/nordic_building_blocks/nordic_building_blocks-0.7.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.7.2/nordic_building_blocks-0.7.2.zip",
+      "sha256": "0f4127e45cc1c5179f52774201be45c560166b16ab1fa9ceb10aeb9dfc2f311e",
       "validated_api": "1.288",
       "versions": [
         "0.1.9",
@@ -275,7 +275,8 @@
         "0.6.0",
         "0.6.1",
         "0.7.0",
-        "0.7.1"
+        "0.7.1",
+        "0.7.2"
       ]
     },
     {

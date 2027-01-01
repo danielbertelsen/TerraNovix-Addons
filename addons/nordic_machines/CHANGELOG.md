@@ -1,5 +1,8 @@
 # Endringer i Nordic Machines base
 
+## 0.5.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.5.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Middels og stor motor, mikrobrikke, prosessor og gullspoleblokk koster litt mindre, så de får plass i ni ruter. Stor motor bygges av en middels.

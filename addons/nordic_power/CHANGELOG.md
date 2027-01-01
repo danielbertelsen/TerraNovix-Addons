@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.14.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.14.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Store generatorer, turbiner og motorer bygges av den mindre utgaven i stedet for fra bunnen. Mastefot og luftlinje for 132 og 420 kV bygges av de mindre.

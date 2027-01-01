@@ -1,5 +1,8 @@
 # Nordic Enemies
 
+## 0.6.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.6.0 (punkt 780)
 - **Lyd:** gaupe, hoggorm, draug, haugbonde, nøkk og røvere var stumme og har nå lyd.
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

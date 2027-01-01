@@ -1,5 +1,8 @@
 # Nordic Building Blocks: endringer
 
+## 0.7.1 (punkt 898)
+- Nye teksturer.
+
 ## 0.7.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Spinning: 1 ull eller 1 sene gir 1 tråd. Uten Nordic Animals lages talglys av en pinne og rått kjøtt.

@@ -49,7 +49,7 @@ def lagre(im, navn, mappe="blocks"):
             if px[x, y][3]:
                 d = rnd.randint(-6, 6)
                 px[x, y] = tuple(max(0, min(255, c + d)) for c in px[x, y][:3]) + (px[x, y][3],)
-    im.save(TEX / mappe / f"{navn}.png")
+    if not (TEX / mappe / f"{navn}.png").exists(): im.save(TEX / mappe / f"{navn}.png")  # ferdige teksturer skrives ikke over
 
 
 def firkant(d, x0, y0, x1, y1, farge):

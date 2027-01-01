@@ -25,7 +25,7 @@ for _, l in ipairs(levels) do
         durability = l.life, attack = t.attack, weight = t.weight, color = l.color, time = 3, needs = { "smithing", "forge" } })
     for _, p in ipairs(l.armor and PIECES or {}) do
         local id = P .. l.name .. "_" .. p.name
-        tnx.register_item({ id = id, category = "combat", color = l.color, icon = "generic", equip = p.equip, armor = l.armor[p.name],
+        tnx.register_item({ id = id, texture = id, category = "combat", color = l.color, icon = "generic", equip = p.equip, armor = l.armor[p.name],
             worn = { color = l.color, parts = p.parts }, stack = 1, durability = l.life })
         tnx.register_recipe({ id = id, type = "shaped", station = P .. "armor_bench", pattern = p.pattern, key = { M = l.ingot }, result = { item = id } })
     end

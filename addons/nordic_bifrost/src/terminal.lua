@@ -50,6 +50,7 @@ local function goods(add, s, net, most)
         add({ type = "button", id = "find", text = TEXT .. (s.find and "find_back" or "find") })
         if s.find then return add({ type = "catalog", id = "all", rows = 5, cell = 52 }) end
     end
+    s.find = nil
     table.sort(tiles, function(a, b) return a.key < b.key end)
     for _, t in ipairs(tiles) do t.id, t.key = rules.row_id(s, "goods", t.key), nil end
     add({ type = "list", id = "goods", rows = tiles, cell = 52, height = 290, search = all == #tiles, press = true, placeholder = TEXT .. "search" })

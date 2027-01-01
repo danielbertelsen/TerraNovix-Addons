@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 287
+  "minor": 288
  },
  "functions": {
   "register_animation": {
@@ -3927,6 +3927,7 @@
   "machine_generates",
   "machine_tag_fuel",
   "map_terrain",
+  "menu_keys",
   "mob_labels",
   "mob_say",
   "mob_sneak_food",

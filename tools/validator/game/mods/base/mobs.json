@@ -414,6 +414,7 @@
     },
     {
       "id": "base:moose",
+      "jump": 10.5,
       "model": {"id": "base:moose", "scale": 1, "walk_speed": 1.9, "animations": {"idle": "Idle", "walk": "Walk", "run": "Run", "hurt": "Hit", "attack": "Attack", "death": "Death"}},
       "type": "hostile",
       "health": 28,

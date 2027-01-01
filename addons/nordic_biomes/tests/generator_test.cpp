@@ -3,6 +3,8 @@
 //   /tmp/nb_test /sti/til/terranovix addons/nordic_biomes/src
 // Skriver FEIL-linjer og avslutter med 1 hvis noe feilet. Tar under ett minutt.
 #include "verden.h"
+#include "core/terrain/structure_find.h"
+#include "core/worldmap/worldmap.h"
 
 #include <set>
 
@@ -64,8 +66,8 @@ int main(int argc, char **argv) {
 		CHECK(w.s && w.s->ts.caves.size() == 6);
 		std::set<std::string> climates; // every biome has its own climate (climate.lua)
 		for (const ModData &d : w.s->mm.content().data) if (d.kind == "climate") climates.insert(d.value.get_string("id"));
-		CHECK(climates.size() == 10);
-		for (const char *b : { "highlands", "vidda", "mountain_plateau", "birch_hillside", "bilberry_spruce_forest", "bog", "pine_heath", "hill_pasture", "hay_meadow", "oak_grove" }) CHECK_MSG(climates.count(N(b)) == 1, b);
+		CHECK(climates.size() == 12);
+		for (const char *b : { "highlands", "vidda", "mountain_plateau", "birch_hillside", "bilberry_spruce_forest", "bog", "pine_heath", "hill_pasture", "hay_meadow", "oak_grove", "skerries", "limestone_coast" }) CHECK_MSG(climates.count(N(b)) == 1, b);
 	}
 
 	std::printf("biomer (tre frø, 16000 x 16000 blokker rundt start)\n");
@@ -309,6 +311,47 @@ int main(int argc, char **argv) {
 				break;
 			}
 		CHECK_MSG(lily_off == 0, "vannplanter med valget av");
+	}
+
+	std::printf("kyststempler, steinbuer og biomene som bare finnes der\n");
+	{
+		VkWorld w = make(game, addon, 70756036);
+		std::map<std::string, int> seen;
+		int arches = 0;
+		w.gen().world_map(0, 0);
+		for (const auto &t : w.gen().find_stamps("", 0, 0, 999)) {
+			seen[t.id]++;
+			const bool stacks = t.id == N("rauker"), plateau = t.id == N("tafjell");
+			if (t.id == N("skjargard") || stacks) { // landet der er sitt eget biom
+				long own = 0, land = 0;
+				for (int z = -200; z <= 200; z += 16)
+					for (int x = -200; x <= 200; x += 16) {
+						const TerrainSample q = w.gen().sample(t.x + x, t.z + z);
+						if (q.water > q.height || q.biome == Biome::Ocean) continue;
+						land++, own += w.gen().biome_name(q.biome) == N(stacks ? "limestone_coast" : "skerries");
+					}
+				CHECK_MSG(land > 0 && own * 3 > land * 2, t.id + " har feil biom");
+			}
+			if (!stacks && !plateau) continue;
+			StructureQuery q;
+			q.x = t.x, q.z = t.z, q.radius = 700;
+			std::vector<FoundStructure> found;
+			std::string err;
+			CHECK_MSG(find_structures(w.gen(), q, found, err), err);
+			int here = 0;
+			for (const FoundStructure &f : found) {
+				if (f.id.rfind(N("rock_arch"), 0) != 0) continue;
+				here++;
+				const Region r = make_region(w.gen(), floor_div(f.x, CHUNK_SIZE), floor_div(f.z, CHUNK_SIZE), 1, 1, 14, 0, true);
+				CHECK_MSG(region_get(r, f.x, f.y + 2, f.z) == AIR, f.id + " mangler åpning");
+			}
+			CHECK_MSG(here >= (stacks ? 3 : 1), t.id + " mangler steinbuer");
+			arches += here;
+		}
+		for (const char *k : { "fjord", "skjargard", "rauker", "tafjell" }) CHECK_MSG(seen[N(k)] > 0, std::string(k) + " finnes ikke");
+		CHECK(arches > 0);
+		const auto wild = shares(w.gen(), 16000, 160);
+		std::printf("  %d steinbuer, svaberg %.1f %%, kalksteinskyst %.1f %% av landet\n", arches, wild.count(N("skerries")) ? wild.at(N("skerries")) : 0, wild.count(N("limestone_coast")) ? wild.at(N("limestone_coast")) : 0);
 	}
 
 	std::printf(failures ? "%d FEIL\n" : "alt OK\n", failures);

@@ -38,6 +38,7 @@ local function sources(devices)
         if f.name == "signal" then for _, face in ipairs(FACES) do add("sig", id .. "." .. face) end
         elseif f.name == "bundle" then add("bundle", d.name)
         elseif f.name == "contents" then add("content", d.name)
+        elseif f.name == "fill" then add("content", d.name .. ".fill")
         elseif f.name:match("^press%d$") then add("press", id)
         elseif f.type == "boolean" then add("bit_in", id); if f.write then add("bit_out", id) end
         elseif f.type == "number" or f.type == "integer" then add("num_in", id); if f.write then add("num_out", id) end

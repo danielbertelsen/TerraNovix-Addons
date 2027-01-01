@@ -31,6 +31,7 @@ API_JSON = ROOT / "tools" / "validator" / "tools" / "addon_api.json"
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$")
 ZIP_TID = (1980, 1, 1, 0, 0, 0)
 INDEX_FORMAT = 1
+MAKS_ELDRE = 10  # indeksen skal holde seg langt under spillets grense på 1 MiB
 RELEASE_URL = "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download"  # publish.yml legger zip-ene dit
 
 
@@ -125,6 +126,17 @@ def forrige():
     return {a["id"]: a for a in json.loads(INDEX.read_text(encoding="utf-8"))["addons"]}
 
 
+def eldre_versjoner(utgitt, post):
+    """Eldre utgaver et eldre spill kan bruke, nyeste først: forrige utgave tas vare på når kravene (api, requires) endres."""
+    krav = lambda a: (a.get("api", 1), a.get("requires", []))
+    eldre = utgitt.get("older", [])
+    if utgitt and utgitt["version"] != post["version"]:
+        felt = ("version", "api", "requires", "depends", "optional_depends", "permissions", "size", "url", "download", "sha256")
+        eldre = [{k: utgitt[k] for k in felt if k in utgitt}, *eldre]
+    # samme krav som den nyeste: den nyeste passer de samme spillene
+    return [a for a in eldre if krav(a) != krav(post)][:MAKS_ELDRE]
+
+
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT)
 
@@ -209,6 +221,9 @@ def cmd_bygg(_args):
             "validated_api": api,
             "versions": sorted({*utgitt.get("versions", []), mod["version"]}, key=semver_nokkel),
         })
+        eldre = eldre_versjoner(utgitt, poster[-1])
+        if eldre:
+            poster[-1]["older"] = eldre
     if feil:
         print("Kunne ikke bygge indeksen:")
         for f in feil:

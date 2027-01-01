@@ -229,13 +229,14 @@ local function walk(start, sign, want, occupied, members, used)
 end
 
 -- Lager banen til toget. `dir` = 1 framover (nesa), -1 bakover. `ahead`/`behind`: hvor langt toget rekker fra midten av
--- vogna som drar. Gir { path, at, length, dead } der `dead` er sant når sporet slutter i enden vi kjører mot.
-function Route.build(id, g, dir, ext, members, look)
+-- vogna som drar. `extra`: punkter (som på sporet) banen går videre over der sporet slutter. Gir { path, at, length, dead } der `dead` er sant når sporet slutter i enden vi kjører mot.
+function Route.build(id, g, dir, ext, members, look, extra)
   local start = Route.locate(id, g)
   if not start then return nil end
   local used = { [start.id] = true }
   local back = walk(start, -dir * start.sign, ext.behind + 4, ext.behind, members, used)
   local front, dead = walk(start, dir * start.sign, ext.ahead + look, ext.ahead, members, used)
+  for _, p in ipairs(dead and extra or {}) do front[#front + 1] = { x = p.x, y = p.y + rails.RIDE, z = p.z } end
   local a = tnx.curves.at(start.id, start.s)
   local here = { x = a.x, y = a.y + rails.RIDE, z = a.z }
   local first, last = back, front

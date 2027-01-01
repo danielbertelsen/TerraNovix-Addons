@@ -49,6 +49,11 @@ func _run() -> void:
 		_check(ids.call(n) != 0, "finnes: " + n)
 	var grind = blocks.get_info(ids.call("gate_birch")) # punkt 900
 	_check(grind != null and grind.gate and grind.boxes.size() > 1, "grinda er en grind, ikke en dør")
+	for n in ["sign_oak", "wall_sign_pine", "painting", "large_painting", "item_frame"]: # punkt 808
+		_check(ids.call(n) != 0, "finnes: " + n)
+	var Dis = load("res://scripts/disable.gd") # punkt 808: addonens utgaver erstatter basens
+	var own: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(root.path_join("nordic_building_blocks/disable.json")))
+	_check("base:sign" in own.get("blocks", []) and "base:item_frame_item" in own.get("items", []), "basens skilt og ramme er slått av")
 	var sl := blocks.get_info(ids.call("stripped_log_oak"))
 	var lg := blocks.get_info(blocks.name_to_id("base:oak_log"))
 	if sl != null and lg != null:

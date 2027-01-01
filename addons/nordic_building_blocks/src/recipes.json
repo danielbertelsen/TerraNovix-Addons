@@ -2880,6 +2880,102 @@
         "item": "nordic_building_blocks:paper_lamp",
         "count": 2
       }
+    },
+    {
+      "id": "nordic_building_blocks:sign",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "PSP",
+        " S "
+      ],
+      "key": {
+        "P": "#base:planks",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:sign",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:wall_sign",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "PPP",
+        "S S"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "S": "base:stick"
+      },
+      "result": {
+        "item": "nordic_building_blocks:wall_sign",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_building_blocks:painting",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "SSS",
+        "SWS",
+        "SPS"
+      ],
+      "key": {
+        "S": "base:stick",
+        "W": "base:wool",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:painting",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:large_painting",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "PPP",
+        "PWP",
+        "PPP"
+      ],
+      "key": {
+        "P": "#base:planks",
+        "W": "base:wool"
+      },
+      "result": {
+        "item": "nordic_building_blocks:large_painting",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_building_blocks:item_frame",
+      "_gen": 1,
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        " S ",
+        "SPS",
+        " S "
+      ],
+      "key": {
+        "S": "base:stick",
+        "P": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_building_blocks:item_frame",
+        "count": 2
+      }
     }
   ]
 }

@@ -453,6 +453,67 @@ blk("paper_lamp", "Paper lamp", "Papirlampe", category=CAT_LIGHT, sound="wood", 
 rcp("paper_lamp", type="shaped", station=WB, pattern=["PPP", "WTW", "PPP"], key={"P": "#base:planks", "W": "base:wool", "T": "base:torch"},
     result=S(M + "paper_lamp", 2))
 
+# ------------------------------------------------------------------ 808: skilt, malerier og gjenstandsramme (signs.lua skriver på dem)
+# Skrevet mot nordveggen med forsiden mot sør; rotates dreier dem. interact = "mod": klikket setter ingen blokk.
+SHOW = dict(category=CAT_WOOD, sound="wood", tool="axe", flammable=20, rotates=True, interact="mod", transparent="cutout", shape="boxes",
+            shape_full="base:oak_planks")
+blk("sign", "Sign", "Skilt", hardness=1, material_variants={"tag": "#base:planks", "inherit": ["tool"]}, textures={"all": "{material}"},
+    boxes=BX((0.4375, 0, 0.4375, 0.5625, 0.5, 0.5625), (0, 0.5, 0.4375, 1, 1, 0.5625)), **SHOW)
+blk("wall_sign", "Wall sign", "Veggskilt", hardness=1, material_variants={"tag": "#base:planks", "inherit": ["tool"]},
+    textures={"all": "{material}"}, boxes=BX((0, 0.25, 0, 1, 0.75, 0.125)), **SHOW)
+for sid, en, nb, box in (("painting", "Painting", "Maleri", (0.0625, 0.0625, 0, 0.9375, 0.9375, 0.0625)),
+                         ("large_painting", "Large painting", "Stort maleri", (0.0625, 0.0625, 0, 0.9375, 0.9375, 0.0625)),
+                         ("item_frame", "Item frame", "Gjenstandsramme", (0.125, 0.125, 0, 0.875, 0.875, 0.0625))):
+    blk(sid, en, nb, hardness=0.5, tint="#8a6a44", textures={"all": M + "workwood"}, boxes=BX(box), **SHOW)
+rcp("sign", type="shaped", station=WB, pattern=["PPP", "PSP", " S "], key={"P": "#base:planks", "S": "base:stick"}, result=S(M + "sign", 3))
+rcp("wall_sign", type="shaped", station=WB, pattern=["PPP", "PPP", "S S"], key={"P": "#base:planks", "S": "base:stick"}, result=S(M + "wall_sign", 3))
+rcp("painting", type="shaped", station=WB, pattern=["SSS", "SWS", "SPS"], key={"S": "base:stick", "W": "base:wool", "P": "#base:planks"}, result=S(M + "painting"))
+rcp("large_painting", type="shaped", station=WB, pattern=["PPP", "PWP", "PPP"], key={"P": "#base:planks", "W": "base:wool"},
+    result=S(M + "large_painting"))
+rcp("item_frame", type="shaped", station=WB, pattern=[" S ", "SPS", " S "], key={"S": "base:stick", "P": "#base:planks"}, result=S(M + "item_frame", 2))
+
+
+def motif(n):
+    """Maleriene: små egne pikselbilder med ramme (32x32). Tegnes bare hvis fila mangler, så ekte bilder får stå."""
+    path = SRC / "textures" / f"painting_{n}.png"
+    if path.exists():
+        return
+    from PIL import ImageDraw
+    sky = ["#9cc8e8", "#f2a65a", "#0d1b3a", "#b8d4e8", "#7fb2d9", "#c9d6df"][n - 1]
+    im = Image.new("RGB", (32, 32), sky)
+    d = ImageDraw.Draw(im)
+    if n == 1:  # fjord
+        d.polygon([(0, 20), (9, 6), (18, 20)], fill="#5b6b7a"); d.polygon([(12, 20), (24, 9), (32, 20)], fill="#44525f")
+        d.polygon([(7, 9), (9, 6), (11, 9)], fill="#ffffff"); d.rectangle([0, 20, 31, 31], fill="#2f6690")
+    elif n == 2:  # solnedgang
+        d.ellipse([10, 10, 22, 22], fill="#ffe08a"); d.rectangle([0, 19, 31, 31], fill="#6b3f69")
+        for y in (21, 24, 27):
+            d.line([(11, y), (21, y)], fill="#f2a65a")
+    elif n == 3:  # nordlys
+        for x in range(32):
+            top = 5 + (x * 7 % 11) // 2
+            d.line([(x, top), (x, top + 9)], fill="#3fd29a" if x % 3 else "#7be8c0")
+        d.rectangle([0, 25, 31, 31], fill="#e8eef2")
+    elif n == 4:  # langskip
+        d.rectangle([0, 22, 31, 31], fill="#2f6690"); d.polygon([(5, 20), (27, 20), (23, 25), (9, 25)], fill="#5a3a20")
+        d.line([(16, 5), (16, 20)], fill="#3a2614"); d.rectangle([9, 7, 23, 16], fill="#b8402a")
+        for x in (12, 17, 22):
+            d.line([(x, 7), (x, 16)], fill="#f0e6d2")
+    elif n == 5:  # granskog
+        d.rectangle([0, 25, 31, 31], fill="#4a6b3a")
+        for x, h in ((5, 16), (13, 20), (21, 14), (27, 18)):
+            d.polygon([(x - 5, 26), (x, 26 - h), (x + 5, 26)], fill="#1f4a32")
+    else:  # runestein
+        d.rectangle([0, 24, 31, 31], fill="#5d7a45"); d.polygon([(9, 27), (10, 9), (16, 5), (22, 9), (23, 27)], fill="#8a8f96")
+        for x, y in ((13, 11), (13, 17), (18, 13), (18, 19)):
+            d.line([(x, y), (x, y + 4)], fill="#a83a2a"); d.line([(x, y), (x + 2, y + 2)], fill="#a83a2a")
+    d.rectangle([0, 0, 31, 31], outline="#4a3018", width=2)
+    im.save(path)
+
+
+for n in range(1, 7):
+    motif(n)
+
 # ------------------------------------------------------------------ skriv ut
 blocks_doc["blocks"] += blocks
 rec_doc["recipes"] += recipes

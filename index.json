@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T12:08:54Z",
+  "generated": "2027-01-01T12:09:10Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -621,8 +621,8 @@
     {
       "id": "nordic_maps",
       "name": "Nordic Maps",
-      "version": "0.1.0",
-      "description": "A minimap in the corner and a big map on the M key: the land you have explored, rails, trains, boats, players, animals and villages in layers you turn on and off, and named waypoints in colours. With cheats you can show everything and teleport by clicking. Each world decides what the maps may show.",
+      "version": "0.2.0",
+      "description": "A minimap in the corner and a big map on the M key: the land you have explored, rails, trains, boats, players, animals and villages in layers you turn on and off, and named waypoints in colours. A setting shows all the land, also where you have not been. With cheats you can teleport by clicking. Each world decides what the maps may show.",
       "api": "1.274",
       "requires": [
         "map_terrain",
@@ -647,13 +647,14 @@
         "players.move",
         "data.store"
       ],
-      "size": 11083,
-      "url": "releases/nordic_maps/nordic_maps-0.1.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_maps-0.1.0/nordic_maps-0.1.0.zip",
-      "sha256": "8ef1ae425f2aea4000e8f1caa7387321dd2c1cc1a1718510ac75338b3cb5f9f6",
+      "size": 11359,
+      "url": "releases/nordic_maps/nordic_maps-0.2.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_maps-0.2.0/nordic_maps-0.2.0.zip",
+      "sha256": "f76991683af6a678701ec2b8a414f2351762cb1a863f4cff86e9a237db27e0f8",
       "validated_api": "1.286",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
       ]
     },
     {

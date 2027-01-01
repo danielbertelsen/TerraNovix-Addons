@@ -74,6 +74,9 @@ func _start() -> void:
 	for step in ["fuel", "running", "generator_off", "both", "engine_off", "again"]:
 		_probe([step])
 		await _wait(4.0)
+	for step in ["hydro", "water_on", "gate_shut", "gate_open", "turbine_held", "turbine_free"]:
+		_probe([step])
+		await _wait(10.0)
 	main.queue_free()
 	await process_frame
 	worlds.selected = ""

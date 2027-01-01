@@ -21,6 +21,8 @@ local LIST = {
 -- Motor -> generator -> forbruker, for å se at luka virkelig tar maskinen ut av nettet.
 tnx.register_block({ id = "machines_probe:load", color = "#ff00ff" })
 tnx.register_grid_node({ block = "machines_probe:load", resource = "tnx:power", role = "consumer", rate = 5000 })
+tnx.register_block({ id = "machines_probe:mill", color = "#ff00ff" })
+tnx.register_grid_node({ block = "machines_probe:mill", resource = "tnx:shaft", role = "consumer", torque = 200 })
 
 local at = {} -- maskinnavn -> { x, y, z, hatch }
 local function check(what, ok, more) tnx.log("info", (ok and "  ok   " or "  FEIL ") .. what .. (ok and "" or ": " .. tostring(more))) end
@@ -110,6 +112,32 @@ function steps.generator_off() shows("generatoren er koblet ut, motoren går", f
 function steps.both() shows("begge går igjen", true, true, true) run(at.engine, false) end
 function steps.engine_off() shows("motoren er stoppet", false, false, false) program(at.engine.hatch, "") end
 function steps.again() shows("motoren går igjen", true, true, true) end
+
+-- Et basseng med ekte vann 12 blokker over vannturbinen, og rør rett ned.
+function steps.hydro()
+  local x, z = 30, 20
+  at.turbine = build({ "nordic_power:water_turbine" }, { x = x, y = Y + 1, z = z })
+  place({ x = x + 3, y = Y + 1, z = z - 1 }, "machines_probe:mill")
+  local top, back = Y + 14, z - 4
+  for y = Y + 1, top - 2 do place({ x = x, y = y, z = back }, "nordic_power:penstock") end
+  for dx = -4, 4 do for dy = -3, 0 do for dz = -10, -1 do
+    local shell = dy == -3 or math.abs(dx) == 4 or dz == -10 or dz == -1
+    place({ x = x + dx, y = top + dy, z = back + dz }, shell and "base:stone" or "base:air")
+  end end end
+  at.intake = build({ "nordic_power:water_intake" }, { x = x, y = top, z = back })
+  for dx = -3, 3 do for dy = -2, 0 do for dz = -9, -2 do place({ x = x + dx, y = top + dy, z = back + dz }, "base:water") end end end
+end
+local function turns(what, on)
+  local t, i = at.turbine, at.intake
+  local got = ("inntak %s m3/s, turbin %s m3/s %s W %s o/min"):format(read(i, "water"), read(t, "water"), read(t, "power"), read(t, "rpm"))
+  check(what, (read(t, "power") > 10000) == on and (read(t, "rpm") == 600) == on, got)
+  tnx.log("info", "  kan  " .. what .. ": " .. got)
+end
+function steps.water_on() turns("vannturbinen går på ekte vann", true) run(at.intake, false) end
+function steps.gate_shut() turns("stengt vanninntak stopper turbinen", false) program(at.intake.hatch, "") end
+function steps.gate_open() turns("åpnet inntak: turbinen går igjen", true) run(at.turbine, false) end
+function steps.turbine_held() turns("luka på turbinen stopper den", false) program(at.turbine.hatch, "") end
+function steps.turbine_free() turns("sluppet: turbinen går igjen", true) end
 
 tnx.on("command", function(e)
   if e.name ~= "probe" then return end

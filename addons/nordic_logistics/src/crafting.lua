@@ -160,12 +160,18 @@ function M.fetch(job, live)
     end
 end
 
--- What is under way now: orders by name and item, other transfers by where they go and item. Orders that found nothing are taken away.
+-- Whether it is this one's turn in a round: what is done now and then is spread over the rounds, so no single tick does it for everyone.
+local round = 0
+local function turn(i, every) return (round + i) % every == 0 end
+
+-- What is under way now: orders by name and item, other transfers by where they go and item. Orders that found nothing are taken away
+-- when it is their job's turn to fetch.
 local function under_way()
     local live, of_order = {}, {}
     for _, o in ipairs(tnx.transport.orders()) do
-        if (o.name or ""):sub(1, 6) == "craft " then
-            if o.state == "waiting" and o.reason == "no_stock" then tnx.transport.cancel_order(o.id)
+        local id = tonumber((o.name or ""):match("^craft (%d+)%."))
+        if id then
+            if turn(id, M.FETCH_EVERY) and o.state == "waiting" and o.reason == "no_stock" then tnx.transport.cancel_order(o.id)
             else live[o.name .. next(o.items)] = true end
         end
         for _, id in ipairs(o.transfers) do of_order[id] = true end
@@ -342,13 +348,12 @@ local function bring_back()
     if #d.back > 0 then d.back, changed[HEAD] = left, true end
 end
 
-local elapsed, round = 0, 0
+local elapsed = M.STEP / 2 -- between two steps of the network, so the two never land in the same tick
 tnx.on("tick", function(e)
     elapsed = elapsed + e.dt
     if elapsed < M.STEP then return end
     local dt, d = elapsed, data()
     elapsed, round = 0, round + 1
-    if #d.jobs == 0 and #d.back == 0 and round % M.RETURN_EVERY ~= 0 then return end
     local at, job_of = {}, {} -- the steps by bench, and the job of each
     for _, job in ipairs(d.jobs) do
         for _, s in ipairs(job.steps) do
@@ -358,16 +363,19 @@ tnx.on("tick", function(e)
         end
     end
     local here = {}
-    for _, b in ipairs(tnx.machines.list(bench.BLOCK)) do
+    for i, b in ipairs(tnx.machines.list(bench.BLOCK)) do
         here[key(b)] = true
-        local steps, waits = at[key(b)] or {}, round % M.RETURN_EVERY == 0 -- what nobody waits for is found now and then
+        local steps, waits = at[key(b)] or {}, turn(i, M.RETURN_EVERY) -- what nobody waits for is found now and then
         for _, s in ipairs(steps) do waits = waits or next(s.expect) ~= nil end
         if waits then receive(b, steps, job_of) end
     end
     if #d.jobs == 0 and #d.back == 0 then return end
-    if round % M.FETCH_EVERY == 0 then
-        local live = under_way()
-        for _, job in ipairs(d.jobs) do M.fetch(job, live) end
+    local live
+    for _, job in ipairs(d.jobs) do
+        if turn(job.id, M.FETCH_EVERY) then
+            live = live or under_way()
+            M.fetch(job, live)
+        end
     end
     local busy, done = {}, {}
     for _, job in ipairs(d.jobs) do

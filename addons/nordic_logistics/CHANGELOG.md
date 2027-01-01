@@ -8,7 +8,7 @@
 - **Hold fylt** kan lage varene når de ikke finnes på lager.
 - Stoppes en jobb eller brytes en benk, går tingene tilbake til lageret eller til spilleren.
 - Klarere glass i rørene, så små ting som pinner og hakker synes like godt som blokker.
-- **Store nett:** terminalen henter det den viser én gang, ikke rør for rør, og bare jobber som har endret seg lagres. Måles med `logistics_test <core> <repo> load [linjer] [lengde] [bestillinger]`.
+- **Store nett:** terminalen henter det den viser én gang, ikke rør for rør, og bare jobber som har endret seg lagres. Det benkene gjør av og til, er spredt utover i stedet for å skje samtidig. Måles med `logistics_test <core> <repo> load [linjer] [lengde] [bestillinger]`.
 - Plassholderteksturer på benken.
 
 ## 0.10.0 (punkt 807, krever API 1.282)

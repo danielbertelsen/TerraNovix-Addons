@@ -47,6 +47,9 @@ function M.start(net, item, count, player, taken)
     local plan, by = M.plan(net, item, count, taken)
     if not plan or not plan.ok or #plan.steps == 0 then return false, "plan_missing" end
     local job = { id = last + 1, x = net.x, y = net.y, z = net.z, item = item, count = count, player = player, have = {}, steps = {} }
+    for _, p in ipairs(tnx.players.list()) do
+        if p.id == player and p.name ~= "" then job.by = p.name end -- punkt 912: the terminal says who asked
+    end
     local load = {}
     for _, j in ipairs(jobs) do for _, s in ipairs(j.steps) do if s.x then load[rules.key(s)] = (load[rules.key(s)] or 0) + s.left end end end
     for i, p in ipairs(plan.steps) do

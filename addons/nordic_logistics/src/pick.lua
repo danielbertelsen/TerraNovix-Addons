@@ -86,12 +86,13 @@ function M.step(p, i)
 end
 
 -- Orders it. Gives false and why when it cannot be done; then nothing has been ordered.
-function M.order(s)
+function M.order(s, player)
     local p, c = s.pick, check(s)
     if not c.ok then return false, c.make > 0 and "pick.plan_missing" or "terminal.wait_no_stock" end
-    if c.make > 0 and not crafting.start(s, p.item, c.make, "order", c.fetch) then return false, "pick.busy" end
+    local who = orders.player_name(player)
+    if c.make > 0 and not crafting.start(s, p.item, c.make, "order", c.fetch, who) then return false, "pick.busy" end
     local n, why = 0, nil
-    if c.fetch > 0 then n, why = orders.order_all(s, c.entry, c.fetch) end
+    if c.fetch > 0 then n, why = orders.order_all(s, c.entry, c.fetch, orders.order_by(who)) end
     if n == 0 and c.make == 0 then return false, "terminal.wait_" .. tostring(why) end
     return true
 end

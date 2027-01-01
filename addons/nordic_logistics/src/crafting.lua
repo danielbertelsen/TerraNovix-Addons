@@ -87,7 +87,7 @@ function M.plan(t, item, count, taken)
 end
 
 -- Starts making things for a terminal. Gives false when something is missing.
-function M.start(t, item, count, name, taken)
+function M.start(t, item, count, name, taken, who)
     local d = data()
     if #d.jobs >= M.MAX_JOBS then return false end
     local plan, by = M.plan(t, item, count, taken)
@@ -96,7 +96,7 @@ function M.start(t, item, count, name, taken)
     for _, j in ipairs(d.jobs) do
         for _, s in ipairs(j.steps) do busy[key(s)] = (busy[key(s)] or 0) + s.left end
     end
-    local job = { id = d.next, x = t.x, y = t.y, z = t.z, item = item, count = count, due = count, name = name, steps = {} }
+    local job = { id = d.next, x = t.x, y = t.y, z = t.z, item = item, count = count, due = count, name = name, by = who, steps = {} }
     local stock = plan.used
     for i, p in ipairs(plan.steps) do
         local b

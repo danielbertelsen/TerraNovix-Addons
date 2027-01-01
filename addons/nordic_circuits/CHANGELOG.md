@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.10.2 (punkt 911)
+- Signalluka: det en annen spiller endrer, vises med en gang i vinduet du har oppe (punkt 911).
+
 ## 0.10.1 (punkt 898)
 - Nye teksturer.
 

@@ -65,12 +65,23 @@ function M.order(t, entry, amount, name)
     return n
 end
 
+-- Who asked for something in the window, and that name as it is put in the order's name ("by <name>", punkt 912).
+function M.player_name(player)
+    for _, p in ipairs(tnx.players.list()) do
+        if p.id == player and p.name and p.name ~= "" then return p.name end
+    end
+end
+
+function M.order_by(name) return name and ("by " .. name):sub(1, 64) or nil end
+
+function M.ordered_by(order_name) return (order_name or ""):match("^by (.*)$") end
+
 -- The same for an entry that lies in more storages than one order can visit.
-function M.order_all(t, entry, amount)
+function M.order_all(t, entry, amount, name)
     local left, why = amount, nil
     for i = 1, #entry.from, M.MAX_STOPS do
         if left <= 0 then break end
-        local n, reason = M.order(t, { key = entry.key, from = { table.unpack(entry.from, i, i + M.MAX_STOPS - 1) } }, left)
+        local n, reason = M.order(t, { key = entry.key, from = { table.unpack(entry.from, i, i + M.MAX_STOPS - 1) } }, left, name)
         left, why = left - n, reason
     end
     return amount - left, why

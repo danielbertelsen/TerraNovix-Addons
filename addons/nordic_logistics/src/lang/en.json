@@ -44,6 +44,7 @@
     "nordic_logistics.terminal.job_fetching": "Fetching ingredients",
     "nordic_logistics.terminal.job_working": "Being made",
     "nordic_logistics.terminal.job_waits": "Waiting for ingredients",
+    "nordic_logistics.terminal.ordered_by": "{status} · ordered by {by}",
     "nordic_logistics.pick.title": "How many?",
     "nordic_logistics.pick.keep_title": "Keep how many stocked?",
     "nordic_logistics.pick.stock": "{n} in the storages",

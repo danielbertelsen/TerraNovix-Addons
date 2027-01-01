@@ -7,6 +7,7 @@
 // drawers, barrels and the big storage are in drawers_part.h, autocrafting in crafting_part.h.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib)
+#include "ui_delta.h"
 #include "grid_test_world.h"
 
 #include <cstdio>
@@ -319,7 +320,7 @@ static void take_ui(Env &e) {
 	static std::map<std::string, ModValue> sent;
 	for (const ModAction &a : e.mm.take_actions()) {
 		if (a.type != ModAction::Type::Ui) continue;
-		if (a.key == "ui_open") ui = sent[a.args.get_string("id")] = a.args;
+		if (a.key == "ui_open") ui = sent[a.args.get_string("id")] = ui_full(sent[a.args.get_string("id")], a.args);
 		if (a.key == "ui_close" && a.args.get_string("id") == ui.get_string("id")) ui = sent["nordic_logistics:order_terminal"]; // the one under it
 	}
 }
@@ -442,8 +443,14 @@ static void test_orders() {
 	press(e, "back");
 	CHECK_MSG(ui.get_string("id") == TERMINAL, "tilbake til rutenettet");
 	press(e, "order", row("order", IRON));
+	ModValue who = ModValue::map(), players = ModValue::map(), state = ModValue::map(); // punkt 912: the server knows the name
+	who.set("name", ModValue::string("Kari"));
+	players.set("1", who);
+	state.set("players", players);
+	e.mm.set_game_state(state);
 	choose(e, "64"); // only 50 there: those come
 	CHECK_MSG(!row("busy", IRON).empty(), "bestillingen vises");
+	CHECK_MSG(part("busy")->find("rows")->items()[0].find("args")->get_string("by") == "Kari", "lista sier hvem som bestilte");
 	e.run(40);
 	CHECK_MSG(held(e, 4, 10, 0, IRON) == "50", "fra begge kassene: " + held(e, 4, 10, 0, IRON));
 	take_ui(e);

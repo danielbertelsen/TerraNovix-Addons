@@ -64,9 +64,12 @@ local function jobs(add, s, net)
     for _, j in ipairs(crafting.jobs(net)) do
         local left, all = 0, 0
         for _, st in ipairs(j.steps) do left, all = left + st.left, all + st.runs end
+        local note = j.lacks == "room" and "job_no_room" or j.lacks and "job_no_assembler" or j.waits and "job_waits" or "job_working"
+        local args = { percent = all > 0 and math.floor(100 * (all - left) / all) or 100, by = j.by }
+        if j.by and note == "job_working" then note = "job_working_by" -- punkt 912
+        elseif j.by then args.status, note = TEXT .. note, "ordered_by" end
         rows[#rows + 1] = { id = rules.row_id(s, "job", tostring(j.id)), item = j.item, count = j.count,
-            args = { percent = all > 0 and math.floor(100 * (all - left) / all) or 100 },
-            note = TEXT .. (j.lacks == "room" and "job_no_room" or j.lacks and "job_no_assembler" or j.waits and "job_waits" or "job_working"),
+            args = args, note = TEXT .. note,
             color = j.lacks and rules.WARN or nil }
     end
     if #rows == 0 then return end

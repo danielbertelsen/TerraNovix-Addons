@@ -1,5 +1,8 @@
 # Nordic Oil: endringer
 
+## 0.5.0 (punkt 864, krever core med `pollution_kinds`)
+- Raffineriet, kjemiverket og motorene slipper ut røyk og sur gass. Samme mengder som før; tallene står nå her og ikke i Nordic Environment. Motorene følger drivstoffet de brenner.
+
 ## 0.4.0 (punkt 780)
 - **Lyd:** pumpejakken, borerigger, bensin- og dieselmotorer, raffineriet og kjemiverket høres når de går.
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

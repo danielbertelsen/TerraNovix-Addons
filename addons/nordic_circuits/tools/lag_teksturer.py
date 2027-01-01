@@ -48,6 +48,7 @@ flate("plc_psu_back", PLC, lambda d: (d.ellipse([4, 4, 11, 11], fill=DARK), d.re
 flate("io_module", PLC, lambda d: ([d.rectangle([x, y, x + 1, y + 1], fill=c) for x, y, c in ((3, 3, RED), (7, 3, GREEN), (11, 3, RED), (3, 11, GREEN), (7, 11, RED), (11, 11, GREEN))],
       d.rectangle([5, 7, 10, 8], fill=BUS)))
 flate("io_port", PLC, lambda d: (d.rectangle([4, 4, 11, 11], fill=DARK), d.rectangle([6, 6, 9, 9], fill=BUS)))
+flate("signal_hatch", PLC, lambda d: (d.rectangle([4, 4, 11, 11], fill=DARK), [d.rectangle([x, y, x + 1, y + 1], fill=c) for x, y, c in ((5, 5, RED), (9, 5, GREEN), (5, 9, (240, 200, 60, 255)), (9, 9, (58, 90, 224, 255)))]))
 flate("bus_connector", PLC, lambda d: (d.ellipse([3, 3, 12, 12], fill=BUS), d.ellipse([6, 6, 9, 9], fill=DARK)))
 flate("bus_radio", PLC, lambda d: (d.line([8, 6, 8, 13], fill=DARK), d.arc([4, 2, 11, 9], 200, 340, fill=BUS), d.arc([1, 0, 14, 13], 210, 330, fill=BUS), d.rectangle([7, 5, 9, 6], fill=GREEN)))
 flate("screen_front", PLC, lambda d: d.rectangle([1, 1, 14, 14], fill=(16, 20, 24, 255)))

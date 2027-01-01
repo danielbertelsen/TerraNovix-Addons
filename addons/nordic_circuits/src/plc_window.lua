@@ -9,7 +9,6 @@ local T = "mod.nordic_circuits.plc."
 local CPU = M .. "plc_cpu"
 local RADIO = M .. "bus_radio"
 local NAMED = { [M .. "io_port"] = true, [M .. "io_module"] = true, [M .. "screen"] = true, [RADIO] = true }
-local REACH2 = 64
 local MAX_CODE = 16000
 -- spiller -> { x, y, z, block, window, tab, code, diagram, shown (skjemaet vinduet ble åpnet med), message, args, bad, snippets }
 local sessions = {}
@@ -18,30 +17,7 @@ local function draft_key(s) return "draft:" .. s.x .. "," .. s.y .. "," .. s.z e
 local function fbd_key(s) return "fbd:" .. s.x .. "," .. s.y .. "," .. s.z end
 local function is_fbd(code) return code ~= nil and code:sub(1, #fbd.MARK) == fbd.MARK end
 
-local function can_use(player, s, right)
-  if U.split(U.block(s.x, s.y, s.z)) ~= s.block then return false end
-  for _, p in ipairs(tnx.players.list()) do
-    if p.id == player and (p.frame or 0) == 0 then
-      local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
-      return dx * dx + dy * dy + dz * dz <= REACH2 and tnx.areas.can("player:" .. player, right, { x = s.x, y = s.y, z = s.z }).allowed
-    end
-  end
-  return false
-end
-
--- En verdi som kort tekst: tabeller (innhold, signaler) som «navn 3, navn 4», uten det som er 0.
-local function show(v)
-  if type(v) == "number" then return (string.format("%.2f", v):gsub("%.?0+$", "")) end
-  if type(v) ~= "table" then return v == nil and "-" or tostring(v) end
-  local parts = {}
-  for k, x in U.sorted(v) do
-    local text = show(x)
-    if text ~= "0" and text ~= "-" then parts[#parts + 1] = tostring(k):gsub("^.*:", "") .. " " .. (type(x) == "table" and "(" .. text .. ")" or text) end
-  end
-  return #parts == 0 and "-" or table.concat(parts, ", ")
-end
-
-local function cut(s, n) return #s <= n and s or s:sub(1, utf8.offset(s, 0, n) - 1) .. "…" end
+local can_use, show, cut = U.can_use, U.show, U.cut
 
 -- Radene med enheter og funksjoner. `snippets` er det et klikk legger nederst i programmet.
 local function device_rows(s)

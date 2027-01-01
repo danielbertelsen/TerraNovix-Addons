@@ -23,6 +23,21 @@
         0.95,
         1.05
       ]
+    },
+    "nordic_logistics:conveyor": {
+      "file": "conveyor",
+      "volume": 0.25,
+      "loop": true
+    },
+    "nordic_logistics:pump": {
+      "file": "pump",
+      "volume": 0.45,
+      "loop": true
+    },
+    "nordic_logistics:compressor": {
+      "file": "compressor",
+      "volume": 0.5,
+      "loop": true
     }
   }
 }

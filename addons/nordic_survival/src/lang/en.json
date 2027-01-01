@@ -51,6 +51,11 @@
     "mod.nordic_survival.smoky": "The room is filling with smoke from the campfire. Open the door or make a hole in the roof. A stone hearth does not smoke indoors.",
     "setting.smoke.label": "Smoke",
     "setting.smoke.description": "A campfire fills a closed room with smoke. The stone hearth does not.",
-    "death.cause.nordic_survival:smoke_death": "You choked on smoke"
+    "death.cause.nordic_survival:smoke_death": "You choked on smoke",
+    "item.nordic_survival.air_meter": "Air meter",
+    "item.nordic_survival.mask": "Dust mask",
+    "mod.nordic_survival.meter": "{level}. Smoke {smoke}, sour gas {sour}. In soil and water: {ground}. {water}",
+    "mod.nordic_survival.water_bad": "Boil the water.",
+    "mod.nordic_survival.water_good": "The water is fine."
   }
 }

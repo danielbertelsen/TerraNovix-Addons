@@ -51,6 +51,8 @@ static ModFiles driver() {
 				for id, b in pairs(i.buffers) do if b.amount > 0 then t[#t + 1] = id:gsub("^.*:", "") .. "=" .. math.floor(b.amount) end end
 				table.sort(t)
 				tnx.log("info", "m " .. i.state .. " " .. string.format("%.2f", i.speed) .. " " .. table.concat(t, ","))
+			elseif e.name == "fx" then
+				tnx.log("info", "fx " .. tostring(tnx.effects.has({ player = 1 }, e.args[1])))
 			elseif e.name == "swarm" then
 				tnx.machines.set_slot(tonumber(e.args[1]), 20, 60, "swarm", "nordic_farming:bee_swarm", 1)
 			elseif e.name == "m" then -- state, speed and what lies in the buffers
@@ -269,6 +271,41 @@ int main(int argc, char **argv) {
 	hive_update();
 	seconds(e, 245);
 	CHECK_MSG(machine(72) == "m working 1.00 honeycomb=1", machine(72));
+
+	std::printf("punkt 806: tørkestativ, mjødtønne og måltider med varig virkning\n");
+	{
+		season("summer");
+		for (const char *b : { "drying_rack", "mead_barrel" }) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + b), b);
+		e.w.place(e.mm, 90, 20, 100, "nordic_farming:drying_rack");
+		e.w.place(e.mm, 94, 20, 100, "nordic_farming:mead_barrel");
+		seconds(e, 1);
+		auto put100 = [&](int x, const char *id, int n) { return e.cmd("put100", { std::to_string(x), id, std::to_string(n) }, "put "); };
+		auto m100 = [&](int x) { return e.cmd("m100", { std::to_string(x) }, "m "); };
+		auto rack_update = [&]() {
+			dispatch(e, "block_update", { { "x", I(90) }, { "y", I(20) }, { "z", I(100) }, { "frame", I(0) }, { "block", S("nordic_farming:drying_rack") }, { "dt", ModValue::number(10) }, { "reason", S("interval") } });
+			seconds(e, 0.5);
+		};
+		CHECK(put100(90, "nordic_farming:cod", 1) == "put 1");
+		e.mm.set_weather_state(sky_state("summer", "base:precipitation"));
+		rack_update();
+		CHECK_MSG(m100(90).rfind("m off", 0) == 0, "regn stopper tørkingen: " + m100(90));
+		season("summer");
+		rack_update();
+		CHECK(put100(94, "nordic_farming:honey", 2) == "put 2");
+		CHECK(put100(94, "nordic_farming:bowl", 1) == "put 1");
+		seconds(e, 305);
+		CHECK_MSG(m100(90) == "m idle 1.00 dried_fish=1", m100(90));
+		CHECK_MSG(m100(94) == "m idle 1.00 mead=1", m100(94));
+
+		auto eat = [&](const char *item) { dispatch(e, "item_eaten", { { "player", I(1) }, { "item", S(item) } }); seconds(e, 0.5); };
+		auto has = [&](const char *effect) { return e.cmd("fx", { effect }, "fx ").find("true") != std::string::npos; };
+		eat("nordic_farming:porridge");
+		CHECK(has("nordic_farming:porridge"));
+		eat("nordic_farming:vegetable_stew");
+		CHECK_MSG(has("nordic_farming:stew") && !has("nordic_farming:porridge"), "ett måltid om gangen");
+		eat("nordic_farming:mead");
+		CHECK_MSG(has("nordic_farming:mead") && has("nordic_farming:stew"), "mjøden kommer i tillegg");
+	}
 
 	std::printf("punkt 791: kompost, vanning, innhøster og pollinering\n");
 	{

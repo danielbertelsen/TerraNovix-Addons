@@ -32,3 +32,16 @@ Mel blir til deig for hånd, og deigen stekes i ovnen.
 ## Kaker og linduk
 - **Kaker:** lag kakerøre av 2 hvetemel og fyll (epler og honning, bær og egg, eller gulrot og egg), og stek den i ovnen.
 - **Vevstolen** vever 3 lintråd til linduk.
+
+## Tørking og mjød
+- **Tørkestativet** tørker rå fisk, rått kjøtt og epler. Tørket mat tar lite plass som niste. Det står når det regner på det.
+- **Mjødtønna** gjør 2 honning og en trebolle til mjød på 5 minutter.
+
+{recipe nordic_farming:drying_rack}
+{recipe nordic_farming:mead_barrel}
+
+## Måltider som varer
+Grøt, gryter og supper gir en virkning i noen minutter. Bare ett måltid virker om gangen. Mjøden kommer i tillegg.
+
+- Havregrøt: graver raskere. Grønnsaksgryte: mer helse. Fiskesuppe: helsen kommer tilbake.
+- Kålsuppe: går raskere. Ertesuppe: hopper høyere. Mjød: slår hardere.

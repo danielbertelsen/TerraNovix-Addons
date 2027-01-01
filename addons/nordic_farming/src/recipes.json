@@ -155,16 +155,16 @@
       "id": "nordic_farming:bowl",
       "type": "shaped",
       "station": "base:workbench",
+      "result": {
+        "item": "nordic_farming:bowl",
+        "count": 6
+      },
       "pattern": [
         "A  ",
         " AA"
       ],
       "key": {
         "A": "#base:planks"
-      },
-      "result": {
-        "item": "nordic_farming:bowl",
-        "count": 6
       }
     },
     {
@@ -441,7 +441,6 @@
     {
       "id": "nordic_farming:apple_cake_batter",
       "type": "shapeless",
-      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:apple_cake_batter"
       },
@@ -458,7 +457,8 @@
           "item": "nordic_farming:honey",
           "count": 1
         }
-      ]
+      ],
+      "station": "base:workbench"
     },
     {
       "id": "nordic_farming:bake_apple_cake",
@@ -472,7 +472,6 @@
     {
       "id": "nordic_farming:berry_cake_batter",
       "type": "shapeless",
-      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:berry_cake_batter"
       },
@@ -489,7 +488,8 @@
           "item": "base:egg",
           "count": 1
         }
-      ]
+      ],
+      "station": "base:workbench"
     },
     {
       "id": "nordic_farming:bake_berry_cake",
@@ -503,7 +503,6 @@
     {
       "id": "nordic_farming:carrot_cake_batter",
       "type": "shapeless",
-      "station": "base:workbench",
       "result": {
         "item": "nordic_farming:carrot_cake_batter"
       },
@@ -520,7 +519,8 @@
           "item": "base:egg",
           "count": 1
         }
-      ]
+      ],
+      "station": "base:workbench"
     },
     {
       "id": "nordic_farming:bake_carrot_cake",
@@ -621,6 +621,9 @@
       "id": "nordic_farming:composter",
       "type": "shaped",
       "station": "base:workbench",
+      "result": {
+        "item": "nordic_farming:composter"
+      },
       "pattern": [
         "AAA",
         "AA ",
@@ -628,9 +631,6 @@
       ],
       "key": {
         "A": "#base:planks"
-      },
-      "result": {
-        "item": "nordic_farming:composter"
       }
     },
     {
@@ -649,6 +649,39 @@
       ],
       "result": {
         "item": "nordic_farming:loom"
+      }
+    },
+    {
+      "id": "nordic_farming:drying_rack",
+      "type": "shaped",
+      "station": "base:workbench",
+      "result": {
+        "item": "nordic_farming:drying_rack"
+      },
+      "pattern": [
+        "AAA",
+        "B B"
+      ],
+      "key": {
+        "A": "base:stick",
+        "B": "#base:planks"
+      }
+    },
+    {
+      "id": "nordic_farming:mead_barrel",
+      "type": "shaped",
+      "station": "base:workbench",
+      "result": {
+        "item": "nordic_farming:mead_barrel"
+      },
+      "pattern": [
+        "ABA",
+        "A A",
+        "ABA"
+      ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:iron_ingot"
       }
     }
   ]

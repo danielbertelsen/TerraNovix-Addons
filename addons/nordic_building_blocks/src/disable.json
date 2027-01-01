@@ -1,0 +1,4 @@
+{
+  "blocks": ["base:sign", "base:painting", "base:item_frame"],
+  "items": ["base:sign_item", "base:painting_item", "base:item_frame_item"]
+}

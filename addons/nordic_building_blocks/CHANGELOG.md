@@ -4,6 +4,7 @@
 - **Skilt og veggskilt** i alle treslag: høyreklikk, skriv teksten og velg farge.
 - **Maleri og stort maleri:** høyreklikk bytter mellom seks motiver (bildene er plassholdere).
 - **Gjenstandsramme:** høyreklikk med en ting henger den opp, med ikonet sitt. Høyreklikk med tom hånd tar den ned.
+- **Erstatter basens skilt, maleri og gjenstandsramme** når addonen er på (disable.json).
 - Alt virker med flere spillere og vender etter hvor du står. Trenger core med punkt 808 for å vise ting i rammen.
 
 ## 0.7.2 (punkt 900)

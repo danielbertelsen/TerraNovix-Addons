@@ -357,9 +357,18 @@ static void test_big() {
 	terminal(e);
 	CHECK_MSG(ui.get_string("id") == N("terminal"), "terminalen åpner seg med 4000 slag");
 	time("4000 slag, terminalen åpen");
+	// A long list is sent again only now and then, but at once after a click.
+	int sent = 0;
+	for (int i = 0; i < 12; i++) {
+		lua(e, "return tnx.containers.insert(3, 11, 0, 'base:thing_1', 1).moved");
+		const std::string before = row("goods", "base:thing_1").empty() ? "" : to_json(ui);
+		run(e, 1);
+		sent += to_json(ui) != before;
+	}
+	CHECK_MSG(sent >= 2 && sent <= 4, "sendt: " + S(sent));
 	// More kinds than a window takes, and a bag with something in every place: the list is cut, and the game's own search finds the rest.
 	for (auto &b : bag) b = { COAL, 1 };
-	run(e, 2);
+	run(e, 5);
 	CHECK_MSG(rows("goods").size() + rows("bag").size() == 1000 && rows("bag").size() == bag.size(), "ruter: " + S(rows("goods").size()) + " + " + S(rows("bag").size()));
 	CHECK_MSG(says("terminal.too_many") && !part("goods")->get_bool("search", false), shown());
 	const auto pick = [&](const std::string &item) {

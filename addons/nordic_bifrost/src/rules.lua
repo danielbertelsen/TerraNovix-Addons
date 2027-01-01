@@ -72,6 +72,7 @@ function M.row_id(s, kind, value)
 end
 
 -- Windows all go the same way: one per player, opened from a block, drawn again every second and after each answer.
+-- draw() may set s.rest: the seconds to the next time by itself, for a window that is heavy to send.
 -- def = { ok = function(player, s), draw = function(player, s) -> window, press = function(player, s, e), change = function(player, s, e) }
 function M.window(id, def)
     local sessions, w = {}, {}
@@ -84,6 +85,7 @@ function M.window(id, def)
         local s = sessions[player]
         if not s then return end
         if not def.ok(player, s) then return w.close(player) end
+        s.rested = 0
         local win = def.draw(player, s)
         if win then tnx.ui.open(player, id, win) end
     end
@@ -110,7 +112,12 @@ function M.window(id, def)
     end)
     tnx.on("player_left", function(e) sessions[e.id] = nil end)
     tnx.on("world_stopping", function() sessions = {} end)
-    M.every(1, function() for player in pairs(sessions) do w.render(player) end end)
+    M.every(1, function()
+        for player, s in pairs(sessions) do
+            s.rested = s.rested + 1
+            if s.rested >= (s.rest or 1) or not def.ok(player, s) then w.render(player) end
+        end
+    end)
     return w
 end
 

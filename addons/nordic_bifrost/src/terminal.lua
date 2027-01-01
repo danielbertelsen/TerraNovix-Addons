@@ -8,7 +8,9 @@ local assembler = require("assembler")
 local ports = require("ports")
 local pick = require("pick")
 local P, TEXT = rules.P, rules.L .. "terminal."
-local M = { BLOCK = P .. "terminal", ACCESS = P .. "access_point", TABLET = P .. "tablet", MAX_TILES = 1000 } -- the tiles in one window, the bag too
+local M = { BLOCK = P .. "terminal", ACCESS = P .. "access_point", TABLET = P .. "tablet",
+    MAX_TILES = 1000, -- the tiles in one window, the bag too
+    MANY = 300, REST = 4 } -- more tiles than MANY are drawn again every REST seconds: the whole list is sent each time, and a full one costs the player a frame of about 20 ms
 hall.endpoint(M.BLOCK, true)
 hall.endpoint(M.ACCESS)
 
@@ -51,6 +53,7 @@ local function goods(add, s, net, most)
         if s.find then return add({ type = "catalog", id = "all", rows = 5, cell = 52 }) end
     end
     s.find = nil
+    if #tiles > M.MANY then s.rest = M.REST end
     table.sort(tiles, function(a, b) return a.key < b.key end)
     for _, t in ipairs(tiles) do t.id, t.key = rules.row_id(s, "goods", t.key), nil end
     add({ type = "list", id = "goods", rows = tiles, cell = 52, height = 290, search = all == #tiles, press = true, placeholder = TEXT .. "search" })
@@ -103,6 +106,7 @@ local window = rules.window("terminal", {
         if amount.get(player) then return end -- it lies over this one
         local net, widgets = nets.of(s), {}
         local function add(w) widgets[#widgets + 1] = w end
+        s.rest = 1
         if not net then add({ type = "label", text = TEXT .. "no_network", color = rules.WARN })
         elseif not net.on then
             add({ type = "label", text = off(net), color = rules.WARN })

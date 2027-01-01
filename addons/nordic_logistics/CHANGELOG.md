@@ -3,6 +3,7 @@
 ## 0.11.0 (punkt 875, krever API 1.283)
 - **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
 - **Ny terminal:** et større vindu med alt på lager og alt som kan lages i ett rutenett med søk. Klikk på en vare og velg hvor mange. Det som er på lager hentes, resten lages, og det som mangler vises før du bestiller.
+- **Svært store lagre:** med over 1000 slag sier terminalen hvor mange som ikke får plass, og **Søk i hele lageret** finner alle. Det samme gjelder filteret under Ruter, over 200 slag.
 - **Alt reiser synlig gjennom rørene:** ingredienser, mellomledd og ferdig vare går fra lager til benk til benk til terminal. Vanlige bestillinger og «Hold fylt» reiser på samme måte nå, så de kommer ikke lenger med en gang.
 - **Ovner og maskiner på veien:** en benk inntil en ovn eller en maskin lærer det den lager, legger inn råvarene og tar ut det ferdige.
 - **Hold fylt** kan lage varene når de ikke finnes på lager.

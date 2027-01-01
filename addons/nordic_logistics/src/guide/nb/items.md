@@ -15,7 +15,7 @@ En **sorterer** slipper bare gjennom én vare. Trykk {key:place} på den med var
 {recipe nordic_logistics:crate}
 
 ## Bestille varer
-Sett en **bestillingsterminal** inntil røret og trykk {key:place}. Den viser alt som ligger i lagrene i nettet, i ett rutenett med søk. Klikk på en vare og velg hvor mange, så kommer de. Står en kiste inntil terminalen, legges varene der.
+Sett en **bestillingsterminal** inntil røret og trykk {key:place}. Den viser alt som ligger i lagrene i nettet, i ett rutenett med søk. Klikk på en vare og velg hvor mange, så kommer de. Med over tusen slag finner **Søk i hele lageret** dem rutenettet ikke har plass til. Står en kiste inntil terminalen, legges varene der.
 
 Under **Hold fylt** velger du hvor mange av en vare som alltid skal ligge i kista. Terminalen henter mer når det blir færre.
 

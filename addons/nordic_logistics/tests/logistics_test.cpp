@@ -594,6 +594,7 @@ int main(int argc, char **argv) {
 	test_big_storage();
 	test_crafting();
 	test_crafting_keep();
+	test_many_kinds();
 	std::printf(failures ? "%d FEIL\n" : "OK\n", failures);
 	return failures ? 1 : 0;
 }

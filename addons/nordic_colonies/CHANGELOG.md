@@ -1,5 +1,11 @@
 # Endringer
 
+## 0.14.0
+- **Innbyggerne har evner (punkt 862):** styrke, håndlag, natur, matlaging, rask til beins og kløkt, fra 1 til 10. Hvert yrke bruker to av dem. Den som passer godt, arbeider opptil halvannen gang så fort, og den som passer dårlig, bruker litt lengre tid. De blir bedre av å arbeide.
+- **Velg folk til jobber:** trykk på en innbygger i rådhuset, eller høyreklikk på dem ute, for å se evnene og velge yrke. Er alle plassene tatt, bytter du ut den som passer dårligst.
+- Velger du ikke selv, gir kolonien hver jobb til den ledige som passer best.
+- Evnene virker foreløpig ikke på farten til byggmester, skogshogger, bonde, gruvearbeider og bud. Det kommer når spillet kan endre farten til en innbygger (punkt 872).
+
 ## 0.13.0
 - **Se bygget før du bestiller (punkt 861):** når du velger bygg på byggeplassen, står det gjennomsiktig i verden. Du kan flytte det, heve det, snu det og se hvor stort det blir på høyeste nivå. Rødt er blokker byggmesteren fjerner. Lukker du vinduet, blir bygget stående så du kan gå rundt det. Trykk **Bygg her** når det står rett.
 - Et bygg kan ikke lenger bestilles oppå et annet. Før rev byggmesteren det som sto der.

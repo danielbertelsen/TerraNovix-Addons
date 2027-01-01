@@ -133,7 +133,7 @@ function G.tick(c, people, now, pace) -- pace: the looks of two seconds since th
         if far(m, p) < at then best, at = m, far(m, p) end
       end
       if best and (p.l.target ~= best.uid or c.looks % 10 < pace) then
-        tnx.mobs.attack("npc:" .. p.id, "mob:" .. best.uid, { damage = 5, range = 1.6, cooldown = 1.0, chase = REACH, give_up = 40 })
+        tnx.mobs.attack("npc:" .. p.id, "mob:" .. best.uid, { damage = 5 * p.guard, range = 1.6, cooldown = 1.0, chase = REACH, give_up = 40 })
       end
       p.l.target = best and best.uid or nil
     end

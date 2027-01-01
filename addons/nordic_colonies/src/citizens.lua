@@ -8,6 +8,7 @@ local clothes = require("clothes")
 local buildings = require("buildings")
 local work = require("work")
 local hands = require("hands")
+local skills = require("skills")
 local guard = require("guard")
 local away_time = require("away")
 local Z = {}
@@ -55,6 +56,7 @@ local pace = 1 -- the looks of two seconds one round stands for: every count of 
 local fresh, old_figures -- the first round after the world started: the figures the game saved are taken over first
 local shooed = {} -- npc id -> looks left away from the bed: it stood where the builder was to put a block
 local live = {}  -- npc id -> { colony, n, state, ready, chest, hungry }
+local again = {} -- npc id -> where the figure stood when it was taken away for a new trade
 local waited = {} -- colony id -> ticks since someone moved in
 
 local function same(a, b)
@@ -177,6 +179,51 @@ local function drop(id)
   live[id] = nil
 end
 
+-- How many the colony has work for in each trade: the builders also when nothing is ordered.
+function Z.places(c)
+  local out = work.wanted(c)
+  out.builder = buildings.builders(c)
+  return out
+end
+
+-- Another trade, or none: the figure is made anew where it stands, without the jobs and the things of the old trade.
+local function change(c, who, trade)
+  local id = npc_id(c, who)
+  local n = live[id] and tnx.npcs.get(id)
+  again[id] = n and { x = n.x, y = n.y, z = n.z } or nil
+  if live[id] then drop(id) end
+  who.job = trade
+  for _, at in ipairs(who.sack and chests(c) or {}) do
+    for item, count in pairs(who.sack) do
+      local got = tnx.containers.insert(at.x, at.y, at.z, item, count, { as = "player:" .. c.owner })
+      local left = count - (got and got.ok and got.moved or 0)
+      who.sack[item] = left > 0 and left or nil
+    end
+  end
+end
+
+-- The player gives a citizen a trade, which they keep, or nil: they take what the colony lacks, as everyone does. When all
+-- the places are taken, the one who suits the trade worst of those the player has not chosen makes room. False: no place.
+function Z.employ(c, who, trade)
+  if trade then
+    local held, worst = 0, nil
+    for _, o in ipairs(c.people) do
+      if o ~= who and o.job == trade then
+        held = held + 1
+        if not o.chosen and (not worst or skills.suits(o, trade) < skills.suits(worst, trade)) then worst = o end
+      end
+    end
+    if held >= (Z.places(c)[trade] or 0) then
+      if not worst then return false end
+      change(c, worst, nil)
+    end
+  end
+  who.chosen = trade and true or nil
+  if who.job ~= trade then change(c, who, trade) end
+  colony.save(c)
+  return true
+end
+
 -- What a citizen says: what plagues them, what they miss, or a word for the time of day.
 local function line(l, worst)
   return M .. (worst and "talk_" .. worst or l.lacking and "talk_missing" or l.state == "home" and "talk_night" or "talk_day")
@@ -191,7 +238,8 @@ local function look(r, k, who, i)
   if l and away > FAR then
     drop(id)
   elseif not l and away < NEAR and not c.left and r.count < ROOM then
-    local at = (night and not shooed[id] and bed_of(c, i)) or not shooed[id] and spot(c, who) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+    local at = again[id] or (night and not shooed[id] and bed_of(c, i)) or not shooed[id] and spot(c, who) or { x = c.x + 0.5, y = c.y + 1, z = c.z + 0.5 }
+    again[id] = nil
     tnx.npcs.create(id, "nordic_villages:" .. (who.job == "guard" and "guard_" or "villager_") .. who.sex, at.x, at.y + 0.6, at.z, who.name, "player:" .. c.owner)
     live[id], r.count = { colony = c.id, n = who.n }, r.count + 1
   elseif l then
@@ -217,7 +265,7 @@ local function look(r, k, who, i)
         if work.BOARDS[who.job] then tnx.jobs.join(ref, work.BOARDS[who.job]) end
       end
       guard.body(n.uid, id)
-      k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard", l = l }
+      k.out[#k.out + 1] = { id = id, x = n.x, y = n.y, z = n.z, guard = who.job == "guard" and skills.pace(who, "guard"), l = l }
       local night = night and who.job ~= "guard" -- the guards keep watch at night, and sleep when they must
       local bed = not shooed[id] and bed_of(c, i)
       local in_bed = bed and l.state == "home" and (n.x - bed.x) ^ 2 + (n.z - bed.z) ^ 2 < 9
@@ -277,9 +325,12 @@ local function look(r, k, who, i)
       end
       if state == "work" and who.job == "cook" then
         k.seeds = k.seeds or work.seeds(c)
-        if work.cook(c, l, TICK * pace, k.seeds) then k.food = nil end -- there is food now, if there was none
+        if work.cook(c, l, TICK * pace * skills.pace(who, "cook"), k.seeds) then k.food = nil end -- there is food now, if there was none
       end
-      if state == "work" and hands.ROUND[who.job] and hands.work(c, workplace(c, who, who.job), who.job, l, TICK * pace) then k.food = nil end
+      if state == "work" and hands.ROUND[who.job] and hands.work(c, workplace(c, who, who.job), who.job, l, TICK * pace * skills.pace(who, who.job)) then k.food = nil end
+      if state == "work" and skills.learn(who, TICK * pace) then
+        colony.save(c, i)
+      end
       -- Stuck: in water, or on the way somewhere without ever getting there. Only getting there starts the count again, so a
       -- night that is shorter than LOST still counts.
       local goal = state == "home" and bed or food and food.at
@@ -371,12 +422,14 @@ local function round()
       if who.job then want[who.job] = (want[who.job] or 0) - 1 end
     end
     looks[c.id] = (looks[c.id] or 0) + pace
-    for _, who in ipairs(c.people) do -- those without work take the trades the colony lacks
-      for _, trade in ipairs(TRADES) do
-        if not who.job and (want[trade] or 0) > 0 then
-          who.job, want[trade] = trade, want[trade] - 1
-          colony.save(c)
-        end
+    local free = {}
+    for _, who in ipairs(c.people) do free[#free + 1] = not who.job and who or nil end
+    for _, trade in ipairs(TRADES) do -- those without work take the trades the colony lacks, the one who suits it best first
+      while #free > 0 and (want[trade] or 0) > 0 do
+        local who, at = skills.best(free, trade)
+        table.remove(free, at)
+        who.job, want[trade] = trade, want[trade] - 1
+        colony.save(c)
       end
     end
     -- food = nil: not looked yet, false: nothing to eat. stock: the chests as clothes.lua read them in this round.
@@ -453,7 +506,7 @@ function old_figures()
 end
 
 function Z.start()
-  live, waited = {}, {}
+  live, waited, again = {}, {}, {}
   fresh = true
   steps, done, phase = {}, 0, 1 -- the first round begins two seconds after the start
 end
@@ -495,7 +548,10 @@ tnx.on("npc_used", function(e)
   local c = colony.all()[l.colony]
   local worst
   for _, who in ipairs(c and c.people or {}) do
-    if who.n == l.n then worst = needs.worst(who) end
+    if who.n == l.n then
+      worst = needs.worst(who)
+      if e.player == c.owner then Z.on_used(e.player, c, who) end -- main.lua: the window of a citizen
+    end
   end
   if tnx.mobs.say then
     tnx.mobs.say("npc:" .. e.id, line(l, worst), { name = e.name })

@@ -233,7 +233,7 @@ def barn(lvl):
     join a door, and a hen slips through the gap."""
     h, w, d = shell("barn", lvl)
     hut(h, 0, 1, "barn")
-    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "hay"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(w - 1, 1, 2, "hay"), h.put(w - 1, 2, 2, "hay") if lvl > 1 else None
+    h.put(-1, 1, 1, "chest"), h.put(1, 1, 1, "hay"), h.put(-w + 1, 1, 2, "v:barrel"), h.put(-w + 1, 2, 2, "v:lantern"), h.put(w - 1, 1, 2, "hay"), h.put(w - 1, 2, 2, "hay") if lvl > 1 else None
     x0, x1, z0, z1 = w + 3, w + 5 + 2 * lvl, 0, 2 + 2 * lvl
     hs.yard(h, w + 1, x1 + 1, z0 - 1, z1 + 1)
     h.box(x0, x1, 1, 2, z0, z1, AIR)

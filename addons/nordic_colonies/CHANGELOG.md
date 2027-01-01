@@ -3,6 +3,7 @@
 ## 0.18.0
 - **Evnene gir fart til alle yrkene (punkt 872):** en flink byggmester, skogshogger, bonde, gruvearbeider eller et flinkt bud går fortere og bruker kortere tid på hver blokk. En som passer dårlig, bruker lengre tid. Bedre verktøy fra universitetet virker også på dem.
 - Krever et spill med punkt 872. I et eldre spill arbeider de som før.
+- **Rettet:** navnene i forskningslista kuttes ikke lenger, og fjøset på nivå 1 har en lykt.
 
 ## 0.17.0
 - **Landet vokser med byen (punkt 863):** hvert ferdige bygg gir land 16 blokker ut fra seg, og et vakttårn eller murtårn 32, 40 og 48 blokker på nivå 1, 2 og 3. Bygg ved kanten for å utvide dit du vil, opptil 128 blokker fra rådhuset til hver side (257 blokker bredt). Rådhuset gir fortsatt land som før.

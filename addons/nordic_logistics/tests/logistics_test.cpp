@@ -570,6 +570,7 @@ static void test_big_tank() {
 
 #include "drawers_part.h"
 #include "crafting_part.h"
+#include "load_part.h"
 
 int main(int argc, char **argv) {
 	if (argc < 3) {
@@ -578,6 +579,7 @@ int main(int argc, char **argv) {
 	}
 	setenv("TNX_CORE", argv[1], 1);
 	ROOT = argv[2];
+	if (argc > 3 && std::string(argv[3]) == "load") return run_load(argc > 4 ? atoi(argv[4]) : 6, argc > 5 ? atoi(argv[5]) : 40, argc > 6 ? atoi(argv[6]) : 4);
 	test_pipes();
 	test_extractor();
 	test_sorter();

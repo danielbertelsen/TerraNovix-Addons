@@ -27,7 +27,7 @@ return function(blocks, block)
   block(GEARBOX, { texture = "gearbox_control", visible = true })
   tnx.register_multiblock({ id = GEARBOX, controller = GEARBOX, mirror = true,
     pattern = { { "GGG", "LKH", "GCG" }, { "GGG", "GGG", "GGG" } },
-    key = { C = GEARBOX, G = "nordic_machines:machine_casing_t1", K = "nordic_machines:gearbox_casing", L = SLOW, H = FAST },
+    key = { C = GEARBOX, G = { "nordic_machines:machine_casing_t1", station.CONTROL }, K = "nordic_machines:gearbox_casing", L = SLOW, H = FAST },
     formed_model = { id = prefix .. "gearbox", texture = prefix .. "machinery" } })
   tnx.register_grid_node({ id = GEARBOX, multiblock = GEARBOX, role = "converter", resource = "tnx:shaft", rate = 250000, efficiency = .97, ratio = 10,
     a = { block = SLOW }, b = { block = FAST } })

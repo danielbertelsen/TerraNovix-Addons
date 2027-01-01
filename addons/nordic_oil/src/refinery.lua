@@ -34,7 +34,7 @@ base.define({
         { "FIF", "FFF", "FCF" }, { "FBF", "F F", "FFF" }, { "TTT", "T T", "TTT" },
         { "TDT", "T T", "TTT" }, { "TTT", "T T", "TTT" }, { "TPT", "TTT", "TTT" },
     },
-    key = { C = CTRL, I = IN, B = HEAVY_OUT, D = DIESEL_OUT, P = PETROL_OUT, F = CASING, T = TOWER },
+    key = { C = CTRL, I = IN, B = HEAVY_OUT, D = DIESEL_OUT, P = PETROL_OUT, F = { CASING, base.CONTROL }, T = TOWER },
     buffers = {
         [OIL] = { capacity = 40, port = "in" }, [DIESEL] = { capacity = 20, port = "out" },
         [PETROL] = { capacity = 16, port = "out" }, [HEAVY] = { capacity = 16, port = "out" },

@@ -338,6 +338,9 @@
     "mod.nordic_circuits.fbd.kind.out_text": "Show text",
     "mod.nordic_circuits.fbd.tip.out_text": "Writes a line or a button on a screen. Without a wire only the text is shown",
     "mod.nordic_circuits.fbd.param.label": "Text",
-    "mod.nordic_circuits.fbd.param.unit": "Unit"
+    "mod.nordic_circuits.fbd.param.unit": "Unit",
+    "mod.nordic_circuits.plc.fn.power": "The power that comes out now",
+    "mod.nordic_circuits.plc.fn.voltage_b": "Voltage on the other side",
+    "mod.nordic_circuits.plc.fn.rpm_b": "Speed on the other side"
   }
 }

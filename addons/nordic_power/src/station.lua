@@ -1,5 +1,5 @@
 -- Shared by everything the player builds block by block: the window of a controller, the see-through build plan and "build it for me".
-local M = { window = "station" }
+local M = { window = "station", CONTROL = "#tnx:control_hatch" } -- the control hatches of Nordic Circuits, when it is there
 local L = "nordic_power.station."
 local specs, sessions = {}, {}
 
@@ -7,6 +7,9 @@ local specs, sessions = {}, {}
 -- A box of free size (`frame`) also has size = { { axis, min, max, start } }, size_text = key, and may change
 -- the plan's cells in prepare(plan, pos).
 function M.add(block, spec) specs[block] = spec end
+
+-- Stopped by a control hatch or a PLC. The engine takes sources, converters and storages out of the net by itself.
+function M.held(pos) return tnx.io.read(pos, "run") == false end
 
 function M.may_use(player, pos)
   for _, p in ipairs(tnx.players.list()) do
@@ -66,6 +69,7 @@ local function open(player, pos, spec, x, z, size)
   local widgets
   if formed then
     widgets = spec.status(pos, info)
+    if M.held(pos) then table.insert(widgets, 1, { type = "label", text = L .. "held", color = "#ec957d" }) end
   else
     widgets = { { type = "label", text = L .. "unformed" } }
     if spec.size then

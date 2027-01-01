@@ -111,6 +111,11 @@
     "setting.field_size.option.huge": "Huge (five times)",
     "setting.field_size.option.large": "Large (double)",
     "setting.field_size.option.normal": "Normal",
-    "setting.field_size.option.small": "Small (half)"
+    "setting.field_size.option.small": "Small (half)",
+    "nordic_oil.io.depth": "The height the pipe is at, -1 = not started",
+    "nordic_oil.io.arrived": "True: the pipe has reached the oil",
+    "nordic_oil.io.stop": "Why the well waits, empty = nothing in the way",
+    "nordic_oil.io.power": "The power the engine gives now",
+    "nordic_oil.io.rpm": "Speed of the shaft"
   }
 }

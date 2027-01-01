@@ -18,3 +18,5 @@ Stasjonen gir strøm til alt spor som henger sammen, 250 blokker hver vei. Bygg 
 ## Elmotor
 Bygg en elmotor hvor som helst på toget, så går drivboggiene på strøm. Uten strøm i skinnene ruller toget til det står, eller går over på brensel om det har en brenselkasse.
 {recipe nordic_rails:electric_motor}
+
+En styringsluke fra Nordic Circuits i skapet på matestasjonen slår den av og på, og melder hvor mye strøm som er lagret.

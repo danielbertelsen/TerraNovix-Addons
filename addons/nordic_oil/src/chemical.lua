@@ -29,7 +29,7 @@ local function item(port) return { capacity = 64, port = port } end
 base.define({
     id = ID, controller = CTRL,
     pattern = { { "FLF", "FFF", "FCF" }, { "FFF", "F F", "FFF" }, { "TTT", "TTT", "TTT" } },
-    key = { C = CTRL, L = FLUID_IN, F = { CASING, ITEM_IN, ITEM_OUT }, T = P .. "tower_casing" },
+    key = { C = CTRL, L = FLUID_IN, F = { CASING, ITEM_IN, ITEM_OUT, base.CONTROL }, T = P .. "tower_casing" },
     buffers = {
         [PETROL] = { capacity = 8, port = "in" }, [HEAVY] = { capacity = 8, port = "in" },
         [COAL] = item("in"), [GRAVEL] = item("in"),

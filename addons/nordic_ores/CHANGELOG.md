@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.14.0 (punkt 877)
+- **Styringsluker i veggen:** PLS-luka og signalluka fra Nordic Circuits kan stå i stedet for en ramme i knuseren, vaskeren, boretårnene og lysbueovnen.
+- Boretårnene melder dybde, om de er framme og hvorfor de venter. Lysbueovnen melder hvor full smeltetanken er, og programmet kan velges fra en PLS.
+
 ## 0.13.2
 - Aluminium- og litiummalm krever nå jernhakke (før holdt det med steinhakke).
 - Tappekranen på lysbueovnen støper stål til samme barre som smelteverket (Nordic Machines sin når den er på).

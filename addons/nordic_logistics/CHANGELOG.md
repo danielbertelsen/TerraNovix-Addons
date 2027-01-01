@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.12.0 (punkt 877)
+- **Styringsluker** fra Nordic Circuits i veggen på den store tanken og det store lageret. Tanken melder hvor full den er, hvor mye og hvilken væske. Lageret melder hvor mye som ligger der, også per vare.
+
 ## 0.11.0 (punkt 875, krever API 1.284)
 - **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
 - En jobb fortsetter der den var når verdenen lagres og lastes igjen, uten at noe blir borte.

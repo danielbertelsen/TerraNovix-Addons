@@ -27,3 +27,5 @@ Gass trenger egne rør og tanker, og en **kompressor** i stedet for pumpe.
 {recipe nordic_logistics:gas_pipe}
 {recipe nordic_logistics:compressor}
 {recipe nordic_logistics:gas_tank}
+
+En styringsluke fra Nordic Circuits i veggen på den store tanken melder hvor full den er og hva som er i den.

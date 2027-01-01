@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.285 (2027-01-01, Styringsluker på generatorer, motorer og trafoer (punkt 877))
+- **`run` fra en PLS eller styringsluke stopper blokka i nettet:** en kilde, et lager eller en multiblokk-omformer er ute av nettet så lenge `run` er usant, også når maskinen bare viser en tilstand. Blokkas egen bryter røres ikke.
+- **Omformere kan leses:** `power` (W ut), `rpm` og `voltage` (`voltage_b` når begge sidene er strøm).
+- Maskiner uten oppskrifter og drivverk viser ikke lenger `speed`, `recipe`, `select_recipe`, `progress` og `cycles` i lista over det de kan.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_converters`.
+
 ## 1.284 (2026-12-31, Varer som reiser i rørene, og utregning av mellomledd (punkt 875))
 - **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.
 - **`recipes.plan`**: hva som må lages, i hvilken rekkefølge, for å få et antall av en ting, med alle mellomledd, merkelapper, maskinoppskrifter, låste oppskrifter, det som tas fra lageret, det som mangler og det som blir til overs. Den vet ingenting om rør.

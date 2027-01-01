@@ -16,8 +16,13 @@ local TANK, BARS = 8, metals.BARS
 tnx.register_component_type({ id = STATE, fields = {
     program = { type = "enum", values = { "pure", "bronze", "brass", "steel", "stainless_steel" }, default = "pure" },
     pour = { type = "string", default = "" }, -- the metal picked for the faucet
+    melt = { type = "number", unit = "1", min = 0, max = 1, default = 0 }, -- how full the tank is, for automation
 } })
 tnx.set_components(CTRL, { components = { [STATE] = {} } })
+tnx.register_io({ block = CTRL, functions = {
+    { name = "program", component = STATE, field = "program", write = true, text = "nordic_ores.io.program" },
+    { name = "melt", component = STATE, field = "melt", text = "nordic_ores.io.melt" },
+} })
 
 local buffers = {
     [CRUSHED] = { capacity = 64, port = "in" }, [WASHED] = { capacity = 64, port = "in" },
@@ -173,6 +178,11 @@ local function step(_, x, y, z)
     if info.selected ~= recipe then tnx.machines.configure(x, y, z, { recipe = recipe }) end
     local parts = parts_of(x, y, z)
     run_valves(parts, x, y, z, set.program)
+    info = tnx.machines.info(x, y, z)
+    local melt = 0
+    for _, m in ipairs(metals.list) do melt = melt + amount(info, m.fluid) end
+    melt = math.floor(melt / TANK * 100 + 0.5) / 100
+    if melt ~= set.melt then tnx.components.set_block({ x = x, y = y, z = z }, STATE, { melt = melt }) end
 end
 
 local function settings(s) return tnx.components.get_block({ x = s.x, y = s.y, z = s.z }, STATE) or {} end
@@ -246,7 +256,7 @@ base.define({
     },
     key = {
         C = CTRL, E = PREFIX .. "electrode_holder",
-        F = { frame, base.INPUT_HATCH, VALVE_IN, VALVE_OUT },
+        F = { frame, base.INPUT_HATCH, VALVE_IN, VALVE_OUT, base.CONTROL },
     },
     buffers = buffers,
     groups = { [MELT] = TANK },

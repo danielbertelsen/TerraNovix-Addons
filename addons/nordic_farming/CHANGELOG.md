@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.6.0 (punkt 877)
+- Innhøsteren kan stoppes av en styringsluke eller PLS fra Nordic Circuits.
+
 ## 0.5.2 (punkt 780)
 - Lyd: kverna, kjelen, røykeovnen, veven og bikuben.
 

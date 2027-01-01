@@ -111,6 +111,11 @@
     "setting.field_size.option.huge": "Svært store (fem ganger)",
     "setting.field_size.option.large": "Store (dobbelt)",
     "setting.field_size.option.normal": "Normal",
-    "setting.field_size.option.small": "Små (halvparten)"
+    "setting.field_size.option.small": "Små (halvparten)",
+    "nordic_oil.io.depth": "Høyden røret er på, -1 = ikke begynt",
+    "nordic_oil.io.arrived": "Sant: røret er framme",
+    "nordic_oil.io.stop": "Hvorfor brønnen venter, tom = ingenting i veien",
+    "nordic_oil.io.power": "Effekten motoren gir nå",
+    "nordic_oil.io.rpm": "Turtall på akselen"
   }
 }

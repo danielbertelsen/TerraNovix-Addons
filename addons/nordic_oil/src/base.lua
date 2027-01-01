@@ -4,7 +4,7 @@ local TEXT = "nordic_oil.machine."
 local PREVIEW, REACH2 = "oil_machine", 36
 local WINDOW = "oil_machine"
 
-local M = { list = {} }
+local M = { list = {}, CONTROL = "#tnx:control_hatch" } -- the control hatches of Nordic Circuits, when it is there
 local sessions, previews = {}, {} -- player -> { def, x, y, z, orientation }
 
 local function can_use(player, s)

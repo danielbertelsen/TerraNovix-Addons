@@ -30,7 +30,7 @@ base.define({
     },
     key = {
         C = PREFIX .. "washer_controller", S = PREFIX .. "crusher_shaft_inlet", R = FRAME,
-        F = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH, WATER_HATCH },
+        F = { FRAME, base.INPUT_HATCH, base.OUTPUT_HATCH, WATER_HATCH, base.CONTROL },
     },
     input_tag = "#nordic_ores:crushed_materials",
     output_tag = "#nordic_ores:washed_materials",

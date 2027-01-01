@@ -1,6 +1,6 @@
 extends "nt_spill_test.gd"
-## Tunnelboren (punkt 878) i det ekte spillet: gjennom en haug av stein med vann i, med en vogn bak som får steinen, og stopp foran en
-## kiste med noe i. Kjør: TEST=nt_bore_spill_test.gd bash tests/kjor_tog_spill_test.sh <terranovix-checkout> [mappe for bilder]
+## Tunnelboren (punkt 878) i det ekte spillet: gjennom en haug av stein med vann i, med en vogn bak som får steinen, gjennom en
+## kiste og en ovn med noe i, og stopp når føreren går av. Kjør: TEST=nt_bore_spill_test.gd bash tests/kjor_tog_spill_test.sh <terranovix-checkout> [mappe for bilder]
 
 
 func _start() -> void:
@@ -33,6 +33,10 @@ func _start() -> void:
 	put.call(chest_at, "base:chest")
 	await _wait(1.0)
 	main._host.game.containers_net.containers.get_or_create(chest_at, "chest", 0).inv.add("base:coal", 3)
+	var oven_at := Vector3i(25, Y + 4, -1)
+	put.call(oven_at, "base:furnace")
+	await _wait(1.0)
+	main._host.game.containers_net.containers.get_or_create(oven_at, "furnace", 0).inv.add("base:gold_ore", 5, 0, 0, 1)
 	await _stand(Vector3(-26, Y + 0.1, 6))
 	await _use(M + "frame_11", Vector3i(-32, Y - 1, 1))
 	await _use(M + "tunnel_borer", Vector3i(-20, Y - 1, 1))
@@ -61,6 +65,7 @@ func _start() -> void:
 		for i in 6:
 			await process_frame
 		root.get_texture().get_image().save_png(out.path_join("3_vindu.png"))
+	await _stand(player.query.vehicle_transform(bore) * Vector3(4.5, 2.05, 2.5)) # boren graver bare med noen om bord
 	var ui = load("res://scripts/mod_ui.gd")
 	ui.answer(1, { "window": M + "bore", "changed": "speed", "values": { "speed": "s3", "grade": "g1" } })
 	ui.answer(1, { "window": M + "bore", "button": "start", "values": {} })
@@ -71,12 +76,17 @@ func _start() -> void:
 	var fx = main.addon_fx
 	check("borhodet snurrer", fx.active_ids().any(func(i: String) -> bool: return ":bore" in i))
 	await _shot("4_inne", Vector3(-11, Y + 6, 7), Vector3(3, Y + 3, 0.5))
-	check("den stopper foran kista (x %.1f)" % at.call(bore), await _until(func() -> bool: return at.call(bore) > 15.5, 90.0))
-	await _wait(6.0)
-	check("og står der (x %.1f)" % at.call(bore), at.call(bore) + 5.5 < 26.0 and world.get_block(chest_at) == world.find_block("base:chest"))
+	check("den graver gjennom kista og ovnen (x %.1f)" % at.call(bore), await _until(func() -> bool: return at.call(bore) > 24.0, 90.0))
+	check("og de er borte", world.get_block(chest_at) == 0 and world.get_block(oven_at) == 0)
+	await _stand(Vector3(-10, Y + 0.1, 6))
+	await _wait(1.5)
+	var left: float = at.call(bore)
+	await _wait(3.0)
+	check("uten noen om bord står den (x %.1f)" % left, absf(at.call(bore) - left) < 0.01)
 	check("vogna følger med", absf(at.call(bore) - at.call(wagon) - 12.0) < 0.7)
 	var inv = main._host.game.containers_net.containers.get_or_create(hatch, "chest", wagon).inv
 	check("luka har fått %d stein og %d jernmalm" % [inv.count("base:stone"), inv.count("base:iron_ore") + inv.count("base:raw_iron")], inv.count("base:stone") > 500)
+	check("innholdet fra kista og ovnen ligger i luka (%d kull, %d gullmalm)" % [inv.count("base:coal"), inv.count("base:gold_ore")], inv.count("base:coal") == 3 and inv.count("base:gold_ore") >= 5)
 	var wet := 0
 	for x in range(1, 22):
 		for z in range(-2, 3):

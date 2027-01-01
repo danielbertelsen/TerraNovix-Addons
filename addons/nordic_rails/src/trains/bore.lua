@@ -27,7 +27,9 @@ local DISCS = 8                  -- effektene togene lar være igjen (effects.lu
 local TAG = "nordic_rails:bore"
 local bores = {}                 -- vogn -> det som lagres: { on, speed, grade, turn, lead, tail, owner, free, reason, dug }
 local live = {}                  -- vogn -> det som finnes på nytt: { plan, cut, parts, ... }
-local held = {}                  -- blokk -> false når den ikke kan ha noe i seg
+local held = {}                  -- blokk -> kan den ha noe i seg (kiste eller maskin)?
+local AWAY = 240                 -- så mange steg (2 minutter) uten noen om bord før den slår seg av
+local LOOT, REACH = 6, 7         -- så mange steg leter den etter innholdet av det den grov bort, og så langt unna
 
 function D.is(id) return tnx.world.get_block({ x = 6, y = 2, z = 2, frame = id }) == B.CONTROL end
 
@@ -235,13 +237,29 @@ local function lay(t)
   return true
 end
 
--- Er blokka noens? En kiste med noe i, en maskin eller en bygd multiblokk. En blokktype uten noe slikt spørres det bare om én gang.
-local function built(c)
-  if held[c.block] == false then return false end
-  local box = tnx.containers.list(c.x, c.y, c.z)
-  local machine = tnx.machines.info(c.x, c.y, c.z) or tnx.multiblock.info(c.x, c.y, c.z)
-  held[c.block] = box.ok or machine ~= nil
-  return box.ok and next(box.items or {}) ~= nil or machine ~= nil
+-- Kan blokka ha noe i seg? Da faller innholdet på bakken når den er borte (spillet slipper det, og maskinens egen addon gjør det samme).
+local function holds(c)
+  if held[c.block] == nil then held[c.block] = tnx.containers.list(c.x, c.y, c.z).ok or tnx.machines.info(c.x, c.y, c.z) ~= nil end
+  return held[c.block]
+end
+
+-- Flytter det som ligger på bakken der boren nettopp grov bort en kiste eller maskin, over i lastelukene. Resten blir liggende.
+local function pick_up(t)
+  local loot = t.loot
+  if not loot then return end
+  loot.left = loot.left - 1
+  if loot.left <= 0 then t.loot = nil end
+  for _, d in ipairs(tnx.drops.list({ near = loot, radius = REACH, max = 512 })) do
+    local n = d.count
+    for _, hatch in ipairs(t.parts.hatches) do
+      if n <= 0 then break end
+      local moved = tnx.containers.insert(hatch, d.item, n, { data = d.data }).moved or 0
+      if moved > 0 then
+        tnx.drops.remove(d.uid, moved)
+        n = n - moved
+      end
+    end
+  end
 end
 
 local WHY = { unbreakable = "bedrock", protected = "protected", no_room = "full", unloaded = "unloaded" }
@@ -249,11 +267,11 @@ local WHY = { unbreakable = "bedrock", protected = "protected", no_room = "full"
 -- Graver blokkene. Gir grunnen når noe ikke lar seg grave.
 local function dig(id, b, cells)
   for _, c in ipairs(cells) do
-    if built(c) then return "built" end
-  end
-  for _, c in ipairs(cells) do
     local r = tnx.world.dig(c.x, c.y, c.z, { into = { x = 6, y = 3, z = 2, frame = id }, as = "player:" .. b.owner, tag = TAG })
-    if r.ok then b.dug = b.dug + 1 elseif r.reason ~= "busy" and r.reason ~= "air" then return WHY[r.reason] or "blocked" end
+    if r.ok then
+      b.dug = b.dug + 1
+      if holds(c) then live[id].loot = { x = c.x + 0.5, y = c.y + 0.5, z = c.z + 0.5, left = LOOT } end
+    elseif r.reason ~= "busy" and r.reason ~= "air" then return WHY[r.reason] or "blocked" end
   end
 end
 
@@ -291,6 +309,25 @@ local function hold(id, t, train)
   tnx.chunks.hold("bore" .. id, math.floor(x1) - 12, math.floor(y) - 4, math.floor(z1) - 12, math.floor(x2) + 12, math.floor(y) + 9, math.floor(z2) + 12)
 end
 
+-- Står noen på boren (eller sitter i et sete på den)?
+local function pilot(g)
+  for _, p in ipairs(tnx.players.list()) do
+    local frame = p.frame or 0
+    local l = frame == g.id and p or frame == (g.frame or 0) and tnx.subgrids.to_local(g.id, p.x, p.y, p.z)
+    if l and l.x >= 0 and l.x <= g.size.x and l.z >= 0 and l.z <= g.size.z and l.y > 0.5 and l.y < g.size.y + 3 then return true end
+  end
+  return false
+end
+
+local function show(id, b, t, why)
+  tell(id, b, why)
+  if t.shown ~= (why or "") then
+    t.shown = why or ""
+    disc(id)
+  end
+  D.changed(id)
+end
+
 local WAITS = { full = true, no_hatch = true, no_fuel = true, no_tracks = true, unloaded = true } -- går videre av seg selv når det er ordnet
 
 local function step(id, b, t)
@@ -299,11 +336,18 @@ local function step(id, b, t)
     C.working[id], live[id], bores[id] = nil, nil, nil
     return tnx.data.remove("bore:" .. id)
   end
+  t.alone = pilot(g) and 0 or (t.alone or 0) + 1
+  if t.alone > AWAY then return "no_pilot" end
+  if t.alone > 0 then
+    if g.follow then tnx.subgrids.stop(id) end
+    return show(id, b, t, "no_pilot")
+  end
   local train = C.train(id)
   t.ticks = t.ticks + 1
   hold(id, t, train)
   if not t.parts or t.parts.cars ~= #train.cars or t.ticks % 10 == 0 then t.parts = parts(train) end
   local why = unload(id, t)
+  pick_up(t)
 
   local function route()
     local extra = {}
@@ -340,17 +384,12 @@ local function step(id, b, t)
   end
   if t.cut ~= cut then r = route() end
   if why and not WAITS[why] then return why end
-  tell(id, b, why)
   local free = r.length - r.at - train.front - 0.3
   if free > 0.05 then
     tnx.subgrids.follow(id, r.path, { at = r.at, stop_at = r.at + free, keep_facing = true, speed = speed, accel = 1, decel = 2,
       axles = { front = B.AXLE[g.size.x], rear = -B.AXLE[g.size.x] } })
   end
-  if t.shown ~= (why or "") then
-    t.shown = why or ""
-    disc(id)
-  end
-  D.changed(id)
+  show(id, b, t, why)
 end
 
 tnx.on("timer", function(e)
@@ -374,6 +413,11 @@ tnx.on("subgrid_path_blocked", function(e)
   local c = e.at and tnx.world.get_block(e.at.x, e.at.y, e.at.z)
   local why = t.hits > 20 and "blocked" or not c and "blocked" or dig(e.id, b, { { x = e.at.x, y = e.at.y, z = e.at.z, block = c } })
   if why and why ~= "full" then D.stop(e.id, why) end
+end)
+
+-- En annen addon holder på blokka, for eksempel en tank som ikke er tom.
+tnx.on("dig_failed", function(e)
+  if e.tag == TAG and e.reason == "cancelled" then D.stop(e.into.frame, "kept") end
 end)
 
 tnx.on("world_started", function()

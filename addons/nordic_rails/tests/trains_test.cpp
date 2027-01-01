@@ -177,7 +177,7 @@ struct Game {
 		return out;
 	}
 	// The bogies stay under their mounts and coupled wagons keep their distance.
-	void watch() {
+	virtual void watch() {
 		for (int f : cars()) {
 			top = std::max(top, std::hypot(g(f).vx, g(f).vz));
 			for (const SubgridCoupler &c : g(f).couplers) {
@@ -1234,6 +1234,14 @@ static void test_both(const char *src) {
 struct BoreGame : Game {
 	int bore = 0, wagon = 0;
 	double worst_ms = 0;
+	bool aboard = true; // the player stands at the controls
+	void watch() override {
+		Game::watch();
+		if (!bore || !set->subgrid(bore)) return;
+		double p[3];
+		g(bore).to_parent(5.5, 2, 2.5, p);
+		stand(p[0], p[1], p[2] + (aboard ? 0 : 8));
+	}
 	explicit BoreGame(const char *src, bool creative = true) : Game(src) {
 		CHECK(lay(-39.5, 0.5, 0.5, 0.5));
 		for (int x = 1; x <= 100; x++) {
@@ -1346,7 +1354,7 @@ static void test_bore(const char *src) {
 	t.clean("bore");
 }
 
-// In survival it needs track and fuel, waits for a hatch with room, stops at bedrock and machines, and goes on after the world is reopened.
+// In survival it needs track and fuel, waits for a hatch with room, stops at bedrock and without anyone aboard, and goes on after the world is reopened.
 static void test_bore_needs(const char *src) {
 	BoreGame t(src, false);
 	if (!t.bore) return;
@@ -1371,6 +1379,16 @@ static void test_bore_needs(const char *src) {
 	const double before = t.x();
 	t.run(20);
 	CHECK_MSG(t.x() > before + 5, std::to_string(t.x() - before) + all(t.said));
+	// Nobody aboard: it stands still until someone is back, and after a long while it switches off.
+	t.aboard = false, t.said.clear();
+	wait_for("no_pilot", 2);
+	const double left = t.x();
+	t.run(10);
+	CHECK_MSG(near(t.x(), left, 0.01) && t.speed(t.bore) == 0, std::to_string(t.x() - left));
+	t.aboard = true;
+	t.run(10);
+	CHECK_MSG(t.x() > left + 3, std::to_string(t.x() - left) + all(t.said));
+	t.said.clear();
 	const int ahead = int(t.x()) + 12;
 	for (int z = -2; z <= 2; z++) t.put(ahead, 12, z, "base:core_bedrock");
 	t.said.clear();
@@ -1389,7 +1407,7 @@ static void test_bore_needs(const char *src) {
 	t.clean("needs");
 }
 
-// It stops at a machine or another track, never through it, and comes out of the mountain on its own floor.
+// It stops at another track, never through it, and comes out of the mountain on its own floor.
 static void test_bore_stops(const char *src) {
 	BoreGame t(src);
 	if (!t.bore) return;

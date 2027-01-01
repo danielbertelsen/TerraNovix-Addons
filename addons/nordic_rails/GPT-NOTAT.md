@@ -30,7 +30,7 @@
 | `src/trains/drive.lua` | Førersete, pådrag, bremselengde, stopp foran hindringer, HUD. |
 | `tests/kjor_tester.sh <terranovix>` | C++-test mot den ekte mod-motoren: gruvevogner, tog, og begge i samme verden (`test_both`). |
 | `tests/kjor_tog_spill_test.sh <terranovix> [bildemappe]` | Togene i det ekte spillet: stå på dekket, sett deg, kjør. Med bildemappe også bilder. |
-| `TEST=nt_bore_spill_test.gd bash tests/kjor_tog_spill_test.sh <terranovix> [bildemappe]` | Tunnelboren i det ekte spillet: gjennom stein og vann, last i vogna, stopp foran en kiste. |
+| `TEST=nt_bore_spill_test.gd bash tests/kjor_tog_spill_test.sh <terranovix> [bildemappe]` | Tunnelboren i det ekte spillet: gjennom stein og vann, last i vogna, gjennom en kiste og en ovn med noe i, og stopp når føreren går av. |
 | `tests/kjor_vogn_spill_test.sh <terranovix> [bildemappe]` | Gruvevognene i det ekte spillet, med en lampe fra Nordic Circuits. |
 | `tests/kjor_vogn_godot_test.sh <terranovix>` | En gruvevogn i en ekte verden i Godot, rett fram og gjennom en veksel. |
 

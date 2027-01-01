@@ -2,8 +2,8 @@
 
 ## 0.15.0
 - **Tunnelbor** (punkt 878): en ferdig vogn som graver en tunnel fra enden av et togspor, 5 bred og 7 høy, legger skinnene etter seg og fyller lastelukene i toget med stein og malm. Styreskapet har start og stopp, tre farter, sving på 45 grader og bakke på 1 per 10.
-- Boren tetter vann og lava, støper sand og grus i taket og legger gulv over huler. Den venter når lukene er fulle eller brenselet eller skinnene tar slutt, og stopper ved grunnfjell, vernede områder, maskiner, kister med innhold, andre spor og vogner.
-- Den graver videre når du går fra den, og etter at verdenen er lukket og åpnet.
+- Boren tetter vann og lava, støper sand og grus i taket og legger gulv over huler. Den venter når lukene er fulle eller brenselet eller skinnene tar slutt, og stopper ved grunnfjell, vernede områder, andre spor og vogner. Alt annet graver den gjennom, også maskiner og kister, og innholdet havner i lasten eller på bakken.
+- Den graver bare når noen er om bord på den.
 
 ## 0.14.1 (punkt 780)
 - Lyd: gruvevogner skramler mens de kjører, og sporveksel og kobling smeller.

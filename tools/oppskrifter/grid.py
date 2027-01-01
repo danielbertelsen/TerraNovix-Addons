@@ -37,6 +37,9 @@ def check(recipes, tags):
     bench = lambda r: r.get("station") in ("hand", "base:workbench")
     not_in_grid = [{"id": r["id"], "why": "process" if r["type"] == "process" else "time"} for r in recipes
                    if bench(r) and not r.get("locked") and (r["type"] == "process" or r["type"] in ("shaped", "shapeless") and r.get("time"))]
+    # the game matches the pattern against the cells in use, so a pattern with an empty outer row or column never fits
+    edge = lambda p: not "".join(p[0] + p[-1]).strip(" .") or not "".join(x[0] for x in p).strip(" .") or not "".join(x[-1] for x in p).strip(" .")
+    not_in_grid += [{"id": r["id"], "why": "empty edge"} for r in recipes if r["type"] == "shaped" and not r.get("locked") and edge(r["pattern"])]
     grid = [(r, _cells(r, expand)) for r in recipes if r["type"] in ("shaped", "shapeless") and not r.get("time") and not r.get("locked")]
     by_size = {}
     for r, c in grid:

@@ -2,6 +2,7 @@
 
 ## 0.7.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Jordhakkene kan lages i rutenettet: mønsteret hadde en tom kolonne som rutenettet ikke godtar.
 - Oppskriftene for hånd virker igjen: de sto bare i lista, som ikke finnes i inventaret.
 
 ## 0.6.0 (punkt 877)

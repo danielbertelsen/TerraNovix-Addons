@@ -266,7 +266,7 @@ recipes = [r for r in recipes if r.get("station") not in STATION_IDS]
 (SRC / "blocks.json").write_text(json.dumps({"blocks": blocks}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "items.json").write_text(json.dumps({
     "items": items,
-    "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM ", " S ", " S "]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    "tool_types": {"hoe": {"block_tool": "shovel", "attack": 2, "pattern": ["MM", " S", " S"]}}}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "crops.json").write_text(json.dumps({"crops": [  # motoren lar dem vokse (docs/Dyrking.md i TerraNovix)
     {"stages": [f"{M}{c[0]}_{n}" for n in (1, 2, 3)], "seconds": c[5], "soil": "base:farmland", "rain": 1.3, "stop_seasons": ["winter"]}
     for c in CROPS]}, indent=2) + "\n", encoding="utf-8")

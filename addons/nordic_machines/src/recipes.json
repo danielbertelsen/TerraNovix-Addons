@@ -257,9 +257,9 @@
       "type": "shaped",
       "station": "base:workbench",
       "pattern": [
-        " A ",
-        " B ",
-        " A "
+        "A",
+        "B",
+        "A"
       ],
       "key": {
         "A": "nordic_machines:plate_titanium",

@@ -15,6 +15,8 @@ Starter spillet uten vindu med base og alle addonene, henter alt spillet kjenner
   (`process` eller med tid), og `clashes` er to oppskrifter som fyller de samme rutene med ulikt resultat. Begge skal være tomme,
   bortsett fra det som er for stort for 3 × 3 (i dag de fire båtsettene i Nordic Boats).
 
+`bash tools/oppskrifter/rutenett_test.sh <sti til TerraNovix>` legger hver eneste oppskrift i det ekte rutenettet (2 × 2 for hånd, 3 × 3 ved stasjonen), slik Shift-klikk i Nordic Recipes gjør, og feiler hvis noe annet enn oppskriftens egen ting kommer ut.
+
 Kjør også hver addon for seg (`ONLY="<addon> <det den avhenger av> nordic_recipes"`): `missing` viser da hva addonen ikke klarer alene.
 
 Det bare skript gir spilleren (fiske, egg, olje ...) står i `sources.json`. Legg til en linje når et nytt skript deler ut noe.

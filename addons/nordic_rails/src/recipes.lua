@@ -21,7 +21,7 @@ r("chest_minecart", { { M .. "minecart", 1 }, { "base:chest", 1 } })
 r("switch_motor", { { "base:iron_ingot", 2 }, { "base:copper_ingot", 1 } })
 r("cart_hook", { { "base:iron_ingot", 2 } }, 3, { "AAA", "AA ", "A  " })
 
-r("switch_key", { { "base:iron_ingot", 2 }, { "base:stick", 2 } }, 1, { "AA", "B ", "B " })
+r("switch_key", { { "base:iron_ingot", 2 }, { "base:stick", 2 } }, 1, { "AB", "AB" })
 
 -- Tog
 r("track", { { "base:iron_ingot", 3 }, { "#base:planks", 2 }, { "base:gravel", 2 } }, 16)

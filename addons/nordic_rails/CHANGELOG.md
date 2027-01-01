@@ -2,6 +2,7 @@
 
 ## 0.17.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Sporvekselnøkkelen har fått et eget mønster (to jern ved siden av to pinner), så den ikke krasjer med jernhakka fra Nordic Farming.
 - Vognrammene bygges på hverandre (7, 11, 15). Tunnelboret koster 2 jern ved benken (resten bygges som før). Motor, boggi, togcomputer og matekabinett koster litt mindre.
 
 ## 0.16.0 (punkt 877)

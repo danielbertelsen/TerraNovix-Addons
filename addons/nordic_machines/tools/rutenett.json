@@ -15,7 +15,7 @@
   "bolts": [["A"], {"A": "base:iron_ingot"}, 8],
   "gear_iron": [[" A ", "A A", " A "], {"A": "nordic_machines:plate_iron"}, 2],
   "gear_steel": [[" A ", "A A", " A "], {"A": "nordic_machines:plate_steel"}, 2],
-  "gear_titanium": [[" A ", " B ", " A "], {"A": "nordic_machines:plate_titanium", "B": "nordic_machines:gear_steel"}, 1],
+  "gear_titanium": [["A", "B", "A"], {"A": "nordic_machines:plate_titanium", "B": "nordic_machines:gear_steel"}, 1],
   "spring": [["A", "A", "A"], {"A": "nordic_machines:rod_iron"}, 6],
   "chain": [["AB", "BA"], {"A": "nordic_machines:rod_iron", "B": "nordic_machines:bolts"}, 1],
   "drive_belt": [["A", "A", "A"], {"A": "#nordic_machines:rubber"}, 1],

@@ -1,5 +1,9 @@
 # Nordic Recipes
 
+## 0.7.0
+- Tasten I virker også med inventaret, en kiste, ovnen, en arbeidsbenk eller et maskinvindu åpent, og knappen «Gjenstander» over vinduet gjør det samme (punkt 890).
+- Trenger core med punkt 890.
+
 ## 0.6.0
 - En låst oppskrift (arbeidsbenken, ovnen eller en maskin) viser «Låst: krever …» i panelet, og har ikke «Legg inn» (punkt 816).
 - Trenger core med punkt 816 (mod-API 1.268).

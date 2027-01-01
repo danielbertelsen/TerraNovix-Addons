@@ -27,7 +27,8 @@ local function creative(player)
   return false
 end
 
-tnx.register_key({ id = "toggle", key = "I", text = "nordic_recipes.key.toggle" })
+-- Punkt 890: tasten virker også med inventaret, ovnen, benken og maskinvinduene åpne, og knappen står over de vinduene.
+tnx.register_key({ id = "toggle", key = "I", text = "nordic_recipes.key.toggle", context = "any", button = "nordic_recipes.button" })
 
 tnx.on("player_joined", function(e)
   hidden[e.id] = nil

@@ -1246,7 +1246,7 @@ struct BoreGame : Game {
 		g(bore).to_parent(5.5, 2, 2.5, p);
 		stand(p[0], p[1], p[2] + (aboard ? 0 : 8));
 	}
-	explicit BoreGame(const char *src, bool creative = true) : Game(src) {
+	explicit BoreGame(const char *src, bool creative = true, bool power = false) : Game(src, false, power) {
 		CHECK(lay(-39.5, 0.5, 0.5, 0.5));
 		for (int x = 1; x <= 100; x++) {
 			for (int z = -8; z <= 60; z++)
@@ -1445,6 +1445,44 @@ static void test_bore_area(const char *src) {
 	t.clean("area");
 }
 
+// Power from the rails in survival: a feeder at the old track reaches the track the borer lays, so it goes on when it stands on nothing
+// but its own track, also after the world is reopened. An ordinary electric train gets power there too.
+static void test_bore_electric(const char *src) {
+	BoreGame t(src, false, true);
+	if (!t.bore) return;
+	t.put(-30, 12, 5, "nordic_rails:feeder_cabinet");
+	t.put(-30, 13, 5, "nordic_power:line_terminal_22000"), t.put(-31, 13, 5, "gen:source");
+	for (int x = -31; x <= -29; x++) for (int y = 11; y <= 12; y++) for (int z = 4; z <= 5; z++)
+		if (x != -30 || y != 12 || z != 5) t.put(x, y, z, "nordic_rails:feeder_housing");
+	t.put(1, 2, 2, "nordic_rails:electric_motor", t.bore);
+	t.box["nordic_rails:track"] = 200;
+	t.run(20);
+	t.said.clear();
+	t.choose("speed", "s3");
+	t.press_button("start");
+	t.run(55);
+	const double first = t.x();
+	t.reopen();
+	t.run(25);
+	std::printf("bore electric: x %.1f, after reopening %.1f%s\n", first, t.x(), all(t.said).c_str());
+	CHECK_MSG(first > 30 && t.x() > first + 15 && !has(t.said, "nordic_rails.bore.no_fuel"), all(t.said));
+	t.press_button("stop");
+	t.run(1);
+	// The wagon behind gets a motor of its own and drives on the new track.
+	t.click(t.bore, 0, 1, 2, "coupler");
+	const double at = t.g(t.wagon).pose.x;
+	CHECK_MSG(at > 15, std::to_string(at));
+	t.aboard = false, t.look(0, false);
+	t.use("drive_bogie", int(at) + 3, 2);
+	t.put(5, 2, 2, "nordic_rails:electric_motor", t.wagon);
+	t.seat(t.wagon, 8);
+	t.press(-1, false, 3);
+	t.run(2);
+	std::printf("bore electric: wagon from %.1f to %.1f%s\n", at, t.g(t.wagon).pose.x, all(t.said).c_str());
+	CHECK_MSG(t.g(t.wagon).pose.x < at - 1 && t.hud["speed"].get_string("text") != "nordic_rails.hud.no_power", t.hud["speed"].get_string("text") + all(t.said));
+	t.clean("electric");
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
 	// Part 1 to 6 can run at the same time (kjor_tester.sh); without a number everything runs.
@@ -1455,6 +1493,6 @@ int main(int argc, char **argv) {
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src), test_tunnel(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	if (!part || part == 5) test_turn(src), test_both(src);
-	if (!part || part == 6) test_bore(src), test_bore_needs(src), test_bore_stops(src), test_bore_area(src);
+	if (!part || part == 6) test_bore(src), test_bore_needs(src), test_bore_stops(src), test_bore_area(src), test_bore_electric(src);
 	return failures ? 1 : 0;
 }

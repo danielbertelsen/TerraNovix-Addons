@@ -230,7 +230,7 @@ local function lay(t)
   local r = tnx.curves.create(id, { profile = rails.PROFILE, points = points })
   if not r.ok then return false end
   tracks.forget(id)
-  if id ~= from.curve then K.changed() end
+  if id ~= from.curve then K.changed() else E.changed() end -- et spor som bare ble lengre: strømmen må nå det nye stykket også
   to.curve = id
   t.last, t.cut = to, t.cut - LAY
   for _ = 1, LAY do table.remove(t.plan, 1) end

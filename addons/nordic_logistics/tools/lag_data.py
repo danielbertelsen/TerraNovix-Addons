@@ -18,7 +18,7 @@ DRAWER = {"shape": "cube", "rotates": True, "interact": "mod", "front_hit": True
 # id, extra fields, name en, name nb, colour for the placeholder texture
 BLOCKS = [
     # Glass pipe: see-through (transparent = blend, the texture has alpha) so what goes through can be shown inside.
-    ("vacuum_pipe", {"shape": "boxes", "transparent": "blend", "connects": {**PIPE, "to": ["self", "grid", f"{MOD}:order_terminal"]}, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#cfe6f2"),
+    ("vacuum_pipe", {"shape": "boxes", "transparent": "blend", "connects": {**PIPE, "to": ["self", "grid", f"{MOD}:order_terminal", f"{MOD}:crafting_bench"]}, "textures": {"all": f"{MOD}:vacuum_pipe"}}, "Vacuum Pipe", "Vakuumrør", "#cfe6f2"),
     ("extractor", {"shape": "cube", "textures": {"all": f"{MOD}:extractor"}}, "Extractor", "Uttrekker", "#c07a30"),
     ("inserter", {"shape": "cube", "textures": {"all": f"{MOD}:inserter"}}, "Inserter", "Innsetter", "#3a8a5a"),
     ("sorter", {"shape": "cube", "rotates": True, "textures": {"front": f"{MOD}:sorter_front", "all": f"{MOD}:sorter"}}, "Sorter", "Sorterer", "#6a5ab0"),
@@ -46,6 +46,7 @@ BLOCKS = [
     ("belt_junction", {"shape": "cube", "textures": {"all": f"{MOD}:belt_junction"}}, "Belt Junction", "Bånd-knutepunkt", "#505a66"),
     # Step 5: orders over the network (orders.lua, terminal.lua). interact = mod: the click opens our own window.
     ("order_terminal", {"shape": "cube", "interact": "mod", "textures": {"side": f"{MOD}:order_terminal_side", "all": f"{MOD}:order_terminal"}}, "Order Terminal", "Bestillingsterminal", "#2f4858"),
+    ("crafting_bench", {"shape": "cube", "interact": "mod", "textures": {"top": f"{MOD}:crafting_bench_top", "bottom": f"{MOD}:order_terminal", "all": f"{MOD}:crafting_bench"}}, "Crafting Bench", "Håndverksbenk", "#5a4a38"),
     # The big tank (big_tank.lua): walls, ports for pipes and the controller with the gauge.
     ("tank_wall", {"shape": "cube", "textures": {"all": f"{MOD}:tank_wall"}}, "Tank Wall", "Tankvegg", "#8d979f"),
     ("tank_port", {"shape": "cube", "textures": {"all": f"{MOD}:tank_port"}}, "Tank Port", "Tankport", "#4f86a8"),
@@ -91,6 +92,7 @@ RECIPES = [
     ("gas_tank", 1, [r("nordic_machines:plate_iron", 8)]),
     ("belt_junction", 1, [r("nordic_machines:plate_iron", 3), r("nordic_machines:gear_iron")]),
     ("order_terminal", 1, [r("nordic_machines:circuit_board_t1"), r("nordic_machines:plate_iron", 4), r("nordic_machines:pipe_segment", 2), r("base:chest")]),
+    ("crafting_bench", 1, [r("nordic_machines:circuit_board_t1"), r("nordic_machines:plate_iron", 2), r("nordic_machines:pipe_segment", 2), r("nordic_machines:gear_iron", 2), r("base:chest")]),
     ("tank_wall", 4, [r("nordic_machines:plate_iron", 4)]),
     ("tank_port", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment", 2)]),
     ("tank_controller", 1, [r(f"{MOD}:tank_wall"), r("nordic_machines:pipe_segment"), r("nordic_machines:gear_iron"), r("base:glass")]),
@@ -117,15 +119,13 @@ LANG = {
         f"{MOD}.no_filter_here": "This block has no filter",
         f"{MOD}.valve_open": "Valve open",
         f"{MOD}.valve_closed": "Valve closed",
-        f"{MOD}.terminal.page_order": "Order",
+        f"{MOD}.terminal.page_order": "Items",
         f"{MOD}.terminal.page_keep": "Keep stocked",
         f"{MOD}.terminal.page_routes": "Routes",
-        f"{MOD}.terminal.amount": "Amount",
         f"{MOD}.terminal.search": "Search",
-        f"{MOD}.terminal.empty": "Nothing to order. Put storage crates in the same pipe network.",
-        f"{MOD}.terminal.order_help": "Click an item to order it from the network.",
-        f"{MOD}.terminal.active": "On the way (click to cancel)",
-        f"{MOD}.terminal.ready": "Ready in the terminal (click to take)",
+        f"{MOD}.terminal.empty": "Nothing here yet. Put storage in the same pipe network, or a crafting bench that knows a recipe.",
+        f"{MOD}.terminal.order_help": "Click an item and choose how many. A green corner: it can be made.",
+        f"{MOD}.terminal.ready": "Ready (click to take)",
         f"{MOD}.terminal.own_state": "Has its own state",
         f"{MOD}.terminal.on_the_way": "On the way",
         f"{MOD}.terminal.wait_no_stock": "Waiting: none in stock",
@@ -134,7 +134,7 @@ LANG = {
         f"{MOD}.terminal.wait_unloaded": "Waiting: too far away",
         f"{MOD}.terminal.wait_no_capacity": "Waiting: the network is busy",
         f"{MOD}.terminal.wait_other": "Cannot be ordered now",
-        f"{MOD}.terminal.keep_help": "The terminal and the chests next to it are kept at this amount. Click an item below to add it, and one in the list to stop.",
+        f"{MOD}.terminal.keep_help": "The terminal and the chests next to it are kept at the amount you choose. Click an item below to add it, and one in the list to stop.",
         f"{MOD}.terminal.keep_held": "Add the item you held",
         f"{MOD}.terminal.keep_full": "The terminal can keep eight kinds stocked",
         f"{MOD}.terminal.routes_help": "Choose where things go first. Click a block to change it.",
@@ -147,7 +147,41 @@ LANG = {
         f"{MOD}.terminal.in_filter": "In the filter",
         f"{MOD}.terminal.filter_full": "The filter is full (24)",
         f"{MOD}.terminal.protected": "This block is protected",
+        f"{MOD}.terminal.busy": "On its way (click to stop) and ready (click to take)",
+        f"{MOD}.terminal.can_make": "Can be made",
+        f"{MOD}.terminal.too_many": "{n} of {all} kinds do not fit in the list. The search finds them all.",
+        f"{MOD}.terminal.find": "Search the whole storage",
+        f"{MOD}.terminal.find_back": "Back to the list",
+        f"{MOD}.terminal.none": "There is none of it in the storages, and no bench can make it",
+        f"{MOD}.terminal.job_fetching": "Fetching ingredients",
+        f"{MOD}.terminal.job_working": "Being made",
+        f"{MOD}.terminal.job_waits": "Waiting for ingredients",
+        f"{MOD}.pick.title": "How many?",
+        f"{MOD}.pick.keep_title": "Keep how many stocked?",
+        f"{MOD}.pick.stock": "{n} in the storages",
+        f"{MOD}.pick.stock_and_make": "{n} in the storages. Can be made.",
+        f"{MOD}.pick.short": "Only {n} in the storages. You get those.",
+        f"{MOD}.pick.fetch": "All of it is in the storages.",
+        f"{MOD}.pick.no_bench": "No bench on the network knows how to make this",
+        f"{MOD}.pick.plan_ok": "Everything is there. This is what happens:",
+        f"{MOD}.pick.plan_missing": "Something is missing",
+        f"{MOD}.pick.busy": "The terminal cannot take on more jobs now",
+        f"{MOD}.pick.missing": "Missing: has {have} of {need}",
+        f"{MOD}.pick.from_storage": "From the storage",
+        f"{MOD}.pick.on_the_way": "Made on the way",
+        f"{MOD}.pick.result": "Is made",
+        f"{MOD}.pick.order": "Order",
+        f"{MOD}.pick.keep": "Keep stocked",
+        f"{MOD}.pick.keep_help": "The terminal fetches or makes more when there are fewer.",
         f"{MOD}.terminal.back": "Back",
+        f"{MOD}.bench.knows": "Knows {n} of {max} recipes (click to forget)",
+        f"{MOD}.bench.knows_none": "Click a recipe to teach it to the bench. It gets the ingredients through the pipes when you order from a terminal.",
+        f"{MOD}.bench.from": "Recipes from",
+        f"{MOD}.bench.held": "The item you held",
+        f"{MOD}.bench.base": "TerraNovix",
+        f"{MOD}.bench.furnace": "The furnace next to it",
+        f"{MOD}.bench.full": "The bench can know {max} recipes. Click one it knows to forget it.",
+        f"{MOD}.bench.locked": "You have not unlocked this recipe yet",
         f"{MOD}.big_tank.empty": "Empty",
         f"{MOD}.big_tank.amount": "{amount} of {capacity} m³",
         f"{MOD}.big_tank.gauge": "{amount}\n/ {capacity}\nm³",
@@ -185,15 +219,13 @@ LANG = {
         f"{MOD}.no_filter_here": "Denne blokka har ikke filter",
         f"{MOD}.valve_open": "Stengekranen er åpen",
         f"{MOD}.valve_closed": "Stengekranen er stengt",
-        f"{MOD}.terminal.page_order": "Bestill",
+        f"{MOD}.terminal.page_order": "Varer",
         f"{MOD}.terminal.page_keep": "Hold fylt",
         f"{MOD}.terminal.page_routes": "Ruter",
-        f"{MOD}.terminal.amount": "Antall",
         f"{MOD}.terminal.search": "Søk",
-        f"{MOD}.terminal.empty": "Ingenting å bestille. Sett lagerkasser i det samme rørnettet.",
-        f"{MOD}.terminal.order_help": "Klikk på en vare for å bestille den fra nettet.",
-        f"{MOD}.terminal.active": "På vei (klikk for å avbestille)",
-        f"{MOD}.terminal.ready": "Klart i terminalen (klikk for å ta)",
+        f"{MOD}.terminal.empty": "Ingenting her ennå. Sett et lager i det samme rørnettet, eller en håndverksbenk som kan en oppskrift.",
+        f"{MOD}.terminal.order_help": "Klikk på en vare og velg hvor mange. Grønt hjørne: den kan lages.",
+        f"{MOD}.terminal.ready": "Klar (klikk for å ta)",
         f"{MOD}.terminal.own_state": "Har egen tilstand",
         f"{MOD}.terminal.on_the_way": "På vei",
         f"{MOD}.terminal.wait_no_stock": "Venter: tomt på lager",
@@ -202,7 +234,7 @@ LANG = {
         f"{MOD}.terminal.wait_unloaded": "Venter: for langt unna",
         f"{MOD}.terminal.wait_no_capacity": "Venter: nettet er opptatt",
         f"{MOD}.terminal.wait_other": "Kan ikke bestilles nå",
-        f"{MOD}.terminal.keep_help": "Terminalen og kistene inntil holdes på dette antallet. Klikk på en vare nederst for å legge den til, og på en i lista for å slutte.",
+        f"{MOD}.terminal.keep_help": "Terminalen og kistene inntil holdes på antallet du velger. Klikk på en vare nederst for å legge den til, og på en i lista for å slutte.",
         f"{MOD}.terminal.keep_held": "Legg til varen du holdt",
         f"{MOD}.terminal.keep_full": "Terminalen kan holde åtte slag fylt",
         f"{MOD}.terminal.routes_help": "Velg hvor varene går først. Klikk på en blokk for å endre den.",
@@ -215,7 +247,41 @@ LANG = {
         f"{MOD}.terminal.in_filter": "I filteret",
         f"{MOD}.terminal.filter_full": "Filteret er fullt (24)",
         f"{MOD}.terminal.protected": "Blokka er beskyttet",
+        f"{MOD}.terminal.busy": "På vei (klikk for å stoppe) og klart (klikk for å ta)",
+        f"{MOD}.terminal.can_make": "Kan lages",
+        f"{MOD}.terminal.too_many": "{n} av {all} slag får ikke plass i lista. Søket finner alle.",
+        f"{MOD}.terminal.find": "Søk i hele lageret",
+        f"{MOD}.terminal.find_back": "Tilbake til lista",
+        f"{MOD}.terminal.none": "Det ligger ikke på lager, og ingen benk kan lage det",
+        f"{MOD}.terminal.job_fetching": "Henter ingredienser",
+        f"{MOD}.terminal.job_working": "Lages nå",
+        f"{MOD}.terminal.job_waits": "Venter på ingredienser",
+        f"{MOD}.pick.title": "Hvor mange?",
+        f"{MOD}.pick.keep_title": "Hold hvor mange fylt?",
+        f"{MOD}.pick.stock": "{n} på lager",
+        f"{MOD}.pick.stock_and_make": "{n} på lager. Kan lages.",
+        f"{MOD}.pick.short": "Bare {n} på lager. Du får dem.",
+        f"{MOD}.pick.fetch": "Alt ligger på lager.",
+        f"{MOD}.pick.no_bench": "Ingen benk på nettet kan lage dette",
+        f"{MOD}.pick.plan_ok": "Alt er på plass. Dette skjer:",
+        f"{MOD}.pick.plan_missing": "Noe mangler",
+        f"{MOD}.pick.busy": "Terminalen kan ikke ta imot flere jobber nå",
+        f"{MOD}.pick.missing": "Mangler: har {have} av {need}",
+        f"{MOD}.pick.from_storage": "Fra lageret",
+        f"{MOD}.pick.on_the_way": "Lages på veien",
+        f"{MOD}.pick.result": "Lages",
+        f"{MOD}.pick.order": "Bestill",
+        f"{MOD}.pick.keep": "Hold fylt",
+        f"{MOD}.pick.keep_help": "Terminalen henter eller lager mer når det blir færre.",
         f"{MOD}.terminal.back": "Tilbake",
+        f"{MOD}.bench.knows": "Kan {n} av {max} oppskrifter (klikk for å glemme)",
+        f"{MOD}.bench.knows_none": "Klikk på en oppskrift for å lære den bort til benken. Den får ingrediensene gjennom rørene når du bestiller fra en terminal.",
+        f"{MOD}.bench.from": "Oppskrifter fra",
+        f"{MOD}.bench.held": "Varen du holdt",
+        f"{MOD}.bench.base": "TerraNovix",
+        f"{MOD}.bench.furnace": "Ovnen ved siden av",
+        f"{MOD}.bench.full": "Benken kan {max} oppskrifter. Klikk på en den kan for å glemme den.",
+        f"{MOD}.bench.locked": "Du har ikke låst opp denne oppskriften ennå",
         f"{MOD}.big_tank.empty": "Tom",
         f"{MOD}.big_tank.amount": "{amount} av {capacity} m³",
         f"{MOD}.big_tank.gauge": "{amount}\n/ {capacity}\nm³",
@@ -326,6 +392,14 @@ def main():
     def ribs(d, shade): # like a freight container
         for x in range(4, 60, 14): d.rectangle([x, 5, x + 6, 58], fill=shade(-22)), d.line([(x + 7, 5), (x + 7, 58)], fill=shade(25), width=2)
         d.rectangle([0, 0, 63, 5], fill=shade(-40)), d.rectangle([0, 58, 63, 63], fill=shade(-40))
+    def bench_side(d, shade): # drawers under a wooden top
+        d.rectangle([0, 0, 63, 12], fill="#a9793f"), d.line([(0, 13), (63, 13)], fill=shade(-50), width=2)
+        for y in (18, 40): d.rectangle([7, y, 56, y + 17], fill=shade(14), outline=shade(-45), width=2), d.rectangle([26, y + 7, 37, y + 10], fill="#c9ced3")
+    def bench_top(d, shade): # a three by three grid
+        for x in (13, 26, 39):
+            for y in (13, 26, 39): d.rectangle([x, y, x + 11, y + 11], fill=shade(-45), outline=shade(-75))
+    panel("crafting_bench", "#5a4a38", bench_side)
+    panel("crafting_bench_top", "#a9793f", bench_top)
     panel("storage_wall", "#5f7f8c", ribs)
     panel("storage_controller", "#46606b", lambda d, shade: (d.rectangle([5, 3, 58, 60], fill="#171d22", outline=shade(50), width=2)))
     def hub(d, shade):
@@ -345,10 +419,10 @@ def main():
         im.save(p)
     p = tex / "vacuum_pipe.png"
     if not p.exists():
-        g = Image.new("RGBA", (64, 64), (200, 225, 240, 70))
+        g = Image.new("RGBA", (64, 64), (200, 225, 240, 14))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(120, 140, 155, 230), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     for bid, extra, en, nb, color in BLOCKS:
         for t in set(extra.get("textures", {}).values()):
@@ -362,14 +436,14 @@ def main():
         g = Image.new("RGBA", (64, 64), (225, 215, 150, 90))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(150, 135, 50, 235), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     p = tex / "fluid_pipe.png"
     if not p.exists() or Image.open(p).mode != "RGBA":
         g = Image.new("RGBA", (64, 64), (150, 200, 235, 80))
         dg = ImageDraw.Draw(g)
         dg.rectangle([0, 0, 63, 63], outline=(60, 100, 140, 230), width=4)
-        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 110), width=3)
+        dg.line([(10, 54), (54, 10)], fill=(255, 255, 255, 36), width=3)
         g.save(p)
     p = tex / "tank.png"
     if not p.exists() or Image.open(p).mode != "RGBA":

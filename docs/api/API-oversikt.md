@@ -261,6 +261,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.recipes.get(id)`
 - `tnx.recipes.for_item(item)`
 - `tnx.recipes.uses(item)` (API 1.67)
+- `tnx.recipes.plan(request)`: mellomledd, rekkefølge og det som mangler (punkt 875)
 - `tnx.recipes.locked(player, id)`
 
 **Verdensgenerering: terreng, biomer, malm, strukturer, veier** ([[docs/Moddutvikling|Moddutvikling]]):

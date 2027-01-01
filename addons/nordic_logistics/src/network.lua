@@ -5,18 +5,39 @@ local P = "nordic_logistics:"
 
 function M.base_id(block) return (tostring(block):gsub("_r[nesw]$", "")) end
 
+-- Nothing moves between two ticks, so what was found in this one is found only once, however many windows and jobs ask.
+local now, seen = 0, {}
+local function once(kind, pos, find)
+    local k = kind .. pos.x .. "," .. pos.y .. "," .. pos.z
+    if not seen[k] then seen[k] = find() end
+    return seen[k]
+end
+function M.forget() now, seen = now + 1, {} end
+tnx.on("tick", M.forget)
+
 -- The storages and valves around pos: { { x, y, z, block, role, priority } }. upstream = true: only those that can send to pos.
 function M.scan(pos, upstream)
-    local found = {}
-    for _, n in ipairs(tnx.grid.members(pos.x, pos.y, pos.z, { reach = upstream and "upstream" or "connected", max = 16384 })) do
-        if n.resource == "tnx:items" and (n.role == "storage" or n.role == "valve") then found[#found + 1] = n end
-    end
-    return found
+    local reach = upstream and "upstream" or "connected"
+    return once(reach, pos, function()
+        local found = {}
+        for _, role in ipairs({ "storage", "valve" }) do
+            for _, n in ipairs(tnx.grid.members(pos.x, pos.y, pos.z, { reach = reach, resource = "tnx:items", role = role, max = 16384 })) do found[#found + 1] = n end
+        end
+        return found
+    end)
+end
+
+-- The machines of a type that stand next to a pipe that can send to pos: { { x, y, z } }.
+function M.machines(pos, id)
+    return once(id, pos, function()
+        return tnx.grid.members(pos.x, pos.y, pos.z, { reach = "upstream", resource = "tnx:items", machines = id, max = 16384 })
+    end)
 end
 
 -- What the storages hold that is free to order: { { key, item, data, count, from = { { x, y, z, n } } } }, by item id.
 -- An inserter is left out: what it holds is on its way into a chest.
 function M.stock(nodes)
+    if nodes.at == now then return nodes.list, nodes.by end
     local by, list = {}, {}
     for _, n in ipairs(nodes) do
         local c = n.role == "storage" and M.base_id(n.block) ~= P .. "inserter" and tnx.transport.contents(n.x, n.y, n.z)
@@ -36,6 +57,7 @@ function M.stock(nodes)
     end
     for _, e in ipairs(list) do table.sort(e.from, function(a, b) return a.n > b.n end) end
     table.sort(list, function(a, b) return a.key < b.key end)
+    nodes.at, nodes.list, nodes.by = now, list, by
     return list, by
 end
 

@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 283
+  "minor": 284
  },
  "functions": {
   "register_animation": {
@@ -2650,6 +2650,11 @@
    "run": true,
    "signature": "recipes.uses(item)"
   },
+  "recipes.plan": {
+   "register": false,
+   "run": true,
+   "signature": "recipes.plan(request)"
+  },
   "register_room_anchor": {
    "register": true,
    "run": false,
@@ -3905,6 +3910,7 @@
   "grid_capacity",
   "grid_drawers",
   "grid_members",
+  "grid_members_machines",
   "grid_network_fill",
   "held_light",
   "io_catalog",
@@ -3939,6 +3945,7 @@
   "pollution_kinds",
   "pollution_look",
   "recipe_locks",
+  "recipe_plan",
   "road_tag",
   "signal_faces",
   "spawn_light",
@@ -3948,10 +3955,12 @@
   "steady_push",
   "storage_chests",
   "translated_args",
+  "transport_travel",
   "ui_catalog",
   "ui_dock",
   "ui_dock_fit",
   "ui_fill_recipe",
+  "ui_list_grid",
   "ui_nodes",
   "ui_recipe",
   "ui_recipe_free",

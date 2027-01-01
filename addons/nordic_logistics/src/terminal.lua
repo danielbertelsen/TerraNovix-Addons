@@ -6,11 +6,11 @@ local orders = require("orders")
 local crafting = require("crafting")
 local pick = require("pick")
 local TEXT = "nordic_logistics.terminal."
-local WINDOW, REACH2, MAX_FILTER, MAX_TILES = "order_terminal", 36, 24, 1000
+local WINDOW, REACH2, MAX_FILTER, MAX_TILES, MAX_ROWS = "order_terminal", 36, 24, 1000, 200
 local WAIT = { no_stock = true, no_room = true, not_connected = true, unloaded = true, no_capacity = true }
 local DIM, WARN = "#a99d8d", "#ec957d"
 
-local sessions = {} -- player -> { x, y, z, page, held, route, pick = { key, item, data, n, keep }, ids = { [row id] = what it stands for } }
+local sessions = {} -- player -> { x, y, z, page, held, route, find (the search over every item is open), pick = { key, item, data, n, keep }, ids = { [row id] = what it stands for } }
 
 local function can_use(player, s)
     if tnx.world.get_block(s.x, s.y, s.z) ~= orders.BLOCK then return false end
@@ -43,29 +43,45 @@ end
 
 local function heading(add, text, args) add({ type = "label", text = TEXT .. text, args = args, size = 15, color = DIM }) end
 
+-- When `cut` of `all` kinds had no room in a list: says so, with a button that turns the list into the game's own search over every item, in
+-- the player's language. Gives true while that search is open.
+local function search_all(add, s, cut, all)
+    if cut <= 0 then s.find = nil return false end
+    add({ type = "label", text = TEXT .. "too_many", args = { n = cut, all = all }, color = WARN })
+    add({ type = "button", id = "find", text = TEXT .. (s.find and "find_back" or "find") })
+    if s.find then add({ type = "catalog", id = "all", rows = 5, cell = 52 }) end
+    return s.find == true
+end
+
 -- Everything the storages have and the benches can make, as tiles. A green corner: it can be made. What is only made has no number.
+-- When there are too many, those with their own data come first (only a tile can name them), then what can be made.
 local function goods(add, s, id, height)
-    local tiles, had = {}, {}
+    local own, can, rest, tiles, had = {}, {}, {}, {}, {}
     local makes = select(2, crafting.recipes(s))
     for _, e in ipairs((network.stock(s.nodes))) do
         -- only whole kinds can be kept stocked: a worn tool or another thing with its own state is ordered one by one
         if id == "order" or not e.data then
             had[e.key] = true
-            local can = makes[e.item] and not e.data
-            tiles[#tiles + 1] = { key = e.key, item = e.item, count = e.count, color = can and pick.GREEN or nil,
-                note = (e.data and TEXT .. "own_state") or (can and TEXT .. "can_make") or nil }
+            local group = e.data and own or makes[e.item] and can or rest
+            group[#group + 1] = e
         end
     end
     for item in pairs(makes) do
-        if not had[item] then tiles[#tiles + 1] = { key = item, item = item, color = pick.GREEN, note = TEXT .. "can_make" } end
+        if not had[item] then can[#can + 1] = { key = item, item = item } end
     end
-    if #tiles == 0 then return add({ type = "label", text = TEXT .. "empty", color = WARN }) end
-    if #tiles > MAX_TILES then add({ type = "label", text = TEXT .. "too_many", args = { n = MAX_TILES, all = #tiles }, color = WARN }) end
+    local all = #own + #can + #rest
+    if all == 0 then return add({ type = "label", text = TEXT .. "empty", color = WARN }) end
+    for _, group in ipairs({ own, can, rest }) do
+        for i = 1, math.min(#group, MAX_TILES - #tiles) do
+            local e = group[i]
+            tiles[#tiles + 1] = { key = e.key, item = e.item, count = e.count, color = group == can and pick.GREEN or nil,
+                note = group == own and TEXT .. "own_state" or group == can and TEXT .. "can_make" or nil }
+        end
+    end
+    if search_all(add, s, all - #tiles, all) then return end
     table.sort(tiles, function(a, b) return a.key < b.key end)
-    for i = #tiles, 1, -1 do
-        if i > MAX_TILES then tiles[i] = nil else tiles[i].id, tiles[i].key = row_id(s, "stock", tiles[i].key), nil end
-    end
-    add({ type = "list", id = id, rows = tiles, cell = 52, height = height, search = true, press = true, placeholder = TEXT .. "search" })
+    for _, t in ipairs(tiles) do t.id, t.key = row_id(s, "stock", t.key), nil end
+    add({ type = "list", id = id, rows = tiles, cell = 52, height = height, search = all == #tiles, press = true, placeholder = TEXT .. "search" })
 end
 
 -- What lies ready, what is on its way and what the benches are making. A click takes it, or stops it.
@@ -124,7 +140,7 @@ local function routes_page(add, s)
         heading(add, "routes_help")
         local rows = {}
         for _, n in ipairs(s.nodes) do
-            if #rows == 120 then break end
+            if #rows == MAX_ROWS then break end
             rows[#rows + 1] = { id = row_id(s, "route", n.x .. "," .. n.y .. "," .. n.z), text = TEXT .. "route",
                 args = { name = name_of(n.block), x = n.x, y = n.y, z = n.z, priority = n.priority, filter = #allowed(n) }, note = TEXT .. "route_note" }
         end
@@ -143,14 +159,14 @@ local function routes_page(add, s)
         local thing = tnx.items.exists(item) -- "#tag" and "mod:*" have no name of their own
         rows[#rows + 1] = { id = row_id(s, "filter", item), item = thing and item or nil, text = not thing and item or nil, note = TEXT .. "in_filter", color = "#9fd48a" }
     end
+    local cut = 0
     for _, e in ipairs((network.stock(s.nodes))) do
-        if #rows == 120 then break end
         if not listed[e.item] then
             listed[e.item] = true
-            rows[#rows + 1] = { id = row_id(s, "filter", e.item), item = e.item }
+            if #rows == MAX_ROWS then cut = cut + 1 else rows[#rows + 1] = { id = row_id(s, "filter", e.item), item = e.item } end
         end
     end
-    if #rows > 0 then add({ type = "list", id = "filter", rows = rows, height = 240, search = true, press = true, placeholder = TEXT .. "search" }) end
+    if not search_all(add, s, cut, #rows + cut) and #rows > 0 then add({ type = "list", id = "filter", rows = rows, height = 240, search = cut == 0, press = true, placeholder = TEXT .. "search" }) end
     add({ type = "button", id = "back", text = TEXT .. "back" })
 end
 
@@ -197,6 +213,15 @@ end
 local function choose(s, key, keep, n)
     local t = tnx.items.split_key(key)
     s.pick = { key = key, item = t.item, data = t.data, keep = keep, n = n }
+end
+
+-- A click in the search over every item: what a click on the same thing in the list would have done.
+local function found(player, s, item)
+    if s.page == "routes" then
+        if s.route and not toggle_filter(s.route, item) then say(player, "filter_full") end
+    elseif s.page == "keep" or select(2, network.stock(s.nodes))[item] or select(2, crafting.recipes(s))[item] then
+        choose(s, item, s.page == "keep", s.page == "keep" and 64 or 1)
+    else say(player, "none") end
 end
 
 local BUSY = {
@@ -260,7 +285,9 @@ tnx.on("ui_action", function(e)
     if not can_use(e.player, s) then return close(e.player) end
     if e.button == "" then return end -- closed: ui_closed
     if s.pick then pick_action(e.player, s, e)
-    elseif e.button == "back" then s.route, s.nodes = nil, nil
+    elseif e.button == "back" then s.route, s.nodes, s.find = nil, nil, nil
+    elseif e.button == "find" then s.find = not s.find
+    elseif e.button == "all" and e.item and s.nodes then found(e.player, s, e.item)
     elseif e.button == "keep_held" then choose(s, s.held, true, 64)
     elseif ACTIONS[e.button] and s.ids[e.row] then ACTIONS[e.button](e.player, s, s.ids[e.row]) end
     render(e.player)
@@ -271,7 +298,7 @@ tnx.on("ui_changed", function(e)
     if not s or e.window ~= (s.pick and pick.WINDOW or WINDOW) then return end
     if not can_use(e.player, s) then return close(e.player) end
     if s.pick then pick.read(s.pick, e.values.amount)
-    elseif e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes = e.value, nil, nil
+    elseif e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes, s.find = e.value, nil, nil, nil
     elseif e.field == "priority" and s.route then
         s.route.priority = math.floor(e.value) -- grid.info says the new one only after the next step of the network
         tnx.grid.set(s.route.x, s.route.y, s.route.z, { priority = s.route.priority })

@@ -18,5 +18,5 @@
     "data.store",
     "events.cancel"
   ],
-  "requires": [ "grid_drawers", "block_hit", "storage_chests", "grid_members", "multiblock_fill", "grid_network_fill", "transport_orders", "transport_travel", "recipe_plan", "multiblocks", "multiblock_hatches", "frame_plan", "build_aid", "containers", "areas", "components", "ui_windows", "ui_lists", "ui_list_grid", "node_sound" ]
+  "requires": [ "grid_drawers", "block_hit", "storage_chests", "grid_members", "multiblock_fill", "grid_network_fill", "transport_orders", "transport_travel", "recipe_plan", "multiblocks", "multiblock_hatches", "frame_plan", "build_aid", "containers", "areas", "components", "ui_windows", "ui_lists", "ui_list_grid", "ui_catalog", "node_sound" ]
 }

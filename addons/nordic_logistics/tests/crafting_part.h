@@ -230,3 +230,44 @@ static void test_crafting_keep() {
 	CHECK_MSG(everywhere(e, STICK) == 7 * 64, "sju plasser er ledige, resten venter ved benken: " + S(everywhere(e, STICK)));
 	no_errors(e, "tolv jobber");
 }
+
+// More kinds than the window takes: the list is cut and says so, and the game's own search reaches the rest.
+static void test_many_kinds() {
+	std::printf("terminal: over 1000 slag, søk i hele lageret\n");
+	Env e;
+	load(e);
+	const int crates = 130, kinds = crates * 8;
+	for (int x = 0; x < crates; x++) e.w.place(e.mm, x, 10, 0, "nordic_logistics:vacuum_pipe"), e.w.place(e.mm, x, 9, 0, "nordic_logistics:crate");
+	e.w.place(e.mm, crates, 10, 0, TERMINAL);
+	e.run(2);
+	lua(e, "for i = 0, " + S(kinds - 1) + " do tnx.transport.insert(i // 8, 9, 0, 'base:thing_' .. i, 5) end return 1");
+	const std::string last = "base:thing_999"; // the last by name
+	const auto pick = [&](const std::string &item) {
+		ModValue a = ModValue::map();
+		a.set("button", ModValue::string("all")), a.set("item", ModValue::string(item));
+		answer(e, "all", a);
+	};
+	click(e, TERMINAL, crates, 10, 0);
+	CHECK_MSG(part("order") && part("order")->find("rows")->items().size() == 1000 && !part("order")->get_bool("search", false), "rutene er fulle");
+	CHECK(part("find") && row("order", last).empty());
+	press(e, "find");
+	CHECK(part("all") && !part("order"));
+	pick("base:nothing");
+	CHECK_MSG(ui.get_string("id") == TERMINAL, "ingen på lager");
+	pick(last);
+	choose(e, "3");
+	for (int i = 0; i < 80 && held(e, crates, 10, 0, last) != "3"; i++) e.run(1);
+	CHECK_MSG(held(e, crates, 10, 0, last) == "3", "søket finner den: " + held(e, crates, 10, 0, last));
+	take_ui(e);
+	press(e, "find");
+	CHECK(part("order") && !part("all"));
+	// The filter of a route is cut the same way.
+	change(e, "page", ModValue::string("routes"));
+	press(e, "route", part("route")->find("rows")->items()[0].get_string("id"));
+	CHECK(part("filter") && part("filter")->find("rows")->items().size() == 200 && part("find"));
+	press(e, "find");
+	pick(last);
+	press(e, "find");
+	CHECK_MSG(!row("filter", last).empty(), "valgt i filteret");
+	no_errors(e, "mange slag");
+}

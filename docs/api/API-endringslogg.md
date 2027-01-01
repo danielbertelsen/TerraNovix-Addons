@@ -4,6 +4,19 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.282 (2027-01-01, Flere biomer i ett stempel (punkt 870))
+- **`biomes` og `biome_file`** på et stempel: en rå fil med én byte per punkt sier hvilket biom som ligger hvor (0 = det klimaet gir). En isbre får is på breen, grus foran og vanlig skog utenfor.
+- **`cliff`** på et biom: blokken i de bratte sidene i stedet for stein (is i isveggen, basalt i lavakanten). Gjelder `base:regions`.
+- `patches` virker nå også på et biom som kommer fra et stempel, og `dip` kan være 0 (gress i berget uten en grop).
+- `"cold": false` på et biom holder det snøfritt også over snøgrensa.
+- Basens vulkankjegler legges ikke lenger på et stempel.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `stamp_biome_map`.
+
+## 1.281 (2026-12-31, Arbeidstempo for NPC-er (punkt 872))
+- **`npcs.set_pace(id, factor)`**: hvor fort en NPC går, bygger og graver, fra 0,5 til 2 (1 er vanlig). Lagres med NPC-en.
+- Egenskaper: `npc_pace`.
+
 ## 1.280 (2026-12-31, Styringsluker i maskiner og multiblokker (punkt 877))
 - **`"#merkelapp"` i `register_multiblock`** (`key`, `walls`, `corners`, `inside`) godtar alle blokkene i merkelappen. `#tnx:control_hatch` er styringslukene, så en maskinaddon tar imot dem uten å kreve addonen som har dem. En `formed_model` skjuler dem ikke.
 - **En programmerbar blokk som også er en `port`** ser maskinen den står ved fra sitt eget program. Med `ports = {}` er den ikke på noen buss.

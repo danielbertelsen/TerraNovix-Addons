@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 280
+  "minor": 282
  },
  "functions": {
   "register_animation": {
@@ -1399,6 +1399,11 @@
    "register": false,
    "run": true,
    "signature": "npcs.set_yaw(id, yaw)"
+  },
+  "npcs.set_pace": {
+   "register": false,
+   "run": true,
+   "signature": "npcs.set_pace(id, factor)"
   },
   "npcs.move_to": {
    "register": false,
@@ -3923,6 +3928,7 @@
   "node_sound",
   "npc_build_options",
   "npc_doors",
+  "npc_pace",
   "npc_yaw",
   "player_effect_modifiers",
   "pollution",
@@ -3933,6 +3939,7 @@
   "spawn_light",
   "spawn_safe_zones",
   "spawn_underground",
+  "stamp_biome_map",
   "stamp_biomes",
   "steady_push",
   "translated_args",

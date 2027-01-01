@@ -13,7 +13,7 @@ order: 1
 Høyreklikk på rådhuset for å se innbyggere, bygg og trivsel, og for å gi kolonien navn.
 
 ## En stor koloni
-Bygg et rådhus med byggeplassen og oppgrader det: landet vokser til 81, 97 og 129 blokker. Da er det plass til boliger for 200. Bygg flere byggmesterhytter, gårder og et kjøkken etter hvert. Åkrene står stille om vinteren, så legg opp et lager.
+Bygg et rådhus med byggeplassen og oppgrader det: landet vokser til 81, 97 og 129 blokker. Bygg ved kanten gir også mer land, og vakttårn og murtårn gir mest, opptil 128 blokker fra rådhuset. Da er det plass til boliger for 200. Bygg flere byggmesterhytter, gårder og et kjøkken etter hvert. Åkrene står stille om vinteren, så legg opp et lager.
 
 ## Når du er borte
 Går du langt unna, regnes tiden ut når du kommer tilbake: gårdene har gitt avling, skogshoggerne ved, og innbyggerne har spist fra kistene. Ingen dør eller flytter mens du er borte. Bygging og gruvedrift venter på deg.

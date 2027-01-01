@@ -76,6 +76,8 @@ func _order(site: Vector3i, kind: String) -> void:
 	check("vinduet til byggeplassen åpnes", await _until(func() -> bool: return _window() != null and _window()._shown == P + "site", 8.0))
 	_window()._row_pressed(kind, P + "site", "kind")
 	await _until(func() -> bool: return false, 2.0)
+	_window()._answer(P + "site", "build") # as the preview shows it
+	await _until(func() -> bool: return false, 2.0)
 	_window().close_all()
 	main.player.ui_open = false
 

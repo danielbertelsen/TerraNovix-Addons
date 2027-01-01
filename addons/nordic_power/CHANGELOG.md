@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.12.0 (punkt 864, krever core med `pollution_kinds`)
+- Kjelen slipper ut røyk, og sur gass når den går på kull eller olje. Samme mengder som før; tallene står nå i oppskriftene her og ikke i Nordic Environment.
+
 ## 0.11.0 (punkt 780)
 - **Lyd:** vannhjul, vindmølle, stor vindturbin, vannturbin, dampmaskin, dampturbiner og kjel høres når de går. Motorer, generatorer, transformatorer og gir summer når det går strøm eller kraft gjennom dem.
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

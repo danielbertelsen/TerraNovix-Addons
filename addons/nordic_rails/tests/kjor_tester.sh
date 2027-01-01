@@ -14,7 +14,7 @@ for name in minecarts_test trains_test; do
 done
 for p in "${pids[@]}"; do wait "$p"; done
 ("$OUT/minecarts_test" "$HERE/../src" >"$OUT/0" 2>&1 || touch "$OUT/0.feil") &
-for part in 1 2 3 4 5; do ("$OUT/trains_test" "$HERE/../src" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
+for part in 1 2 3 4 5 6; do ("$OUT/trains_test" "$HERE/../src" $part >"$OUT/$part" 2>&1 || touch "$OUT/$part.feil") & done
 wait
-cat "$OUT"/[0-5]
+cat "$OUT"/[0-6]
 ! ls "$OUT"/*.feil >/dev/null 2>&1

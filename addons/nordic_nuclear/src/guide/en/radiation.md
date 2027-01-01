@@ -11,7 +11,7 @@ Radiation gives you a dose from 0 to 100. It sinks by itself, 60 points an hour,
 
 ## Protect yourself
 - **Distance and walls.** Dirt and stone stop half per block, concrete 75 %, lead and reactor wall 90 %. Doors stop nothing.
-- **Hazard suit:** the whole suit stops 90 %. Each part helps a little.
+- **Hazard suit:** the whole suit stops 90 %. Each part helps a little. The helmet also protects your lungs in dirty air, as well as a dust mask.
 - **Lead case:** one case in your bag takes four spent fuel rods.
 - **Iodine tablets:** lower the dose by 25. Right-click, one a minute.
 - **Geiger counter:** keep it in your bag. It shows the radiation and crackles faster the more there is. Green is safe.

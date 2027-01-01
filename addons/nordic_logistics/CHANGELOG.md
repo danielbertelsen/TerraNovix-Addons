@@ -1,6 +1,6 @@
 # Nordic Logistics: endringer
 
-## 0.10.0 (punkt 807, krever API 1.282)
+## 0.10.0 (punkt 807, krever API 1.283)
 - **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
 - **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.
 - Skuffer inntil hverandre er ett lager, og rørene finner skuffa som har varen. **Skuffestyringen** legger inn i alle fra ett sted.

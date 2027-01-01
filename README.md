@@ -31,4 +31,4 @@ python tools/sync_validator.py /sti/til/terranovix
 og commit `tools/validator/` og `docs/api/` (commit-id-en står i `tools/validator/SPILL_COMMIT`). `--motor` (ekte mod-motor) kjøres ikke i CI ennå.
 
 ## `index.json`
-Format 1, se punkt 2 i planen. Feltene `url`, `download`, `sha256`, `size`, `validated_api` og `versions` fylles av CI; resten kopieres fra `mod.json`.
+Format 1, se punkt 2 i planen. Feltene `url`, `download`, `sha256`, `size`, `validated_api` og `versions` fylles av CI; resten kopieres fra `mod.json`. `older` (også fra CI) holder eldre utgaver med andre krav (`api`, `requires`), så et eldre spill får den nyeste det kan bruke.

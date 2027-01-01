@@ -1,5 +1,9 @@
 # Nordic Ores: endringer
 
+## 0.15.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Borhode nivå 1 lages nå av jernboret (som før ikke ble brukt til noe) og 2 jern. Borestyring nivå 2 og 3: 3 av hver del i stedet for 4.
+
 ## 0.14.0 (punkt 877)
 - **Styringsluker i veggen:** PLS-luka og signalluka fra Nordic Circuits kan stå i stedet for en ramme i knuseren, vaskeren, boretårnene og lysbueovnen.
 - Boretårnene melder dybde, om de er framme og hvorfor de venter. Lysbueovnen melder hvor full smeltetanken er, og programmet kan velges fra en PLS.

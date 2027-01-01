@@ -1,5 +1,9 @@
 # Nordic Power: endringer
 
+## 0.14.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Store generatorer, turbiner og motorer bygges av den mindre utgaven i stedet for fra bunnen. Mastefot og luftlinje for 132 og 420 kV bygges av de mindre.
+
 ## 0.13.0 (punkt 877, krever core med `io_converters`)
 - **Styringsluker:** kjelen, turbinene, generatorene, trafoene, girkassa, de store motorene, vanninntaket, vindmølla og vindturbinen tar PLS-luka og signalluka fra Nordic Circuits i veggen. På vannhjul, batteribank, dynamo og liten motor står luka inntil.
 - En luke kobler maskinen ut og inn, og melder effekt, spenning, turtall eller lagret strøm. Vinduet sier fra når en luke har stoppet den.

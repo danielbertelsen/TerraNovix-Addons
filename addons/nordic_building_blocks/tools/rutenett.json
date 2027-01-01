@@ -1,0 +1,382 @@
+{
+"nordic_building_blocks:basalt_bricks": [
+1,
+[
+"AA",
+"AA"
+]
+],
+"nordic_building_blocks:cut_basalt_bricks": [
+1,
+[
+"A"
+]
+],
+"nordic_building_blocks:cut_granite_bricks": [
+1,
+[
+"A"
+]
+],
+"nordic_building_blocks:cut_polished_basalt": [
+2,
+[
+"AA"
+]
+],
+"nordic_building_blocks:cut_polished_granite": [
+2,
+[
+"AA"
+]
+],
+"nordic_building_blocks:cut_polished_slate": [
+1,
+[
+"A"
+]
+],
+"nordic_building_blocks:cut_polished_stone": [
+1,
+[
+"A"
+]
+],
+"nordic_building_blocks:cut_slate_tiles": [
+2,
+[
+"AA"
+]
+],
+"nordic_building_blocks:cut_stone_bricks": [
+2,
+[
+"A",
+"A"
+]
+],
+"nordic_building_blocks:door": [
+1,
+[
+"AA",
+"AA",
+"AA"
+]
+],
+"nordic_building_blocks:dye_glass_black": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_blue": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_brown": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_cyan": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_gray": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_green": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_light_blue": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_light_gray": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_lime": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_magenta": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_orange": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_pink": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_purple": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_red": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_white": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_glass_yellow": [
+1,
+[
+"AAA",
+"AB "
+]
+],
+"nordic_building_blocks:dye_pane_black": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_blue": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_brown": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_cyan": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_gray": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_green": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_light_blue": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_light_gray": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_lime": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_magenta": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_orange": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_pink": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_purple": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_red": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_white": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:dye_pane_yellow": [
+1,
+[
+"BAA",
+"AA "
+]
+],
+"nordic_building_blocks:fence": [
+1,
+[
+"AB",
+"AB"
+]
+],
+"nordic_building_blocks:floor": [
+2,
+[
+"AAA",
+" A "
+]
+],
+"nordic_building_blocks:foundation": [
+1,
+[
+"AAA",
+"A  "
+]
+],
+"nordic_building_blocks:granite_bricks": [
+1,
+[
+"AA",
+"AA"
+]
+],
+"nordic_building_blocks:panel": [
+2,
+[
+"AA ",
+"A A"
+]
+],
+"nordic_building_blocks:polished_basalt": [
+1,
+[
+"AAA",
+"A  "
+]
+],
+"nordic_building_blocks:polished_granite": [
+1,
+[
+"AAA",
+"A  "
+]
+],
+"nordic_building_blocks:polished_slate": [
+1,
+[
+"AA",
+"AA"
+]
+],
+"nordic_building_blocks:polished_stone": [
+1,
+[
+"AAA",
+" A "
+]
+],
+"nordic_building_blocks:post": [
+2,
+[
+"AA ",
+" AA"
+]
+],
+"nordic_building_blocks:roof": [
+1,
+[
+"A ",
+"A ",
+" A"
+]
+],
+"nordic_building_blocks:slate_tiles": [
+1,
+[
+"AAA",
+"A  "
+]
+],
+"nordic_building_blocks:timber_bracket": [
+2,
+[
+"A A",
+"AA "
+]
+]
+}

@@ -21,11 +21,11 @@ block(FRAME, "#6a4a30", "press_frame")
 block(HAMMER, "#4a4e57", "press_hammer")
 
 local function craft(id, ingredients, count)
-    tnx.register_recipe({ id = id, type = "process", station = "base:workbench", ingredients = ingredients, result = { item = id, count = count } })
+    tnx.register_recipe({ id = id, type = "shapeless", station = "base:workbench", ingredients = ingredients, result = { item = id, count = count } })
 end
 craft(FRAME, { { item = "#base:logs", count = 1 }, { item = "base:iron_ingot", count = 1 } }, 2)
 craft(HAMMER, { { item = FRAME, count = 1 }, { item = "base:iron_ingot", count = 5 } }, 1)
-craft(CTRL, { { item = P .. "smelter_bricks", count = 4 }, { item = "base:iron_ingot", count = 6 } }, 1)
+craft(CTRL, { { item = P .. "smelter_bricks", count = 4 }, { item = "base:iron_ingot", count = 5 } }, 1)
 
 -- ingot, what it becomes, and how many of 2 ingots
 local WORK = {

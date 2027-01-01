@@ -1,0 +1,4 @@
+{
+  "nordic_nuclear:waste_cask": {"ingredients": [{"item": "nordic_ores:lead_block", "count": 1}, {"item": "nordic_ores:lead_ingot", "count": 3}, {"item": "nordic_machines:plate_steel", "count": 3}, {"item": "#base:building_stone", "count": 2}]},
+  "nordic_nuclear:lead_case": {"ingredients": [{"item": "nordic_ores:lead_ingot", "count": 7}, {"item": "nordic_machines:bolts", "count": 2}]}
+}

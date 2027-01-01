@@ -13,20 +13,28 @@ if tnx.mods.is_loaded("nordic_animals") then
     -- rokka gir mer snor enn håndarbeid ved benken (Animals har en treg oppskrift uten rokk)
     tnx.register_recipe({
         id = "nordic_building_blocks:spin_wool",
-        type = "process",
+        type = "shapeless",
         station = bench,
         needs = { "spinning" },
-        time = 2,
         ingredients = { { item = "base:wool", count = 1 } },
-        result = { item = "nordic_animals:string", count = 3 },
+        result = { item = "nordic_animals:string", count = 1 }, -- three times the bench (3 wool a string), as for sinew
     })
     tnx.register_recipe({
         id = "nordic_building_blocks:spin_sinew",
-        type = "process",
+        type = "shapeless",
         station = bench,
         needs = { "spinning" },
-        time = 2,
-        ingredients = { { item = "nordic_animals:sinew", count = 2 } },
-        result = { item = "nordic_animals:string", count = 3 },
+        ingredients = { { item = "nordic_animals:sinew", count = 1 } }, -- twice the bench (2 sinew a string)
+        result = { item = "nordic_animals:string", count = 1 },
+    })
+else
+    -- alone: tallow from the meat you have and a stick for the wick
+    tnx.register_recipe({
+        id = "nordic_building_blocks:candle",
+        type = "shaped",
+        station = "base:workbench",
+        pattern = { "S", "M" },
+        key = { S = "base:stick", M = "base:raw_meat" },
+        result = { item = "nordic_building_blocks:candle", count = 2 },
     })
 end

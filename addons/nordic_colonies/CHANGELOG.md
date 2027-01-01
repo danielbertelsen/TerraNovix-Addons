@@ -1,5 +1,9 @@
 # Endringer
 
+## 0.20.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Landsbyblokkene (17 oppskrifter) er flyttet til Nordic Villages, der blokkene hører hjemme. Rådhus: 6 planker og 3 stein.
+
 ## 0.19.1 (punkt 780)
 - Lyd: klokke når kolonien grunnlegges og vokser, klang når noe er forsket ferdig, horn ved angrep, og innbyggerne hilser med stemme.
 

@@ -1,5 +1,9 @@
 # Nordic Oil: endringer
 
+## 0.7.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Stor rigg og dieselmotor koster litt mindre, så de får plass i ni ruter.
+
 ## 0.6.0 (punkt 877)
 - **Styringsluker i veggen** på pumpejakken, riggene, raffineriet, kjemianlegget og dieselmotoren, og inntil bensinmotoren.
 - Brønnene melder dybde, om de er framme og hvorfor de venter. Motorene kan startes og stoppes, og melder effekt og turtall.

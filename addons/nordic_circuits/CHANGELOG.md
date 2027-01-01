@@ -1,5 +1,9 @@
 # Nordic Circuits: endringer
 
+## 0.10.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- PLS-strømforsyning: 3 kobber.
+
 ## 0.9.1 (punkt 877)
 - Forklaring på `power`, `voltage_b` og `rpm_b` i vinduene til lukene og PLS-en.
 

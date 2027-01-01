@@ -1,5 +1,9 @@
 # Nordic Villages: endringer
 
+## 0.9.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Landsbyblokkene har oppskriftene sine her (flyttet fra Nordic Colonies), så de kan lages uten Colonies.
+
 ## 0.8.4
 - Smeden selger Nordic Machines sin stålbarre når den er på, så den kan brukes i maskindeler.
 

@@ -74,9 +74,9 @@ DELER = [
     ("electric_motor_small", "item", 2, "motor", "Liten elektromotor", "Small electric motor", 1, 4,
      {P("coil_copper"): 2, P("magnet"): 1, P("rod_steel"): 1, P("plate_iron"): 2}),
     ("electric_motor_medium", "item", 3, "motor", "Middels elektromotor", "Medium electric motor", 1, 6,
-     {P("coil_copper"): 4, P("magnet"): 2, P("bearing"): 2, P("plate_aluminium"): 2, P("rod_steel"): 1}),
+     {P("coil_copper"): 4, P("magnet"): 2, P("bearing"): 1, P("plate_aluminium"): 1, P("rod_steel"): 1}),
     ("electric_motor_large", "item", 4, "motor", "Stor elektromotor", "Large electric motor", 1, 8,
-     {P("coil_copper"): 6, P("magnet"): 4, P("bearing"): 2, P("plate_titanium"): 3, P("gear_titanium"): 1}),
+     {P("electric_motor_medium"): 1, P("coil_copper"): 2, P("magnet"): 2, P("plate_titanium"): 3, P("gear_titanium"): 1}),
     ("capacitor", "item", 3, "electric", "Kondensator", "Capacitor", 2, 2, {P("plate_aluminium"): 1, P("wire_copper"): 2, T("plastic"): 1}),
     ("battery_cell", "item", 4, "electric", "Battericelle", "Battery cell", 2, 4,
      {T("lithium"): 2, P("plate_aluminium"): 1, P("wire_copper"): 2, T("plastic"): 1}),
@@ -87,9 +87,9 @@ DELER = [
     ("vacuum_tube", "item", 2, "electronics", "Radiorør", "Vacuum tube", 2, 2, {"base:glass": 1, P("wire_copper"): 2}),
     ("pcb_blank", "item", 3, "electronics", "Blankt kretskort", "Blank circuit board", 2, 2, {T("plastic"): 1, P("plate_copper"): 1}),
     ("transistor", "item", 3, "electronics", "Transistor", "Transistor", 4, 3, {T("quartz"): 1, P("wire_gold"): 1}),
-    ("microchip", "item", 4, "electronics", "Mikrobrikke", "Microchip", 1, 6, {P("transistor"): 8, P("wire_gold"): 2, T("quartz"): 1}),
+    ("microchip", "item", 4, "electronics", "Mikrobrikke", "Microchip", 1, 6, {P("transistor"): 6, P("wire_gold"): 2, T("quartz"): 1}),
     ("processor", "item", 4, "electronics", "Prosessor", "Processor", 1, 8,
-     {P("microchip"): 4, P("wire_gold"): 4, P("heat_sink"): 1, P("plate_titanium"): 1}),
+     {P("microchip"): 4, P("wire_gold"): 3, P("heat_sink"): 1, P("plate_titanium"): 1}),
     ("aurora_crystal", "item", 5, "electronics", "Nordlyskrystall", "Aurora crystal", 1, 10,
      {"base:diamond": 1, T("quartz"): 2, "base:gold_ingot": 1}),
     ("aurora_processor", "item", 5, "electronics", "Nordlysprosessor", "Aurora processor", 1, 12,
@@ -146,7 +146,7 @@ DELER = [
     ("coil_block_copper", "block", 2, "coil", "Spoleblokk (kobber)", "Coil block (copper)", 1, 4,
      {P("coil_copper"): 4, P("machine_frame_t1"): 1}),
     ("coil_block_gold", "block", 3, "coil", "Spoleblokk (gull)", "Coil block (gold)", 1, 6,
-     {P("coil_block_copper"): 1, P("wire_gold"): 8, P("plate_aluminium"): 1}),
+     {P("coil_block_copper"): 1, P("wire_gold"): 7, P("plate_aluminium"): 1}),
     ("coil_block_aurora", "block", 5, "coil", "Spoleblokk (nordlys)", "Coil block (aurora)", 1, 10,
      {P("coil_block_gold"): 1, P("aurora_crystal"): 1, P("plate_titanium"): 2}),
 ]
@@ -194,14 +194,21 @@ def build_blocks_items():
     write_json("items.json", {"items": items})
 
 
+# Mønstrene i rutenettet (punkt 889): del -> [mønster, nøkkel, antall]. Deler som ikke står der, legges fritt i rutene.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rutenett.json"), encoding="utf-8") as _f:
+    GRID = json.load(_f)
+
+
 def build_recipes():
     recipes = []
-    for pid, _kind, _tier, _fam, _nb, _en, count, time, ings in DELER:
-        recipes.append({
-            "id": P(pid), "type": "process", "station": "base:workbench", "time": time,
-            "ingredients": [{"item": i, "count": n} for i, n in ings.items()],
-            "result": {"item": P(pid), "count": count},
-        })
+    for pid, _kind, _tier, _fam, _nb, _en, count, _time, ings in DELER:
+        r = {"id": P(pid), "type": "shapeless", "station": "base:workbench"}
+        if pid in GRID:
+            r["type"], (r["pattern"], r["key"], count) = "shaped", GRID[pid]
+        else:
+            r["ingredients"] = [{"item": i, "count": n} for i, n in ings.items()]
+        r["result"] = {"item": P(pid), "count": count}
+        recipes.append(r)
     write_json("recipes.json", {"recipes": recipes})
 
 

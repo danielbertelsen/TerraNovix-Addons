@@ -292,7 +292,7 @@ def dump(name, value):
 
 
 def recipe(rid, count, parts):
-    return {"id": rid, "type": "process", "station": "base:workbench",
+    return {"id": rid, "type": "shapeless", "station": "base:workbench",
             "ingredients": [{"item": i, "count": n} for i, n in parts], "result": {"item": rid, "count": count}}
 
 
@@ -316,6 +316,11 @@ for iid, (nb, en, color, mark, parts, count, extra) in ITEMS.items():
 glow()
 dump("blocks.json", {"blocks": blocks})
 dump("items.json", {"items": items})
+# Rutenettet (punkt 889): tools/rutenett.json har det som skiller seg fra tabellen over (type, mønster, antall). null fjerner et felt.
+GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+for _r in recipes:
+    _r.update(GRID.get(_r["id"], {}))
+    for _k in [k for k in _r if _r[k] is None]: del _r[_k]
 dump("recipes.json", {"recipes": recipes})
 dump("categories.json", {"categories": [{"id": CAT, "icon": P + "reactor_control", "order": 77}]})
 dump("sounds.json", {"sounds": {P + "geiger": {"file": "geiger.ogg", "volume": 0.5, "pitch": [0.95, 1.08]}}})

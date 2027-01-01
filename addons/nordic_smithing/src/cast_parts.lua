@@ -26,8 +26,10 @@ for _, k in ipairs(kinds) do
         model = { id = item, texture = P .. "smithing_atlas", scale = 0.70 },
     })
     tnx.register_recipe({
-        id = item, type = "process", station = "base:workbench",
-        ingredients = { { item = "base:clay", count = 3 } }, result = { item = item },
+        -- three clay each, so every mould has its own way to lay them (the ingot mould is three in a row)
+        id = item, type = "shaped", station = "base:workbench", key = { A = "base:clay" }, result = { item = item },
+        pattern = ({ pickaxe_head = { "A A", " A " }, shovel_head = { "A", "A", "A" }, axe_head = { "AA", "A " },
+            sword_blade = { "A  ", " A ", "  A" } })[kind],
     })
     for _, metal in ipairs(known_metals) do
         if Parts.tools[metal.id] then

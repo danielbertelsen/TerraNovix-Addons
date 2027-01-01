@@ -270,6 +270,11 @@ recipes = [r for r in recipes if r.get("station") not in STATION_IDS]
 (SRC / "crops.json").write_text(json.dumps({"crops": [  # motoren lar dem vokse (docs/Dyrking.md i TerraNovix)
     {"stages": [f"{M}{c[0]}_{n}" for n in (1, 2, 3)], "seconds": c[5], "soil": "base:farmland", "rain": 1.3, "stop_seasons": ["winter"]}
     for c in CROPS]}, indent=2) + "\n", encoding="utf-8")
+# Rutenettet (punkt 889): tools/rutenett.json har det som skiller seg fra tabellen over (type, mønster, antall). null fjerner et felt.
+GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+for _r in recipes:
+    _r.update(GRID.get(_r["id"], {}))
+    for _k in [k for k in _r if _r[k] is None]: del _r[_k]
 (SRC / "recipes.json").write_text(json.dumps({"recipes": recipes}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "tags.json").write_text(json.dumps({"tags": tags}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (SRC / "categories.json").write_text(json.dumps({"categories": [{"id": M + "farming", "icon": M + "potato", "order": 77}]}, indent=2) + "\n", encoding="utf-8")

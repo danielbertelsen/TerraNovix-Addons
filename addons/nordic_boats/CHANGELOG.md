@@ -1,5 +1,9 @@
 # Nordic Boats
 
+## 0.7.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+- Robåt: 3 stokker og 4 pinner. Motor og styrecomputer koster litt mindre jern. De fire båtsettene er for store for rutenettet og står fortsatt i lista ved benken.
+
 ## 0.6.5 (punkt 780)
 - Lyd: seilet når det heises, fires og legges over, og lensepumpa.
 

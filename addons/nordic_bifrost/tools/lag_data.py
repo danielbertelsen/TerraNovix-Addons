@@ -96,6 +96,11 @@ def main():
                 "result": {"item": f"{MOD}:{i}", "count": n}} for i, (n, parts) in RECIPES.items()]
     write(SRC / "blocks.json", {"blocks": blocks})
     write(SRC / "items.json", {"items": items})
+    # Rutenettet (punkt 889): tools/rutenett.json har det som skiller seg fra tabellen over (type, mønster, antall). null fjerner et felt.
+    GRID = json.loads((Path(__file__).parent / "rutenett.json").read_text(encoding="utf-8"))
+    for _r in recipes:
+        _r.update(GRID.get(_r["id"], {}))
+        for _k in [k for k in _r if _r[k] is None]: del _r[_k]
     write(SRC / "recipes.json", {"recipes": recipes})
     write(SRC / "categories.json", {"categories": [{"id": CAT, "icon": f"{MOD}:disk_rack", "order": 78}]})
     for k, texts in TEXTS.items():

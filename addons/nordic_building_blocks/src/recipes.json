@@ -2,59 +2,63 @@
   "recipes": [
     {
       "id": "nordic_building_blocks:panel",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        }
+      "pattern": [
+        "AA ",
+        "A A"
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:panel",
-        "count": 4
+        "count": 8
       }
     },
     {
       "id": "nordic_building_blocks:floor",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        }
+      "pattern": [
+        "AAA",
+        " A "
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:floor",
-        "count": 4
+        "count": 8
       }
     },
     {
       "id": "nordic_building_blocks:post",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        }
+      "pattern": [
+        "AA ",
+        " AA"
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:post",
-        "count": 2
+        "count": 4
       }
     },
     {
       "id": "nordic_building_blocks:foundation",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:stone",
-          "count": 4
-        }
+      "pattern": [
+        "AAA",
+        "A  "
       ],
+      "key": {
+        "A": "base:stone"
+      },
       "result": {
         "item": "nordic_building_blocks:foundation",
         "count": 4
@@ -62,7 +66,7 @@
     },
     {
       "id": "nordic_building_blocks:foundation_wall",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -77,14 +81,16 @@
     },
     {
       "id": "nordic_building_blocks:roof",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 3
-        }
+      "pattern": [
+        "A ",
+        "A ",
+        " A"
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:roof",
         "count": 4
@@ -92,14 +98,16 @@
     },
     {
       "id": "nordic_building_blocks:door",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 6
-        }
+      "pattern": [
+        "AA",
+        "AA",
+        "AA"
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:door",
         "count": 1
@@ -107,18 +115,16 @@
     },
     {
       "id": "nordic_building_blocks:fence",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        },
-        {
-          "item": "base:stick",
-          "count": 2
-        }
+      "pattern": [
+        "AB",
+        "AB"
       ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:stick"
+      },
       "result": {
         "item": "nordic_building_blocks:fence",
         "count": 3
@@ -126,7 +132,7 @@
     },
     {
       "id": "nordic_building_blocks:pane",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -141,7 +147,7 @@
     },
     {
       "id": "nordic_building_blocks:smoked_pane",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -170,7 +176,7 @@
     },
     {
       "id": "nordic_building_blocks:tile_ridge",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -185,7 +191,7 @@
     },
     {
       "id": "nordic_building_blocks:tile_eave",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -200,22 +206,23 @@
     },
     {
       "id": "nordic_building_blocks:timber_bracket",
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "#base:planks",
-          "count": 2
-        }
+      "pattern": [
+        "A A",
+        "AA "
       ],
+      "key": {
+        "A": "#base:planks"
+      },
       "result": {
         "item": "nordic_building_blocks:timber_bracket",
-        "count": 2
+        "count": 4
       }
     },
     {
       "id": "nordic_building_blocks:framed_window",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -234,12 +241,12 @@
     },
     {
       "id": "nordic_building_blocks:barn_gate",
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
           "item": "base:spruce_planks",
-          "count": 12
+          "count": 9
         }
       ],
       "result": {
@@ -250,7 +257,7 @@
     {
       "id": "nordic_building_blocks:cobblestone",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -266,7 +273,7 @@
     {
       "id": "nordic_building_blocks:mossy_cobblestone",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -286,14 +293,15 @@
     {
       "id": "nordic_building_blocks:polished_stone",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:stone",
-          "count": 4
-        }
+      "pattern": [
+        "AAA",
+        " A "
       ],
+      "key": {
+        "A": "base:stone"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_stone",
         "count": 4
@@ -302,14 +310,15 @@
     {
       "id": "nordic_building_blocks:polished_granite",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:granite",
-          "count": 4
-        }
+      "pattern": [
+        "AAA",
+        "A  "
       ],
+      "key": {
+        "A": "base:granite"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_granite",
         "count": 4
@@ -318,14 +327,15 @@
     {
       "id": "nordic_building_blocks:polished_slate",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:slate",
-          "count": 4
-        }
+      "pattern": [
+        "AA",
+        "AA"
       ],
+      "key": {
+        "A": "base:slate"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_slate",
         "count": 4
@@ -334,14 +344,15 @@
     {
       "id": "nordic_building_blocks:polished_basalt",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:basalt",
-          "count": 4
-        }
+      "pattern": [
+        "AAA",
+        "A  "
       ],
+      "key": {
+        "A": "base:basalt"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_basalt",
         "count": 4
@@ -360,7 +371,7 @@
     {
       "id": "nordic_building_blocks:bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -376,7 +387,7 @@
     {
       "id": "nordic_building_blocks:mossy_stone_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -423,14 +434,15 @@
     {
       "id": "nordic_building_blocks:granite_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:granite",
-          "count": 4
-        }
+      "pattern": [
+        "AA",
+        "AA"
       ],
+      "key": {
+        "A": "base:granite"
+      },
       "result": {
         "item": "nordic_building_blocks:granite_bricks",
         "count": 4
@@ -439,14 +451,15 @@
     {
       "id": "nordic_building_blocks:basalt_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:basalt",
-          "count": 4
-        }
+      "pattern": [
+        "AA",
+        "AA"
       ],
+      "key": {
+        "A": "base:basalt"
+      },
       "result": {
         "item": "nordic_building_blocks:basalt_bricks",
         "count": 4
@@ -465,7 +478,7 @@
     {
       "id": "nordic_building_blocks:cut_sandstone",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -498,14 +511,15 @@
     {
       "id": "nordic_building_blocks:slate_tiles",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
-      "ingredients": [
-        {
-          "item": "base:slate",
-          "count": 4
-        }
+      "pattern": [
+        "AAA",
+        "A  "
       ],
+      "key": {
+        "A": "base:slate"
+      },
       "result": {
         "item": "nordic_building_blocks:slate_tiles",
         "count": 4
@@ -855,7 +869,7 @@
     {
       "id": "nordic_building_blocks:wool_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -871,7 +885,7 @@
     {
       "id": "nordic_building_blocks:carpet_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -887,7 +901,7 @@
     {
       "id": "nordic_building_blocks:glass_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -903,7 +917,7 @@
     {
       "id": "nordic_building_blocks:pane_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -929,7 +943,7 @@
     {
       "id": "nordic_building_blocks:concrete_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1040,7 +1054,7 @@
     {
       "id": "nordic_building_blocks:hay_bale_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1166,18 +1180,17 @@
     {
       "id": "nordic_building_blocks:cut_polished_stone",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:stone",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "base:stone"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_stone",
         "count": 1
@@ -1186,38 +1199,36 @@
     {
       "id": "nordic_building_blocks:cut_polished_granite",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:granite",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "base:granite"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_granite",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_building_blocks:cut_polished_slate",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:slate",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "base:slate"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_slate",
         "count": 1
@@ -1226,38 +1237,36 @@
     {
       "id": "nordic_building_blocks:cut_polished_basalt",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:basalt",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "base:basalt"
+      },
       "result": {
         "item": "nordic_building_blocks:polished_basalt",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_building_blocks:cut_granite_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:granite",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "base:granite"
+      },
       "result": {
         "item": "nordic_building_blocks:granite_bricks",
         "count": 1
@@ -1266,18 +1275,17 @@
     {
       "id": "nordic_building_blocks:cut_basalt_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:basalt",
-          "count": 1
-        }
+      "pattern": [
+        "A"
       ],
+      "key": {
+        "A": "base:basalt"
+      },
       "result": {
         "item": "nordic_building_blocks:basalt_bricks",
         "count": 1
@@ -1286,12 +1294,11 @@
     {
       "id": "nordic_building_blocks:cut_cut_sandstone",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
       "ingredients": [
         {
           "item": "base:sandstone",
@@ -1306,61 +1313,40 @@
     {
       "id": "nordic_building_blocks:cut_slate_tiles",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:slate",
-          "count": 1
-        }
+      "pattern": [
+        "AA"
       ],
+      "key": {
+        "A": "base:slate"
+      },
       "result": {
         "item": "nordic_building_blocks:slate_tiles",
-        "count": 1
-      }
-    },
-    {
-      "id": "nordic_building_blocks:cut_bricks",
-      "_gen": 1,
-      "type": "process",
-      "station": "base:workbench",
-      "needs": [
-        "stonecutting"
-      ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:stone",
-          "count": 1
-        }
-      ],
-      "result": {
-        "item": "nordic_building_blocks:bricks",
-        "count": 1
+        "count": 2
       }
     },
     {
       "id": "nordic_building_blocks:cut_stone_bricks",
       "_gen": 1,
-      "type": "process",
+      "type": "shaped",
       "station": "base:workbench",
       "needs": [
         "stonecutting"
       ],
-      "time": 1,
-      "ingredients": [
-        {
-          "item": "base:stone",
-          "count": 1
-        }
+      "pattern": [
+        "A",
+        "A"
       ],
+      "key": {
+        "A": "base:stone"
+      },
       "result": {
         "item": "base:stone_bricks",
-        "count": 1
+        "count": 2
       }
     },
     {
@@ -1403,7 +1389,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_red",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1419,7 +1405,7 @@
     {
       "id": "nordic_building_blocks:banner_red_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1472,7 +1458,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_orange",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1488,7 +1474,7 @@
     {
       "id": "nordic_building_blocks:banner_orange_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1541,7 +1527,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_yellow",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1557,7 +1543,7 @@
     {
       "id": "nordic_building_blocks:banner_yellow_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1610,7 +1596,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_lime",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1626,7 +1612,7 @@
     {
       "id": "nordic_building_blocks:banner_lime_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1679,7 +1665,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_green",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1695,7 +1681,7 @@
     {
       "id": "nordic_building_blocks:banner_green_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1748,7 +1734,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_cyan",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1764,7 +1750,7 @@
     {
       "id": "nordic_building_blocks:banner_cyan_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1817,7 +1803,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_light_blue",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1833,7 +1819,7 @@
     {
       "id": "nordic_building_blocks:banner_light_blue_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1886,7 +1872,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_blue",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1902,7 +1888,7 @@
     {
       "id": "nordic_building_blocks:banner_blue_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1955,7 +1941,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_purple",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -1971,7 +1957,7 @@
     {
       "id": "nordic_building_blocks:banner_purple_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2024,7 +2010,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_magenta",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2040,7 +2026,7 @@
     {
       "id": "nordic_building_blocks:banner_magenta_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2093,7 +2079,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_pink",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2109,7 +2095,7 @@
     {
       "id": "nordic_building_blocks:banner_pink_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2162,7 +2148,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_brown",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2178,7 +2164,7 @@
     {
       "id": "nordic_building_blocks:banner_brown_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2231,7 +2217,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_black",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2247,7 +2233,7 @@
     {
       "id": "nordic_building_blocks:banner_black_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2300,7 +2286,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_gray",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2316,7 +2302,7 @@
     {
       "id": "nordic_building_blocks:banner_gray_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2369,7 +2355,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_light_gray",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2385,7 +2371,7 @@
     {
       "id": "nordic_building_blocks:banner_light_gray_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2438,7 +2424,7 @@
     {
       "id": "nordic_building_blocks:wall_banner_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2454,7 +2440,7 @@
     {
       "id": "nordic_building_blocks:banner_white_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2507,7 +2493,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_red",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2527,7 +2513,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_orange",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2547,7 +2533,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_yellow",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2567,7 +2553,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_lime",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2587,7 +2573,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_green",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2607,7 +2593,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_cyan",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2627,7 +2613,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_light_blue",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2647,7 +2633,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_blue",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2667,7 +2653,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_purple",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2687,7 +2673,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_magenta",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2707,7 +2693,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_pink",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2727,7 +2713,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_brown",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2747,7 +2733,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_black",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2767,7 +2753,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_gray",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2787,7 +2773,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_light_gray",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2807,7 +2793,7 @@
     {
       "id": "nordic_building_blocks:lamp_glass_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2846,7 +2832,7 @@
     {
       "id": "nordic_building_blocks:light_panel_white",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {
@@ -2862,7 +2848,7 @@
     {
       "id": "nordic_building_blocks:light_panel_warm_back",
       "_gen": 1,
-      "type": "process",
+      "type": "shapeless",
       "station": "base:workbench",
       "ingredients": [
         {

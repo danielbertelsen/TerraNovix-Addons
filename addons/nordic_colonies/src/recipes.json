@@ -1,92 +1,213 @@
 {
   "recipes": [
-    { "id": "nordic_colonies:townhall", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 8 }, { "item": "base:stone", "count": 4 } ],
-      "result": { "item": "nordic_colonies:townhall" } },
-    { "id": "nordic_colonies:site", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 2 }, { "item": "base:stick", "count": 2 } ],
-      "result": { "item": "nordic_colonies:site", "count": 2 } },
-    { "id": "nordic_colonies:wool_coat", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#nordic_building_blocks:wool", "count": 4 } ],
-      "result": { "item": "nordic_colonies:wool_coat" } },
-    { "id": "nordic_colonies:rain_cape", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#nordic_building_blocks:wool", "count": 3 }, { "item": "base:coal", "count": 1 } ],
-      "result": { "item": "nordic_colonies:rain_cape" } },
-    { "id": "nordic_colonies:window", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:glass", "count": 2 }, { "item": "base:stick", "count": 2 } ],
-      "result": { "item": "nordic_villages:window", "count": 2 } },
-    { "id": "nordic_colonies:grass", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:dirt", "count": 4 }, { "item": "base:wheat_seeds", "count": 1 } ],
-      "result": { "item": "base:grass", "count": 4 } },
-    { "id": "nordic_colonies:farmland", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:dirt", "count": 1 } ],
-      "result": { "item": "base:farmland", "count": 1 } },
-    { "id": "nordic_colonies:turf", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:dirt", "count": 2 } ],
-      "result": { "item": "nordic_villages:turf", "count": 2 } },
-    { "id": "nordic_colonies:turf_stair", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_villages:turf", "count": 3 } ],
-      "result": { "item": "nordic_villages:turf_stair", "count": 4 } },
-    { "id": "nordic_colonies:turf_slab", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_villages:turf", "count": 3 } ],
-      "result": { "item": "nordic_villages:turf_slab", "count": 6 } },
-    { "id": "nordic_colonies:red_boards", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 4 }, { "item": "base:berries", "count": 1 } ],
-      "result": { "item": "nordic_villages:red_boards", "count": 4 } },
-    { "id": "nordic_colonies:ochre_boards", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 4 }, { "item": "base:clay", "count": 1 } ],
-      "result": { "item": "nordic_villages:ochre_boards", "count": 4 } },
-    { "id": "nordic_colonies:tarred_planks", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 8 }, { "item": "base:coal", "count": 1 } ],
-      "result": { "item": "nordic_villages:tarred_planks", "count": 8 } },
-    { "id": "nordic_colonies:lantern", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:torch", "count": 1 }, { "item": "base:iron_ingot", "count": 1 } ],
-      "result": { "item": "nordic_villages:lantern", "count": 2 } },
-    { "id": "nordic_colonies:hanging_lantern", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_villages:lantern", "count": 1 }, { "item": "base:stick", "count": 1 } ],
-      "result": { "item": "nordic_villages:hanging_lantern", "count": 1 } },
-    { "id": "nordic_colonies:barrel", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 4 } ],
-      "result": { "item": "nordic_villages:barrel", "count": 1 } },
-    { "id": "nordic_colonies:table", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 2 }, { "item": "base:stick", "count": 2 } ],
-      "result": { "item": "nordic_villages:table", "count": 1 } },
-    { "id": "nordic_colonies:stool", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 1 }, { "item": "base:stick", "count": 2 } ],
-      "result": { "item": "nordic_villages:stool", "count": 2 } },
-    { "id": "nordic_colonies:shelf", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 3 } ],
-      "result": { "item": "nordic_villages:shelf", "count": 1 } },
-    { "id": "nordic_colonies:planter", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 2 }, { "item": "base:dirt", "count": 1 } ],
-      "result": { "item": "nordic_villages:planter", "count": 1 } },
-    { "id": "nordic_colonies:fence", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 2 }, { "item": "base:stick", "count": 2 } ],
-      "result": { "item": "nordic_villages:fence", "count": 3 } },
-    { "id": "nordic_colonies:post", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#base:planks", "count": 1 } ],
-      "result": { "item": "nordic_villages:post", "count": 2 } },
-    { "id": "nordic_colonies:grain_sack", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:wheat", "count": 4 } ],
-      "result": { "item": "nordic_villages:grain_sack", "count": 1 } },
-    { "id": "nordic_colonies:slate_tiles_stair", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_building_blocks:slate_tiles", "count": 3 } ],
-      "result": { "item": "nordic_building_blocks:slate_tiles_stair", "count": 4 } },
-    { "id": "nordic_colonies:cobblestone_slab", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_building_blocks:cobblestone", "count": 3 } ],
-      "result": { "item": "nordic_building_blocks:cobblestone_slab", "count": 6 } },
-    { "id": "nordic_colonies:slate_tiles_slab", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_building_blocks:slate_tiles", "count": 3 } ],
-      "result": { "item": "nordic_building_blocks:slate_tiles_slab", "count": 6 } },
-    { "id": "nordic_colonies:candle", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "base:raw_meat", "count": 1 }, { "item": "base:stick", "count": 1 } ],
-      "result": { "item": "nordic_building_blocks:candle", "count": 2 } },
-    { "id": "nordic_colonies:wool_red", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "#nordic_building_blocks:wool", "count": 4 }, { "item": "base:berries", "count": 1 } ],
-      "result": { "item": "nordic_building_blocks:wool_red", "count": 4 } },
-    { "id": "nordic_colonies:carpet_red", "type": "process", "station": "base:workbench",
-      "ingredients": [ { "item": "nordic_building_blocks:wool_red", "count": 2 } ],
-      "result": { "item": "nordic_building_blocks:carpet_red", "count": 3 } },
-    { "id": "nordic_colonies:cook_fish", "type": "smelting", "input": "nordic_colonies:raw_fish", "time": 8, "result": { "item": "nordic_colonies:cooked_fish" } }
+    {
+      "id": "nordic_colonies:townhall",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 6
+        },
+        {
+          "item": "base:stone",
+          "count": 3
+        }
+      ],
+      "result": {
+        "item": "nordic_colonies:townhall"
+      }
+    },
+    {
+      "id": "nordic_colonies:site",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "A B",
+        "B A"
+      ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:stick"
+      },
+      "result": {
+        "item": "nordic_colonies:site",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_colonies:wool_coat",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#nordic_building_blocks:wool",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_colonies:wool_coat"
+      }
+    },
+    {
+      "id": "nordic_colonies:rain_cape",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#nordic_building_blocks:wool",
+          "count": 3
+        },
+        {
+          "item": "base:coal",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_colonies:rain_cape"
+      }
+    },
+    {
+      "id": "nordic_colonies:grass",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:dirt",
+          "count": 4
+        },
+        {
+          "item": "base:wheat_seeds",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "base:grass",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_colonies:farmland",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:dirt",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "base:farmland",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_colonies:slate_tiles_stair",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "A ",
+        "AA"
+      ],
+      "key": {
+        "A": "nordic_building_blocks:slate_tiles"
+      },
+      "result": {
+        "item": "nordic_building_blocks:slate_tiles_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_colonies:cobblestone_slab",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AAA"
+      ],
+      "key": {
+        "A": "nordic_building_blocks:cobblestone"
+      },
+      "result": {
+        "item": "nordic_building_blocks:cobblestone_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_colonies:slate_tiles_slab",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AAA"
+      ],
+      "key": {
+        "A": "nordic_building_blocks:slate_tiles"
+      },
+      "result": {
+        "item": "nordic_building_blocks:slate_tiles_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_colonies:candle",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:raw_meat",
+          "count": 1
+        },
+        {
+          "item": "base:stick",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:candle",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_colonies:wool_red",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#nordic_building_blocks:wool",
+          "count": 4
+        },
+        {
+          "item": "base:berries",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:wool_red",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_colonies:carpet_red",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_building_blocks:wool_red",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_building_blocks:carpet_red",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_colonies:cook_fish",
+      "type": "smelting",
+      "input": "nordic_colonies:raw_fish",
+      "time": 8,
+      "result": {
+        "item": "nordic_colonies:cooked_fish"
+      }
+    }
   ]
 }

@@ -1,0 +1,298 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_villages:window",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:glass",
+          "count": 2
+        },
+        {
+          "item": "base:stick",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:window",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_villages:turf",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:dirt",
+          "count": 2
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:turf",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_villages:turf_stair",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "A ",
+        "AA"
+      ],
+      "key": {
+        "A": "nordic_villages:turf"
+      },
+      "result": {
+        "item": "nordic_villages:turf_stair",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_villages:turf_slab",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AAA"
+      ],
+      "key": {
+        "A": "nordic_villages:turf"
+      },
+      "result": {
+        "item": "nordic_villages:turf_slab",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_villages:red_boards",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 4
+        },
+        {
+          "item": "base:berries",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:red_boards",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_villages:ochre_boards",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 4
+        },
+        {
+          "item": "base:clay",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:ochre_boards",
+        "count": 4
+      }
+    },
+    {
+      "id": "nordic_villages:tarred_planks",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 8
+        },
+        {
+          "item": "base:coal",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:tarred_planks",
+        "count": 8
+      }
+    },
+    {
+      "id": "nordic_villages:lantern",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:torch",
+          "count": 1
+        },
+        {
+          "item": "base:iron_ingot",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:lantern",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_villages:hanging_lantern",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_villages:lantern",
+          "count": 1
+        },
+        {
+          "item": "base:stick",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:hanging_lantern",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_villages:barrel",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "A  ",
+        "AAA"
+      ],
+      "key": {
+        "A": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_villages:barrel",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_villages:table",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AA",
+        "BB"
+      ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:stick"
+      },
+      "result": {
+        "item": "nordic_villages:table",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_villages:stool",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        " A ",
+        "B B"
+      ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:stick"
+      },
+      "result": {
+        "item": "nordic_villages:stool",
+        "count": 2
+      }
+    },
+    {
+      "id": "nordic_villages:shelf",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "A ",
+        " A",
+        " A"
+      ],
+      "key": {
+        "A": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_villages:shelf",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_villages:planter",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "#base:planks",
+          "count": 2
+        },
+        {
+          "item": "base:dirt",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:planter",
+        "count": 1
+      }
+    },
+    {
+      "id": "nordic_villages:fence",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        "AB",
+        "BA"
+      ],
+      "key": {
+        "A": "#base:planks",
+        "B": "base:stick"
+      },
+      "result": {
+        "item": "nordic_villages:fence",
+        "count": 3
+      }
+    },
+    {
+      "id": "nordic_villages:post",
+      "type": "shaped",
+      "station": "base:workbench",
+      "pattern": [
+        " A ",
+        "A A"
+      ],
+      "key": {
+        "A": "#base:planks"
+      },
+      "result": {
+        "item": "nordic_villages:post",
+        "count": 6
+      }
+    },
+    {
+      "id": "nordic_villages:grain_sack",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "base:wheat",
+          "count": 4
+        }
+      ],
+      "result": {
+        "item": "nordic_villages:grain_sack",
+        "count": 1
+      }
+    }
+  ]
+}

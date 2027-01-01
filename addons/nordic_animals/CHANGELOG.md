@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.12.0 (punkt 880 og 889)
+- **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
+
 ## 0.11.1 (punkt 832)
 - **Salen synes:** rein, hjort og elg får sal med dekken, sete og stigbøyler på ryggen når du legger den på. En unge har ikke sal før den er voksen.
 - **Bjørnen i hi har lukkede øyne** som synes (før lå de skjult inni hodet).

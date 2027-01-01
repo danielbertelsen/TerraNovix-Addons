@@ -4,6 +4,21 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.282 (2026-12-31, Forurensing med ferdige følger (punkt 864))
+- **Kjernen har røyk (`tnx:smoke`) og sur gass (`tnx:sour_gas`) selv**, med følger for planter, dyr, vann og spilleren: varsel i fire trinn, lunger som slites (`tnx:lungs`), hoste, og surt vann som svir.
+- **To verdensinnstillinger:** hvor sterkt det virker (`pollution`: av, mild, vanlig, streng) og hvor lenge det varer (`pollution_time`).
+- **Egne slag med egne følger:** `toxic`, `acid`, `radiation` og `effect` i `register_pollutant`.
+- **`pollution` i maskinoppskrifter:** enheter per runde. Hver addon sier hva dens egne maskiner slipper ut. Den vanlige ovnen gir litt røyk.
+- **Piper og filtre:** `pollution.set_block` virker også på maskinene og på `pollution.emit` uten `height`, og hendelsen `pollution_sources` sier hvert 10. sekund hva som slapp ut og hva filteret tok.
+- `pollution.at` har fått `level` og `bad_water`, og klær (`tnx:clothing`) feltet `air` for masker.
+- **Brudd:** addonene kan ha seks egne slag til sammen, ikke åtte. `pollution.emit` uten `height` følger filteret og pipa på blokka.
+- Test: `native/bench/pollution_life_test.cpp`.
+- Egenskaper: `pollution_kinds`.
+
+## 1.281 (2026-12-31, Arbeidstempo for NPC-er (punkt 872))
+- **`npcs.set_pace(id, factor)`**: hvor fort en NPC går, bygger og graver, fra 0,5 til 2 (1 er vanlig). Lagres med NPC-en.
+- Egenskaper: `npc_pace`.
+
 ## 1.280 (2026-12-31, Styringsluker i maskiner og multiblokker (punkt 877))
 - **`"#merkelapp"` i `register_multiblock`** (`key`, `walls`, `corners`, `inside`) godtar alle blokkene i merkelappen. `#tnx:control_hatch` er styringslukene, så en maskinaddon tar imot dem uten å kreve addonen som har dem. En `formed_model` skjuler dem ikke.
 - **En programmerbar blokk som også er en `port`** ser maskinen den står ved fra sitt eget program. Med `ports = {}` er den ikke på noen buss.

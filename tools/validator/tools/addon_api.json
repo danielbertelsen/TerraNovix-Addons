@@ -3947,6 +3947,7 @@
   "ui_dock",
   "ui_dock_fit",
   "ui_fill_recipe",
+  "ui_list_grid",
   "ui_nodes",
   "ui_recipe",
   "ui_recipe_free",

@@ -62,10 +62,9 @@ static void learn(Env &e, int x, std::initializer_list<const char *> items) {
 }
 static void ask(Env &e, const char *item, const char *amount) { // up to the plan
 	click(e, TERMINAL, CRAFT_T, 10, 0);
-	change(e, "page", ModValue::string("craft"));
+	CHECK_MSG(!row("order", item).empty(), std::string("kan lages: ") + item);
+	press(e, "order", row("order", item));
 	change(e, "amount", ModValue::string(amount));
-	CHECK_MSG(!row("craft", item).empty(), std::string("kan lages: ") + item);
-	press(e, "craft", row("craft", item));
 }
 static int everywhere(Env &e, const char *item) { // crate, benches, terminal
 	int n = 0;
@@ -73,8 +72,18 @@ static int everywhere(Env &e, const char *item) { // crate, benches, terminal
 	for (const auto &p : at) n += std::stoi(held(e, p[0], p[1], 0, item));
 	return n;
 }
-static int jobs() { return part("job") ? int(part("job")->find("rows")->items().size()) : 0; }
-static bool can_start() { return part("craft_start") && part("craft_start")->get_bool("enabled", true); }
+static std::vector<std::string> job_rows() {
+	std::vector<std::string> ids;
+	for (const ModValue &r : part("busy") ? part("busy")->find("rows")->items() : std::vector<ModValue>())
+		if (r.get_string("note").find(".job_") != std::string::npos) ids.push_back(r.get_string("id"));
+	return ids;
+}
+static int jobs() { return int(job_rows().size()); }
+static bool can_start() { // what the window says about the plan
+	for (const ModValue &w : ui.find("widgets")->items())
+		if (w.get_string("text").find("plan_ok") != std::string::npos) return true;
+	return false;
+}
 
 static void test_crafting() {
 	std::printf("autocrafting: benkene lærer, planen har alle mellomleddene, varene reiser fra benk til benk, mangler, stopp, brytes, hold fylt\n");
@@ -94,12 +103,15 @@ static void test_crafting() {
 	for (const ModValue &r : plan ? plan->find("rows")->items() : std::vector<ModValue>())
 		if (r.get_string("note").find("missing") != std::string::npos && r.get_string("item") == IRON) missing += int(r.get_int("count"));
 	CHECK_MSG(missing == 20, "mangler " + S(missing) + " barrer");
-	CHECK(jobs() == 0);
+	press(e, "go");
+	CHECK_MSG(part("go") != nullptr, "vinduet står, for noe mangler");
+	e.run(5);
+	HAS(0, 10, 0, IRON, 10); // and nothing has been ordered
 
 	// Two picks: a log becomes planks, planks sticks, and they go on to the other bench by themselves.
 	change(e, "amount", ModValue::string("2"));
 	CHECK_MSG(can_start(), "alt er på plass");
-	press(e, "craft_start");
+	press(e, "go");
 	CHECK_MSG(jobs() == 1, "jobben står i lista");
 	std::map<std::string, int> flew; // "from x > to x item" -> how many, as the players see them
 	int steps = 0;
@@ -125,11 +137,22 @@ static void test_crafting() {
 	HAS(0, 10, 0, PLANKS, 2); // left over: back to the crate
 	CHECK(everywhere(e, STICK) == 0);
 
+	// Some are there and the rest is made: five planks are the two in the crate and a log that gives four.
+	ask(e, PLANKS, "5");
+	CHECK_MSG(can_start() && !row("order", PLANKS).size(), "to fra lageret, tre lages");
+	press(e, "go");
+	e.run(80);
+	HAS(CRAFT_T, 10, 0, PLANKS, 5);
+	HAS(0, 10, 0, LOG, 3);
+	HAS(0, 10, 0, PLANKS, 1);
+	e.cmd("x_insert", { "0", "10", "0", LOG, "1" }, "insert");
+	e.cmd("x_insert", { "0", "10", "0", PLANKS, "1" }, "insert");
+
 	// Stopped in the middle: what was fetched goes back.
 	ask(e, PICK, "1");
-	press(e, "craft_start");
+	press(e, "go");
 	e.run(3);
-	press(e, "job", row("job", PICK));
+	press(e, "busy", job_rows().at(0));
 	CHECK(jobs() == 0);
 	e.run(80);
 	HAS(0, 10, 0, IRON, 4);
@@ -139,7 +162,7 @@ static void test_crafting() {
 
 	// The pipe is broken while it works and put back: the job goes on.
 	ask(e, PICK, "1");
-	press(e, "craft_start");
+	press(e, "go");
 	e.run(2);
 	e.w.place(e.mm, 3, 10, 0, "base:air");
 	e.run(20);
@@ -156,7 +179,7 @@ static void test_crafting() {
 	given.clear(), dropped.clear();
 	const int iron = iron_of();
 	ask(e, PICK, "4");
-	press(e, "craft_start");
+	press(e, "go");
 	e.run(3);
 	given.clear();
 	CHECK(breaks(e, BENCH, 4, 11, 0));
@@ -165,8 +188,7 @@ static void test_crafting() {
 	e.run(60);
 	CHECK_MSG(iron_of() == iron, "jern: " + S(iron_of()) + " av " + S(iron) + ", på bakken " + S(dropped[IRON]));
 	click(e, TERMINAL, CRAFT_T, 10, 0);
-	change(e, "page", ModValue::string("craft"));
-	CHECK_MSG(jobs() == 0 && row("craft", PICK).empty() && !row("craft", STICK).empty(), "jobben er over, og ingen kan lage hakker");
+	CHECK_MSG(jobs() == 0 && row("order", PICK).empty() && !row("order", STICK).empty(), "jobben er over, og ingen kan lage hakker");
 	no_errors(e, "autocrafting");
 }
 
@@ -185,8 +207,8 @@ static void test_crafting_keep() {
 	e.cmd("x_insert", { "0", "10", "0", ORE, "20" }, "insert");
 	click(e, TERMINAL, CRAFT_T, 10, 0);
 	change(e, "page", ModValue::string("keep"));
-	change(e, "amount", ModValue::string("4"));
 	press(e, "keep", row("keep", PICK));
+	choose(e, "4");
 	e.run(200);
 	HAS(CRAFT_T, 10, 0, PICK, 4);
 	HAS(0, 10, 0, ORE, 8);
@@ -198,9 +220,7 @@ static void test_crafting_keep() {
 	// What it costs: twelve jobs at once, on three benches.
 	e.cmd("x_insert", { "0", "10", "0", LOG, "300" }, "insert");
 	click(e, TERMINAL, CRAFT_T, 10, 0);
-	change(e, "page", ModValue::string("craft"));
-	change(e, "amount", ModValue::string("64"));
-	for (int i = 0; i < 12; i++) press(e, "craft", row("craft", STICK)), press(e, "craft_start");
+	for (int i = 0; i < 12; i++) press(e, "order", row("order", STICK)), choose(e, "64");
 	CHECK_MSG(jobs() == 12, S(jobs()));
 	answer(e, "lukk", [] { ModValue a = ModValue::map(); a.set("closed", ModValue::boolean(true)); return a; }());
 	const auto t0 = std::chrono::steady_clock::now();

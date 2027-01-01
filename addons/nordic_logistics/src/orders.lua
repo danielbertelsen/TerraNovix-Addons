@@ -65,6 +65,17 @@ function M.order(t, entry, amount, name)
     return n
 end
 
+-- The same for an entry that lies in more storages than one order can visit.
+function M.order_all(t, entry, amount)
+    local left, why = amount, nil
+    for i = 1, #entry.from, M.MAX_STOPS do
+        if left <= 0 then break end
+        local n, reason = M.order(t, { key = entry.key, from = { table.unpack(entry.from, i, i + M.MAX_STOPS - 1) } }, left)
+        left, why = left - n, reason
+    end
+    return amount - left, why
+end
+
 -- The things to keep stocked: { { item, count } }.
 function M.keep(t)
     local c, list = tnx.components.get_block(t.x, t.y, t.z, M.KEEP) or {}, {}

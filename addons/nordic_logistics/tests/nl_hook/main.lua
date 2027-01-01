@@ -4,7 +4,7 @@ local THINGS = { "base:iron_ingot", "base:coal", "base:gold_ingot", "base:diamon
   "nordic_machines:gear_iron", "nordic_machines:plate_iron", "nordic_machines:wire_copper", "base:glass", "base:grass", "base:apple", "base:leather", "base:copper_ingot" }
 -- The line that makes picks (_craft_line in nl_shoot.gd): what each bench learns, in the order they are set down.
 local LEARN = { { "base:iron_ingot", "base:oak_planks" }, { "base:stick" }, { "base:iron_pickaxe" } }
-local benches, terminal, taught = {}, nil, false
+local benches, terminal, taught, full = {}, nil, false, {}
 local function teach()
   for i, b in ipairs(benches) do
     local v = {}
@@ -32,7 +32,8 @@ local todo, n, ends, store, filled = {}, 0, {}, nil, 0
 tnx.on("block_changed", function(e)
   if e.new == "base:gravel" then tnx.players.teleport(tnx.players.list()[1].id, e.x + 0.5, e.y + 1.05, e.z + 0.5) end
   if e.new == L .. "crafting_bench" then benches[#benches + 1] = { e.x, e.y, e.z } end
-  if KINDS[e.new] then todo[#todo + 1] = { e.x, e.y, e.z, KINDS[e.new] } end
+  if taught and e.new == L .. "drawer_4" then full[#full + 1] = { e.x, e.y, e.z }
+  elseif KINDS[e.new] then todo[#todo + 1] = { e.x, e.y, e.z, KINDS[e.new] } end
   if e.new == L .. "storage_controller" then store = { e.x, e.y, e.z } end
   if e.new == L .. "crate" then ends.from = { e.x, e.y, e.z } end
   if e.new == L .. "order_terminal" then
@@ -52,6 +53,19 @@ tnx.on("timer", function(e)
   end
   todo = {}
   if terminal and #benches == 3 and not taught then taught = true teach() end
+  if #full > 0 then
+    local list = {}
+    for _, it in ipairs(tnx.items.list()) do
+      if not it.id:find("missing") and #it.id % 4 == 0 then list[#list + 1] = it.id end
+    end
+    for i, d in ipairs(full) do
+      for k = 1, 4 do
+        local at = (i - 1) * 4 + k
+        tnx.transport.insert(d[1], d[2], d[3], list[at * (#list // 100)] or list[at], at * at * 7 % 460 + 1)
+      end
+    end
+    full = {}
+  end
   if store and (filled or 0) < 20 then -- the big storage: only a whole one takes them
     filled = (filled or 0) + 1
     for i, id in ipairs(THINGS) do

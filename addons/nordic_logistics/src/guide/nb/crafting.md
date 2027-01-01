@@ -9,7 +9,7 @@ Bestill en ferdig ting, så lages den for deg. Alt reiser synlig gjennom rørene
 1. Legg **vakuumrør** mellom lageret, noen **håndverksbenker** og en **bestillingsterminal**.
 2. Trykk {key:place} på en benk og klikk på oppskriftene den skal lære. Den kan ni. Holder du en vare når du åpner benken, viser den oppskriftene for den varen først.
 3. Lær bort mellomleddene også. En jernhakke trenger pinner, og pinner trenger planker. De kan ligge på samme benk eller hver sin.
-4. Åpne terminalen, gå til **Lag** og klikk på det du vil ha. Du ser hva som hentes, hva som lages på veien og hva som mangler. Trykk **Lag**.
+4. Åpne terminalen. Varer med **grønt hjørne** kan lages. Klikk på en, velg hvor mange, og se hva som hentes, hva som lages på veien og hva som mangler. Trykk **Bestill**. Ligger noen av dem på lager, hentes de først, og bare resten lages.
 
 Flere benker gjør det raskere, for hver benk lager én ting om gangen. Klikk på en jobb i lista for å stoppe den. Da går tingene tilbake til lageret.
 {recipe nordic_logistics:crafting_bench}

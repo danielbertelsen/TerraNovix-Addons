@@ -9,7 +9,7 @@ Order a finished thing and it is made for you. Everything travels through the pi
 1. Lay **vacuum pipes** between the storage, some **crafting benches** and an **order terminal**.
 2. Press {key:place} on a bench and click the recipes it should learn. It can know nine. If you hold an item when you open the bench, the recipes for that item come first.
 3. Teach it the steps on the way too. An iron pickaxe needs sticks, and sticks need planks. They can be on the same bench or on different ones.
-4. Open the terminal, go to **Craft** and click what you want. You see what is fetched, what is made on the way and what is missing. Press **Make**.
+4. Open the terminal. Items with a **green corner** can be made. Click one, choose how many, and see what is fetched, what is made on the way and what is missing. Press **Order**. If some of them are in the storage, those are fetched first and only the rest is made.
 
 More benches make it faster, because each bench makes one thing at a time. Click a job in the list to stop it. The things then go back to the storage.
 {recipe nordic_logistics:crafting_bench}

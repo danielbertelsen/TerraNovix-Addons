@@ -148,11 +148,13 @@ func _craft_line(at: Vector3i) -> void:
 
 ## The page "Craft" of the terminal, as a player sees it: the plan for ten picks, and then the job.
 func _window(at: Vector3i) -> void:
+	for x in 12: # nl_hook fills them with all kinds of things
+		for y in 2:
+			_put(at + Vector3i(x - 12, y + 1, 0), P + "drawer_4")
 	_put(at + Vector3i(0, -2, 3), "base:gravel") # nl_hook moves the player here
 	await _until(func() -> bool: return main.player.body.pos.distance_to(Vector3(at)) < 5.0, 10.0)
 	await _until(func() -> bool: return false, 1.0)
-	for n in root.find_children("*", "CanvasLayer", true, false):
-		n.visible = true
+	load("res://ui/addon_window.gd").current.visible = true
 	main.player.block_used.emit(P + "order_terminal", at, "", 0)
 	var win = load("res://ui/addon_window.gd").current
 	if not await _until(func() -> bool: return win._windows.has(P + "order_terminal"), 10.0):
@@ -160,21 +162,22 @@ func _window(at: Vector3i) -> void:
 	var id := P + "order_terminal"
 	var ui = load("res://scripts/mod_ui.gd")
 	root.disable_3d = false
-	ui.answer(1, { "window": id, "changed": "page", "values": { "page": "craft" } })
-	await _until(func() -> bool: return false, 1.5)
-	ui.answer(1, { "window": id, "changed": "amount", "values": { "amount": "10" } })
-	await _until(func() -> bool: return false, 1.5)
-	_screen("lag_liste")
+	var small := P + "order_amount"
+	await _until(func() -> bool: return false, 2.0)
+	_screen("varer")
 	for w in win._windows[id]["def"]["widgets"]:
-		if w["id"] == "craft":
+		if w["id"] == "order":
 			for r in w["rows"]:
 				if r["item"] == "base:iron_pickaxe":
-					ui.answer(1, { "window": id, "button": "craft", "row": r["id"], "values": {} })
+					ui.answer(1, { "window": id, "button": "order", "row": r["id"], "values": {} })
+	await _until(func() -> bool: return win._windows.has(small), 10.0)
+	for n in ["10", "9000"]: # enough, and too many
+		ui.answer(1, { "window": small, "changed": "amount", "values": { "amount": n } })
+		await _until(func() -> bool: return false, 2.0)
+		_screen("antall_" + n)
+	ui.answer(1, { "window": small, "button": "go", "values": { "amount": "10" } })
 	await _until(func() -> bool: return false, 2.0)
-	_screen("lag_plan")
-	ui.answer(1, { "window": id, "button": "craft_start", "values": {} })
-	await _until(func() -> bool: return false, 2.0)
-	_screen("lag_jobb")
+	_screen("bestilt")
 	root.disable_3d = true
 
 

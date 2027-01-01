@@ -15,7 +15,7 @@ A **sorter** lets only one item through. Press {key:place} on it with the item i
 {recipe nordic_logistics:crate}
 
 ## Ordering items
-Put an **order terminal** next to the pipe and press {key:place}. It shows everything in the storage crates of the network. Click an item and it comes. If a chest stands next to the terminal, the items go there.
+Put an **order terminal** next to the pipe and press {key:place}. It shows everything in the storages of the network, in one grid with a search field. Click an item and choose how many, and they come. If a chest stands next to the terminal, the items go there.
 
 Under **Keep stocked** you choose how many of an item the chest should always hold. The terminal fetches more when there are fewer.
 

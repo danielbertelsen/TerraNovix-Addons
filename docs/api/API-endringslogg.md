@@ -8,10 +8,12 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.
 - **`recipes.plan`**: hva som må lages, i hvilken rekkefølge, for å få et antall av en ting, med alle mellomledd, merkelapper, maskinoppskrifter, låste oppskrifter, det som tas fra lageret, det som mangler og det som blir til overs. Den vet ingenting om rør.
 - **`transport.transfers`** har `travel` og `sent`.
+- **`cell`** på en liste i et vindu (`ui.open`): radene blir ruter i et rutenett med bilde og antall, opptil 1000, med samme søk og klikk.
+- Et vindu som ligger under et annet, husker søket og rullingen til det kommer fram igjen.
 - **Rettet:** `transport.send` til og fra en luke i en multiblokk flyttet ingenting, fordi reservasjonen lå på luka og ikke på styringen.
 - `S_MOD_UI` kan være `parcels` (varene på vei). En klient som ikke kjenner det, ser bort fra det.
 - Test: `native/bench/parcel_test.cpp`, `native/bench/craft_plan_test.cpp`, `game/tools/test_parcel_view.gd`.
-- Egenskaper: `transport_travel`, `recipe_plan`.
+- Egenskaper: `transport_travel`, `recipe_plan`, `ui_list_grid`.
 
 ## 1.279 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
 - **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.

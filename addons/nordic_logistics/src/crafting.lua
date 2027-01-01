@@ -74,19 +74,22 @@ local function stock_of(t)
 end
 
 -- What it takes to make `count` of an item: the plan from the core, or nil when no bench knows how. Also gives the benches by recipe.
-function M.plan(t, item, count)
+-- `taken`: how many of the item itself the same order fetches from the storages, so they are not used to make it.
+function M.plan(t, item, count, taken)
     local by, makes = M.recipes(t)
     if not makes[item] then return end
     local list = {}
     for id in pairs(by) do list[#list + 1] = id end
-    return tnx.recipes.plan({ item = item, count = count, stock = stock_of(t), recipes = list }), by
+    local stock = stock_of(t)
+    stock[item] = math.max(0, (stock[item] or 0) - (taken or 0))
+    return tnx.recipes.plan({ item = item, count = count, stock = stock, recipes = list }), by
 end
 
 -- Starts making things for a terminal. Gives false when something is missing.
-function M.start(t, item, count, name)
+function M.start(t, item, count, name, taken)
     local d = data()
     if #d.jobs >= M.MAX_JOBS then return false end
-    local plan, by = M.plan(t, item, count)
+    local plan, by = M.plan(t, item, count, taken)
     if not plan or not plan.ok or #plan.steps == 0 then return false end
     local busy = {}
     for _, j in ipairs(d.jobs) do

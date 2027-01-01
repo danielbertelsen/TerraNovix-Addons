@@ -313,10 +313,14 @@ static std::string held(Env &e, int x, int y, int z, const std::string &item) {
 }
 
 // The player at x, y, z clicks a block, and what the server answers with is kept in `ui`.
-static ModValue ui; // the last window sent
+static ModValue ui; // the window on top
 static void take_ui(Env &e) {
-	for (const ModAction &a : e.mm.take_actions())
-		if (a.type == ModAction::Type::Ui && a.key == "ui_open") ui = a.args;
+	static std::map<std::string, ModValue> sent;
+	for (const ModAction &a : e.mm.take_actions()) {
+		if (a.type != ModAction::Type::Ui) continue;
+		if (a.key == "ui_open") ui = sent[a.args.get_string("id")] = a.args;
+		if (a.key == "ui_close" && a.args.get_string("id") == ui.get_string("id")) ui = sent["nordic_logistics:order_terminal"]; // the one under it
+	}
 }
 static void no_errors(Env &e, const char *what) {
 	for (const ModLogEntry &l : e.mm.take_log()) CHECK_MSG(l.level < 2, std::string(what) + ": " + l.text);
@@ -376,6 +380,12 @@ static std::string row(const std::string &list, const std::string &item, const c
 }
 
 static const char *TERMINAL = "nordic_logistics:order_terminal";
+// Types a number in the small window of the terminal and presses its button.
+static void choose(Env &e, const char *n) {
+	CHECK_MSG(ui.get_string("id") == "nordic_logistics:order_amount", "vinduet for antall: " + ui.get_string("id"));
+	change(e, "amount", ModValue::string(n));
+	press(e, "go");
+}
 
 static void test_extractor() {
 	std::printf("uttrekker: nettet fyller den aldri, og barrer ingen vil ha stenger ikke for kullet\n");
@@ -419,29 +429,42 @@ static void test_orders() {
 	click(e, TERMINAL, 4, 10, 0);
 	CHECK_MSG(!row("order", IRON).empty(), "jern står i lista");
 	CHECK_MSG(row("order", COAL).empty(), "kull bak båndet kan ikke bestilles");
-	change(e, "amount", ModValue::string("64"));
+	const ModValue *grid = part("order");
+	CHECK_MSG(grid && grid->get_int("cell") > 0 && grid->find("rows")->items()[0].get_int("count") == 50, "rutenett med antallet fra begge kassene");
 	press(e, "order", row("order", IRON));
-	CHECK_MSG(!row("active", IRON).empty(), "bestillingen vises");
+	press(e, "step6"); // +64
+	CHECK_MSG(part("amount") && part("amount")->get_string("value") == "64", "fra 1 til 64");
+	press(e, "step1");
+	CHECK(part("amount")->get_string("value") == "1");
+	change(e, "amount", ModValue::string("tull"));
+	CHECK(part("amount")->get_string("value") == "1");
+	press(e, "back");
+	CHECK_MSG(ui.get_string("id") == TERMINAL, "tilbake til rutenettet");
+	press(e, "order", row("order", IRON));
+	choose(e, "64"); // only 50 there: those come
+	CHECK_MSG(!row("busy", IRON).empty(), "bestillingen vises");
 	e.run(40);
 	CHECK_MSG(held(e, 4, 10, 0, IRON) == "50", "fra begge kassene: " + held(e, 4, 10, 0, IRON));
 	take_ui(e);
-	CHECK_MSG(row("active", IRON).empty() && !row("take", IRON).empty(), "bestillingen er ferdig og klar til å tas");
+	CHECK_MSG(part("busy") && part("busy")->find("rows")->items().size() == 1 && !row("busy", IRON).empty(), "bestillingen er ferdig og klar til å tas");
 	CHECK(row("order", IRON).empty());
-	press(e, "take", row("take", IRON));
+	press(e, "busy", row("busy", IRON));
 	CHECK_MSG(held(e, 4, 10, 0, IRON) == "0", "tatt: " + held(e, 4, 10, 0, IRON));
 
 	// A chest next to the terminal gets what comes.
 	chests[{ 5, 10, 0 }] = {};
 	e.cmd("x_insert", { "0", "10", "0", IRON, "100" }, "insert");
-	change(e, "amount", ModValue::string("16"));
+	e.run(3);
+	take_ui(e); // it shows up by itself
 	press(e, "order", row("order", IRON));
+	choose(e, "16");
 	e.run(30);
 	CHECK_MSG((chests[{ 5, 10, 0 }][IRON]) == 16, "kista: " + S(int(chests[{ 5, 10, 0 }][IRON])));
 
 	// Keep 64 in the chest; when some are taken they come again, and never more than that.
 	change(e, "page", ModValue::string("keep"));
-	change(e, "amount", ModValue::string("64"));
 	press(e, "keep", row("keep", IRON));
+	choose(e, "64");
 	CHECK(!row("kept", IRON).empty());
 	e.run(150);
 	CHECK_MSG((chests[{ 5, 10, 0 }][IRON]) == 64, "hold fylt: " + S(int(chests[{ 5, 10, 0 }][IRON])));
@@ -471,6 +494,7 @@ static void test_orders() {
 	chests.clear();
 	change(e, "page", ModValue::string("order"));
 	press(e, "order", row("order", IRON));
+	choose(e, "16");
 	e.run(30);
 	CHECK(held(e, 4, 10, 0, IRON) != "0");
 	std::string air = "base:air", reason;

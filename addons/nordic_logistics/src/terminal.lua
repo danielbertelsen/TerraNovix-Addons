@@ -1,14 +1,16 @@
--- The window of the order terminal, four pages: order from the network, have it made (craft_page.lua), keep things stocked, and routes (priority and filter of the
--- crates, extractors, inserters and sorters in the network, so nobody has to type /nl_filter with coordinates).
+-- The window of the order terminal, three pages: everything the network has or can make, in one grid (a click asks how many, pick.lua), keep
+-- things stocked, and routes (priority and filter of the crates, extractors, inserters and sorters in the network, so nobody has to type
+-- /nl_filter with coordinates).
 local network = require("network")
 local orders = require("orders")
-local craft = require("craft_page")
+local crafting = require("crafting")
+local pick = require("pick")
 local TEXT = "nordic_logistics.terminal."
-local WINDOW, REACH2, MAX_FILTER = "order_terminal", 36, 24
+local WINDOW, REACH2, MAX_FILTER, MAX_TILES = "order_terminal", 36, 24, 1000
 local WAIT = { no_stock = true, no_room = true, not_connected = true, unloaded = true, no_capacity = true }
 local DIM, WARN = "#a99d8d", "#ec957d"
 
-local sessions = {} -- player -> { x, y, z, page, amount, held, route, ids = { [row id] = what it stands for } }
+local sessions = {} -- player -> { x, y, z, page, held, route, pick = { key, item, data, n, keep }, ids = { [row id] = what it stands for } }
 
 local function can_use(player, s)
     if tnx.world.get_block(s.x, s.y, s.z) ~= orders.BLOCK then return false end
@@ -22,7 +24,9 @@ local function can_use(player, s)
 end
 
 local function close(player)
-    if sessions[player] then tnx.ui.close(player, WINDOW) end
+    local s = sessions[player]
+    if s and s.pick then tnx.ui.close(player, pick.WINDOW) end
+    if s then tnx.ui.close(player, WINDOW) end
     sessions[player] = nil
 end
 
@@ -39,46 +43,57 @@ end
 
 local function heading(add, text, args) add({ type = "label", text = TEXT .. text, args = args, size = 15, color = DIM }) end
 
-local function amounts(add, s)
-    local options = {}
-    for i, n in ipairs({ "1", "2", "4", "8", "10", "16", "32", "64", "100", "256" }) do options[i] = { id = n, text = n } end
-    add({ type = "choice", id = "amount", text = TEXT .. "amount", options = options, value = tostring(s.amount), notify = true })
-end
-
-local function stock_list(add, s, id, stock, more)
-    local rows = {}
-    for _, e in ipairs(stock) do
-        if #rows == 120 then break end
+-- Everything the storages have and the benches can make, as tiles. A green corner: it can be made. What is only made has no number.
+local function goods(add, s, id, height)
+    local tiles, had = {}, {}
+    local makes = select(2, crafting.recipes(s))
+    for _, e in ipairs((network.stock(s.nodes))) do
         -- only whole kinds can be kept stocked: a worn tool or another thing with its own state is ordered one by one
         if id == "order" or not e.data then
-            rows[#rows + 1] = { id = row_id(s, "stock", e.key), item = e.item, count = e.count, note = e.data and TEXT .. "own_state" or nil }
+            had[e.key] = true
+            local can = makes[e.item] and not e.data
+            tiles[#tiles + 1] = { key = e.key, item = e.item, count = e.count, color = can and pick.GREEN or nil,
+                note = (e.data and TEXT .. "own_state") or (can and TEXT .. "can_make") or nil }
         end
     end
-    for _, r in ipairs(more or {}) do rows[#rows + 1] = r end
-    if #rows == 0 then return add({ type = "label", text = TEXT .. "empty", color = WARN }) end
-    add({ type = "list", id = id, rows = rows, height = 240, search = true, press = true, placeholder = TEXT .. "search" })
+    for item in pairs(makes) do
+        if not had[item] then tiles[#tiles + 1] = { key = item, item = item, color = pick.GREEN, note = TEXT .. "can_make" } end
+    end
+    if #tiles == 0 then return add({ type = "label", text = TEXT .. "empty", color = WARN }) end
+    if #tiles > MAX_TILES then add({ type = "label", text = TEXT .. "too_many", args = { n = MAX_TILES, all = #tiles }, color = WARN }) end
+    table.sort(tiles, function(a, b) return a.key < b.key end)
+    for i = #tiles, 1, -1 do
+        if i > MAX_TILES then tiles[i] = nil else tiles[i].id, tiles[i].key = row_id(s, "stock", tiles[i].key), nil end
+    end
+    add({ type = "list", id = id, rows = tiles, cell = 52, height = height, search = true, press = true, placeholder = TEXT .. "search" })
+end
+
+-- What lies ready, what is on its way and what the benches are making. A click takes it, or stops it.
+local function busy_rows(s)
+    local rows = {}
+    local function row(value, item, count, note, color)
+        if #rows < 120 then rows[#rows + 1] = { id = row_id(s, "busy", value), item = item, count = count, note = note, color = color } end
+    end
+    for _, w in ipairs(orders.waiting(s)) do row("take " .. w.key, w.item, math.floor(w.count), TEXT .. "ready", pick.GREEN) end
+    for _, j in ipairs(crafting.jobs(s)) do
+        local left, all = 0, 0
+        for _, st in ipairs(j.steps) do left, all = left + st.left, all + st.runs end
+        row("job " .. j.id, j.item, j.count, TEXT .. (j.lacks and "job_waits" or left == all and "job_fetching" or left > 0 and "job_working" or "on_the_way"), j.lacks and WARN or nil)
+    end
+    for _, o in ipairs(orders.active(s)) do
+        local waits = o.state == "waiting"
+        row("active " .. o.id, tnx.items.split_key(o.item).item, math.ceil(o.left), TEXT .. (waits and "wait_" .. (WAIT[o.reason] and o.reason or "other") or "on_the_way"), waits and WARN or nil)
+    end
+    return rows
 end
 
 local function order_page(add, s)
-    amounts(add, s)
     heading(add, "order_help")
-    stock_list(add, s, "order", (network.stock(s.nodes)))
-    local rows = {}
-    for _, o in ipairs(orders.active(s)) do
-        if #rows == 40 then break end
-        local waits = o.state == "waiting"
-        rows[#rows + 1] = { id = row_id(s, "active", tostring(o.id)), item = tnx.items.split_key(o.item).item, count = math.ceil(o.left),
-            note = TEXT .. (waits and "wait_" .. (WAIT[o.reason] and o.reason or "other") or "on_the_way"), color = waits and WARN or nil }
-    end
+    goods(add, s, "order", 290)
+    local rows = busy_rows(s)
     if #rows > 0 then
-        heading(add, "active")
-        add({ type = "list", id = "active", rows = rows, height = 100, press = true })
-    end
-    rows = {}
-    for _, w in ipairs(orders.waiting(s)) do rows[#rows + 1] = { id = row_id(s, "take", w.key), item = w.item, count = math.floor(w.count) } end
-    if #rows > 0 then
-        heading(add, "ready")
-        add({ type = "list", id = "take", rows = rows, height = 100, press = true })
+        heading(add, "busy")
+        add({ type = "list", id = "busy", rows = rows, height = 120, press = true })
     end
 end
 
@@ -87,11 +102,8 @@ local function keep_page(add, s)
     for _, k in ipairs(orders.keep(s)) do rows[#rows + 1] = { id = row_id(s, "keep", k.item), item = k.item, count = k.count } end
     heading(add, "keep_help")
     if #rows > 0 then add({ type = "list", id = "kept", rows = rows, height = 130, press = true }) end
-    amounts(add, s)
     if s.held ~= "" then add({ type = "button", id = "keep_held", text = TEXT .. "keep_held" }) end
-    local stock, had = network.stock(s.nodes), {}
-    for _, e in ipairs(stock) do had[e.key] = true end
-    stock_list(add, s, "keep", stock, craft.rows(s, { row_id = row_id }, had)) -- what the benches can make can be kept stocked too
+    goods(add, s, "keep", 240) -- what the benches can make can be kept stocked too
 end
 
 local function name_of(block)
@@ -142,8 +154,7 @@ local function routes_page(add, s)
     add({ type = "button", id = "back", text = TEXT .. "back" })
 end
 
-local HELPERS = { amounts = amounts, heading = heading, row_id = row_id }
-local PAGES = { order = order_page, craft = function(add, s) craft.page(add, s, HELPERS) end, keep = keep_page, routes = routes_page }
+local PAGES = { order = order_page, keep = keep_page, routes = routes_page }
 
 local function render(player)
     local s = sessions[player]
@@ -152,16 +163,17 @@ local function render(player)
     -- the way through the network is walked every fifth time; what is in the storages is read every time
     s.age = (s.age or 0) + 1
     if not s.nodes or s.age >= 5 then s.nodes, s.age = network.scan(s, s.page ~= "routes"), 0 end
+    if s.pick then return pick.render(player, s) end
     local tabs = {}
-    for i, id in ipairs({ "order", "craft", "keep", "routes" }) do tabs[i] = { id = id, text = TEXT .. "page_" .. id } end
+    for i, id in ipairs({ "order", "keep", "routes" }) do tabs[i] = { id = id, text = TEXT .. "page_" .. id } end
     local widgets = { { type = "tabs", id = "page", tabs = tabs, value = s.page, notify = true } }
     PAGES[s.page](function(w) widgets[#widgets + 1] = w end, s)
-    tnx.ui.open(player, WINDOW, { title = "block.nordic_logistics.order_terminal", width = 520, widgets = widgets })
+    tnx.ui.open(player, WINDOW, { title = "block.nordic_logistics.order_terminal", width = 960, widgets = widgets })
 end
 
 tnx.on("block_used", function(e)
     if e.block ~= orders.BLOCK or (e.frame or 0) ~= 0 then return end
-    local s = { x = e.x, y = e.y, z = e.z, page = "order", amount = 16, held = e.item or "", ids = {}, by = {}, last = 0 }
+    local s = { x = e.x, y = e.y, z = e.z, page = "order", held = e.item or "", ids = {}, by = {}, last = 0 }
     if not can_use(e.player, s) then return end
     close(e.player)
     sessions[e.player] = s
@@ -181,13 +193,15 @@ local function toggle_filter(r, item)
     return true
 end
 
-local ACTIONS = {
-    order = function(player, s, key)
-        local n, why = orders.order(s, select(2, network.stock(network.scan(s, true)))[key], s.amount)
-        if n == 0 then say(player, "wait_" .. (WAIT[why] and why or "other"))
-        else tnx.play_sound("nordic_logistics:order", s.x + 0.5, s.y + 0.5, s.z + 0.5) end
-    end,
+-- Opens the small window for a thing.
+local function choose(s, key, keep, n)
+    local t = tnx.items.split_key(key)
+    s.pick = { key = key, item = t.item, data = t.data, keep = keep, n = n }
+end
+
+local BUSY = {
     active = function(_, _, id) tnx.transport.cancel_order(tonumber(id)) end,
+    job = function(_, _, id) crafting.cancel(tonumber(id)) end,
     take = function(player, s, key)
         for _, w in ipairs(orders.waiting(s)) do
             if w.key == key then
@@ -196,8 +210,16 @@ local ACTIONS = {
             end
         end
     end,
-    keep = function(player, s, item) if not orders.set_keep(s, item, s.amount) then say(player, "keep_full") end end,
+}
+
+local ACTIONS = {
+    order = function(_, s, key) choose(s, key, false, 1) end,
+    keep = function(_, s, item) choose(s, item, true, 64) end,
     kept = function(_, s, item) orders.set_keep(s, item, 0) end,
+    busy = function(player, s, value)
+        local what, id = value:match("^(%l+) (.*)$")
+        BUSY[what](player, s, id)
+    end,
     route = function(player, s, key)
         for _, n in ipairs(s.nodes) do
             if n.x .. "," .. n.y .. "," .. n.z == key then
@@ -208,26 +230,48 @@ local ACTIONS = {
     filter = function(player, s, item) if s.route and not toggle_filter(s.route, item) then say(player, "filter_full") end end,
 }
 
-for id, f in pairs(craft.ACTIONS) do ACTIONS[id] = f end
+local function leave_pick(player, s)
+    s.pick = nil
+    tnx.ui.close(player, pick.WINDOW)
+end
+
+-- A button in the small window.
+local function pick_action(player, s, e)
+    local p = s.pick
+    if e.button == "back" then return leave_pick(player, s) end
+    pick.read(p, e.values.amount)
+    local step = tonumber(e.button:match("^step(%d)$"))
+    if step then return pick.step(p, step) end
+    if e.button ~= "go" then return end
+    if p.keep then
+        if not orders.set_keep(s, p.key, p.n) then say(player, "keep_full") end
+        return leave_pick(player, s)
+    end
+    s.nodes = network.scan(s, true)
+    local ok, why = pick.order(s)
+    if not ok then return tnx.players.message(player, "nordic_logistics." .. why) end
+    tnx.play_sound("nordic_logistics:order", s.x + 0.5, s.y + 0.5, s.z + 0.5)
+    leave_pick(player, s)
+end
 
 tnx.on("ui_action", function(e)
     local s = sessions[e.player]
-    if not s or e.window ~= WINDOW then return end
+    if not s or e.window ~= (s.pick and pick.WINDOW or WINDOW) then return end
     if not can_use(e.player, s) then return close(e.player) end
-    if e.button == "back" then s.route, s.nodes = nil, nil
-    elseif e.button == "craft_back" then s.craft = nil
-    elseif e.button == "craft_start" then if s.craft then craft.start(e.player, s) end
-    elseif e.button == "keep_held" then ACTIONS.keep(e.player, s, s.held)
+    if e.button == "" then return end -- closed: ui_closed
+    if s.pick then pick_action(e.player, s, e)
+    elseif e.button == "back" then s.route, s.nodes = nil, nil
+    elseif e.button == "keep_held" then choose(s, s.held, true, 64)
     elseif ACTIONS[e.button] and s.ids[e.row] then ACTIONS[e.button](e.player, s, s.ids[e.row]) end
     render(e.player)
 end)
 
 tnx.on("ui_changed", function(e)
     local s = sessions[e.player]
-    if not s or e.window ~= WINDOW then return end
+    if not s or e.window ~= (s.pick and pick.WINDOW or WINDOW) then return end
     if not can_use(e.player, s) then return close(e.player) end
-    if e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes, s.craft = e.value, nil, nil, nil
-    elseif e.field == "amount" then s.amount = tonumber(e.value) or 16
+    if s.pick then pick.read(s.pick, e.values.amount)
+    elseif e.field == "page" and PAGES[e.value] then s.page, s.route, s.nodes = e.value, nil, nil
     elseif e.field == "priority" and s.route then
         s.route.priority = math.floor(e.value) -- grid.info says the new one only after the next step of the network
         tnx.grid.set(s.route.x, s.route.y, s.route.z, { priority = s.route.priority })
@@ -242,6 +286,13 @@ tnx.on("tick", function(e)
     elapsed = 0
     for player in pairs(sessions) do render(player) end
 end)
-tnx.on("ui_closed", function(e) if e.window == WINDOW then sessions[e.player] = nil end end)
+tnx.on("ui_closed", function(e)
+    local s = sessions[e.player]
+    if e.window == WINDOW then close(e.player)
+    elseif s and e.window == pick.WINDOW then
+        s.pick = nil
+        render(e.player)
+    end
+end)
 tnx.on("player_left", function(e) sessions[e.id] = nil end)
 tnx.on("world_stopping", function() sessions = {} end)

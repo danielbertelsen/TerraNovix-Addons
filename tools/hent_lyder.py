@@ -62,6 +62,10 @@ SOURCES = {
     519027: ("519/519027_2247456", "Industrial Conveyor Belt", "Kinoton"),
     324106: ("324/324106_3406193", "waterpumpentertainmentfontain.wav", "vumseplutten1709"),
     83224: ("83/83224_1301491", "COMPRESSOR.WAV", "smokum"),
+    425172: ("425/425172_8323418", "Church bell.wav", "Audeption"),
+    456965: ("456/456965_6456158", "Short Success Sound Glockenspiel Treasure Video Game.mp3", "FunWithSound"),
+    591525: ("591/591525_4921277", "Cloth Rip Uneven Long", "Rudmer_Rotteveel"),
+    792933: ("792/792933_71257", "Water Bottle Gulp", "qubodup"),
 }
 
 # addon: { fil: (kilde, start s, lengde s, sekunder krysstoning for løkker eller None for enkeltlyd) }
@@ -117,6 +121,12 @@ SOUNDS = {
     },
     "nordic_rails": {
         "switch": (676412, 4.0, 1.0, None), "couple": (94127, 0, 0.67, None),
+    },
+    "nordic_colonies": {
+        "bell": (425172, 1.9, 5, None), "learned": (456965, 0, 2.4, None), "horn": (704440, 0.6, 7.2, None), "greet": (170778, 0.45, 0.75, None),
+    },
+    "nordic_survival": {
+        "fire": (757203, 20, 10, 1), "gulp": (792933, 0, 0.2, None), "bandage": (591525, 1.4, 1.6, None),
     },
 }
 

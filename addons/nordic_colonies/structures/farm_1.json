@@ -16,15 +16,16 @@
         "K": "nordic_villages:barrel",
         "L": "nordic_building_blocks:hay_bale",
         "M": "nordic_building_blocks:door_oak",
-        "N": "nordic_villages:window_rn",
-        "O": "nordic_villages:window_rw",
-        "P": "nordic_villages:window_re",
-        "Q": "nordic_villages:window",
-        "R": "nordic_building_blocks:door_oak_unlc",
-        "S": "base:spruce_planks_stair_s",
-        "T": "nordic_villages:turf_stair_s",
-        "U": "base:spruce_planks_stair",
-        "V": "nordic_villages:turf_stair"
+        "N": "nordic_building_blocks:gate_oak",
+        "O": "nordic_villages:window_rn",
+        "P": "nordic_villages:window_rw",
+        "Q": "nordic_villages:window_re",
+        "R": "nordic_villages:window",
+        "S": "nordic_building_blocks:door_oak_unlc",
+        "T": "base:spruce_planks_stair_s",
+        "U": "nordic_villages:turf_stair_s",
+        "V": "base:spruce_planks_stair",
+        "W": "nordic_villages:turf_stair"
       },
       "layers": [
         [
@@ -41,64 +42,64 @@
         [
           "        GGGGGG",
           " HHHHHHHG....G",
-          " H.I.J.H.....G",
+          " H.I.J.HG....G",
           " HK...LHG....G",
           " H.....HG....G",
           " H.....HG....G",
-          " HHHMHHHGGGGGG",
+          " HHHMHHHGHNHGG",
           " .......      ",
           "              "
         ],
         [
           "        ......",
-          " HNHHHNH......",
+          " HOHHHOH......",
           " H.....H......",
-          " O.....P......",
+          " P.....Q......",
           " H.....H......",
           " H.....H......",
-          " HQHRHQH......",
+          " HRHSHRH.H.H..",
           " .......      ",
           "              "
         ],
         [
-          "STTTTTTTS.....",
+          "TUUUUUUUT.....",
           " HHHHHHH......",
           " H.....H......",
           " H.....H......",
           " H.....H......",
           " H.....H......",
           " HHHHHHH......",
-          "UVVVVVVVU     ",
+          "VWWWWWWWV     ",
           "              "
         ],
         [
           "              ",
-          "STTTTTTTS     ",
+          "TUUUUUUUT     ",
           " H.....H      ",
           " H.....H      ",
           " H.....H      ",
           " H.....H      ",
-          "UVVVVVVVU     ",
-          "              ",
-          "              "
-        ],
-        [
-          "              ",
-          "              ",
-          "STTTTTTTS     ",
-          " H.....H      ",
-          " H.....H      ",
-          "UVVVVVVVU     ",
-          "              ",
+          "VWWWWWWWV     ",
           "              ",
           "              "
         ],
         [
           "              ",
           "              ",
+          "TUUUUUUUT     ",
+          " H.....H      ",
+          " H.....H      ",
+          "VWWWWWWWV     ",
           "              ",
-          "STTTTTTTS     ",
-          "UVVVVVVVU     ",
+          "              ",
+          "              "
+        ],
+        [
+          "              ",
+          "              ",
+          "              ",
+          "TUUUUUUUT     ",
+          "VWWWWWWWV     ",
           "              ",
           "              ",
           "              ",
@@ -158,9 +159,9 @@
         {
           "type": "work",
           "at": [
-            8,
+            10,
             1,
-            2
+            5
           ],
           "dir": "s",
           "name": "farmer"

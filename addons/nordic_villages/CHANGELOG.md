@@ -1,5 +1,9 @@
 # Nordic Villages: endringer
 
+## 0.9.1 (punkt 881)
+- Folk åpner dører og grinder og lukker dem etter seg, også fra andre addons (`opens_doors`). Før gikk de gjennom lukkede dører.
+- Åkeren bak gårdshuset har fått en grind ut mot landet. Et gjerde stopper folk også, så de bruker grinda eller huset.
+
 ## 0.9.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Landsbyblokkene har oppskriftene sine her (flyttet fra Nordic Colonies), så de kan lages uten Colonies.

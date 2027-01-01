@@ -13,7 +13,7 @@ AIR = "."
 FANCY = {  # short name: (block of another addon, ..., without them). Materials take _slab and _stair too.
     "tiles": (BB + "slate_tiles", "base:slate"), "cobble": (BB + "cobblestone", "base:stone"), "mossy": (BB + "mossy_cobblestone", "base:moss"),
     "birch_wall": (NB + "birch_log", "base:birch_log"), "juniper": (NB + "juniper_planks", "base:pine_planks"),
-    "door": (BB + "door_oak", AIR), "door_u": (BB + "door_oak_unlc", AIR),
+    "door": (BB + "door_oak", AIR), "door_u": (BB + "door_oak_unlc", AIR), "gate": (BB + "gate_oak", AIR),
     "books": (BB + "bookshelf", V + "shelf"), "candle": (BB + "candle", V + "lantern"), "lectern": (BB + "lectern", "base:crafting_table"),
     "hay": (BB + "hay_bale", V + "grain_sack"), "spinning": (BB + "spinning_wheel", V + "loom"), "stonecutter": (BB + "stonecutter_bench", "base:crafting_table"),
     "chain": (BB + "chain", V + "post"), "wax": (NF + "beeswax_candle", V + "lantern"),
@@ -372,6 +372,7 @@ def farmhouse():
                 h.put(x, 0, z, "grass"), h.put(x, 1, z, "v:fence")
             elif row:
                 h.put(x, 1, z, {-4: "potato", -3: "potato", -1: "carrot", 1: "cabbage", 3: "barley", 4: "barley"}[x])
+    h.put(-1, 1, -10, "oak_log"), h.put(1, 1, -10, "oak_log"), h.put(-1, 2, -10, "oak_log"), h.put(1, 2, -10, "oak_log"), h.put(0, 1, -10, "gate")  # the way in from the land
     h.put(-4, 1, -1, "hive"), h.put(4, 1, -1, "hay"), h.put(3, 1, -1, "hay"), h.put(4, 2, -1, "hay")
     h.put(-2, 1, 8, "v:planter"), h.put(3, 1, 8, "v:barrel"), h.put(-3, 1, 8, "v:planter"), h.put(1, 1, 8, "v:lantern")
     yard(h, -5, 5, 8, 8), path(h, 0, 8, 9)

@@ -145,9 +145,11 @@ def farm(lvl):
     h.put((x0 + x1) // 2, 0, (z0 + z1) // 2, "water"), h.put((x0 + x1) // 2, 1, (z0 + z1) // 2, AIR)
     for x in range(x0 - 1, x1 + 2):
         for z in range(z0 - 1, z1 + 2):
-            if (x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)) and (x, z) != (x0 - 1, z0 + 1):  # a gap for the farmer
+            if x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1):
                 h.put(x, 1, z, "v:fence")
-    h.markers += [("field", "a", (x0, 1, z0)), ("field", "b", (x1, 1, z1)), ("work", "farmer", (x0 - 1, 1, z0 + 1))]
+    h.box(x0, x0 + 2, 1, 2, z1 + 1, z1 + 1, "spruce_log")  # the gate in front, between posts too high to hop on
+    h.put(x0 + 1, 1, z1 + 1, "gate"), h.put(x0 + 1, 2, z1 + 1, AIR)
+    h.markers += [("field", "a", (x0, 1, z0)), ("field", "b", (x1, 1, z1)), ("work", "farmer", (x0 + 1, 1, z1))]
     return h
 
 

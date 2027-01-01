@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.12.1 (punkt 881)
+- **Hjort og rein hopper over vanlige gjerder** (`"jump": 10.5`). De andre dyrene stoppes. Krever et spillbygg med punkt 881.
+
 ## 0.12.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 

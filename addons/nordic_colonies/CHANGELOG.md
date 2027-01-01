@@ -1,5 +1,10 @@
 # Endringer
 
+## 0.20.1 (punkt 881)
+- Åkeren til gården har fått en grind foran, på alle tre nivåer. Åpningen som var der, vendte inn mot husveggen, så bonden måtte hoppe over gjerdet.
+- Gårder som alt står, får grinda når de bygges ut. Til da kan spilleren sette en grind i gjerdet selv.
+- `tools/pack.py` regner et gjerde som en vegg og sier fra om en innhegning uten port.
+
 ## 0.20.0 (punkt 880 og 889)
 - **Alt lages i rutenettet (punkt 889):** oppskriftene for hånd og arbeidsbenk har fått mønster eller kan legges fritt i rutene, så de trenger ikke oppskriftslista ved benken.
 - Landsbyblokkene (17 oppskrifter) er flyttet til Nordic Villages, der blokkene hører hjemme. Rådhus: 6 planker og 3 stein.

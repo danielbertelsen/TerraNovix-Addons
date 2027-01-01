@@ -22,7 +22,7 @@ EGNE = {
     "choice": {"options", "value", "notify"},
     "text": {"value", "max_length", "placeholder", "notify", "lines", "mono"},
     "tabs": {"tabs", "value", "notify"},
-    "list": {"rows", "height", "value", "search", "press", "placeholder", "notify"},
+    "list": {"rows", "height", "value", "search", "press", "placeholder", "notify", "cell"},
     "item": {"item", "count", "enabled"},
     "map": {"center", "radius", "size", "markers", "fog", "frame", "terrain", "curves", "press", "width"},
     "slots": {"size", "columns", "max", "can_take", "can_put", "accepts", "items", "inventory", "machine", "quick"},

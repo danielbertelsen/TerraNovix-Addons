@@ -21,4 +21,4 @@ tnx.register_grid_node({ block = "nordic_logistics:sorter", resource = R, role =
                          ports = { south = "in", north = "out" }, rotates = true })
 
 -- Crate: stores up to 512 things in 8 kinds; a high-priority crate with a filter pulls its items out of the others.
-tnx.register_grid_node({ block = "nordic_logistics:crate", resource = R, role = "storage", rate = 16, capacity = 512, slots = 8 })
+tnx.register_grid_node({ block = "nordic_logistics:crate", resource = R, role = "storage", rate = 16, capacity = 512, slots = 8, gather = true })

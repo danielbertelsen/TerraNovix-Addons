@@ -3,7 +3,8 @@
 -- "Keep stocked" holds an amount of a thing in the terminal and its chests: it counts them and orders what is missing.
 local network = require("network")
 local P = "nordic_logistics:"
-local M = { BLOCK = P .. "order_terminal", KEEP = P .. "keep_stocked", MAX_KEEP = 8, MAX_STOPS = 8, KEEP_EVERY = 5 }
+local M = { BLOCK = P .. "order_terminal", KEEP = P .. "keep_stocked", MAX_KEEP = 8, MAX_STOPS = 8, KEEP_EVERY = 5,
+            TRAVEL = 5 } -- blocks per second: what is ordered is seen on its way through the pipes (core 875)
 
 -- A machine only for its places (`slots`): port "none" keeps the automatic flow of the network out of them, so nothing but an order fills
 -- them and nothing pulls the things back out. A machine must have a buffer; this one is for a thing that does not exist.
@@ -59,9 +60,20 @@ function M.order(t, entry, amount, name)
         have = have + f.n
     end
     local n = math.min(amount, have)
-    local r = tnx.transport.order({ from = from, to = { t.x, t.y, t.z }, items = { [entry.key] = n }, name = name })
+    local r = tnx.transport.order({ from = from, to = { t.x, t.y, t.z }, items = { [entry.key] = n }, name = name, travel = M.TRAVEL })
     if not r.ok then return 0, r.reason end
     return n
+end
+
+-- The same for an entry that lies in more storages than one order can visit.
+function M.order_all(t, entry, amount)
+    local left, why = amount, nil
+    for i = 1, #entry.from, M.MAX_STOPS do
+        if left <= 0 then break end
+        local n, reason = M.order(t, { key = entry.key, from = { table.unpack(entry.from, i, i + M.MAX_STOPS - 1) } }, left)
+        left, why = left - n, reason
+    end
+    return amount - left, why
 end
 
 -- The things to keep stocked: { { item, count } }.
@@ -107,7 +119,10 @@ local function deliver(t)
     end
 end
 
--- Orders what is missing of the things to keep stocked.
+-- Orders what is missing of the things to keep stocked. What the storages do not have, the crafting benches make (crafting.lua sets these).
+function M.being_made() return {} end
+function M.make() end
+
 local function restock(t)
     local keep = M.keep(t)
     if #keep == 0 then return end
@@ -119,6 +134,7 @@ local function restock(t)
             coming[o.item] = (coming[o.item] or 0) + o.left
         end
     end
+    for item, n in pairs(M.being_made(t)) do coming[item] = (coming[item] or 0) + n end
     for _, s in ipairs(M.waiting(t)) do have[s.item] = (have[s.item] or 0) + s.count end
     local boxes = chests(t)
     for _, k in ipairs(keep) do
@@ -126,7 +142,8 @@ local function restock(t)
         for _, c in ipairs(boxes) do n = n + (tnx.containers.count(c.x, c.y, c.z, k.item).count or 0) end
         if n < k.count then
             if not stock then stock = select(2, network.stock(network.scan(t, true))) end
-            if stock[k.item] then M.order(t, stock[k.item], k.count - n, "keep") end
+            if stock[k.item] then n = n + M.order(t, stock[k.item], k.count - n, "keep") end
+            if n < k.count and not coming[k.item] then M.make(t, k.item, k.count - n) end
         end
     end
 end
@@ -142,16 +159,17 @@ tnx.on("tick", function(e)
     end
 end)
 
+-- A machine of ours is being taken away: its things go to the player, or on the ground.
+function M.give_back(e, item, n, data)
+    if n <= 0 then return end
+    if (e.player or 0) > 0 then tnx.inventory.give(e.player, item, n, data)
+    else tnx.drops.spawn(item, n, e.x + 0.5, e.y + 0.5, e.z + 0.5, { data = data }) end
+end
+
 -- Breaking the terminal gives back what waits in it. (Its orders fail by themselves: the rest stays where it was.)
 tnx.on("before_machine_remove", function(e)
     if e.machine ~= M.BLOCK then return end
-    for _, s in ipairs(M.waiting(e)) do
-        local n = tnx.transport.extract(e.x, e.y, e.z, s.key, s.count)
-        if n > 0 then
-            if (e.player or 0) > 0 then tnx.inventory.give(e.player, s.item, n, s.data)
-            else tnx.drops.spawn(s.item, n, e.x + 0.5, e.y + 0.5, e.z + 0.5, { data = s.data }) end
-        end
-    end
+    for _, s in ipairs(M.waiting(e)) do M.give_back(e, s.item, tnx.transport.extract(e.x, e.y, e.z, s.key, s.count), s.data) end
 end)
 
 return M

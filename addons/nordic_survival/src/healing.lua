@@ -24,5 +24,8 @@ tnx.on("item_used", function(e)
   for _, other in pairs(BANDAGES) do if tnx.effects.has(who, other) then return end end
   local me = tnx.entities.get("player:" .. e.player)
   if not me.health or me.health >= me.max_health then return end
-  if tnx.effects.apply(who, effect) then tnx.inventory.take(e.player, e.item, 1) end
+  if tnx.effects.apply(who, effect) then
+    tnx.inventory.take(e.player, e.item, 1)
+    tnx.play_sound(prefix .. "bandage", me.x, me.y + 1, me.z)
+  end
 end)

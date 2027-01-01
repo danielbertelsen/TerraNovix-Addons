@@ -66,6 +66,13 @@ Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.p
 | boats | bail | [Water Pouring Out of Bucket (Breviceps, Freesound)](https://freesound.org/people/Breviceps/sounds/508178/) |
 | rails | switch | [Pulling a lever.mp3 (A_Kuha, Freesound)](https://freesound.org/people/A_Kuha/sounds/676412/) |
 | rails | couple | [Clank1.wav (BMacZero, Freesound)](https://freesound.org/people/BMacZero/sounds/94127/) |
+| colonies | bell | [Church bell.wav (Audeption, Freesound)](https://freesound.org/people/Audeption/sounds/425172/) |
+| colonies | learned | [Short Success Sound Glockenspiel Treasure Video Game.mp3 (FunWithSound, Freesound)](https://freesound.org/people/FunWithSound/sounds/456965/) |
+| colonies | horn | [Viking Horn in D.wav (roemergruft, Freesound)](https://freesound.org/people/roemergruft/sounds/704440/) |
+| colonies | greet | [hmm oh.wav (esperar, Freesound)](https://freesound.org/people/esperar/sounds/170778/) |
+| survival | fire | [Fire burning loop (HenKonen, Freesound)](https://freesound.org/people/HenKonen/sounds/757203/) |
+| survival | gulp | [Water Bottle Gulp (qubodup, Freesound)](https://freesound.org/people/qubodup/sounds/792933/) |
+| survival | bandage | [Cloth Rip Uneven Long (Rudmer_Rotteveel, Freesound)](https://freesound.org/people/Rudmer_Rotteveel/sounds/591525/) |
 
 **Grense for like maskiner:** spillet spiller høyst 8 løkker samtidig (de nærmeste). Summingen i Nordic Power settes på
 høyst 24 omformere.

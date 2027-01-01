@@ -12,7 +12,7 @@ local function fire(name, times, capacity, height, size)
   buffers[BOILED] = { capacity = 4, port = "out" }
   tnx.register_machine({
     id = id, block = id, buffers = buffers,
-    fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 } } },
+    fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 }, sound = prefix .. "fire", range = 16 } },
   })
   for _, b in ipairs(BOIL) do
     tnx.register_machine_recipe({ id = id .. "_boil_" .. b[1]:gsub("^#?base:", ""), machine = id, time = b[3], inputs = { [RAW] = 1, [b[1]] = b[2] }, outputs = { [BOILED] = 1 } })

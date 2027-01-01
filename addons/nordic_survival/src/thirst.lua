@@ -55,6 +55,9 @@ local function drink(id, amount, raw)
   if not on or busy[id] or (tnx.needs.get(ref(id), THIRST) or 100) > 98 then return false end
   busy[id] = true
   tnx.needs.add(ref(id), THIRST, amount)
+  for _, p in ipairs(tnx.players.list()) do
+    if p.id == id then tnx.play_sound("nordic_survival:gulp", p.x, p.y + 1.5, p.z) end
+  end
   if body.hot[id] then tnx.needs.add(ref(id), "nordic_survival:cool", COOLS) end
   if raw and (math.random() < SICK_CHANCE or sour_water(id)) then
     tnx.effects.apply({ player = id }, SICK)

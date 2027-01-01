@@ -44,7 +44,7 @@ Delene er 7 × 7 rundt ankeret, og muren følger midtlinjen (`rampart` i `tools/
 `src/research.lua` har alle emnene i én tabell: hvor de læres, hva de koster, hvor lang tid de tar og hva de åpner. `R.lock` sier hva et bygg venter på. Kolonien husker `known` (lært) og `study` (i gang, ett emne per hus). Prøves av `tests/nc_research_test.gd`.
 
 ## Versjon 0.14.0: evner
-`src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
+`src/skills.lua` har de seks evnene, hvilke to hvert yrke bruker, farten de gir og hvor lang tid det tar å lære. `src/citizens.lua` gir den farten til figuren med `npcs.set_pace`. En innbygger spilleren har valgt yrke til, har `chosen` og blir i yrket. Alle andre får yrket kolonien mangler, den som passer best først. Prøves av `tests/nc_people_test.gd`.
 
 ## Versjon 0.11.0: 200 innbyggere
 - **Landet** er 65 blokker bredt når rådhuset settes ut, og 81, 97 og 129 når et rådhus er bygd med byggeplassen til nivå 1, 2 og 3 (`LAND` i `src/colony.lua`). 200 senger er 34 boliger på nivå 3.

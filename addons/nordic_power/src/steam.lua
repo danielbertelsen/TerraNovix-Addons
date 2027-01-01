@@ -174,7 +174,7 @@ return function(blocks, block)
   block(STEAM_PORT, { texture = "steam_port", visible = true })
 
   tnx.register_multiblock({ id = BOILER, controller = BOILER,
-    frame = { walls = { WALL, FUEL_PORT, WATER_PORT, STEAM_PORT }, min = { x = 1, y = 2, z = 1 }, max = { x = 4, y = 5, z = 4 } },
+    frame = { walls = { WALL, FUEL_PORT, WATER_PORT, STEAM_PORT, station.CONTROL }, min = { x = 1, y = 2, z = 1 }, max = { x = 4, y = 5, z = 4 } },
     hatches = { { block = FUEL_PORT, buffers = { COAL, LOGS, OIL }, mode = "in" }, { block = WATER_PORT, buffers = { WATER }, mode = "in" },
       { block = STEAM_PORT, buffers = { STEAM }, mode = "out" } } })
   tnx.register_machine({ id = BOILER, block = BOILER, multiblock = BOILER, screen = false,
@@ -196,7 +196,7 @@ return function(blocks, block)
     blocks[id] = { mechanical = true }
     tnx.register_grid_node({ block = id, resource = "tnx:shaft", role = "source", rpm = e.rpm, max_torque = e.watts / (e.rpm * 2 * math.pi / 60) })
     tnx.register_multiblock({ id = id, controller = id, mirror = false, pattern = e.pattern,
-      key = { C = id, T = casing, P = STEAM_PORT, W = WATER_PORT, S = socket },
+      key = { C = id, T = { casing, station.CONTROL }, P = STEAM_PORT, W = WATER_PORT, S = socket },
       hatches = { { block = STEAM_PORT, buffers = { STEAM }, mode = "in" }, { block = WATER_PORT, buffers = { WATER }, mode = "out" } },
       formed_model = { id = id, texture = prefix .. "machinery", hide = { "C", "T", "S" }, clips = { working = "ccw", unloaded = "ccw" } } })
     local per_second = e.watts / e.efficiency / HEAT

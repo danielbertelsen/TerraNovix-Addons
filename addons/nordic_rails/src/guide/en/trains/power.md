@@ -18,3 +18,5 @@ The station powers all connected track, 250 blocks each way. Build more of them 
 ## Electric motor
 Build an electric motor anywhere on the train and the drive bogies run on electricity. With no power in the rails the train rolls to a stop, or switches to fuel if it has a fuel box.
 {recipe nordic_rails:electric_motor}
+
+A control hatch from Nordic Circuits in the cabinet of the feeder station switches it off and on, and reports how much power is stored.

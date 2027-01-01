@@ -318,6 +318,11 @@ int main(int argc, char **argv) {
 		e.w.place(e.mm, 102, 20, 100, "nordic_farming:rye_3");
 		e.w.place(e.mm, 103, 20, 100, "base:wheat_3");
 		seconds(e, 1);
+		MachineSim &ms = const_cast<MachineSim &>(e.mm.machines());
+		ms.set_control({ 100, 20, 100 }, { true, 1 }); // en styringsluke holder den
+		update(100, "nordic_farming:harvester", 10);
+		CHECK_MSG(at(e, 102, 20, 100) == "nordic_farming:rye_3", "stoppet: " + at(e, 102, 20, 100));
+		ms.set_control({ 100, 20, 100 }, {});
 		update(100, "nordic_farming:harvester", 10);
 		CHECK_MSG(at(e, 102, 20, 100) == "nordic_farming:rye_1", at(e, 102, 20, 100));
 		CHECK_MSG(at(e, 103, 20, 100) == "base:wheat_1", at(e, 103, 20, 100));

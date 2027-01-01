@@ -1,5 +1,8 @@
 # Nordic Nuclear: endringer
 
+## 0.6.1 (punkt 877)
+- Styringslukene fra Nordic Circuits kan også stå i veggen på dampgeneratoren.
+
 ## 0.6.0 (punkt 864, krever core med `pollution_kinds`)
 - Gassen fra en nedsmelting driver ut i landskapet som radioaktivt støv, også uten Nordic Environment (som er borte).
 - **Vernehetten** verner også lungene mot skitten luft, like godt som støvmaska. Den er bare merket med `air` i `tnx:clothing`, så enhver addon kan gjøre det samme med sine hjelmer.

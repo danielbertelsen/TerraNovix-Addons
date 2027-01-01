@@ -103,7 +103,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Multiblokker | [[docs/Multiblokker\|Multiblokker]] | 1.13, 1.124, 1.163 | `multiblocks`, `multiblock_frames`, `frame_open_top`, `multiblock_tags` | F18 |
 | Byggehjelp: forhåndsvisning og autobygg | [[docs/Byggehjelp\|Byggehjelp]] | 1.57 | `build_aid` | F18, A04 |
 | PLS (programmerbare blokker) | [[docs/PLS\|PLS]] | 1.21 | `plc` | F46 |
-| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus`, `bus_hatch`, `io_fill` | F46, A14 |
+| I/O-katalog og buss for PLS (også trådløs), signal per side | [[docs/IO-og-buss\|I/O og buss]] | punkt 590, 591, 594 | `io_catalog`, `bus`, `signal_faces`, `wireless_bus`, `bus_hatch`, `io_fill`, `io_converters` | F46, A14 |
 | Dyr | [[docs/Mobs\|Mobs]] | 1.0, 1.11, 1.19, 1.105, 1.119 | `server_mob_events`, `held_mobs`, `navigation_modes`, `mob_scale`, `mob_data`, `mob_use`, `mob_follow`, `mob_attack`, `mob_act`, `mob_senses`, `mob_gear` | F26, F27, F28 |
 | NPC-er | [[docs/NPC-API\|NPC API]] | 1.0, 1.19, 1.109 | `npcs`, `npc_use` | F26, F44 |
 | Spilleren | [[docs/Gjenstander-API\|Gjenstander API]] | 1.0, 1.31 |  | F27 |

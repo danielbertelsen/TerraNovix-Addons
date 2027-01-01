@@ -31,3 +31,5 @@ Drawers that touch are one storage. Connect a pipe to one of them, and every ite
 Build a closed box of **storage walls** with 1 to 7 blocks of room inside, and put the **controller** in one of the walls. Press {key:place} on the controller to see where the walls go. The storage holds 64 kinds and 4096 things for each block inside. One kind can fill a quarter of it. Pipes connect anywhere on the wall, and glass works as a window.
 {recipe nordic_logistics:storage_wall}
 {recipe nordic_logistics:storage_controller}
+
+A control hatch from Nordic Circuits in the wall of the big storage reports how much is in it, also per item.

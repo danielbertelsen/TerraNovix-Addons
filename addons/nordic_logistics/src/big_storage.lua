@@ -13,7 +13,7 @@ tnx.register_grid_node({ block = M.CTRL, resource = "tnx:items", role = "storage
                          slot_capacity = M.PER_BLOCK / 4, gather = true, ranges = { capacity = { min = M.PER_BLOCK, max = M.PER_BLOCK * M.MAX ^ 3 } } })
 tnx.register_multiblock({
     id = M.ID, controller = M.CTRL,
-    frame = { walls = { M.WALL, "base:glass" }, corners = M.WALL, inside = { "base:air" },
+    frame = { walls = { M.WALL, "base:glass", "#tnx:control_hatch" }, corners = M.WALL, inside = { "base:air" },
               min = { x = 1, y = 1, z = 1 }, max = { x = M.MAX, y = M.MAX, z = M.MAX } },
 })
 

@@ -1,0 +1,1 @@
+{ "format": 1, "id": "machines_probe", "name": "Machines probe", "version": "0.0.1", "description": "Bare for testen.", "api": "1.285", "runtime": "lua", "main": "main.lua", "depends": ["nordic_circuits", "nordic_ores", "nordic_oil", "nordic_power", "nordic_nuclear", "nordic_logistics", "nordic_rails", "nordic_farming"], "permissions": ["world.edit"] }

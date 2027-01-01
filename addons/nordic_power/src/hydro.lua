@@ -63,8 +63,28 @@ local function trace(port)
   return ports
 end
 
+-- What an intake lets through and a turbine gives, for automation; written when it changes.
+local OUTPUT = prefix .. "hydro_output"
+tnx.register_component_type({ id = OUTPUT, fields = {
+  water = { type = "number", unit = "m3/s", min = 0, default = 0 }, power = { type = "number", unit = "W", min = 0, default = 0 },
+  rpm = { type = "number", unit = "1/min", min = 0, default = 0 },
+} })
+local function catalog(block, ...)
+  local functions = {}
+  for i, f in ipairs({ ... }) do functions[i] = { name = f, component = OUTPUT, field = f, text = "nordic_power.io." .. f } end
+  tnx.set_components(block, { components = { [OUTPUT] = {} } })
+  tnx.register_io({ block = block, functions = functions })
+end
+local function report(pos, values)
+  local now = tnx.components.get_block(pos, OUTPUT)
+  if not now then return end
+  for name, v in pairs(values) do
+    if now[name] ~= v then return tnx.components.set_block(pos, OUTPUT, values) end
+  end
+end
+
 local intakes = {}   -- port key -> { water in front of it, owner = controller key }
-local turbines = {}  -- controller key -> { pos, shaft, ports, torque, flow, drop }
+local turbines = {}  -- controller key -> { pos, shaft, ports, wanted, torque, flow, drop }
 local passes = 0
 
 local function run(t, torque)
@@ -78,7 +98,8 @@ local function refresh()
   passes = passes + 1
   for _, m in ipairs(tnx.multiblock.list(INTAKE)) do
     local k = key(cell(m, m.orientation, 0, -1, 0))
-    local water = intake_water(m, m.orientation)
+    local water = station.held(m) and 0 or intake_water(m, m.orientation)  -- a control hatch closes the gate
+    if water then report(m, { water = math.floor(flow_of(water) * 100 + .5) / 100 }) end
     if water then intakes[k] = { water = water, owner = key(m) } end
   end
   local users = {}
@@ -104,7 +125,20 @@ local function refresh()
         end
       end
       t.flow, t.drop = flow, drop
-      run(t, math.min(MAX_TORQUE, math.floor(watts / RAD)))
+      t.wanted = math.min(MAX_TORQUE, math.floor(watts / RAD))
+    end
+  end
+end
+
+-- Every second: what the turbine gives now, and nothing while a control hatch holds it.
+local function drive()
+  for _, t in pairs(turbines) do
+    if t.wanted then
+      run(t, station.held(t.pos) and 0 or t.wanted)
+      local grid = tnx.grid.info(t.shaft) or {}
+      local on = (t.torque or 0) >= 1
+      report(t.pos, { water = on and math.floor((t.flow or 0) * 100 + .5) / 100 or 0, rpm = on and RPM or 0,
+        power = on and math.floor(math.abs(grid.flow or 0) / 100 + .5) * 100 or 0 })
     end
   end
 end
@@ -147,16 +181,18 @@ return function(blocks, block)
   -- Written with the lake to the north and the player on dry land to the south; the penstock leaves under the control.
   tnx.register_multiblock({ id = INTAKE, controller = INTAKE, mirror = false,
     pattern = { { "GGG", "WOW" }, { "GGG", "WCW" }, { "WWW", "WWW" } },
-    key = { C = INTAKE, G = prefix .. "intake_grate", W = prefix .. "intake_wall", O = PORT } })
+    key = { C = INTAKE, G = prefix .. "intake_grate", W = { prefix .. "intake_wall", station.CONTROL }, O = PORT } })
   tnx.register_multiblock({ id = TURBINE, controller = TURBINE, mirror = false,
     pattern = { { "TTPTT", "TTTTT", "TTTTS", "TTCTT" }, { " TTT ", "TTTTT", "TTTTT", " TTT " }, { "     ", " TTT ", " TTT ", "     " } },
-    key = { C = TURBINE, T = prefix .. "turbine_casing", P = PORT, S = SHAFT },
+    key = { C = TURBINE, T = { prefix .. "turbine_casing", station.CONTROL }, P = PORT, S = SHAFT },
     formed_model = { id = prefix .. "water_turbine", texture = prefix .. "machinery", clips = { idle = "ccw" } } })
   for _, id in ipairs({ INTAKE, TURBINE }) do
     tnx.register_machine({ id = id, block = id, screen = false, states = { "still" },
       fx = id == TURBINE and { idle = { sound = prefix .. "water_turbine", range = 32 } } or nil,
       buffers = { ["base:stone"] = { capacity = 1, port = "none" } } })
   end
+  catalog(INTAKE, "water")
+  catalog(TURBINE, "water", "power", "rpm")
   station.add(INTAKE, { title = "block.nordic_power.water_intake", plans = { { id = INTAKE } }, status = intake_status })
   station.add(TURBINE, { title = "block.nordic_power.water_turbine", plans = { { id = TURBINE } }, status = turbine_status })
 
@@ -181,6 +217,9 @@ return function(blocks, block)
   tnx.on("world_started", function()
     intakes, turbines, passes = {}, {}, 0
     tnx.timers.every(4, "hydro")
+    tnx.timers.every(1, "hydro_drive")
   end)
-  tnx.on("timer", function(e) if e.name == "hydro" then refresh() end end)
+  tnx.on("timer", function(e)
+    if e.name == "hydro" then refresh() elseif e.name == "hydro_drive" then drive() end
+  end)
 end

@@ -4,6 +4,13 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.287 (2027-01-01, Styringsluker på generatorer, motorer og trafoer (punkt 877))
+- **`run` fra en PLS eller styringsluke stopper blokka i nettet:** en kilde, et lager eller en multiblokk-omformer er ute av nettet så lenge `run` er usant, også når maskinen bare viser en tilstand. Blokkas egen bryter røres ikke.
+- **Omformere kan leses:** `power` (W ut), `rpm` og `voltage` (`voltage_b` når begge sidene er strøm).
+- Maskiner uten oppskrifter og drivverk viser ikke lenger `speed`, `recipe`, `select_recipe`, `progress` og `cycles` i lista over det de kan.
+- Test: `native/bench/plc_io_test.cpp`.
+- Egenskaper: `io_converters`.
+
 ## 1.286 (2027-01-01, Dreide og tilkoblede blokker i multiblokker, tekstfelt som følger tastene (punkt 876))
 - En blokk i `walls`, `corners`, `inside`, `key` eller `hatches` gjelder nå også variantene spillet lager av den: dreide (`rotates`) og tilkoblede (`connects`). Før passet bare blokka slik den er skrevet, og en addon kan ikke føre opp variantene selv. Nå kan en boks ha skap, terminaler og kabler i seg.
 - Test: `native/bench/multiblock_frame_test.cpp`.

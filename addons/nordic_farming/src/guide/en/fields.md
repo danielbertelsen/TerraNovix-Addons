@@ -33,3 +33,5 @@ Flax becomes thread.
 - The **harvester** cuts ripe plants within 4 blocks, sows them again and keeps the harvest. Open it to take it out, or let pipes collect it.
 - A **beehive** with a swarm within 6 blocks gives extra harvest.
 - Place the sprinkler and the harvester at the same height as the plants.
+
+A control hatch from Nordic Circuits against the harvester can stop it, and report how full it is.

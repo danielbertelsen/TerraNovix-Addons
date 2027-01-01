@@ -1,3 +1,4 @@
+local station = require("station")
 local prefix = "nordic_power:"
 local cabinet_box = { .10, .30, .10, .90, .99, .90 }
 local designs = {
@@ -83,7 +84,7 @@ return function(block)
         rotates = options.visible, place = "face_player", name_key = title,
         drops = options.rotation and options.rotation > 0 and prefix .. options.name or nil })
     local low, high = terminal(spec.low), terminal(spec.high)
-    local key = { C = official_id, F = prefix .. "transformer_frame", R = prefix .. "transformer_core", L = low, H = high }
+    local key = { C = official_id, F = { prefix .. "transformer_frame", station.CONTROL }, R = prefix .. "transformer_core", L = low, H = high }
     if options.rotation then
       local suffix = installed[options.rotation + 1]
       low, high = prefix .. "bushing_" .. spec.low .. suffix, prefix .. "bushing_" .. spec.high .. suffix
@@ -109,14 +110,14 @@ return function(block)
   end
 
   for _, spec in ipairs(designs) do
-    local station = spec.id .. "_station"
+    local roof = spec.id .. "_station"
     register(spec, spec.id, spec.pattern, spec.id .. "_formed", { cabinet = true })
-    register(spec, station, roof_stations[spec.id], station .. "_formed", {})
+    register(spec, roof, roof_stations[spec.id], roof .. "_formed", {})
     local pattern, offset = with_side_cabinet(roof_stations[spec.id])
-    register(spec, station .. "_cabinet", pattern, station .. "_formed", { cabinet = true, offset = offset })
-    local name = station .. "_control"
+    register(spec, roof .. "_cabinet", pattern, roof .. "_formed", { cabinet = true, offset = offset })
+    local name = roof .. "_control"
     for i, suffix in ipairs(directions) do
-      local cabinet = register(spec, name .. installed[i], pattern, station .. "_tank", {
+      local cabinet = register(spec, name .. installed[i], pattern, roof .. "_tank", {
         rotation = i - 1, cabinet = true, visible = i == 1, offset = offset, name = name,
       })
       placement[prefix .. name .. suffix] = cabinet
@@ -171,7 +172,7 @@ return function(block)
       state = readings and (readings.input or 0) > 0 and "flowing" or ((low_live or high_live) and "idle" or "unpowered")
     end
     tnx.ui.open(player, window, { title = cabinet.title, width = 350, widgets = {
-      { type = "label", text = lang .. state },
+      { type = "label", text = station.held(pos) and "nordic_power.station.held" or lang .. state },
       { type = "label", text = lang .. "low_side", args = low },
       { type = "label", text = lang .. "high_side", args = high },
       { type = "button", id = "show_blocks", text = lang .. "show_blocks", close = true },

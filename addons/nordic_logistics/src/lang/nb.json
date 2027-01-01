@@ -132,6 +132,9 @@
     "block.nordic_logistics.storage_controller": "Styring for stort lager",
     "item.nordic_logistics.storage_upgrade_iron": "Lageroppgradering i jern (x2)",
     "item.nordic_logistics.storage_upgrade_steel": "Lageroppgradering i stål (x4)",
-    "item.nordic_logistics.storage_upgrade_titanium": "Lageroppgradering i titan (x8)"
+    "item.nordic_logistics.storage_upgrade_titanium": "Lageroppgradering i titan (x8)",
+    "nordic_logistics.big_tank.io.full": "Hvor full tanken er, 0 til 1",
+    "nordic_logistics.big_tank.io.amount": "Hvor mye som er i den nå",
+    "nordic_logistics.big_tank.io.fluid": "Væsken i tanken, tom = ingen"
   }
 }

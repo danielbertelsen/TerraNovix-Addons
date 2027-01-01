@@ -1,5 +1,8 @@
 # Nordic Rails
 
+## 0.16.0 (punkt 877)
+- **Styringsluker** fra Nordic Circuits i skapet på matestasjonen: slå strømmen i skinnene av og på, og se hvor mye som er lagret.
+
 ## 0.15.0
 - **Tunnelbor** (punkt 878): en ferdig vogn som graver en tunnel fra enden av et togspor, 5 bred og 7 høy, legger skinnene etter seg og fyller lastelukene i toget med stein og malm. Styreskapet har start og stopp, tre farter, sving på 45 grader og bakke på 1 per 10.
 - Boren tetter vann og lava, støper sand og grus i taket og legger gulv over huler. Den venter når lukene er fulle eller brenselet eller skinnene tar slutt, og stopper ved grunnfjell, vernede områder, andre spor og vogner. Alt annet graver den gjennom, også maskiner og kister, og innholdet havner i lasten eller på bakken.

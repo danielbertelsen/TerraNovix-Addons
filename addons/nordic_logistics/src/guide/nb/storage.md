@@ -31,3 +31,5 @@ Skuffer som står inntil hverandre, er ett lager. Koble et rør til en av dem, s
 Bygg en lukket boks av **lagervegger** med 1 til 7 blokker rom inni, og sett **styringen** i en av veggene. Trykk {key:place} på styringen for å se hvor veggene skal stå. Lageret holder 64 slag og 4096 ting for hver blokk inni. Ett slag kan fylle en firedel. Rør kan kobles til hvor som helst på veggen, og glass kan brukes som vindu.
 {recipe nordic_logistics:storage_wall}
 {recipe nordic_logistics:storage_controller}
+
+En styringsluke fra Nordic Circuits i veggen på det store lageret melder hvor mye som ligger der, også per vare.

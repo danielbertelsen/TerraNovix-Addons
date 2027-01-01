@@ -338,6 +338,9 @@
     "mod.nordic_circuits.fbd.kind.out_text": "Vis tekst",
     "mod.nordic_circuits.fbd.tip.out_text": "Skriver en linje eller en knapp på en skjerm. Uten ledning vises bare teksten",
     "mod.nordic_circuits.fbd.param.label": "Tekst",
-    "mod.nordic_circuits.fbd.param.unit": "Enhet"
+    "mod.nordic_circuits.fbd.param.unit": "Enhet",
+    "mod.nordic_circuits.plc.fn.power": "Effekten som kommer ut nå",
+    "mod.nordic_circuits.plc.fn.voltage_b": "Spenning på den andre siden",
+    "mod.nordic_circuits.plc.fn.rpm_b": "Turtall på den andre siden"
   }
 }

@@ -117,7 +117,8 @@ tnx.register_update({ block = SPRINKLER, near = 10, away = 60, wake = true })
 
 tnx.on("block_update", function(e)
   if (e.frame or 0) ~= 0 then return end
-  if e.block == HARVESTER then harvest(e)
+  if e.block == HARVESTER then
+    if tnx.io.read(e.x, e.y, e.z, "run") ~= false then harvest(e) end -- en styringsluke eller PLS kan stoppe den
   elseif e.block == SPRINKLER then water(e, e.dt) end
 end)
 

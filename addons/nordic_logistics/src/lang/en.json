@@ -132,6 +132,9 @@
     "block.nordic_logistics.storage_controller": "Large Storage Controller",
     "item.nordic_logistics.storage_upgrade_iron": "Iron Storage Upgrade (x2)",
     "item.nordic_logistics.storage_upgrade_steel": "Steel Storage Upgrade (x4)",
-    "item.nordic_logistics.storage_upgrade_titanium": "Titanium Storage Upgrade (x8)"
+    "item.nordic_logistics.storage_upgrade_titanium": "Titanium Storage Upgrade (x8)",
+    "nordic_logistics.big_tank.io.full": "How full the tank is, 0 to 1",
+    "nordic_logistics.big_tank.io.amount": "How much it holds now",
+    "nordic_logistics.big_tank.io.fluid": "The fluid in the tank, empty = none"
   }
 }

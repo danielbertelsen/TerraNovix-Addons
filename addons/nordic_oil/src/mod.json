@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_oil",
   "name": "Nordic Oil",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
   "category": "machines",
   "api": "1.282",
@@ -10,7 +10,7 @@
   "main": "main.lua",
   "depends": [ "base", "nordic_machines", "nordic_logistics", "nordic_power" ],
   "optional_depends": [ "nordic_ores" ],
-  "requires": [ "pollution_kinds" ],
+  "requires": [ "multiblock_tags", "io_catalog", "pollution_kinds" ],
   "permissions": [ "world.edit", "players.items", "events.cancel", "chunks.hold" ],
   "world_options": [
     { "id": "field_size", "type": "choice", "default": "normal",

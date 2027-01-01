@@ -7,7 +7,8 @@ local INPUT_HATCH = PREFIX .. "item_input_hatch"
 local OUTPUT_HATCH = PREFIX .. "item_output_hatch"
 local REACH2 = 36
 
-local M = { machines = {}, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATCH }
+local M = { machines = {}, INPUT_HATCH = INPUT_HATCH, OUTPUT_HATCH = OUTPUT_HATCH,
+    CONTROL = "#tnx:control_hatch" } -- the control hatches of Nordic Circuits, when it is there
 local sessions, filtered, inlets = {}, {}, {}
 local previews = {} -- player -> { def, x, y, z, orientation }: the one hologram a player has up
 local TEXT = "nordic_ores.machine."

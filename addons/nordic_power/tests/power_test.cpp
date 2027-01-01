@@ -242,7 +242,7 @@ static void test_water_wheel() {
 				e.w.place(e.mm, p.x, p.y, p.z, orientation ? "base:water_current_n_12" : "base:water_current_w_12");
 			}
 		e.run(60);
-		CHECK_MSG(info(e, 0, 20, 0).find("info true off 100.0") == 0, "snudd elv: " + info(e, 0, 20, 0));
+		CHECK_MSG(info(e, 0, 20, 0).find("info true cw 100.0") == 0, "snudd elv: " + info(e, 0, 20, 0));
 		// a missing paddle stops everything
 		e.w.place(e.mm, 0, 21, 0, "base:air");
 		e.run(60);
@@ -255,7 +255,7 @@ static void test_water_wheel() {
 	CHECK(build(e, "nordic_power:water_wheel_large", 0, 20, 0) == 21);
 	for (int y = 16; y <= 24; y++) e.w.place(e.mm, 3, y, 0, "base:water_fall");
 	e.run(60);
-	CHECK_MSG(info(e, 0, 20, 0).find("info true off 300.0") == 0, "foss på stort hjul: " + info(e, 0, 20, 0));
+	CHECK_MSG(info(e, 0, 20, 0).find("info true cw 300.0") == 0, "foss på stort hjul: " + info(e, 0, 20, 0));
 }
 
 static void test_windmill() {

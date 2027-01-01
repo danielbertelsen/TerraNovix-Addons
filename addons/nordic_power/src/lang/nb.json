@@ -514,6 +514,10 @@
     "nordic_power.steam.need_water": "Hold en bøtte vann.",
     "nordic_power.steam.need_fuel": "Hold kull, stokker eller en bøtte flytende brensel.",
     "nordic_power.steam.full": "Det er ikke plass til mer.",
-    "nordic_power.steam.not_built": "Kjelen er ikke ferdig bygget."
+    "nordic_power.steam.not_built": "Kjelen er ikke ferdig bygget.",
+    "nordic_power.station.held": "Stoppet av en styringsluke eller PLS",
+    "nordic_power.io.water": "Vannet som går gjennom nå",
+    "nordic_power.io.power": "Effekten den gir nå",
+    "nordic_power.io.rpm": "Turtall på akselen"
   }
 }

@@ -13,11 +13,17 @@ tnx.register_grid_node({ block = M.PORT, resource = "tnx:fluid", role = "storage
 tnx.register_component_type({ id = M.STATE, fields = {
     fluid = { type = "string", default = "" },
     amount = { type = "number", unit = "m3", min = 0, default = 0 },
+    held = { type = "number", unit = "m3", min = 0, default = 0 }, full = { type = "number", unit = "1", min = 0, max = 1, default = 0 }, -- with the ports, as the gauge shows it
 } })
 tnx.set_components(M.CTRL, { components = { [M.STATE] = {} } })
+tnx.register_io({ block = M.CTRL, functions = { -- for a PLC or a control hatch in the wall
+    { name = "full", component = M.STATE, field = "full", text = TEXT .. "io.full" },
+    { name = "amount", component = M.STATE, field = "held", text = TEXT .. "io.amount" },
+    { name = "fluid", component = M.STATE, field = "fluid", text = TEXT .. "io.fluid" },
+} })
 tnx.register_multiblock({
     id = M.ID, controller = M.CTRL,
-    frame = { walls = { M.WALL, M.PORT, "base:glass" }, corners = M.WALL, inside = { "base:air" },
+    frame = { walls = { M.WALL, M.PORT, "base:glass", "#tnx:control_hatch" }, corners = M.WALL, inside = { "base:air" },
               min = { x = 1, y = 1, z = 1 }, max = { x = M.MAX, y = M.MAX, z = M.MAX } },
     hatches = { { block = M.PORT } }, -- only so multiblock.info lists where the ports are
 })
@@ -114,6 +120,9 @@ local function gauge_id(c) return box.gauge_id("g_", c) end
 local function show_gauge(c, info)
     local fluid, amount = total(c, info)
     local capacity = info.volume * M.PER_BLOCK
+    local held, full = math.floor(amount), math.floor(math.min(1, amount / capacity) * 100 + 0.5) / 100
+    local now = tnx.components.get_block(c.x, c.y, c.z, M.STATE) or {}
+    if now.held ~= held or now.full ~= full then tnx.components.set_block(c.x, c.y, c.z, M.STATE, { held = held, full = full }) end
     tnx.multiblock.set_fill(c.x, c.y, c.z, amount > EPS and { item = fluid, level = math.min(1, amount / capacity) } or nil)
     local kind = fluid ~= "" and tnx.fluids.get(fluid)
     local h = math.max(1, math.floor(200 * math.min(1, amount / capacity) + 0.5))

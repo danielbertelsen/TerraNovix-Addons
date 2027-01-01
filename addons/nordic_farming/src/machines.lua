@@ -52,7 +52,6 @@ local function define(name)
     for _, i in ipairs(r.inputs) do inputs[i[1]] = i[2] end
     tnx.register_machine_recipe({ id = prefix .. r.id, machine = id, time = r.time, inputs = inputs, outputs = r.outputs })
     rows[#rows + 1] = { id = r.id, item = r.item }
-    rows[#rows + 1] = { id = r.id, item = r.item }
   end
 
   local function render(s, info)

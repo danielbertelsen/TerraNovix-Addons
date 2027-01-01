@@ -1,7 +1,8 @@
 # Nordic Villages: endringer
 
 ## 0.8.5 (punkt 881)
-- Folk kommer over gjerder også når gjerder stopper dyr, så bonden kommer inn på den inngjerdede åkeren (`crosses_fences`).
+- Folk åpner dører og grinder og lukker dem etter seg, også fra andre addons (`opens_doors`). Før gikk de gjennom lukkede dører.
+- Åkeren bak gårdshuset har fått en grind ut mot landet. Et gjerde stopper folk også, så de bruker grinda eller huset.
 
 ## 0.8.4
 - Smeden selger Nordic Machines sin stålbarre når den er på, så den kan brukes i maskindeler.

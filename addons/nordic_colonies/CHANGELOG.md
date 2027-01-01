@@ -1,5 +1,10 @@
 # Endringer
 
+## 0.19.2 (punkt 881)
+- Åkeren til gården har fått en grind foran, på alle tre nivåer. Åpningen som var der, vendte inn mot husveggen, så bonden måtte hoppe over gjerdet.
+- Gårder som alt står, får grinda når de bygges ut. Til da kan spilleren sette en grind i gjerdet selv.
+- `tools/pack.py` regner et gjerde som en vegg og sier fra om en innhegning uten port.
+
 ## 0.19.1 (punkt 780)
 - Lyd: klokke når kolonien grunnlegges og vokser, klang når noe er forsket ferdig, horn ved angrep, og innbyggerne hilser med stemme.
 

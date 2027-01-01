@@ -27,7 +27,8 @@ def check(name, s):
 
 def check_way_out(name, s):
     """Whoever stands on the floor must find the way to the entrance, by the rules of the game's route search (core/mobs/mob_path.cpp):
-    two cells high, one step up at a time, every block but a door is in the way (also a carpet, which is stepped up on)."""
+    two cells high, one step up at a time, every block but a door or a gate is in the way (also a carpet, which is stepped up on),
+    and nobody gets over a fence."""
     layers, pal = s["layers"], s["palette"]
     depth, width = len(layers[0]), len(layers[0][0])
     start = tuple(next(m["at"] for m in s["markers"] if m["type"] == "entrance"))
@@ -37,13 +38,16 @@ def check_way_out(name, s):
         if y >= len(layers) or not (0 <= x < width and 0 <= z < depth):
             return y >= floor
         ch = layers[y][z][x]
-        return y >= floor if ch == " " else ch == "." or "door_" in pal[ch]
+        return y >= floor if ch == " " else ch == "." or "door_" in pal[ch] or ":gate_" in pal[ch]
+
+    def fence(x, y, z):
+        return 0 <= y < len(layers) and 0 <= x < width and 0 <= z < depth and layers[y][z][x] not in ". " and "fence" in pal[layers[y][z][x]]
 
     def body(x, y, z):
         return free(x, y, z) and free(x, y + 1, z)
 
     def stand(x, y, z):
-        return body(x, y, z) and not free(x, y - 1, z)
+        return body(x, y, z) and not free(x, y - 1, z) and not fence(x, y - 1, z)
 
     def steps(x, y, z):
         for x1, z1 in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):

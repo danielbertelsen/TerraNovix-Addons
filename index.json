@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T12:09:10Z",
+  "generated": "2027-01-01T12:30:48Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -24,7 +24,7 @@
       "url": "releases/nordic_animals/nordic_animals-0.11.1.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.11.1/nordic_animals-0.11.1.zip",
       "sha256": "213a3023c0bdeeb431be801da15602bfe08900c9871b10b3f8d168c6a497e5ba",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.2.7",
         "0.2.14",
@@ -84,7 +84,7 @@
       "url": "releases/nordic_bifrost/nordic_bifrost-0.1.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_bifrost-0.1.0/nordic_bifrost-0.1.0.zip",
       "sha256": "6c0814da515861e5720ccd41cfda5352003aa82122f8438eb7bc09cbfe72e4ce",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0"
       ]
@@ -124,7 +124,7 @@
       "url": "releases/nordic_biomes/nordic_biomes-0.18.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_biomes-0.18.0/nordic_biomes-0.18.0.zip",
       "sha256": "f48c65752d83bb2004d7136f1d7d79fbc83b7fefb572c29adef901c7750b34c5",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.3.7",
         "0.4.0",
@@ -211,7 +211,7 @@
       "url": "releases/nordic_boats/nordic_boats-0.6.5.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.6.5/nordic_boats-0.6.5.zip",
       "sha256": "ebb0d6f78b6adee7d91c4f9aff949f1050d26e63f7d644675e231b96f725df75",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -254,7 +254,7 @@
       "url": "releases/nordic_building_blocks/nordic_building_blocks-0.6.1.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_building_blocks-0.6.1/nordic_building_blocks-0.6.1.zip",
       "sha256": "2154a3f568e21d8a110ab7a1d39f8c00e8bda3100ba4279d2e64c2f59765ba01",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.9",
         "0.2.5",
@@ -273,7 +273,7 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, hatches that read and run machines and multiblocks from the PLC or straight from bundled cable with a job for each colour, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.280",
       "requires": [
@@ -319,11 +319,11 @@
         "players.items",
         "data.store"
       ],
-      "size": 359037,
-      "url": "releases/nordic_circuits/nordic_circuits-0.9.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.9.0/nordic_circuits-0.9.0.zip",
-      "sha256": "f73a4f0838c46d82b4371b210a9e1cd958bfb851a0631d6bed8f0c79dd35f511",
-      "validated_api": "1.286",
+      "size": 359139,
+      "url": "releases/nordic_circuits/nordic_circuits-0.9.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.9.1/nordic_circuits-0.9.1.zip",
+      "sha256": "8a589e875696185007c9d073bbc9b97aba2a5c3204bf0e218c2defb5a640bfc8",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -340,7 +340,8 @@
         "0.7.4",
         "0.8.0",
         "0.8.1",
-        "0.9.0"
+        "0.9.0",
+        "0.9.1"
       ]
     },
     {
@@ -382,7 +383,7 @@
       "url": "releases/nordic_colonies/nordic_colonies-0.19.1.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.19.1/nordic_colonies-0.19.1.zip",
       "sha256": "478948adf3ee2876009ecee9fa39591c1ed9e73ef4fc19eb22b63ad029cc6945",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -452,7 +453,7 @@
       "url": "releases/nordic_enemies/nordic_enemies-0.6.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_enemies-0.6.0/nordic_enemies-0.6.0.zip",
       "sha256": "2a9169d79026b47704e36929a4d0d13c8426e42b5d197096ae1723b4e796bc87",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -468,10 +469,11 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.5.2",
+      "version": "0.6.0",
       "description": "Farming, kitchen, fishing and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey and beeswax, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, a fishing rod with six fish, and 16 dyes made from the plants.",
-      "api": "1.168",
+      "api": "1.280",
       "requires": [
+        "io_catalog",
         "climate_precipitation",
         "crops",
         "extensions",
@@ -496,11 +498,11 @@
         "players.items",
         "events.cancel"
       ],
-      "size": 908762,
-      "url": "releases/nordic_farming/nordic_farming-0.5.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.5.2/nordic_farming-0.5.2.zip",
-      "sha256": "b37be8fa7b1e39af7727589c527ca7c3f37801eb329afa9cd9a85e70b75e568a",
-      "validated_api": "1.286",
+      "size": 908914,
+      "url": "releases/nordic_farming/nordic_farming-0.6.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.6.0/nordic_farming-0.6.0.zip",
+      "sha256": "18d5d58f53192c1703b484255dda1c2d1607dcb2e3c6ee8dd3d10d298bc47159",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -519,16 +521,19 @@
         "0.4.1",
         "0.5.0",
         "0.5.1",
-        "0.5.2"
+        "0.5.2",
+        "0.6.0"
       ]
     },
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.284",
       "requires": [
+        "multiblock_tags",
+        "io_catalog",
         "grid_drawers",
         "block_hit",
         "storage_chests",
@@ -562,11 +567,11 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 311252,
-      "url": "releases/nordic_logistics/nordic_logistics-0.11.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.11.0/nordic_logistics-0.11.0.zip",
-      "sha256": "34fc6ba7fbed5613d55ad95b36af9dc6a2c3631aac283619b63cd76ee4101174",
-      "validated_api": "1.286",
+      "size": 311787,
+      "url": "releases/nordic_logistics/nordic_logistics-0.12.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.12.0/nordic_logistics-0.12.0.zip",
+      "sha256": "9241800eb87f36229f0d3e0e7a3f76bd3c5823bbed990197251aaabfbe8bcf5c",
+      "validated_api": "1.287",
       "versions": [
         "0.3.0",
         "0.4.0",
@@ -580,7 +585,8 @@
         "0.9.0",
         "0.9.1",
         "0.10.0",
-        "0.11.0"
+        "0.11.0",
+        "0.12.0"
       ]
     },
     {
@@ -609,7 +615,7 @@
       "url": "releases/nordic_machines/nordic_machines-0.4.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_machines-0.4.0/nordic_machines-0.4.0.zip",
       "sha256": "b78488cce9cec3233b8aa305a0e47b1541b75597cb7c4c9e95fe17851d217fb1",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -651,7 +657,7 @@
       "url": "releases/nordic_maps/nordic_maps-0.2.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_maps-0.2.0/nordic_maps-0.2.0.zip",
       "sha256": "f76991683af6a678701ec2b8a414f2351762cb1a863f4cff86e9a237db27e0f8",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0"
@@ -660,7 +666,7 @@
     {
       "id": "nordic_nuclear",
       "name": "Nordic Nuclear",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "description": "Two reactors you lay out yourself in a shell of any size, with fuel, control rods, water channels and pumps that need electricity: one of graphite that runs on natural uranium and boils its own steam, and a safer one of water that needs uranium from the centrifuge and a steam generator. The steam drives the turbines in Nordic Power. Nothing stops it for you: the shell glows red when it gets too hot, there is a scram button, and measurements and signals to build your own safety system from. Radiation that walls hold back, radiation dose, Geiger counter, protective suit, lead case and iodine tablets, a pool of water and lead casks for the spent fuel, and a meltdown you choose the size of per world.",
       "api": "1.282",
       "requires": [
@@ -691,27 +697,30 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 331256,
-      "url": "releases/nordic_nuclear/nordic_nuclear-0.6.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.6.0/nordic_nuclear-0.6.0.zip",
-      "sha256": "6eac339a323a9a51ebb4127e688241c6c4aecea10b36c23b2b3ddeb06960fd73",
-      "validated_api": "1.286",
+      "size": 331267,
+      "url": "releases/nordic_nuclear/nordic_nuclear-0.6.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_nuclear-0.6.1/nordic_nuclear-0.6.1.zip",
+      "sha256": "186510ec224bff9bf8c10b58164969207eb53e1c0eb9f365c78a48d628b8bcbf",
+      "validated_api": "1.287",
       "versions": [
         "0.2.0",
         "0.3.0",
         "0.4.0",
         "0.4.1",
         "0.5.0",
-        "0.6.0"
+        "0.6.0",
+        "0.6.1"
       ]
     },
     {
       "id": "nordic_oil",
       "name": "Nordic Oil",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "Oil ponds and underground pockets, huge oil fields under the bedrock (most of them under the sea), pumpjacks, drilling rigs, a refinery, a chemical plant for rubber, plastic and asphalt, and petrol and diesel engines.",
       "api": "1.282",
       "requires": [
+        "multiblock_tags",
+        "io_catalog",
         "pollution_kinds"
       ],
       "depends": [
@@ -729,11 +738,11 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 503825,
-      "url": "releases/nordic_oil/nordic_oil-0.5.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.5.0/nordic_oil-0.5.0.zip",
-      "sha256": "372c17b46cb70b57eadc590027938e76a82f8667136a6aed89a2dd5da0ce585a",
-      "validated_api": "1.286",
+      "size": 504900,
+      "url": "releases/nordic_oil/nordic_oil-0.6.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_oil-0.6.0/nordic_oil-0.6.0.zip",
+      "sha256": "d9a500bd8053305d1295f8b33037fe2aa69c38645574145425ac6bde043a584c",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.1.1",
@@ -742,16 +751,20 @@
         "0.3.0",
         "0.3.1",
         "0.4.0",
-        "0.5.0"
+        "0.5.0",
+        "0.6.0"
       ]
     },
     {
       "id": "nordic_ores",
       "name": "Nordic Ores",
-      "version": "0.13.2",
+      "version": "0.14.0",
       "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
-      "api": "1.186",
-      "requires": [],
+      "api": "1.280",
+      "requires": [
+        "multiblock_tags",
+        "io_catalog"
+      ],
       "depends": [
         "base"
       ],
@@ -766,11 +779,11 @@
         "data.store",
         "chunks.hold"
       ],
-      "size": 2894278,
-      "url": "releases/nordic_ores/nordic_ores-0.13.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.13.2/nordic_ores-0.13.2.zip",
-      "sha256": "f1c209e4c4c89eb56dc67011d9a5504542bded9d23312d31ba8aea9855fb7d02",
-      "validated_api": "1.286",
+      "size": 2895273,
+      "url": "releases/nordic_ores/nordic_ores-0.14.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ores-0.14.0/nordic_ores-0.14.0.zip",
+      "sha256": "c4ea79486e90cfd072c0ff11761639e7e1c192b32a584b01b2dc19d895fb725b",
+      "validated_api": "1.287",
       "versions": [
         "0.1.3",
         "0.2.4",
@@ -791,16 +804,20 @@
         "0.12.3",
         "0.13.0",
         "0.13.1",
-        "0.13.2"
+        "0.13.2",
+        "0.14.0"
       ]
     },
     {
       "id": "nordic_power",
       "name": "Nordic Power",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "description": "Water wheels, windmills, a large wind turbine, hydro power, steam boilers and turbines, gearboxes, generators, electric motors, cables, pylons and transformer stations.",
-      "api": "1.282",
+      "api": "1.287",
       "requires": [
+        "multiblock_tags",
+        "io_catalog",
+        "io_converters",
         "resource_grid",
         "standard_resources",
         "ui_windows",
@@ -856,11 +873,11 @@
         "events.cancel",
         "players.items"
       ],
-      "size": 2582438,
-      "url": "releases/nordic_power/nordic_power-0.12.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.12.0/nordic_power-0.12.0.zip",
-      "sha256": "ba425af94718a5654eff8c8b84b505b290996f4e9733d90d75f592f2e47e6136",
-      "validated_api": "1.286",
+      "size": 2583960,
+      "url": "releases/nordic_power/nordic_power-0.13.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_power-0.13.0/nordic_power-0.13.0.zip",
+      "sha256": "9f3b5a5d88bdb0d40caa87f3b17a8668a38e913a4bac18afcc0c61fab8c29eab",
+      "validated_api": "1.287",
       "versions": [
         "0.2.4",
         "0.2.5",
@@ -883,16 +900,18 @@
         "0.9.1",
         "0.10.0",
         "0.11.0",
-        "0.12.0"
+        "0.12.0",
+        "0.13.0"
       ]
     },
     {
       "id": "nordic_rails",
       "name": "Nordic Rails",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps, trains without a driver, and a tunnel borer.",
-      "api": "1.271",
+      "api": "1.280",
       "requires": [
+        "multiblock_tags",
         "item_weight",
         "curves",
         "curve_tool",
@@ -939,15 +958,16 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 464043,
-      "url": "releases/nordic_rails/nordic_rails-0.15.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.15.0/nordic_rails-0.15.0.zip",
-      "sha256": "f5db4bab30c3ec1c856e98fd0ede2f98b6cc78ba4a5b9d6d0bfb735c6f0d7dc3",
-      "validated_api": "1.286",
+      "size": 464214,
+      "url": "releases/nordic_rails/nordic_rails-0.16.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.16.0/nordic_rails-0.16.0.zip",
+      "sha256": "fe7267d85e379bb5742f220d51e483e82ddb78a1ead1d062f1e6107f362d4274",
+      "validated_api": "1.287",
       "versions": [
         "0.14.0",
         "0.14.1",
-        "0.15.0"
+        "0.15.0",
+        "0.16.0"
       ]
     },
     {
@@ -982,7 +1002,7 @@
       "url": "releases/nordic_recipes/nordic_recipes-0.6.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_recipes-0.6.0/nordic_recipes-0.6.0.zip",
       "sha256": "1ed453cb30dfdbba58de0216c6e8bd6d0be03debc3cd44bdfb3c7310eb8aa59e",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -1021,7 +1041,7 @@
       "url": "releases/nordic_ruins/nordic_ruins-0.4.1.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.1/nordic_ruins-0.4.1.zip",
       "sha256": "2fa7b9945622895b84a208b5e847e8b0cab85069a7709f80338479fa93892b23",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -1059,7 +1079,7 @@
       "url": "releases/nordic_smithing/nordic_smithing-0.21.0.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.21.0/nordic_smithing-0.21.0.zip",
       "sha256": "876d9ade763f2199d73e3189bb05ef8e96c14d7f7808b8b04a5299aa52dea44d",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -1135,7 +1155,7 @@
       "url": "releases/nordic_survival/nordic_survival-0.5.1.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.5.1/nordic_survival-0.5.1.zip",
       "sha256": "e66545366bf22462f2bb1040ffd7597a9199f430d22f6e4cc76b661e5825de7a",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.0",
         "0.2.0",
@@ -1182,7 +1202,7 @@
       "url": "releases/nordic_villages/nordic_villages-0.8.4.zip",
       "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.8.4/nordic_villages-0.8.4.zip",
       "sha256": "e83587bbb0c6ceecf16db1cfa82062c030bf15dea35c1c73c7ba12755d003d30",
-      "validated_api": "1.286",
+      "validated_api": "1.287",
       "versions": [
         "0.1.7",
         "0.2.0",

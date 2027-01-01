@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.9.1 (punkt 780)
+- Lyd: båndene, pumpa og kompressoren høres når de fører noe. Krever en spillversjon med punkt 873.
+
 ## 0.9.0 (punkt 780)
 - **Lyd:** stengeventilen skrus med et klunk, bestillinger fra terminalen gir et lite signal og en ferdig stor tank klinger. Pumper, kompressorer og bånd er ikke med ennå (spillet mangler en måte å sette lyd på dem).
 - Lydene er CC0-opptak fra Freesound (`Inspirasjon.md`).

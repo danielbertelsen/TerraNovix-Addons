@@ -3,6 +3,7 @@
 // alone and together with Nordic Power, Nordic Ores and Nordic Logistics.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>     (builds the engine once in /tmp/tnxlib)
+#include "ui_delta.h"
 #include "grid_test_world.h"
 
 #include <algorithm>
@@ -114,7 +115,7 @@ static void play(Env &e) {
 	for (const ModAction &a : e.mm.take_actions()) {
 		const std::string item = a.args.get_string("item");
 		int n = int(a.args.get_int("count"));
-		if (a.key == "ui_open") ui = sent[a.args.get_string("id")] = a.args;
+		if (a.key == "ui_open") ui = sent[a.args.get_string("id")] = ui_full(sent[a.args.get_string("id")], a.args);
 		else if (a.key == "ui_close") {
 			if (a.args.get_string("id") == ui.get_string("id")) ui = ui.get_string("id") == N("amount") ? sent[N("terminal")] : ModValue();
 		} else if (a.key == "give") give(item, n);

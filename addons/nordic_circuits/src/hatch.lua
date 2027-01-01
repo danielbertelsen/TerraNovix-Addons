@@ -61,6 +61,7 @@ local function render(player)
     sessions[player] = nil
     return tnx.ui.close(player, WINDOW)
   end
+  s.rows = program.read(tnx.plc.program(s.x, s.y, s.z)) -- en annen spiller kan ha endret den
   local rows, found, target = machine_rows(s)
   s.found = found
   local r = s.rows[s.color]
@@ -131,7 +132,10 @@ local function change(e)
   else
     s.message, s.bad = P .. "protected", true
   end
-  if e.closed then sessions[e.player] = nil else render(e.player) end
+  if e.closed then sessions[e.player] = nil end
+  for player, o in pairs(sessions) do -- alle som har denne luka åpen, ser endringen med en gang
+    if o.x == s.x and o.y == s.y and o.z == s.z then render(player) end
+  end
 end
 tnx.on("ui_action", change)
 tnx.on("ui_changed", change)

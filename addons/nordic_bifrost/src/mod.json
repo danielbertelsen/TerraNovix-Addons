@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_bifrost",
   "name": "Nordic Bifrost",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Storage and autocrafting in digital form. Build a data hall in the size you want, fill disk racks with disks and compute racks with processors, and everything you own is in one window: search, take, put in, or click a thing and choose how many to make. Nothing is seen flying about, so it is quick and easy on the frame rate, but it needs a lot of electricity, and the two highest tiers need 22 kV. Importers and exporters join it to chests, furnaces and machines, a pipe dock joins it to the pipes of Nordic Logistics, townsfolk fetch from the goods hatch as from any chest, and a tablet opens it from afar.",
   "category": "machines",
   "api": "1.286",

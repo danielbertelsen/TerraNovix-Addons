@@ -1,5 +1,8 @@
 # Nordic Bifrost: endringer
 
+## 0.2.2 (punkt 912)
+- Terminalen viser hvem som bestilte hver jobb (punkt 912).
+
 ## 0.2.1 (punkt 898)
 - Nye teksturer.
 

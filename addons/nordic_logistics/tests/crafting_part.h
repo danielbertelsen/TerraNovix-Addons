@@ -75,7 +75,7 @@ static int everywhere(Env &e, const char *item) { // crate, benches, terminal
 static std::vector<std::string> job_rows() {
 	std::vector<std::string> ids;
 	for (const ModValue &r : part("busy") ? part("busy")->find("rows")->items() : std::vector<ModValue>())
-		if (r.get_string("note").find(".job_") != std::string::npos) ids.push_back(r.get_string("id"));
+		if ((r.get_string("note") + (r.find("args") ? r.find("args")->get_string("status") : "")).find(".job_") != std::string::npos) ids.push_back(r.get_string("id"));
 	return ids;
 }
 static int jobs() { return int(job_rows().size()); }

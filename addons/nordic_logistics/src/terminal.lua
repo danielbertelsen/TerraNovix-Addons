@@ -87,18 +87,20 @@ end
 -- What lies ready, what is on its way and what the benches are making. A click takes it, or stops it.
 local function busy_rows(s)
     local rows = {}
-    local function row(value, item, count, note, color)
-        if #rows < 120 then rows[#rows + 1] = { id = row_id(s, "busy", value), item = item, count = count, note = note, color = color } end
+    local function row(value, item, count, note, color, by)
+        local args
+        if by then note, args = TEXT .. "ordered_by", { status = note, by = by } end -- punkt 912
+        if #rows < 120 then rows[#rows + 1] = { id = row_id(s, "busy", value), item = item, count = count, note = note, args = args, color = color } end
     end
     for _, w in ipairs(orders.waiting(s)) do row("take " .. w.key, w.item, math.floor(w.count), TEXT .. "ready", pick.GREEN) end
     for _, j in ipairs(crafting.jobs(s)) do
         local left, all = 0, 0
         for _, st in ipairs(j.steps) do left, all = left + st.left, all + st.runs end
-        row("job " .. j.id, j.item, j.count, TEXT .. (j.lacks and "job_waits" or left == all and "job_fetching" or left > 0 and "job_working" or "on_the_way"), j.lacks and WARN or nil)
+        row("job " .. j.id, j.item, j.count, TEXT .. (j.lacks and "job_waits" or left == all and "job_fetching" or left > 0 and "job_working" or "on_the_way"), j.lacks and WARN or nil, j.by)
     end
     for _, o in ipairs(orders.active(s)) do
         local waits = o.state == "waiting"
-        row("active " .. o.id, tnx.items.split_key(o.item).item, math.ceil(o.left), TEXT .. (waits and "wait_" .. (WAIT[o.reason] and o.reason or "other") or "on_the_way"), waits and WARN or nil)
+        row("active " .. o.id, tnx.items.split_key(o.item).item, math.ceil(o.left), TEXT .. (waits and "wait_" .. (WAIT[o.reason] and o.reason or "other") or "on_the_way"), waits and WARN or nil, orders.ordered_by(o.name))
     end
     return rows
 end
@@ -273,7 +275,7 @@ local function pick_action(player, s, e)
         return leave_pick(player, s)
     end
     s.nodes = network.scan(s, true)
-    local ok, why = pick.order(s)
+    local ok, why = pick.order(s, player)
     if not ok then return tnx.players.message(player, "nordic_logistics." .. why) end
     tnx.play_sound("nordic_logistics:order", s.x + 0.5, s.y + 0.5, s.z + 0.5)
     leave_pick(player, s)

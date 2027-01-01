@@ -44,6 +44,7 @@
     "nordic_logistics.terminal.job_fetching": "Henter ingredienser",
     "nordic_logistics.terminal.job_working": "Lages nå",
     "nordic_logistics.terminal.job_waits": "Venter på ingredienser",
+    "nordic_logistics.terminal.ordered_by": "{status} · bestilt av {by}",
     "nordic_logistics.pick.title": "Hvor mange?",
     "nordic_logistics.pick.keep_title": "Hold hvor mange fylt?",
     "nordic_logistics.pick.stock": "{n} på lager",

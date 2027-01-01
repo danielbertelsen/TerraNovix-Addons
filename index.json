@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-01T19:32:34Z",
+  "generated": "2027-01-01T21:07:41Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -53,7 +53,7 @@
     {
       "id": "nordic_bifrost",
       "name": "Nordic Bifrost",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Storage and autocrafting in digital form. Build a data hall in the size you want, fill disk racks with disks and compute racks with processors, and everything you own is in one window: search, take, put in, or click a thing and choose how many to make. Nothing is seen flying about, so it is quick and easy on the frame rate, but it needs a lot of electricity, and the two highest tiers need 22 kV. Importers and exporters join it to chests, furnaces and machines, a pipe dock joins it to the pipes of Nordic Logistics, townsfolk fetch from the goods hatch as from any chest, and a tablet opens it from afar.",
       "api": "1.286",
       "requires": [
@@ -82,15 +82,16 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 197685,
-      "url": "releases/nordic_bifrost/nordic_bifrost-0.2.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_bifrost-0.2.1/nordic_bifrost-0.2.1.zip",
-      "sha256": "f7c60bffab5c2220efb23d2ef97d321b7a3c78eefc23e8449ee125bd2885e150",
+      "size": 197902,
+      "url": "releases/nordic_bifrost/nordic_bifrost-0.2.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_bifrost-0.2.2/nordic_bifrost-0.2.2.zip",
+      "sha256": "c29d0c44d2baad089e72fb75ddc4142fc0bfd432821e1b77999ad911aafba911",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
         "0.2.0",
-        "0.2.1"
+        "0.2.1",
+        "0.2.2"
       ]
     },
     {
@@ -283,7 +284,7 @@
     {
       "id": "nordic_circuits",
       "name": "Nordic Circuits",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "description": "Red Power-style circuits: red alloy wire, insulated wire in 16 colours and bundled cable that stick to the face you click and runs up walls and round corners without losing strength, levers, buttons, pressure plates, tripwire, AND/OR/NOT gates run by the engine, an RS latch, a delay, lamps in 16 colours, a piston that pushes up to 12 blocks, a dispenser, and a programmable controller (PLC) you program with function blocks or Lua, a power supply, a data bus, hatches that read and run machines and multiblocks from the PLC or straight from bundled cable with a job for each colour, I/O modules for wires, screens with text, bars, graphs and buttons, and a radio that carries the bus without cable.",
       "api": "1.280",
       "requires": [
@@ -329,10 +330,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 366256,
-      "url": "releases/nordic_circuits/nordic_circuits-0.10.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.10.1/nordic_circuits-0.10.1.zip",
-      "sha256": "0701c67969ee522deabd2badd3beb7b61749ca4cba30cccd1806d5b43671a3d9",
+      "size": 366321,
+      "url": "releases/nordic_circuits/nordic_circuits-0.10.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_circuits-0.10.2/nordic_circuits-0.10.2.zip",
+      "sha256": "8f668f581e7e7e4530641e21a10a362ad3dd68cc9b8496ea0c999e58fa29b6ad",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -353,7 +354,8 @@
         "0.9.0",
         "0.9.1",
         "0.10.0",
-        "0.10.1"
+        "0.10.1",
+        "0.10.2"
       ]
     },
     {
@@ -585,7 +587,7 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.284",
       "requires": [
@@ -626,10 +628,10 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 436668,
-      "url": "releases/nordic_logistics/nordic_logistics-0.13.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.1/nordic_logistics-0.13.1.zip",
-      "sha256": "3d8f6a2d0e24697b94b72a45cc4df8084ea72f22159bddd27a68f86533a12152",
+      "size": 436995,
+      "url": "releases/nordic_logistics/nordic_logistics-0.13.2.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.2/nordic_logistics-0.13.2.zip",
+      "sha256": "0a08bdc120c784951c28ea792185a38a4a46e00724af2c219a6f4b941e8caeb8",
       "validated_api": "1.288",
       "versions": [
         "0.3.0",
@@ -647,7 +649,8 @@
         "0.11.0",
         "0.12.0",
         "0.13.0",
-        "0.13.1"
+        "0.13.1",
+        "0.13.2"
       ]
     },
     {

@@ -12,8 +12,12 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Et vindu som ligger under et annet, husker søket og rullingen til det kommer fram igjen.
 - **Rettet:** `transport.send` til og fra en luke i en multiblokk flyttet ingenting, fordi reservasjonen lå på luka og ikke på styringen.
 - `S_MOD_UI` kan være `parcels` (varene på vei). En klient som ikke kjenner det, ser bort fra det.
+- **`grid.members`** kan gi bare én ressurs (`resource`), og maskinene av en type som står inntil nettet (`machines`), så en addon slipper å gå gjennom hvert rør.
+- **Raskere:** et stort rørnett i ro koster 13 % av før i nettsteget (3060 rør: 13,4 til 1,8 ms). Hvem som står inntil rørene, huskes til noe endres, og rørene leses ikke på nytt. Maskiner der alt har `port = "none"`, er ikke med i den automatiske fordelingen.
+- Varene på vei tegnes av `ParcelField` (C++): bare der varen er nå, med modellen innen 24 blokker, som en liten kloss i varens farge til 72, og ikke lenger unna. 2000 varer: 2,6 millioner trekanter ned til 55 000. Måles med `game/tools/bench_parcels.gd`.
+- `flow` på rørene teller ikke lenger pakker på vei (`travel`): de tegnes for seg selv, og hvert rør i nettet slipper å skrives på nytt. `delivered` på nettet teller dem fortsatt.
 - Test: `native/bench/parcel_test.cpp`, `native/bench/craft_plan_test.cpp`, `game/tools/test_parcel_view.gd`.
-- Egenskaper: `transport_travel`, `recipe_plan`, `ui_list_grid`.
+- Egenskaper: `transport_travel`, `recipe_plan`, `ui_list_grid`, `grid_members_machines`.
 
 ## 1.282 (2026-12-31, Lagre som skuffer, og lagre som kister (punkt 807))
 - **`slots`** på et `storage` for gjenstander kan være opptil 64 (var 8). Slag 9 og oppover ligger i `tnx:grid_contents_1` til `_7`, åtte i hver. Et slag beholder plassen sin når et annet tar slutt.

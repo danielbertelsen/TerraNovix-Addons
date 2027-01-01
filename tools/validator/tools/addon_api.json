@@ -3909,6 +3909,7 @@
   "grid_capacity",
   "grid_drawers",
   "grid_members",
+  "grid_members_machines",
   "grid_network_fill",
   "held_light",
   "io_catalog",

@@ -34,6 +34,7 @@ local function write(b, list)
         values["r" .. i], values["i" .. i], values["m" .. i] = k.recipe, k.item, k.machine
     end
     tnx.components.set_block(b.x, b.y, b.z, M.KNOWS, values)
+    network.forget()
 end
 
 -- The machines and furnaces next to the bench: { { x, y, z, machine } }.

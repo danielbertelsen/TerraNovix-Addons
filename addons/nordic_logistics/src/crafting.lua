@@ -23,17 +23,18 @@ local function data()
     return state
 end
 
-local touched = false -- something moved since the last save
+-- What has changed since the last save: the jobs, and HEAD for the rest. `at_work` is the job that things are moved for right now.
+local HEAD = {}
+local changed, at_work = {}, HEAD
 local function put(bag, item, n) -- a bag is { [id] = amount } without zeroes
     if n == 0 then return end
     local left = (bag[item] or 0) + n
-    bag[item], touched = left > 0.0001 and left or nil, true
+    bag[item], changed[at_work] = left > 0.0001 and left or nil, true
 end
 local function save()
-    if not touched then return end
-    touched = false
-    tnx.data.set("crafting", { next = state.next, back = state.back })
-    for _, j in ipairs(state.jobs) do tnx.data.set("job" .. j.id, j) end
+    if changed[HEAD] then tnx.data.set("crafting", { next = state.next, back = state.back }) end
+    for _, j in ipairs(state.jobs) do if changed[j] then tnx.data.set("job" .. j.id, j) end end
+    changed, at_work = {}, HEAD
 end
 local function key(p) return p.x .. "," .. p.y .. "," .. p.z end
 local function same(a, b) return a.x == b.x and a.y == b.y and a.z == b.z end
@@ -43,17 +44,17 @@ local function order_name(job, i) return "craft " .. job.id .. "." .. i end
 
 -- The benches that can send to the terminal, by what they know: { [recipe] = { { x, y, z, machine } } }, and the things they make.
 function M.recipes(t)
-    local near, by, makes = nil, {}, {}
-    for _, b in ipairs(tnx.machines.list(bench.BLOCK)) do
-        near = near or network.neighbours(t)
-        if near(b.x, b.y, b.z) then
-            for _, k in ipairs(bench.learned(b)) do
-                by[k.recipe] = by[k.recipe] or {}
-                table.insert(by[k.recipe], { x = b.x, y = b.y, z = b.z, machine = k.machine })
-                makes[k.item] = true
-            end
+    local benches = network.machines(t, bench.BLOCK)
+    if benches.by then return benches.by, benches.makes end
+    local by, makes = {}, {}
+    for _, b in ipairs(benches) do
+        for _, k in ipairs(bench.learned(b)) do
+            by[k.recipe] = by[k.recipe] or {}
+            table.insert(by[k.recipe], { x = b.x, y = b.y, z = b.z, machine = k.machine })
+            makes[k.item] = true
         end
     end
+    benches.by, benches.makes = by, makes
     return by, makes
 end
 
@@ -120,6 +121,7 @@ function M.start(t, item, count, name, taken)
     if not tnx.data.set("job" .. job.id, job).ok then return false end -- too big to be saved
     d.next = d.next + 1
     d.jobs[#d.jobs + 1] = job
+    changed[HEAD], changed[job] = true, true
     M.fetch(job)
     save()
     return true
@@ -183,18 +185,20 @@ local function send(from, to, item, n)
 end
 
 local function leave(p, item, n) -- nobody needs this any more: it goes back to a storage
-    touched = touched or n > 0
-    if n > 0 then table.insert(data().back, { x = p.x, y = p.y, z = p.z, item = item, n = n }) end
+    if n <= 0 then return end
+    table.insert(data().back, { x = p.x, y = p.y, z = p.z, item = item, n = n })
+    changed[HEAD] = true
 end
 
 -- Takes in what has come to a bench, for the steps that wait for it.
-local function receive(b, steps)
+local function receive(b, steps, job_of)
     local c = tnx.transport.contents(b.x, b.y, b.z)
     for _, st in ipairs(c and c.stacks or {}) do
         local n = math.floor(st.count - (c.reserved[st.key] or 0))
         if n > 0 then n = tnx.transport.extract(b.x, b.y, b.z, st.key, n) end
         for _, s in ipairs(n > 0 and steps or {}) do
             local k = math.min(n, s.expect[st.key] or 0)
+            at_work = job_of[s]
             put(s.expect, st.key, -k)
             put(s.have, st.key, k)
             n = n - k
@@ -302,7 +306,7 @@ local function remove(job)
     local d = data()
     for i = #d.jobs, 1, -1 do if d.jobs[i] == job then table.remove(d.jobs, i) end end
     tnx.data.remove("job" .. job.id)
-    touched = true
+    changed[HEAD] = true
     for _, s in ipairs(job.steps) do
         for _, bag in ipairs({ s.have, s.out, s.feed or {} }) do
             for item, n in pairs(bag) do leave(s, item, math.floor(n + 0.0001)) end
@@ -335,7 +339,7 @@ local function bring_back()
         end
         if b.n > 0 then left[#left + 1] = b end
     end
-    if #d.back > 0 then d.back, touched = left, true end
+    if #d.back > 0 then d.back, changed[HEAD] = left, true end
 end
 
 local elapsed, round = 0, 0
@@ -345,17 +349,20 @@ tnx.on("tick", function(e)
     local dt, d = elapsed, data()
     elapsed, round = 0, round + 1
     if #d.jobs == 0 and #d.back == 0 and round % M.RETURN_EVERY ~= 0 then return end
-    local at = {} -- the steps by bench
+    local at, job_of = {}, {} -- the steps by bench, and the job of each
     for _, job in ipairs(d.jobs) do
         for _, s in ipairs(job.steps) do
             at[key(s)] = at[key(s)] or {}
             table.insert(at[key(s)], s)
+            job_of[s] = job
         end
     end
     local here = {}
     for _, b in ipairs(tnx.machines.list(bench.BLOCK)) do
         here[key(b)] = true
-        receive(b, at[key(b)] or {})
+        local steps, waits = at[key(b)] or {}, round % M.RETURN_EVERY == 0 -- what nobody waits for is found now and then
+        for _, s in ipairs(steps) do waits = waits or next(s.expect) ~= nil end
+        if waits then receive(b, steps, job_of) end
     end
     if #d.jobs == 0 and #d.back == 0 then return end
     if round % M.FETCH_EVERY == 0 then
@@ -364,6 +371,7 @@ tnx.on("tick", function(e)
     end
     local busy, done = {}, {}
     for _, job in ipairs(d.jobs) do
+        at_work = job
         for _, s in ipairs(job.steps) do
             if here[key(s)] then
                 if s.machine then work_by_machine(job, s)
@@ -399,7 +407,7 @@ tnx.on("before_machine_remove", function(e)
         local t = tnx.items.split_key(b.item)
         if same(b, e) then orders.give_back(e, t.item, b.n, t.data) else left[#left + 1] = b end
     end
-    d.back, touched = left, true
+    d.back, changed[HEAD] = left, true
     save()
 end)
 tnx.on("world_stopping", function() state = nil end)

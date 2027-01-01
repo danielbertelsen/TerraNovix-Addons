@@ -1,6 +1,6 @@
 # Nordic Logistics: endringer
 
-## 0.11.0 (punkt 875, krever API 1.283)
+## 0.11.0 (punkt 875, krever API 1.284)
 - **Autocrafting:** den nye **håndverksbenken** på rørnettet lærer opptil ni oppskrifter. Terminalen regner ut alle mellomleddene, viser hva som hentes, hva som lages på veien og hva som mangler, og lager det.
 - En jobb fortsetter der den var når verdenen lagres og lastes igjen, uten at noe blir borte.
 - **Ny terminal:** et større vindu med alt på lager og alt som kan lages i ett rutenett med søk. Klikk på en vare og velg hvor mange. Det som er på lager hentes, resten lages, og det som mangler vises før du bestiller.
@@ -14,7 +14,7 @@
 - **Store nett:** terminalen henter det den viser én gang, ikke rør for rør, og bare jobber som har endret seg lagres. Det benkene gjør av og til, er spredt utover i stedet for å skje samtidig. Måles med `logistics_test <core> <repo> load [linjer] [lengde] [bestillinger]`.
 - Plassholderteksturer på benken.
 
-## 0.10.0 (punkt 807, krever API 1.282)
+## 0.10.0 (punkt 807, krever API 1.283)
 - **Skuffer** med ett, to eller fire slag og **lagertønne** med ett: varen og antallet vises på fronten. Høyreklikk legger inn, slag på fronten tar ut én, hold inne for en stabel.
 - **Oppgraderinger** i jern, stål og titan gir to, fire og åtte ganger plassen.
 - Skuffer inntil hverandre er ett lager, og rørene finner skuffa som har varen. **Skuffestyringen** legger inn i alle fra ett sted.

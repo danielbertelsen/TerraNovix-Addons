@@ -1,5 +1,9 @@
 # Endringer i Nordic Machines base
 
+## 0.4.0 (punkt 864, krever core med `pollution_kinds`)
+- **Skorstein, skorsteinsfilter og sot** er flyttet hit fra Nordic Environment, som er borte. De virker nå på alle maskiner som slipper ut noe, uansett addon. Filteret begynner å virke innen 10 sekunder etter at det er satt opp.
+- Tester: `tests/chimney_test.cpp` og `tests/kjor_godot_test.sh`.
+
 ## 0.3.0 (punkt 772 og 774)
 - **Alle 78 delene kan lages** når Nordic Ores er med: den fyller merkelappene for aluminium, titan, wolfram, platina, litium og kvarts.
 - **Plast:** ny merkelapp `nordic_machines:plastic` i kretskort, kondensator, battericelle og skjermpanel. Nordic Oil fyller den; uten den brukes glass.

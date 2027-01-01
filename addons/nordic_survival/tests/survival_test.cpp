@@ -17,6 +17,10 @@ static const char *DRIVER = R"(
 		elseif e.name == "sick" then
 			if e.args[1] then tnx.effects.apply({ player = 1 }, "nordic_survival:sick") end
 			tnx.log("info", "sick " .. tostring(tnx.effects.has({ player = 1 }, "nordic_survival:sick")))
+		elseif e.name == "foul" then
+			for x = -3, 3 do for z = -3, 3 do tnx.pollution.emit(e.args[1], x * 32 + 16, 64, z * 32 + 16, tonumber(e.args[2]), 0) end end
+		elseif e.name == "lungs" then
+			tnx.log("info", string.format("lung %.1f", tnx.needs.get("player:1", "tnx:lungs") or 100))
 		elseif e.name == "put" then
 			tnx.log("info", "put " .. tnx.machines.insert(10, 64, 10, e.args[1], tonumber(e.args[2])))
 		elseif e.name == "fire" then
@@ -376,6 +380,37 @@ int main(int argc, char **argv) {
 	CHECK(g.cmd("sick").find("true") != std::string::npos);
 	g.use("nordic_survival:herb_tea");
 	CHECK_MSG(g.warmth() == 70 && about(g.need("thirst"), 90, 0.1) && g.cmd("sick").find("false") != std::string::npos && g.bag["nordic_survival:waterskin"] == 1 && g.bag["nordic_survival:herb_tea"] == 0, g.cmd("warm") + g.cmd("need", { "thirst" }));
+
+	std::printf("skitten luft: maska, luftmåleren og surt vann\n");
+	const auto lungs = [&] { return std::atof(g.cmd("lungs").c_str() + 5); };
+	g.cmd("foul", { "tnx:smoke", "200" });
+	g.seconds(30);
+	const double bare = 100 - lungs();
+	g.equipment = { "mask" };
+	g.seconds(30);
+	CHECK_MSG(bare > 3 && 100 - lungs() - bare < bare * 0.2, std::to_string(bare) + " " + std::to_string(lungs()));
+	g.equipment.clear();
+	g.cmd("foul", { "tnx:sour_gas", "3000" });
+	g.seconds(300);
+	g.publish();
+	ModValue meter = ModValue::map();
+	meter.set("player", ModValue::integer(1)), meter.set("item", ModValue::string("nordic_survival:air_meter"));
+	g.mm.take_actions();
+	g.mm.dispatch("item_used", meter);
+	std::string said;
+	for (const ModAction &a : g.mm.take_actions()) said += a.key + to_json(a.args);
+	CHECK_MSG(said.find("survival.meter") != std::string::npos && said.find("water_bad") != std::string::npos, said);
+	for (int i = 0; i < 8; i++) { // always ill, not one time in ten
+		g.health = 20;
+		g.use("nordic_survival:herb_tea"); // no tea: nothing
+		g.bag = { { "nordic_survival:herb_tea", 1 } };
+		g.use("nordic_survival:herb_tea"); // well again
+		g.seconds(2);
+		g.cmd("need", { "thirst", "10" });
+		g.bag = { { "nordic_survival:waterskin_water", 1 } };
+		g.use("nordic_survival:waterskin_water");
+		CHECK_MSG(g.cmd("sick").find("true") != std::string::npos, "surt vann gjør syk");
+	}
 
 	std::printf(failures ? "%d FEIL\n" : "survival_test: alt OK\n", failures);
 	return failures ? 1 : 0;

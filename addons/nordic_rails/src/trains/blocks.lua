@@ -1,7 +1,8 @@
 -- Blokkene understellet og boggiene er laget av, og førersetet spilleren bygger inn selv.
 -- En vogn har nesa mot +x. Alt er skrevet for den retningen.
 local M = "nordic_rails:"
-local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer", CABINET = M .. "feeder_cabinet", HOUSING = M .. "feeder_housing", ELECTRIC = M .. "electric_motor" }
+local B = { DRIVEN = M .. "bogie_motor", IDLE = M .. "bogie_bolster", COUPLER = M .. "coupler", SEAT = M .. "driver_seat", STAKE = M .. "stake", EXHAUST = M .. "exhaust", FUEL = M .. "fuel_box", STATION = M .. "station", COMPUTER = M .. "train_computer", CABINET = M .. "feeder_cabinet", HOUSING = M .. "feeder_housing", ELECTRIC = M .. "electric_motor", HATCH = M .. "cargo_hatch",
+  BORE = M .. "tunnel_borer", CONTROL = M .. "bore_control", BORE_TRACKS = M .. "bore_tracks", LINING = M .. "tunnel_lining", LINING_SLAB = M .. "tunnel_lining_slab" }
 B.LENGTHS = { 7, 11, 15 }
 B.AXLE = { [7] = 2, [11] = 3, [15] = 5 } -- fra midten av vogna til midten av boggien
 
@@ -94,5 +95,31 @@ end
 B.FRAME_BLOCKS = {}
 for _, n in ipairs({ "step", "deck", "coupler", "stake" }) do B.FRAME_BLOCKS[M .. n] = true end
 tnx.register_item({ id = M .. "drive_bogie", stack = 8, category = M .. "trains", color = "#c08a30", texture = M .. "drive_bogie" })
+
+-- Tunnelboren (bore.lua): et understell på 11 med borhode foran, motor, og styreskap, brenselkasse, skinnekasse og binge mot dekket
+-- bak. De faste delene kan ikke hugges løs; boren tas opp hel med skinnetanga.
+local fixed = { hardness = -1 }
+block("bore_head", "bore_head", nil, fixed)
+block("bore_hull", "motor", nil, fixed)
+block("bore_control", "frame", nil, { hardness = -1, interact = "mod", textures = { all = M .. "frame", west = M .. "bore_control" } })
+block("bore_bin", "bore_bin", nil, fixed)
+tnx.register_grid_node({ block = M .. "bore_bin", resource = "tnx:items", role = "storage", rate = 64, capacity = 512, slots = 8 })
+block("bore_tracks", "bore_tracks", nil, { hardness = -1, storage = { slots = 9 } })
+block("tunnel_lining", "tunnel_lining", nil, { density = 1500, sound = "stone", color = "#8d9094", drops = {} })
+block("tunnel_lining_slab", "tunnel_lining", { { 0, 0, 0, 1, 0.5, 1 } }, { density = 1500, sound = "stone", color = "#8d9094", drops = {} })
+B.BORE_BLOCKS = { [B.FUEL] = "holds", [B.BORE_TRACKS] = "holds", [M .. "bore_bin"] = true, [B.CONTROL] = true, [M .. "bore_head"] = true, [M .. "bore_hull"] = true }
+
+local walk, hull = "..........H", ".......hhhH"
+tnx.register_structure({ id = B.BORE, anchor = { 5, 0, 2 },
+  palette = { s = M .. "step", d = M .. "deck", c = M .. "coupler", H = M .. "bore_head", h = M .. "bore_hull", K = B.CONTROL, F = B.FUEL, T = B.BORE_TRACKS, B = M .. "bore_bin" },
+  layers = {
+    { ".....s.....", "...........", "...........", "...........", ".....s....." },
+    { "ddddd.ddddd", "ddddddddddd", "cdddddddddc", "ddddddddddd", "ddddd.ddddd" },
+    { walk, "......FhhhH", "......KhhhH", "......ThhhH", walk },
+    { walk, hull, "......BhhhH", hull, walk },
+    { walk, hull, hull, hull, walk },
+    { walk, walk, walk, walk, walk },
+  } })
+tnx.register_item({ id = B.BORE, stack = 1, category = M .. "trains", color = "#c08a30", texture = M .. "tunnel_borer" })
 
 return B

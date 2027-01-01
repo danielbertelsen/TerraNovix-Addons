@@ -42,8 +42,10 @@ struct Game {
 		pkg.mods[0].folder = "nordic_rails";
 		ModFiles oil; // only its name: the fuel box takes its jerry cans when it is there
 		oil.folder = "nordic_oil";
-		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":1,"main":"main.lua"})" });
-		oil.files.push_back({ "main.lua", "" });
+		oil.files.push_back({ "mod.json", R"({"id":"nordic_oil","api":"1.206","main":"main.lua","permissions":["entities.edit"]})" });
+		oil.files.push_back({ "main.lua", R"(tnx.on("command", function(e) -- land that belongs to player 2
+			if e.name == "area" then tnx.areas.create("player:2", { from = { x = e.x, y = 0, z = -20 }, to = { x = e.x + 20, y = 40, z = 20 }, protect = { "break" } }) end
+		end))" });
 		pkg.mods.push_back(oil);
 		if (logistics) {
 			for (const char *id : { "nordic_machines", "nordic_logistics" }) {
@@ -79,11 +81,17 @@ struct Game {
 		for (const ModInfo &i : mm.mods()) CHECK_MSG(i.state == ModInfo::State::Loaded, i.id + ": " + i.error);
 		std::vector<std::string> own;
 		for (const ModValue &b : mm.content().blocks) own.push_back(b.get_string("id"));
+		own.push_back("base:core_bedrock");
 		for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_rails:driver_seat") + way);
 		for (const char *id : { "signal", "signal_red", "station", "train_computer" }) for (const char *way : { "_rw", "_rn", "_re" }) own.push_back(std::string("nordic_rails:") + id + way);
 		registry = std::make_unique<BlockRegistry>(registry_with(own));
 		for (const ModValue &b : mm.content().blocks) // the weight the game gives the block (the rest of the definition is not needed here)
 			registry->edit(registry->find(b.get_string("id"))).density = float(b.get_number("density", -1));
+		for (const char *id : { "base:water", "base:lava" }) {
+			BlockType &f = registry->edit(registry->find(id));
+			f.fluid_level = FLUID_LEVELS, f.shape = BlockShape::Fluid;
+		}
+		registry->edit(registry->find("base:core_bedrock")).unbreakable = true, registry->edit(registry->find("base:core_bedrock")).hardness = -1;
 		set = std::make_unique<WorldSet>(*registry, pool);
 		ServerConfig cfg = flat_config(*registry, "");
 		std::vector<std::string> warnings;
@@ -101,7 +109,7 @@ struct Game {
 			if (op == "containers_list") { // the box, and nothing in a block that holds nothing
 				std::string id;
 				access->get_block({ int(q.get_int("x")), int(q.get_int("y")), int(q.get_int("z")), int(q.get_int("frame")) }, id);
-				const bool holds = id == "nordic_rails:cargo_hatch" || id == "nordic_rails:fuel_box";
+				const bool holds = id == "nordic_rails:cargo_hatch" || id == "nordic_rails:fuel_box" || id == "nordic_rails:bore_tracks";
 				a.set("ok", ModValue::boolean(holds));
 				if (!holds) return a.set("reason", ModValue::string("no_container")), a;
 				ModValue items = ModValue::map();
@@ -116,8 +124,10 @@ struct Game {
 			have -= n;
 			return a.set("moved", ModValue::integer(n)), a;
 		});
-		saved = (std::filesystem::temp_directory_path() / ("trains_test_" + std::to_string(getpid()) + ".json")).string();
-		std::filesystem::remove(saved);
+		// A folder of its own: the areas, chunk holds and entities of the world are saved beside the file.
+		const std::filesystem::path dir = std::filesystem::temp_directory_path() / ("trains_test_" + std::to_string(getpid()));
+		std::filesystem::remove_all(dir), std::filesystem::create_directories(dir);
+		saved = (dir / "mods.json").string();
 		mm.open_addon_data(saved);
 		mm.start_world(4, access.get());
 		set->set_listener(&mm);
@@ -131,7 +141,7 @@ struct Game {
 		me.set("mode", ModValue::string(creative ? "creative" : "survival"));
 		me.set("creative", ModValue::boolean(creative)), me.set("held", held);
 		ModValue counts = ModValue::map();
-		counts.set("nordic_rails:frame_15", ModValue::integer(1));
+		for (const char *id : { "frame_15", "tunnel_borer" }) counts.set(std::string("nordic_rails:") + id, ModValue::integer(1));
 		me.set("counts", counts);
 		me.set("yaw", ModValue::number(yaw)), me.set("pitch", ModValue::number(0));
 		all.set("1", me), all.set("2", me), state.set("players", all);
@@ -171,7 +181,7 @@ struct Game {
 		return out;
 	}
 	// The bogies stay under their mounts and coupled wagons keep their distance.
-	void watch() {
+	virtual void watch() {
 		for (int f : cars()) {
 			top = std::max(top, std::hypot(g(f).vx, g(f).vz));
 			for (const SubgridCoupler &c : g(f).couplers) {
@@ -218,7 +228,7 @@ struct Game {
 		run(0.2);
 		click(car, x, 2, 2, "driver_seat" + way);
 	}
-	~Game() { mm.stop_world(), std::filesystem::remove(saved); }
+	~Game() { mm.stop_world(), std::filesystem::remove_all(std::filesystem::path(saved).parent_path()); }
 	// The world is closed and opened again: the Lua side starts from nothing but the saved data.
 	void reopen() {
 		mm.stop_world();
@@ -1223,9 +1233,259 @@ static void test_both(const char *src) {
 	CHECK_MSG(t.errors.empty(), all(t.errors));
 }
 
+// Punkt 878: the tunnel borer digs into rock from the end of the track with a wagon behind it, lays the track, seals water out, puts a
+// floor over a cave, turns 45 degrees, climbs, and waits when the hatches are full or something runs out.
+struct BoreGame : Game {
+	int bore = 0, wagon = 0;
+	double worst_ms = 0;
+	bool aboard = true; // the player stands at the controls
+	void watch() override {
+		Game::watch();
+		if (!bore || !set->subgrid(bore)) return;
+		double p[3];
+		g(bore).to_parent(5.5, 2, 2.5, p);
+		stand(p[0], p[1], p[2] + (aboard ? 0 : 8));
+	}
+	explicit BoreGame(const char *src, bool creative = true, bool power = false) : Game(src, false, power) {
+		CHECK(lay(-39.5, 0.5, 0.5, 0.5));
+		for (int x = 1; x <= 100; x++) {
+			for (int z = -8; z <= 60; z++)
+				for (int y = 11; y <= 26; y++) put(x, y, z, "base:stone");
+			set->tick();
+		}
+		run(0.2);
+		stand(-10, 11, 4);
+		use("frame_11", -18, 1);
+		use("tunnel_borer", -6, 1);
+		for (int f : cars()) (at(6, 2, 2, f) == "nordic_rails:bore_control" ? bore : wagon) = f;
+		CHECK_MSG(bore && wagon, all(said));
+		if (!bore || !wagon) return;
+		put(4, 2, 2, "nordic_rails:cargo_hatch", wagon);
+		run(0.2);
+		click(bore, 0, 1, 2, "coupler");
+		CHECK_MSG(told("nordic_rails.couple.on"), all(said));
+		look(0, creative);
+	}
+	void put(int x, int y, int z, const std::string &id, int frame = 0) { access->set_block({ x, y, z, frame }, id); }
+	std::string at(int x, int y, int z, int frame = 0) {
+		std::string id;
+		access->get_block({ x, y, z, frame }, id);
+		return id;
+	}
+	void press_button(const std::string &button) {
+		click(bore, 6, 2, 2, "bore_control");
+		ModValue a = ModValue::map(), v = ModValue::map();
+		a.set("window", ModValue::string("nordic_rails:bore")), a.set("button", ModValue::string(button)), a.set("values", v);
+		std::string err;
+		CHECK_MSG(mm.ui_answer(1, a, err), err);
+	}
+	void choose(const std::string &field, const std::string &value) {
+		click(bore, 6, 2, 2, "bore_control");
+		ModValue e = ModValue::map();
+		e.set("player", ModValue::integer(1)), e.set("window", ModValue::string("bore")), e.set("field", ModValue::string(field)), e.set("value", ModValue::string(value));
+		mm.dispatch("ui_changed", e);
+	}
+	double all_ms = 0; // the addon's own time
+	int ticks = 0;
+	void timed(double seconds) {
+		for (int i = 0; i < int(seconds * 20); i++) {
+			const auto from = std::chrono::steady_clock::now();
+			mm.tick(0.05);
+			all_ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - from).count(), ticks++;
+			set->tick(), watch(), collect();
+			worst_ms = std::max(worst_ms, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - from).count());
+		}
+	}
+	double x() { return g(bore).pose.x; }
+	double y() { return g(bore).pose.y; }
+	double z() { return g(bore).pose.z; }
+	int items() { int n = 0; for (const auto &kv : box) if (kv.first != "nordic_rails:track") n += kv.second; return n; }
+	void clean(const char *what) {
+		CHECK_MSG(errors.empty(), std::string(what) + all(errors));
+	}
+};
+
+static void test_bore(const char *src) {
+	BoreGame t(src);
+	if (!t.bore) return;
+	// A lake right over the tunnel and in front of it, lava at the side, sand in the roof, a cave under it.
+	for (int z = -2; z <= 2; z++) for (int y = 14; y <= 20; y++) t.put(12, y, z, "base:water"), t.put(13, y, z, "base:water");
+	for (int y = 11; y < 16; y++) t.put(16, y, 3, "base:lava");
+	for (int z = -2; z <= 2; z++) for (int y = 18; y <= 20; y++) t.put(20, y, z, "base:sand");
+	for (int x = 22; x < 27; x++) for (int z = -5; z <= 5; z++) for (int y = 9; y <= 14; y++) t.put(x, y, z, "base:air");
+	t.run(0.2);
+	t.press_button("start");
+	t.timed(4);
+	CHECK_MSG(t.fx.count("bore" + std::to_string(t.bore)) && t.sounds("engine") == 1, std::to_string(t.fx.size()));
+	t.choose("speed", "s3");
+	t.timed(40);
+	std::printf("bore: x %.1f, dug %d, tracks %zu, gap %.3f, worst tick %.1f ms\n", t.x(), t.items(), t.set->curve_ids().size(), t.worst_gap, t.worst_ms);
+	CHECK_MSG(t.x() > 28 && near(t.z(), 0.5, 0.05), std::to_string(t.x()) + all(t.said));
+	CHECK(t.g(t.wagon).pose.x > t.x() - 12.6 && t.worst_gap < 0.4);
+	for (int x = 1; x < int(t.x()); x++) {
+		for (int z = -2; z <= 2; z++) {
+			for (int y = 11; y <= 17; y++) CHECK_MSG(t.at(x, y, z) == "base:air", std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z) + " " + t.at(x, y, z));
+			CHECK_MSG(t.at(x, 10, z) != "base:air", "no floor at " + std::to_string(x));
+		}
+		if (x < 22 || x > 26) CHECK_MSG(t.at(x, 13, 3) != "base:air" && t.at(x, 13, -3) != "base:air", "too wide at " + std::to_string(x));
+	}
+	std::printf("lining: %s %s %s\n", t.at(12, 18, 0).c_str(), t.at(16, 13, 3).c_str(), t.at(20, 18, 0).c_str());
+	CHECK(t.at(12, 18, 0) == "nordic_rails:tunnel_lining" && t.at(16, 13, 3) == "nordic_rails:tunnel_lining" && t.at(20, 18, 0) == "nordic_rails:tunnel_lining");
+	CHECK(t.items() > 25 * 30);
+	// A 45 degree turn to the right, and then up.
+	t.press_button("right");
+	t.timed(45);
+	const double yaw = t.g(t.bore).pose.yaw;
+	std::printf("bore turned: x %.1f z %.1f yaw %.2f\n", t.x(), t.z(), yaw);
+	CHECK_MSG(near(std::fmod(yaw + 360, 360), 315, 0.5), std::to_string(yaw) + all(t.said));
+	const double y0 = t.y();
+	t.choose("grade", "g2");
+	t.timed(16);
+	CHECK_MSG(t.y() > y0 + 0.4, std::to_string(t.y() - y0) + all(t.said));
+	t.choose("grade", "g1");
+	t.timed(20);
+	const double level = t.y();
+	t.timed(3);
+	CHECK_MSG(near(t.y(), level, 0.01) && near(level - std::floor(level), 0.31, 0.02), "not level on a whole block: " + std::to_string(level) + " " + std::to_string(t.y()));
+	t.press_button("stop");
+	t.run(1);
+	CHECK(t.speed(t.bore) == 0);
+	// The track it laid is one line an ordinary train can use, and it stays after the borer is stopped.
+	double laid = 0;
+	for (const std::string &id : t.set->curve_ids()) laid += double(t.set->curve(id)->def.points.size()) - 1;
+	std::printf("bore: %.1f blocks of track in %zu pieces, gap %.3f, bogie %.3f, worst tick %.1f ms, addon %.3f ms per tick\n", laid, t.set->curve_ids().size(), t.worst_gap, t.worst_bogie, t.worst_ms, t.all_ms / t.ticks);
+	CHECK(t.set->curve_ids().size() <= 4);
+	t.clean("bore");
+}
+
+// In survival it needs track and fuel, waits for a hatch with room, stops at bedrock and without anyone aboard, and goes on after the world is reopened.
+static void test_bore_needs(const char *src) {
+	BoreGame t(src, false);
+	if (!t.bore) return;
+	const auto wait_for = [&](const char *why, double seconds = 12) {
+		bool seen = false;
+		for (int i = 0; i < int(seconds * 2) && !seen; i++) t.run(0.5), seen = has(t.said, std::string("nordic_rails.bore.") + why);
+		CHECK_MSG(seen, std::string(why) + ":" + all(t.said));
+		t.said.clear();
+	};
+	t.press_button("start");
+	wait_for("no_tracks");
+	t.box["nordic_rails:track"] = 4;
+	wait_for("no_fuel");
+	t.box["base:coal"] = 5;
+	const double from = t.x();
+	wait_for("no_tracks", 60); // 4 tracks are 8 blocks
+	std::printf("bore needs: 4 tracks gave %.1f blocks, %d coal left\n", t.x() - from, t.box["base:coal"]);
+	CHECK(t.x() - from > 7 && t.x() - from < 13);
+	// The world is closed and opened: it goes on by itself.
+	t.box["nordic_rails:track"] = 40;
+	t.reopen();
+	const double before = t.x();
+	t.run(20);
+	CHECK_MSG(t.x() > before + 5, std::to_string(t.x() - before) + all(t.said));
+	// Nobody aboard: it stands still until someone is back, and after a long while it switches off.
+	t.aboard = false, t.said.clear();
+	wait_for("no_pilot", 2);
+	const double left = t.x();
+	t.run(10);
+	CHECK_MSG(near(t.x(), left, 0.01) && t.speed(t.bore) == 0, std::to_string(t.x() - left));
+	t.aboard = true;
+	t.run(10);
+	CHECK_MSG(t.x() > left + 3, std::to_string(t.x() - left) + all(t.said));
+	t.said.clear();
+	const int ahead = int(t.x()) + 12;
+	for (int z = -2; z <= 2; z++) t.put(ahead, 12, z, "base:core_bedrock");
+	t.said.clear();
+	wait_for("bedrock", 40);
+	CHECK(t.speed(t.bore) == 0 && t.x() + 5.5 < ahead);
+	t.clean("needs");
+	// The tongs do not take it up while something is in it; empty and uncoupled they do.
+	t.click(t.bore, 0, 1, 2, "coupler");
+	t.click(t.bore, 3, 1, 2, "deck", "track_layer");
+	CHECK_MSG(t.told("nordic_rails.bore.not_empty"), all(t.said));
+	t.box.clear();
+	t.run(1);
+	t.click(t.bore, 3, 1, 2, "deck", "track_layer");
+	t.run(1);
+	CHECK_MSG(!t.set->subgrid(t.bore), all(t.said));
+	t.clean("needs");
+}
+
+// It stops at another track, never through it, and comes out of the mountain on its own floor.
+static void test_bore_stops(const char *src) {
+	BoreGame t(src);
+	if (!t.bore) return;
+	CHECK(t.lay(112.5, -20.5, 112.5, 20.5));
+	t.choose("speed", "s3");
+	t.choose("grade", "g0"); // down and level again, under the ground outside
+	t.press_button("start");
+	t.timed(25);
+	t.choose("grade", "g2");
+	t.timed(30);
+	t.choose("grade", "g1");
+	for (int i = 0; i < 160 && !has(t.said, "nordic_rails.bore.track_ahead"); i++) t.run(0.5);
+	std::printf("bore stops: x %.1f y %.2f gap %.3f%s", t.x(), t.y(), t.worst_gap, all(t.said).c_str());
+	CHECK(t.x() + 5.5 < 112 && t.x() > 90 && t.speed(t.bore) == 0);
+	t.clean("stops");
+}
+
+// The land of another player: it stops at the border, and not one block inside is touched.
+static void test_bore_area(const char *src) {
+	BoreGame t(src);
+	if (!t.bore) return;
+	ModValue e = xyz(20, 0, 0);
+	e.set("name", ModValue::string("area")), t.mm.dispatch("command", e);
+	t.choose("speed", "s3");
+	t.press_button("start");
+	for (int i = 0; i < 100 && !has(t.said, "nordic_rails.bore.protected"); i++) t.run(0.5);
+	std::printf("bore area: x %.1f%s", t.x(), all(t.said).c_str());
+	CHECK(has(t.said, "nordic_rails.bore.protected") && t.speed(t.bore) == 0 && t.x() > 8 && t.x() + 5.5 < 20);
+	for (int z = -2; z <= 2; z++) for (int y = 11; y <= 17; y++) CHECK_MSG(t.at(20, y, z) == "base:stone", t.at(20, y, z));
+	CHECK(t.at(18, 13, 0) == "base:air");
+	t.clean("area");
+}
+
+// Power from the rails in survival: a feeder at the old track reaches the track the borer lays, so it goes on when it stands on nothing
+// but its own track, also after the world is reopened. An ordinary electric train gets power there too.
+static void test_bore_electric(const char *src) {
+	BoreGame t(src, false, true);
+	if (!t.bore) return;
+	t.put(-30, 12, 5, "nordic_rails:feeder_cabinet");
+	t.put(-30, 13, 5, "nordic_power:line_terminal_22000"), t.put(-31, 13, 5, "gen:source");
+	for (int x = -31; x <= -29; x++) for (int y = 11; y <= 12; y++) for (int z = 4; z <= 5; z++)
+		if (x != -30 || y != 12 || z != 5) t.put(x, y, z, "nordic_rails:feeder_housing");
+	t.put(1, 2, 2, "nordic_rails:electric_motor", t.bore);
+	t.box["nordic_rails:track"] = 200;
+	t.run(20);
+	t.said.clear();
+	t.choose("speed", "s3");
+	t.press_button("start");
+	t.run(55);
+	const double first = t.x();
+	t.reopen();
+	t.run(25);
+	std::printf("bore electric: x %.1f, after reopening %.1f%s\n", first, t.x(), all(t.said).c_str());
+	CHECK_MSG(first > 30 && t.x() > first + 15 && !has(t.said, "nordic_rails.bore.no_fuel"), all(t.said));
+	t.press_button("stop");
+	t.run(1);
+	// The wagon behind gets a motor of its own and drives on the new track.
+	t.click(t.bore, 0, 1, 2, "coupler");
+	const double at = t.g(t.wagon).pose.x;
+	CHECK_MSG(at > 15, std::to_string(at));
+	t.aboard = false, t.look(0, false);
+	t.use("drive_bogie", int(at) + 3, 2);
+	t.put(5, 2, 2, "nordic_rails:electric_motor", t.wagon);
+	t.seat(t.wagon, 8);
+	t.press(-1, false, 3);
+	t.run(2);
+	std::printf("bore electric: wagon from %.1f to %.1f%s\n", at, t.g(t.wagon).pose.x, all(t.said).c_str());
+	CHECK_MSG(t.g(t.wagon).pose.x < at - 1 && t.hud["speed"].get_string("text") != "nordic_rails.hud.no_power", t.hud["speed"].get_string("text") + all(t.said));
+	t.clean("electric");
+}
+
 int main(int argc, char **argv) {
 	if (argc < 2) return 2;
-	// Part 1 to 5 can run at the same time (kjor_tester.sh); without a number everything runs.
+	// Part 1 to 6 can run at the same time (kjor_tester.sh); without a number everything runs.
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
 	const char *src = argv[1];
 	if (!part || part == 1) test_auto(src);
@@ -1233,5 +1493,6 @@ int main(int argc, char **argv) {
 	if (!part || part == 3) test_load(src), test_directions(src), test_meet(src), test_snow(src), test_snowfall(src), test_force(src), test_tunnel(src);
 	if (!part || part == 4) test_order(src), test_loop(src), test_hits(src), test_drive(src), test_effect_limit(src);
 	if (!part || part == 5) test_turn(src), test_both(src);
+	if (!part || part == 6) test_bore(src), test_bore_needs(src), test_bore_stops(src), test_bore_area(src), test_bore_electric(src);
 	return failures ? 1 : 0;
 }

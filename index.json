@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "generated": "2027-01-01T15:33:24Z",
+  "generated": "2027-01-01T16:25:49Z",
   "addons": [
     {
       "id": "nordic_animals",
       "name": "Nordic Animals",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "description": "17 Nordic animals with natural spawning, flying birds, herds that flee together and remember danger, wolf packs that hunt the young and weak, squirrels that climb trees, young that grow up, mothers that protect them, and animals you can feed and tame, animal parts (string, bone, sinew, fur, tallow) from the animals, a saddle and reins to ride a tamed reindeer, red deer or moose, bears that sleep through winter, hares with a white winter coat, milk from goats and reindeer, ptarmigan eggs, and a tamed dog that defends its owner.",
       "api": "1.186",
       "requires": [],
@@ -20,10 +20,10 @@
         "mobs.control",
         "events.cancel"
       ],
-      "size": 1911925,
-      "url": "releases/nordic_animals/nordic_animals-0.12.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.12.0/nordic_animals-0.12.0.zip",
-      "sha256": "2e748aba3e39124498d60b774d7e24bffa94f3ae7ba1d72f632268f1eba0421a",
+      "size": 1911935,
+      "url": "releases/nordic_animals/nordic_animals-0.12.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_animals-0.12.1/nordic_animals-0.12.1.zip",
+      "sha256": "f3fddfbe3fc4cbf8fc3017ced68e5b938bdedc3158ec49faa1e6a9a13555b905",
       "validated_api": "1.287",
       "versions": [
         "0.2.7",
@@ -46,7 +46,8 @@
         "0.10.1",
         "0.11.0",
         "0.11.1",
-        "0.12.0"
+        "0.12.0",
+        "0.12.1"
       ]
     },
     {
@@ -356,7 +357,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.20.0",
+      "version": "0.20.1",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. A smith and a carpenter make what the builder lacks, a barn and a fisher's hut give meat, milk, wool and fish. Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -388,10 +389,10 @@
         "data.store",
         "world.edit"
       ],
-      "size": 307256,
-      "url": "releases/nordic_colonies/nordic_colonies-0.20.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.20.0/nordic_colonies-0.20.0.zip",
-      "sha256": "ea5835e31c3e270be0d84e45205fe12c8c416d2e6ced6726338ee6cd3aee3cef",
+      "size": 307317,
+      "url": "releases/nordic_colonies/nordic_colonies-0.20.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.20.1/nordic_colonies-0.20.1.zip",
+      "sha256": "fc85177572b765892047a373520d670856b61f9b24a5f604dc84bde70f1a8147",
       "validated_api": "1.287",
       "versions": [
         "0.1.0",
@@ -422,7 +423,8 @@
         "0.18.0",
         "0.19.0",
         "0.19.1",
-        "0.20.0"
+        "0.20.0",
+        "0.20.1"
       ]
     },
     {
@@ -1204,7 +1206,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade, and run inside when robbers raid the village (with Nordic Enemies). In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -1230,10 +1232,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 198256,
-      "url": "releases/nordic_villages/nordic_villages-0.9.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.9.0/nordic_villages-0.9.0.zip",
-      "sha256": "fae1e3c31aa0589d632ae6afe0cacc9a1fa249a856a78a63ac026195d08325c6",
+      "size": 198268,
+      "url": "releases/nordic_villages/nordic_villages-0.9.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.9.1/nordic_villages-0.9.1.zip",
+      "sha256": "9aee5858523e9e17646c1c43fa0e636c78671517cfbbd3a14461e83f6968226d",
       "validated_api": "1.287",
       "versions": [
         "0.1.7",
@@ -1254,7 +1256,8 @@
         "0.8.2",
         "0.8.3",
         "0.8.4",
-        "0.9.0"
+        "0.9.0",
+        "0.9.1"
       ]
     }
   ]

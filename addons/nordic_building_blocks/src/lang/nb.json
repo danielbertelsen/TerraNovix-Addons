@@ -33,6 +33,13 @@
       }
     },
     "block.variant": "{block} ({material})",
+    "nordic_building_blocks.sign.title": "Skilt",
+    "nordic_building_blocks.sign.color": "Farge",
+    "nordic_building_blocks.sign.ok": "Ferdig",
+    "nordic_building_blocks.sign.black": "Svart",
+    "nordic_building_blocks.sign.white": "Hvit",
+    "nordic_building_blocks.sign.red": "Rød",
+    "nordic_building_blocks.sign.blue": "Blå",
     "block.nordic_building_blocks.cobblestone": "Kampestein",
     "block.nordic_building_blocks.cobblestone_wall": "Kampestein-mur",
     "block.nordic_building_blocks.mossy_cobblestone": "Mosegrodd kampestein",
@@ -251,6 +258,11 @@
     "block.nordic_building_blocks.lamp_glass_white": "Hvit lysende glass",
     "block.nordic_building_blocks.light_panel_warm": "Varmt lyspanel",
     "block.nordic_building_blocks.light_panel_white": "Hvitt lyspanel",
-    "block.nordic_building_blocks.paper_lamp": "Papirlampe"
+    "block.nordic_building_blocks.paper_lamp": "Papirlampe",
+    "block.nordic_building_blocks.sign": "Skilt",
+    "block.nordic_building_blocks.wall_sign": "Veggskilt",
+    "block.nordic_building_blocks.painting": "Maleri",
+    "block.nordic_building_blocks.large_painting": "Stort maleri",
+    "block.nordic_building_blocks.item_frame": "Gjenstandsramme"
   }
 }

@@ -14,6 +14,14 @@ Place them within 4 blocks of the workbench.
 - The stonecutter's bench makes polished stone, bricks and tiles 1 to 1.
 - The spinning wheel is for spinning.
 
+## Signs and pictures
+
+Right-click a sign to write on it, a painting to change the motif, and a frame with an item to hang it up.
+
+{recipe nordic_building_blocks:sign}
+{recipe nordic_building_blocks:painting}
+{recipe nordic_building_blocks:item_frame}
+
 ## Tips
 
 - Right-click a log with an axe to strip the bark.

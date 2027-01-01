@@ -23,7 +23,7 @@ int main(int argc, char **argv) {
 	ModValue v;
 	std::string perr;
 	CHECK_MSG(parse_json(slurp(std::string(argv[1]) + "/game/mods/base/blocks.json"), v, perr), perr);
-	std::vector<std::string> ids = { "base:air", "nordic_building_blocks:stripped_log_oak" };
+	std::vector<std::string> ids = { "base:air", "nordic_building_blocks:stripped_log_oak", "nordic_building_blocks:sign_oak_rn" };
 	if (const ModValue *bl = v.find("blocks"))
 		for (const ModValue &b : bl->items()) ids.push_back(b.get_string("id"));
 	mm.set_base_blocks(ids);
@@ -92,6 +92,44 @@ int main(int argc, char **argv) {
 		CHECK_MSG(at(wx, 20, 3) == win + "_complete" + turn, at(wx, 20, 3));
 		wx += 2;
 	}
+	std::printf("skilt, maleri og ramme (punkt 808)\n");
+	std::string fx; // det siste spillet fikk om skjermer
+	const auto screens = [&]() {
+		std::string out;
+		for (const ModAction &a : mm.take_actions())
+			if (a.type == ModAction::Type::Ui && a.key.rfind("fx_", 0) == 0) out += a.key + " " + a.args.get_string("id") + " " + (a.args.find("def") ? to_json(*a.args.find("def")) : std::string()) + "\n";
+		return out;
+	};
+	const auto event = [&](const char *name, const std::string &block, int x, std::initializer_list<std::pair<const char *, ModValue>> more = {}) {
+		ModValue a = ModValue::map();
+		a.set("player", I(1)); a.set("block", S(block)); a.set("x", I(x)); a.set("y", I(20)); a.set("z", I(6));
+		for (const auto &kv : more) a.set(kv.first, kv.second);
+		mm.dispatch(name, a);
+		mm.tick(TICK_STEP);
+		for (const ModLogEntry &l : mm.take_log()) std::printf("  log %s\n", l.text.c_str());
+		return screens();
+	};
+	const std::string M = "nordic_building_blocks:";
+	screens();
+	w.place(mm, 0, 20, 6, M + "painting");
+	fx = event("block_used", M + "painting", 0);
+	CHECK_MSG(fx.find("painting_") != std::string::npos, "maleriet vises: " + fx);
+	ModValue slots = ModValue::list(), stick = ModValue::map(), hand = ModValue::map(), all = ModValue::map(), inv = ModValue::map();
+	stick.set("item", S("base:stick")); stick.set("count", I(3)); slots.push(stick);
+	hand.set("selected", I(1)); hand.set("slots", slots); all.set("1", hand); inv.set("players", all);
+	mm.set_game_state(inv);
+	w.place(mm, 2, 20, 6, M + "item_frame");
+	fx = event("block_used", M + "item_frame", 2);
+	CHECK_MSG(fx.find("base:stick") != std::string::npos, "ramma viser gjenstanden: " + fx);
+	fx = event("block_used", M + "item_frame", 2);
+	CHECK_MSG(fx.find("fx_remove") != std::string::npos, "et klikk til tar den ut: " + fx);
+	w.place(mm, 4, 20, 6, M + "sign_oak_rn");
+	event("block_used", M + "sign_oak_rn", 4);
+	ModValue values = ModValue::map();
+	values.set("text", S("Velkommen")); values.set("color", S("red"));
+	fx = event("ui_action", "", 4, { { "window", S("sign") }, { "button", S("ok") }, { "values", values } });
+	CHECK_MSG(fx.find("Velkommen") != std::string::npos && fx.find("north") != std::string::npos, "skiltet viser teksten: " + fx);
+
 	std::printf("%s\n", failures == 0 ? "OK" : "FEIL");
 	return failures == 0 ? 0 : 1;
 }

@@ -14,6 +14,14 @@ Sett dem inntil 4 blokker fra arbeidsbenken.
 - Stenhoggerbenken gir polert stein, murstein og fliser 1 til 1.
 - Rokken er til spinning.
 
+## Skilt og bilder
+
+Høyreklikk et skilt for å skrive på det, et maleri for å bytte motiv, og en ramme med en ting for å henge den opp.
+
+{recipe nordic_building_blocks:sign}
+{recipe nordic_building_blocks:painting}
+{recipe nordic_building_blocks:item_frame}
+
 ## Tips
 
 - Høyreklikk en stokk med øks for å fjerne barken.

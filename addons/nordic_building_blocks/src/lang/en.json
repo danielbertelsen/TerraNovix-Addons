@@ -33,6 +33,13 @@
       }
     },
     "block.variant": "{block} ({material})",
+    "nordic_building_blocks.sign.title": "Sign",
+    "nordic_building_blocks.sign.color": "Colour",
+    "nordic_building_blocks.sign.ok": "Done",
+    "nordic_building_blocks.sign.black": "Black",
+    "nordic_building_blocks.sign.white": "White",
+    "nordic_building_blocks.sign.red": "Red",
+    "nordic_building_blocks.sign.blue": "Blue",
     "block.nordic_building_blocks.cobblestone": "Cobblestone",
     "block.nordic_building_blocks.cobblestone_wall": "Cobblestone wall",
     "block.nordic_building_blocks.mossy_cobblestone": "Mossy cobblestone",
@@ -251,6 +258,11 @@
     "block.nordic_building_blocks.lamp_glass_white": "White glowing glass",
     "block.nordic_building_blocks.light_panel_warm": "Warm light panel",
     "block.nordic_building_blocks.light_panel_white": "White light panel",
-    "block.nordic_building_blocks.paper_lamp": "Paper lamp"
+    "block.nordic_building_blocks.paper_lamp": "Paper lamp",
+    "block.nordic_building_blocks.sign": "Sign",
+    "block.nordic_building_blocks.wall_sign": "Wall sign",
+    "block.nordic_building_blocks.painting": "Painting",
+    "block.nordic_building_blocks.large_painting": "Large painting",
+    "block.nordic_building_blocks.item_frame": "Item frame"
   }
 }

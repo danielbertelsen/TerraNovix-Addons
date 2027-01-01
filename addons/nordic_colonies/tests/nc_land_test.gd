@@ -123,6 +123,8 @@ func _start() -> void:
 	var me := Vector3i(main.player.body.pos.floor())
 	var site := Vector3i(me.x, o.y, me.z + 4) # the wall gets its middle two blocks behind it, on the very edge of the land (32 blocks)
 	var out := site + Vector3i(4, 0, 5) # nine more from the town hall: not on the land yet
+	var old := out + Vector3i(6, 0, 0) # a chest that stood there before the land was ours
+	world.set_block(old, world.find_block("base:chest"))
 	for at in [site, out]:
 		world.set_block(at, world.find_block(P + "site"))
 	await _until(func() -> bool: return false, 1.0)
@@ -144,6 +146,11 @@ func _start() -> void:
 		if grew:
 			break
 	check("landet vokser når muren ved kanten står", grew)
+	await _until(func() -> bool: return false, 20.0) # the search goes over the new land
+	main.queue_free()
+	await _until(func() -> bool: return false, 5.0)
+	var end: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))["addons"]["nordic_colonies"]["data"]["colony:1"]
+	check("kista som sto der før landet vokste, er med %s" % str(end["chests"]), end["chests"].count("%d,%d,%d" % [old.x, old.y, old.z]) == 1)
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)
 

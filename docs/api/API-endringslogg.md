@@ -4,12 +4,21 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.285 (2027-01-01, Dreide og tilkoblede blokker i multiblokker, tekstfelt som følger tastene (punkt 876))
+## 1.286 (2027-01-01, Dreide og tilkoblede blokker i multiblokker, tekstfelt som følger tastene (punkt 876))
 - En blokk i `walls`, `corners`, `inside`, `key` eller `hatches` gjelder nå også variantene spillet lager av den: dreide (`rotates`) og tilkoblede (`connects`). Før passet bare blokka slik den er skrevet, og en addon kan ikke føre opp variantene selv. Nå kan en boks ha skap, terminaler og kabler i seg.
 - Test: `native/bench/multiblock_frame_test.cpp`.
 - **Tekstfelt med `notify`** i addon-vinduer melder nå også 0,35 sekunder etter siste tast, ikke bare ved Enter eller når feltet mister fokus. Svaret fra addonen tar verken markøren eller det spilleren har skrevet imens. Antallsvinduet i Logistics og Bifrost regner dermed planen ut av tallet som står der. Test: `game/tools/test_addon_list.gd`.
 - **Tom egen server:** `calendar.get()` ga `nil` til første spiller kom, fordi været ble pauset før det hadde publisert klokka. Den publiseres nå når serveren settes opp.
 - Egenskaper: `multiblock_variants`.
+
+## 1.285 (2027-01-01, Flere biomer i ett stempel (punkt 870))
+- **`biomes` og `biome_file`** på et stempel: en rå fil med én byte per punkt sier hvilket biom som ligger hvor (0 = det klimaet gir). En isbre får is på breen, grus foran og vanlig skog utenfor.
+- **`cliff`** på et biom: blokken i de bratte sidene i stedet for stein (is i isveggen, basalt i lavakanten). Gjelder `base:regions`.
+- `patches` virker nå også på et biom som kommer fra et stempel, og `dip` kan være 0 (gress i berget uten en grop).
+- `"cold": false` på et biom holder det snøfritt også over snøgrensa.
+- Basens vulkankjegler legges ikke lenger på et stempel.
+- Test: `native/bench/stamp_test.cpp`.
+- Egenskaper: `stamp_biome_map`.
 
 ## 1.284 (2026-12-31, Varer som reiser i rørene, og utregning av mellomledd (punkt 875))
 - **`travel`** (blokker per sekund) i `transport.send` og `transport.order`: tingene går synlig gjennom rør, bånd og ventiler og er framme når de har gått hele veien. Plassen i målet holdes av. Brytes veien, finner de en annen, snur eller faller på bakken. De lagres med verdenen.

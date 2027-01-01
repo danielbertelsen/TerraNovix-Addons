@@ -272,6 +272,81 @@ def university(lvl):
     return h
 
 
+# The town wall: pieces of 7 x 7 round the anchor, so that they fit each other on every side whichever way they are turned.
+# `mid` is the line the wall follows, and the wall is a block thick on both sides of it (a palisade only stands on the line).
+def rampart(name, lvl, mid):
+    h = House("%s_%d" % (name, lvl))
+    for x, z in {(x + i, z + k) for x, z in mid for i in (-1, 0, 1) for k in (-1, 0, 1)}:
+        if max(abs(x), abs(z)) > 3:
+            continue
+        on = (x, z) in mid
+        if lvl == 1:
+            h.box(x, x, 1, 4, z, z, AIR)
+            if on:
+                h.put(x, 0, z, "cobble"), h.box(x, x, 1, 3, z, z, "spruce_log")
+                if (x + z) % 2 == 0:
+                    h.put(x, 4, z, "v:post")
+            else:
+                h.put(x, 0, z, "gravel")
+            continue
+        wall, top = ("cobble", 3) if lvl == 2 else ("stone_bricks", 4)
+        h.box(x, x, 0, top, z, z, wall)
+        h.box(x, x, top + 1, top + 2, z, z, AIR)
+        if not on:  # the parapet, with gaps to look through
+            h.put(x, top + 1, z, wall)
+            if (x + z) % 2 == 1:
+                h.put(x, top + 2, z, wall + "_slab" if lvl == 2 else wall)
+    h.markers.append(("entrance", "", (0, 1, max(z for _, z in mid) + (1 if (0, 3) in mid else 2))))
+    return h
+
+
+def wall(lvl):
+    return rampart("wall", lvl, {(x, 0) for x in range(-3, 4)})
+
+
+def wall_corner(lvl):
+    """From the left side to the front."""
+    return rampart("wall_corner", lvl, {(x, 0) for x in range(-3, 1)} | {(0, z) for z in range(4)})
+
+
+def wall_gate(lvl):
+    """Three doors side by side under a beam, which the citizens open and beasts do not."""
+    h = rampart("wall_gate", lvl, {(x, 0) for x in range(-3, 4)})
+    for x in (-1, 0, 1):
+        for z in (-1, 0, 1):
+            h.put(x, 0, z, "gravel"), h.box(x, x, 1, 2, z, z, AIR)
+        h.put(x, 0, 0, "cobble"), h.door(x, 1, 0), h.put(x, 3, 0, "oak_log")
+    for x in (-2, 2):
+        h.put(x, 5 if lvl == 1 else 3 + lvl, 0, "v:lantern")
+        if lvl == 1:
+            h.put(x, 4, 0, "oak_log")
+    return h
+
+
+def wall_tower(lvl):
+    """A tower to look out from, with a ladder up and, from level 2, a way out on the wall on both sides."""
+    h = House("wall_tower_%d" % lvl)
+    wall = ("spruce_log", "cobble", "stone_bricks")[lvl - 1]
+    way, deck = (0, 5) if lvl == 1 else (2 + lvl, 3 + 2 * lvl)  # where one stands on the wall, and the floor on top
+    h.box(-3, 3, 0, deck, -3, 3, wall), h.box(-2, 2, 1, deck - 1, -2, 2, AIR)
+    h.box(-2, 2, 0, 0, -2, 2, "spruce_planks"), h.box(-2, 2, deck, deck, -2, 2, "spruce_planks")
+    h.box(-3, 3, deck + 1, deck + 2, -3, 3, AIR)
+    for x in range(-3, 4):
+        for z in range(-3, 4):
+            if max(abs(x), abs(z)) == 3:
+                h.put(x, deck + 1, z, wall if lvl > 1 else "v:fence")
+                if lvl > 1 and (x + z) % 2 == 0:
+                    h.put(x, deck + 2, z, wall)
+    if way:
+        h.box(-2, 2, way - 1, way - 1, -2, 2, "spruce_planks")
+        for x in (-3, 3):
+            h.box(x, x, way, way + 1, 0, 0, AIR)
+    h.box(0, 0, 1, deck, -2, -2, "ladder")
+    h.door(0, 1, 3), h.put(-2, 1, -2, "v:barrel"), h.put(2, 1, -2, "v:lantern"), h.put(2, deck + 1, 2, "v:lantern")
+    h.markers.append(("entrance", "", (0, 1, 4)))
+    return h
+
+
 def export(h):
     """The house as the structure tool writes it."""
     c = h.c
@@ -296,7 +371,7 @@ def export(h):
 
 
 def main():
-    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery, school, university):
+    for draw in (townhall, residence, builder, warehouse, forester, farm, kitchen, mine, watchtower, smithy, workshop, barn, fishery, school, university, wall, wall_corner, wall_gate, wall_tower):
         for lvl in (1, 2, 3):
             h = draw(lvl)
             f = OUT / (h.id + ".json")

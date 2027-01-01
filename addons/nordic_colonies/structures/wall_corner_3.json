@@ -1,0 +1,79 @@
+{
+  "structures": [
+    {
+      "id": "wall_corner_3",
+      "palette": {
+        "A": "base:stone_bricks"
+      },
+      "layers": [
+        [
+          "AAAAA",
+          "AAAAA",
+          "AAAAA",
+          "  AAA",
+          "  AAA"
+        ],
+        [
+          "AAAAA",
+          "AAAAA",
+          "AAAAA",
+          "  AAA",
+          "  AAA"
+        ],
+        [
+          "AAAAA",
+          "AAAAA",
+          "AAAAA",
+          "  AAA",
+          "  AAA"
+        ],
+        [
+          "AAAAA",
+          "AAAAA",
+          "AAAAA",
+          "  AAA",
+          "  AAA"
+        ],
+        [
+          "AAAAA",
+          "AAAAA",
+          "AAAAA",
+          "  AAA",
+          "  AAA"
+        ],
+        [
+          "AAAAA",
+          "....A",
+          "AAA.A",
+          "  A.A",
+          "  A.A"
+        ],
+        [
+          ".A.A.",
+          "....A",
+          ".A...",
+          "  A.A",
+          "  ..."
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            5
+          ],
+          "dir": "s"
+        }
+      ]
+    }
+  ]
+}

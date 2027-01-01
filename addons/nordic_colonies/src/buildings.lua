@@ -10,7 +10,7 @@ local B = {}
 B.SITE = P .. "site"
 B.BOARD = P .. "build" -- shortcut: one board for all colonies, and a builder takes the nearest order; a board for each colony when two colonies can lie close
 B.KIND = P .. "build"
-local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery", "school", "university" }
+local OWN = { "townhall", "residence", "builder", "warehouse", "forester", "farm", "kitchen", "mine", "watchtower", "smithy", "workshop", "barn", "fishery", "school", "university", "wall", "wall_corner", "wall_gate", "wall_tower" }
 
 -- What can be built: ours, and what other addons put in the register nordic_colonies:building (`levels` are their structures,
 -- lowest first, all with the same anchor; `front` is how many blocks the door lies in front of the anchor, 6 without it).
@@ -34,6 +34,10 @@ function B.kind(id)
   if not by_id then B.kinds() end
   return by_id[id]
 end
+
+-- The pieces of the town wall fit each other: 7 blocks square round the anchor, set side by side.
+B.PIECE = 7
+function B.is_wall(kind) return kind:sub(1, 4) == "wall" end
 
 -- What pack.py wrote of the level that stands (nil for a building of another addon or one not built yet).
 function B.plan(b)
@@ -115,6 +119,21 @@ function B.new(kind, x, y, z, rot)
   return b
 end
 
+-- The next piece of a wall after `b`, which was set going the way `dx`, `dz`: where its anchor is, and the way it goes. A corner
+-- comes from one of its arms (to the left and to the front in its file) and goes on along the other.
+function B.after(b, dx, dz)
+  if b.kind == "wall_corner" then
+    local arms = {}
+    for i, a in ipairs({ { -1, 0 }, { 0, 1 } }) do
+      local x, _, z = B.world({ x = 0, y = 0, z = 0, rot = b.rot }, a[1], 0, a[2])
+      arms[i] = { x, z }
+    end
+    local out = arms[1][1] == -dx and arms[1][2] == -dz and arms[2] or arms[2][1] == -dx and arms[2][2] == -dz and arms[1]
+    if out then dx, dz = out[1], out[2] end
+  end
+  return { x = b.x + dx * B.PIECE, y = b.y, z = b.z + dz * B.PIECE, dx = dx, dz = dz }
+end
+
 -- Why the building cannot stand there (the key of a text), or nil.
 function B.refused(c, b, x, y, z)
   local topic = research.lock(c, b.kind, 1)
@@ -151,6 +170,19 @@ function B.upgrade(c, i, player)
   post(c, b, k, b.lacks ~= nil)
   b.lacks = nil
   tnx.players.message(player, M .. "ordered")
+end
+
+-- The next level of every piece of the wall that can have it.
+function B.upgrade_walls(c, player)
+  local n = 0
+  for _, b in ipairs(c.buildings) do
+    local k = B.is_wall(b.kind) and not b.job and B.kind(b.kind)
+    if k and (b.lacks or b.level < #k.levels and not research.lock(c, b.kind, b.level + 1)) then
+      post(c, b, k, b.lacks ~= nil)
+      b.lacks, n = nil, n + 1
+    end
+  end
+  if n > 0 then tnx.players.message(player, M .. "ordered_walls", { count = n }) end
 end
 
 local function of_job(job)

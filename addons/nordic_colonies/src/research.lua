@@ -8,6 +8,7 @@ local R = {}
 R.ALL = {
   { id = "husbandry", where = "school", level = 1, minutes = 4, item = "base:wheat", count = 16, opens = "barn" },
   { id = "smithing", where = "school", level = 1, minutes = 5, item = "base:iron_ore", count = 8, opens = "smithy" },
+  { id = "masonry", where = "school", level = 1, minutes = 5, item = "nordic_building_blocks:cobblestone", count = 32, opens = "wall" }, -- and the other pieces of it
   { id = "learning", where = "school", level = 2, minutes = 8, item = "base:iron_ingot", count = 8, after = "smithing", opens = "university" },
   { id = "architecture", where = "university", level = 1, minutes = 12, item = "base:glass", count = 16 }, -- the third level of every building
   { id = "tools", where = "university", level = 1, minutes = 10, item = "base:iron_ingot", count = 16 }, -- everyone works faster
@@ -26,7 +27,7 @@ function R.known(c, id) return (c.known or {})[id] == true end
 
 -- The topic that building this kind to this level waits for, or nil.
 function R.lock(c, kind, level)
-  local t = opens[kind]
+  local t = opens[kind:match("^wall") or kind]
   if t and level <= 1 and not R.known(c, t) then return t end
   if level >= TOP and not R.known(c, "architecture") then return "architecture" end
 end

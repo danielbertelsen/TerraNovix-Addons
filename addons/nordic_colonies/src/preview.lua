@@ -25,6 +25,8 @@ local function turn(id)
   local bed, part, to = id:match("^(.*bed)_([fh])([nesw])$")
   if not bed and id:find(":bed$") then bed, part, to = id, "f", "n" end
   if bed then return part .. CW[to] == "fn" and bed or bed .. "_" .. part .. CW[to] end
+  local ladder, on = id:match("^(.*:ladder)_?([esw]?)$")
+  if ladder then return on == "w" and ladder or ladder .. "_" .. CW[on == "" and "n" or on] end
   if whirls[id] == nil then
     whirls[id] = false
     for _, b in ipairs(tnx.blocks.list({ search = id .. "_rw" }) or {}) do whirls[id] = whirls[id] or b.id == id .. "_rw" end

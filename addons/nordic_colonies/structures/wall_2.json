@@ -1,0 +1,63 @@
+{
+  "structures": [
+    {
+      "id": "wall_2",
+      "palette": {
+        "A": "nordic_building_blocks:cobblestone",
+        "B": "nordic_building_blocks:cobblestone_slab"
+      },
+      "layers": [
+        [
+          "AAAAAAA",
+          "AAAAAAA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "AAAAAAA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "AAAAAAA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          "AAAAAAA",
+          "AAAAAAA"
+        ],
+        [
+          "AAAAAAA",
+          ".......",
+          "AAAAAAA"
+        ],
+        [
+          ".B.B.B.",
+          ".......",
+          ".B.B.B."
+        ]
+      ],
+      "anchor": [
+        3,
+        1,
+        1
+      ],
+      "turn_blocks": true,
+      "requires": [
+        "nordic_building_blocks"
+      ],
+      "markers": [
+        {
+          "type": "entrance",
+          "at": [
+            3,
+            1,
+            3
+          ],
+          "dir": "s"
+        }
+      ]
+    }
+  ]
+}

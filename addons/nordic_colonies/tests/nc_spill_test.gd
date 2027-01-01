@@ -58,7 +58,7 @@ func _start() -> void:
 			DirAccess.copy_absolute(src.path_join(f), folder.path_join(f))
 			names.append(f.get_basename())
 	names.sort()
-	check("45 bygg i mappa", names.size() == 45)
+	check("57 bygg i mappa", names.size() == 57)
 	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks"])
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -71,7 +71,7 @@ func _start() -> void:
 	var i := 0
 	for name in names:
 		var def: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(src.path_join(name + ".json")))["structures"][0]
-		var o: Vector3i = ww.ORIGIN + Vector3i((i / 3 - 3) * 26, 28 if name.begins_with("mine") else 0, (i % 3 - 1) * 20) # the mines hang in the air: they go 21 down
+		var o: Vector3i = ww.ORIGIN + Vector3i((i / 3 - 9) * 26, 28 if name.begins_with("mine") else 0, (i % 3 - 1) * 20) # the mines hang in the air: they go 21 down
 		i += 1
 		var unknown: Array = def["palette"].values().filter(func(b) -> bool: return world.find_block(b) <= 0)
 		check(name + ": alle blokkene finnes " + str(unknown), unknown.is_empty())

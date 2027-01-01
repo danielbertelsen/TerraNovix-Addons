@@ -1,5 +1,9 @@
 # Endringer i Nordic Machines base
 
+## 0.5.2 (punkt 797)
+- Ekte teksturer i stedet for plassholderne.
+- Armert glass er gjennomsiktig i midten.
+
 ## 0.5.1 (punkt 898)
 - Nye teksturer.
 

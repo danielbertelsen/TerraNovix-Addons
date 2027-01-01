@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_farming",
   "name": "Nordic Farming",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Farming, kitchen and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey, beeswax and mead, a drying rack, meals with a lasting effect, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, and 16 dyes made from the plants.",
   "category": "survival",
   "api": "1.280",

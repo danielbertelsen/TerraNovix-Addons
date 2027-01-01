@@ -188,6 +188,8 @@ def build_blocks_items():
                 "category": P("parts"), "sound": "stone", "color": color, "on_demand": True,
                 "textures": {"all": P(pid)},
             })
+            if pid == "reinforced_glass":
+                blocks[-1]["transparent"] = "cutout"
         else:
             items.append({"id": P(pid), "color": color, "category": P("parts"), "texture": P(pid), "on_demand": True})
     write_json("blocks.json", {"blocks": blocks})

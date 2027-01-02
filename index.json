@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T12:35:43Z",
+  "generated": "2027-01-02T12:50:18Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -1896,7 +1896,7 @@
     {
       "id": "nordic_villages",
       "name": "Nordic Villages",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "description": "Living villages: a chieftain's hall, stave church, general store, farms, windmill, longhouse, turf cabins and more, 21 furnished houses with beds, stoves and loot along a gravel street. The people work, meet, sleep and trade, and run inside when robbers raid the village (with Nordic Enemies). In normal worlds gravel main roads link the villages, with bridges and turf-roofed tunnel portals. Uses blocks of the other Nordic addons when they are installed.",
       "api": "1.198",
       "requires": [],
@@ -1922,10 +1922,10 @@
         "players.items",
         "data.store"
       ],
-      "size": 204766,
-      "url": "releases/nordic_villages/nordic_villages-0.11.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.11.0/nordic_villages-0.11.0.zip",
-      "sha256": "de08e61e5fba71517cb7cef9fa41e0cb6cd9e8da75983aff09521bbdcb0f0615",
+      "size": 206400,
+      "url": "releases/nordic_villages/nordic_villages-0.11.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_villages-0.11.1/nordic_villages-0.11.1.zip",
+      "sha256": "d4471d99a0fa971b6d316c9763a300a2ae805be7d46dfeacd96dbc7b39b17269",
       "validated_api": "1.297",
       "versions": [
         "0.1.7",
@@ -1951,7 +1951,8 @@
         "0.9.2",
         "0.9.3",
         "0.10.0",
-        "0.11.0"
+        "0.11.0",
+        "0.11.1"
       ]
     }
   ]

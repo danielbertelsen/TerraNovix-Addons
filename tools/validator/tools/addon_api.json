@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 288
+  "minor": 292
  },
  "functions": {
   "register_animation": {
@@ -3904,6 +3904,7 @@
   "effective_temperature",
   "explosions",
   "extend_waits",
+  "fence_gates",
   "formed_clip_states",
   "frame_plan",
   "fx_screen_shapes",
@@ -3943,6 +3944,7 @@
   "npc_doors",
   "npc_pace",
   "npc_yaw",
+  "offhand",
   "player_effect_modifiers",
   "pollution",
   "pollution_kinds",
@@ -3950,6 +3952,7 @@
   "recipe_locks",
   "recipe_plan",
   "road_tag",
+  "screen_items",
   "signal_faces",
   "spawn_light",
   "spawn_safe_zones",
@@ -3968,6 +3971,7 @@
   "ui_nodes",
   "ui_recipe",
   "ui_recipe_free",
+  "update_turned",
   "vehicle_clearance",
   "water_current",
   "weather_types",

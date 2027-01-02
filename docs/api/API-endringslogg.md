@@ -4,6 +4,32 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.292 (2027-01-02, Oppdateringsprofil på dreide blokker (punkt 928))
+- **`register_update`** på en blokk med `rotates` gjelder nå også de dreide variantene (`_rw`, `_rn`, `_re`, og `_ru`/`_rd` med `up_down`). `e.block` i `block_update` er varianten.
+- Test: `native/bench/update_wake_test.cpp`.
+- Egenskaper: `update_turned`.
+
+## 1.291 (2027-01-01, Venstre hånd, kropp i førsteperson og kamera i tredjeperson (punkt 892, 893, 894, 914))
+- **Venstre hånd** er utstyrsplassen `offhand` i basen: hele stabler av alt uten egen plass på kroppen. `F` bytter hendene (flyging av/på er flyttet til `G`). Høyreklikk bruker høyre hånd først, og venstre bare når høyre ikke gjorde noe. En fakkel der lyser. Addons leser og skriver plassen som `"offhand"` i `inventory.*`; `register_equipment_slot{ id = "offhand" }` er ikke lenger nødvendig, men skader ikke.
+- `C_WORN` / `S_WORN` kan ha `@off`: gjenstanden i venstre hånd.
+- **Førsteperson:** kroppen og beina synes når du ser ned, armen sitter lavere, og figuren slår ikke mens en kiste, arbeidsbenk eller maskin er åpen.
+- **Tredjeperson:** kameraet står over skulderen, og spilleren bygger der krysset står. Hold venstre Alt for å svinge kameraet rundt figuren og zoome med hjulet.
+- **Brudd:** lydhendelsen `player_jump` og lyden `base:player_jump` er fjernet.
+- Test: `game/tools/test_hands_camera.gd`.
+- Egenskaper: `offhand`.
+
+## 1.290 (2027-01-01, Gjenstander på skjermer, og flere skjermer (punkt 808))
+- **`screen.item`** i `fx.set`: ikonet til en gjenstand eller blokk på en side av en blokk (gjenstandsrammer).
+- En addon kan ha **4096** skjermer (før 512).
+- Test: `native/bench/fx_screens_test.cpp`, `game/tools/test_addon_screens.gd`.
+- Egenskaper: `screen_items`.
+
+## 1.289 (2027-01-01, Grinder og gjerder (punkt 900))
+- **`"door": { "height": 1, "gate": true }`** er en grind: den står midt i cella med to halvdeler, og gjerder og vegger kobler seg til den på begge sider. Settes den mellom gjerder, legger den seg langs dem. Egen form med `door.boxes` og `door.open_boxes`.
+- Gjerder, vegger og ruter i strukturer (`register_structure`) kobler seg nå til naboene i malen, som når en spiller setter dem ned.
+- Test: `game/tools/test_block_connect.gd`, `native/bench/structure_extras_test.cpp`.
+- Egenskaper: `fence_gates`.
+
 ## 1.288 (2027-01-01, Addon-taster og knapper i inventaret, ovnen og benken (punkt 890))
 - **`register_key`** har `context = "any"`: tasten virker i spillet og med inventaret, en kiste, ovnen, en arbeidsbenk eller et maskin- eller addon-vindu åpent. I et tekstfelt er den en vanlig bokstav.
 - **`button`** (bare med `context = "any"`) setter en knapp over de vinduene som gjør det samme som tasten.
@@ -211,17 +237,17 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `game/tools/test_effect_modifiers.gd`.
 - Egenskaper: `player_effect_modifiers`.
 
-## 1.262 (2026-12-30, Addons kobler seg bedre sammen (punkt 820, 824 og 827))
+## 1.262 (2026-12-30, Dyr lar en snikende spiller med mat komme nær (punkt 831))
+- Nytt felt `sneak_food` i `flee` (liste med gjenstander): en spiller som sniker med en av dem i hånden, skremmer ikke dyret (`when: "saw"`). Uten mat eller uten sniking flykter det som før, og skade skremmer det alltid.
+- Test: `native/bench/mob_mind_test.cpp`.
+- Egenskaper: `mob_sneak_food`.
+
+## 1.261 (2026-12-30, Addons kobler seg bedre sammen (punkt 820, 824 og 827))
 - **Brensel etter merkelapp (820):** `fuel` i en brenseldrift kan ha `#merkelapp`, og en `#merkelapp`-buffer kan stå i en av maskinens egne grupper (`group`). Maskiner tok alt imot varer etter merkelapp; dette var det som manglet, så brensel måtte skrives inn vare for vare.
 - **Addon-blokker som vei (824):** `add_to_tag("tnx:road", { "mymod:asphalt" })` gjør blokka til vei for `subgrids.drive`, `subgrids.plan_drive` og ruter. **Brudd:** merkelappen `road` uten navnerom er borte. Ingen addon kunne fylle den.
 - **Registre som lastes senere (827):** `extend` til et register som ikke finnes ennå, gir fortsatt `false`, men oppføringen tas vare på og kommer med når eieren åpner registeret. Passer den ikke `fields` da, hoppes den over med en advarsel.
 - Test: `native/bench/machine_tags_test.cpp`, `road_drive_test.cpp`, `extension_test.cpp`.
 - Egenskaper: `machine_tag_fuel`, `road_tag`, `extend_waits`.
-
-## 1.261 (2026-12-30, Dyr lar en snikende spiller med mat komme nær (punkt 831))
-- Nytt felt `sneak_food` i `flee` (liste med gjenstander): en spiller som sniker med en av dem i hånden, skremmer ikke dyret (`when: "saw"`). Uten mat eller uten sniking flykter det som før, og skade skremmer det alltid.
-- Test: `native/bench/mob_mind_test.cpp`.
-- Egenskaper: `mob_sneak_food`.
 
 ## 1.260 (2026-12-30, Naturlig spawning: lys, trygge soner og huler (punkt 763))
 - **habitat `max_light`** (0-15): dyret dukker bare opp av seg selv der det er så mørkt.
@@ -245,15 +271,15 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Måling: `start.bat benchmark sprengning`.
 - `tnx.on("block_changed", f, { blocks = { "min_mod:*" }, player = true })`: lytt bare etter bestemte blokker, eller bare når en spiller gjorde det. Basens bilder, rammer og skilt bruker det, så serveren blir raskere når mange blokker endres.
 
-## 1.257 (2026-12-29, Snakkeboble over NPC-er (punkt 732))
+## 1.257 (2026-12-29, Snik + høyreklikk på et kurveverktøy (punkt 733))
+- **`curve_tool.sneak_use = true`**: snik + høyreklikk sender `item_used` i stedet for å legge en kurve, så ett verktøy kan både legge og fjerne (skinneleggeren i Nordic Trains).
+- Egenskaper: `curve_tool_sneak_use`.
+
+## 1.256 (2026-12-29, Snakkeboble over NPC-er (punkt 732))
 - **`mobs.say(target, text, args)`** viser en kort replikk i en boble over hodet (`mobs.control`).
 - Ny pakke `S_MOB_SAY` fra server til klient: `{ uid, text, args }`.
 - Test: `game/tools/test_mob_labels.gd`, `native/bench/mob_look_test.cpp`.
 - Egenskaper: `mob_say`.
-
-## 1.256 (2026-12-29, Snik + høyreklikk på et kurveverktøy (punkt 733))
-- **`curve_tool.sneak_use = true`**: snik + høyreklikk sender `item_used` i stedet for å legge en kurve, så ett verktøy kan både legge og fjerne (skinneleggeren i Nordic Trains).
-- Egenskaper: `curve_tool_sneak_use`.
 
 ## 1.255 (2026-12-29, Høyt siv og fakkel på vegg (punkt 731 og 734))
 - Plante med `stacked` får egne bilder for alene (`side`), øverst (`top`) og nederst (`bottom`) i en søyle. Basens siv bruker det.

@@ -171,6 +171,34 @@ func _start() -> void:
 		await _shot("8_" + extra[0])
 	_window().close_all()
 	player.ui_open = false
+	# Punkt 928: det som ligger til tørk henger på stativet, også på et dreid.
+	var rack := Vector3i(21, Y, 0)
+	var turned := Vector3i(23, Y, 0)
+	_put(P + "drying_rack_rw", turned)
+	player.inventory.add("base:apple", 6)
+	player.inventory.add("base:raw_meat", 3)
+	for c: Vector3i in [rack, turned]:
+		await _open(c)
+		# stativet har få råvareplasser: prøv dem etter tur til en tar imot
+		var raw := "base:apple" if c == turned else "base:raw_meat"
+		var held: int = player.inventory.count(raw)
+		for slot in range(1, 9):
+			for i in player.inventory.slots.size():
+				var s = player.inventory.slots[i]
+				if s != null and s.id == raw and player.inventory.count(raw) == held:
+					await _answer("station", { "move": { "from": { "field": "bag", "slot": i + 1 }, "to": { "field": "input", "slot": slot }, "count": 3 } })
+		check("tingene ligger på stativet", player.inventory.count(raw) < held)
+		_window().close_all()
+	player.ui_open = false
+	await _wait(3.0)
+	for c: Array in [[rack, Vector3(0.3, 0.1, 2.6), "9_stativ"], [turned, Vector3(-0.9, 0.1, 0.9), "9_stativ_dreid"]]:
+		player.body.pos = Vector3(c[0]) + c[1]
+		player.body.vel = Vector3.ZERO
+		var to: Vector3 = Vector3(c[0]) + Vector3(0.5, 0.6, 0.5) - (player.body.pos + Vector3(0, 1.62, 0))
+		player.yaw = atan2(-to.x, -to.z)
+		player.pitch = atan2(to.y, Vector2(to.x, to.z).length())
+		await _wait(1.5)
+		await _shot(c[2])
 	# Punkt 806: et måltid gir en virkning (gryta gir mer helse), gjennom det ekte spisesteget. Serveren eier helsa.
 	var vitals = main._host.game.vitals_net
 	var lives: Array = vitals.lives.values()

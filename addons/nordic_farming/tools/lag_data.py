@@ -264,7 +264,7 @@ recipes += [
 ]
 
 RACK = next(b for b in blocks if b["id"] == M + "drying_rack")  # et åpent stativ, ikke en kloss
-RACK.update({"shape": "boxes", "shape_full": "base:oak_planks", "boxes": [[0.05, 0, 0.45, 0.15, 0.95, 0.55], [0.85, 0, 0.45, 0.95, 0.95, 0.55],
+RACK.update({"rotates": True, "place": "face_player", "shape": "boxes", "shape_full": "base:oak_planks", "boxes": [[0.05, 0, 0.45, 0.15, 0.95, 0.55], [0.85, 0, 0.45, 0.95, 0.95, 0.55],
              [0.0, 0.85, 0.42, 1.0, 0.95, 0.58], [0.15, 0.45, 0.47, 0.85, 0.52, 0.53], [0.25, 0.52, 0.47, 0.35, 0.85, 0.53],
              [0.45, 0.52, 0.47, 0.55, 0.85, 0.53], [0.65, 0.52, 0.47, 0.75, 0.85, 0.53]]})
 recipes += [

@@ -13,6 +13,8 @@
     "nordic_smithing.smelter.no_bricks": "You have no smelter bricks (make them from clay and stone at the workbench).",
     "nordic_smithing.smelter.state.working": "Smelting",
     "nordic_smithing.smelter.state.no_fuel": "No fuel: add coal or logs",
+    "nordic_smithing.smelter.state.no_power": "No fuel and no power",
+    "nordic_smithing.smelter.electric": "Heated by electricity",
     "nordic_smithing.smelter.state.cold": "Heating up",
     "nordic_smithing.smelter.state.tank_full": "The tank is full: cast ingots",
     "nordic_smithing.smelter.state.no_input": "Waiting for ore or ingots",

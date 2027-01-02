@@ -13,6 +13,8 @@
     "nordic_smithing.smelter.no_bricks": "Du har ingen smelteverksmurstein (lag dem av leire og stein på arbeidsbenken).",
     "nordic_smithing.smelter.state.working": "Smelter",
     "nordic_smithing.smelter.state.no_fuel": "Uten brensel: legg i kull eller stokker",
+    "nordic_smithing.smelter.state.no_power": "Uten brensel og strøm",
+    "nordic_smithing.smelter.electric": "Varmes med strøm",
     "nordic_smithing.smelter.state.cold": "Varmes opp",
     "nordic_smithing.smelter.state.tank_full": "Tanken er full: støp barrer",
     "nordic_smithing.smelter.state.no_input": "Venter på malm eller barrer",

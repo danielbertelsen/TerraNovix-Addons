@@ -13,6 +13,9 @@ A box of smelter bricks, open at the top, from 1 × 1 × 1 to 3 × 3 × 3 inside
 
 Raw ore gives 1.5 ingots per ore, so smelting here beats the furnace.
 
+## Electricity
+With **Nordic Power** on, the smelter can run on electricity: lay a cable (230 V to 1 kV) against the controller and leave the fuel empty. It draws 10 kW and needs no warming up.
+
 ## Higher levels
 **Bellows** in one of the walls make the smelter 50 % faster, and a **steel blower** makes it twice as fast. Only the best one counts.
 {recipe nordic_smithing:bellows}

@@ -13,6 +13,9 @@ En boks av smelteverksmurstein, åpen på toppen, fra 1 × 1 × 1 til 3 × 3 × 
 
 Råmalm gir 1,5 barrer per malm, så smelting lønner seg over ovnen.
 
+## Strøm
+Med **Nordic Power** på kan smelteverket gå på strøm: legg en kabel (230 V til 1 kV) inntil styringen og la brenselet være tomt. Det trekker 10 kW og trenger ingen oppvarming.
+
 ## Høyere nivå
 En **blåsebelg** i en av veggene gjør smelteverket 50 % raskere, og en **stålvifte** dobbelt så raskt. Bare den beste teller.
 {recipe nordic_smithing:bellows}

@@ -6,6 +6,8 @@
     "nordic_logistics.filter_hint": "Høyreklikk med en gjenstand i hånden for å filtrere på den; med tom hånd fjernes filteret",
     "nordic_logistics.no_filter_here": "Denne blokka har ikke filter",
     "nordic_logistics.valve_open": "Stengekranen er åpen",
+    "nordic_logistics.no_power": "Får ikke strøm: legg en kabel inntil",
+    "nordic_logistics.powered": "Går på strøm",
     "nordic_logistics.valve_closed": "Stengekranen er stengt",
     "nordic_logistics.terminal.page_order": "Varer",
     "nordic_logistics.terminal.page_keep": "Hold fylt",

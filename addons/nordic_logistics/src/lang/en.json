@@ -6,6 +6,8 @@
     "nordic_logistics.filter_hint": "Right-click with an item in hand to filter on it; with an empty hand to clear the filter",
     "nordic_logistics.no_filter_here": "This block has no filter",
     "nordic_logistics.valve_open": "Valve open",
+    "nordic_logistics.no_power": "No power: lay a cable against it",
+    "nordic_logistics.powered": "Running on electricity",
     "nordic_logistics.valve_closed": "Valve closed",
     "nordic_logistics.terminal.page_order": "Items",
     "nordic_logistics.terminal.page_keep": "Keep stocked",

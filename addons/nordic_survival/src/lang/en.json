@@ -2,6 +2,8 @@
   "strings": {
     "block.nordic_survival.campfire": "Campfire",
     "block.nordic_survival.hearth": "Stone hearth",
+    "block.nordic_survival.electric_heater": "Electric heater",
+    "block.nordic_survival.electric_heater_on": "Electric heater",
     "item.nordic_survival.leather_hat": "Leather hat",
     "item.nordic_survival.leather_coat": "Leather coat",
     "item.nordic_survival.leather_trousers": "Leather trousers",
@@ -54,6 +56,9 @@
     "death.cause.nordic_survival:heatstroke": "You died of heatstroke",
     "mod.nordic_survival.air": "Air",
     "mod.nordic_survival.hud.smoke": "Smoke! Open the door",
+    "mod.nordic_survival.heater.on": "The heater is on",
+    "mod.nordic_survival.heater.off": "The heater is off",
+    "mod.nordic_survival.heater.no_power": "The heater gets no power",
     "mod.nordic_survival.hud.air": "Catching your breath",
     "mod.nordic_survival.smoky": "The room is filling with smoke from the campfire. Open the door or make a hole in the roof. A stone hearth does not smoke indoors.",
     "setting.smoke.label": "Smoke",

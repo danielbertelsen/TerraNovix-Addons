@@ -1,5 +1,10 @@
 # Nordic Farming: endringer
 
+## 0.11.0 (punkt 775)
+- Med Nordic Power på går **vanningsanlegget** på strøm (230 V, 100 W): legg en kabel inntil, og ha vann inntil det som før.
+- **Vekstlampe** med Nordic Power på (230 V, 200 W): gir plantene rundt ekstra vekst, også om vinteren, og lyser. Lages av 3 glass, 2 jernbarrer og 1 kobberbarre.
+- Gamle vanningsanlegg i en verden med Nordic Power står stille til de får kabel.
+
 ## 0.10.0 (punkt 928)
 - Røykeovnens vindu oppdateres igjen mens fisk røykes.
 - **Tørkestativ:** det som ligger til tørk henger synlig på stativet, og stativet kan stå i fire retninger.

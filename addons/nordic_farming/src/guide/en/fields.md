@@ -29,7 +29,8 @@ Flax becomes thread.
 
 ## Compost, watering and harvesting
 - The **composter** turns 4 seeds, crops, apples, berries or leaves into 1 compost. Right click an unripe plant with it and the plant grows one stage.
-- The **sprinkler** needs water beside or below it. Plants within 4 blocks grow faster. It stands still in winter.
+- The **sprinkler** needs water beside or below it. Plants within 4 blocks grow faster. It stands still in winter. With Nordic Power on it also needs electricity (230 V, 100 W).
+- With Nordic Power on you can make a **grow lamp** (3 glass, 2 iron ingots and 1 copper ingot). On 230 V it lights up and makes plants within 4 blocks grow faster, also in winter.
 - The **harvester** cuts ripe plants within 4 blocks, sows them again and keeps the harvest. Open it to take it out, or let pipes collect it.
 - A **beehive** with a swarm within 6 blocks gives extra harvest.
 - Place the sprinkler and the harvester at the same height as the plants.

@@ -1,5 +1,10 @@
 # Nordic Survival: endringer
 
+## 0.10.0 (punkt 957 og 959)
+- **Tørsten går halvt så fort** på Normal (40 minutter), 80 på Lett og 25 på Vanskelig. På Normal og Vanskelig kan tørst og røyk drepe deg; på Lett kan de ikke.
+- **Røyken samler seg saktere**: rommet rekker å bli varmt før røyken merkes.
+- **Røyken går nå ut fortere enn varmen**, både gjennom en åpen dør og etter hvert fra et lukket rom.
+
 ## 0.9.0 (punkt 803)
 - **Tech-treet (punkt 803):** klær og enkelt utstyr ligger i steinalderen.
 

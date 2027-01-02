@@ -7,7 +7,7 @@ local DRY = "nordic_survival:dehydration"
 local TEXT = "mod.nordic_survival."
 local SKIN, RAW, BOILED, TEA = "nordic_survival:waterskin", "nordic_survival:waterskin_water", "nordic_survival:waterskin_boiled", "nordic_survival:herb_tea"
 local COOLS = 15 -- det du drikker, tar litt av heten
-local MINUTES = { easy = 40, normal = 20, hard = 40 / 3 } -- fra full til tom
+local MINUTES = { easy = 80, normal = 40, hard = 25 } -- fra full til tom
 local LOW = 25
 local SKIN_DRINK = 60 -- en flaske
 local SIP = 25 -- en slurk rett fra vannet

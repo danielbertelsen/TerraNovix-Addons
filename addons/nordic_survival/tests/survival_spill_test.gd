@@ -256,7 +256,7 @@ func _smoke() -> void:
 	await _wait(3.0)
 	_mod("probe_fuel", [o.x, o.y, o.z - 2, "base:coal", 4])
 	var t := Time.get_ticks_msec()
-	var smoky: bool = await _until(func() -> bool: return _bar("smoke") >= 0.0 and _bar("smoke") < 90.0, 180.0)
+	var smoky: bool = await _until(func() -> bool: return _bar("smoke") >= 0.0 and _bar("smoke") < 90.0, 420.0)
 	check("lukket hus med bål fylles med røyk (luft %.1f etter %d s)" % [_bar("smoke"), (Time.get_ticks_msec() - t) / 1000], smoky)
 	await _shot("8_royk")
 	for y in 2:

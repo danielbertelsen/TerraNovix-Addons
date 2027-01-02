@@ -3,7 +3,7 @@ title: Tørst og vann
 icon: nordic_survival:waterskin_water
 order: 3
 ---
-Drikken går fra 100 til 0, og på 0 tar du skade. Fra full til tom tar det 40 minutter på Lett, 20 på Normal og 13 på Vanskelig.
+Drikken går fra 100 til 0, og på 0 tar du skade. Fra full til tom tar det 80 minutter på Lett, 40 på Normal og 25 på Vanskelig. På Normal og Vanskelig kan tørsten drepe deg.
 
 ## Drikke
 

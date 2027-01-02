@@ -432,6 +432,10 @@ def hent_refs(rec):
     return [x for x in ut if isinstance(x, str)]
 
 
+# Merkelappene spillet selv leser: aldrene (STANDARD i native/src/core/mod/entities/tech.cpp) og veiene.
+KJERNE_TAGGER = {"tnx:road"} | {f"tnx:{a}_age{k}" for a in ("stone", "copper", "iron", "gold", "diamond", "tech", "future") for k in ("", "_key")}
+
+
 def ref_sjekk(data, egne, modid, andre, f):
     base, _ = BASE_KJENT
     alle_egne = set().union(*egne.values())
@@ -439,6 +443,8 @@ def ref_sjekk(data, egne, modid, andre, f):
     t = data.get("tags.json")
     if isinstance(t, dict) and isinstance(t.get("tags"), dict):
         tags = set(t["tags"])
+    for navn in sorted(x for x in tags if x.startswith("tnx:") and x not in KJERNE_TAGGER):
+        f.advar("tags.json", 0, "R03", f"merkelappen \"{navn}\" brukes ikke av spillet" + lua_sjekk.hjelp(navn, KJERNE_TAGGER))
     r = data.get("recipes.json")
     if isinstance(r, dict):
         for nøkkel in ("recipes", "replace"):

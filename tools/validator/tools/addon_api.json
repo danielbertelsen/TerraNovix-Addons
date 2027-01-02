@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 297
+  "minor": 298
  },
  "functions": {
   "register_animation": {
@@ -3945,6 +3945,7 @@
   "grid_members_machines",
   "grid_network_fill",
   "held_light",
+  "hud_panel",
   "io_catalog",
   "io_chests",
   "io_converters",

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T16:40:35Z",
+  "generated": "2027-01-02T17:39:28Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -1839,7 +1839,7 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. A dust mask and an air meter for the air around big factories. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.282",
       "requires": [
@@ -1884,10 +1884,10 @@
         "events.cancel",
         "world.edit"
       ],
-      "size": 283495,
-      "url": "releases/nordic_survival/nordic_survival-0.9.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.9.0/nordic_survival-0.9.0.zip",
-      "sha256": "a741c66855720cc04a5479d2e762078d71d007a392502e0cb4be6c419ec0dcab",
+      "size": 284020,
+      "url": "releases/nordic_survival/nordic_survival-0.10.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.10.0/nordic_survival-0.10.0.zip",
+      "sha256": "6d5fdfedff6e37988a1580b9715c94cfc66359bd489a3d011a4121da8049e6e6",
       "validated_api": "1.299",
       "versions": [
         "0.1.0",
@@ -1905,7 +1905,8 @@
         "0.6.2",
         "0.7.0",
         "0.8.0",
-        "0.9.0"
+        "0.9.0",
+        "0.10.0"
       ],
       "older": [
         {

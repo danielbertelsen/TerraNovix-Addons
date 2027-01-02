@@ -94,7 +94,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_farming"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_farming", "nordic_boats"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -113,9 +113,10 @@ func _start() -> void:
 			n.close()
 	for i in player.inventory.slots.size():
 		player.inventory.slots[i] = null
-	for g in [["rye", 32], ["potato", 12], ["carrot", 9], ["turnip", 7], ["onion", 8], ["bowl", 6], ["honeycomb", 10], ["cod", 5], ["bee_swarm", 1], ["honey_cake", 2], ["beeswax", 4]]:
+	for g in [["rye", 32], ["potato", 12], ["carrot", 9], ["turnip", 7], ["onion", 8], ["bowl", 6], ["honeycomb", 10], ["bee_swarm", 1], ["honey_cake", 2], ["beeswax", 4]]:
 		player.inventory.add(P + g[0], g[1])
 	player.inventory.add("base:oak_planks", 20)
+	player.inventory.add("nordic_boats:cod", 5) # fisken er Nordic Boats sin (809)
 	var quern := Vector3i(0, Y, 0)
 	var kitchen := Vector3i(3, Y, 0)
 	var smoke := Vector3i(6, Y, 0)
@@ -148,7 +149,7 @@ func _start() -> void:
 	await _shot("3_kjel")
 
 	await _open(smoke)
-	await _drag(P + "cod", 5)
+	await _drag("nordic_boats:cod", 5)
 	await _drag("base:oak_planks", 20)
 	check("røykeovnen ryker", await _until(func() -> bool: return _machine(smoke).get("state") == "working", 4.0))
 	await _wait(5.0)

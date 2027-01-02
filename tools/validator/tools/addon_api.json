@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 295
+  "minor": 297
  },
  "functions": {
   "register_animation": {
@@ -3095,6 +3095,26 @@
    "run": true,
    "signature": "mobs.flank(members, target [, options])"
   },
+  "register_age": {
+   "register": true,
+   "run": false,
+   "signature": "register_age(definition)"
+  },
+  "register_tech": {
+   "register": true,
+   "run": false,
+   "signature": "register_tech(item, definition)"
+  },
+  "tech.ages": {
+   "register": false,
+   "run": true,
+   "signature": "tech.ages([player])"
+  },
+  "tech.missing": {
+   "register": false,
+   "run": true,
+   "signature": "tech.missing(player, item)"
+  },
   "timers.after": {
    "register": false,
    "run": true,
@@ -3526,6 +3546,7 @@
   "entity_left",
   "skill_level_changed",
   "unlocked",
+  "age_reached",
   "unlock_removed",
   "balance_changed",
   "contract_offered",
@@ -3919,6 +3940,7 @@
   "grid_members_machines",
   "grid_network_fill",
   "held_light",
+  "hud_panel",
   "io_catalog",
   "io_chests",
   "io_converters",
@@ -3968,6 +3990,7 @@
   "stamp_biomes",
   "steady_push",
   "storage_chests",
+  "tech_tree",
   "translated_args",
   "transport_travel",
   "ui_catalog",

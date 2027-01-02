@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "mod.nordic_info.position": "{x}, {y}, {z}",
+    "mod.nordic_info.biome": "{b}",
+    "mod.nordic_info.played": "Played {h} h {m} min",
+    "mod.nordic_info.weather": "{w}",
+    "mod.nordic_info.weather_falls": "{w}, {f}",
+    "mod.nordic_info.temperature": "{t} °C",
+    "mod.nordic_info.pollution": "Pollution: {level}",
+    "mod.nordic_info.level.0": "a little",
+    "mod.nordic_info.level.1": "some",
+    "mod.nordic_info.level.2": "a lot",
+    "mod.nordic_info.level.3": "heavy",
+    "mod.nordic_info.level.4": "dangerous",
+    "setting.position.label": "Show position",
+    "setting.biome.label": "Show biome",
+    "setting.played.label": "Show time played",
+    "setting.weather.label": "Show weather",
+    "setting.temperature.label": "Show temperature",
+    "setting.pollution.label": "Show pollution",
+    "setting.corner.label": "Where the panel is",
+    "setting.corner.option.top_left": "Top left",
+    "setting.corner.option.left": "Middle left",
+    "setting.corner.option.top_right": "Top right"
+  }
+}

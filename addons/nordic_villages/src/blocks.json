@@ -182,12 +182,14 @@
     },
     {
       "id": "nordic_villages:red_awning_cloth",
+      "shapes": ["slab"],
       "color": "#A54F3C",
       "hardness": 1,
       "drops": "base:wool"
     },
     {
       "id": "nordic_villages:cream_awning_cloth",
+      "shapes": ["slab"],
       "color": "#DCBF8A",
       "hardness": 1,
       "drops": "base:wool"

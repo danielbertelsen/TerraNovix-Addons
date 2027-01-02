@@ -1,5 +1,10 @@
 # Nordic Villages: endringer
 
+## 0.11.0 (punkt 938)
+- **Nytt torg:** brønn med tak og dragehoder, to markedsboder med skrå markiseduk, et gammelt tre med benker rundt, runestein ved bålplassen, lykter og brolegning. Gata og stiene er åpne på alle fire sidene.
+- Markiseduk finnes også som halvblokk.
+- Bare nye landsbyer får torget.
+
 ## 0.10.0 (punkt 784)
 - **Ni nye hus i stedet for de gamle:** gjestgiveriet har to etasjer, svalgang, skjenkestue og gjesterom, smia har åpen hall med esse, og bakeriet har steinovn og salgsluke. Snekkerverkstedet, låven, vakttårnet, stua, steinhytta og bindingsverkshuset er også tegnet på nytt, med steinfot, tømmer, sammenbygde tak, dragehoder og piper.
 - **Rettet:** grunnmuren fylte opp under takskjegget, så mange hus fikk en grå steinvegg utenpå langsidene, også de eldre husene.

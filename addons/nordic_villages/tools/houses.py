@@ -4,6 +4,7 @@ The blocks and the House class are in kit.py, nine more houses in fine.py."""
 from pathlib import Path
 
 from fine import FINE
+from square import well_square
 from kit import AIR, House, path, stair, yard
 
 HERE = Path(__file__).resolve().parent
@@ -424,7 +425,7 @@ NEW = [chieftain_hall, stave_church, general_store, farmhouse, longhouse, windmi
 
 
 def all_houses():
-    return [f() for f in NEW + FINE]
+    return [f() for f in NEW + FINE + [well_square]]
 
 
 def main():

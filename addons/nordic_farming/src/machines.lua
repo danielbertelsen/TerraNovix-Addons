@@ -83,7 +83,7 @@ local function define(name)
     local note
     for i, n in ipairs(shown and shown.inputs or {}) do
       local any = ANY[n[1]]
-      note = note or any
+      note = note or (any and any.text and any) -- smoke_<fisk> har bare ikon
       add({ type = "item", id = "need_" .. i, item = any and any.icon or n[1], count = n[2], inline = i > 1 })
     end
     if note then add({ type = "label", id = "note", text = TEXT .. note.text, size = 13, color = "#a99d8d" }) end

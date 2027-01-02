@@ -1,6 +1,7 @@
 # Nordic Farming: endringer
 
 ## 0.10.0 (punkt 928)
+- Røykeovnens vindu oppdateres igjen mens fisk røykes.
 - **Tørkestativ:** det som ligger til tørk henger synlig på stativet, og stativet kan stå i fire retninger.
 
 ## 0.9.1 (punkt 797)

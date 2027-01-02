@@ -75,13 +75,21 @@ tnx.register_multiblock({
     },
 })
 
+local drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = BURN,
+                   min_temp = M.MIN_TEMP, full_temp = M.FULL_TEMP, max_temp = M.MAX_TEMP,
+                   heat_time = 20, cool_time = 90, power = 20000 } }
+-- With Nordic Power on, a cable against the controller heats the smelter when there is no fuel (the electric smelter).
+M.WATTS = 10000
+if tnx.mods.is_loaded("nordic_power") then
+    tnx.register_grid_node({ block = CTRL, resource = "tnx:power", role = "consumer", rate = M.WATTS, accepts = { min = 200, max = 1100 } })
+    drives[2] = { id = "electric", kind = "grid", resource = "tnx:power" } -- last: the engine always counts a grid as able to give
+end
+
 tnx.register_machine({
     id = ID, block = CTRL, multiblock = ID, screen = false, -- our own window, not the game's block screen (API 1.158)
     buffers = buffers,
     groups = { [FUEL] = 16 },
-    drives = { { id = "fire", kind = "fuel", group = FUEL, fuel = BURN,
-                 min_temp = M.MIN_TEMP, full_temp = M.FULL_TEMP, max_temp = M.MAX_TEMP,
-                 heat_time = 20, cool_time = 90, power = 20000 } },
+    drives = drives,
     fx = { working = { effect = "flame", amount = 3, color = "#ff8a3a", lifetime = 0.6, offset = { y = 0.9 }, sound = "nordic_smithing:smelter_fire" } },
 })
 

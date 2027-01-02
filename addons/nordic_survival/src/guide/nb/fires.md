@@ -10,6 +10,10 @@ Høyreklikk på bålet og legg inn ved: stokker, planker, pinner eller kull. Det
 
 Bålene du finner i ruiner og landsbyhus (Nordic Ruins) virker på samme måte: høyreklikk, og fyr.
 
+## Varmeovn
+
+Med **Nordic Power** på kan du lage en **varmeovn** (4 jernbarrer og 2 kobberbarrer på arbeidsbenken). Sett den inntil en 230 V-kabel. Den varmer uten ved og uten røyk og trekker 2 kW. Høyreklikk slår den av og på.
+
 ## Røyk
 
 Bålet ryker. I et lukket rom samler røyken seg, og etter et minutt eller to begynner du å miste pusten: du hoster, går saktere og tar til slutt skade.

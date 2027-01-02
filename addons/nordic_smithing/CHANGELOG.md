@@ -1,5 +1,8 @@
 # Nordic Smithing: endringer
 
+## 0.23.0 (punkt 775)
+- **Elektrisk smelteverk** med Nordic Power på: legg en kabel (230 V til 1 kV) inntil styringen. Uten brensel smelter det med strøm (10 kW). Brensel går foran så lenge det ligger noe i det.
+
 ## 0.22.2 (punkt 797)
 - Ekte teksturer i stedet for plassholderne.
 

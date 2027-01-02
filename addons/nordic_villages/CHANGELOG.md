@@ -1,5 +1,11 @@
 # Nordic Villages: endringer
 
+## 0.10.0 (punkt 784)
+- **Ni nye hus i stedet for de gamle:** gjestgiveriet har to etasjer, svalgang, skjenkestue og gjesterom, smia har åpen hall med esse, og bakeriet har steinovn og salgsluke. Snekkerverkstedet, låven, vakttårnet, stua, steinhytta og bindingsverkshuset er også tegnet på nytt, med steinfot, tømmer, sammenbygde tak, dragehoder og piper.
+- **Rettet:** grunnmuren fylte opp under takskjegget, så mange hus fikk en grå steinvegg utenpå langsidene, også de eldre husene.
+- Bindingsverkshuset trenger ikke lenger Nordic Building Blocks.
+- Bare nye landsbyer får husene. Landsbyer som alt er laget, er som før.
+
 ## 0.9.3 (punkt 924)
 - Folk som snakker til deg, stopper og ser på deg i 20 sekunder, så du rekker å lese. Ikke under røverangrep.
 

@@ -1,6 +1,5 @@
 // Nordic Villages: the real worldgen.json in the real generator (no Godot). Checks that the villages load, that the timber house
-// (exported with the structure tool, punkt 304) is part of them when Nordic Building Blocks is loaded, that it is skipped with a
-// warning when it is not, and that villages are still built either way.
+// is part of them, and that villages are built with and without Nordic Building Blocks.
 //
 //   tests/kjor_tester.sh <terranovix-checkout>
 #include "gen_test_util.h"
@@ -84,10 +83,7 @@ static void run(bool with_bb) {
 	for (const std::string &w : s.warnings) std::printf("  warning: %s\n", w.c_str());
 	bool house = false;
 	for (const auto &t : s.ts.templates) house = house || t.id == "nordic_villages:timber_house";
-	CHECK(house == with_bb);
-	size_t skipped = 0;
-	for (const std::string &w : s.warnings) skipped += w.find("timber_house") != std::string::npos;
-	CHECK((skipped == 0) == with_bb);
+	CHECK(house);
 	CHECK(s.ts.bridges.size() == 5); // the five kinds of bridge (API 1.192), base blocks only
 	for (const std::string &w : s.warnings) CHECK(w.find("bridge") == std::string::npos);
 	size_t sites = 0;
@@ -128,9 +124,8 @@ static void run_plan(bool with_bb) {
 		for (size_t i = 1; i < p.houses.size(); i++) { // 0: the square
 			const PlacedSite::House &h = p.houses[i];
 			const StructureTemplate &t = s.gen->settings().templates[size_t(h.tmpl)];
-			const bool north = t.id == "nordic_villages:timber_house"; // its front is the first row
-			timber += north;
-			const int dz = north ? -t.az - 1 : t.sz - t.az; // the block in front of the front
+			timber += t.id == "nordic_villages:timber_house";
+			const int dz = t.sz - t.az; // the block in front of the front
 			const int ex = h.x + (h.rot == 1 ? -dz : h.rot == 3 ? dz : 0), ez = h.z + (h.rot == 0 ? dz : h.rot == 2 ? -dz : 0);
 			bool door = false;
 			for (const PlacedSite::Road &r : p.roads) door |= int(r.x1) == ex && int(r.z1) == ez;
@@ -143,7 +138,7 @@ static void run_plan(bool with_bb) {
 	}
 	std::printf("  flats %zu, houses %zu (timber %zu), flats with under 5: %zu, without a street to the door %zu, touching %zu\n", W.sites.size(), houses, timber, small, no_door, touch);
 	CHECK(W.sites.size() > 10 && houses > W.sites.size() * 6 && small * 5 <= W.sites.size());
-	CHECK(no_door == 0 && touch == 0 && (timber > 0) == with_bb);
+	CHECK(no_door == 0 && touch == 0 && timber > 0);
 }
 
 // The tunnel portal (turf roof) in a base:regions world: the tunnel type loads with both structures, and the chunks at a tunnel

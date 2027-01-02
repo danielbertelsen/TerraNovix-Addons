@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Draws the houses of the villages and writes src/houses.lua. Run after editing a house: python3 tools/houses.py
-The blocks and the House class are in kit.py, the houses of 784 in fine.py.
-old_houses.json has the houses drawn by hand before 0.7.0; patch_old() furnishes them."""
-import json
+The blocks and the House class are in kit.py, nine more houses in fine.py."""
 from pathlib import Path
 
+from fine import FINE
 from kit import AIR, House, path, stair, yard
 
 HERE = Path(__file__).resolve().parent
@@ -421,111 +420,11 @@ def old_cabin():  # nobody has lived here for a long time
     return h
 
 
-# --- the houses from before 0.7.0 ---------------------------------------------------------------------------------------------------
-
-def old(s):
-    h = House(s["id"].split(":")[1])
-    for y, layer in enumerate(s["layers"]):
-        for z, row in enumerate(layer):
-            for x, ch in enumerate(row):
-                if ch != " ":
-                    b = AIR if ch == "." else s["palette"][ch]
-                    h.c[(x, y, z)] = b if b == AIR or not b.startswith("base:") else b[5:]
-    h.ax, _, h.az = s["anchor"]
-    return h
-
-
-def glaze(h, x0, x1, z0, z1, y=2, but=()):
-    """Glass in the open window holes of the walls (the rows x0, x1, z0, z1 at height y)."""
-    for (x, yy, z), b in list(h.c.items()):
-        if yy != y or b != AIR or (x, z) in but:
-            continue
-        if x in (x0, x1) and z0 < z < z1:
-            h.window(x, y, z, "w" if x == x0 else "e")
-        elif z in (z0, z1) and x0 < x < x1:
-            h.window(x, y, z, "n" if z == z0 else "s")
-
-
-def reroof(h, x0, x1, z0, z1, y, roof, trim, fill):
-    """Stairs instead of the full blocks of the old roof (walls up to y - 1); the chimney stays."""
-    flue = {k: b for k, b in h.c.items() if k[1] >= y and b in ("deepstone", "stone_slab") and h.id in ("smithy", "bakery")}
-    for k in [k for k in h.c if k[1] >= y]:
-        del h.c[k]
-    h.gable(x0, x1, z0, z1, y, "z", roof, trim, fill)
-    h.c.update(flue)
-
-
-def patch_old(h):
-    p, i = h.put, h.id
-    roof = {"oak_cottage": (1, 7, 1, 7, 4, "spruce_planks", "oak_planks", "oak_planks"), "stone_cottage": (1, 5, 1, 6, 4, "tiles", "spruce_planks", "sandstone"),
-            "inn": (1, 11, 1, 10, 5, "v:roof_tile", "spruce_planks", "oak_planks"), "smithy": (1, 9, 1, 7, 4, "tiles", "stone", "stone"),
-            "carpentry_workshop": (1, 7, 1, 9, 4, "oak_planks", "spruce_planks", "spruce_planks"), "bakery": (2, 8, 12, 19, 4, "v:roof_tile", "oak_planks", "sandstone"),
-            "barn": (1, 11, 1, 11, 5, "tiles", "oak_planks", "spruce_planks")}.get(i)
-    if roof:
-        reroof(h, *roof)
-    if i == "oak_cottage":
-        glaze(h, 1, 7, 1, 7), h.door(4, 1, 7)
-        p(2, 1, 2, "bed_hn"), h.bed(2, 1, 3, "n"), p(3, 1, 2, "v:barrel"), p(3, 2, 2, "v:lantern"), h.chest(4, 1, 2, "home"), p(5, 1, 2, "furnace")
-        p(2, 1, 5, "v:table"), p(2, 2, 5, "candle"), p(2, 1, 6, "v:stool"), p(4, 1, 4, "carpet_brown"), p(6, 1, 6, "v:shelf")
-        h.lives("villager", (2, 1, 3), (3, 1, 3))
-    elif i == "stone_cottage":
-        glaze(h, 1, 5, 1, 6, but=((3, 6),)), h.door(3, 1, 6)
-        h.bed(2, 1, 3, "n"), h.chest(3, 1, 2, "home"), p(4, 1, 3, "furnace"), p(2, 1, 5, "v:table"), p(2, 2, 5, "v:lantern")
-        h.lives("villager", (2, 1, 3), (3, 1, 3))
-    elif i == "inn":
-        glaze(h, 1, 11, 1, 10), h.door(6, 1, 10)
-        for x in (2, 4, 8, 10):
-            h.bed(x, 1, 3, "n")
-        p(3, 1, 2, "v:barrel"), p(3, 2, 2, "v:lantern"), p(9, 1, 2, "v:barrel"), p(9, 2, 2, "v:lantern"), h.chest(6, 1, 2, "home"), p(5, 1, 2, "books"), p(7, 1, 2, "books")
-        for x in (4, 8):                             # tables to eat at
-            p(x, 1, 7, "v:table"), p(x, 2, 7, "candle"), p(x, 1, 8, "v:stool"), p(x, 1, 6, "v:stool")
-        p(10, 1, 7, "kitchen"), p(10, 1, 6, "pot"), p(2, 1, 9, "v:barrel"), p(2, 1, 8, "v:barrel"), p(2, 2, 9, "v:barrel"), p(3, 1, 9, "v:barrel"), h.chest(10, 1, 9, "kitchen")
-        h.box(2, 10, 5, 5, 6, 6, "oak_planks"), p(6, 4, 6, "v:hanging_lantern"), p(3, 4, 6, "v:hanging_lantern"), p(9, 4, 6, "v:hanging_lantern"), p(6, 1, 5, "carpet_red")
-        h.lives("innkeeper", (10, 1, 3), (10, 1, 4), (9, 1, 9))
-    elif i == "smithy":
-        glaze(h, 1, 9, 1, 7, but=((5, 7), (4, 7), (6, 7)))
-        p(4, 1, 2, "forge"), p(4, 1, 4, "anvil"), p(7, 1, 2, "grindstone"), p(8, 1, 4, "stonecutter"), p(8, 1, 5, "crate"), p(2, 1, 4, "v:barrel"), p(5, 3, 4, "v:hanging_lantern"), h.box(2, 8, 4, 4, 4, 4, "stone"), h.chest(6, 1, 2, "smith")
-        h.bed(2, 1, 6, "n")
-        h.lives("smith", (2, 1, 6), (3, 1, 6), (5, 1, 5))
-    elif i == "carpentry_workshop":
-        glaze(h, 1, 7, 1, 9, but=((4, 9),)), h.door(4, 1, 9)
-        p(4, 1, 2, "stonecutter"), p(5, 1, 2, "crate"), h.chest(6, 1, 2, "carpenter"), h.bed(6, 1, 7, "n"), p(2, 1, 5, "v:table"), p(2, 2, 5, "v:lantern"), p(2, 1, 6, "v:stool"), p(6, 1, 4, "furnace"), p(2, 1, 8, "spruce_log")
-        h.lives("carpenter", (6, 1, 7), (5, 1, 7), (4, 1, 4))
-    elif i == "bakery":
-        glaze(h, 2, 8, 12, 19), h.door(5, 1, 19)
-        p(5, 1, 13, "quern"), h.chest(6, 1, 13, "kitchen"), p(3, 1, 15, "kitchen"), p(7, 1, 15, "v:grain_sack"), p(7, 2, 14, "v:lantern"), p(3, 1, 17, "v:table"), p(4, 1, 17, "v:table"), p(3, 2, 17, "candle"), p(4, 1, 18, "v:stool")
-        h.bed(7, 1, 17, "n"), p(5, 1, 16, "carpet_brown")
-        h.lives("baker", (7, 1, 17), (6, 1, 17), (5, 1, 14))
-        for x, c in ((2, "carrot"), (4, "potato"), (6, "cabbage")):
-            for z in range(2, 7):
-                p(x, 1, z, c)
-    elif i == "barn":
-        glaze(h, 1, 11, 1, 11, but=((5, 11), (6, 11), (7, 11)))
-        for x, z in ((2, 3), (3, 3), (2, 5), (10, 3), (9, 3), (10, 5), (2, 6)):
-            p(x, 1, z, "hay")
-        p(2, 2, 3, "hay"), p(10, 2, 3, "hay"), h.chest(6, 1, 2, "farm"), p(5, 1, 2, "v:grain_sack"), p(7, 1, 2, "v:grain_sack"), h.box(2, 10, 5, 5, 6, 6, "oak_log"), p(4, 4, 6, "v:hanging_lantern"), p(8, 4, 6, "v:hanging_lantern")
-        for x in range(8, 11):                      # a stall
-            p(x, 1, 8, "v:fence")
-        p(10, 1, 10, "v:barrel"), p(8, 1, 10, "hay"), p(2, 1, 10, "crate"), p(2, 1, 9, "quern")
-    elif i == "watchtower":
-        h.door(5, 1, 11), h.bed(2, 1, 3, "n"), h.chest(3, 1, 2, "guard"), p(4, 1, 2, "v:barrel"), p(4, 2, 2, "v:lantern"), p(2, 1, 6, "v:table"), p(2, 1, 7, "v:stool"), p(2, 1, 9, "furnace"), p(3, 1, 9, "crafting_table")
-        p(3, 5, 2, "v:barrel"), h.chest(2, 5, 9, "guard"), p(5, 5, 3, "bowl")
-        h.lives("guard", (2, 1, 3), (3, 1, 3), (5, 1, 13))
-    elif i == "timber_house":
-        h.needs = "nordic_building_blocks"
-        p(2, 1, 3, "v:table"), p(2, 2, 3, "candle"), p(4, 1, 2, "furnace"), p(2, 1, 2, "v:barrel"), p(2, 1, 4, "v:stool"), p(3, 1, 5, "books"), p(3, 2, 5, "v:lantern")
-        h.contents[(2, 1, 5)] = "home"
-        h.lives("villager", (4, 1, 4), (3, 1, 4))
-    else:
-        raise SystemExit("no patch for " + i)
-    return h
-
-
 NEW = [chieftain_hall, stave_church, general_store, farmhouse, longhouse, windmill, red_cottage, turf_cabin, weaver_house, storehouse, bathhouse, old_cabin]
 
 
 def all_houses():
-    return [f() for f in NEW] + [patch_old(old(s)) for s in json.loads((HERE / "old_houses.json").read_text(encoding="utf-8"))]
+    return [f() for f in NEW + FINE]
 
 
 def main():

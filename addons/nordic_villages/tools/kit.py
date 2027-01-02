@@ -9,7 +9,7 @@ AIR = "."
 FANCY = {  # short name: (block of another addon, ..., without them). Materials take _slab and _stair too.
     "tiles": (BB + "slate_tiles", "base:slate"), "cobble": (BB + "cobblestone", "base:stone"), "mossy": (BB + "mossy_cobblestone", "base:moss"),
     "birch_wall": (NB + "birch_log", "base:birch_log"), "juniper": (NB + "juniper_planks", "base:pine_planks"),
-    "door": (BB + "door_oak", AIR), "door_u": (BB + "door_oak_unlc", AIR), "gate": (BB + "gate_oak", AIR),
+    "door": (BB + "door_oak", AIR), "door_u": (BB + "door_oak_unlc", AIR), "door_e": (BB + "door_oak_lelc", AIR), "door_ue": (BB + "door_oak_uelc", AIR), "gate": (BB + "gate_oak", AIR),
     "books": (BB + "bookshelf", V + "shelf"), "candle": (BB + "candle", V + "lantern"), "lectern": (BB + "lectern", "base:crafting_table"),
     "hay": (BB + "hay_bale", V + "grain_sack"), "spinning": (BB + "spinning_wheel", V + "loom"), "stonecutter": (BB + "stonecutter_bench", "base:crafting_table"),
     "chain": (BB + "chain", V + "post"), "wax": (NF + "beeswax_candle", V + "lantern"),
@@ -23,7 +23,7 @@ FANCY = {  # short name: (block of another addon, ..., without them). Materials 
     # the letter is the side of the cell with the wall
     **{"shutter_" + d: (BB + "hatch_spruce_b%so" % d, AIR) for d in "nesw"}, **{"ivy" + d: (NB + "ivy" + d, AIR) for d in ("", "_e", "_s", "_w")},
     **{"bracket_" + d: (BB + "timber_bracket_oak" + r, AIR) for d, r in (("n", ""), ("e", "_rw"), ("s", "_rn"), ("w", "_re"))},
-    "rail": (BB + "fence_oak", V + "fence"), "bench": (BB + "bench_oak", V + "stool"), "bloom": (NB + "heather", "base:fern"), "bloom2": (NB + "oxeye_daisy", "base:fern"), "sign_wool": (BB + "wool_yellow", V + "cream_awning_cloth"),
+    "banner": (BB + "wall_banner_red", AIR), "rail": (BB + "fence_oak", V + "fence"), "bench": (BB + "bench_oak", V + "stool"), "bloom": (NB + "heather", "base:fern"), "bloom2": (NB + "oxeye_daisy", "base:fern"), "sign_wool": (BB + "wool_yellow", V + "cream_awning_cloth"),
 }
 
 
@@ -50,7 +50,7 @@ def turned(b, d):  # a block with `rotates`: written towards the south
 
 class House:
     def __init__(self, hid, turn=True):
-        self.id, self.c, self.contents, self.markers, self.turn, self.needs = hid, {}, {}, [], turn, None
+        self.id, self.c, self.contents, self.markers, self.turn = hid, {}, {}, [], turn
 
     def put(self, x, y, z, b):
         self.c[(x, y, z)] = b
@@ -194,6 +194,12 @@ class House:
 
     def lua(self):
         c = self.c
+        low = {}
+        for x, y, z in c:
+            low[x, z] = min(y, low.get((x, z), y))
+        for (x, z), y in low.items():  # under the eaves: grass and air, or the foundation fills up to the roof and walls the house in
+            for yy in range(y):
+                c[(x, yy, z)] = AIR if yy else "grass"
         xs, ys, zs = zip(*c)
         x0, x1, y1, z0, z1 = min(xs), max(xs), max(ys), min(zs), max(zs)
         assert min(ys) == 0 and x1 - x0 < 64 and z1 - z0 < 64, self.id
@@ -211,10 +217,8 @@ class House:
             else:
                 assert c[(x, y, z)].startswith(("bed", "fur")), (self.id, n)
         at = lambda p: "{%d,%d,%d}" % (p[0] - x0, p[1], p[2] - z0)
-        out = ["  { id = %s, anchor = {%d,1,%d}, turn = %s,%s" % (json.dumps(self.id), ax - x0, az - z0, str(self.turn).lower(), " needs = %s," % json.dumps(self.needs) if self.needs else "")]
-        north = self.id == "timber_house"  # its front is the first row
-        front, back = (az - z0, z1 - az) if north else (z1 - az, az - z0)
-        out.append("    front = %d, back = %d, side = %d,%s" % (front, back, max(ax - x0, x1 - ax), " north = true," if north else ""))
+        out = ["  { id = %s, anchor = {%d,1,%d}, turn = %s," % (json.dumps(self.id), ax - x0, az - z0, str(self.turn).lower())]
+        out.append("    front = %d, back = %d, side = %d," % (z1 - az, az - z0, max(ax - x0, x1 - ax)))
         out.append("    palette = { %s }," % ", ".join("[%s]=%s" % (json.dumps(k), json.dumps("|".join(names(b)))) for b, k in keys.items() if b != AIR))
         out.append("    layers = {\n      %s }," % ",\n      ".join(rows))
         out.append("    contents = { %s }," % ", ".join("{ at = %s, table = %s }" % (at(p), json.dumps(V + t)) for p, t in self.contents.items()))

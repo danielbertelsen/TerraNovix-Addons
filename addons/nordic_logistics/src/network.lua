@@ -5,6 +5,13 @@ local P = "nordic_logistics:"
 
 function M.base_id(block) return (tostring(block):gsub("_r[nesw]$", "")) end
 
+-- May this player use the block here? When an area says no, the player is told why (punkt 917).
+function M.may_use(player, pos)
+    local ok = tnx.areas.can("player:" .. player, "use", { x = pos.x, y = pos.y, z = pos.z }).allowed
+    if not ok then tnx.players.message(player, "area.denied.use") end
+    return ok
+end
+
 -- Nothing moves between two ticks, so what was found in this one is found only once, however many windows and jobs ask.
 local now, seen = 0, {}
 local function once(kind, pos, find)

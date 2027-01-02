@@ -3,6 +3,7 @@
 -- kept on the controller, so a broken wall or port loses nothing, and the ports are small storages in the pipe network that are held half full: a network that takes from a port gets more,
 -- one that fills it gets room. To the pipes a port is therefore an ordinary tank, both ways.
 local box = require("box")
+local network = require("network")
 local P = "nordic_logistics:"
 local TEXT = "nordic_logistics.big_tank."
 local M = { ID = P .. "big_tank", CTRL = P .. "tank_controller", WALL = P .. "tank_wall", PORT = P .. "tank_port", STATE = P .. "tank_contents",
@@ -169,6 +170,7 @@ end
 tnx.on("block_used", function(e)
     if e.block ~= M.CTRL or (e.frame or 0) ~= 0 then return end
     local s = { x = e.x, y = e.y, z = e.z, size = 3 }
+    if not network.may_use(e.player, s) then return end
     if not can_use(e.player, s) then return end
     close(e.player)
     sessions[e.player] = s

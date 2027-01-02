@@ -92,7 +92,8 @@ local function busy_rows(s)
         if by then note, args = TEXT .. "ordered_by", { status = note, by = by } end -- punkt 912
         if #rows < 120 then rows[#rows + 1] = { id = row_id(s, "busy", value), item = item, count = count, note = note, args = args, color = color } end
     end
-    for _, w in ipairs(orders.waiting(s)) do row("take " .. w.key, w.item, math.floor(w.count), TEXT .. "ready", pick.GREEN) end
+    local ready_by = orders.ready_by(s)
+    for _, w in ipairs(orders.waiting(s)) do row("take " .. w.key, w.item, math.floor(w.count), TEXT .. "ready", pick.GREEN, ready_by[w.item]) end
     for _, j in ipairs(crafting.jobs(s)) do
         local left, all = 0, 0
         for _, st in ipairs(j.steps) do left, all = left + st.left, all + st.runs end
@@ -192,6 +193,7 @@ end
 tnx.on("block_used", function(e)
     if e.block ~= orders.BLOCK or (e.frame or 0) ~= 0 then return end
     local s = { x = e.x, y = e.y, z = e.z, page = "order", held = e.item or "", ids = {}, by = {}, last = 0 }
+    if not network.may_use(e.player, s) then return end
     if not can_use(e.player, s) then return end
     close(e.player)
     sessions[e.player] = s
@@ -234,6 +236,7 @@ local BUSY = {
             if w.key == key then
                 local n = tnx.transport.extract(s.x, s.y, s.z, key, w.count)
                 if n > 0 then tnx.inventory.give(player, w.item, n, w.data) end
+                if n >= w.count then orders.forget_ready(s, w.item) end
             end
         end
     end,

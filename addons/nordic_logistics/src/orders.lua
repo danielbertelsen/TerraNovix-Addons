@@ -76,6 +76,26 @@ function M.order_by(name) return name and ("by " .. name):sub(1, 64) or nil end
 
 function M.ordered_by(order_name) return (order_name or ""):match("^by (.*)$") end
 
+-- Who the things waiting in a terminal were ordered by (punkt 917): the order's name is gone once they have arrived.
+local function ready_key(t) return "ready_by " .. t.x .. "," .. t.y .. "," .. t.z end
+function M.ready_by(t) return tnx.data.get(ready_key(t)) or {} end
+function M.forget_ready(t, item)
+    local d = M.ready_by(t)
+    d[item] = nil
+    if next(d) then tnx.data.set(ready_key(t), d) else tnx.data.remove(ready_key(t)) end
+end
+-- Call before ordering: while some of the item already waits or is on its way, both names stand.
+function M.remember_ready(t, item, who)
+    if not who then return end
+    local d, more = M.ready_by(t), false
+    for _, w in ipairs(M.waiting(t)) do more = more or w.item == item end
+    for _, o in ipairs(M.active(t)) do more = more or tnx.items.split_key(o.item).item == item end
+    local old = more and d[item]
+    if old and not (", " .. old .. ", "):find(", " .. who .. ", ", 1, true) then who = (old .. ", " .. who):sub(1, 64) elseif old then who = old end
+    d[item] = who
+    tnx.data.set(ready_key(t), d)
+end
+
 -- The same for an entry that lies in more storages than one order can visit.
 function M.order_all(t, entry, amount, name)
     local left, why = amount, nil
@@ -180,6 +200,7 @@ end
 -- Breaking the terminal gives back what waits in it. (Its orders fail by themselves: the rest stays where it was.)
 tnx.on("before_machine_remove", function(e)
     if e.machine ~= M.BLOCK then return end
+    tnx.data.remove(ready_key(e))
     for _, s in ipairs(M.waiting(e)) do M.give_back(e, s.item, tnx.transport.extract(e.x, e.y, e.z, s.key, s.count), s.data) end
 end)
 

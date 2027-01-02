@@ -160,6 +160,18 @@ static void test_drawers() {
 	HAS(5, 10, 5, GEAR, 8192);
 	CHECK(!breaks(e, barrel, 5, 10, 5, &why) && why.find("too_much") != std::string::npos);
 	HAS(5, 10, 5, GEAR, 8192);
+
+	// Punkt 917: in an area that is someone else's, the player is told why nothing happens.
+	e.mm.set_players({ { 1, 5.5, 11.0, 7.5, 0 }, { 2, 40.0, 11.0, 40.0, 0 } });
+	e.mm.on_client_added(1);
+	e.mm.on_client_added(2);
+	CHECK_MSG(lua(e, "return tostring(tnx.areas.create('player:2', { from = { x = 5, y = 10, z = 5 }, to = { x = 5, y = 10, z = 5 } }) ~= nil)") == "true", "området");
+	bag[1] = { GEAR, 10 };
+	e.mm.take_actions();
+	e.mm.dispatch("block_used", at_block(barrel, 5, 10, 5));
+	bool told = false;
+	for (const ModAction &a : e.mm.take_actions()) told = told || (a.type == ModAction::Type::Message && a.key == "area.denied.use");
+	CHECK_MSG(told, "gjesten får beskjed ved tønna");
 }
 
 static void test_big_storage() {

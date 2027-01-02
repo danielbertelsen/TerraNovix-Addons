@@ -113,6 +113,13 @@ func _fish() -> void:
 	await _wait(1.0)
 	use.call()
 	check("snella kastes fra båten: %s" % _said(), await _until(func() -> bool: return _said() == TranslationServer.translate("nordic_boats.fish.cast"), 4.0))
+	await _wait(1.0)
+	check("snøret og duppen synes", main.curves._curves.has("nordic_boats:line_1") and main.curves._curves.has("nordic_boats:bob_red_1"))
+	if out != "":
+		player.pitch = -0.45
+		await _wait(1.5)
+		root.get_texture().get_image().save_png(out.path_join("fiske.png"))
+		player.pitch = -0.6
 	check("det napper", await _until(func() -> bool: return _said() == TranslationServer.translate("nordic_boats.fish.bite"), 20.0))
 	use.call()
 	var fish := func() -> int:

@@ -34,7 +34,7 @@
       "mountains": [0.36, 0.64],
       "height": { "base": 18, "amp": 3 },
       "top": "base:basalt", "fill": "base:basalt", "depth": 4, "under": "base:stone", "under_depth": 4,
-      "cone": { "spacing": 640, "chance": 100, "radius": 112, "height": 72, "crater_radius": 24, "crater_depth": 17, "curve": 2.0,
+      "cone": { "spacing": 1280, "chance": 40, "radius": 112, "height": 72, "crater_radius": 24, "crater_depth": 17, "curve": 2.0,
                 "block": "base:lava", "rim": "base:obsidian" },
       "speckle": [ { "block": "base:deepstone", "per256": 70 }, { "block": "base:obsidian", "per256": 12 },
                    { "block": "base:gravel", "per256": 14 }, { "block": "base:stone", "per256": 5 } ],

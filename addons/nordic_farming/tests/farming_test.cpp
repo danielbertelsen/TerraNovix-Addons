@@ -17,6 +17,7 @@ struct FEnv {
 	ModManager mm;
 	TW w;
 	std::vector<std::string> log;
+	std::map<std::string, ModValue> screens; // what the rack shows (punkt 928)
 	std::string cmd(const std::string &name, const std::vector<std::string> &args, const std::string &prefix) {
 		ModValue a = ModValue::map();
 		ModValue l = ModValue::list();
@@ -87,6 +88,10 @@ static bool yes(FEnv &e, const char *cmd, const std::string &id) {
 }
 static void seconds(FEnv &e, double s) {
 	for (int i = 0; i < int(s * 10 + 0.5); i++) e.mm.tick(TICK_STEP);
+	for (const ModAction &a : e.mm.take_actions()) {
+		if (a.key == "fx_set") e.screens[a.args.get_string("id")] = *a.args.find("def");
+		else if (a.key == "fx_remove") e.screens.erase(a.args.get_string("id"));
+	}
 	take_log(e.mm);
 }
 static std::string at(FEnv &e, int x, int y, int z) {
@@ -248,6 +253,7 @@ int main(int argc, char **argv) {
 		season("summer");
 		for (const char *b : { "drying_rack", "mead_barrel" }) CHECK_MSG(yes(e, "bx", std::string("nordic_farming:") + b), b);
 		e.w.place(e.mm, 90, 20, 100, "nordic_farming:drying_rack");
+		e.mm.set_players({ { 1, 90, 20, 102, 0 } }); // screens are sent to those nearby
 		e.w.place(e.mm, 94, 20, 100, "nordic_farming:mead_barrel");
 		seconds(e, 1);
 		auto put100 = [&](int x, const char *id, int n) { return e.cmd("put100", { std::to_string(x), id, std::to_string(n) }, "put "); };
@@ -262,10 +268,20 @@ int main(int argc, char **argv) {
 		CHECK_MSG(m100(90).rfind("m off", 0) == 0, "regn stopper tørkingen: " + m100(90));
 		season("summer");
 		rack_update();
+		// punkt 928: what hangs there is shown on both sides
+		auto hangs = [&](const char *spot) {
+			const auto it = e.screens.find(std::string("nordic_farming:r90_20_100_") + spot);
+			return it == e.screens.end() ? std::string() : it->second.find("screen")->get_string("item");
+		};
+		CHECK_MSG(hangs("11") == "nordic_boats:herring" || hangs("11") == "nordic_boats:cod", "fisken henger: " + hangs("11"));
+		CHECK(hangs("12") == hangs("11"));
 		CHECK(put100(94, "nordic_farming:honey", 2) == "put 2");
 		CHECK(put100(94, "nordic_farming:bowl", 1) == "put 1");
 		seconds(e, 305);
 		CHECK_MSG(m100(90) == "m idle 1.00 dried_fish=1", m100(90));
+		rack_update();
+		CHECK_MSG(hangs("11") == "nordic_farming:dried_fish", "tørrfisken henger: " + hangs("11"));
+		CHECK(hangs("21").empty());
 		CHECK_MSG(m100(94) == "m idle 1.00 mead=1", m100(94));
 
 		auto eat = [&](const char *item) { dispatch(e, "item_eaten", { { "player", I(1) }, { "item", S(item) } }); seconds(e, 0.5); };

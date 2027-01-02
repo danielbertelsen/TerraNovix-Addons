@@ -45,7 +45,7 @@ local function define(name)
       for item in pairs(r.outputs) do buffers[item] = { capacity = CAPACITY, port = "out" } end
     end
   end
-  tnx.register_machine({ id = id, block = id, screen = false, buffers = buffers, update = { away = 30, wake = true }, fx = FX[name] and { working = FX[name] } })
+  tnx.register_machine({ id = id, block = id, rotates = name == "drying_rack", screen = false, buffers = buffers, update = { away = 30, wake = true }, fx = FX[name] and { working = FX[name] } })
   local rows = { { id = "auto", text = TEXT .. "machine.auto" } }
   for _, r in ipairs(recipes) do
     local inputs = {}
@@ -83,7 +83,7 @@ local function define(name)
     local note
     for i, n in ipairs(shown and shown.inputs or {}) do
       local any = ANY[n[1]]
-      note = note or any
+      note = note or (any and any.text and any) -- smoke_<fisk> har bare ikon
       add({ type = "item", id = "need_" .. i, item = any and any.icon or n[1], count = n[2], inline = i > 1 })
     end
     if note then add({ type = "label", id = "note", text = TEXT .. note.text, size = 13, color = "#a99d8d" }) end
@@ -108,12 +108,71 @@ end
 
 for _, name in ipairs({ "quern", "kitchen", "smokehouse", "composter", "loom", "drying_rack", "mead_barrel" }) do define(name) end
 
--- Tørkestativet står mens det regner på det.
+-- Tørkestativet står mens det regner på det, og viser det som henger der (punkt 928): ikonene av råvarene, og av den
+-- tørkede maten når den er ferdig. Det henger tre ting, på begge sider, og stativet kan stå begge veier.
 local RACK = prefix .. "drying_rack"
-tnx.register_update({ block = RACK, near = 10, away = 60, wake = true })
+local HANG = 3
+
+local function tag(x, y, z) return (("r%d_%d_%d"):format(x, y, z):gsub("-", "m")) end
+
+local function clear(x, y, z)
+  for i = 1, HANG do
+    for s = 1, 2 do tnx.fx.remove(tag(x, y, z) .. "_" .. i .. s) end
+  end
+end
+
+-- Det som henger: først det som ligger og venter, så det som tørker nå, så det ferdige.
+local function hanging(info)
+  local raw, ready, names = {}, {}, {}
+  for b, v in pairs(info.buffers) do
+    if v.amount >= 1 and b:sub(1, 1) ~= "#" then names[#names + 1] = b end
+  end
+  table.sort(names)
+  for _, b in ipairs(names) do
+    local v = info.buffers[b]
+    local list = v.role == "output" and ready or raw
+    for _ = 1, math.min(HANG, math.floor(v.amount)) do list[#list + 1] = b end
+  end
+  local r = info.state ~= "idle" and info.progress > 0 and by_id[info.recipe]
+  if r then -- råvaren er tatt ut av stativet mens den tørker
+    local n = r.inputs[1][1]
+    table.insert(raw, 1, ANY[n] and ANY[n].icon or n)
+  end
+  for _, b in ipairs(ready) do raw[#raw + 1] = b end
+  return raw
+end
+
+local function show(e, info)
+  local list = hanging(info)
+  -- stanga går langs x (forsiden mot sør eller nord) eller langs z (øst eller vest)
+  local along_x = info.facing ~= "e" and info.facing ~= "w"
+  for i = 1, HANG do
+    for s = 1, 2 do
+      local id = tag(e.x, e.y, e.z) .. "_" .. i .. s
+      if list[i] then
+        local side = s == 1 and 1 or -1
+        local along, out = (i - 2) * 0.22, -side * 0.455
+        tnx.fx.set(id, e.x, e.y, e.z, {
+          screen = { item = list[i], width = 0.26, height = 0.26, background = "",
+            face = along_x and (s == 1 and "south" or "north") or (s == 1 and "east" or "west") },
+          offset = along_x and { x = along, y = 0.18, z = out } or { x = out, y = 0.18, z = along },
+        })
+      else
+        tnx.fx.remove(id)
+      end
+    end
+  end
+end
+
+tnx.register_update({ block = RACK, near = 1, away = 60, wake = true }) -- gjelder også de dreide (update_turned)
 tnx.on("block_update", function(e)
-  if e.block ~= RACK or (e.frame or 0) ~= 0 then return end
+  if e.block:sub(1, #RACK) ~= RACK or (e.frame or 0) ~= 0 then return end
   local info = tnx.machines.info(e.x, e.y, e.z)
+  if not info then return end
   local dry = not sky.raining(e)
-  if info and info.enabled ~= dry then tnx.machines.configure(e.x, e.y, e.z, { enabled = dry }) end
+  if info.enabled ~= dry then tnx.machines.configure(e.x, e.y, e.z, { enabled = dry }) end
+  show(e, info)
 end)
+tnx.on("block_changed", function(e)
+  if e.new:sub(1, #RACK) ~= RACK then clear(e.x, e.y, e.z) end
+end, { blocks = { RACK .. "*" } })

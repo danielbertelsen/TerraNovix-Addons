@@ -1396,6 +1396,8 @@
     },
     {
       "id": "nordic_farming:drying_rack",
+      "rotates": true,
+      "place": "face_player",
       "shape": "boxes",
       "hardness": 2.0,
       "tool": "axe",

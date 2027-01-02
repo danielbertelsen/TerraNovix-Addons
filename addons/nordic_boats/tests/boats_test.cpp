@@ -1109,8 +1109,16 @@ static void fishing(const std::string &src) {
 		game.said.clear(), game.got.clear();
 		game.use(NB + "fishing_rod");
 		CHECK_MSG(until("nordic_boats.fish.cast", 1), where + ": kastet");
+		game.run(1.0);
+		const CurveRec *line = game.set->curve("nordic_boats:line_1"), *red = game.set->curve("nordic_boats:bob_red_1");
+		CHECK_MSG(line && red && game.set->curve("nordic_boats:bob_white_1"), where + ": snøret og duppen ligger ute");
+		const double afloat = red ? red->def.points.front().y : 0;
 		CHECK_MSG(until("nordic_boats.fish.bite", 16), where + ": napp");
+		game.run(0.5);
+		red = game.set->curve("nordic_boats:bob_red_1");
+		CHECK_MSG(red && red->def.points.front().y < afloat - 0.15, where + ": duppen går under");
 		game.use(NB + "fishing_rod");
+		CHECK_MSG(!game.set->curve("nordic_boats:line_1") && !game.set->curve("nordic_boats:bob_red_1"), where + ": snøret er dratt inn");
 		CHECK_MSG(until("nordic_boats.fish.caught", 1), where + ": fisk");
 		CHECK_MSG(game.got.rfind(NB, 0) == 0, where + ": " + game.got);
 		std::printf("  %s: %s\n", where.c_str(), game.got.c_str());

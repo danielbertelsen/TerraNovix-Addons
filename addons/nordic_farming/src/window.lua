@@ -5,6 +5,7 @@ local REACH2 = 36
 local views = {}    -- blokk -> { window, render(s, info, player) -> widgets, action(s, e) }
 local sessions = {} -- spiller -> { x, y, z, block, view }
 
+function M.base(block) return (block:gsub("_r[wne]$", "")) end -- et dreid tørkestativ har samme vindu
 function M.define(block, view) views[block] = view end
 
 local function close(player)
@@ -14,7 +15,8 @@ local function close(player)
 end
 
 local function can_use(player, s)
-  if tnx.world.get_block(s.x, s.y, s.z) ~= s.block then return false end
+  local now = tnx.world.get_block(s.x, s.y, s.z)
+  if not now or M.base(now) ~= M.base(s.block) then return false end
   for _, p in ipairs(tnx.players.list()) do
     if p.id == player and (p.frame or 0) == 0 then
       local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
@@ -33,11 +35,11 @@ local function render(player)
   widgets[#widgets + 1] = { type = "label", id = "lab_bag", text = M.TEXT .. "machine.bag", size = 15, color = "#a99d8d" }
   widgets[#widgets + 1] = { type = "slots", id = "bag", inventory = "all", columns = 9 }
   -- likt innhold sendes ikke på nytt av motoren
-  tnx.ui.open(player, s.view.window, { title = "block." .. s.block:gsub(":", "."), width = s.view.width, widgets = widgets })
+  tnx.ui.open(player, s.view.window, { title = "block." .. M.base(s.block):gsub(":", "."), width = s.view.width, widgets = widgets })
 end
 
 tnx.on("block_used", function(e)
-  local view = views[e.block]
+  local view = views[M.base(e.block)]
   if not view or (e.frame or 0) ~= 0 then return end
   local s = { x = e.x, y = e.y, z = e.z, block = e.block, view = view }
   if not can_use(e.player, s) then return end

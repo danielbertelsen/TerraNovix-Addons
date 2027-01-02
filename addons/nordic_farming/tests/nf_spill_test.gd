@@ -94,7 +94,7 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	out = args[args.find("--bilder") + 1] if "--bilder" in args else ""
 	var worlds = root.get_node("Worlds")
-	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_farming"])
+	var id: String = load("res://scripts/workshop_world.gd").ensure(["base", "nordic_farming", "nordic_boats"])
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -113,9 +113,10 @@ func _start() -> void:
 			n.close()
 	for i in player.inventory.slots.size():
 		player.inventory.slots[i] = null
-	for g in [["rye", 32], ["potato", 12], ["carrot", 9], ["turnip", 7], ["onion", 8], ["bowl", 6], ["honeycomb", 10], ["cod", 5], ["bee_swarm", 1], ["honey_cake", 2], ["beeswax", 4]]:
+	for g in [["rye", 32], ["potato", 12], ["carrot", 9], ["turnip", 7], ["onion", 8], ["bowl", 6], ["honeycomb", 10], ["bee_swarm", 1], ["honey_cake", 2], ["beeswax", 4]]:
 		player.inventory.add(P + g[0], g[1])
 	player.inventory.add("base:oak_planks", 20)
+	player.inventory.add("nordic_boats:cod", 5) # fisken er Nordic Boats sin (809)
 	var quern := Vector3i(0, Y, 0)
 	var kitchen := Vector3i(3, Y, 0)
 	var smoke := Vector3i(6, Y, 0)
@@ -148,7 +149,7 @@ func _start() -> void:
 	await _shot("3_kjel")
 
 	await _open(smoke)
-	await _drag(P + "cod", 5)
+	await _drag("nordic_boats:cod", 5)
 	await _drag("base:oak_planks", 20)
 	check("røykeovnen ryker", await _until(func() -> bool: return _machine(smoke).get("state") == "working", 4.0))
 	await _wait(5.0)
@@ -171,6 +172,34 @@ func _start() -> void:
 		await _shot("8_" + extra[0])
 	_window().close_all()
 	player.ui_open = false
+	# Punkt 928: det som ligger til tørk henger på stativet, også på et dreid.
+	var rack := Vector3i(21, Y, 0)
+	var turned := Vector3i(23, Y, 0)
+	_put(P + "drying_rack_rw", turned)
+	player.inventory.add("base:apple", 6)
+	player.inventory.add("base:raw_meat", 3)
+	for c: Vector3i in [rack, turned]:
+		await _open(c)
+		# stativet har få råvareplasser: prøv dem etter tur til en tar imot
+		var raw := "base:apple" if c == turned else "base:raw_meat"
+		var held: int = player.inventory.count(raw)
+		for slot in range(1, 9):
+			for i in player.inventory.slots.size():
+				var s = player.inventory.slots[i]
+				if s != null and s.id == raw and player.inventory.count(raw) == held:
+					await _answer("station", { "move": { "from": { "field": "bag", "slot": i + 1 }, "to": { "field": "input", "slot": slot }, "count": 3 } })
+		check("tingene ligger på stativet", player.inventory.count(raw) < held)
+		_window().close_all()
+	player.ui_open = false
+	await _wait(3.0)
+	for c: Array in [[rack, Vector3(0.3, 0.1, 2.6), "9_stativ"], [turned, Vector3(-0.9, 0.1, 0.9), "9_stativ_dreid"]]:
+		player.body.pos = Vector3(c[0]) + c[1]
+		player.body.vel = Vector3.ZERO
+		var to: Vector3 = Vector3(c[0]) + Vector3(0.5, 0.6, 0.5) - (player.body.pos + Vector3(0, 1.62, 0))
+		player.yaw = atan2(-to.x, -to.z)
+		player.pitch = atan2(to.y, Vector2(to.x, to.z).length())
+		await _wait(1.5)
+		await _shot(c[2])
 	# Punkt 806: et måltid gir en virkning (gryta gir mer helse), gjennom det ekte spisesteget. Serveren eier helsa.
 	var vitals = main._host.game.vitals_net
 	var lives: Array = vitals.lives.values()

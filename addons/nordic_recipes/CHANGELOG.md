@@ -1,5 +1,9 @@
 # Nordic Recipes
 
+## 0.8.0 (punkt 803)
+- En oppskrift som hører til en alder i tech-treet, viser «Låst: krever Jernalderen» (punkt 803). Det gjelder også støping, som ikke er en vanlig oppskrift.
+- Trenger core med tech-treet (`tech_tree`).
+
 ## 0.7.0
 - Tasten I virker også med inventaret, en kiste, ovnen, en arbeidsbenk eller et maskinvindu åpent, og knappen «Gjenstander» over vinduet gjør det samme (punkt 890).
 - Trenger core med punkt 890.

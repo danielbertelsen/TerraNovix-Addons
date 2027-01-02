@@ -205,6 +205,7 @@
     "item.nordic_smithing.cast_bronze_sword_blade": "Sverdblad av bronse",
     "item.nordic_smithing.cast_brass_sword_blade": "Sverdblad av messing",
     "item.nordic_smithing.cast_steel_sword_blade": "Sverdblad av stål",
+    "nordic_smithing.casting.locked": "Alderen til dette metallet er ikke åpnet ennå. Se i tech-treet.",
     "nordic_smithing.casting.need_metal": "Formen krever tre barrers verdi av samme metall i smelteverket.",
     "nordic_smithing.casting.unsupported_metal": "Det valgte metallet kan ikke støpes i denne formen.",
     "nordic_smithing.smelter.structure_help": "Smelteverket er uferdig. Klikk for byggehjelp.",

@@ -1,5 +1,8 @@
 # Nordic Logistics: endringer
 
+## 0.15.0 (punkt 803)
+- **Tech-treet (punkt 803):** kister, tønner og skuffer kommer tidlig, belter og rør i techalderen.
+
 ## 0.14.0 (punkt 775)
 - Med Nordic Power på går **pumpa** (500 W) og **kompressoren** (1500 W) på strøm: legg en kabel inntil. Høyreklikk viser om de får strøm. Uten Nordic Power virker de som før.
 - Gamle pumper i en verden med Nordic Power står stille til de får kabel.

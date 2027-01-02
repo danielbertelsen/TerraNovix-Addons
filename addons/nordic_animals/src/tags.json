@@ -1,0 +1,11 @@
+{
+  "tags": {
+    "tnx:stone_age": [
+      "nordic_animals:reins",
+      "nordic_animals:string"
+    ],
+    "tnx:iron_age": [
+      "nordic_animals:saddle"
+    ]
+  }
+}

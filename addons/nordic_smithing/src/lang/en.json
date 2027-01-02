@@ -205,6 +205,7 @@
     "item.nordic_smithing.cast_bronze_sword_blade": "Bronze Sword Blade",
     "item.nordic_smithing.cast_brass_sword_blade": "Brass Sword Blade",
     "item.nordic_smithing.cast_steel_sword_blade": "Steel Sword Blade",
+    "nordic_smithing.casting.locked": "The age of this metal is not open yet. Look in the tech tree.",
     "nordic_smithing.casting.need_metal": "This mould needs three ingots' worth of the same molten metal.",
     "nordic_smithing.casting.unsupported_metal": "The selected metal cannot be cast in this mould.",
     "nordic_smithing.smelter.structure_help": "The smelter is incomplete. Click for build assistance.",

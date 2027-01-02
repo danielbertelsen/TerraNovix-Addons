@@ -1,5 +1,8 @@
 # Nordic Power: endringer
 
+## 0.15.0 (punkt 803)
+- **Tech-treet (punkt 803):** vindmølle, vannhjul og dampmaskin ligger i jernalderen, alt elektrisk i techalderen.
+
 ## 0.14.1 (punkt 898)
 - Nye teksturer.
 

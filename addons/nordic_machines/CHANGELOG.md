@@ -1,5 +1,8 @@
 # Endringer i Nordic Machines base
 
+## 0.6.0 (punkt 803)
+- **Tech-treet (punkt 803):** enkle mekaniske deler ligger i jernalderen, elektriske deler i techalderen. Kretskort nivå 3 er en nøkkel til fremtiden.
+
 ## 0.5.2 (punkt 797)
 - Ekte teksturer i stedet for plassholderne.
 - Armert glass er gjennomsiktig i midten.

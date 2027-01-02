@@ -148,7 +148,7 @@ local function stream(f, metal, on)
 end
 
 -- The player right-clicks a faucet: pour the mould's complete charge of one metal.
-function C.pour(x, y, z, turn)
+function C.pour(x, y, z, turn, player)
     local b = all()
     local k = key(x, y - 1, z)
     local basin = b[k]
@@ -174,6 +174,7 @@ function C.pour(x, y, z, turn)
         metal = C.pick(contents, preferred, mould.units, output)
     end
     if not metal then return mould.outputs and "need_metal" or "empty" end
+    if player and tnx.tech.missing(player, smelter.metal(metal).ingot) then return "locked" end -- the age of the bar holds for tool heads too
     if tank.take(c.x, c.y, c.z, metal, mould.units) ~= mould.units then return "empty" end
     basin.output = output(metal)
     basin.metal, basin.pour, basin.left = metal, C.POUR, C.POUR + C.COOL
@@ -330,8 +331,8 @@ tnx.on("block_used", function(e)
         if e.item and e.item ~= "" and not tnx.items.fluid(e.item) and tnx.items.filled(e.item, "tnx:water") then
             if C.fill(e.player, e.x, e.y, e.z) == "bucket_low" then tnx.players.message(e.player, "nordic_smithing.smelter.bucket_low") end
         else
-            local result = C.pour(e.x, e.y, e.z, turn)
-            if result == "need_metal" or result == "unsupported_metal" then
+            local result = C.pour(e.x, e.y, e.z, turn, e.player)
+            if result == "locked" or result == "need_metal" or result == "unsupported_metal" then
                 tnx.players.message(e.player, "nordic_smithing.casting." .. result)
             end
         end

@@ -1,0 +1,47 @@
+{
+  "tags": {
+    "tnx:stone_age": [
+      "nordic_logistics:drawer_1",
+      "nordic_logistics:drawer_2",
+      "nordic_logistics:drawer_4"
+    ],
+    "tnx:iron_age": [
+      "nordic_logistics:barrel",
+      "nordic_logistics:crate",
+      "nordic_logistics:gas_tank",
+      "nordic_logistics:steel_chest",
+      "nordic_logistics:storage_upgrade_iron",
+      "nordic_logistics:storage_upgrade_steel",
+      "nordic_logistics:tank",
+      "nordic_logistics:tank_wall"
+    ],
+    "tnx:diamond_age": [
+      "nordic_logistics:storage_upgrade_titanium",
+      "nordic_logistics:titanium_chest"
+    ],
+    "tnx:tech_age": [
+      "nordic_logistics:belt",
+      "nordic_logistics:belt_fast",
+      "nordic_logistics:belt_junction",
+      "nordic_logistics:belt_rise",
+      "nordic_logistics:compressor",
+      "nordic_logistics:crafting_bench",
+      "nordic_logistics:drawer_controller",
+      "nordic_logistics:extractor",
+      "nordic_logistics:fluid_intake",
+      "nordic_logistics:fluid_outlet",
+      "nordic_logistics:fluid_pipe",
+      "nordic_logistics:gas_pipe",
+      "nordic_logistics:inserter",
+      "nordic_logistics:order_terminal",
+      "nordic_logistics:pump",
+      "nordic_logistics:shutoff_valve",
+      "nordic_logistics:sorter",
+      "nordic_logistics:storage_controller",
+      "nordic_logistics:storage_wall",
+      "nordic_logistics:tank_controller",
+      "nordic_logistics:tank_port",
+      "nordic_logistics:vacuum_pipe"
+    ]
+  }
+}

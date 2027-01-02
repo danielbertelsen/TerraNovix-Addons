@@ -209,12 +209,15 @@ end
 -- Linjene «Låst: krever …» for en oppføring, én per opplåsing som mangler, eller nil når den er åpen for spilleren.
 -- Navnet er `name_key` eller `mod.<addon>.<navn>` (som i spillets egne lister); er den ikke registrert (addonen er slått av), vises id-en.
 function M.locked_labels(player, e)
-  local missing = e.id and tnx.recipes.locked(player, e.id)
+  local missing
+  if e.id then missing = tnx.recipes.locked(player, e.id)
+  elseif e.makes then missing = tnx.tech.missing(player, e.makes) end -- egne oppskrifter (støping) har ingen id i spillet
   if not missing then return nil end
   local names = {}
   for _, u in ipairs(tnx.skills.unlock_types()) do
     names[u.id] = (u.name_key or "") ~= "" and u.name_key or "mod." .. u.id:gsub(":", ".")
   end
+  for _, a in ipairs(tnx.tech.ages()) do names[a.id] = "mod." .. a.id:gsub(":", ".") end
   local labels = {}
   for _, u in ipairs(missing) do
     labels[#labels + 1] = { type = "label", text = "nordic_recipes.locked_needs", size = 13, color = "#e0b060", args = { what = names[u] or u } }
@@ -237,7 +240,7 @@ function M.find(item, mode)
   for _, x in ipairs(tnx.extensions.list("nordic_recipes:recipes")) do
     local d = x.data
     if mode == "makes" and has(d.outputs, item) or mode == "uses" and has(d.inputs, item, true) then
-      list[#list + 1] = { key = "x:" .. x.id, widget = { type = "recipe", layout = d.layout or "flow", columns = d.columns, inputs = d.inputs,
+      list[#list + 1] = { key = "x:" .. x.id, makes = d.outputs and d.outputs[1] and d.outputs[1].item, widget = { type = "recipe", layout = d.layout or "flow", columns = d.columns, inputs = d.inputs,
         outputs = d.outputs, station = d.station, time = d.time, arrow = d.arrow } }
     end
   end

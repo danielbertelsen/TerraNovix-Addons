@@ -81,6 +81,7 @@ func _start() -> void:
 	var flat = load("res://scripts/flat_world.gd")
 	var rules: Dictionary = ww.rules()
 	rules["mobs_passive"] = true
+	rules["mode"] = "survival" # in creative every age is open
 	worlds.selected = worlds.create("nc hands", "1", rules,
 		{ "world_type": flat.FLAT_TYPE, "flat": { "layers": ww.FLOOR_LAYERS, "biome": flat.DEFAULT_BIOME }, "enabled_folders": enabled })
 	var path: String = worlds.path_of(worlds.selected) + "/regions/addon_data.json"
@@ -136,6 +137,9 @@ func _start() -> void:
 	check("snekkeren lager trapper av tømmer, gjennom planker", await _until(func() -> bool: return _count(chest, "base:oak_planks_stair") >= 6, 60.0))
 	check("smeden smelter glass av sand", await _until(func() -> bool: return _count(chest, "base:glass") >= 3, 30.0))
 	check("det lages ikke mer enn det trengs", _count(chest, "base:oak_planks_stair") < 12 and _count(chest, "base:oak_log") >= 22)
+	# tech-treet (803): kolonien følger eieren
+	check("smeden lar jernet ligge til eieren har nådd jernalderen", not await _until(func() -> bool: return _count(chest, "base:iron_ingot") > 0, 12.0))
+	main.mods.tech_had(1, PackedStringArray(["base:copper_ore", "base:iron_ore"]))
 	check("smeden smelter jern av malm", await _until(func() -> bool: return _count(chest, "base:iron_ingot") >= 8, 60.0))
 	for x in range(5, 12): # the pen is not built here
 		for z in range(-1, 6):

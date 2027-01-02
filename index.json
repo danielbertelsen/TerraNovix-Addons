@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T00:05:15Z",
+  "generated": "2027-01-02T00:41:38Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -1242,7 +1242,7 @@
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. A dust mask and an air meter for the air around big factories. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.282",
       "requires": [
@@ -1260,7 +1260,12 @@
         "entity_memory",
         "raycast",
         "pollution_kinds",
-        "translated_args"
+        "translated_args",
+        "machine_screen",
+        "ui_machine_slots",
+        "ui_inventory_all",
+        "ui_canvas",
+        "areas"
       ],
       "depends": [
         "base"
@@ -1269,18 +1274,20 @@
         "nordic_animals",
         "nordic_biomes",
         "nordic_building_blocks",
-        "nordic_farming"
+        "nordic_farming",
+        "nordic_ruins"
       ],
       "permissions": [
         "players.affect",
         "entities.edit",
         "players.items",
-        "events.cancel"
+        "events.cancel",
+        "world.edit"
       ],
-      "size": 275958,
-      "url": "releases/nordic_survival/nordic_survival-0.6.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.6.2/nordic_survival-0.6.2.zip",
-      "sha256": "042e4ec4dade0526e2e3e287dc79facac0df572c6441313b306d77e21c774b11",
+      "size": 280727,
+      "url": "releases/nordic_survival/nordic_survival-0.7.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.7.0/nordic_survival-0.7.0.zip",
+      "sha256": "f721ea8ea34d7e7a498486d686a1d9349787144ede07d4386910a8d509004145",
       "validated_api": "1.288",
       "versions": [
         "0.1.0",
@@ -1295,7 +1302,50 @@
         "0.5.1",
         "0.6.0",
         "0.6.1",
-        "0.6.2"
+        "0.6.2",
+        "0.7.0"
+      ],
+      "older": [
+        {
+          "version": "0.6.2",
+          "api": "1.282",
+          "requires": [
+            "climate_felt",
+            "clothing",
+            "atmosphere_heat_capacity",
+            "atmosphere",
+            "modify_block_heat",
+            "weather_warning",
+            "needs",
+            "damage_effects",
+            "addon_settings",
+            "player_life",
+            "before_eat",
+            "entity_memory",
+            "raycast",
+            "pollution_kinds",
+            "translated_args"
+          ],
+          "depends": [
+            "base"
+          ],
+          "optional_depends": [
+            "nordic_animals",
+            "nordic_biomes",
+            "nordic_building_blocks",
+            "nordic_farming"
+          ],
+          "permissions": [
+            "players.affect",
+            "entities.edit",
+            "players.items",
+            "events.cancel"
+          ],
+          "size": 275958,
+          "url": "releases/nordic_survival/nordic_survival-0.6.2.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.6.2/nordic_survival-0.6.2.zip",
+          "sha256": "042e4ec4dade0526e2e3e287dc79facac0df572c6441313b306d77e21c774b11"
+        }
       ]
     },
     {

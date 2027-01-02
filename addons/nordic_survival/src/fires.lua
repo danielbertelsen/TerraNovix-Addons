@@ -11,7 +11,7 @@ local function fire(name, times, capacity, height, size)
   buffers[RAW] = { capacity = 4, port = "in" }
   buffers[BOILED] = { capacity = 4, port = "out" }
   tnx.register_machine({
-    id = id, block = id, buffers = buffers,
+    id = id, block = id, screen = false, buffers = buffers,
     fx = { working = { effect = "flame", rate = 10, size = size, offset = { y = height }, light = { color = "#ffc48a", energy = 4, range = 12, flicker = 0.3 }, sound = prefix .. "fire", range = 16 } },
   })
   for _, b in ipairs(BOIL) do

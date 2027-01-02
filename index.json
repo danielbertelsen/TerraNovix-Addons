@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T09:00:15Z",
+  "generated": "2027-01-02T09:23:16Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -554,10 +554,13 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "description": "Farming, kitchen and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey, beeswax and mead, a drying rack, meals with a lasting effect, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, and 16 dyes made from the plants.",
       "api": "1.280",
       "requires": [
+        "resource_grid",
+        "grid_variant_swap",
+        "grid_node_types",
         "io_catalog",
         "screen_items",
         "fx_screens",
@@ -582,7 +585,8 @@
         "base"
       ],
       "optional_depends": [
-        "nordic_biomes"
+        "nordic_biomes",
+        "nordic_power"
       ],
       "permissions": [
         "world.edit",
@@ -590,10 +594,10 @@
         "players.affect",
         "events.cancel"
       ],
-      "size": 990665,
-      "url": "releases/nordic_farming/nordic_farming-0.10.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.10.0/nordic_farming-0.10.0.zip",
-      "sha256": "06a146346b6aaa48d75601144a703d332af9acb7b5e8e46248b00b9fb8781727",
+      "size": 992436,
+      "url": "releases/nordic_farming/nordic_farming-0.11.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.11.0/nordic_farming-0.11.0.zip",
+      "sha256": "4ecd0843d474184fed0f209cc8671b25a77cde7d2df0f8d197d614da4f339113",
       "validated_api": "1.292",
       "versions": [
         "0.1.0",
@@ -620,9 +624,51 @@
         "0.8.0",
         "0.9.0",
         "0.9.1",
-        "0.10.0"
+        "0.10.0",
+        "0.11.0"
       ],
       "older": [
+        {
+          "version": "0.10.0",
+          "api": "1.280",
+          "requires": [
+            "io_catalog",
+            "screen_items",
+            "fx_screens",
+            "fx",
+            "climate_precipitation",
+            "crops",
+            "extensions",
+            "raycast",
+            "world_scan",
+            "machine_screen",
+            "ui_inventory_all",
+            "ui_canvas",
+            "stack_state",
+            "update_machines",
+            "update_intervals",
+            "update_turned",
+            "machine_facing",
+            "areas",
+            "damage_effects"
+          ],
+          "depends": [
+            "base"
+          ],
+          "optional_depends": [
+            "nordic_biomes"
+          ],
+          "permissions": [
+            "world.edit",
+            "players.items",
+            "players.affect",
+            "events.cancel"
+          ],
+          "size": 990665,
+          "url": "releases/nordic_farming/nordic_farming-0.10.0.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.10.0/nordic_farming-0.10.0.zip",
+          "sha256": "06a146346b6aaa48d75601144a703d332af9acb7b5e8e46248b00b9fb8781727"
+        },
         {
           "version": "0.9.1",
           "api": "1.280",
@@ -698,10 +744,11 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.13.4",
+      "version": "0.14.0",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.284",
       "requires": [
+        "grid_ports",
         "multiblock_tags",
         "io_catalog",
         "grid_drawers",
@@ -731,7 +778,8 @@
         "nordic_machines"
       ],
       "optional_depends": [
-        "nordic_ores"
+        "nordic_ores",
+        "nordic_power"
       ],
       "permissions": [
         "world.edit",
@@ -739,10 +787,10 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 560987,
-      "url": "releases/nordic_logistics/nordic_logistics-0.13.4.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.4/nordic_logistics-0.13.4.zip",
-      "sha256": "a90f81c251816d9d0b9a34a36765548f13724d1270b79c49924759277aea3e14",
+      "size": 561490,
+      "url": "releases/nordic_logistics/nordic_logistics-0.14.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.14.0/nordic_logistics-0.14.0.zip",
+      "sha256": "9ce5432b08a48083cf9b98a711f37e7053ada7b10b8611d54a077a9bd0e5e19c",
       "validated_api": "1.292",
       "versions": [
         "0.3.0",
@@ -763,7 +811,56 @@
         "0.13.1",
         "0.13.2",
         "0.13.3",
-        "0.13.4"
+        "0.13.4",
+        "0.14.0"
+      ],
+      "older": [
+        {
+          "version": "0.13.4",
+          "api": "1.284",
+          "requires": [
+            "multiblock_tags",
+            "io_catalog",
+            "grid_drawers",
+            "block_hit",
+            "storage_chests",
+            "grid_members",
+            "multiblock_fill",
+            "grid_network_fill",
+            "transport_orders",
+            "transport_travel",
+            "recipe_plan",
+            "multiblocks",
+            "multiblock_hatches",
+            "frame_plan",
+            "build_aid",
+            "containers",
+            "areas",
+            "components",
+            "ui_windows",
+            "ui_lists",
+            "ui_list_grid",
+            "ui_catalog",
+            "node_sound"
+          ],
+          "depends": [
+            "base",
+            "nordic_machines"
+          ],
+          "optional_depends": [
+            "nordic_ores"
+          ],
+          "permissions": [
+            "world.edit",
+            "players.items",
+            "data.store",
+            "events.cancel"
+          ],
+          "size": 560987,
+          "url": "releases/nordic_logistics/nordic_logistics-0.13.4.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.4/nordic_logistics-0.13.4.zip",
+          "sha256": "a90f81c251816d9d0b9a34a36765548f13724d1270b79c49924759277aea3e14"
+        }
       ]
     },
     {
@@ -1278,7 +1375,7 @@
     {
       "id": "nordic_smithing",
       "name": "Nordic Smithing",
-      "version": "0.22.2",
+      "version": "0.23.0",
       "description": "Build an open brick smelter, melt ore, mix alloys and cast ingots, tool heads and sword blades. Craft bronze and steel tools and weapons at the tool bench and armor at the armor bench, and cast cobalt, titanium and tungsten tools with Nordic Ores. Press plates, rods and wire with the trip hammer (Nordic Machines). With Nordic Enemies: weapons of draug iron and armor of troll hide. Restore worn equipment at the repair bench. Optional integrations: Nordic Ores, Nordic Machines and Nordic Enemies.",
       "api": "1.282",
       "requires": [
@@ -1292,7 +1389,8 @@
         "nordic_ores",
         "nordic_machines",
         "nordic_recipes",
-        "nordic_enemies"
+        "nordic_enemies",
+        "nordic_power"
       ],
       "permissions": [
         "world.edit",
@@ -1300,10 +1398,10 @@
         "events.cancel",
         "data.store"
       ],
-      "size": 918815,
-      "url": "releases/nordic_smithing/nordic_smithing-0.22.2.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.22.2/nordic_smithing-0.22.2.zip",
-      "sha256": "aa8b9f5b21116adddc5a667786e05247ebb8e53f39b469512054547c42037eba",
+      "size": 919333,
+      "url": "releases/nordic_smithing/nordic_smithing-0.23.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_smithing-0.23.0/nordic_smithing-0.23.0.zip",
+      "sha256": "ee9fdfb565bfa9ec05bb38b322bb499c0cf0c230a487aac3cbf0cde8bfadd022",
       "validated_api": "1.292",
       "versions": [
         "0.1.0",
@@ -1338,16 +1436,19 @@
         "0.21.0",
         "0.22.0",
         "0.22.1",
-        "0.22.2"
+        "0.22.2",
+        "0.23.0"
       ]
     },
     {
       "id": "nordic_survival",
       "name": "Nordic Survival",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. A dust mask and an air meter for the air around big factories. It follows the difficulty, and each part can be turned off per world.",
       "api": "1.282",
       "requires": [
+        "grid_variant_swap",
+        "grid_node_types",
         "climate_felt",
         "clothing",
         "atmosphere_heat_capacity",
@@ -1377,7 +1478,8 @@
         "nordic_biomes",
         "nordic_building_blocks",
         "nordic_farming",
-        "nordic_ruins"
+        "nordic_ruins",
+        "nordic_power"
       ],
       "permissions": [
         "players.affect",
@@ -1386,10 +1488,10 @@
         "events.cancel",
         "world.edit"
       ],
-      "size": 280727,
-      "url": "releases/nordic_survival/nordic_survival-0.7.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.7.0/nordic_survival-0.7.0.zip",
-      "sha256": "f721ea8ea34d7e7a498486d686a1d9349787144ede07d4386910a8d509004145",
+      "size": 283198,
+      "url": "releases/nordic_survival/nordic_survival-0.8.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.8.0/nordic_survival-0.8.0.zip",
+      "sha256": "46ac58a18b4f8576a8e833d295ec947e6839311f436566d132415b50abc70464",
       "validated_api": "1.292",
       "versions": [
         "0.1.0",
@@ -1405,9 +1507,57 @@
         "0.6.0",
         "0.6.1",
         "0.6.2",
-        "0.7.0"
+        "0.7.0",
+        "0.8.0"
       ],
       "older": [
+        {
+          "version": "0.7.0",
+          "api": "1.282",
+          "requires": [
+            "climate_felt",
+            "clothing",
+            "atmosphere_heat_capacity",
+            "atmosphere",
+            "modify_block_heat",
+            "weather_warning",
+            "needs",
+            "damage_effects",
+            "addon_settings",
+            "player_life",
+            "before_eat",
+            "entity_memory",
+            "raycast",
+            "pollution_kinds",
+            "translated_args",
+            "machine_screen",
+            "ui_machine_slots",
+            "ui_inventory_all",
+            "ui_canvas",
+            "areas"
+          ],
+          "depends": [
+            "base"
+          ],
+          "optional_depends": [
+            "nordic_animals",
+            "nordic_biomes",
+            "nordic_building_blocks",
+            "nordic_farming",
+            "nordic_ruins"
+          ],
+          "permissions": [
+            "players.affect",
+            "entities.edit",
+            "players.items",
+            "events.cancel",
+            "world.edit"
+          ],
+          "size": 280727,
+          "url": "releases/nordic_survival/nordic_survival-0.7.0.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_survival-0.7.0/nordic_survival-0.7.0.zip",
+          "sha256": "f721ea8ea34d7e7a498486d686a1d9349787144ede07d4386910a8d509004145"
+        },
         {
           "version": "0.6.2",
           "api": "1.282",

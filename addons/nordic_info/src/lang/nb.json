@@ -21,6 +21,10 @@
     "setting.corner.label": "Hvor panelet står",
     "setting.corner.option.top_left": "Øverst til venstre",
     "setting.corner.option.left": "Midt til venstre",
-    "setting.corner.option.top_right": "Øverst til høyre"
+    "setting.corner.option.top_right": "Øverst til høyre",
+    "mod.nordic_info.room.ok": "Godkjent rom",
+    "mod.nordic_info.room.open": "Rommet er åpent",
+    "mod.nordic_info.room.none": "Ikke et godkjent rom",
+    "setting.room.label": "Vis rom"
   }
 }

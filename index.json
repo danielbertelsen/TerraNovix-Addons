@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T09:23:16Z",
+  "generated": "2027-01-02T09:26:47Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -426,7 +426,7 @@
     {
       "id": "nordic_colonies",
       "name": "Nordic Colonies",
-      "version": "0.21.1",
+      "version": "0.22.0",
       "description": "Found your own settlement: set down a town hall, and people move in as you give them beds. They eat from your chests (also the food of Nordic Farming, whose crops the farmer grows), sleep at night, and seek their homes when they freeze, get soaked or overheat (a choice for each world). The town hall shows who lives there and guards the land of the colony. They go home before a storm, and a wool coat or a rain cape from your chests lets them stay out longer (clothes of other addons work too). Watchtowers give guards, who keep wolves and bears away and meet the robbers, archers and trolls that raid at night (a choice for each world). Build the town hall higher and the land grows, with room for 200 citizens; cooks make bread of your wheat, and the time you are away is worked out when you come back. A smith and a carpenter make what the builder lacks, a barn and a fisher's hut give meat, milk, wool and fish. Other addons can offer workplaces, buildings, food and enemies to the colony.",
       "api": "1.213",
       "requires": [
@@ -436,6 +436,7 @@
         "job_dig",
         "job_machine_stores",
         "world_scan",
+        "machines",
         "climate_felt",
         "weather_warning",
         "clothing",
@@ -450,7 +451,9 @@
         "nordic_animals",
         "nordic_biomes",
         "nordic_boats",
-        "nordic_farming"
+        "nordic_farming",
+        "nordic_ores",
+        "nordic_smithing"
       ],
       "permissions": [
         "events.cancel",
@@ -459,10 +462,10 @@
         "data.store",
         "world.edit"
       ],
-      "size": 309056,
-      "url": "releases/nordic_colonies/nordic_colonies-0.21.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.21.1/nordic_colonies-0.21.1.zip",
-      "sha256": "8753851a60f9697f068e79d93ee3a15f9256118917ddf9dd3f25642e45dc3f5b",
+      "size": 309881,
+      "url": "releases/nordic_colonies/nordic_colonies-0.22.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.22.0/nordic_colonies-0.22.0.zip",
+      "sha256": "3bf3ab585a12d160d940e59e97443265cad7765b4927d940e8fc8071b43146b3",
       "validated_api": "1.292",
       "versions": [
         "0.1.0",
@@ -496,7 +499,48 @@
         "0.20.0",
         "0.20.1",
         "0.21.0",
-        "0.21.1"
+        "0.21.1",
+        "0.22.0"
+      ],
+      "older": [
+        {
+          "version": "0.21.1",
+          "api": "1.213",
+          "requires": [
+            "npc_build_options",
+            "job_build_fetch",
+            "job_carry",
+            "job_dig",
+            "job_machine_stores",
+            "world_scan",
+            "climate_felt",
+            "weather_warning",
+            "clothing",
+            "atmosphere"
+          ],
+          "depends": [
+            "base",
+            "nordic_villages",
+            "nordic_building_blocks"
+          ],
+          "optional_depends": [
+            "nordic_animals",
+            "nordic_biomes",
+            "nordic_boats",
+            "nordic_farming"
+          ],
+          "permissions": [
+            "events.cancel",
+            "mobs.control",
+            "entities.edit",
+            "data.store",
+            "world.edit"
+          ],
+          "size": 309056,
+          "url": "releases/nordic_colonies/nordic_colonies-0.21.1.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_colonies-0.21.1/nordic_colonies-0.21.1.zip",
+          "sha256": "8753851a60f9697f068e79d93ee3a15f9256118917ddf9dd3f25642e45dc3f5b"
+        }
       ]
     },
     {

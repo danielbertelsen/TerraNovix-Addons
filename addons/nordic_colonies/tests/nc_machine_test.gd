@@ -3,6 +3,7 @@ extends SceneTree
 ## The builder: a building site and a pick in its window give an order, a citizen becomes the
 ## builder, fetches what it lacks from a chest on the land (the test hook fills the chest) and builds the house, door at the site.
 ## Run: TEST=nc_machine_test.gd bash tests/kjor_godot_test.sh <terranovix-checkout>
+## ORES=1: also the crusher of Nordic Ores and the smelter of Nordic Smithing, which Colonies names itself (punkt 779).
 const P := "nordic_colonies:"
 var failures := 0
 var main
@@ -70,7 +71,8 @@ func _start() -> void:
 	var args := OS.get_cmdline_user_args()
 	var def: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[args.find("--strukturer") + 1] + "/warehouse_1.json"))["structures"][0]
 	var ww = load("res://scripts/workshop_world.gd")
-	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"])
+	root.get_node("Worlds").selected = ww.ensure(["base", "nordic_villages", "nordic_building_blocks", "nordic_colonies", "nc_hook"]
+		+ (["nordic_machines", "nordic_ores", "nordic_smithing"] if OS.get_environment("ORES") == "1" else []))
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -140,7 +142,58 @@ func _start() -> void:
 						n += int(q.handle({ "op": "containers_count", "x": at.x, "y": at.y, "z": at.z, "item": "base:sand" }).get("count", 0))
 		return n
 	check("bæreren mater maskinen, og det den lager havner i ei kiste", await _until(func() -> bool: return sand.call() >= 1, 600.0))
+	if OS.get_environment("ORES") == "1":
+		await _real_machines(q, o, site)
 	main.player.block_used.emit(P + "townhall", o, "", 0)
 	check("rådhuset viser bygget", await _until(func() -> bool: return _window() != null and _window()._shown == P + "townhall", 8.0))
 	print("ALT OK" if failures == 0 else "%d FEIL" % failures)
 	quit(1 if failures > 0 else 0)
+
+
+## How many of an item lie in the chests round the building site.
+func _in_chests(q, site: Vector3i, item: String) -> int:
+	var n := 0
+	for x in range(-16, 17):
+		for z in range(-16, 17):
+			for y in 3:
+				var at := site + Vector3i(x, y, z)
+				if world.block_name(world.get_block(at)).begins_with("base:chest"):
+					n += int(q.handle({ "op": "containers_count", "x": at.x, "y": at.y, "z": at.z, "item": item }).get("count", 0))
+	return n
+
+
+func _put(at: Vector3i, block: String) -> void:
+	world.set_block(at, world.find_block(block))
+
+
+## A crusher and a smelter on the land: the courier takes raw ore to the crusher and coal to the smelter, and leaves ingots.
+func _real_machines(q, o: Vector3i, site: Vector3i) -> void:
+	var ores := "nordic_ores:"
+	var c := o + Vector3i(-9, 0, -6) # the front corner of the crusher
+	for y in 3:
+		for x in 3:
+			for z in 3:
+				var block := ores + "machine_frame"
+				if y == 0 and z == 0 and x == 1:
+					block = ores + "crusher_shaft_inlet"
+				elif y == 1 and z == 0 and x == 1:
+					continue # the controller, last
+				_put(c + Vector3i(x, y, z), block)
+	_put(c + Vector3i(1, 1, 0), ores + "crusher_controller")
+	var s := o + Vector3i(-9, 0, 2) # the smelter: a floor, a ring of bricks and one cell inside
+	var bricks := "nordic_smithing:smelter_bricks"
+	for x in 3:
+		for z in 3:
+			_put(s + Vector3i(x, 0, z), bricks)
+			if x != 1 or z != 1:
+				_put(s + Vector3i(x, 1, z), bricks)
+	_put(s + Vector3i(1, 1, 1), "base:air")
+	_put(s + Vector3i(1, 1, 0), "nordic_smithing:smelter_controller")
+	await _until(func() -> bool: return false, 3.0)
+	var chest := { "x": o.x - 3, "y": o.y, "z": o.z }
+	for put in [["base:iron_ore", 8], ["base:coal", 8], ["base:iron_ingot", 4]]:
+		q.handle({ "op": "containers_insert", "item": put[0], "count": put[1] }.merged(chest))
+	check("bæreren tar malmen og kullet til maskinene", await _until(func() -> bool:
+		return _in_chests(q, site, "base:iron_ore") == 0 and _in_chests(q, site, "base:coal") == 0, 600.0))
+	await _until(func() -> bool: return false, 30.0)
+	check("barrene blir liggende", _in_chests(q, site, "base:iron_ingot") == 4)

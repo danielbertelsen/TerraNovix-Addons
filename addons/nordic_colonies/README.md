@@ -79,7 +79,7 @@ En addon kan gi kolonien arbeidsplasser, bygg og mat uten å kreve Nordic Coloni
 
 | Register | Felt |
 |---|---|
-| `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander eller `#merkelapper`), `output`, `skill` |
+| `nordic_colonies:workplace` | `block`, `input` (liste med gjenstander; uten den: alt maskinen tar imot, unntatt barrer og stokker), `output` (uten den: alt maskinen gir fra seg), `after` (en annen arbeidsplass som får varene først), `skill` |
 | `nordic_colonies:building` | `levels` (strukturene, laveste nivå først, med samme anker), `name_key`, `front` (blokker fra ankeret ut til døra, standard 6) |
 | `nordic_colonies:food` | `item`, `food` (0 til 100), `leftover` (det som er igjen, som en tom bolle; valgfritt, fra 0.10.0) |
 | `nordic_colonies:enemy` | `mob` (dyret som blir med i angrepene), `damage`, `range`, `cooldown`, `min_people` (innbyggere før den kommer) (fra 0.7.0) |
@@ -92,9 +92,11 @@ Registrene finnes fra 0.1.0. Mat brukes fra 0.2.0, bygg fra 0.3.0 og arbeidsplas
 
 Eksempel, en knuser som budet skal betjene (i knuser-addonen, med `"optional_depends": ["nordic_colonies"]`):
 ```lua
-tnx.extend("nordic_colonies:workplace", "mymod:crusher", { block = "mymod:crusher", input = { "mymod:ore" }, output = "mymod:dust" })
+tnx.extend("nordic_colonies:workplace", "mymod:crusher", { block = "mymod:crusher" })
 ```
 Står en slik maskin på koloniens land og kolonien har et lagerhus med ei kiste, bærer budet malm fra kistene inn i maskinen og støvet tilbake til lagerhuset. Maskinen må være satt ut etter at addonen ble slått på.
+
+Knuseren i Nordic Ores og smelteverket i Nordic Smithing er ført opp av Colonies selv (fra 0.22.0), så de trenger ingenting. Knuseren må ha aksling og smelteverket må være bygd, ellers skjer det ingenting. Smelten i smelteverket støper spilleren selv.
 
 # Byggene (punkt 605)
 

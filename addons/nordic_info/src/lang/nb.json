@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "mod.nordic_info.position": "{x}, {y}, {z}",
+    "mod.nordic_info.biome": "{b}",
+    "mod.nordic_info.played": "Spilt {h} t {m} min",
+    "mod.nordic_info.weather": "{w}",
+    "mod.nordic_info.weather_falls": "{w}, {f}",
+    "mod.nordic_info.temperature": "{t} °C",
+    "mod.nordic_info.pollution": "Forurensing: {level}",
+    "mod.nordic_info.level.0": "litt",
+    "mod.nordic_info.level.1": "noe",
+    "mod.nordic_info.level.2": "mye",
+    "mod.nordic_info.level.3": "svært mye",
+    "mod.nordic_info.level.4": "farlig mye",
+    "setting.position.label": "Vis posisjon",
+    "setting.biome.label": "Vis biom",
+    "setting.played.label": "Vis tid spilt",
+    "setting.weather.label": "Vis vær",
+    "setting.temperature.label": "Vis temperatur",
+    "setting.pollution.label": "Vis forurensing",
+    "setting.corner.label": "Hvor panelet står",
+    "setting.corner.option.top_left": "Øverst til venstre",
+    "setting.corner.option.left": "Midt til venstre",
+    "setting.corner.option.top_right": "Øverst til høyre"
+  }
+}

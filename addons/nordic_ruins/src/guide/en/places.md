@@ -3,6 +3,9 @@ title: Where they are
 icon: base:stone_bricks
 order: 1
 ---
+## On the sea floor
+Wrecks in deep water and old nets nearer land. Their chests hold things, so diving pays off.
+
 ## Almost anywhere
 Camps, watchtowers, ruined forts, stone circles and rune stones.
 

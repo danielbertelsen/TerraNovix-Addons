@@ -22,6 +22,11 @@ local function loot(id, ...)
   tnx.register_loot_table({ id = P .. id, pools = pools })
 end
 
+-- Under water (sea.lua): what went down with the boats, and what lies caught by old nets.
+loot("wreck", { { 3, 5 }, "iron_ingot 6 1-4, copper_ingot 6 2-6, coal 4 2-6, gold_ingot 3 1-3, torch 2 1-4, leather 3 1-3, nordic_ores:silver_ingot 4 1-4" },
+  { { 1, 1 }, "diamond 2 1-2, gold_ingot 4 2-5, iron_sword 3, iron_pickaxe 2", chance = 40 })
+loot("net", { { 1, 3 }, "nordic_boats:cod 5 1-3, nordic_boats:herring 6 1-4, stick 4 1-4, leather 3 1-2, iron_ingot 2, copper_ingot 3 1-3, gold_ingot 1" })
+
 loot("home", { { 2, 4 }, "stick 6 2-6, coal 5 1-4, torch 5 1-5, leather 4 1-3, wool 4 1-3, bread 3 1-2, bucket 2, copper_ingot 3 1-3, feather 3 1-4" },
   { { 1, 1 }, "iron_ingot 3 1-3, gold_ingot 1, shears 2", chance = 25 })
 loot("farm", { { 2, 5 }, "wheat_seeds 8 2-6, wheat 6 2-8, egg 2 1-2, stone_shovel 2, shears 2, bucket 2, stick 4 2-6, nordic_farming:potato 6 2-5, nordic_farming:carrot 5 2-5" })

@@ -105,7 +105,8 @@ local window = rules.window("rack", {
 
 tnx.on("block_used", function(e)
     local block = rules.base_id(e.block)
-    if not KIND[block] or (e.frame or 0) ~= 0 or not rules.can_use(e.player, e, block) then return end
+    if not KIND[block] or (e.frame or 0) ~= 0 then return end
+    if not rules.can_use(e.player, e, block) then return rules.tell(e.player, e) end
     if KIND[block][e.item] then return insert(e.player, e, block, e.item) end
     window.open(e.player, { x = e.x, y = e.y, z = e.z, block = block })
 end)

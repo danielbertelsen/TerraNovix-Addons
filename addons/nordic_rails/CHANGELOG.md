@@ -1,5 +1,8 @@
 # Nordic Rails
 
+## 0.18.1 (punkt 945)
+- Logger togføreren ut, feiler ikke serveren lenger med «no player with id».
+
 ## 0.18.0 (punkt 803)
 - **Tech-treet (punkt 803):** skinner og vogner ligger i jernalderen, større tog og boremaskinen senere.
 

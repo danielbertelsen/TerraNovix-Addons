@@ -275,6 +275,23 @@ static void rowboat(const std::string &src, double dt) {
 	w.done("robåt");
 }
 
+// Punkt 945: the one who rows logs out and back in: no error, and they sit at the oars again without clicking.
+static void relog(const std::string &src) {
+	Game w(src);
+	const int f = w.launch("rowboat");
+	if (!f) return;
+	w.click(f, 2, 1, 1);
+	ModValue id = ModValue::map();
+	id.set("id", ModValue::integer(1));
+	w.mm.set_players({}), w.mm.dispatch("player_left", id);
+	for (int i = 0; i < 20; i++) w.mm.tick(w.step), w.set->tick(), w.collect();
+	CHECK_MSG(w.errors.empty(), all(w.errors));
+	w.stand(w.px, w.py, w.pz), w.mm.dispatch("player_joined", id), w.run(1);
+	w.keys(1, 0), w.run(6);
+	CHECK_MSG(w.speed(f) > 2, "ror ikke etter innlogging");
+	w.done("utlogging");
+}
+
 static void motorboat(const std::string &src) {
 	Game w(src);
 	const int f = w.launch("motorboat", -60, -1.5708); // eastwards
@@ -1143,7 +1160,7 @@ int main(int argc, char **argv) {
 	const std::string src = argv[1];
 	const int part = argc > 2 ? std::atoi(argv[2]) : 0;
 	// 0.005: many server steps between two ticks of the addon, as in the game at a high frame rate.
-	if (part == 1 || !part) rowboat(src, 0.05), rowboat(src, 0.005), shore(src);
+	if (part == 1 || !part) rowboat(src, 0.05), rowboat(src, 0.005), shore(src), relog(src);
 	if (part == 2 || !part) motorboat(src), can_saved(src);
 	if (part == 3 || !part) hole(src), water(src);
 	if (part == 4 || !part) hulls(src);

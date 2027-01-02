@@ -267,17 +267,17 @@ local function work_by_machine(job, s)
     local m
     for _, x in ipairs(bench.beside(s)) do if x.machine == s.machine then m = x end end
     if not m then job.lacks = s.machine; return end
-    local furnace = s.machine == bench.FURNACE
+    local furnace, as = s.machine == bench.FURNACE, network.land(s)
     for _ = 1, 16 do
         if not next(s.feed) and not take_round(s) then break end
         for item, n in pairs(s.feed) do
-            put(s.feed, item, -(furnace and tnx.containers.insert(m.x, m.y, m.z, item, n, { slot = 1 }).moved or not furnace and tnx.machines.insert(m.x, m.y, m.z, item, n) or 0))
+            put(s.feed, item, -(furnace and tnx.containers.insert(m.x, m.y, m.z, item, n, { slot = 1, as = as }).moved or not furnace and tnx.machines.insert(m.x, m.y, m.z, item, n) or 0))
         end
         if next(s.feed) then break end
     end
     if s.left == s.runs then return end -- nothing of ours in it yet
     for item, n in pairs(s.await) do
-        local got = furnace and tnx.containers.extract(m.x, m.y, m.z, item, n, { slot = 3 }).moved or not furnace and tnx.machines.extract(m.x, m.y, m.z, item, n) or 0
+        local got = furnace and tnx.containers.extract(m.x, m.y, m.z, item, n, { slot = 3, as = as }).moved or not furnace and tnx.machines.extract(m.x, m.y, m.z, item, n) or 0
         put(s.await, item, -got)
         put(s.out, item, got)
     end

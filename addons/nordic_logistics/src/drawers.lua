@@ -48,7 +48,7 @@ local function say(player, key, args) tnx.players.message(player, TEXT .. key, a
 -- `quiet` for the repeats while a hit is held.
 local function may(player, e, quiet)
     if (e.frame or 0) ~= 0 then return false end
-    if quiet then return tnx.areas.can("player:" .. player, "use", { x = e.x, y = e.y, z = e.z }).allowed end
+    if quiet then return not network.denied(player, e) end
     return network.may_use(player, e)
 end
 

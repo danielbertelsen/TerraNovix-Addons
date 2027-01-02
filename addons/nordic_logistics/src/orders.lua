@@ -143,7 +143,7 @@ local function deliver(t)
     for _, c in ipairs(chests(t)) do
         for _, s in ipairs(stacks) do
             if s.count >= 1 then
-                local r = tnx.containers.insert(c.x, c.y, c.z, s.item, math.floor(s.count), { data = s.data })
+                local r = tnx.containers.insert(c.x, c.y, c.z, s.item, math.floor(s.count), { data = s.data, as = network.land(t) })
                 if r.ok and r.moved > 0 then s.count = s.count - tnx.transport.extract(t.x, t.y, t.z, s.key, r.moved) end
             end
         end

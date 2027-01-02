@@ -1,4 +1,5 @@
 -- What the big tank and the big storage share: who stands at a controller, which way it faces, and the hologram to build by.
+local network = require("network")
 local M = { REACH2 = 36 }
 
 function M.player_at(player, s)
@@ -11,7 +12,7 @@ function M.player_at(player, s)
 end
 function M.can_use(player, s, block)
     return tnx.world.get_block(s.x, s.y, s.z) == block and M.player_at(player, s) ~= nil
-        and tnx.areas.can("player:" .. player, "use", { x = s.x, y = s.y, z = s.z }).allowed
+        and not network.denied(player, s)
 end
 
 -- The side of the box the controller c shows out from.

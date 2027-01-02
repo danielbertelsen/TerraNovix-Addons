@@ -134,11 +134,11 @@ local function work_by_machine(job, s)
     local m
     for _, x in ipairs(assembler.beside(s)) do if x.machine == s.machine then m = x end end
     if not m then job.lacks = s.machine; return end
-    local furnace = s.machine == assembler.FURNACE
+    local furnace, as = s.machine == assembler.FURNACE, rules.land(s)
     for _ = 1, 16 do
         if not next(s.feed) and not take_round(job, s) then break end
         for item, n in pairs(s.feed) do
-            local put = furnace and tnx.containers.insert(m.x, m.y, m.z, item, n, { slot = 1 }).moved or not furnace and tnx.machines.insert(m.x, m.y, m.z, item, n) or 0
+            local put = furnace and tnx.containers.insert(m.x, m.y, m.z, item, n, { slot = 1, as = as }).moved or not furnace and tnx.machines.insert(m.x, m.y, m.z, item, n) or 0
             if put > 0 then
                 add(s.feed, item, -put)
                 touched[job] = true
@@ -148,7 +148,7 @@ local function work_by_machine(job, s)
     end
     if s.left == s.runs then return end -- nothing of ours in it yet
     for item, n in pairs(s.await) do
-        local got = furnace and tnx.containers.extract(m.x, m.y, m.z, item, n, { slot = 3 }).moved or not furnace and tnx.machines.extract(m.x, m.y, m.z, item, n) or 0
+        local got = furnace and tnx.containers.extract(m.x, m.y, m.z, item, n, { slot = 3, as = as }).moved or not furnace and tnx.machines.extract(m.x, m.y, m.z, item, n) or 0
         if got > 0 then
             add(s.await, item, -got)
             add(job.have, item, got)

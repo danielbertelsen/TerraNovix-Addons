@@ -316,8 +316,10 @@ end)
 tnx.on("seat_left", function(e)
   for id, t in pairs(trains) do
     if t.player and "player:" .. t.player == e.rider then
-      tnx.hud.remove(t.player, "speed")
-      tnx.hud.remove(t.player, "load")
+      if e.reason ~= "gone" then -- den som har logget ut, har ingen skjerm
+        tnx.hud.remove(t.player, "speed")
+        tnx.hud.remove(t.player, "load")
+      end
       t.player, t.notch, t.brake = nil, 0, true
       S.look()
       return run(id, t)

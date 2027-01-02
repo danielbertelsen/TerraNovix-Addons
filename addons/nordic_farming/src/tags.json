@@ -116,6 +116,42 @@
       "base:oak_leaves",
       "base:birch_leaves",
       "base:bush_leaves"
+    ],
+    "tnx:stone_age": [
+      "nordic_farming:baked_potato",
+      "nordic_farming:barley_bread",
+      "nordic_farming:beehive",
+      "nordic_farming:berry_cake",
+      "nordic_farming:bowl",
+      "nordic_farming:carrot_cake",
+      "nordic_farming:composter",
+      "nordic_farming:drying_rack",
+      "nordic_farming:lefse",
+      "nordic_farming:linen_cloth",
+      "nordic_farming:linen_thread",
+      "nordic_farming:loom",
+      "nordic_farming:quern",
+      "nordic_farming:rye_bread",
+      "nordic_farming:smokehouse",
+      "nordic_farming:wheat_bread"
+    ],
+    "tnx:iron_age": [
+      "nordic_farming:apple_cake",
+      "nordic_farming:cabbage_soup",
+      "nordic_farming:fish_soup",
+      "nordic_farming:harvester",
+      "nordic_farming:honey",
+      "nordic_farming:honey_cake",
+      "nordic_farming:kitchen",
+      "nordic_farming:mead",
+      "nordic_farming:mead_barrel",
+      "nordic_farming:pea_soup",
+      "nordic_farming:porridge",
+      "nordic_farming:sprinkler",
+      "nordic_farming:vegetable_stew"
+    ],
+    "tnx:tech_age": [
+      "nordic_farming:grow_lamp"
     ]
   }
 }

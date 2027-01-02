@@ -1,0 +1,34 @@
+{
+  "tags": {
+    "tnx:stone_age": [
+      "nordic_circuits:lever",
+      "nordic_circuits:stone_button",
+      "nordic_circuits:stone_plate",
+      "nordic_circuits:wood_button",
+      "nordic_circuits:wood_plate"
+    ],
+    "tnx:tech_age": [
+      "nordic_circuits:and_gate",
+      "nordic_circuits:bundled",
+      "nordic_circuits:bus_cable",
+      "nordic_circuits:bus_connector",
+      "nordic_circuits:bus_radio",
+      "nordic_circuits:delay",
+      "nordic_circuits:dispenser",
+      "nordic_circuits:insulated_white",
+      "nordic_circuits:io_module",
+      "nordic_circuits:io_port",
+      "nordic_circuits:lamp_white",
+      "nordic_circuits:not_gate",
+      "nordic_circuits:or_gate",
+      "nordic_circuits:piston",
+      "nordic_circuits:plc_cpu",
+      "nordic_circuits:plc_psu",
+      "nordic_circuits:rs_latch",
+      "nordic_circuits:screen",
+      "nordic_circuits:signal_hatch",
+      "nordic_circuits:tripwire",
+      "nordic_circuits:wire"
+    ]
+  }
+}

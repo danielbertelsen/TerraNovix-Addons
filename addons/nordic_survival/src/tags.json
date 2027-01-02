@@ -1,0 +1,31 @@
+{
+  "tags": {
+    "tnx:stone_age": [
+      "nordic_survival:bandage",
+      "nordic_survival:campfire",
+      "nordic_survival:fur_boots",
+      "nordic_survival:fur_coat",
+      "nordic_survival:fur_hat",
+      "nordic_survival:fur_trousers",
+      "nordic_survival:hearth",
+      "nordic_survival:herb_bandage",
+      "nordic_survival:herb_tea",
+      "nordic_survival:leather_boots",
+      "nordic_survival:leather_coat",
+      "nordic_survival:leather_hat",
+      "nordic_survival:leather_trousers",
+      "nordic_survival:mask",
+      "nordic_survival:waterskin",
+      "nordic_survival:wool_hat",
+      "nordic_survival:wool_socks",
+      "nordic_survival:wool_sweater",
+      "nordic_survival:wool_trousers"
+    ],
+    "tnx:iron_age": [
+      "nordic_survival:air_meter"
+    ],
+    "tnx:tech_age": [
+      "nordic_survival:electric_heater"
+    ]
+  }
+}

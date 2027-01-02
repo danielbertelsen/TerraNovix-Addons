@@ -8,6 +8,43 @@
     ],
     "nordic_machines:plastic": [
       "nordic_oil:plastic"
+    ],
+    "tnx:iron_age": [
+      "nordic_oil:jerry_can"
+    ],
+    "tnx:tech_age": [
+      "nordic_oil:chemical_controller",
+      "nordic_oil:chemical_hatch",
+      "nordic_oil:crude_hatch",
+      "nordic_oil:derrick_frame",
+      "nordic_oil:diesel",
+      "nordic_oil:diesel_engine_controller",
+      "nordic_oil:diesel_engine_hatch",
+      "nordic_oil:diesel_engine_shaft",
+      "nordic_oil:diesel_hatch",
+      "nordic_oil:drill_head",
+      "nordic_oil:engine_casing",
+      "nordic_oil:heavy_hatch",
+      "nordic_oil:heavy_oil",
+      "nordic_oil:item_input_hatch",
+      "nordic_oil:item_output_hatch",
+      "nordic_oil:oil_hatch",
+      "nordic_oil:oil_scanner",
+      "nordic_oil:petrol",
+      "nordic_oil:petrol_engine_controller",
+      "nordic_oil:petrol_engine_hatch",
+      "nordic_oil:petrol_engine_shaft",
+      "nordic_oil:petrol_hatch",
+      "nordic_oil:plastic",
+      "nordic_oil:pump_head",
+      "nordic_oil:pumpjack_controller",
+      "nordic_oil:refinery_casing",
+      "nordic_oil:refinery_controller",
+      "nordic_oil:rig_large_controller",
+      "nordic_oil:rig_small_controller",
+      "nordic_oil:rubber",
+      "nordic_oil:shaft_inlet",
+      "nordic_oil:tower_casing"
     ]
   }
 }

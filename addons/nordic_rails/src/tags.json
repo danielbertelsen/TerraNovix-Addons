@@ -1,0 +1,49 @@
+{
+  "tags": {
+    "tnx:iron_age": [
+      "nordic_rails:brake_rail",
+      "nordic_rails:cargo_hatch",
+      "nordic_rails:cart_hook",
+      "nordic_rails:chest_minecart",
+      "nordic_rails:detector_rail",
+      "nordic_rails:drive_bogie",
+      "nordic_rails:driver_seat",
+      "nordic_rails:exhaust",
+      "nordic_rails:fluid_hatch",
+      "nordic_rails:fluid_loader",
+      "nordic_rails:frame_11",
+      "nordic_rails:frame_15",
+      "nordic_rails:frame_7",
+      "nordic_rails:fuel_box",
+      "nordic_rails:loading_ramp",
+      "nordic_rails:minecart",
+      "nordic_rails:rail",
+      "nordic_rails:rail_tool",
+      "nordic_rails:station",
+      "nordic_rails:switch_key",
+      "nordic_rails:track",
+      "nordic_rails:track_layer",
+      "nordic_rails:wagon_corner_red",
+      "nordic_rails:wagon_door_red",
+      "nordic_rails:wagon_roof",
+      "nordic_rails:wagon_wall_red",
+      "nordic_rails:wagon_window_red"
+    ],
+    "tnx:gold_age": [
+      "nordic_rails:fluid_unloader",
+      "nordic_rails:powered_rail",
+      "nordic_rails:unloading_ramp"
+    ],
+    "tnx:diamond_age": [
+      "nordic_rails:tunnel_borer"
+    ],
+    "tnx:tech_age": [
+      "nordic_rails:electric_motor",
+      "nordic_rails:feeder_cabinet",
+      "nordic_rails:feeder_housing",
+      "nordic_rails:signal",
+      "nordic_rails:switch_motor",
+      "nordic_rails:train_computer"
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 # Nordic Oil: endringer
 
+## 0.8.0 (punkt 803)
+- **Tech-treet (punkt 803):** olje ligger i techalderen.
+
 ## 0.7.2 (punkt 797)
 - Ekte teksturer i stedet for plassholderne.
 - Boretårnrammen er gjennomsiktig i åpningene.

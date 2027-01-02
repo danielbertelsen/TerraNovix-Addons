@@ -1,5 +1,8 @@
 # Nordic Boats
 
+## 0.10.0 (punkt 803)
+- **Tech-treet (punkt 803):** enkle båter ligger i steinalderen, resten i jernalderen og senere etter hva de lages av.
+
 ## 0.9.0 (punkt 927)
 - **Fiske:** du ser at snøret kastes ut. Duppen flyr ut og legger seg på vannet, snøret henger fra stanga, og duppen går under når det napper. Alle spillere ser det.
 

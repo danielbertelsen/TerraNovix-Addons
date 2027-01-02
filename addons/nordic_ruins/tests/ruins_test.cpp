@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
 	for (const auto &e : std::filesystem::recursive_directory_iterator(dir))
 		if (e.is_regular_file()) m.files.push_back({ e.path().string().substr(dir.size()), slurp(e.path().string()) });
 	for (ModFile &f : m.files)
-		if (f.path == "main.lua") f.data = "require(\"surface\")"; // the places under the ground have depths_test
+		if (f.path == "main.lua") f.data = "require(\"surface\") require(\"sea\")"; // the places under the ground have depths_test
 	// Every base block the buildings name (slabs, stairs and turned blocks are made by the game; here they are stubs).
 	const std::string text = slurp(dir + "ruins.lua");
 	std::set<std::string> ids;
@@ -86,6 +86,7 @@ int main(int argc, char **argv) {
 		const std::string id = s.ts.templates[size_t(s.ts.structures[f].tmpl)].id;
 		if (id.rfind("nordic_ruins:", 0) == 0) std::printf("  %-28s %d\n", id.c_str(), count[id]);
 	}
-	CHECK(placed == 72 && total > 120 && count.size() >= 40);
+	for (const char *k : { "wreck_0", "wreck_1", "wreck_2", "net_0", "net_1" }) CHECK_MSG(count["nordic_ruins:" + std::string(k)] > 0, k);
+	CHECK(placed == 77 && total > 120 && count.size() >= 40);
 	return failures ? 1 : 0;
 }

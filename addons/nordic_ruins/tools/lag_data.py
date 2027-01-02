@@ -59,6 +59,7 @@ B = {
     "gold_heap": ("Gullhaug", "Heap of gold", {**STONE, "hardness": 0.5, "color": "#e3b23c", "drops": "base:gold_ingot", "shape_full": "base:gold_ore", "textures": {"all": GOLD},
                   **boxes([.05, 0, .1, .95, .14, .9], [.15, .14, .2, .8, .28, .8], [.3, .28, .3, .65, .4, .65])}),
     "cobweb": ("Spindelvev", "Cobweb", {"sound": "wood", "hardness": 0.3, "drops": [], "color": "#dcdcdc", "shape": "cross", "sway": 0, "transparent": "cutout", "textures": {"all": "nordic_ruins:cobweb"}}),
+    "old_net": ("Gammelt garn", "Old net", {"sound": "wood", "hardness": 0.3, "drops": [], "color": "#8a7a5a", "shape": "cross", "sway": 0, "transparent": "cutout", "firm": True, "textures": {"all": "nordic_ruins:old_net"}}),
     "fur_bed": ("Skinnfell", "Fur bed", {"sound": "wood", "hardness": 0.4, "color": "#7a5b3e", "shape_full": "base:dirt", "textures": {"all": "nordic_ruins:fur"}, **boxes([0, 0, 0, 1, .25, 1])}),
     "hanging_meat": ("Hengende kjøtt", "Hanging meat", {"sound": "wood", "hardness": 0.4, "drops": "base:raw_meat", "color": "#9b4338", "shape_full": "base:clay", "textures": {"all": "base:clay"}, "tint": "#a3483c",
                      **boxes([.47, .7, .47, .53, 1, .53], [.3, .1, .36, .7, .72, .64], [.38, 0, .42, .62, .1, .58]), **looks(RUST, None, None)}),
@@ -115,6 +116,21 @@ TWICE = {"grave": ["niches_short", "niches_long", "way", "ribs", "bend", "crypt"
          "troll": ["tunnel", "tunnel_long", "bend", "climb", "den", "shut1"]}
 
 
+def net(im, rnd):
+    for y in range(32):
+        for x in range(32):
+            knot = (x + y) % 8 < 1 or (x - y) % 8 < 1
+            hole = rnd.random() < 0.04
+            im.putpixel((x, y), (138, 122, 90, 255) if knot and not hole else (0, 0, 0, 0))
+    for x in range(32):  # flottørlina øverst
+        im.putpixel((x, 0), (90, 70, 45, 255))
+        im.putpixel((x, 1), (90, 70, 45, 255))
+    for x in (6, 22):
+        for dx in range(4):
+            for dy in range(4):
+                im.putpixel((x + dx, 1 + dy), (170, 120, 70, 255))
+
+
 def draw():
     from lupa.lua54 import LuaRuntime
     here = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, "/")
@@ -157,6 +173,7 @@ def main():
     texture("rune", (120, 205, 225), 12)
     texture("embers", (226, 108, 30), 26, cracks((255, 214, 96, 255), 14))
     texture("cobweb", (0, 0, 0), 0, web)
+    texture("old_net", (0, 0, 0), 0, net)
 
 
 main()

@@ -15,5 +15,8 @@ Gårder med låve og stabbur, nedbrente hus, langhus, vindmøller, smier, skysst
 ## Ved vann
 Naust, ved kysten, innsjøer og våtmark.
 
+## På havbunnen
+Skipsvrak på dypt vann og gamle garn nærmere land. Det ligger ting i kistene, så det lønner seg å dykke.
+
 ## De store
 Herskapshus, slott og en klosterruin er sjeldne. De har flere etasjer, tårn og kjellere.

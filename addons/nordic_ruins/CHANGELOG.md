@@ -1,5 +1,9 @@
 # Nordic Ruins
 
+## 0.6.0
+- **Skipsvrak og gamle garn på havbunnen (punkt 941):** vrak i to størrelser (også brukket i to) på dypt vann, og garn med en liten kasse nærmere land.
+- Ny ting: gammelt garn. Krever core med `structure_water_depth`. Gjelder land som lages etter oppdateringen.
+
 ## 0.5.0
 - Stemning under jorden: lyd (drone i gravkammer, drypp og knirk i gruvene, bål i trollhallene), dis, støv og røyk, og en linje når du kommer inn et sted (punkt 786).
 - Et mål: den store skattkista i hvert slags sted har ett klenodium. Alle tre blir til runelykta på arbeidsbenken, som lyser langt rundt deg. Varsler sier hva du skal gjøre. Krever core med API 1.294.

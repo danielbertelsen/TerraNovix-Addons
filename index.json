@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T12:01:53Z",
+  "generated": "2027-01-02T12:35:43Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -1566,12 +1566,17 @@
     {
       "id": "nordic_ruins",
       "name": "Nordic Ruins",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "description": "Places to explore, over and under the ground. Abandoned buildings scattered across the land, 25 kinds in 72 variants: great castles, mansions, an abbey, cabins, camps, farms, inns, manors, forts, watchtowers, stave church ruins, chapels, burial mounds, stone rings, old mines, boat sheds and more, with something left behind in the chests. Under the ground, joined to the caves: burial chambers, abandoned mines and troll halls, put together anew every time (in worlds of the type base:regions). Uses blocks of the other Nordic addons when they are installed.",
-      "api": "1.202",
+      "api": "1.294",
       "requires": [
         "worldgen_places",
-        "loot_tables"
+        "loot_tables",
+        "held_light",
+        "notify",
+        "environment",
+        "addon_data",
+        "fx"
       ],
       "depends": [
         "base"
@@ -1584,18 +1589,47 @@
         "nordic_ores",
         "nordic_smithing"
       ],
-      "permissions": [],
-      "size": 158691,
-      "url": "releases/nordic_ruins/nordic_ruins-0.4.1.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.1/nordic_ruins-0.4.1.zip",
-      "sha256": "2fa7b9945622895b84a208b5e847e8b0cab85069a7709f80338479fa93892b23",
+      "permissions": [
+        "data.store"
+      ],
+      "size": 447745,
+      "url": "releases/nordic_ruins/nordic_ruins-0.5.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.5.0/nordic_ruins-0.5.0.zip",
+      "sha256": "374326dddb932f05291475c3952ba6a753f3067897cc86ba379eb1b88709c1a4",
       "validated_api": "1.297",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.3.0",
         "0.4.0",
-        "0.4.1"
+        "0.4.1",
+        "0.5.0"
+      ],
+      "older": [
+        {
+          "version": "0.4.1",
+          "api": "1.202",
+          "requires": [
+            "worldgen_places",
+            "loot_tables"
+          ],
+          "depends": [
+            "base"
+          ],
+          "optional_depends": [
+            "nordic_machines",
+            "nordic_biomes",
+            "nordic_building_blocks",
+            "nordic_farming",
+            "nordic_ores",
+            "nordic_smithing"
+          ],
+          "permissions": [],
+          "size": 158691,
+          "url": "releases/nordic_ruins/nordic_ruins-0.4.1.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_ruins-0.4.1/nordic_ruins-0.4.1.zip",
+          "sha256": "2fa7b9945622895b84a208b5e847e8b0cab85069a7709f80338479fa93892b23"
+        }
       ]
     },
     {

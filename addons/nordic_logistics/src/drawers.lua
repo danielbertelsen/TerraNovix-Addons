@@ -45,8 +45,11 @@ tnx.register_grid_node({ block = M.CONTROLLER, resource = "tnx:items", role = "c
 tnx.add_to_tag("tnx:chest", chests) -- the NPCs of other addons fetch from these as from any chest
 
 local function say(player, key, args) tnx.players.message(player, TEXT .. key, args) end
-local function may(player, e)
-    return (e.frame or 0) == 0 and tnx.areas.can("player:" .. player, "use", { x = e.x, y = e.y, z = e.z }).allowed
+-- `quiet` for the repeats while a hit is held.
+local function may(player, e, quiet)
+    if (e.frame or 0) ~= 0 then return false end
+    if quiet then return tnx.areas.can("player:" .. player, "use", { x = e.x, y = e.y, z = e.z }).allowed end
+    return network.may_use(player, e)
 end
 
 local sizes = {} -- item -> how many in a stack
@@ -123,7 +126,7 @@ local function place(kinds, u, v)
 end
 tnx.on("block_hit", function(e)
     local store = STORES[network.base_id(e.block)]
-    if not store or not may(e.player, e) then return end
+    if not store or not may(e.player, e, e.again) then return end
     local c = tnx.components.get_block(e.x, e.y, e.z, "tnx:grid_contents") or {}
     local key = c["i" .. place(store.kinds, e.u, e.v)]
     if key and key ~= "" then M.take(e.player, e, key, e.again and M.stack(tnx.items.split_key(key).item) or 1) end

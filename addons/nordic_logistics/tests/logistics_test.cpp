@@ -19,7 +19,7 @@ static std::string ROOT;
 static ModFiles driver_mod() {
 	ModFiles drv;
 	drv.folder = "drv";
-	drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit","players.items"]})" });
+	drv.files.push_back({ "mod.json", R"({"id":"drv","api":"1.171","main":"main.lua","depends":["nordic_logistics"],"permissions":["world.edit","players.items","entities.edit"]})" });
 	drv.files.push_back({ "main.lua", R"(
 		tnx.on("command", function(e)
 			local a = e.args or {}
@@ -455,6 +455,7 @@ static void test_orders() {
 	CHECK_MSG(held(e, 4, 10, 0, IRON) == "50", "fra begge kassene: " + held(e, 4, 10, 0, IRON));
 	take_ui(e);
 	CHECK_MSG(part("busy") && part("busy")->find("rows")->items().size() == 1 && !row("busy", IRON).empty(), "bestillingen er ferdig og klar til å tas");
+	CHECK_MSG(part("busy")->find("rows")->items()[0].find("args")->get_string("by") == "Kari", "ferdig bestilling sier hvem som bestilte (917)");
 	CHECK(row("order", IRON).empty());
 	press(e, "busy", row("busy", IRON));
 	CHECK_MSG(held(e, 4, 10, 0, IRON) == "0", "tatt: " + held(e, 4, 10, 0, IRON));

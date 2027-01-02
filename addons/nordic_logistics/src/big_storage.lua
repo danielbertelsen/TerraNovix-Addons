@@ -2,6 +2,7 @@
 -- block of room inside, and no kind takes more than a quarter of it. The walls carry things (tnx:items), so a pipe joins it anywhere.
 -- The controller is the storage itself: to the network, the terminal and NPCs the whole box is one chest.
 local box = require("box")
+local network = require("network")
 local drawers = require("drawers")
 local P = "nordic_logistics:"
 local TEXT = "nordic_logistics.big_storage."
@@ -86,6 +87,7 @@ end
 tnx.on("block_used", function(e)
     if e.block ~= M.CTRL or (e.frame or 0) ~= 0 then return end
     local s = { x = e.x, y = e.y, z = e.z, size = 3, ids = {}, by = {}, last = 0 }
+    if not network.may_use(e.player, s) then return end
     if not box.can_use(e.player, s, M.CTRL) then return end
     local info = tnx.multiblock.info(e.x, e.y, e.z)
     if (e.item or "") ~= "" and info and info.formed then return drawers.put(e.player, s) end -- as on a drawer

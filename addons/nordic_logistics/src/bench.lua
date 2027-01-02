@@ -160,6 +160,7 @@ end
 tnx.on("block_used", function(e)
     if e.block ~= M.BLOCK or (e.frame or 0) ~= 0 then return end
     local s = { x = e.x, y = e.y, z = e.z, held = e.item or "" }
+    if not network.may_use(e.player, s) then return end
     if not can_use(e.player, s) then return end
     sessions[e.player] = s
     render(e.player)

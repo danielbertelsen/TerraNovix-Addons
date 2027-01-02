@@ -1,5 +1,9 @@
 # Nordic Logistics: endringer
 
+## 0.13.4 (punkt 917)
+- En gjest får beskjed når en skuff, terminal, benk, tank eller et stort lager er vernet.
+- En ferdig bestilling i terminalen viser hvem som bestilte den.
+
 ## 0.13.3 (punkt 797)
 - Ekte teksturer i stedet for plassholderne.
 

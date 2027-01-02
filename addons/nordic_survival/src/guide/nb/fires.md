@@ -8,6 +8,8 @@ order: 2
 
 Høyreklikk på bålet og legg inn ved: stokker, planker, pinner eller kull. Det gir varme og lys, og brenner videre mens du er borte. Ildstedet av stein brenner dobbelt så lenge.
 
+Bålene du finner i ruiner og landsbyhus (Nordic Ruins) virker på samme måte: høyreklikk, og fyr.
+
 ## Røyk
 
 Bålet ryker. I et lukket rom samler røyken seg, og etter et minutt eller to begynner du å miste pusten: du hoster, går saktere og tar til slutt skade.

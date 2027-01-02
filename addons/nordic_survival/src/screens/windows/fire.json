@@ -1,0 +1,106 @@
+{
+  "format": 2,
+  "root": {
+    "type": "vbox",
+    "gap": 8,
+    "children": [
+      {
+        "type": "hbox",
+        "gap": 10,
+        "children": [
+          {
+            "type": "part",
+            "part": "title",
+            "expand": "h"
+          },
+          {
+            "type": "part",
+            "part": "close"
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "color": "accent:0.35",
+        "thickness": 2
+      },
+      {
+        "type": "widget",
+        "widget": "art"
+      },
+      {
+        "type": "widget",
+        "widget": "state",
+        "align_h": "center"
+      },
+      {
+        "type": "hbox",
+        "gap": 18,
+        "align_h": "center",
+        "children": [
+          {
+            "type": "vbox",
+            "gap": 4,
+            "children": [
+              {
+                "type": "widget",
+                "widget": "lab_water"
+              },
+              {
+                "type": "widget",
+                "widget": "water"
+              },
+              {
+                "type": "widget",
+                "widget": "lab_wood"
+              },
+              {
+                "type": "widget",
+                "widget": "wood"
+              }
+            ]
+          },
+          {
+            "type": "widget",
+            "widget": "arrow",
+            "align_v": "center"
+          },
+          {
+            "type": "vbox",
+            "gap": 4,
+            "children": [
+              {
+                "type": "widget",
+                "widget": "lab_out"
+              },
+              {
+                "type": "widget",
+                "widget": "out",
+                "align_h": "center"
+              }
+            ],
+            "align_v": "center"
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "color": "accent:0.35",
+        "thickness": 2
+      },
+      {
+        "type": "widget",
+        "widget": "lab_bag"
+      },
+      {
+        "type": "widget",
+        "widget": "bag",
+        "align_h": "center"
+      },
+      {
+        "type": "part",
+        "part": "rest"
+      }
+    ]
+  }
+}

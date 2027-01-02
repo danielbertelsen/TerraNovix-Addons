@@ -1,5 +1,8 @@
 # Nordic Villages: endringer
 
+## 0.11.1 (punkt 937)
+- Lykta og den hengende lykta har fått ny form: svart jernramme med tak og hank, og glass med flamme. Lykter som alt står ute, får den nye formen.
+
 ## 0.11.0 (punkt 938)
 - **Nytt torg:** brønn med tak og dragehoder, to markedsboder med skrå markiseduk, et gammelt tre med benker rundt, runestein ved bålplassen, lykter og brolegning. Gata og stiene er åpne på alle fire sidene.
 - Markiseduk finnes også som halvblokk.

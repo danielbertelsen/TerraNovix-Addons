@@ -10,6 +10,7 @@ local PER_VILLAGE, IN_WORLD = 24, 56
 local LOOK = 160            -- how far villages are looked for
 local BACK = 3              -- days before someone new moves in after a death
 local QUIET = 60            -- ticks of 2 seconds between two greetings from the same one
+local TALK = 20             -- seconds one who has spoken stands and looks at the player, so the bubble can be read
 
 local NAMES = {
   m = { "Aksel", "Arne", "Bjørn", "Eirik", "Einar", "Gunnar", "Halvor", "Håkon", "Ivar", "Knut", "Leif", "Magnus", "Nils", "Odd", "Olav", "Per", "Ragnar", "Sigurd", "Sindre", "Steinar", "Torstein", "Trygve", "Ulf", "Vidar" },
@@ -129,19 +130,40 @@ end
 
 local function asleep(l) return l.state == "asleep" or l.state == "in_bed" end
 
+-- Turned towards a player (yaw 0 is north, growing towards the west).
+local function face(id, n, p) tnx.npcs.set_yaw(id, math.atan(n.x - p.x, n.z - p.z)) end
+
+-- Stop and look at whoever was spoken to. Not in a raid: then they run home.
+local function attend(id, l, n, p)
+  if raid.on(l.who.village) then return end
+  remember("npc:" .. id, STILL, true, TALK)
+  face(id, n, p)
+  l.talk, l.talk_left = p.id, TALK // 2 -- ticks of 2 seconds
+end
+
+-- While they stand talking they turn with the player.
+local function follow(id, l, n, players)
+  if (l.talk_left or 0) <= 0 or asleep(l) then return end
+  l.talk_left = l.talk_left - 1
+  for _, p in ipairs(players) do
+    if p.id == l.talk then face(id, n, p) end
+  end
+end
+
 -- A greeting when a player comes close to one who is up, at most every other minute.
 local function greet(id, l, n, players)
-  local near = false
+  local near
   for _, p in ipairs(players) do
-    near = near or ((p.x - n.x) ^ 2 + (p.z - n.z) ^ 2 < 16 and math.abs(p.y - n.y) < 3)
+    if (p.x - n.x) ^ 2 + (p.z - n.z) ^ 2 < 16 and math.abs(p.y - n.y) < 3 then near = p end
   end
   l.quiet = math.max((l.quiet or 0) - 1, 0)
   if near and not l.near and l.quiet == 0 and not asleep(l) then
     l.quiet = QUIET
     say(id, greeting(id, l.who), l.name)
     tnx.play_sound(P .. "greet_" .. l.sex, n.x, n.y + 1.6, n.z)
+    attend(id, l, n, near)
   end
-  l.near = near
+  l.near = near ~= nil
 end
 
 -- One who is there: sent where the hour says.
@@ -155,6 +177,7 @@ local function step(id, l, hour, day, players)
     if tnx.mobs.set_label then tnx.mobs.set_label(ref, { name = l.name, status = "mod.nordic_villages.job." .. l.who.job }) end
   end
   greet(id, l, n, players)
+  follow(id, l, n, players)
   local state, at, around = plan(w, hour, day)
   if state == "hide" and asleep(l) then return end -- in bed is indoors
   if w.job == "guard" and raid.on(w.village) then raid.fight(id, w.village, n) end
@@ -274,7 +297,10 @@ tnx.on("npc_used", function(e)
     tnx.players.message(e.player, "mod.nordic_villages.talk.sleeping", { name = l.name })
     return
   end
-  tnx.memory.remember("npc:" .. e.id, STILL, true, 8)
+  local n = tnx.npcs.get(e.id)
+  for _, p in ipairs(tnx.players.list()) do
+    if n and p.id == e.player and p.x then attend(e.id, l, n, p) end
+  end
   tnx.mobs.play_clip(e.uid, "wave")
   local job = l.who.job
   local key = greeting(e.id, l.who)

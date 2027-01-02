@@ -151,6 +151,16 @@ func _start() -> void:
 		check("kjøpet går", await _until(func() -> bool: return player.inventory.count("base:copper_ingot") < 20, 6.0))
 		_window().close_all()
 		player.ui_open = false
+		# Den du snakker med, står stille og ser på deg (punkt 924), også når du går rundt.
+		var talker = seller["mob"]
+		var stood: Vector3 = talker.body.pos
+		var looks := func() -> bool:
+			var d: Vector3 = player.body.pos - talker.body.pos
+			return absf(angle_difference(talker.yaw, atan2(-d.x, -d.z))) < 0.4
+		player.body.pos = stood + Vector3(-1.5, 0.5, 1.0)
+		await _wait(6.0)
+		check("den som snakker står stille", talker.body.pos.distance_to(stood) < 0.8)
+		check("og ser på deg", looks.call())
 		player.body.pos = centre + Vector3(0, 30, 0)
 
 	# Kistene i husene: loot første gang de åpnes. Senger og ovner står der.

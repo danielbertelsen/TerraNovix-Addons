@@ -65,6 +65,8 @@ SOURCES = {
     425172: ("425/425172_8323418", "Church bell.wav", "Audeption"),
     456965: ("456/456965_6456158", "Short Success Sound Glockenspiel Treasure Video Game.mp3", "FunWithSound"),
     591525: ("591/591525_4921277", "Cloth Rip Uneven Long", "Rudmer_Rotteveel"),
+    421826: ("421/421826_2247456", "Dark Cave Drone", "Kinoton"),
+    583804: ("583/583804_7841129", "water drops in cave", "banasz"),
     792933: ("792/792933_71257", "Water Bottle Gulp", "qubodup"),
 }
 
@@ -124,6 +126,9 @@ SOUNDS = {
     },
     "nordic_colonies": {
         "bell": (425172, 1.9, 5, None), "learned": (456965, 0, 2.4, None), "horn": (704440, 0.6, 7.2, None), "greet": (170778, 0.45, 0.75, None),
+    },
+    "nordic_ruins": {
+        "crypt": (421826, 20, 16, 3), "drips": (583804, 0, 16, 2), "fire": (650574, 0, 5, 0.3), "creak": (502507, 1.8, 0.9, None),
     },
     "nordic_survival": {
         "fire": (757203, 20, 10, 1), "gulp": (792933, 0, 0.2, None), "bandage": (591525, 1.4, 1.6, None),
@@ -200,4 +205,5 @@ def write_credits():
     (ROOT / "docs" / "Lyder.md").write_text("\n".join(doc) + "\n")
 
 
-main()
+if __name__ == "__main__":
+    main()

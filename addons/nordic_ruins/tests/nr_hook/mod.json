@@ -1,0 +1,1 @@
+{ "id": "nr_hook", "name": "nr_hook", "version": "1.0.0", "api": "1.202", "main": "main.lua", "permissions": ["players.move"], "depends": [ "nordic_ruins" ] }

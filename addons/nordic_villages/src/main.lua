@@ -16,13 +16,11 @@ local function first_loaded(blocks)
   end
 end
 for _, h in ipairs(require("houses")) do
-  if h.needs and not tnx.mods.is_loaded(h.needs) then goto next end
   local palette = {}
   for k, blocks in pairs(h.palette) do palette[k] = first_loaded(blocks) end
   tnx.register_structure({ id = P .. h.id, anchor = h.anchor, layers = h.layers, palette = palette, contents = h.contents, markers = h.markers, turn_blocks = true,
     foundation = { block = "base:stone", depth = 6 } })
   HOUSES[h.id] = h
-  ::next::
 end
 
 -- What a village has, the most important first: { house, at least, at most }. The first `FIXED` keep their place, the rest is shuffled.
@@ -30,7 +28,7 @@ local PLAN = {
   { "chieftain_hall", 1, 1 }, { "general_store", 1, 1 }, { "inn", 1, 1 }, { "farmhouse", 1, 1 }, { "smithy", 1, 1 }, { "red_cottage", 1, 1 },
   { "stave_church", 0, 1 }, { "bakery", 0, 1 }, { "windmill", 0, 1 }, { "longhouse", 0, 1 }, { "weaver_house", 0, 1 }, { "turf_cabin", 0, 1 },
   { "storehouse", 0, 1 }, { "bathhouse", 0, 1 }, { "old_cabin", 0, 1 }, { "barn", 0, 1 }, { "carpentry_workshop", 0, 1 }, { "watchtower", 0, 1 },
-  { "farmhouse", 0, 1 }, { "red_cottage", 0, 1 }, { "oak_cottage", 0, 1 }, { "stone_cottage", 0, 1 }, { "timber_house", 0, 1 }, -- only with Nordic Building Blocks
+  { "farmhouse", 0, 1 }, { "red_cottage", 0, 1 }, { "oak_cottage", 0, 1 }, { "stone_cottage", 0, 1 }, { "timber_house", 0, 1 },
 }
 local FIXED = 6
 local SQUARE = 8            -- half the well square
@@ -87,7 +85,6 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
     end
     local x, z = at(u, v)
     local rot = facing(uz * side, -ux * side)
-    if h.north then rot = (rot + 2) % 4 end
     return (s.house(P .. h.id, x, z, rot, y))
   end
 
@@ -105,7 +102,7 @@ tnx.on_generate({ stage = "site", structure = P .. "well_square" }, function(s)
   -- What is built, in turn: beside the square first, then outwards on the side that has come the shortest way.
   local list = {}
   for _, h in ipairs(PLAN) do
-    for _ = 1, HOUSES[h[1]] and s.random(h[2], h[3]) or 0 do list[#list + 1] = HOUSES[h[1]] end
+    for _ = 1, s.random(h[2], h[3]) do list[#list + 1] = HOUSES[h[1]] end
   end
   for i = #list, FIXED + 2, -1 do
     local k = s.random(FIXED + 1, i)

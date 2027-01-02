@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T14:14:00Z",
+  "generated": "2027-01-02T15:05:51Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -873,8 +873,8 @@
     {
       "id": "nordic_info",
       "name": "Nordic Info",
-      "version": "0.1.0",
-      "description": "A small panel in the corner with where you are, the biome, how long you have played this world, the weather, the temperature where you stand and the pollution around you. Every line can be turned off.",
+      "version": "0.2.0",
+      "description": "A small panel in the corner with where you are, the biome, how long you have played this world, the weather, the temperature where you stand, the pollution around you and whether the room you are in is closed. Every line can be turned off.",
       "api": "1.297",
       "requires": [
         "hud_rich",
@@ -882,7 +882,9 @@
         "addon_settings",
         "timers",
         "climate_at_many",
-        "pollution_kinds"
+        "pollution_kinds",
+        "rooms",
+        "room_tools"
       ],
       "depends": [
         "base"
@@ -891,13 +893,39 @@
       "permissions": [
         "data.store"
       ],
-      "size": 4407,
-      "url": "releases/nordic_info/nordic_info-0.1.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_info-0.1.0/nordic_info-0.1.0.zip",
-      "sha256": "cd819c51627de81843bfe5e8b5b158f1225c696dade71d011f0016aebf9f676b",
+      "size": 5095,
+      "url": "releases/nordic_info/nordic_info-0.2.0.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_info-0.2.0/nordic_info-0.2.0.zip",
+      "sha256": "2319c7903f520ee117bcd4e29ca86b0c2514e54ddcdacc5db888843a5d794275",
       "validated_api": "1.299",
       "versions": [
-        "0.1.0"
+        "0.1.0",
+        "0.2.0"
+      ],
+      "older": [
+        {
+          "version": "0.1.0",
+          "api": "1.297",
+          "requires": [
+            "hud_rich",
+            "hud_panel",
+            "addon_settings",
+            "timers",
+            "climate_at_many",
+            "pollution_kinds"
+          ],
+          "depends": [
+            "base"
+          ],
+          "optional_depends": [],
+          "permissions": [
+            "data.store"
+          ],
+          "size": 4407,
+          "url": "releases/nordic_info/nordic_info-0.1.0.zip",
+          "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_info-0.1.0/nordic_info-0.1.0.zip",
+          "sha256": "cd819c51627de81843bfe5e8b5b158f1225c696dade71d011f0016aebf9f676b"
+        }
       ]
     },
     {

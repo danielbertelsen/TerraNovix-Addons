@@ -1,5 +1,11 @@
 # Nordic Ores: endringer
 
+## 0.16.0 (punkt 803)
+- **Tech-treet (punkt 803):** tinn, sink, bly og nikkel ligger i kobberalderen, knuseren, vaskeren og første bor i jernalderen, sølv og platina i gullalderen, kobolt, titan og wolfram i diamantalderen, lysbueovnen og de større borene i techalderen, og uranbarren i fremtiden.
+- Råuran er en av nøklene til fremtiden.
+- Støping i lysbueovnen følger alderen til metallet.
+- Trenger core med tech-treet (`tech_tree`).
+
 ## 0.15.1 (punkt 797)
 - Ekte teksturer i stedet for plassholderne.
 

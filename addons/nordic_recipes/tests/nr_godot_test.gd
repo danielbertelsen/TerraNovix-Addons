@@ -63,6 +63,8 @@ func _main() -> void:
 	cat["mobs"] = [{ "id": "base:cow", "mod": "base", "type": "passive", "tags": [], "disabled": false, "drops": [{ "item": "base:leather", "chance": 1.0, "min": 1, "max": 2 }] }]
 	cat["items"] = cat["items"].filter(func(it): return it["id"] != "base:birch_planks") # en avslått gjenstand står ikke i lista, og skal aldri vises
 	host.set_catalog(cat) # listene over alt som finnes, som i spillet, pluss en malm og et dyr som slipper noe
+	book.lock_tech(host.tech_locks()) # aldrene i tech-treet, som game_catalog.gd
+	host.set_recipe_book(book.to_book())
 	world.set_mod_host(host)
 	world.host = true
 	world.start()
@@ -86,6 +88,9 @@ func _main() -> void:
 	check("Shift-klikk legger ikke inn en låst oppskrift", host.ui_answer(1, { "window": "nordic_recipes:recipes", "button": "r1", "item": "base:chest", "shift": true, "right": false, "values": {} }) and not host.take_actions().any(func(a): return a.get("type") == "ui_fill_recipe"))
 	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:glass" })
 	check("ovnen også, med id-en når opplåsingen ikke er registrert", _recipes().size() >= 1 and _needs() == ["nr_lock:not_registered"])
+	# 0.8: låst av en alder i tech-treet
+	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:iron_pickaxe" })
+	check("en ting i en alder viser navnet på alderen", _recipes().size() >= 1 and _needs() == ["mod.tnx.iron_age"])
 	host.ui_answer(1, { "key": "nr_lock:unlock" })
 	host.ui_answer(1, { "key": "nordic_recipes:recipe", "item": "base:chest" })
 	check("etter opplåsingen er linja borte", _recipes().size() >= 1 and _needs().is_empty())

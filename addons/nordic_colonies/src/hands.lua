@@ -95,9 +95,38 @@ local function take(c, k, ware)
   return true
 end
 
+-- May the colony make this? It follows what its owner has unlocked, also while the owner is away. Ages that are shared (the world
+-- option tech) are everybody's, so there the world is asked.
+local ages -- id -> true, asked for once
+function H.allowed(c, r)
+  if r.locked then return false end
+  local lacks
+  for _, u in ipairs(r.requires_unlock or {}) do
+    if not tnx.skills.has("player:" .. c.owner, u) then
+      lacks = lacks or {}
+      lacks[#lacks + 1] = u
+    end
+  end
+  if not lacks then return true end
+  if not ages then
+    ages = {}
+    for _, a in ipairs(tnx.tech.ages()) do ages[a.id] = true end
+  end
+  for _, u in ipairs(lacks) do
+    if not ages[u] and u:sub(1, 4) ~= "had:" then return false end
+  end
+  local who = "world"
+  if tnx.rules.get("tech") == "each" then
+    who = nil
+    for _, p in ipairs(tnx.players.list()) do
+      if p.id == c.owner then who = p.id end -- may be in creative, where all is open
+    end
+  end
+  return who ~= nil and tnx.tech.missing(who, r.result.item) == nil
+end
+
 -- Who makes a recipe, or nil when neither can.
 local function maker(r)
-  if r.locked or #(r.requires_unlock or "") > 0 then return end
   if r.type == "smelting" then return "smith" end
   if r.station and not STATIONS[r.station] then return end
   for _, need in ipairs(r.needs or {}) do
@@ -115,7 +144,7 @@ end
 -- The next thing to make on the way to `n` of an item: { by, item, count (each time), times, ware (item -> count each time) }, or
 -- nil when what lies in the chests does not reach. `trail`: the items we came through, so that a ring of recipes ends;
 -- `dead`: what we found no way to, so that it is not gone through again.
-function H.step(item, n, have, trail, dead)
+function H.step(c, item, n, have, trail, dead)
   trail, dead = trail or {}, dead or {}
   if #trail >= DEEP or dead[item] then return end
   for _, before in ipairs(trail) do
@@ -124,7 +153,7 @@ function H.step(item, n, have, trail, dead)
   local on = { table.unpack(trail) }
   on[#on + 1] = item
   for _, r in ipairs(recipes(item)) do
-    local by = maker(r)
+    local by = H.allowed(c, r) and maker(r) or nil
     local count = r.result.count or 1
     local times = math.min(math.ceil(n / count), BATCH)
     local ware, first, able = {}, nil, by ~= nil
@@ -140,7 +169,7 @@ function H.step(item, n, have, trail, dead)
       else
         local sub
         for _, o in ipairs(options) do -- not there: is it to be made?
-          sub = sub or H.step(o, need * times - (have[o] or 0), have, on, dead)
+          sub = sub or H.step(c, o, need * times - (have[o] or 0), have, on, dead)
         end
         if not sub then able = false break end
         first = first or sub
@@ -182,7 +211,7 @@ end
 function H.next_for(trade, c, have)
   local dead = {}
   for _, w in ipairs(wanted(c, have)) do
-    local s = H.step(w[1], w[2], have, nil, dead)
+    local s = H.step(c, w[1], w[2], have, nil, dead)
     if s and s.by == trade then return s end
   end
 end
@@ -210,14 +239,14 @@ local function smith(c, b)
   if not s then -- the bar there is least of
     for _, r in ipairs(smelting()) do
       local n = have[r.input] or 0
-      if n > 0 and (not s or (have[r.result.item] or 0) < (have[s.item] or 0)) then
+      if n > 0 and H.allowed(c, r) and (not s or (have[r.result.item] or 0) < (have[s.item] or 0)) then
         s = { item = r.result.item, count = r.result.count or 1, times = math.min(n, BATCH), ware = { [r.input] = 1 } }
       end
     end
   end
   if not s then
     for item, n in pairs(KEEP) do
-      s = s or (have[item] or 0) < n and H.step(item, 1, have) or nil
+      s = s or (have[item] or 0) < n and H.step(c, item, 1, have) or nil
     end
   end
   return s and make(c, b, k, s)

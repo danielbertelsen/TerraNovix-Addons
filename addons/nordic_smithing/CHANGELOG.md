@@ -1,5 +1,10 @@
 # Nordic Smithing: endringer
 
+## 0.24.0 (punkt 803)
+- **Tech-treet (punkt 803):** smelteverket ligger i steinalderen, bronse og messing i kobberalderen, stål og benkene i jernalderen, og kobolt, titan og wolfram i diamantalderen.
+- Støping følger alderen til metallet. Er den ikke åpen, sier kranen fra og metallet blir i smelteverket.
+- Trenger core med tech-treet (`tech_tree`).
+
 ## 0.23.0 (punkt 775)
 - **Elektrisk smelteverk** med Nordic Power på: legg en kabel (230 V til 1 kV) inntil styringen. Uten brensel smelter det med strøm (10 kW). Brensel går foran så lenge det ligger noe i det.
 

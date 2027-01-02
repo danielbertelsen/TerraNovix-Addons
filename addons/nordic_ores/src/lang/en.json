@@ -751,6 +751,7 @@
     "nordic_ores.casting.busy": "Take the bar out of the mould first (empty hand).",
     "nordic_ores.casting.no_furnace": "The faucet must be next to the outlet valve of a formed arc furnace.",
     "nordic_ores.casting.no_bar": "This metal cannot be cast into bars here. It takes Nordic Smithing.",
+    "nordic_ores.casting.locked": "The age of this metal is not open yet. Look in the tech tree.",
     "nordic_ores.casting.need_metal": "The furnace does not hold enough metal for one bar.",
     "setting.field_size.label": "Size of ore fields",
     "setting.field_size.description": "How much ore the fields under the bedrock hold. Drilling rigs empty them.",

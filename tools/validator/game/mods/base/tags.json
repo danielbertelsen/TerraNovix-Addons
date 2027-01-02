@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "_kommentar": "Merkelapper (tags) for gjenstander og blokker. En oppskrift kan si #base:planks i stedet for en bestemt planke, og da passer alle planker. Verdiene er id-er eller andre merkelapper (#navn). Mods kan legge til i merkelappene her med sin egen tags.json, for eksempel en ny planke i base:planks, så alle oppskrifter som bruker planker tar den også.",
+  "_kommentar": "Merkelapper (tags) for gjenstander og blokker. En oppskrift kan si #base:planks i stedet for en bestemt planke, og da passer alle planker. Verdiene er id-er eller andre merkelapper (#navn). Mods kan legge til i merkelappene her med sin egen tags.json, for eksempel en ny planke i base:planks, så alle oppskrifter som bruker planker tar den også. tnx:<alder> er tingene i en tidsalder i tech-treet, og tnx:<alder>_key det som åpner den (docs/Tech-tree.md).",
   "tags": {
     "base:planks": ["base:oak_planks", "base:spruce_planks", "base:birch_planks", "base:pine_planks"],
     "base:logs": ["base:oak_log", "base:spruce_log", "base:birch_log", "base:pine_log"],
@@ -12,6 +12,15 @@
     "base:fuel_wood": ["#base:logs", "#base:planks", "base:stick"],
     "base:coals": ["base:coal", "base:charcoal"],
     "base:ingots": ["base:copper_ingot", "base:iron_ingot", "base:gold_ingot"],
-    "base:ores": ["base:coal_ore", "base:copper_ore", "base:iron_ore", "base:gold_ore", "base:diamond_ore"]
+    "base:ores": ["base:coal_ore", "base:copper_ore", "base:iron_ore", "base:gold_ore", "base:diamond_ore"],
+    "tnx:stone_age": ["base:primitive_axe", "base:crafting_table", "base:stone_pickaxe", "base:stone_axe", "base:stone_shovel", "base:stone_sword", "base:chest", "base:furnace", "base:torch", "base:ladder", "base:bed", "base:charcoal", "base:glass", "base:stone_bricks", "base:cooked_meat", "base:bread"],
+    "tnx:copper_age": ["base:copper_ingot", "base:copper_pickaxe", "base:copper_axe", "base:copper_shovel", "base:copper_sword"],
+    "tnx:copper_age_key": ["base:copper_ore"],
+    "tnx:iron_age": ["base:iron_ingot", "base:iron_pickaxe", "base:iron_axe", "base:iron_shovel", "base:iron_sword", "base:bucket", "base:shears", "base:lighter", "base:compass"],
+    "tnx:iron_age_key": ["base:iron_ore"],
+    "tnx:gold_age": ["base:gold_ingot", "base:gold_pickaxe", "base:gold_axe", "base:gold_shovel", "base:gold_sword"],
+    "tnx:gold_age_key": ["base:gold_ore"],
+    "tnx:diamond_age": ["base:diamond_pickaxe", "base:diamond_axe", "base:diamond_shovel", "base:diamond_sword"],
+    "tnx:diamond_age_key": ["base:diamond", "base:diamond_ore"]
   }
 }

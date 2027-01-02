@@ -59,7 +59,7 @@ local function show(x, y, z)
 end
 
 -- Right-click on a faucet. Gives what happened.
-function C.pour(x, y, z, turn)
+function C.pour(x, y, z, turn, player)
     if tnx.world.get_block(x, y - 1, z) ~= BASIN then return "no_basin" end
     if all()[key(x, y - 1, z)] then return "busy" end
     local c
@@ -85,6 +85,7 @@ function C.pour(x, y, z, turn)
         end
         if not best then return molten and "no_bar" or "need_metal" end
     end
+    if player and tnx.tech.missing(player, bar(best)) then return "locked" end
     if (tnx.machines.extract(c.x, c.y, c.z, best.fluid, 1 / metals.BARS) or 0) <= 0 then return "need_metal" end
     all()[key(x, y - 1, z)] = { metal = best.id, item = bar(best), left = POUR + COOL, turn = turn }
     save()
@@ -104,7 +105,7 @@ tnx.on("block_used", function(e)
         show(e.x, e.y, e.z)
         tnx.inventory.give(e.player, b.item, 1)
     elseif turn_of(e.block) then
-        local result = C.pour(e.x, e.y, e.z, turn_of(e.block))
+        local result = C.pour(e.x, e.y, e.z, turn_of(e.block), e.player)
         if result ~= "pouring" then tnx.players.message(e.player, "nordic_ores.casting." .. result) end
     end
 end)

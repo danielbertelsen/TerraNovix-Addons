@@ -733,6 +733,61 @@
       "nordic_ores:washed_cobalt",
       "nordic_ores:washed_platinum",
       "nordic_ores:washed_chromium"
+    ],
+    "tnx:stone_age": [
+      "nordic_ores:ingot_mould_basin"
+    ],
+    "tnx:copper_age": [
+      "nordic_ores:lead_ingot",
+      "nordic_ores:nickel_ingot",
+      "nordic_ores:tin_ingot",
+      "nordic_ores:zinc_ingot"
+    ],
+    "tnx:iron_age": [
+      "nordic_ores:aluminium_ingot",
+      "nordic_ores:chromium_ingot",
+      "nordic_ores:crusher_controller",
+      "nordic_ores:crusher_shaft_inlet",
+      "nordic_ores:drill_controller_1",
+      "nordic_ores:drill_head_1",
+      "nordic_ores:hand_crank",
+      "nordic_ores:item_input_hatch",
+      "nordic_ores:item_output_hatch",
+      "nordic_ores:lithium_ingot",
+      "nordic_ores:machine_frame",
+      "nordic_ores:metal_faucet",
+      "nordic_ores:metal_inlet_valve",
+      "nordic_ores:metal_outlet_valve",
+      "nordic_ores:ore_detector",
+      "nordic_ores:prospectors_hammer",
+      "nordic_ores:stone_hatch",
+      "nordic_ores:washer_controller",
+      "nordic_ores:water_inlet_hatch"
+    ],
+    "tnx:gold_age": [
+      "nordic_ores:geological_scanner",
+      "nordic_ores:platinum_ingot",
+      "nordic_ores:silver_ingot"
+    ],
+    "tnx:diamond_age": [
+      "nordic_ores:cobalt_ingot",
+      "nordic_ores:titanium_ingot",
+      "nordic_ores:tungsten_ingot"
+    ],
+    "tnx:tech_age": [
+      "nordic_ores:arc_controller",
+      "nordic_ores:drill_controller_2",
+      "nordic_ores:drill_controller_3",
+      "nordic_ores:drill_head_2",
+      "nordic_ores:drill_head_3",
+      "nordic_ores:electrode_holder",
+      "nordic_ores:stainless_steel_ingot"
+    ],
+    "tnx:future_age": [
+      "nordic_ores:uranium_ingot"
+    ],
+    "tnx:future_age_key": [
+      "nordic_ores:raw_uranium"
     ]
   }
 }

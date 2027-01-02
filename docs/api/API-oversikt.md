@@ -115,6 +115,7 @@ Reglene for dette prosjektet: core leverer API-et, innholdet lages av addons. Re
 | Behov og hukommelse | [[docs/Behov-og-hukommelse\|Behov og hukommelse]] | 1.28 | `needs`, `entity_memory` | F28, F29 |
 | Livssyklus og målsett | [[docs/Livssyklus-og-atferd\|Livssyklus og atferd]] | 1.50 | `entity_life`, `entity_goals` | F28, F29 |
 | Jobbkø og mål som motoren utfører | [[docs/Jobbko\|Jobbkø]] | 1.85, 1.87 | `job_queue`, `goal_actions`, `job_dependencies`, `job_stores` | F28, F44 |
+| Tech-tree og tidsaldre | [[docs/Tech-tree\|Tech-tree]] | punkt 803 | `tech_tree` |  |
 | Ferdigheter og opplåsing, krav i oppskrifter | [[docs/Ferdigheter\|Ferdigheter]] | 1.23, 1.62 | `skills`, `recipe_unlocks`, `recipe_locks` | F32 |
 | Valuta, kontoer og handel med gjenstander | [[docs/Valuta\|Valuta]] | 1.24, 1.62 | `economy`, `trade` | F51, F52 |
 | Kontrakter og oppdrag, betingelser i verden | [[docs/Kontrakter\|Kontrakter]] | 1.25, 1.62 | `contracts`, `contract_world` | F53 |
@@ -792,6 +793,10 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 
 - `tnx.register_skill(definition)`
 - `tnx.register_unlock(definition)`
+- `tnx.register_age({ id, after | under, icon })`
+- `tnx.register_tech(item, { needs })`
+- `tnx.tech.ages([player])`
+- `tnx.tech.missing(player, item)`
 - `tnx.skills.types()`
 - `tnx.skills.unlock_types()`
 - `tnx.skills.get(ref, skill)`

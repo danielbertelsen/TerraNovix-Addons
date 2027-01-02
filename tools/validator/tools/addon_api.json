@@ -1650,6 +1650,11 @@
    "run": false,
    "signature": "register_rock(definition)"
   },
+  "register_seabed": {
+   "register": true,
+   "run": false,
+   "signature": "register_seabed(definition)"
+  },
   "on_generate": {
    "register": true,
    "run": false,
@@ -3940,7 +3945,6 @@
   "grid_members_machines",
   "grid_network_fill",
   "held_light",
-  "hud_panel",
   "io_catalog",
   "io_chests",
   "io_converters",
@@ -4009,7 +4013,8 @@
   "wind_effects",
   "wireless_bus",
   "world_markers",
-  "worldgen_landforms"
+  "worldgen_landforms",
+  "worldgen_seabed"
  ],
  "permissions": [
   "world.edit",

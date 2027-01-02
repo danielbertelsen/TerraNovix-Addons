@@ -1,5 +1,10 @@
 # Nordic Biomes: endringer
 
+## 0.19.0
+- **Mer liv på havbunnen (punkt 941):** sukkertareskog, sjøgresseng, skjellbanker, steinrev og rullesteiner, korallhager på dypet og groper med leirbunn.
+- Nye ting: sukkertare, blæretang, øyekorall, dødningehånd, sjøanemone, svamp, kråkebolle, sjøstjerne og blåskjell.
+- Krever core med `worldgen_seabed`. Gjelder land som lages etter oppdateringen.
+
 ## 0.18.0
 - **Tre nye landformer (punkt 870):** isbre med isvegg og bresjø, vulkansk land med lavamark, askekjegler og lavakratre, og canyon med terrasser og elv.
 - **Ny biom, urskog:** små skoger med svære trær, døde stammer og veltede stammer med mose. Kan slås av i Opprett verden.

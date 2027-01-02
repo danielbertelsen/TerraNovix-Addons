@@ -2,7 +2,7 @@
   "format": 1,
   "id": "nordic_survival",
   "name": "Nordic Survival",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Cold, heat, thirst, sleep and varied food: you freeze in wind, wet clothes and winter nights, get heatstroke in the desert or in fur in summer, need water, sleep badly in a cold room, and the same meal again and again fills you less. Warm clothes, a waterskin, bandages and herbs, a campfire and a stone hearth, houses that hold their heat, and smoke that fills a closed room with a campfire. A dust mask and an air meter for the air around big factories. It follows the difficulty, and each part can be turned off per world.",
   "category": "survival",
   "api": "1.282",
@@ -21,7 +21,12 @@
     "entity_memory",
     "raycast",
     "pollution_kinds",
-    "translated_args"
+    "translated_args",
+    "machine_screen",
+    "ui_machine_slots",
+    "ui_inventory_all",
+    "ui_canvas",
+    "areas"
   ],
   "runtime": "lua",
   "main": "main.lua",
@@ -32,7 +37,8 @@
     "nordic_animals",
     "nordic_biomes",
     "nordic_building_blocks",
-    "nordic_farming"
+    "nordic_farming",
+    "nordic_ruins"
   ],
   "world_options": [
     {
@@ -70,6 +76,7 @@
     "players.affect",
     "entities.edit",
     "players.items",
-    "events.cancel"
+    "events.cancel",
+    "world.edit"
   ]
 }

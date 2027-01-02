@@ -112,7 +112,7 @@ func _start() -> void:
 	var id: String = worlds.create("Survival", "1", { "mode": "survival", "difficulty": "normal", "cheats": true, "mobs_passive": false, "mobs_hostile": false,
 		"day_speed": 0.0, "spawn": "flat", "hunger": 0.0, "natural_regen": 0.0, "seasons": { "enabled": true, "days": 1 } },
 		{ "world_type": FlatWorld.FLAT_TYPE, "flat": { "layers": [{ "block": "base:stone", "count": 4 }, { "block": "base:deepstone", "count": 4 }], "biome": "base:plains" },
-			"enabled_folders": { "base": true, "nordic_survival": true, "survival_probe": true } })
+			"enabled_folders": { "base": true, "nordic_survival": true, "nordic_ruins": true, "survival_probe": true } })
 	worlds.selected = id
 	main = load("res://main.tscn").instantiate()
 	root.add_child(main)
@@ -128,6 +128,10 @@ func _start() -> void:
 	main._host.game.weather.day_count = 3
 	main._host.game._clock.set_hour(2.0)
 	main._host.game.weather.set_weather("base:clear", 100000.0)
+	if "--bare-vindu" in args:
+		await _window()
+		_done(worlds, id)
+		return
 	if "--bare-royk" in args:
 		await _smoke()
 		_done(worlds, id)
@@ -214,6 +218,30 @@ func _start() -> void:
 	await _sleep_and_heat()
 	await _smoke()
 	_done(worlds, id)
+
+
+## Vinduet (punkt 929), og bålet fra Nordic Ruins som blir til et ekte bål når det brukes.
+func _window() -> void:
+	main._host.game._clock.set_hour(13.0)
+	player.inventory.add("base:oak_log", 8)
+	var pit := Vector3i(3, Y, 0)
+	_put("nordic_ruins:fire_pit", pit)
+	_go(Vector3(pit) + Vector3(0.5, 0.1, 2.0))
+	await _wait(2.0)
+	check("pyntebålet står ikke i listene", not main.items.get_def("nordic_ruins:fire_pit").listed(true) and main.items.get_def(P + "campfire").listed(true))
+	player.block_used.emit("nordic_ruins:fire_pit", pit, "", 0)
+	var win := func() -> Array: return main.find_children("*", "", true, false).filter(func(n) -> bool: return n.get_script() == load("res://ui/addon_window.gd") and n.is_open())
+	check("pyntebålet ble et ekte bål", await _until(func() -> bool: return world.get_block(pit) == world.find_block(P + "campfire"), 5.0))
+	if not await _until(func() -> bool: return not win.call().is_empty(), 5.0):
+		player.block_used.emit(P + "campfire", pit, "", 0)
+	check("vinduet åpnes", await _until(func() -> bool: return not win.call().is_empty(), 5.0))
+	await _wait(1.0)
+	await _shot("9_vindu_kaldt")
+	_mod("probe_fuel", [pit.x, pit.y, pit.z, "base:oak_log", 4])
+	_mod("probe_fuel", [pit.x, pit.y, pit.z, "base:stick", 6])
+	_mod("probe_fuel", [pit.x, pit.y, pit.z, P + "waterskin_water", 2])
+	await _wait(12.0)
+	await _shot("10_vindu_koker")
 
 
 ## Et bål i et lukket hus ryker det fullt, en åpen dør lufter ut, og ildstedet ryker ikke.

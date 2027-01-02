@@ -1,5 +1,10 @@
 # Nordic Survival: endringer
 
+## 0.7.0 (punkt 929)
+- **Nytt vindu for bålet og ildstedet**, bygget opp som ovnen: vann og ved til venstre, en pil, kokt vann til høyre, og et bilde av ilden med gryta på når den koker.
+- **Bare ett bål:** med Nordic Ruins på blir pyntebålet i ruiner og landsbyhus til et ekte bål når du bruker det, og det står ikke lenger i byggelistene.
+- Veden og flaskene faller på bakken når bålet rives.
+
 ## 0.6.2 (punkt 809)
 - Fisken fra Nordic Boats teller som fisk i kostholdet.
 

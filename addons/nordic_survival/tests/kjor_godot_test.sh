@@ -12,8 +12,9 @@ MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"
 cp -r "$HERE/../src" "$MODS/nordic_survival"
 cp -r "$HERE/probe" "$MODS/survival_probe"
+cp -r "$HERE/../../nordic_ruins/src" "$MODS/nordic_ruins"
 RUN=("$GODOT" --headless)
-EXTRA=(${BARE_MAT:+--bare-mat} ${BARE_ROYK:+--bare-royk})
+EXTRA=(${BARE_MAT:+--bare-mat} ${BARE_ROYK:+--bare-royk} ${BARE_VINDU:+--bare-vindu})
 if [ -n "${2:-}" ]; then
   mkdir -p "$2"
   RUN=(xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --rendering-driver vulkan)

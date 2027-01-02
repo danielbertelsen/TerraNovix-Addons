@@ -172,6 +172,15 @@ static void test_drawers() {
 	bool told = false;
 	for (const ModAction &a : e.mm.take_actions()) told = told || (a.type == ModAction::Type::Message && a.key == "area.denied.use");
 	CHECK_MSG(told, "gjesten får beskjed ved tønna");
+
+	// Punkt 944: the colony guards open, not use. The guest is told so, and nothing goes in.
+	CHECK_MSG(lua(e, "for _, a in ipairs(tnx.areas.list()) do tnx.areas.update(a.id, { protect = { 'build', 'break', 'open' } }) end return 'ok'") == "ok", "vernet byttet");
+	bag[1] = { GEAR, 10 };
+	e.mm.take_actions();
+	e.mm.dispatch("block_used", at_block(barrel, 5, 10, 5));
+	told = false;
+	for (const ModAction &a : e.mm.take_actions()) told = told || (a.type == ModAction::Type::Message && a.key == "area.denied.open");
+	CHECK_MSG(told && bag[1].second == 10, "gjesten får beskjed om lov, og beholder varene");
 }
 
 static void test_big_storage() {

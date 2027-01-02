@@ -17,7 +17,7 @@ local function can_use(player, s)
     for _, p in ipairs(tnx.players.list()) do
         if p.id == player and (p.frame or 0) == 0 then
             local dx, dy, dz = p.x - s.x - 0.5, p.y - s.y - 0.5, p.z - s.z - 0.5
-            return dx * dx + dy * dy + dz * dz <= REACH2 and tnx.areas.can("player:" .. player, "use", { x = s.x, y = s.y, z = s.z }).allowed
+            return dx * dx + dy * dy + dz * dz <= REACH2 and not network.denied(player, s)
         end
     end
     return false
@@ -253,7 +253,7 @@ local ACTIONS = {
     route = function(player, s, key)
         for _, n in ipairs(s.nodes) do
             if n.x .. "," .. n.y .. "," .. n.z == key then
-                if tnx.areas.can("player:" .. player, "use", { x = n.x, y = n.y, z = n.z }).allowed then s.route = n else say(player, "protected") end
+                if not network.denied(player, n) then s.route = n else say(player, "protected") end
             end
         end
     end,

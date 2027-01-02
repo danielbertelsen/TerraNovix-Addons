@@ -19,7 +19,7 @@ local function ok(player, s)
     if not s.remote then return rules.can_use(player, s, s.block) end
     local net = nets.of(s)
     return net ~= nil and tnx.world.get_block(s.x, s.y, s.z) == M.ACCESS and rules.player_at(player, s, rules.RANGE[net.tier]) ~= nil
-        and tnx.inventory.count(player, M.TABLET) > 0 and tnx.areas.can("player:" .. player, "use", { x = s.x, y = s.y, z = s.z }).allowed
+        and tnx.inventory.count(player, M.TABLET) > 0 and not rules.denied(player, s)
 end
 
 local function heading(add, text, args) add({ type = "label", text = TEXT .. text, args = args, size = 15, color = rules.DIM }) end

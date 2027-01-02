@@ -203,6 +203,8 @@ static void test_crafting_keep() {
 	const ModValue *from = part("from");
 	CHECK(from && from->find("options")->items()[0].get_string("text").find("furnace") != std::string::npos);
 	learn(e, 6, { IRON });
+	// Punkt 944: on land that guards open, build and break (the colony), the furnace beside the bench is still fed and emptied.
+	CHECK_MSG(lua(e, "return tostring(tnx.areas.create('player:1', { from = { x = -2, y = 9, z = -2 }, to = { x = 12, y = 13, z = 2 }, protect = { 'build', 'break', 'open' } }) ~= nil)") == "true", "området");
 	e.cmd("x_insert", { "0", "10", "0", LOG, "5" }, "insert");
 	e.cmd("x_insert", { "0", "10", "0", ORE, "20" }, "insert");
 	click(e, TERMINAL, CRAFT_T, 10, 0);

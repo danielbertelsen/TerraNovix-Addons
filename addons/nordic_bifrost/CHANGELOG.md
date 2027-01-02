@@ -1,5 +1,9 @@
 # Nordic Bifrost: endringer
 
+## 0.3.1 (punkt 944)
+- Sammensetting med ovn, porter og varelem virker på koloniens land (på vegne av den som eier landet).
+- En gjest uten lov får beskjed og kan ikke åpne vinduene.
+
 ## 0.3.0 (punkt 803)
 - **Tech-treet (punkt 803):** Bifrost ligger i fremtiden. Nøkkelen er kretskort nivå 3 (med Nordic Ores også råuran), og kretskort nivå 2 uten Nordic Ores.
 

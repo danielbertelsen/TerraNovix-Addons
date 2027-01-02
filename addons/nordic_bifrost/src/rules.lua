@@ -34,9 +34,25 @@ function M.player_at(player, pos, range)
         end
     end
 end
+-- The right an area keeps from this player here, or nil. Both are asked: a colony guards `open`, not `use` (punkt 944).
+function M.denied(player, pos)
+    for _, right in ipairs({ "use", "open" }) do
+        if not tnx.areas.can("player:" .. player, right, { x = pos.x, y = pos.y, z = pos.z }).allowed then return right end
+    end
+end
+function M.tell(player, pos)
+    local right = M.denied(player, pos)
+    if right then tnx.players.message(player, "area.denied." .. right) end
+end
+-- What a machine puts into or takes out of a chest or furnace, it does for whoever owns the land it stands on: an area shuts out
+-- what has no name.
+function M.land(pos)
+    local area = tnx.areas.at({ x = pos.x, y = pos.y, z = pos.z })[1]
+    return area and area.owner
+end
 function M.can_use(player, pos, block)
     return M.base_id(tnx.world.get_block(pos.x, pos.y, pos.z)) == block and M.player_at(player, pos) ~= nil
-        and tnx.areas.can("player:" .. player, "use", { x = pos.x, y = pos.y, z = pos.z }).allowed
+        and not M.denied(player, pos)
 end
 
 local facts = {} -- item -> what items.list says
@@ -90,7 +106,7 @@ function M.window(id, def)
         if win then tnx.ui.open(player, id, win) end
     end
     function w.open(player, s)
-        if not def.ok(player, s) then return end
+        if not def.ok(player, s) then return M.tell(player, s) end
         sessions[player] = s
         w.render(player)
     end

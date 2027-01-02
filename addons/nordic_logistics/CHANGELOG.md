@@ -1,5 +1,9 @@
 # Nordic Logistics: endringer
 
+## 0.15.1 (punkt 944)
+- Autocrafting på koloniens land virker: benken mater og tømmer ovnen ved siden av, og terminalen legger over i kistene, på vegne av den som eier landet.
+- En gjest uten lov får beskjed om lov ved skuffer, tønner, terminal, benk, tank og stort lager, og kan ikke lenger ta ut av en skuff i kolonien.
+
 ## 0.15.0 (punkt 803)
 - **Tech-treet (punkt 803):** kister, tønner og skuffer kommer tidlig, belter og rør i techalderen.
 

@@ -5,11 +5,25 @@ local P = "nordic_logistics:"
 
 function M.base_id(block) return (tostring(block):gsub("_r[nesw]$", "")) end
 
+-- The right an area keeps from this player here, or nil. Both are asked: a colony guards `open`, not `use` (punkt 944).
+function M.denied(player, pos)
+    for _, right in ipairs({ "use", "open" }) do
+        if not tnx.areas.can("player:" .. player, right, { x = pos.x, y = pos.y, z = pos.z }).allowed then return right end
+    end
+end
+
 -- May this player use the block here? When an area says no, the player is told why (punkt 917).
 function M.may_use(player, pos)
-    local ok = tnx.areas.can("player:" .. player, "use", { x = pos.x, y = pos.y, z = pos.z }).allowed
-    if not ok then tnx.players.message(player, "area.denied.use") end
-    return ok
+    local right = M.denied(player, pos)
+    if right then tnx.players.message(player, "area.denied." .. right) end
+    return not right
+end
+
+-- What a machine puts into or takes out of a chest or furnace, it does for whoever owns the land it stands on: an area shuts out
+-- what has no name (punkt 944).
+function M.land(pos)
+    local area = tnx.areas.at({ x = pos.x, y = pos.y, z = pos.z })[1]
+    return area and area.owner
 end
 
 -- Nothing moves between two ticks, so what was found in this one is found only once, however many windows and jobs ask.

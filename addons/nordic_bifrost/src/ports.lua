@@ -58,7 +58,7 @@ local function import(net, port, most)
         if put_in < 1 then return end
         local got
         if from.machine then got = tnx.machines.extract(from.x, from.y, from.z, item, put_in)
-        else got = tnx.containers.extract(from.x, from.y, from.z, item, put_in, { slot = slot }).moved or 0 end
+        else got = tnx.containers.extract(from.x, from.y, from.z, item, put_in, { slot = slot, as = rules.land(port) }).moved or 0 end
         if got < put_in then nets.take(net, data and tnx.items.key(item, data) or item, put_in - got) end -- someone else was there first
         moved = moved + got
     end
@@ -107,7 +107,7 @@ local function export(net, port, most)
             local got = want > 0 and nets.take(net, item, want) or 0
             if got > 0 then
                 local put = b.machine and tnx.machines.insert(b.x, b.y, b.z, item, got)
-                    or not b.machine and tnx.containers.insert(b.x, b.y, b.z, item, got, { slot = slot }).moved or 0
+                    or not b.machine and tnx.containers.insert(b.x, b.y, b.z, item, got, { slot = slot, as = rules.land(port) }).moved or 0
                 if put < got then nets.put(net, item, got - put) end
                 moved = moved + put
             end

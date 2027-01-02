@@ -74,6 +74,21 @@ func _start() -> void:
 	check("ingen forurensingslinje der det er rent", not _hud().has(M + "pollution"))
 	await _until(func() -> bool: return false, 3.0)
 	await _shot("1_panel")
+	check("ingen romlinje ute", not _hud().has(M + "room"))
+	var server = main._host.game.containers_net.world
+	var at: Vector3 = main.player.global_position
+	var o := Vector3i(floori(at.x) - 2, floori(at.y + 0.2) - 1, floori(at.z) - 2)
+	var put := func(cell: Vector3i, id2: String) -> void:
+		server.set_block(cell, main.world.find_block(id2) if id2 != "" else 0)
+	for x in 5:
+		for z in 5:
+			for y in 5:
+				put.call(o + Vector3i(x, y, z), "base:oak_planks" if x in [0, 4] or z in [0, 4] or y in [0, 4] else "")
+	check("tett rom: godkjent", await _until(func() -> bool: return _hud().has(M + "room") and _text("room") in ["Godkjent rom", "Approved room"], 40.0))
+	await _shot("4_rom")
+	put.call(o + Vector3i(2, 2, 0), "")
+	check("hull i veggen: ikke lenger godkjent", await _until(func() -> bool: return _text("room") not in ["Godkjent rom", "Approved room"], 40.0))
+	print("       rom etter hull: ", _text("room"))
 	main.overlay.toggle_info(false) if main.hud.visible else null
 	_f3(false)
 	check("F3 viser den korte teksten", await _until(func() -> bool: return main.hud.visible and "FPS" in main.hud.text, 5.0))

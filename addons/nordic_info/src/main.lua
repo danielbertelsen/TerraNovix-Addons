@@ -1,4 +1,4 @@
--- Nordic Info (punkt 940): a small panel with position, biome, time played, weather, temperature and pollution.
+-- Nordic Info (punkt 940, 946): a small panel with position, biome, time played, weather, temperature, pollution and room.
 -- Each line is a HUD element with `panel = true`, so the game draws one frame around them.
 local M, T = "nordic_info:", "mod.nordic_info."
 
@@ -39,6 +39,20 @@ local function pollution_line(here)
   return T .. "pollution", { level = T .. "level." .. here.level }
 end
 
+-- The room the player is in, as the game's room detection sees it (the same one that keeps warmth and smoke in): approved when it
+-- is closed. Outdoors there is no line.
+local function room_line(p, climate)
+  if not tnx.settings.get("room", p.id) then return nil end
+  local room = tnx.rooms.of("player:" .. p.id)
+  if not room and climate and climate.sheltered then -- under a roof: a room built before the addon was turned on is found this way
+    tnx.rooms.rescan(p.x, p.y + 0.5, p.z)
+    room = tnx.rooms.of("player:" .. p.id)
+    if not room then return T .. "room.none" end
+  end
+  if not room then return nil end
+  return T .. (room.sealed and "room.ok" or "room.open")
+end
+
 local function update(p, climate, dirt, seconds)
   line(p, "position", 1, T .. "position", { x = math.floor(p.x), y = math.floor(p.y), z = math.floor(p.z) })
   line(p, "biome", 2, climate and climate.biome ~= "" and T .. "biome" or nil, climate and { b = "biome." .. climate.biome:gsub(":", ".") })
@@ -47,9 +61,13 @@ local function update(p, climate, dirt, seconds)
   line(p, "weather", 4, text, args)
   line(p, "temperature", 5, climate and T .. "temperature" or nil, climate and { t = round(climate.temperature) })
   line(p, "pollution", 6, pollution_line(dirt))
+  line(p, "room", 7, room_line(p, climate))
 end
 
-tnx.on("world_started", function() tnx.timers.every(1, M .. "round") end)
+tnx.on("world_started", function()
+  tnx.rooms.enable({ detect = "building" })
+  tnx.timers.every(1, M .. "round")
+end)
 tnx.on("timer", function(e)
   if e.name ~= M .. "round" then return end
   local players = tnx.players.list()

@@ -21,6 +21,10 @@
     "setting.corner.label": "Where the panel is",
     "setting.corner.option.top_left": "Top left",
     "setting.corner.option.left": "Middle left",
-    "setting.corner.option.top_right": "Top right"
+    "setting.corner.option.top_right": "Top right",
+    "mod.nordic_info.room.ok": "Approved room",
+    "mod.nordic_info.room.open": "The room is open",
+    "mod.nordic_info.room.none": "Not an approved room",
+    "setting.room.label": "Show room"
   }
 }

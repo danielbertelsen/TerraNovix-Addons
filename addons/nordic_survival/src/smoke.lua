@@ -10,8 +10,9 @@ local TEXT = "mod.nordic_survival."
 local THICK = 1 -- kPa røyk før det merkes: et bål i et rom med åpen dør blir liggende på rundt 0,5
 local WORST = 3 -- kPa der det går fortest
 local LOW = 50 -- under dette hoster du og går saktere
-local MINUTES = { easy = 4, normal = 2, hard = 1 } -- fra frisk til 0 i tykk røyk
+local MINUTES = { easy = 8, normal = 4, hard = 2.5 } -- fra frisk til 0 i tykk røyk
 local RECOVER = 5 -- per sekund i frisk luft
+local HEAT_CAPACITY = 0.7 -- det vi ber core om under (kJ/K per blokk luft)
 
 tnx.register_fluid({ id = SMOKE, phase = "gas", density = 1.3, color = "#8a8580" })
 tnx.register_need({ id = AIR, decay = 0, low = LOW, name_key = TEXT .. "air" })
@@ -20,6 +21,8 @@ tnx.register_status_effect({ id = COUGH, duration = 3, stacking = "replace", mod
 
 local on = false
 local shown, warned = {}, {}
+local rooms = {} -- rom en spiller har vært i: der siver røyken ut
+local clock = 0
 
 local function hide(id)
   if not shown[id] then return end
@@ -32,6 +35,7 @@ body.steps[#body.steps + 1] = function(p, alive)
   local id = p.id
   if not on or not alive then return hide(id) end
   local a = tnx.atmosphere.of(ref(id))
+  if a and a.room then rooms[a.room] = true end
   local smoke = a and a.partial and a.partial[SMOKE] or 0
   local before = tnx.needs.get(ref(id), AIR) or 100
   local thick = smoke >= THICK
@@ -54,11 +58,30 @@ body.steps[#body.steps + 1] = function(p, alive)
   body.hurt(id, air, CHOKED)
 end
 
+tnx.on("tick", function(e)
+  if not on then return end
+  clock = clock + e.dt
+  if clock < 1 then return end
+  clock = clock - 1
+  for room in pairs(rooms) do
+    local a = tnx.atmosphere.get(room)
+    local smoke = a and a.amounts and a.amounts[SMOKE] or 0
+    if not a then
+      rooms[room] = nil
+    elseif smoke > 0 then
+      -- Røyken går alltid ut fortere enn varmen (punkt 959). Lufta tar alt med seg `exchange` av røyken gjennom dører og hull;
+      -- her siver det i tillegg ut like stor andel som varmen taper, gjennom åpningene (1,2 kJ per m3) og veggene.
+      local share = (1.2 * a.exchange + a.loss) / (HEAT_CAPACITY * a.volume)
+      tnx.atmosphere.take(room, SMOKE, smoke * math.min(1, share))
+    end
+  end
+end)
+
 local function start()
   on = tnx.settings.get("smoke")
   if not on then return end
   tnx.rooms.enable({ detect = "building" })
-  tnx.atmosphere.enable({ heat_capacity = 0.7 }) -- samme som kulda ber om
+  tnx.atmosphere.enable({ heat_capacity = HEAT_CAPACITY }) -- samme som kulda ber om
 end
 
 tnx.on("world_started", start)

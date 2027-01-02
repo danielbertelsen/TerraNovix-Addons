@@ -16,7 +16,7 @@ With **Nordic Power** on you can make an **electric heater** (4 iron ingots and 
 
 ## Smoke
 
-The campfire smokes. In a closed room the smoke builds up, and after a minute or two you start to lose your breath: you cough, walk slower and in the end take damage.
+The campfire smokes. In a closed room the smoke builds up, and after a few minutes you start to lose your breath: you cough, walk slower and in the end take damage.
 
 - Open the door or make a hole in the roof. The smoke goes out, and so does some heat.
 - Switch to a stone hearth. It leads the smoke out, so the room can stay closed.

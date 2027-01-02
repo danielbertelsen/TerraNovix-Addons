@@ -260,8 +260,8 @@ int main(int argc, char **argv) {
 	g.seconds(32);
 	CHECK_MSG(g.cmd("fire").find("fire idle kokt 1") != std::string::npos, g.cmd("fire")); // the sticks boiled the water, and did not just burn
 
-	std::printf("tørst: 40, 20 og 13 minutter, skade på 0, og flaska\n");
-	const double MIN[] = { 40, 20, 40.0 / 3 };
+	std::printf("tørst: 80, 40 og 25 minutter, skade på 0, og flaska\n");
+	const double MIN[] = { 80, 40, 25 };
 	for (int i = 0; i < 3; i++) {
 		g.rules(LEVELS[i].name, false, true);
 		g.cmd("need", { "thirst", "100" });
@@ -272,7 +272,7 @@ int main(int argc, char **argv) {
 	g.cmd("need", { "thirst", "0" });
 	g.health = 20;
 	g.seconds(100);
-	CHECK_MSG(g.health == 1 && g.bars.count("nordic_survival:thirst"), std::to_string(g.health));
+	CHECK_MSG(g.health == 0 && g.bars.count("nordic_survival:thirst"), std::to_string(g.health)); // normal: tørsten kan drepe
 	g.bag = { { "nordic_survival:waterskin_boiled", 1 } };
 	g.use("nordic_survival:waterskin_boiled");
 	CHECK_MSG(about(g.need("thirst"), 60, 0.1) && g.bag["nordic_survival:waterskin"] == 1 && g.bag["nordic_survival:waterskin_boiled"] == 0, g.cmd("need", { "thirst" }));
@@ -301,7 +301,7 @@ int main(int argc, char **argv) {
 	g.seconds(60);
 	CHECK_MSG(g.healed == 0, std::to_string(g.healed));
 	CHECK(g.eat("base:apple") == 10 && g.eat("base:cooked_meat") == 10);
-	CHECK_MSG(about(g.need("thirst"), 50 - 5 + 8, 0.3), g.cmd("need", { "thirst" })); // the apple is juicy
+	CHECK_MSG(about(g.need("thirst"), 50 - 2.5 + 8, 0.3), g.cmd("need", { "thirst" })); // the apple is juicy
 	g.seconds(60);
 	CHECK_MSG(g.healed == 3, std::to_string(g.healed));
 	g.rules("easy", false, true);
@@ -318,7 +318,7 @@ int main(int argc, char **argv) {
 		g.seconds(l.half);
 		CHECK_MSG(about(g.need("cool"), 50, 1.5), std::string(l.name) + " " + g.cmd("need", { "cool" }));
 	}
-	CHECK_MSG(about(g.need("thirst"), 100 - 2 * 100 * 90 / 800.0, 1), g.cmd("need", { "thirst" }));
+	CHECK_MSG(about(g.need("thirst"), 100 - 2 * 100 * 90 / 1500.0, 1), g.cmd("need", { "thirst" }));
 	CHECK(g.bars.count("nordic_survival:heat"));
 	g.rules("normal", false, true);
 	g.health = 20;
@@ -388,7 +388,7 @@ int main(int argc, char **argv) {
 	const double bare = 100 - lungs();
 	g.equipment = { "mask" };
 	g.seconds(30);
-	CHECK_MSG(bare > 3 && 100 - lungs() - bare < bare * 0.2, std::to_string(bare) + " " + std::to_string(lungs()));
+	CHECK_MSG(bare > 1.5 && 100 - lungs() - bare < bare * 0.2, std::to_string(bare) + " " + std::to_string(lungs()));
 	g.equipment.clear();
 	g.cmd("foul", { "tnx:sour_gas", "3000" });
 	g.seconds(300);

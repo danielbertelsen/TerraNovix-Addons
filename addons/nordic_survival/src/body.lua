@@ -1,7 +1,8 @@
 -- Det kulde og tørst deler: hvem som kan fryse og tørste, tallene per vanskelighetsgrad, skaden på 0, og ett steg i sekundet per spiller.
 local M = { hot = {}, steps = {} } -- hot: spiller -> sant når det er for varmt (heat.lua), da tørster du dobbelt så fort. steps: funksjoner (spiller, lever): lever er usant i kreativ og når spilleren er død
--- Helsa der skaden stopper: samme gulv som for sult.
+-- Helsa der skaden stopper: samme gulv som for sult. Tørst og røyk kan drepe på normal også (punkt 957).
 local FLOOR = { easy = 10, normal = 1, hard = 0 }
+local LETHAL = { ["nordic_survival:dehydration"] = true, ["nordic_survival:smoke_death"] = true }
 local HURT_EVERY = 4 -- sekunder mellom hver skade, som sult
 local clock = 0
 local empty = {} -- "spiller årsak" -> sekunder på 0
@@ -32,7 +33,9 @@ function M.hurt(id, value, cause)
   if empty[key] < HURT_EVERY then return end
   empty[key] = 0
   local health = tnx.entities.get(M.ref(id)).health
-  if health and health > FLOOR[M.level()] then tnx.players.damage(id, 1, cause) end
+  local floor = FLOOR[M.level()]
+  if LETHAL[cause] and floor < 10 then floor = 0 end
+  if health and health > floor then tnx.players.damage(id, 1, cause) end
 end
 
 tnx.on("tick", function(e)

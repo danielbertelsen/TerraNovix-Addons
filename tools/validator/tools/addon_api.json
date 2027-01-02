@@ -2,7 +2,7 @@
  "_kommentar": "Generert av tools/api_extract.py. Ikke rediger for hånd.",
  "api": {
   "major": 1,
-  "minor": 292
+  "minor": 295
  },
  "functions": {
   "register_animation": {
@@ -2405,6 +2405,11 @@
    "run": true,
    "signature": "memory.list(ref)"
   },
+  "notify": {
+   "register": false,
+   "run": true,
+   "signature": "notify(player, definition)"
+  },
   "transport.order": {
    "register": false,
    "run": true,
@@ -3940,11 +3945,13 @@
   "nav_request",
   "night_vision",
   "node_sound",
+  "notify",
   "npc_build_options",
   "npc_doors",
   "npc_pace",
   "npc_yaw",
   "offhand",
+  "offhand_items",
   "player_effect_modifiers",
   "pollution",
   "pollution_kinds",
@@ -3978,6 +3985,7 @@
   "weather_warning",
   "wind_effects",
   "wireless_bus",
+  "world_markers",
   "worldgen_landforms"
  ],
  "permissions": [

@@ -1,5 +1,8 @@
 # Nordic Maps: endringer
 
+## 0.3.0 (punkt 934–936, krever core med `world_markers`)
+- **Merkene dine vises ute i verden**, med navn og avstand. Slå det av per merke med «Vis ute i verden», eller alle med laget «Merker».
+
 ## 0.2.0
 - **«Vis alt landet»** er flyttet fra kartet til innstillingene til addonen, én per spiller, og krever ikke juks lenger. Gjelder fra neste gang du går inn i en verden.
 - Minikartet viser også alt landet når den er på.

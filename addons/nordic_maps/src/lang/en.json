@@ -9,6 +9,7 @@
     "mod.nordic_maps.mark_me": "Mark where I am",
     "mod.nordic_maps.find_me": "Find me",
     "mod.nordic_maps.name": "Name",
+    "mod.nordic_maps.world": "Show out in the world",
     "mod.nordic_maps.color": "Colour",
     "mod.nordic_maps.remove": "Delete waypoint",
     "mod.nordic_maps.spot": "Chosen place: x {x}, z {z}",

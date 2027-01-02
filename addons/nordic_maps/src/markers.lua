@@ -129,7 +129,7 @@ function K.curves(player)
 end
 
 function K.add(player, x, y, z, frame, label, color)
-  return tnx.map.add_marker("player:" .. player, { pos = { x = x, y = y, z = z, frame = frame }, layer = M .. "waypoints", label = label, color = color })
+  return tnx.map.add_marker("player:" .. player, { pos = { x = x, y = y, z = z, frame = frame }, layer = M .. "waypoints", label = label, color = color, world = true })
 end
 
 return K

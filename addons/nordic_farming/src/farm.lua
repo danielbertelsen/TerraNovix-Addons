@@ -7,6 +7,7 @@ local P = "nordic_farming:"
 local HARVESTER, SPRINKLER, COMPOST, HIVE = P .. "harvester", P .. "sprinkler", P .. "compost", P .. "beehive"
 local REACH = 4
 local BOOST = 480 -- snittsekunder til vanningsanlegget gir en plante ett trinn ekstra
+local LAMP_BOOST = 120 -- det samme for vekstlampa: den koster strøm, så den skal merkes (punkt 942)
 
 -- blokk -> neste trinn, og moden blokk -> det den gir
 local NEXT, RIPE = {}, {}
@@ -81,8 +82,8 @@ local function fed(p, watts)
 end
 
 -- Gir umodne planter rundt `p` en sjanse til ett trinn til.
-local function boost(p, dt)
-  local chance, own = 1 - math.exp(-dt / BOOST), area_of(p)
+local function boost(p, dt, seconds)
+  local chance, own = 1 - math.exp(-dt / seconds), area_of(p)
   for _, q in ipairs(around(p, REACH, 1, YOUNG)) do
     if math.random() < chance and area_of(q) == own then tnx.world.set_block(q.x, q.y, q.z, NEXT[q.block]) end
   end
@@ -91,7 +92,7 @@ end
 local function water(p, dt)
   if sky.winter() or not wet(p) then return end
   if POWERED and not fed(p, SPRINKLER_W) then return end
-  boost(p, dt)
+  boost(p, dt, BOOST)
 end
 
 if POWERED then
@@ -113,7 +114,7 @@ end
 -- `dt` er tiden siden sist; lampa bytter utseende når strømmen kommer eller går.
 local function lamp(e)
   local on = fed(e, LAMP_W)
-  if on then boost(e, e.dt) end
+  if on then boost(e, e.dt, LAMP_BOOST) end
   local want = on and LAMP_ON or LAMP
   if want ~= e.block and tnx.grid.info(e.x, e.y, e.z) then tnx.grid.set_variant(e.x, e.y, e.z, want) end
 end

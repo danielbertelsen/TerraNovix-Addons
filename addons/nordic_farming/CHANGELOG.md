@@ -1,5 +1,9 @@
 # Nordic Farming: endringer
 
+## 0.12.1 (punkt 942)
+- Redskapet «Hakke» heter nå grev (bronsegrev), så det ikke forveksles med hakka.
+- Vekstlampa virker fire ganger så sterkt som før.
+
 ## 0.12.0 (punkt 803)
 - **Tech-treet (punkt 803):** enkle redskaper og kjøkken ligger i steinalderen, jernredskap og maskiner i jernalderen.
 

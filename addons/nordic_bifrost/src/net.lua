@@ -100,7 +100,7 @@ end
 function M.put(net, item, n, data)
     local done = 0
     while net.on and done < n do
-        local r = tnx.containers.insert(net.x, net.y, net.z, item, math.min(9999, n - done), { data = data })
+        local r = tnx.containers.insert(net.x, net.y, net.z, item, math.min(9999, n - done), { data = data, as = rules.land(net) })
         if not r.ok or r.moved < 1 then break end
         done = done + r.moved
     end

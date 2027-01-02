@@ -17,6 +17,7 @@ for f in structures.lua plans.lua; do cmp -s "$PACK/$f" "$HERE/../src/$f" || { e
 GODOT="${GODOT:-/tmp/gd/Godot_v4.5-stable_linux.x86_64}"
 export HOME=$(mktemp -d)
 export XDG_DATA_HOME="$HOME/data" XDG_DOCUMENTS_DIR="$HOME/Documents"
+export APPDATA="$XDG_DATA_HOME" # Windows bryr seg ikke om XDG: uten denne brukes mappa med dine egne addons og verdener
 NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS" "$XDG_DOCUMENTS_DIR"

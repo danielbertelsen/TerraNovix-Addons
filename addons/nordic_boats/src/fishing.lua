@@ -80,7 +80,7 @@ local function rod_tip(p)
   local rx, rz = 0, 0
   if flat > 0.001 then rx, rz = -l.z / flat, l.x / flat end
   local ux, uy, uz = -rz * l.y, rz * l.x - rx * l.z, rx * l.y -- opp sett fra spilleren
-  local f, r, d = 0.7, 0.42, 0.28
+  local f, r, d = 0.7, 0.56, 0.31 -- der stangtuppen tegnes i førsteperson (målt på bilde, punkt 942)
   return { x = p.eye.x + l.x * f + rx * r - ux * d, y = p.eye.y + l.y * f - uy * d, z = p.eye.z + l.z * f + rz * r - uz * d }
 end
 

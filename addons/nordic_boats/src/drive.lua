@@ -15,6 +15,8 @@ local BRAKE_SAIL, POLE = 0.5, -0.45      -- blokker/s² uten motor: bremse med b
 local SCULL = 0.3                      -- så mye av svingen en seilbåt har når den ligger stille (den vrikker med roret)
 local HOLD = 0.25                      -- så fort dreiningen følger roret per steg
 local KNOTS = 1.94
+local ROWER = "rower"                 -- tnx.data: setet til den som styrer, per spiller
+local back = {}                        -- spiller som kom tilbake -> sekunder igjen å prøve å sette hen ved årene
 local driven = {}                      -- båt -> { player, tag, notch, way, engines, boxes, told }
 D.driven = driven
 
@@ -162,7 +164,27 @@ local function step(id, t)
   end
 end
 
-tnx.on("tick", function()
+-- Den som logget ut ved årene eller roret, settes der igjen når hen kommer tilbake (punkt 945). `id` er den samme hver gang.
+tnx.on("player_joined", function(e)
+  if tnx.data.get(ROWER .. e.id) then back[e.id] = 30 end
+end)
+local function seat_again(player, dt)
+  local r = tnx.data.get(ROWER .. player)
+  local here = false
+  for _, p in ipairs(tnx.players.list()) do here = here or p.id == player end
+  back[player] = back[player] - dt
+  if here and r then
+    local g, kind = S.get(r.boat)
+    if g and not driven[r.boat] and not S.moored(r.boat) and tnx.world.get_block({ x = r.x, y = r.y, z = r.z, frame = r.boat }) == r.block then
+      S.sit({ player = player, x = r.x, y = r.y, z = r.z, block = r.block }, g, kind)
+      back[player] = nil
+    end
+  end
+  if back[player] and back[player] <= 0 then back[player] = nil end
+end
+
+tnx.on("tick", function(e)
+  for player in pairs(back) do seat_again(player, e.dt) end
   for id, t in pairs(driven) do step(id, t) end
 end)
 
@@ -189,6 +211,7 @@ function S.sit(e, g, kind)
     if motor then D.engines(g.id, t) end
     if t.rig and t.hoisted then t.notch = NOTCHES end
     driven[g.id] = t
+    tnx.data.set(ROWER .. e.player, { boat = g.id, x = e.x, y = e.y, z = e.z, block = e.block }) -- logger hen ut, får hen plassen igjen
   end
   return true
 end
@@ -213,9 +236,12 @@ tnx.on("seat_left", function(e)
       driven[id] = nil
       E.stop(id)
       if t.computer and S.get(id) then S.track(id, t, S.get(id), true) end
-      tnx.hud.remove(t.player, "speed")
-      tnx.hud.remove(t.player, "state")
-      tnx.hud.remove(t.player, "wind")
+      if e.reason ~= "gone" then -- den som har logget ut, har ingen skjerm, og får plassen igjen når hen kommer tilbake
+        tnx.data.remove(ROWER .. t.player)
+        tnx.hud.remove(t.player, "speed")
+        tnx.hud.remove(t.player, "state")
+        tnx.hud.remove(t.player, "wind")
+      end
       -- Den som reiser seg, havner oppå setet; sett hen ned på dørken i stedet.
       local g, kind = S.get(id)
       if g and t.hoisted then hoist(id, t, false, g) end -- ingen passer seilet

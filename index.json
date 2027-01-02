@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T15:05:51Z",
+  "generated": "2027-01-02T16:40:35Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -55,7 +55,7 @@
     {
       "id": "nordic_bifrost",
       "name": "Nordic Bifrost",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Storage and autocrafting in digital form. Build a data hall in the size you want, fill disk racks with disks and compute racks with processors, and everything you own is in one window: search, take, put in, or click a thing and choose how many to make. Nothing is seen flying about, so it is quick and easy on the frame rate, but it needs a lot of electricity, and the two highest tiers need 22 kV. Importers and exporters join it to chests, furnaces and machines, a pipe dock joins it to the pipes of Nordic Logistics, townsfolk fetch from the goods hatch as from any chest, and a tablet opens it from afar.",
       "api": "1.286",
       "requires": [
@@ -84,17 +84,18 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 198283,
-      "url": "releases/nordic_bifrost/nordic_bifrost-0.3.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_bifrost-0.3.0/nordic_bifrost-0.3.0.zip",
-      "sha256": "390ee99e526c015441ebea75d0bb46d5af398f5309ea0420e1b33b8e3bc5da72",
+      "size": 198557,
+      "url": "releases/nordic_bifrost/nordic_bifrost-0.3.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_bifrost-0.3.1/nordic_bifrost-0.3.1.zip",
+      "sha256": "80e161992eb8ec24ed18154e4422c2d82967e8df62980c4258f4bb775371ebd7",
       "validated_api": "1.299",
       "versions": [
         "0.1.0",
         "0.2.0",
         "0.2.1",
         "0.2.2",
-        "0.3.0"
+        "0.3.0",
+        "0.3.1"
       ]
     },
     {
@@ -205,7 +206,7 @@
     {
       "id": "nordic_boats",
       "name": "Nordic Boats",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "description": "Boats that really float: build your own hull block by block and launch it, or take a rowboat, a sailboat, a motorboat, a cutter with a wheelhouse, and a cargo barge to tow. Build on them, moor them and light their lanterns. Load and unload them at the quay, and let them sail between harbours on their own. They lie deeper with load, take in water through holes, and can sink. A fishing rod catches six kinds of fish, from the shore or from a boat.",
       "api": "1.266",
       "requires": [
@@ -256,10 +257,10 @@
         "players.move",
         "chunks.hold"
       ],
-      "size": 342680,
-      "url": "releases/nordic_boats/nordic_boats-0.10.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.10.0/nordic_boats-0.10.0.zip",
-      "sha256": "206c62ee7574a052fe703e49e94eebcc9453a137577b32a5dcf474ccd015150b",
+      "size": 343168,
+      "url": "releases/nordic_boats/nordic_boats-0.10.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_boats-0.10.1/nordic_boats-0.10.1.zip",
+      "sha256": "9a50c1823d3841e27ea47317499895c0ffeb8d48fd705a87afe01875c893e505",
       "validated_api": "1.299",
       "versions": [
         "0.1.0",
@@ -283,7 +284,8 @@
         "0.7.1",
         "0.8.0",
         "0.9.0",
-        "0.10.0"
+        "0.10.0",
+        "0.10.1"
       ],
       "older": [
         {
@@ -682,7 +684,7 @@
     {
       "id": "nordic_farming",
       "name": "Nordic Farming",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "description": "Farming, kitchen and dyes: 13 crops (potato, carrot, turnip, onion, cabbage, peas, barley, rye, oats, flax and the dye plants woad, madder and weld) that grow in stages on farmland, a hoe for every tool material, a quern, a kitchen hearth and a smokehouse with their own windows, beehives with honey, beeswax and mead, a drying rack, meals with a lasting effect, breads, cakes, porridge, soups, stews, compost, a loom for linen, a harvester and a sprinkler, and 16 dyes made from the plants.",
       "api": "1.280",
       "requires": [
@@ -722,10 +724,10 @@
         "players.affect",
         "events.cancel"
       ],
-      "size": 992627,
-      "url": "releases/nordic_farming/nordic_farming-0.12.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.12.0/nordic_farming-0.12.0.zip",
-      "sha256": "5ea3fcc098d3f3d61ca7ef34aa45b6ca4d1a3db4192993aa200be45c1e6c21e2",
+      "size": 992693,
+      "url": "releases/nordic_farming/nordic_farming-0.12.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_farming-0.12.1/nordic_farming-0.12.1.zip",
+      "sha256": "a6eb5cc00a45532cd7de972e8baafdde30596c26cfe7ecadbc0ea2739a9b33d9",
       "validated_api": "1.299",
       "versions": [
         "0.1.0",
@@ -754,7 +756,8 @@
         "0.9.1",
         "0.10.0",
         "0.11.0",
-        "0.12.0"
+        "0.12.0",
+        "0.12.1"
       ],
       "older": [
         {
@@ -931,7 +934,7 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.15.0",
+      "version": "0.15.1",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.284",
       "requires": [
@@ -974,10 +977,10 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 561907,
-      "url": "releases/nordic_logistics/nordic_logistics-0.15.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.15.0/nordic_logistics-0.15.0.zip",
-      "sha256": "307382635d6ea78697a0c9ed48d519b2af34d1c490a6f33ab2e9762c1cd0767c",
+      "size": 562045,
+      "url": "releases/nordic_logistics/nordic_logistics-0.15.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.15.1/nordic_logistics-0.15.1.zip",
+      "sha256": "3b62cb61393fd0b6c12448eed343dd44a6b337e11a4ba57cc3bfa9121627fa05",
       "validated_api": "1.299",
       "versions": [
         "0.3.0",
@@ -1000,7 +1003,8 @@
         "0.13.3",
         "0.13.4",
         "0.14.0",
-        "0.15.0"
+        "0.15.0",
+        "0.15.1"
       ],
       "older": [
         {
@@ -1450,7 +1454,7 @@
     {
       "id": "nordic_rails",
       "name": "Nordic Rails",
-      "version": "0.18.0",
+      "version": "0.18.1",
       "description": "Rails for minecarts and trains, with real curves, slopes and switches. Narrow rails: minecarts you drive or let roll, with a chest, hooked together, and powered, brake and detector rails that work with signals. Wide tracks: trains you build yourself on ready-made wagon frames, with signals, stations, cargo ramps, trains without a driver, and a tunnel borer.",
       "api": "1.280",
       "requires": [
@@ -1501,10 +1505,10 @@
         "events.cancel",
         "chunks.hold"
       ],
-      "size": 468576,
-      "url": "releases/nordic_rails/nordic_rails-0.18.0.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.18.0/nordic_rails-0.18.0.zip",
-      "sha256": "ac8d605d6f639888c3c6f0fa35a3105a98e0a4f2b7315f3fc6c7e6c2c1f8bd96",
+      "size": 468612,
+      "url": "releases/nordic_rails/nordic_rails-0.18.1.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_rails-0.18.1/nordic_rails-0.18.1.zip",
+      "sha256": "27d0ba5603cd3d0131b9a1de7a107b3b3a352bbcc39cafe29f67b922bf6ccfde",
       "validated_api": "1.299",
       "versions": [
         "0.14.0",
@@ -1513,7 +1517,8 @@
         "0.16.0",
         "0.17.0",
         "0.17.1",
-        "0.18.0"
+        "0.18.0",
+        "0.18.1"
       ]
     },
     {

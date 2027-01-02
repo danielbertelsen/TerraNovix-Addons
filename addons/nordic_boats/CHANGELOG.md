@@ -1,5 +1,9 @@
 # Nordic Boats
 
+## 0.10.1 (punkt 945 og 942)
+- Logger den som ror eller styrer ut, kommer hen tilbake i setet. Serveren feiler ikke lenger med «no player with id».
+- Fiskesnøret starter i stangtuppen, og «Du kaster snella» er skrevet om.
+
 ## 0.10.0 (punkt 803)
 - **Tech-treet (punkt 803):** enkle båter ligger i steinalderen, resten i jernalderen og senere etter hva de lages av.
 

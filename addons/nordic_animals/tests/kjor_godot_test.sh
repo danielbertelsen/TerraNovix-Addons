@@ -8,6 +8,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 GODOT="${GODOT:-/tmp/gd/Godot_v4.5-stable_linux.x86_64}"
 export HOME=$(mktemp -d)
 export XDG_DATA_HOME="$HOME/data"
+export APPDATA="$XDG_DATA_HOME" # Windows bryr seg ikke om XDG: uten denne brukes mappa med dine egne addons og verdener
 NAME=$(sed -n 's/^config\/name="\(.*\)"/\1/p' "$CORE/game/project.godot")
 MODS="$XDG_DATA_HOME/godot/app_userdata/$NAME/mods"
 mkdir -p "$MODS"

@@ -185,8 +185,101 @@ tnx.on("job_done", function(e) -- a length counts when it is dug, so one that fa
   end
 end)
 
--- The courier empties the chests of the working huts into the warehouse, and serves the machines other addons have told us of
--- (the register nordic_colonies:workplace): what they take in is carried to them from the chests, what they make is carried back.
+-- The courier empties the chests of the working huts into the warehouse, and serves the machines of the register
+-- nordic_colonies:workplace: what they take in is carried to them from the chests, what they make is carried back.
+local STOCK = 8 -- a buffer with this many or more is not filled up
+
+local function empty_huts(c, b, store)
+  for _, key in ipairs(c.chests) do
+    local x, y, z = xyz(key)
+    local home = buildings.at(c, x, y, z)
+    local got = home and home ~= b and W.TRADES[home.kind] and home.kind ~= "warehouse" and tnx.containers.list(x, y, z)
+    for item, n in pairs(got and got.items or {}) do
+      post(c, b, { board = W.BOARDS.courier, carry = item, amount = math.min(n, 64), from = { x = x, y = y, z = z }, to = store })
+      return true
+    end
+  end
+end
+
+-- The wares a machine of this kind on the land takes in (`after`: they go there first).
+local function taken_first(c, block)
+  for _, key in ipairs(block and c.machines or {}) do
+    local x, y, z = xyz(key)
+    if tnx.world.get_block(x, y, z) == block then
+      local info = tnx.machines.info(x, y, z)
+      return info and info.buffers
+    end
+  end
+end
+
+-- The buffers of a machine with this role ("input" or "output"), or the ones its entry names; sorted.
+local function wares(info, named, role)
+  if type(named) == "string" then return { named } end
+  if named then return named end
+  local out = {}
+  for id, buf in pairs(info.buffers or {}) do
+    if buf.role == role and not id:find("^metal:") then out[#out + 1] = id end
+  end
+  table.sort(out)
+  return out
+end
+
+local function take(c, b, w, info, at, store)
+  for _, item in ipairs(wares(info, w.output, "output")) do
+    local buf = info.buffers[item]
+    if buf and buf.amount >= 1 then
+      post(c, b, { board = W.BOARDS.courier, carry = item, amount = math.min(math.floor(buf.amount), 64), from = at, to = store, expires = 120 })
+      return true
+    end
+  end
+end
+
+-- Ingots and logs are left in the chests unless the entry names them: a smelter would melt the ingots again, and burn
+-- the timber of the builder.
+local function feed(c, b, w, info, at, have)
+  local first = taken_first(c, w.after)
+  for _, item in ipairs(wares(info, w.input, "input")) do
+    local buf, from = info.buffers[item], have[item]
+    if buf and from and buf.amount < STOCK and not (first and first[item] and first[item].role == "input")
+      and (w.input or not (item:find("_ingot$") or tnx.world.has_tag(item, "#base:logs"))) then
+      local room = buf.capacity - buf.amount
+      local group = buf.group and info.groups and info.groups[buf.group]
+      if group then room = math.min(room, group.capacity - group.amount) end
+      if room >= 1 then
+        post(c, b, { board = W.BOARDS.courier, carry = item, amount = math.min(math.floor(room), 16), from = from, to = at, expires = 120 })
+        return true
+      end
+    end
+  end
+end
+
+-- One job at one machine, each machine in turn, taking out and filling up by turns.
+local function serve(c, b, store)
+  local have
+  for _ = 1, #c.machines do
+    b.served = (b.served or 0) + 1
+    local x, y, z = xyz(c.machines[b.served % #c.machines + 1])
+    local w = W.workplace(tnx.world.get_block(x, y, z))
+    local info = w and tnx.machines.info(x, y, z)
+    if info and info.formed ~= false then
+      if not have then -- item -> a chest that holds it
+        have = {}
+        for _, key in ipairs(c.chests) do
+          local cx, cy, cz = xyz(key)
+          local got = tnx.containers.list(cx, cy, cz)
+          for item in pairs(got and got.items or {}) do have[item] = have[item] or { x = cx, y = cy, z = cz } end
+        end
+      end
+      local at = { x = x, y = y, z = z }
+      if math.floor(b.served / #c.machines) % 2 == 0 then
+        if take(c, b, w, info, at, store) or feed(c, b, w, info, at, have) then return true end
+      elseif feed(c, b, w, info, at, have) or take(c, b, w, info, at, store) then
+        return true
+      end
+    end
+  end
+end
+
 local function courier(c, b)
   if open(b) > 0 then return end
   local store
@@ -195,33 +288,9 @@ local function courier(c, b)
     if buildings.at(c, x, y, z) == b then store = store or { x = x, y = y, z = z } end
   end
   if not store then return end
-  for _, key in ipairs(c.chests) do
-    local x, y, z = xyz(key)
-    local home = buildings.at(c, x, y, z)
-    local got = home and home ~= b and W.TRADES[home.kind] and home.kind ~= "warehouse" and tnx.containers.list(x, y, z)
-    for item, n in pairs(got and got.items or {}) do
-      return post(c, b, { board = W.BOARDS.courier, carry = item, amount = math.min(n, 64), from = { x = x, y = y, z = z }, to = store })
-    end
-  end
-  -- one machine and one ware at a time, in turn; a job that cannot be done (nothing made yet, the machine is full) runs out by itself
-  b.turn = (b.turn or 0) + 1
-  local key = c.machines[b.turn % math.max(#c.machines, 1) + 1]
-  local w = key and W.workplace(tnx.world.get_block(xyz(key)))
-  if not w then return end
-  local x, y, z = xyz(key)
-  local outs = type(w.output) == "table" and w.output or { w.output }
-  local round = math.floor(b.turn / #c.machines)
-  if round % 2 == 0 and #outs > 0 then
-    return post(c, b, { board = W.BOARDS.courier, carry = outs[round / 2 % #outs + 1], amount = 64, from = { x = x, y = y, z = z }, to = store, expires = 120 })
-  end
-  local ins = w.input or {}
-  local item = ins[(round - 1) / 2 % math.max(#ins, 1) + 1]
-  for _, ck in ipairs(item and c.chests or {}) do
-    local cx, cy, cz = xyz(ck)
-    if (tnx.containers.count(cx, cy, cz, item).count or 0) > 0 then
-      return post(c, b, { board = W.BOARDS.courier, carry = item, amount = 16, from = { x = cx, y = cy, z = cz }, to = { x = x, y = y, z = z }, expires = 120 })
-    end
-  end
+  b.turn = (b.turn or 0) + 1 -- every other time the machines come first, so full huts do not keep them waiting
+  if b.turn % 2 == 0 and serve(c, b, store) then return end
+  if not empty_huts(c, b, store) then serve(c, b, store) end
 end
 
 -- What the cooks can make, the most filling first: { needs = { item -> count }, item, count }. Read from the recipes of the game:

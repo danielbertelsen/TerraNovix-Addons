@@ -1,5 +1,9 @@
 # Endringer
 
+## 0.22.0 (punkt 779)
+- **Innbyggerne jobber ved maskinene:** budet fra lagerhuset mater knuseren (Nordic Ores) og smelteverket (Nordic Smithing) med det som ligger i kistene, og bærer det knuseren lager tilbake til lagerhuset. Smelteverket får også kull. Står det en knuser på landet, går råmalmen dit først.
+- Barrer og stokker bæres ikke inn i maskinene.
+
 ## 0.21.1 (punkt 809)
 - Innbyggerne spiser fisken fra Nordic Boats.
 

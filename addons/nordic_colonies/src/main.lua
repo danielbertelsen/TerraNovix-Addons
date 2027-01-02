@@ -8,7 +8,12 @@ tnx.atmosphere.enable()
 tnx.register_room_anchor({ block = "base:bed", side = "self", variants = true })
 
 tnx.register_extension_point({ id = "nordic_colonies:workplace", description = "A block a citizen can work at: what goes in and what comes out",
-  fields = { block = "string", input = "table?", output = "any?", skill = "string?" } })
+  fields = { block = "string", input = "table?", output = "any?", skill = "string?", after = "string?" } })
+-- The crusher of Nordic Ores and the smelter of Nordic Smithing, named here so that neither has to know of the colony.
+-- An entry whose block is not in the game is never met. `after`: wares the crusher takes are not fed to the smelter.
+local CRUSHER = "nordic_ores:crusher_controller"
+tnx.extend("nordic_colonies:workplace", "nordic_colonies:ores_crusher", { block = CRUSHER })
+tnx.extend("nordic_colonies:workplace", "nordic_colonies:smithing_smelter", { block = "nordic_smithing:smelter_controller", after = CRUSHER })
 tnx.register_extension_point({ id = "nordic_colonies:building", description = "A building in levels: the structures of its levels, lowest first",
   fields = { levels = "table", name_key = "string?", front = "number?" } })
 tnx.register_extension_point({ id = "nordic_colonies:food", description = "An item citizens eat, and how much it fills (0 to 100)",

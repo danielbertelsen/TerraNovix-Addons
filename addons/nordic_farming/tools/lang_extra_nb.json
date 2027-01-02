@@ -1,5 +1,7 @@
 {
   "nordic_farming.hoe.tilled": "Jorda er pløyd.",
+  "block.nordic_farming.grow_lamp": "Vekstlampe",
+  "block.nordic_farming.grow_lamp_on": "Vekstlampe",
   "nordic_farming.machine.auto": "Velger selv",
   "nordic_farming.machine.recipes": "Oppskrifter",
   "nordic_farming.machine.input": "Råvarer",

@@ -1,6 +1,7 @@
 -- Nordic Survival: kulde, hete, tørst, søvn og variert mat. Core regner følt temperatur, væte, rom og varmekilder; her står bare hva det gjør med spilleren.
 require("clothes")
 require("fires")
+require("heater")
 require("window")
 require("ruins_fire")
 require("houses")

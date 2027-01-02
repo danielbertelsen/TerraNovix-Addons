@@ -1,5 +1,7 @@
 {
   "nordic_farming.hoe.tilled": "Soil tilled.",
+  "block.nordic_farming.grow_lamp": "Grow lamp",
+  "block.nordic_farming.grow_lamp_on": "Grow lamp",
   "nordic_farming.machine.auto": "Choose by itself",
   "nordic_farming.machine.recipes": "Recipes",
   "nordic_farming.machine.input": "Ingredients",

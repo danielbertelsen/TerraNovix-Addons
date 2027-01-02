@@ -37,6 +37,7 @@
     {"id": "base:bed", "type": "shaped", "pattern": ["WWW", "PPP"], "key": {"W": "base:wool", "P": "#base:planks"}, "result": {"item": "base:bed"}},
     { "id": "base:chest", "type": "shaped", "station": "base:workbench", "pattern": ["PPP", "P P", "PPP"], "key": { "P": "#base:planks" }, "result": { "item": "base:chest" } },
     { "id": "base:furnace", "type": "shaped", "station": "base:workbench", "pattern": ["SSS", "S S", "SSS"], "key": { "S": "#base:building_stone" }, "result": { "item": "base:furnace" } },
+    {"id": "base:compass", "type": "shaped", "station": "base:workbench", "pattern": [" I ", "ISI", " I "], "key": {"I": "base:iron_ingot", "S": "base:stick"}, "result": {"item": "base:compass"}},
     {"id": "base:lighter", "type": "shapeless", "station": "base:workbench", "ingredients": ["base:iron_ingot", "#base:coals"], "result": {"item": "base:lighter"}},
     {"id": "base:smelt_iron_ingot", "type": "smelting", "input": "base:iron_ore", "time": 10, "result": {"item": "base:iron_ingot"}},
     {"id": "base:smelt_copper_ingot", "type": "smelting", "input": "base:copper_ore", "time": 10, "result": {"item": "base:copper_ingot"}},

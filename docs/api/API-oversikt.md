@@ -858,6 +858,7 @@ Signaturene er hentet fra koden (`tools/addon_api.json`). Den fullstendige lista
 - `tnx.hud.remove(player, id)`
 - `tnx.hud.clear(player)`
 - `tnx.hud.list(player)`
+- `tnx.notify(player, definition)`
 
 **Vinduer og taster** ([[docs/Vinduer-fra-addons|Vinduer fra addons]]):
 

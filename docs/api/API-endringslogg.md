@@ -4,6 +4,27 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
+## 1.295 (2027-01-02, Kompass, dreiende minikart og veipunkter i verden (punkt 934–936))
+- **Markører med `world = true`** (`map.add_marker` / `map.update_marker`) vises ute i verden, med navn og avstand, for dem som får se markøren (egne, gruppens, `visible = "all"`; lag som er slått av og tåke gjelder). Utenfor bildet står de på skjermkanten.
+- **Kompass:** en gjenstand med `compass = true` viser himmelretningene nede til høyre på skjermen mens den holdes. Basespillet har `base:compass` (4 jern og en pinne ved arbeidsbenken).
+- **Minikartet:** pila svinger med blikket (den pekte alltid nord). Ny innstilling «Minikartet dreier med deg».
+- Test: `native/bench/map_fog_test.cpp`, `game/tools/test_world_marks.gd`.
+- Egenskaper: `world_markers`.
+
+## 1.294 (2027-01-02, Felles varsel (punkt 803, steg 1))
+- **`tnx.notify(player, { title, text, args, icon, seconds, sound })`** viser en liten boks midt på i toppen, også over åpne menyer. `"all"` gir den til alle.
+- Høyst tre vises samtidig, resten venter på tur. To nye innstillinger: varsler og varsellyd.
+- Pakkene: `S_MOD_UI` kan være `notify`.
+- Test: `native/bench/hud_settings_test.cpp`, `game/tools/test_notices.gd`.
+- Egenskaper: `notify`.
+
+## 1.293 (2027-01-02, Addons kan bruke venstre hånd (punkt 915))
+- **`offhand = true`** i `register_item`: gjenstanden virker fra venstre hånd (`item_used`, `hold`).
+- **`hand`** (`"right"` eller `"left"`) i `item_used`, `item_use_start`, `item_use_end` og `before_item_use`.
+- Tenner og spade virker også fra venstre hånd, og slites der.
+- Pakkene: `C_USE_ITEM` og `args` i `C_ITEM_EVENT` har `hand`.
+- Egenskaper: `offhand_items`.
+
 ## 1.292 (2027-01-02, Oppdateringsprofil på dreide blokker (punkt 928))
 - **`register_update`** på en blokk med `rotates` gjelder nå også de dreide variantene (`_rw`, `_rn`, `_re`, og `_ru`/`_rd` med `up_down`). `e.block` i `block_update` er varianten.
 - Test: `native/bench/update_wake_test.cpp`.
@@ -197,7 +218,30 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Docs: `docs/Gjenstander-API.md`, «Lys i hånda». Tester: `native/bench/item_light_test.cpp`, `game/tools/test_held.gd`. Demo: `/api_test_lamp`.
 - Egenskaper: `held_light`.
 
-## 1.268 (2026-12-30, Låste oppskrifter i ovnen og maskinene (punkt 816))
+## 1.268 (2026-12-30, Dyr lar en snikende spiller med mat komme nær (punkt 831))
+- Nytt felt `sneak_food` i `flee` (liste med gjenstander): en spiller som sniker med en av dem i hånden, skremmer ikke dyret (`when: "saw"`). Uten mat eller uten sniking flykter det som før, og skade skremmer det alltid.
+- Test: `native/bench/mob_mind_test.cpp`.
+- Egenskaper: `mob_sneak_food`.
+
+## 1.267 (2026-12-30, PLS-porten leser kister (punkt 822))
+- En I/O-port ved en kiste eller ovn gjør den til en enhet på bussen, med `contents` (`{ [id] = antall }`) i `inp.io.<navn>` og `io.read`. Står porten også ved noe med andre funksjoner (maskin, lager, batteri, lampe), går det foran, så oppsett som virket før, er uendret.
+- En kiste koster bare noe når programmet leser den.
+- Test: `native/bench/plc_io_test.cpp`, `tools/test_game_query.gd`.
+- Egenskaper: `io_chests`.
+
+## 1.266 (2026-12-30, Addons kobler seg bedre sammen (punkt 820, 824 og 827))
+- **Brensel etter merkelapp (820):** `fuel` i en brenseldrift kan ha `#merkelapp`, og en `#merkelapp`-buffer kan stå i en av maskinens egne grupper (`group`). Maskiner tok alt imot varer etter merkelapp; dette var det som manglet, så brensel måtte skrives inn vare for vare.
+- **Addon-blokker som vei (824):** `add_to_tag("tnx:road", { "mymod:asphalt" })` gjør blokka til vei for `subgrids.drive`, `subgrids.plan_drive` og ruter. **Brudd:** merkelappen `road` uten navnerom er borte. Ingen addon kunne fylle den.
+- **Registre som lastes senere (827):** `extend` til et register som ikke finnes ennå, gir fortsatt `false`, men oppføringen tas vare på og kommer med når eieren åpner registeret. Passer den ikke `fields` da, hoppes den over med en advarsel.
+- Test: `native/bench/machine_tags_test.cpp`, `road_drive_test.cpp`, `extension_test.cpp`.
+- Egenskaper: `machine_tag_fuel`, `road_tag`, `extend_waits`.
+
+## 1.265 (2026-12-30, Høyere grenser for addons (punkt 819))
+- **Lagrede data** (`data.*`): 4096 nøkler (før 256) og 1 MiB (før 256 KiB) per addon. Alle addons til sammen har fortsatt 8 MiB per verden. Autolagringen bygger tabellen uten å søke gjennom nøklene, så mange nøkler gir ikke hakk.
+- **Effekter** (`fx.set`): 128 per addon (før 32). Skjermen holder 384 effekter fra alle addons til sammen (før 96); grensene for lys, lydløkker og modelldeler er de samme.
+- Test: `native/bench/addon_data_test.cpp`, `native/bench/fx_test.cpp`.
+
+## 1.264 (2026-12-30, Låste oppskrifter i ovnen og maskinene (punkt 816))
 - **`requires_unlock`** virker nå også for `smelting` og i `register_machine_recipe`. Ovnen og maskinene går etter det spillerne i verdenen har låst opp til sammen; håndverk går som før etter spilleren selv. En maskin som bare har råvarer til låste oppskrifter, står i `idle` med grunnen `locked`.
 - **`lock_recipe(id, unlock)`** låser en oppskrift som finnes, også fra basen eller en annen addon (håndverk, ovn eller maskin).
 - **`recipes.locked(player, id)`** gir opplåsingene som mangler, eller `nil`. `production.recipes` viser `requires_unlock`.
@@ -207,47 +251,24 @@ Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i 
 - Test: `native/bench/recipe_lock_test.cpp`, `game/tools/test_crafting.gd`, `game/tools/test_crafting_world.gd`.
 - Egenskaper: `recipe_locks`.
 
-## 1.267 (2026-12-30, Maskiner som gir kraft etter last, og byggehjelp for bokser i fri størrelse (punkt 814 og 817))
-- **Maskin som gir kraft (814):** `generates = { resource = "tnx:shaft" }` i `register_machine` gjør maskina til kilde i nettet. Syklusen går så fort som nettet trekker: halv last bruker halvt så mye brensel, og uten last bruker den ingenting (`idle` med grunnen `no_load`). `machines.info` har `generates = { resource, rate, flow, load }`. Se `docs/Maskiner-og-produksjon.md`, «Maskiner som gir kraft».
-- **Byggehjelp for `frame` (817):** `multiblock.plan` virker nå for bokser i fri størrelse, med `size` og `side` eller `min`. `build.preview` og `build.place` tar cellene som før, og noe som står i veien inni boksen vises rødt. Se `docs/Byggehjelp.md`.
-- Test: `native/bench/machine_output_test.cpp`, `native/bench/build_test.cpp`.
-- Egenskaper: `machine_generates`, `frame_plan`.
-
-## 1.266 (2026-12-30, Høyere grenser for addons (punkt 819))
-- **Lagrede data** (`data.*`): 4096 nøkler (før 256) og 1 MiB (før 256 KiB) per addon. Alle addons til sammen har fortsatt 8 MiB per verden. Autolagringen bygger tabellen uten å søke gjennom nøklene, så mange nøkler gir ikke hakk.
-- **Effekter** (`fx.set`): 128 per addon (før 32). Skjermen holder 384 effekter fra alle addons til sammen (før 96); grensene for lys, lydløkker og modelldeler er de samme.
-- Test: `native/bench/addon_data_test.cpp`, `native/bench/fx_test.cpp`.
-
-## 1.265 (2026-12-30, Åkerplanter som data fra addons (punkt 815))
+## 1.263 (2026-12-30, Åkerplanter som data fra addons (punkt 815))
 - **`crops.json`** og **`tnx.register_crop({ stages, seconds, soil, rain, stop_seasons })`**: addonen beskriver planten, og motoren (C++) lar den vokse trinn for trinn, også for tiden chunken var ulastet eller natta ble sovet bort. Ingen Lua per plante. Se `docs/Dyrking.md`.
 - `register_update` på et trinn i din egen plante avvises.
 - Test: `native/bench/crops_test.cpp`.
 - Egenskaper: `crops`.
 
-## 1.264 (2026-12-30, PLS-porten leser kister (punkt 822))
-- En I/O-port ved en kiste eller ovn gjør den til en enhet på bussen, med `contents` (`{ [id] = antall }`) i `inp.io.<navn>` og `io.read`. Står porten også ved noe med andre funksjoner (maskin, lager, batteri, lampe), går det foran, så oppsett som virket før, er uendret.
-- En kiste koster bare noe når programmet leser den.
-- Test: `native/bench/plc_io_test.cpp`, `tools/test_game_query.gd`.
-- Egenskaper: `io_chests`.
+## 1.262 (2026-12-30, Maskiner som gir kraft etter last, og byggehjelp for bokser i fri størrelse (punkt 814 og 817))
+- **Maskin som gir kraft (814):** `generates = { resource = "tnx:shaft" }` i `register_machine` gjør maskina til kilde i nettet. Syklusen går så fort som nettet trekker: halv last bruker halvt så mye brensel, og uten last bruker den ingenting (`idle` med grunnen `no_load`). `machines.info` har `generates = { resource, rate, flow, load }`. Se `docs/Maskiner-og-produksjon.md`, «Maskiner som gir kraft».
+- **Byggehjelp for `frame` (817):** `multiblock.plan` virker nå for bokser i fri størrelse, med `size` og `side` eller `min`. `build.preview` og `build.place` tar cellene som før, og noe som står i veien inni boksen vises rødt. Se `docs/Byggehjelp.md`.
+- Test: `native/bench/machine_output_test.cpp`, `native/bench/build_test.cpp`.
+- Egenskaper: `machine_generates`, `frame_plan`.
 
-## 1.263 (2026-12-30, Flere virkninger av statuseffekter (punkt 811))
+## 1.261 (2026-12-30, Flere virkninger av statuseffekter (punkt 811))
 - `modifiers` i `register_status_effect` virker nå selv på spillere for `jump` (hopphøyde), `dig` (gravefart), `attack` (skade på dyr), `health` (største helse) og `fall` (fallfart, for å sveve), ved siden av `speed` og `armor`. Tabellen står i `docs/Skade-og-effekter.md`.
 - **Brudd:** brukte en addon et av disse navnene til noe eget, virker det nå også på spilleren.
 - Pakkene: `S_VITALS` har de nye slagene `jump`, `dig` og `fall` med en faktor i `amount`, som `speed`.
 - Test: `game/tools/test_effect_modifiers.gd`.
 - Egenskaper: `player_effect_modifiers`.
-
-## 1.262 (2026-12-30, Dyr lar en snikende spiller med mat komme nær (punkt 831))
-- Nytt felt `sneak_food` i `flee` (liste med gjenstander): en spiller som sniker med en av dem i hånden, skremmer ikke dyret (`when: "saw"`). Uten mat eller uten sniking flykter det som før, og skade skremmer det alltid.
-- Test: `native/bench/mob_mind_test.cpp`.
-- Egenskaper: `mob_sneak_food`.
-
-## 1.261 (2026-12-30, Addons kobler seg bedre sammen (punkt 820, 824 og 827))
-- **Brensel etter merkelapp (820):** `fuel` i en brenseldrift kan ha `#merkelapp`, og en `#merkelapp`-buffer kan stå i en av maskinens egne grupper (`group`). Maskiner tok alt imot varer etter merkelapp; dette var det som manglet, så brensel måtte skrives inn vare for vare.
-- **Addon-blokker som vei (824):** `add_to_tag("tnx:road", { "mymod:asphalt" })` gjør blokka til vei for `subgrids.drive`, `subgrids.plan_drive` og ruter. **Brudd:** merkelappen `road` uten navnerom er borte. Ingen addon kunne fylle den.
-- **Registre som lastes senere (827):** `extend` til et register som ikke finnes ennå, gir fortsatt `false`, men oppføringen tas vare på og kommer med når eieren åpner registeret. Passer den ikke `fields` da, hoppes den over med en advarsel.
-- Test: `native/bench/machine_tags_test.cpp`, `road_drive_test.cpp`, `extension_test.cpp`.
-- Egenskaper: `machine_tag_fuel`, `road_tag`, `extend_waits`.
 
 ## 1.260 (2026-12-30, Naturlig spawning: lys, trygge soner og huler (punkt 763))
 - **habitat `max_light`** (0-15): dyret dukker bare opp av seg selv der det er så mørkt.

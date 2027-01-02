@@ -77,6 +77,7 @@ local function draw_side(player)
     for i, c in ipairs(COLORS) do options[i] = { id = c, text = T .. "color." .. COLOR_NAMES[i] } end
     add({ type = "text", id = "name", text = T .. "name", value = m.label, max_length = 32, notify = true })
     add({ type = "choice", id = "color", text = T .. "color", options = options, value = m.color, notify = true })
+    add({ type = "toggle", id = "world", text = T .. "world", value = m.world == true, notify = true })
     add({ type = "button", id = "remove", text = T .. "remove" })
   elseif at then
     add({ type = "label", text = T .. "spot", args = { x = at.x, z = at.z } })
@@ -191,9 +192,11 @@ tnx.on("ui_changed", function(e)
   if id == "minimap" then
     tnx.map.set_layer("player:" .. player, M .. "minimap", value == true)
     W.minimap_changed(player)
-  elseif id == "name" or id == "color" then
+  elseif id == "name" or id == "color" or id == "world" then
     if not waypoint(player, s.marker) then return end
-    if id == "color" then
+    if id == "world" then
+      tnx.map.update_marker(tonumber(s.marker), { world = value == true })
+    elseif id == "color" then
       tnx.map.update_marker(tonumber(s.marker), { color = value })
     elseif value ~= "" then
       tnx.map.update_marker(tonumber(s.marker), { label = value })

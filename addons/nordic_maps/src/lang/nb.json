@@ -10,6 +10,7 @@
     "mod.nordic_maps.find_me": "Finn meg",
     "mod.nordic_maps.name": "Navn",
     "mod.nordic_maps.color": "Farge",
+    "mod.nordic_maps.world": "Vis ute i verden",
     "mod.nordic_maps.remove": "Slett merket",
     "mod.nordic_maps.spot": "Valgt sted: x {x}, z {z}",
     "mod.nordic_maps.mark": "Nytt merke her",

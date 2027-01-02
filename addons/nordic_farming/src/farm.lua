@@ -70,12 +70,52 @@ local function area_of(p)
   return a and a.id
 end
 
-local function water(p, dt)
-  if sky.winter() or not wet(p) then return end
+-- Med Nordic Power på går vanningsanlegget på strøm, og vekstlampa finnes (punkt 775).
+local POWERED = tnx.mods.is_loaded("nordic_power")
+local SPRINKLER_W, LAMP_W = 100, 200
+local LAMP, LAMP_ON = P .. "grow_lamp", P .. "grow_lamp_on"
+
+local function fed(p, watts)
+  local i = tnx.grid.info(p.x, p.y, p.z)
+  return i and math.abs(i.flow or 0) >= watts / 2
+end
+
+-- Gir umodne planter rundt `p` en sjanse til ett trinn til.
+local function boost(p, dt)
   local chance, own = 1 - math.exp(-dt / BOOST), area_of(p)
   for _, q in ipairs(around(p, REACH, 1, YOUNG)) do
     if math.random() < chance and area_of(q) == own then tnx.world.set_block(q.x, q.y, q.z, NEXT[q.block]) end
   end
+end
+
+local function water(p, dt)
+  if sky.winter() or not wet(p) then return end
+  if POWERED and not fed(p, SPRINKLER_W) then return end
+  boost(p, dt)
+end
+
+if POWERED then
+  tnx.register_grid_node({ block = SPRINKLER, resource = "tnx:power", role = "consumer", rate = SPRINKLER_W, accepts = { min = 200, max = 260 } })
+  -- Vekstlampa: to blokker med samme strømnode, mørk uten strøm og lysende med. Den driver plantene også om vinteren.
+  local NODE = P .. "grow_lamp_node"
+  tnx.register_grid_node_type({ id = NODE, resource = "tnx:power", role = "consumer", rate = LAMP_W, accepts = { min = 200, max = 260 } })
+  for _, b in ipairs({ { LAMP, "#5d5566" }, { LAMP_ON, "#f3c9ff", light = 14, light_color = "#e9b8ff", placeable = false, drops = LAMP } }) do
+    tnx.register_block({ id = b[1], category = P .. "farming", shape = "cube", hardness = 0.6, sound = "glass", color = b[2],
+      textures = { all = b[1] }, light = b.light, light_color = b.light_color, placeable = b.placeable, drops = b.drops })
+    tnx.bind_grid_node({ block = b[1], node_type = NODE })
+    tnx.register_update({ block = b[1], near = 2, away = 60 })
+  end
+  tnx.register_recipe({ id = LAMP, type = "shapeless", station = "base:workbench",
+    ingredients = { { item = "base:glass", count = 3 }, { item = "base:iron_ingot", count = 2 }, { item = "base:copper_ingot", count = 1 } },
+    result = { item = LAMP, count = 1 } })
+end
+
+-- `dt` er tiden siden sist; lampa bytter utseende når strømmen kommer eller går.
+local function lamp(e)
+  local on = fed(e, LAMP_W)
+  if on then boost(e, e.dt) end
+  local want = on and LAMP_ON or LAMP
+  if want ~= e.block and tnx.grid.info(e.x, e.y, e.z) then tnx.grid.set_variant(e.x, e.y, e.z, want) end
 end
 
 -- Innhøster: høster og sår på nytt. Ett frø (eller én rot) går med til såingen.
@@ -119,7 +159,8 @@ tnx.on("block_update", function(e)
   if (e.frame or 0) ~= 0 then return end
   if e.block == HARVESTER then
     if tnx.io.read(e.x, e.y, e.z, "run") ~= false then harvest(e) end -- en styringsluke eller PLS kan stoppe den
-  elseif e.block == SPRINKLER then water(e, e.dt) end
+  elseif e.block == SPRINKLER then water(e, e.dt)
+  elseif e.block == LAMP or e.block == LAMP_ON then lamp(e) end
 end)
 
 window.define(HARVESTER, { window = "harvester", width = 560, action = function() end, render = function(s)

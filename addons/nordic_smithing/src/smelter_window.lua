@@ -49,7 +49,7 @@ function W.reason_key(info, x, y, z)
     if smelter.tank_full(x, y, z) then return "tank_full" end
     local reason = info.reason or ""
     if info.state == "working" then return "working" end
-    if reason == "no_fuel" or reason == "cold" or reason == "no_input" then return reason end
+    if reason == "no_fuel" or reason == "cold" or reason == "no_input" or reason == "no_power" then return reason end
     return info.state or "idle"
 end
 
@@ -146,7 +146,7 @@ function W.render(player, force)
     local missing = ghost and build.missing(ghost) or 0
 
     local picked = tank.preferred(s.x, s.y, s.z)
-    local parts = { tostring(picked), key, temp, progress, tostring(formed), capacity,
+    local parts = { tostring(picked), key, (info.drive or {}).active or "", temp, progress, tostring(formed), capacity,
         tostring(s.build_help), ghost_n or 0, missing }
     for metal, units in pairs(contents) do parts[#parts + 1] = metal .. "=" .. units end
     for f, m3 in pairs(lfuel) do parts[#parts + 1] = f .. "=" .. string.format("%.2f", m3) end
@@ -180,8 +180,11 @@ function W.render(player, force)
 
     widgets[#widgets + 1] = drawing(contents, capacity, temp, lfuel, fuel_cap)
     if formed then
-        local tone = key == "working" and "#e7b36a" or (key == "no_fuel" or key == "tank_full") and "#ec957d" or "#dbc6a9"
+        local tone = key == "working" and "#e7b36a" or (key == "no_fuel" or key == "no_power" or key == "tank_full") and "#ec957d" or "#dbc6a9"
         widgets[#widgets + 1] = { type = "label", text = TEXT .. "state." .. key, color = tone, size = 17 }
+        if key == "working" and (info.drive or {}).active == "electric" then
+            widgets[#widgets + 1] = { type = "label", text = TEXT .. "electric", color = "#a99d8d", size = 14 }
+        end
         if key == "working" then
             widgets[#widgets + 1] = { type = "label", text = TEXT .. "progress", args = { percent = progress }, color = "#a99d8d", size = 14 }
         end

@@ -12,6 +12,8 @@ An **intake** takes fluid from the world below it, a **pump** pushes it forward,
 {recipe nordic_logistics:shutoff_valve}
 {recipe nordic_logistics:fluid_outlet}
 
+With **Nordic Power** on, the pump needs electricity (500 W): lay a cable against one of its sides.
+
 ## Large tank
 Build a hollow box of **tank walls** with one **controller** in one of the sides. The room inside can be 1 to 7 blocks each way, and every block holds 64 m³. Press {key:place} on the controller to choose a size and see where the walls go.
 
@@ -27,5 +29,7 @@ Gas needs its own pipes and tanks, and a **compressor** instead of a pump.
 {recipe nordic_logistics:gas_pipe}
 {recipe nordic_logistics:compressor}
 {recipe nordic_logistics:gas_tank}
+
+With **Nordic Power** on, the compressor needs electricity (1500 W).
 
 A control hatch from Nordic Circuits in the wall of the big tank reports how full it is and what is in it.

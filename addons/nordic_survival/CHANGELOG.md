@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.8.0 (punkt 775)
+- **Varmeovn** med Nordic Power på: 230 V, 2 kW, varmer rommet uten ved og røyk. Høyreklikk slår den av og på. Lages på arbeidsbenken av 4 jern- og 2 kobberbarrer.
+
 ## 0.7.0 (punkt 929)
 - **Nytt vindu for bålet og ildstedet**, bygget opp som ovnen: vann og ved til venstre, en pil, kokt vann til høyre, og et bilde av ilden med gryta på når den koker.
 - **Bare ett bål:** med Nordic Ruins på blir pyntebålet i ruiner og landsbyhus til et ekte bål når du bruker det, og det står ikke lenger i byggelistene.

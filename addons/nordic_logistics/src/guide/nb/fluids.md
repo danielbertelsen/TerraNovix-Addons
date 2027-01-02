@@ -12,6 +12,8 @@ Et **inntak** tar væske fra verden under seg, en **pumpe** skyver den framover,
 {recipe nordic_logistics:shutoff_valve}
 {recipe nordic_logistics:fluid_outlet}
 
+Med **Nordic Power** på trenger pumpa strøm (500 W): legg en kabel inntil en av sidene.
+
 ## Stor tank
 Bygg en hul boks av **tankvegger** med én **styring** i en av sidene. Rommet inni kan være fra 1 til 7 blokker hver vei, og hver blokk rommer 64 m³. Trykk {key:place} på styringen for å velge størrelse og se hvor veggene skal stå.
 
@@ -27,5 +29,7 @@ Gass trenger egne rør og tanker, og en **kompressor** i stedet for pumpe.
 {recipe nordic_logistics:gas_pipe}
 {recipe nordic_logistics:compressor}
 {recipe nordic_logistics:gas_tank}
+
+Med **Nordic Power** på trenger kompressoren strøm (1500 W).
 
 En styringsluke fra Nordic Circuits i veggen på den store tanken melder hvor full den er og hva som er i den.

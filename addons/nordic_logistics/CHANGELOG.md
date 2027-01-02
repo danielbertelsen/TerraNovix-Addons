@@ -1,5 +1,9 @@
 # Nordic Logistics: endringer
 
+## 0.14.0 (punkt 775)
+- Med Nordic Power på går **pumpa** (500 W) og **kompressoren** (1500 W) på strøm: legg en kabel inntil. Høyreklikk viser om de får strøm. Uten Nordic Power virker de som før.
+- Gamle pumper i en verden med Nordic Power står stille til de får kabel.
+
 ## 0.13.4 (punkt 917)
 - En gjest får beskjed når en skuff, terminal, benk, tank eller et stort lager er vernet.
 - En ferdig bestilling i terminalen viser hvem som bestilte den.

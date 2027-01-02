@@ -23,7 +23,7 @@ FANCY = {  # short name: (block of another addon, ..., without them). Materials 
     # the letter is the side of the cell with the wall
     **{"shutter_" + d: (BB + "hatch_spruce_b%so" % d, AIR) for d in "nesw"}, **{"ivy" + d: (NB + "ivy" + d, AIR) for d in ("", "_e", "_s", "_w")},
     **{"bracket_" + d: (BB + "timber_bracket_oak" + r, AIR) for d, r in (("n", ""), ("e", "_rw"), ("s", "_rn"), ("w", "_re"))},
-    "banner": (BB + "wall_banner_red", AIR), "rail": (BB + "fence_oak", V + "fence"), "bench": (BB + "bench_oak", V + "stool"), "bloom": (NB + "heather", "base:fern"), "bloom2": (NB + "oxeye_daisy", "base:fern"), "sign_wool": (BB + "wool_yellow", V + "cream_awning_cloth"),
+    "banner": (BB + "wall_banner_red", AIR), "rail": (BB + "fence_oak", V + "fence"), "bench": (BB + "bench_oak", V + "stool"), "campfire": (ND + "fire_pit", V + "lantern"), "rune": (ND + "rune_stone", "base:deepstone"), "bloom": (NB + "heather", "base:fern"), "bloom2": (NB + "oxeye_daisy", "base:fern"), "sign_wool": (BB + "wool_yellow", V + "cream_awning_cloth"),
 }
 
 

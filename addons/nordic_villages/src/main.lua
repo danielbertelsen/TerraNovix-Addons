@@ -1,7 +1,7 @@
 -- Nordic Villages: the plan of a village in base:regions worlds (site hook, API 1.190, docs/Landsbyflater.md in the game repo).
 -- The well square in the middle, one street through it along the hill, the houses on both sides of the street at its level with
 -- their front to it, and a knot at each end where the main roads meet the village. Only what is used is levelled; the rest stays
--- land. Other world types use the `children` of the square in worldgen.json.
+-- land. Other world types use the `children` of the square in square.lua.
 local P = "nordic_villages:"
 
 local loaded = require("loaded")
@@ -19,7 +19,7 @@ for _, h in ipairs(require("houses")) do
   local palette = {}
   for k, blocks in pairs(h.palette) do palette[k] = first_loaded(blocks) end
   tnx.register_structure({ id = P .. h.id, anchor = h.anchor, layers = h.layers, palette = palette, contents = h.contents, markers = h.markers, turn_blocks = true,
-    foundation = { block = "base:stone", depth = 6 } })
+    placement = h.id == "well_square" and require("square") or nil, foundation = { block = "base:stone", depth = 6 } })
   HOUSES[h.id] = h
 end
 

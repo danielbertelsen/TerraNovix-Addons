@@ -1,5 +1,9 @@
 # Nordic Ruins
 
+## 0.5.0
+- Stemning under jorden: lyd (drone i gravkammer, drypp og knirk i gruvene, bål i trollhallene), dis, støv og røyk, og en linje når du kommer inn et sted (punkt 786).
+- Et mål: den store skattkista i hvert slags sted har ett klenodium. Alle tre blir til runelykta på arbeidsbenken, som lyser langt rundt deg. Varsler sier hva du skal gjøre. Krever core med API 1.294.
+
 ## 0.4.1
 - Stålbarren i kistene er Nordic Machines sin når den er på, så den kan brukes i maskindeler.
 

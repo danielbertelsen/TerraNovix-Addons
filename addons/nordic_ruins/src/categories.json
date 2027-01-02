@@ -1,5 +1,14 @@
 {
   "categories": [
-    { "id": "nordic_ruins:depths", "icon": "nordic_ruins:skull", "order": 45 }
+    {
+      "id": "nordic_ruins:depths",
+      "icon": "nordic_ruins:skull",
+      "order": 45
+    },
+    {
+      "id": "nordic_ruins:relics",
+      "icon": "nordic_ruins:rune_lantern",
+      "order": 46
+    }
   ]
 }

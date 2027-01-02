@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "nordic_ruins:kings_seal",
+      "category": "nordic_ruins:relics",
+      "color": "#d9a93a",
+      "texture": "nordic_ruins:kings_seal",
+      "stack": 16
+    },
+    {
+      "id": "nordic_ruins:mountain_heart",
+      "category": "nordic_ruins:relics",
+      "color": "#b4432f",
+      "texture": "nordic_ruins:mountain_heart",
+      "stack": 16
+    },
+    {
+      "id": "nordic_ruins:troll_stone",
+      "category": "nordic_ruins:relics",
+      "color": "#5f8f4f",
+      "texture": "nordic_ruins:troll_stone",
+      "stack": 16
+    },
+    {
+      "id": "nordic_ruins:rune_lantern",
+      "category": "nordic_ruins:relics",
+      "color": "#8fc8ff",
+      "texture": "nordic_ruins:rune_lantern",
+      "stack": 1,
+      "held_light": {
+        "range": 14,
+        "color": "#a8d4ff"
+      }
+    }
+  ]
+}

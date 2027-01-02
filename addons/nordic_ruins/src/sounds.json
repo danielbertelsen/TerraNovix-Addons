@@ -1,0 +1,27 @@
+{
+  "sounds": {
+    "nordic_ruins:crypt": {
+      "file": "crypt",
+      "volume": 1.0,
+      "loop": true
+    },
+    "nordic_ruins:drips": {
+      "file": "drips",
+      "volume": 1.0,
+      "loop": true
+    },
+    "nordic_ruins:fire": {
+      "file": "fire",
+      "volume": 1.0,
+      "loop": true
+    },
+    "nordic_ruins:creak": {
+      "file": "creak",
+      "volume": 0.7,
+      "pitch": [
+        0.7,
+        1.0
+      ]
+    }
+  }
+}

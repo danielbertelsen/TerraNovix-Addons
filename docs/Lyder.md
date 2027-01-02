@@ -70,6 +70,10 @@ Alle er CC0-opptak fra Freesound, klippet og nivåjustert av `tools/hent_lyder.p
 | colonies | learned | [Short Success Sound Glockenspiel Treasure Video Game.mp3 (FunWithSound, Freesound)](https://freesound.org/people/FunWithSound/sounds/456965/) |
 | colonies | horn | [Viking Horn in D.wav (roemergruft, Freesound)](https://freesound.org/people/roemergruft/sounds/704440/) |
 | colonies | greet | [hmm oh.wav (esperar, Freesound)](https://freesound.org/people/esperar/sounds/170778/) |
+| ruins | crypt | [Dark Cave Drone (Kinoton, Freesound)](https://freesound.org/people/Kinoton/sounds/421826/) |
+| ruins | drips | [water drops in cave (banasz, Freesound)](https://freesound.org/people/banasz/sounds/583804/) |
+| ruins | fire | [fire crackling loop (soundofsong, Freesound)](https://freesound.org/people/soundofsong/sounds/650574/) |
+| ruins | creak | [Creaking Wood 4 Steps (Rudmer_Rotteveel, Freesound)](https://freesound.org/people/Rudmer_Rotteveel/sounds/502507/) |
 | survival | fire | [Fire burning loop (HenKonen, Freesound)](https://freesound.org/people/HenKonen/sounds/757203/) |
 | survival | gulp | [Water Bottle Gulp (qubodup, Freesound)](https://freesound.org/people/qubodup/sounds/792933/) |
 | survival | bandage | [Cloth Rip Uneven Long (Rudmer_Rotteveel, Freesound)](https://freesound.org/people/Rudmer_Rotteveel/sounds/591525/) |

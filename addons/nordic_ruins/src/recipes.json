@@ -1,0 +1,27 @@
+{
+  "recipes": [
+    {
+      "id": "nordic_ruins:rune_lantern",
+      "type": "shapeless",
+      "station": "base:workbench",
+      "ingredients": [
+        {
+          "item": "nordic_ruins:kings_seal",
+          "count": 1
+        },
+        {
+          "item": "nordic_ruins:mountain_heart",
+          "count": 1
+        },
+        {
+          "item": "nordic_ruins:troll_stone",
+          "count": 1
+        }
+      ],
+      "result": {
+        "item": "nordic_ruins:rune_lantern",
+        "count": 1
+      }
+    }
+  ]
+}

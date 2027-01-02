@@ -1587,6 +1587,235 @@
           0.36
         ]
       ]
+    },
+    {
+      "id": "nordic_biomes:sugar_kelp",
+      "hardness": 0,
+      "color": "#8a6a24",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:sugar_kelp"
+      ],
+      "textures": {
+        "all": "nordic_biomes:sugar_kelp"
+      },
+      "drops": "nordic_biomes:sugar_kelp",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:bladderwrack",
+      "hardness": 0,
+      "color": "#6b5a1e",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:bladderwrack"
+      ],
+      "textures": {
+        "all": "nordic_biomes:bladderwrack"
+      },
+      "drops": "nordic_biomes:bladderwrack",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:cold_coral",
+      "hardness": 0,
+      "color": "#e8dccc",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:cold_coral"
+      ],
+      "textures": {
+        "all": "nordic_biomes:cold_coral"
+      },
+      "drops": "nordic_biomes:cold_coral",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:dead_mans_fingers",
+      "hardness": 0,
+      "color": "#d8956a",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:dead_mans_fingers"
+      ],
+      "textures": {
+        "all": "nordic_biomes:dead_mans_fingers"
+      },
+      "drops": "nordic_biomes:dead_mans_fingers",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:sea_anemone",
+      "hardness": 0,
+      "color": "#c85a64",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:sea_anemone"
+      ],
+      "textures": {
+        "all": "nordic_biomes:sea_anemone"
+      },
+      "drops": "nordic_biomes:sea_anemone",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:sea_sponge",
+      "hardness": 0,
+      "color": "#d8b040",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:sea_sponge"
+      ],
+      "textures": {
+        "all": "nordic_biomes:sea_sponge"
+      },
+      "drops": "nordic_biomes:sea_sponge",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:sea_urchin",
+      "hardness": 0,
+      "color": "#4a2a58",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:sea_urchin"
+      ],
+      "textures": {
+        "all": "nordic_biomes:sea_urchin"
+      },
+      "drops": "nordic_biomes:sea_urchin",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "cross"
+    },
+    {
+      "id": "nordic_biomes:starfish",
+      "hardness": 0,
+      "color": "#e0642a",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:starfish"
+      ],
+      "textures": {
+        "all": "nordic_biomes:starfish"
+      },
+      "drops": "nordic_biomes:starfish",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "waterlogged": true
+    },
+    {
+      "id": "nordic_biomes:mussels",
+      "hardness": 0,
+      "color": "#2c3554",
+      "firm": true,
+      "needs_below": [
+        "base:sand",
+        "base:gravel",
+        "base:clay",
+        "base:mud",
+        "base:dirt",
+        "base:stone",
+        "nordic_biomes:gneiss",
+        "nordic_biomes:mussels"
+      ],
+      "textures": {
+        "all": "nordic_biomes:mussels"
+      },
+      "drops": "nordic_biomes:mussels",
+      "category": "natural",
+      "transparent": "cutout",
+      "shape": "boxes",
+      "boxes": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.0625,
+          1
+        ]
+      ],
+      "waterlogged": true
     }
   ]
 }

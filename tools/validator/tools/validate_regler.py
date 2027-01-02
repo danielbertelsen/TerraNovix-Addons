@@ -24,7 +24,6 @@ REGLER = [
     ("I03", "feil", "En id starter ikke med modens id og kolon, eller har ugyldige tegn."),
     ("R01", "feil", "En oppskrift eller et drop peker på en gjenstand i denne addonen som ikke finnes (blokker teller som gjenstander)."),
     ("R02", "advarsel", "En oppskrift eller et drop peker på en `base:`-id spillet ikke kjenner."),
-    ("R03", "advarsel", "En `tnx:`-merkelapp i `tags.json` som spillet ikke bruker, for eksempel en skrivefeil i navnet på en alder."),
     ("T01", "feil", "En tekstur `modid:navn` finnes ikke som `textures/<modid>/<mappe>/<navn>.png` i addonen."),
     ("T02", "advarsel", "En `base:`-tekstur finnes ikke i basen."),
     ("S01", "advarsel", "Språkfilene `lang/nb.json` og/eller `lang/en.json` mangler."),

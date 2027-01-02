@@ -149,6 +149,15 @@
     "block.nordic_biomes.glow_mushroom": "Glowing mushroom",
     "block.nordic_biomes.glow_lichen": "Glowing lichen",
     "block.nordic_biomes.cave_crystal": "Cave crystal",
-    "block.nordic_biomes.cave_crystal_hanging": "Hanging cave crystal"
+    "block.nordic_biomes.cave_crystal_hanging": "Hanging cave crystal",
+    "block.nordic_biomes.sugar_kelp": "Sugar kelp",
+    "block.nordic_biomes.bladderwrack": "Bladder wrack",
+    "block.nordic_biomes.cold_coral": "Cold-water coral",
+    "block.nordic_biomes.dead_mans_fingers": "Dead man's fingers",
+    "block.nordic_biomes.sea_anemone": "Sea anemone",
+    "block.nordic_biomes.sea_sponge": "Sea sponge",
+    "block.nordic_biomes.sea_urchin": "Sea urchin",
+    "block.nordic_biomes.starfish": "Starfish",
+    "block.nordic_biomes.mussels": "Mussels"
   }
 }

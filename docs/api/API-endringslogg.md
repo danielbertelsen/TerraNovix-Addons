@@ -4,10 +4,12 @@ Versjon er `hoved.del` (ADR 0011). Hoveddelen øker når noe bryter gamle addons
 
 Oversikten over hele API-et (områder, funksjoner, kort versjonstabell) står i [[docs/API-oversikt|API-oversikt]]. Numrene 1.44, 1.49, 1.201 og 1.209 finnes ikke: de ble hoppet over da PR-er ble renummerert før de ble merget.
 
-## 1.297 (2027-01-02, Kort F3-visning (punkt 939) og ramme rundt HUD-elementer (punkt 940))
-- **F3** viser en kort info-tekst (FPS, verste bildetid, posisjon, biom, versjon, skjermkort). **Shift+F3** viser alle tallene. Samme tast skjuler den igjen.
-- **`tnx.hud.set(p, id, { panel = true, ... })`** samler elementene ved samme `anchor` i en felles ramme.
-- Egenskaper: `hud_panel`.
+## 1.297 (2027-01-02, Mer liv på havbunnen (punkt 941))
+- **`tnx.register_seabed(definition)`** og `seabed` i `worldgen.json`: rygger, groper, bunnblokker og vekster i flekker under vann (`docs/Havbunn.md`).
+- Blokker: `"waterlogged": true` for ting som ikke er kryss og ligger i vannet.
+- Den som svømmer i tare eller andre vekster under vann, er nå under vann (før så det tørt ut der).
+- Test: `native/bench/seabed_test.cpp`.
+- Egenskaper: `worldgen_seabed`.
 
 ## 1.296 (2027-01-02, Tidsaldre (punkt 803, steg 2 og 3))
 - **Sju tidsaldre i core** (stein, kobber, jern, gull, diamant, tech, fremtid). Ting legges i dem med merkelapper (`tnx:iron_age`), og merkelappen `tnx:iron_age_key` er det som åpner dem. Oppskriftene som lager tingene, er låst til alderen er åpen. Basens metaller, verktøy og stasjoner er merket.

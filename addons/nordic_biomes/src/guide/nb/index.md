@@ -9,6 +9,7 @@ Nordiske skoger, myrer, fjell, seterbeiter og blomsterenger.
 - Sjeldnere landformer i innlandet: isbre med bresjø, vulkansk land med lava og askekjegler, og canyon med elv i bunnen. Se opp for lavaen i kratrene.
 - Her og der står det små urskoger med svære trær og veltede stammer.
 - Løvtrærne står med bare kvister om vinteren.
+- Havbunnen har tareskog, sjøgresseng, skjellbanker, steinrev, korallhager og groper. Dykk og se.
 - Plukket blåbærlyng blir moden igjen.
 - Ville bærbusker vokser på enger og i lauvskog og furumo.
 - Du hører naturen rundt deg: fugler, gresshopper, ugler, vind og drypp i hulene.

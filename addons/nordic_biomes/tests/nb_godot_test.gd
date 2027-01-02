@@ -65,7 +65,8 @@ func _run() -> void:
 	for rock in ["gneiss", "gabbro", "tuff", "limestone"]:
 		_check(blocks.name_to_id(M + rock) != 0 and blocks.name_to_id(M + rock + "_slab") != 0 and blocks.name_to_id(M + rock + "_stair") != 0, "stein med former: " + rock)
 	for n in ["coarse_dirt", "packed_ice", "blue_ice", "chanterelle", "porcini", "orange_bolete", "fly_agaric", "dandelion", "cornflower", "buttercup",
-			"rosebay_willowherb", "thistle", "wood_anemone", "lily_of_the_valley", "marsh_marigold", "cotton_grass", "yarrow", "water_lily", "seagrass", "ivy"]:
+			"rosebay_willowherb", "thistle", "wood_anemone", "lily_of_the_valley", "marsh_marigold", "cotton_grass", "yarrow", "water_lily", "seagrass", "ivy",
+			"sugar_kelp", "bladderwrack", "cold_coral", "dead_mans_fingers", "sea_anemone", "sea_sponge", "sea_urchin", "starfish", "mussels"]:
 		_check(blocks.name_to_id(M + n) != 0, "finnes: " + n)
 	var ivy_id: int = blocks.name_to_id(M + "ivy")
 	_check(ivy_id != 0 and blocks.name_to_id(M + "ivy_e") != 0, "eføy er en stige (fire retninger)")

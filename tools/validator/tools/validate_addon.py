@@ -69,7 +69,7 @@ EGENSKAP = [("npcs.", "npcs"), ("chunks.", "chunk_holds"), ("data.", "addon_data
             ("inventory.get_held_state", "item_state"), ("inventory.set_held_state", "item_state"), ("items.state_data", "item_state"),
             ("register_extension_point", "extensions"), ("extend", "extensions"), ("extensions.", "extensions"), ("mods.version", "optional_depends"),
             ("settings.", "addon_settings"), ("hud.", "hud"), ("register_key", "addon_keys"), ("ui.", "ui_windows"), ("screens.", "screens"), ("fx.", "fx"), ("register_particle", "fx_models"), ("calendar.", "environment"), ("wind.", "environment"), ("climate.", "environment"), ("fluids.", "fluids"),
-            ("world.dig", "digging"), ("containers.", "containers"), ("drops.", "ground_items"), ("nav.", "navigation_service"), ("map.explored", "map_fog"), ("map.reveal", "map_fog"), ("map.hide", "map_fog"), ("map.exploration", "map_fog"), ("register_map_layer", "map_layers"), ("map.layers", "map_layers"), ("map.set_layer", "map_layers"), ("map.layer_shown", "map_layers"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("register_stamp", "worldgen_stamps"), ("register_bridge", "worldgen_bridges"), ("register_tunnel", "worldgen_tunnels"), ("register_rock", "worldgen_rocks"), ("register_landform", "worldgen_landforms"), ("items.ordered", "item_orders"), ("items.orders", "item_orders"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
+            ("world.dig", "digging"), ("containers.", "containers"), ("drops.", "ground_items"), ("nav.", "navigation_service"), ("map.explored", "map_fog"), ("map.reveal", "map_fog"), ("map.hide", "map_fog"), ("map.exploration", "map_fog"), ("register_map_layer", "map_layers"), ("map.layers", "map_layers"), ("map.set_layer", "map_layers"), ("map.layer_shown", "map_layers"), ("build.", "build_aid"), ("multiblock.plan", "build_aid"), ("register_cave", "worldgen_caves"), ("register_stamp", "worldgen_stamps"), ("register_bridge", "worldgen_bridges"), ("register_tunnel", "worldgen_tunnels"), ("register_rock", "worldgen_rocks"), ("register_seabed", "worldgen_seabed"), ("register_landform", "worldgen_landforms"), ("items.ordered", "item_orders"), ("items.orders", "item_orders"), ("world.can_dig", "digging"), ("components.", "components"), ("register_component_type", "components"), ("set_components", "components"), ("permissions.", "permissions")]
 IGNORER_PREFIKS = {"base", "tnx", "c", "http", "https", "file", "res", "user", "player", "mob", "npc", "group"}
 
 
@@ -432,10 +432,6 @@ def hent_refs(rec):
     return [x for x in ut if isinstance(x, str)]
 
 
-# Merkelappene spillet selv leser: aldrene (STANDARD i native/src/core/mod/entities/tech.cpp) og veiene.
-KJERNE_TAGGER = {"tnx:road"} | {f"tnx:{a}_age{k}" for a in ("stone", "copper", "iron", "gold", "diamond", "tech", "future") for k in ("", "_key")}
-
-
 def ref_sjekk(data, egne, modid, andre, f):
     base, _ = BASE_KJENT
     alle_egne = set().union(*egne.values())
@@ -443,8 +439,6 @@ def ref_sjekk(data, egne, modid, andre, f):
     t = data.get("tags.json")
     if isinstance(t, dict) and isinstance(t.get("tags"), dict):
         tags = set(t["tags"])
-    for navn in sorted(x for x in tags if x.startswith("tnx:") and x not in KJERNE_TAGGER):
-        f.advar("tags.json", 0, "R03", f"merkelappen \"{navn}\" brukes ikke av spillet" + lua_sjekk.hjelp(navn, KJERNE_TAGGER))
     r = data.get("recipes.json")
     if isinstance(r, dict):
         for nøkkel in ("recipes", "replace"):

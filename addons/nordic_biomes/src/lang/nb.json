@@ -149,6 +149,15 @@
     "block.nordic_biomes.glow_mushroom": "Lyssopp",
     "block.nordic_biomes.glow_lichen": "Lysende lav",
     "block.nordic_biomes.cave_crystal": "Hulekrystall",
-    "block.nordic_biomes.cave_crystal_hanging": "Hengende hulekrystall"
+    "block.nordic_biomes.cave_crystal_hanging": "Hengende hulekrystall",
+    "block.nordic_biomes.sugar_kelp": "Sukkertare",
+    "block.nordic_biomes.bladderwrack": "Blæretang",
+    "block.nordic_biomes.cold_coral": "Øyekorall",
+    "block.nordic_biomes.dead_mans_fingers": "Dødningehånd",
+    "block.nordic_biomes.sea_anemone": "Sjøanemone",
+    "block.nordic_biomes.sea_sponge": "Svamp",
+    "block.nordic_biomes.sea_urchin": "Kråkebolle",
+    "block.nordic_biomes.starfish": "Sjøstjerne",
+    "block.nordic_biomes.mussels": "Blåskjell"
   }
 }

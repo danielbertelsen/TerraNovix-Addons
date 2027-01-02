@@ -2,10 +2,10 @@
   "format": 1,
   "id": "nordic_ores",
   "name": "Nordic Ores",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "description": "Ore deposits, hand mining, furnace smelting, shaft-driven crusher and washer, and an electric arc furnace.",
   "category": "world",
-  "api": "1.280",
+  "api": "1.296",
   "runtime": "lua",
   "main": "main.lua",
   "depends": [
@@ -15,7 +15,7 @@
     "nordic_biomes",
     "nordic_machines"
   ],
-  "requires": ["multiblock_tags", "io_catalog"],
+  "requires": ["tech_tree", "multiblock_tags", "io_catalog"],
   "permissions": [
     "world.edit",
     "players.items",

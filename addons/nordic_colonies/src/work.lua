@@ -300,22 +300,22 @@ function W.dishes()
   if dishes then return dishes end
   dishes = {}
   local food = needs.food()
-  local function add(ware, item, count)
+  local function add(ware, item, count, r)
     local raw = 0
     for w, n in pairs(ware) do raw = raw + (food[w] and food[w].food or 0) * n end
-    if food[item].food * count > raw then dishes[#dishes + 1] = { needs = ware, item = item, count = count } end
+    if food[item].food * count > raw then dishes[#dishes + 1] = { needs = ware, item = item, count = count, recipe = r } end
   end
   for _, r in ipairs(tnx.recipes.list({ type = "smelting" })) do
     local out, count = r.result.item, r.result.count or 1
     if food[out] and r.input:sub(1, 1) ~= "#" then
-      add({ [r.input] = 1 }, out, count)
+      add({ [r.input] = 1 }, out, count, r)
       for _, d in ipairs(tnx.recipes.for_item(r.input)) do
         local ware, plain = {}, d.type ~= "smelting"
         for _, i in ipairs(d.ingredients or {}) do
           plain = plain and i.item:sub(1, 1) ~= "#"
           ware[i.item] = (ware[i.item] or 0) + (i.count or 1)
         end
-        if plain and next(ware) then add(ware, out, count * (d.result.count or 1)) end
+        if plain and next(ware) then add(ware, out, count * (d.result.count or 1), r) end
       end
     end
   end
@@ -339,7 +339,7 @@ function W.cook(c, l, dt, seeds)
     local x, y, z = xyz(c.chests[l.pot])
     local got = tnx.containers.list(x, y, z)
     for _, d in ipairs(got and got.items and next(got.items) and W.dishes() or {}) do
-      local able = true
+      local able = hands.allowed(c, d.recipe)
       for item, n in pairs(d.needs) do able = able and (got.items[item] or 0) - (seeds[item] and W.SEED_KEPT or 0) >= n end
       if able then
         for item, n in pairs(d.needs) do tnx.containers.extract(x, y, z, item, n, as) end

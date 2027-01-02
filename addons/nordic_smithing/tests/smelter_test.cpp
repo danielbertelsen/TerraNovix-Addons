@@ -25,6 +25,7 @@ static ModFiles driver() {
 		local logs = { "base:oak_log" }
 		for i = 1, 60 do logs[#logs + 1] = "smith_test:log" .. i; tnx.register_block({ id = "smith_test:log" .. i, shape = "cube" }) end
 		tnx.add_to_tag("base:logs", logs)
+		tnx.register_tech("base:iron_ingot", { needs = { "smith_test:drum" } }) -- casting follows the tech tree (see "låst metall")
 		tnx.register_grid_node({ block = "smith_test:pipe", resource = "tnx:fluid", role = "conductor", rate = 4 })
 		tnx.register_grid_node({ block = "smith_test:drum", resource = "tnx:fluid", role = "storage", rate = 4, capacity = 20 })
 		tnx.on("command", function(e)
@@ -473,6 +474,19 @@ int main(int argc, char **argv) {
 		CHECK_MSG(has(fx, "nordic_smithing:ingot_mould"), "formen vises oppå benken: " + fx);
 		seconds(e, 2);
 		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before, "formen alene tapper ingenting (kranen må brukes)");
+		{ // the tech tree is filled from the game's list of things
+			ModValue items = ModValue::list(), catalog = ModValue::map();
+			for (const char *id : { "base:iron_ingot", "smith_test:drum" }) {
+				ModValue v = ModValue::map();
+				v.set("id", ModValue::string(id));
+				items.push(v);
+			}
+			catalog.set("items", items);
+			e.mm.set_catalog(catalog);
+		}
+		use_faucet();
+		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before, "et låst metall helles ikke");
+		e.mm.tech_had(1, { "smith_test:drum" });
 		fx.clear();
 		use_faucet();
 		CHECK_MSG(units(X, Y + 1, Z + 1, "iron") == before - 1, std::to_string(units(X, Y + 1, Z + 1, "iron")));

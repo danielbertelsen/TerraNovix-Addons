@@ -1,5 +1,11 @@
 # Endringer
 
+## 0.22.1 (punkt 803)
+- **Smeden og snekkeren følger eieren (punkt 803):** de lager det eieren har låst opp i tech-treet, også når eieren er borte. Før hoppet de over alt som hørte til en alder, også etter at alderen var åpnet.
+- Kokkene følger også eieren.
+- Rådhuset og byggeplassen ligger i steinalderen.
+- Trenger core med tech-treet (`tech_tree`).
+
 ## 0.22.0 (punkt 779)
 - **Innbyggerne jobber ved maskinene:** budet fra lagerhuset mater knuseren (Nordic Ores) og smelteverket (Nordic Smithing) med det som ligger i kistene, og bærer det knuseren lager tilbake til lagerhuset. Smelteverket får også kull. Står det en knuser på landet, går råmalmen dit først.
 - Barrer og stokker bæres ikke inn i maskinene.

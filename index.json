@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated": "2027-01-02T00:41:38Z",
+  "generated": "2027-01-02T08:59:38Z",
   "addons": [
     {
       "id": "nordic_animals",
@@ -597,7 +597,7 @@
     {
       "id": "nordic_logistics",
       "name": "Nordic Logistics",
-      "version": "0.13.3",
+      "version": "0.13.4",
       "description": "Moving things: vacuum pipes for items (extractor, inserter, sorter, crate), half-block conveyor belts that carry items and whatever stands on them, and glass fluid pipes with pumps, intakes, outlets, tanks and shutoff valves, plus gas pipes, compressors and gas tanks. An order terminal fetches things from every crate in the network, keeps chests stocked and sets the routes, crafting benches make what you order step by step, and tank walls build a big tank in the size you want. Drawers, barrels, larger chests and a big storage of walls hold a lot of each thing. Everything connects on all six sides and to other addons' machines, chests and tanks.",
       "api": "1.284",
       "requires": [
@@ -638,10 +638,10 @@
         "data.store",
         "events.cancel"
       ],
-      "size": 560364,
-      "url": "releases/nordic_logistics/nordic_logistics-0.13.3.zip",
-      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.3/nordic_logistics-0.13.3.zip",
-      "sha256": "041db47d61225cf82775ab4b91269e51c6b2b5c1d1b946fd8c7507456bc9c411",
+      "size": 560987,
+      "url": "releases/nordic_logistics/nordic_logistics-0.13.4.zip",
+      "download": "https://github.com/danielbertelsen/TerraNovix-Addons/releases/download/nordic_logistics-0.13.4/nordic_logistics-0.13.4.zip",
+      "sha256": "a90f81c251816d9d0b9a34a36765548f13724d1270b79c49924759277aea3e14",
       "validated_api": "1.288",
       "versions": [
         "0.3.0",
@@ -661,7 +661,8 @@
         "0.13.0",
         "0.13.1",
         "0.13.2",
-        "0.13.3"
+        "0.13.3",
+        "0.13.4"
       ]
     },
     {

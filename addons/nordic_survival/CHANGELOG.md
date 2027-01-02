@@ -1,5 +1,8 @@
 # Nordic Survival: endringer
 
+## 0.9.0 (punkt 803)
+- **Tech-treet (punkt 803):** klær og enkelt utstyr ligger i steinalderen.
+
 ## 0.8.0 (punkt 775)
 - **Varmeovn** med Nordic Power på: 230 V, 2 kW, varmer rommet uten ved og røyk. Høyreklikk slår den av og på. Lages på arbeidsbenken av 4 jern- og 2 kobberbarrer.
 

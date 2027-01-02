@@ -1,0 +1,35 @@
+{
+  "tags": {
+    "tnx:stone_age": [
+      "nordic_boats:cargo_hatch",
+      "nordic_boats:fishing_rod",
+      "nordic_boats:rope",
+      "nordic_boats:rowboat",
+      "nordic_boats:sail",
+      "nordic_boats:slip"
+    ],
+    "tnx:iron_age": [
+      "nordic_boats:barge",
+      "nordic_boats:bilge_pump",
+      "nordic_boats:boat_hook",
+      "nordic_boats:cutter",
+      "nordic_boats:dock_fluid_loader",
+      "nordic_boats:dock_loader",
+      "nordic_boats:engine",
+      "nordic_boats:fluid_hatch",
+      "nordic_boats:fuel_box",
+      "nordic_boats:helm",
+      "nordic_boats:hull",
+      "nordic_boats:lantern",
+      "nordic_boats:motorboat",
+      "nordic_boats:sailboat"
+    ],
+    "tnx:gold_age": [
+      "nordic_boats:dock_fluid_unloader",
+      "nordic_boats:dock_unloader"
+    ],
+    "tnx:tech_age": [
+      "nordic_boats:steering_computer"
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 # Nordic Animals: endringer
 
+## 0.14.0 (punkt 803)
+- **Tech-treet (punkt 803):** tingene ligger i steinalderen og jernalderen.
+
 ## 0.13.0 (punkt 809)
 - **Sild og laks** svømmer i havet sammen med torsken, blekkspruten og knølhvalen.
 - Med Nordic Boats gir sild, torsk og laks fisk i stedet for kjøtt, og snor virker som snøre til fiskestanga (det ordner Nordic Boats).

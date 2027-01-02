@@ -1,6 +1,9 @@
 -- With Nordic Ores the parts of the higher tiers in Nordic Machines can be made, and the cards of tier 3 and 4 are built from them. Without it
 -- the recipes in recipes.json stand, with gold, diamonds and boards of the second tier instead.
-if not tnx.mods.is_loaded("nordic_ores") then return end
+if not tnx.mods.is_loaded("nordic_ores") then
+    tnx.add_to_tag("tnx:future_age_key", { "nordic_machines:circuit_board_t2" }) -- the board of tier 3 needs quartz, so the future would never open
+    return
+end
 local P, M = require("rules").P, "nordic_machines:"
 local function build(result, ingredients)
     local list = {}

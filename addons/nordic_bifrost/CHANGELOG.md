@@ -1,5 +1,8 @@
 # Nordic Bifrost: endringer
 
+## 0.3.0 (punkt 803)
+- **Tech-treet (punkt 803):** Bifrost ligger i fremtiden. Nøkkelen er kretskort nivå 3 (med Nordic Ores også råuran), og kretskort nivå 2 uten Nordic Ores.
+
 ## 0.2.2 (punkt 912)
 - Terminalen viser hvem som bestilte hver jobb (punkt 912).
 

@@ -1,5 +1,8 @@
 # Nordic Circuits: endringer
 
+## 0.11.0 (punkt 803)
+- **Tech-treet (punkt 803):** enkle brytere og ledninger ligger i steinalderen, styringene i techalderen.
+
 ## 0.10.2 (punkt 911)
 - Signalluka: det en annen spiller endrer, vises med en gang i vinduet du har oppe (punkt 911).
 

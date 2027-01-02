@@ -1,0 +1,30 @@
+{
+  "tags": {
+    "tnx:future_age": [
+      "nordic_bifrost:access_point",
+      "nordic_bifrost:assembler",
+      "nordic_bifrost:compute_rack",
+      "nordic_bifrost:data_cable",
+      "nordic_bifrost:disk_1",
+      "nordic_bifrost:disk_2",
+      "nordic_bifrost:disk_3",
+      "nordic_bifrost:disk_4",
+      "nordic_bifrost:disk_rack",
+      "nordic_bifrost:exporter",
+      "nordic_bifrost:goods_hatch",
+      "nordic_bifrost:hall_controller",
+      "nordic_bifrost:importer",
+      "nordic_bifrost:panel",
+      "nordic_bifrost:pipe_dock",
+      "nordic_bifrost:power_inlet",
+      "nordic_bifrost:power_inlet_hv",
+      "nordic_bifrost:processor_1",
+      "nordic_bifrost:processor_2",
+      "nordic_bifrost:processor_3",
+      "nordic_bifrost:processor_4",
+      "nordic_bifrost:recipe_card",
+      "nordic_bifrost:tablet",
+      "nordic_bifrost:terminal"
+    ]
+  }
+}

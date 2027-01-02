@@ -1,5 +1,8 @@
 # Nordic Farming: endringer
 
+## 0.12.0 (punkt 803)
+- **Tech-treet (punkt 803):** enkle redskaper og kjøkken ligger i steinalderen, jernredskap og maskiner i jernalderen.
+
 ## 0.11.0 (punkt 775)
 - Med Nordic Power på går **vanningsanlegget** på strøm (230 V, 100 W): legg en kabel inntil, og ha vann inntil det som før.
 - **Vekstlampe** med Nordic Power på (230 V, 200 W): gir plantene rundt ekstra vekst, også om vinteren, og lyser. Lages av 3 glass, 2 jernbarrer og 1 kobberbarre.

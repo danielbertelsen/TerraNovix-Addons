@@ -1,0 +1,38 @@
+{
+  "tags": {
+    "tnx:future_age": [
+      "nordic_nuclear:centrifuge",
+      "nordic_nuclear:control_rod",
+      "nordic_nuclear:coolant_pump",
+      "nordic_nuclear:enriched_fuel_rod",
+      "nordic_nuclear:enriched_uranium",
+      "nordic_nuclear:fuel_column",
+      "nordic_nuclear:fuel_port",
+      "nordic_nuclear:fuel_rack",
+      "nordic_nuclear:fuel_rod",
+      "nordic_nuclear:gauge",
+      "nordic_nuclear:geiger_counter",
+      "nordic_nuclear:graphite_moderator",
+      "nordic_nuclear:hot_port",
+      "nordic_nuclear:iodine_tablets",
+      "nordic_nuclear:lead_case",
+      "nordic_nuclear:reactor_control",
+      "nordic_nuclear:reactor_glass",
+      "nordic_nuclear:reactor_wall",
+      "nordic_nuclear:relief_valve",
+      "nordic_nuclear:return_port",
+      "nordic_nuclear:scram_button",
+      "nordic_nuclear:steam_generator",
+      "nordic_nuclear:steam_port",
+      "nordic_nuclear:suit_boots",
+      "nordic_nuclear:suit_helmet",
+      "nordic_nuclear:suit_jacket",
+      "nordic_nuclear:suit_trousers",
+      "nordic_nuclear:tube_bundle",
+      "nordic_nuclear:waste_cask",
+      "nordic_nuclear:water_channel",
+      "nordic_nuclear:water_port",
+      "nordic_nuclear:water_reactor_control"
+    ]
+  }
+}

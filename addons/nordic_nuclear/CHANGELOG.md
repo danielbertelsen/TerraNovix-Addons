@@ -1,5 +1,8 @@
 # Nordic Nuclear: endringer
 
+## 0.8.0 (punkt 803)
+- **Tech-treet (punkt 803):** alt ligger i fremtiden, som åpnes av råuran eller kretskort nivå 3.
+
 ## 0.7.1 (punkt 898)
 - Nye teksturer.
 
